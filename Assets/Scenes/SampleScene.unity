@@ -644,11 +644,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxSpeed: 7
-  acceleration: 2.5
+  acceleration: 5
   brakeForce: 80
   coastingDrag: 3.5
-  maxTurnSpeed: 50
-  turnAcceleration: 100
+  maxTurnSpeed: 100
+  turnAcceleration: 150
   turnDrag: 200
   modelForwardOffset: 180
 --- !u!54 &1239692969

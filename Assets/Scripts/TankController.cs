@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class HeavyTankController : MonoBehaviour
+public class TankController : MonoBehaviour
 {
     [Header("动力与重量感 (核心)")]
     [SerializeField, Tooltip("最高时速")] private float maxSpeed = 7f;
@@ -30,8 +30,7 @@ public class HeavyTankController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
 
-        // 必须锁定X和Z轴，保持坦克底盘像岩石一样死死贴住地面。
-        // 真正的厚重感来自于“动量”的计算，而不是物理引擎的乱晃
+        // 锁定X和Z轴，保持坦克底盘像岩石一样死死贴住地面。
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.useGravity = true;
@@ -39,7 +38,6 @@ public class HeavyTankController : MonoBehaviour
 
     private void Update()
     {
-        // 必须使用 GetAxisRaw，不要让 Input Manager 干扰我们自己写的沉重手感
         moveInput = Input.GetAxisRaw("Vertical");
         turnInput = Input.GetAxisRaw("Horizontal");
     }

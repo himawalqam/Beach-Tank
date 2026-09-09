@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TankCameraFollow : MonoBehaviour
+public class CameraFollow : MonoBehaviour
 {
     [Header("跟随目标")]
     [SerializeField] private Transform target;
