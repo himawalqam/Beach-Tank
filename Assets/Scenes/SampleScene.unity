@@ -140186,17 +140186,17 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 04a6a25e7f109e74b893b2a4f2858469,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.6
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04a6a25e7f109e74b893b2a4f2858469,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.6
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04a6a25e7f109e74b893b2a4f2858469,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.6
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 04a6a25e7f109e74b893b2a4f2858469,
         type: 3}
@@ -353062,7 +353062,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c35c3c3ddb7b4eb449d7ea6c9281070a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxSpeed: 10
+  maxSpeed: 5
   acceleration: 5
   brakeForce: 80
   coastingDrag: 3.5
