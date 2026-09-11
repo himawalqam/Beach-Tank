@@ -139,7 +139,11 @@ public class EnemyAI : MonoBehaviour
 
         if (bulletPrefab != null && firePoint != null)
         {
-            Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+            // 锁定玩家身体中心 (假设向上偏移1米)，彻底无视嘴部的 115° 错误夹角
+            Vector3 targetPos = playerTarget.position + Vector3.up * 1.0f;
+            Vector3 aimDirection = (targetPos - firePoint.position).normalized;
+
+            Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
         }
     }
 

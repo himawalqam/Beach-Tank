@@ -137,14 +137,16 @@ public class PlayerCombat : MonoBehaviour
     }
     private IEnumerator SpawnBulletRoutine(float delay)
     {
-        if (delay > 0f)
-        {
-            yield return new WaitForSeconds(delay);
-        }
+        if (delay > 0f) yield return new WaitForSeconds(delay);
 
         if (bulletPrefab != null && firePoint != null)
         {
-            Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+            Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
+            Vector3 targetPoint = Physics.Raycast(ray, out RaycastHit hit, 100f) ? hit.point : ray.GetPoint(100f);
+
+            Vector3 aimDirection = (targetPoint - firePoint.position).normalized;
+
+            Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
         }
     }
 }
