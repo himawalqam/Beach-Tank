@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum FireMode { Single, Burst, Auto }
 
-[RequireComponent(typeof(PlayerAnimation))]
+[RequireComponent(typeof(PlayerAnimation), typeof(Animator))]
 public class PlayerCombat : MonoBehaviour
 {
     [Header("武器设置")]
@@ -16,19 +16,23 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private float fireRateSingle = 0.3f;
     [SerializeField] private int maxAmmo = 30;
     [SerializeField] private float reloadTime = 2f;
-
-    // 【新增】：将首发延迟暴露到面板，默认给 0.25 秒，你可以根据动画手感自由微调
     [SerializeField] private float firstShotDelay = 0.25f;
+
+    [Header("瞄准系统")]
+    [SerializeField] private Transform spineBone;
+    [SerializeField] private Vector3 spineOffset;
+    [SerializeField] private RectTransform crosshairUI;
 
     [Header("按键输入")]
     [SerializeField] private KeyCode fireKey = KeyCode.Mouse0;
     [SerializeField] private KeyCode reloadKey = KeyCode.R;
     [SerializeField] private KeyCode switchModeKey = KeyCode.B;
+    [SerializeField] private KeyCode aimKey = KeyCode.Mouse1;
 
     private PlayerAnimation playerAnimation;
+    private Animator animator;
     private int currentAmmo;
     private float nextFireTime;
-
     private float shootActionTimer;
 
     public bool IsReloading { get; private set; }
@@ -37,6 +41,7 @@ public class PlayerCombat : MonoBehaviour
     private void Awake()
     {
         playerAnimation = GetComponent<PlayerAnimation>();
+        animator = GetComponent<Animator>();
         currentAmmo = maxAmmo;
     }
 
@@ -47,6 +52,7 @@ public class PlayerCombat : MonoBehaviour
         if (shootActionTimer > 0f)
         {
             shootActionTimer -= Time.deltaTime;
+
             if (shootActionTimer <= 0f)
             {
                 playerAnimation.StopLayer(1);
@@ -56,6 +62,11 @@ public class PlayerCombat : MonoBehaviour
         HandleFireModeSwitch();
         HandleReloading();
         HandleShooting();
+    }
+
+    private void LateUpdate()
+    {
+        LockCrosshairToScreenCenter();
     }
 
     private void HandleFireModeSwitch()
@@ -78,6 +89,7 @@ public class PlayerCombat : MonoBehaviour
     {
         IsReloading = true;
         shootActionTimer = 0f;
+
         playerAnimation.PlayForce("Reload", 1);
         Invoke(nameof(FinishReload), reloadTime);
     }
@@ -86,16 +98,27 @@ public class PlayerCombat : MonoBehaviour
     {
         currentAmmo = maxAmmo;
         IsReloading = false;
+
         playerAnimation.StopLayer(1);
     }
 
     private void HandleShooting()
     {
         IsShooting = false;
+
+        // 【新增】：如果正在换弹，或者玩家已经死了（可以通过检查 Health 组件或者加个全局死标记），直接拦截
+        if (IsReloading) return;
+
+        // 如果你有一个获取死亡状态的接口或者可以通过 GetComponent<Health>() 判断
+        Health playerHealth = GetComponent<Health>();
+        if (playerHealth != null && playerHealth.CurrentHealth <= 0) return;
+
         if (Time.time < nextFireTime) return;
         if (currentAmmo <= 0) return;
 
-        bool fireInput = currentFireMode == FireMode.Auto ? Input.GetKey(fireKey) : Input.GetKeyDown(fireKey);
+        bool fireInput = currentFireMode == FireMode.Auto
+            ? Input.GetKey(fireKey)
+            : Input.GetKeyDown(fireKey);
 
         if (fireInput)
         {
@@ -108,10 +131,7 @@ public class PlayerCombat : MonoBehaviour
         IsShooting = true;
         currentAmmo--;
 
-        // 获取首发延迟
-        float spawnDelay = (shootActionTimer <= 0f) ? firstShotDelay : 0f;
-
-        // 【核心修复】：下一次允许开火的时间，必须等当前的延迟（抬枪）执行完，再加上枪械本身的射速
+        float spawnDelay = shootActionTimer <= 0f ? firstShotDelay : 0f;
         float baseNextFireTime = Time.time + spawnDelay;
 
         switch (currentFireMode)
@@ -119,13 +139,15 @@ public class PlayerCombat : MonoBehaviour
             case FireMode.Single:
                 playerAnimation.PlayForce("Shoot_SingleShot_AR", 1, 0.1f);
                 nextFireTime = baseNextFireTime + fireRateSingle;
-                shootActionTimer = spawnDelay + 0.5f; // 动画保持时间也要加上延迟
+                shootActionTimer = spawnDelay + 0.5f;
                 break;
+
             case FireMode.Burst:
                 playerAnimation.PlayForce("Shoot_BurstShot_AR", 1, 0.1f);
                 nextFireTime = baseNextFireTime + fireRateSingle * 1.5f;
                 shootActionTimer = spawnDelay + 0.8f;
                 break;
+
             case FireMode.Auto:
                 playerAnimation.Play("Shoot_Autoshot_AR", 1, 0.1f);
                 nextFireTime = baseNextFireTime + fireRateAuto;
@@ -135,18 +157,56 @@ public class PlayerCombat : MonoBehaviour
 
         StartCoroutine(SpawnBulletRoutine(spawnDelay));
     }
+
+    private void LockCrosshairToScreenCenter()
+    {
+        if (crosshairUI == null) return;
+
+        crosshairUI.anchoredPosition = Vector2.zero;
+    }
+
+    private Vector3 GetAimTarget()
+    {
+        if (Camera.main == null)
+        {
+            return firePoint.position + firePoint.forward * 1000f;
+        }
+
+        Ray camRay = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        int layerMask = ~LayerMask.GetMask("Player");
+
+        if (Physics.Raycast(camRay, out RaycastHit hit, 1000f, layerMask, QueryTriggerInteraction.Ignore))
+        {
+            return hit.point;
+        }
+
+        return camRay.GetPoint(1000f);
+    }
+
     private IEnumerator SpawnBulletRoutine(float delay)
     {
-        if (delay > 0f) yield return new WaitForSeconds(delay);
-
-        if (bulletPrefab != null && firePoint != null)
+        if (delay > 0f)
         {
-            Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
-            Vector3 targetPoint = Physics.Raycast(ray, out RaycastHit hit, 100f) ? hit.point : ray.GetPoint(100f);
-
-            Vector3 aimDirection = (targetPoint - firePoint.position).normalized;
-
-            Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
+            yield return new WaitForSeconds(delay);
         }
+
+        if (bulletPrefab == null || firePoint == null || Camera.main == null)
+        {
+            yield break;
+        }
+
+        Vector3 aimTarget = GetAimTarget();
+        Vector3 aimDirection = (aimTarget - firePoint.position).normalized;
+
+        if (aimDirection.sqrMagnitude <= 0.001f)
+        {
+            aimDirection = firePoint.forward;
+        }
+
+        Instantiate(
+            bulletPrefab,
+            firePoint.position,
+            Quaternion.LookRotation(aimDirection)
+        );
     }
 }

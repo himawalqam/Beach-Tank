@@ -5,10 +5,11 @@ public class CameraFollow : MonoBehaviour
     [Header("跟随目标")]
     [SerializeField] private Transform target;
 
-    [Header("摄像机距离")]
+    [Header("摄像机距离与偏移")]
     [SerializeField] private float distance = 6f;
     [SerializeField] private float minDistance = 2f;
     [SerializeField] private float maxDistance = 8f;
+    [SerializeField] private float sideOffset = 0.8f;
 
     [Header("摄像机高度")]
     [SerializeField] private float targetHeight = 1.5f;
@@ -39,13 +40,13 @@ public class CameraFollow : MonoBehaviour
 
     private void Start()
     {
-        if (target == null)
-            return;
+        if (target == null) return;
 
         yaw = target.eulerAngles.y;
         pitch = 15f;
-
         currentCameraPosition = transform.position;
+
+        collisionLayers &= ~LayerMask.GetMask("Player");
 
         if (lockCursor)
         {
@@ -56,17 +57,14 @@ public class CameraFollow : MonoBehaviour
 
     private void Update()
     {
-        if (target == null)
-            return;
+        if (target == null) return;
 
         HandleMouseInput();
-        // 移除了RotateTarget()，将角色旋转权限交还给 PlayerController
     }
 
     private void LateUpdate()
     {
-        if (target == null)
-            return;
+        if (target == null) return;
 
         FollowTarget();
     }
@@ -78,7 +76,6 @@ public class CameraFollow : MonoBehaviour
 
         yaw += mouseX * mouseSensitivity;
         pitch -= mouseY * mouseSensitivity;
-
         pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
     }
 
@@ -88,11 +85,30 @@ public class CameraFollow : MonoBehaviour
 
         Quaternion cameraRotation = Quaternion.Euler(pitch, yaw, 0f);
 
-        Vector3 desiredCameraPosition = targetPosition
-                                        - cameraRotation * Vector3.forward * distance
-                                        + Vector3.up * cameraHeight;
+        float safeDistance = Mathf.Clamp(distance, minDistance, maxDistance);
 
-        desiredCameraPosition = CheckCameraCollision(targetPosition, desiredCameraPosition);
+        // 保证 sideOffset 不会超过摄像机实际距离
+        float safeSideOffset = Mathf.Clamp(sideOffset, -safeDistance + 0.01f, safeDistance - 0.01f);
+
+        // 使用勾股定理计算真正的后方距离
+        float backwardDistance = Mathf.Sqrt(
+            safeDistance * safeDistance -
+            safeSideOffset * safeSideOffset
+        );
+
+        Vector3 backwardOffset = cameraRotation * Vector3.back * backwardDistance;
+        Vector3 shoulderOffset = cameraRotation * Vector3.right * safeSideOffset;
+        Vector3 heightOffset = Vector3.up * cameraHeight;
+
+        Vector3 desiredCameraPosition = targetPosition
+                                        + backwardOffset
+                                        + shoulderOffset
+                                        + heightOffset;
+
+        desiredCameraPosition = CheckCameraCollision(
+            targetPosition,
+            desiredCameraPosition
+        );
 
         currentCameraPosition = Vector3.SmoothDamp(
             currentCameraPosition,
@@ -103,30 +119,25 @@ public class CameraFollow : MonoBehaviour
 
         transform.position = currentCameraPosition;
 
-        Vector3 lookDirection = targetPosition - transform.position;
+        // 【核心修改】：废弃原本强行 LookAt 玩家中心的代码
+        // 摄像机直接采用由鼠标 yaw 和 pitch 决定好的摄像机空间朝向
+        Quaternion desiredRotation = cameraRotation;
 
-        if (lookDirection.sqrMagnitude > 0.001f)
-        {
-            Quaternion desiredRotation = Quaternion.LookRotation(
-                lookDirection.normalized,
-                Vector3.up
-            );
-
-            transform.rotation = Quaternion.Slerp(
-                transform.rotation,
-                desiredRotation,
-                Time.deltaTime * (1f / rotationSmoothTime)
-            );
-        }
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            desiredRotation,
+            Time.deltaTime * (1f / rotationSmoothTime)
+        );
     }
-
     private Vector3 CheckCameraCollision(Vector3 targetPosition, Vector3 desiredPosition)
     {
         Vector3 direction = desiredPosition - targetPosition;
         float targetDistance = direction.magnitude;
 
         if (targetDistance <= 0.001f)
+        {
             return desiredPosition;
+        }
 
         direction.Normalize();
 
@@ -139,9 +150,13 @@ public class CameraFollow : MonoBehaviour
             collisionLayers,
             QueryTriggerInteraction.Ignore))
         {
-            float safeDistance = Mathf.Clamp(
-                hit.distance - collisionOffset,
+            float safeDistance = Mathf.Max(
                 minDistance,
+                hit.distance - collisionOffset
+            );
+
+            safeDistance = Mathf.Min(
+                safeDistance,
                 maxDistance
             );
 
@@ -153,8 +168,7 @@ public class CameraFollow : MonoBehaviour
 
     private void OnApplicationFocus(bool hasFocus)
     {
-        if (!lockCursor)
-            return;
+        if (!lockCursor) return;
 
         if (hasFocus)
         {

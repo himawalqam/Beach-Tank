@@ -121,16 +121,20 @@ public class PlayerController : MonoBehaviour
     {
         if (isDucking || mainCamera == null) return;
 
-        Vector3 lookDirection = isAiming ? mainCamera.transform.forward : moveDirection;
+        // 【PUBG核心逻辑 1】：瞄准或开火时，身体必须强行对齐摄像机的正前方
+        bool shouldFaceCamera = isAiming || (playerCombat != null && playerCombat.IsShooting);
+
+        Vector3 lookDirection = shouldFaceCamera ? mainCamera.transform.forward : moveDirection;
         lookDirection.y = 0;
 
         if (lookDirection.sqrMagnitude > 0.01f)
         {
             Quaternion targetRot = Quaternion.LookRotation(lookDirection);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
+            // 开火时，转身速度翻倍，保证准星跟手
+            float currentRotSpeed = shouldFaceCamera ? rotationSpeed * 3f : rotationSpeed;
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, currentRotSpeed * Time.deltaTime);
         }
     }
-
     private void CalculateGravityAndJump()
     {
         if (controller.isGrounded)
