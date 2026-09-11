@@ -105,11 +105,8 @@ public class PlayerCombat : MonoBehaviour
     private void HandleShooting()
     {
         IsShooting = false;
-
-        // 【新增】：如果正在换弹，或者玩家已经死了（可以通过检查 Health 组件或者加个全局死标记），直接拦截
         if (IsReloading) return;
 
-        // 如果你有一个获取死亡状态的接口或者可以通过 GetComponent<Health>() 判断
         Health playerHealth = GetComponent<Health>();
         if (playerHealth != null && playerHealth.CurrentHealth <= 0) return;
 
