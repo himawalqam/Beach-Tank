@@ -200,10 +200,6 @@ public class PlayerCombat : MonoBehaviour
             aimDirection = firePoint.forward;
         }
 
-        Instantiate(
-            bulletPrefab,
-            firePoint.position,
-            Quaternion.LookRotation(aimDirection)
-        );
+        Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
     }
 }
