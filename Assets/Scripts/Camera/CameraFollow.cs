@@ -91,10 +91,7 @@ public class CameraFollow : MonoBehaviour
         float safeSideOffset = Mathf.Clamp(sideOffset, -safeDistance + 0.01f, safeDistance - 0.01f);
 
         // 使用勾股定理计算真正的后方距离
-        float backwardDistance = Mathf.Sqrt(
-            safeDistance * safeDistance -
-            safeSideOffset * safeSideOffset
-        );
+        float backwardDistance = Mathf.Sqrt(safeDistance * safeDistance - safeSideOffset * safeSideOffset);
 
         Vector3 backwardOffset = cameraRotation * Vector3.back * backwardDistance;
         Vector3 shoulderOffset = cameraRotation * Vector3.right * safeSideOffset;
@@ -105,22 +102,12 @@ public class CameraFollow : MonoBehaviour
                                         + shoulderOffset
                                         + heightOffset;
 
-        desiredCameraPosition = CheckCameraCollision(
-            targetPosition,
-            desiredCameraPosition
-        );
+        desiredCameraPosition = CheckCameraCollision(targetPosition, desiredCameraPosition);
 
-        currentCameraPosition = Vector3.SmoothDamp(
-            currentCameraPosition,
-            desiredCameraPosition,
-            ref positionVelocity,
-            positionSmoothTime
-        );
+        currentCameraPosition = Vector3.SmoothDamp(currentCameraPosition, desiredCameraPosition, ref positionVelocity, positionSmoothTime);
 
         transform.position = currentCameraPosition;
 
-        // 【核心修改】：废弃原本强行 LookAt 玩家中心的代码
-        // 摄像机直接采用由鼠标 yaw 和 pitch 决定好的摄像机空间朝向
         Quaternion desiredRotation = cameraRotation;
 
         transform.rotation = Quaternion.Slerp(
@@ -141,24 +128,11 @@ public class CameraFollow : MonoBehaviour
 
         direction.Normalize();
 
-        if (Physics.SphereCast(
-            targetPosition,
-            collisionRadius,
-            direction,
-            out RaycastHit hit,
-            targetDistance,
-            collisionLayers,
-            QueryTriggerInteraction.Ignore))
+        if (Physics.SphereCast(targetPosition,collisionRadius,direction,out RaycastHit hit,targetDistance,collisionLayers,QueryTriggerInteraction.Ignore))
         {
-            float safeDistance = Mathf.Max(
-                minDistance,
-                hit.distance - collisionOffset
-            );
+            float safeDistance = Mathf.Max(minDistance, hit.distance - collisionOffset);
 
-            safeDistance = Mathf.Min(
-                safeDistance,
-                maxDistance
-            );
+            safeDistance = Mathf.Min(safeDistance, maxDistance);
 
             return targetPosition + direction * safeDistance;
         }
