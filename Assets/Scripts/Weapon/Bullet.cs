@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -7,46 +8,57 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float speed = 50f;
     [SerializeField] private float damage = 20f;
     [SerializeField] private float lifeTime = 3f;
-
-    // 增加一个阵营标签，防止怪物打自己，玩家打自己
     [SerializeField] private string ignoreTag = "Player";
 
     private Rigidbody rb;
+    private TrailRenderer trail;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        trail = GetComponent<TrailRenderer>();
     }
 
-    private void Start()
+    private void OnEnable()
     {
+        if (trail != null) trail.Clear();
         rb.velocity = transform.forward * speed;
-        Destroy(gameObject, lifeTime);
+        Invoke(nameof(ReturnToPool), lifeTime);
     }
 
-    private void Update()
+    private void OnDisable()
     {
-        Debug.DrawRay(transform.position, rb.velocity * Time.deltaTime, Color.red);
+        CancelInvoke();
+    }
+
+    private void ReturnToPool()
+    {
+        ObjectPoolManager.Instance.Despawn(gameObject);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        // 如果打到的是发射者自己（比如玩家发出的打到玩家），直接忽略穿透
         if (other.CompareTag(ignoreTag)) return;
 
         IDamageable damageable = other.GetComponent<IDamageable>();
         if (damageable != null)
         {
             damageable.TakeDamage(damage);
-            // 【核心新增】：打印名字和剩余血量
-            Debug.Log($"<color=orange>命中目标: {other.name}, 造成伤害: {damage}, 该目标剩余血量: {damageable.CurrentHealth}</color>");
-        }
-        else
-        {
-            Debug.Log($"击中障碍物: {other.name}，子弹销毁");
+            Debug.Log($"<color=orange>命中目标: {other.name}，造成伤害: {damage}，剩余血量: {damageable.CurrentHealth}</color>");
+
+            if (Time.timeScale > 0.1f)
+            {
+                ObjectPoolManager.Instance.StartCoroutine(HitStopRoutine(0.05f));
+            }
         }
 
-        // 碰到任何有效层级（不是自己）的东西，立刻销毁子弹
-        Destroy(gameObject);
+        ReturnToPool();
+    }
+
+    private IEnumerator HitStopRoutine(float duration)
+    {
+        Time.timeScale = 0.05f;
+        yield return new WaitForSecondsRealtime(duration);
+        Time.timeScale = 1f;
     }
 }

@@ -4,7 +4,8 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent), typeof(Animator), typeof(Health))]
 public class EnemyAI : MonoBehaviour
 {
-    public enum AIState { Idle, ChaseAndAttack, Dead }
+    // 【新增 Hit 状态】：挨打时进入硬直
+    public enum AIState { Idle, ChaseAndAttack, Hit, Dead }
 
     [Header("状态")]
     [SerializeField] private AIState currentState = AIState.Idle;
@@ -12,8 +13,6 @@ public class EnemyAI : MonoBehaviour
     [Header("范围参数")]
     [SerializeField] private float alertRange = 15f;
     [SerializeField] private float attackRange = 10f;
-
-    // 【新增】：保持距离。昆虫会停在这个距离，不会贴脸
     [SerializeField] private float maintainDistance = 6f;
 
     [Header("射击参数")]
@@ -21,11 +20,16 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private float fireRate = 1.5f;
 
+    [Header("受击参数")]
+    [SerializeField] private float hitStunDuration = 0.5f; // 受击硬直时间
+
     private NavMeshAgent agent;
     private Animator animator;
     private Health health;
     private Transform playerTarget;
+
     private float nextFireTime;
+    private float stunTimer; // 硬直计时器
 
     private void Awake()
     {
@@ -38,12 +42,34 @@ public class EnemyAI : MonoBehaviour
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null) playerTarget = player.transform;
+
+        // 订阅死亡和受击事件
         health.OnDeath += HandleDeath;
+        health.OnTakeDamageEvent += HandleTakeDamage;
     }
 
     private void OnDestroy()
     {
-        if (health != null) health.OnDeath -= HandleDeath;
+        if (health != null)
+        {
+            health.OnDeath -= HandleDeath;
+            health.OnTakeDamageEvent -= HandleTakeDamage;
+        }
+    }
+
+    // 【核心新增】：受击处理逻辑
+    private void HandleTakeDamage(float damage)
+    {
+        if (currentState == AIState.Dead) return;
+
+        // 无论敌人在干嘛，只要挨打，立刻切入硬直状态并刷新硬直时间
+        currentState = AIState.Hit;
+        stunTimer = hitStunDuration;
+
+        if (agent.isOnNavMesh) agent.isStopped = true;
+
+        // 播放受击动画 (确保你的 Animator 里有叫 "Hit" 的动画，或者改成你现有的受伤动画名)
+        animator.Play("Swarm09_GetHit", 0, 0f);
     }
 
     private void HandleDeath()
@@ -56,6 +82,8 @@ public class EnemyAI : MonoBehaviour
         if (col != null) col.enabled = false;
 
         animator.Play("Die");
+
+        // 【注意】：因为接入了对象池，敌人死亡不能直接 Destroy。如果有需要请改成 Despawn。
         Destroy(gameObject, 3f);
     }
 
@@ -72,6 +100,9 @@ public class EnemyAI : MonoBehaviour
                 break;
             case AIState.ChaseAndAttack:
                 UpdateChaseAndAttack(distanceToPlayer);
+                break;
+            case AIState.Hit:
+                UpdateHit(distanceToPlayer);
                 break;
         }
     }
@@ -92,16 +123,13 @@ public class EnemyAI : MonoBehaviour
     {
         if (agent.isOnNavMesh)
         {
-            // 【核心修改】：距离拉扯逻辑
             if (distance > maintainDistance)
             {
-                // 距离大于保持距离时，继续往前飞
                 agent.isStopped = false;
                 agent.SetDestination(playerTarget.position);
             }
             else
             {
-                // 距离足够近（小于等于保持距离）时，悬停在空中
                 agent.isStopped = true;
             }
         }
@@ -122,6 +150,22 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    // 【新增】：硬直状态更新
+    private void UpdateHit(float distance)
+    {
+        // 硬直期间倒计时
+        stunTimer -= Time.deltaTime;
+
+        // 打断开火节奏（让它重新蓄力）
+        nextFireTime = Time.time + fireRate * 0.5f;
+
+        if (stunTimer <= 0f)
+        {
+            // 硬直结束，判断距离恢复状态
+            currentState = distance <= alertRange ? AIState.ChaseAndAttack : AIState.Idle;
+        }
+    }
+
     private void FaceTarget()
     {
         Vector3 direction = (playerTarget.position - transform.position).normalized;
@@ -139,23 +183,10 @@ public class EnemyAI : MonoBehaviour
 
         if (bulletPrefab != null && firePoint != null)
         {
-            // 锁定玩家身体中心 (假设向上偏移1米)，彻底无视嘴部的 115° 错误夹角
             Vector3 targetPos = playerTarget.position + Vector3.up * 1.0f;
             Vector3 aimDirection = (targetPos - firePoint.position).normalized;
 
-            Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
+            ObjectPoolManager.Instance.Spawn(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
         }
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, alertRange);
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
-
-        // 画出保持距离的蓝圈
-        Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(transform.position, maintainDistance);
     }
 }

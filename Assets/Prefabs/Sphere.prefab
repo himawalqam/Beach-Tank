@@ -151,6 +151,8 @@ MonoBehaviour:
   damage: 20
   lifeTime: 3
   ignoreTag: Player
+  hitWallEffectPrefab: {fileID: 100010, guid: 4c95c351eec90e4449d9ec2e753e1bfa, type: 3}
+  hitFleshEffectPrefab: {fileID: 100010, guid: 53d5cd0c91ad11346bcce516a4acf972, type: 3}
 --- !u!96 &3854639039450808210
 TrailRenderer:
   serializedVersion: 3

@@ -29,14 +29,23 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float collisionRadius = 0.2f;
     [SerializeField] private float collisionOffset = 0.1f;
 
+    [Header("绝地求生 - 后坐力反馈模型")]
+    [SerializeField] private float recoilSnappiness = 15f; // 枪口上跳的爆发力速度（越大越干脆）
+    [SerializeField] private float kickBackSmoothTime = 0.05f; // 镜头向后撞击的回弹速度（弹簧感）
+
     [Header("鼠标")]
     [SerializeField] private bool lockCursor = true;
 
     private float yaw;
     private float pitch;
-
     private Vector3 positionVelocity;
     private Vector3 currentCameraPosition;
+
+    // --- 真实后坐力状态 ---
+    private float recoilPitchVelocity; // 动态上跳速度
+    private float recoilYawVelocity;   // 动态左右跳速度
+    private float kickOffset;          // 镜头向后砸的位移
+    private float kickVelocity;        // 镜头向后砸的速度引用
 
     private void Start()
     {
@@ -58,15 +67,24 @@ public class CameraFollow : MonoBehaviour
     private void Update()
     {
         if (target == null) return;
-
         HandleMouseInput();
     }
 
     private void LateUpdate()
     {
         if (target == null) return;
-
         FollowTarget();
+    }
+
+    // 【新增】：工业级后坐力触发接口
+    public void ApplyRecoil(float upRecoil, float sideRecoil, float kickBackForce)
+    {
+        // 赋予枪口向上和左右的初速度，而不是瞬间僵硬地改变角度
+        recoilPitchVelocity -= upRecoil;
+        recoilYawVelocity += Random.Range(-sideRecoil, sideRecoil);
+
+        // 赋予镜头向后猛砸的力（模拟后坐力撞击肩膀）
+        kickVelocity += kickBackForce;
     }
 
     private void HandleMouseInput()
@@ -76,64 +94,59 @@ public class CameraFollow : MonoBehaviour
 
         yaw += mouseX * mouseSensitivity;
         pitch -= mouseY * mouseSensitivity;
+
+        // 【核心打击感】：将后坐力速度平滑地注入真实的视角中
+        // 这会让准星真实地“飘高”，玩家必须手动下拉鼠标来压枪
+        pitch += recoilPitchVelocity * Time.deltaTime * recoilSnappiness;
+        yaw += recoilYawVelocity * Time.deltaTime * recoilSnappiness;
+
+        // 后坐力势能快速衰减，形成爆发后的顿挫感
+        recoilPitchVelocity = Mathf.Lerp(recoilPitchVelocity, 0f, Time.deltaTime * recoilSnappiness);
+        recoilYawVelocity = Mathf.Lerp(recoilYawVelocity, 0f, Time.deltaTime * recoilSnappiness);
+
         pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
     }
 
     private void FollowTarget()
     {
         Vector3 targetPosition = target.position + Vector3.up * targetHeight;
-
         Quaternion cameraRotation = Quaternion.Euler(pitch, yaw, 0f);
 
         float safeDistance = Mathf.Clamp(distance, minDistance, maxDistance);
-
-        // 保证 sideOffset 不会超过摄像机实际距离
         float safeSideOffset = Mathf.Clamp(sideOffset, -safeDistance + 0.01f, safeDistance - 0.01f);
-
-        // 使用勾股定理计算真正的后方距离
         float backwardDistance = Mathf.Sqrt(safeDistance * safeDistance - safeSideOffset * safeSideOffset);
 
         Vector3 backwardOffset = cameraRotation * Vector3.back * backwardDistance;
         Vector3 shoulderOffset = cameraRotation * Vector3.right * safeSideOffset;
         Vector3 heightOffset = Vector3.up * cameraHeight;
 
-        Vector3 desiredCameraPosition = targetPosition
-                                        + backwardOffset
-                                        + shoulderOffset
-                                        + heightOffset;
-
+        Vector3 desiredCameraPosition = targetPosition + backwardOffset + shoulderOffset + heightOffset;
         desiredCameraPosition = CheckCameraCollision(targetPosition, desiredCameraPosition);
 
         currentCameraPosition = Vector3.SmoothDamp(currentCameraPosition, desiredCameraPosition, ref positionVelocity, positionSmoothTime);
 
-        transform.position = currentCameraPosition;
+        // 【核心打击感】：摄像机向后的弹簧缓冲反馈（模拟枪托撞击肩膀再恢复的过程）
+        kickOffset = Mathf.SmoothDamp(kickOffset, 0f, ref kickVelocity, kickBackSmoothTime);
+        Vector3 kickPositionOffset = cameraRotation * Vector3.back * kickOffset;
 
-        Quaternion desiredRotation = cameraRotation;
+        // 将后撞位移叠加到摄像机最终位置上
+        transform.position = currentCameraPosition + kickPositionOffset;
 
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            desiredRotation,
-            Time.deltaTime * (1f / rotationSmoothTime)
-        );
+        transform.rotation = Quaternion.Slerp(transform.rotation, cameraRotation, Time.deltaTime * (1f / rotationSmoothTime));
     }
+
     private Vector3 CheckCameraCollision(Vector3 targetPosition, Vector3 desiredPosition)
     {
         Vector3 direction = desiredPosition - targetPosition;
         float targetDistance = direction.magnitude;
 
-        if (targetDistance <= 0.001f)
-        {
-            return desiredPosition;
-        }
+        if (targetDistance <= 0.001f) return desiredPosition;
 
         direction.Normalize();
 
-        if (Physics.SphereCast(targetPosition,collisionRadius,direction,out RaycastHit hit,targetDistance,collisionLayers,QueryTriggerInteraction.Ignore))
+        if (Physics.SphereCast(targetPosition, collisionRadius, direction, out RaycastHit hit, targetDistance, collisionLayers, QueryTriggerInteraction.Ignore))
         {
-            float safeDistance = Mathf.Max(minDistance, hit.distance - collisionOffset);
-
-            safeDistance = Mathf.Min(safeDistance, maxDistance);
-
+            float safeDistance = Mathf.Clamp(hit.distance - collisionOffset, minDistance, maxDistance);
             return targetPosition + direction * safeDistance;
         }
 
@@ -143,7 +156,6 @@ public class CameraFollow : MonoBehaviour
     private void OnApplicationFocus(bool hasFocus)
     {
         if (!lockCursor) return;
-
         if (hasFocus)
         {
             Cursor.lockState = CursorLockMode.Locked;

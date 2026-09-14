@@ -17,10 +17,17 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private int maxAmmo = 30;
     [SerializeField] private float reloadTime = 2f;
     [SerializeField] private float firstShotDelay = 0.25f;
+    public int CurrentAmmo => currentAmmo;
+    public int MaxAmmo => maxAmmo;
+    [Header("Burst (三连发) 参数")]
+    [SerializeField] private int burstCount = 3;
+    [SerializeField] private float burstInterval = 0.2f;
 
-    [Header("瞄准系统")]
+    [Header("瞄准系统 (骨骼同步)")]
     [SerializeField] private Transform spineBone;
-    [SerializeField] private Vector3 spineOffset;
+    // 【新增】：用于解决手臂和脊椎脱节的额外骨骼槽位
+    [SerializeField] private Transform rightArmBone;
+    [SerializeField] private Transform leftArmBone;
     [SerializeField] private RectTransform crosshairUI;
 
     [Header("按键输入")]
@@ -34,6 +41,10 @@ public class PlayerCombat : MonoBehaviour
     private int currentAmmo;
     private float nextFireTime;
     private float shootActionTimer;
+    private CameraFollow cameraFollow;
+    private Coroutine activeFireCoroutine;
+
+    private float spineBendWeight = 0f;
 
     public bool IsReloading { get; private set; }
     public bool IsShooting { get; private set; }
@@ -45,20 +56,19 @@ public class PlayerCombat : MonoBehaviour
         currentAmmo = maxAmmo;
     }
 
+    private void Start()
+    {
+        if (Camera.main != null) cameraFollow = Camera.main.GetComponent<CameraFollow>();
+    }
+
     private void Update()
     {
         if (IsReloading) return;
-
-        if (shootActionTimer > 0f)
+        if (shootActionTimer > 0f && shootActionTimer != 999f)
         {
             shootActionTimer -= Time.deltaTime;
-
-            if (shootActionTimer <= 0f)
-            {
-                playerAnimation.StopLayer(1);
-            }
+            if (shootActionTimer <= 0f) playerAnimation.StopLayer(1);
         }
-
         HandleFireModeSwitch();
         HandleReloading();
         HandleShooting();
@@ -67,29 +77,53 @@ public class PlayerCombat : MonoBehaviour
     private void LateUpdate()
     {
         LockCrosshairToScreenCenter();
+        HandleSpineBending();
+    }
+
+    private void HandleSpineBending()
+    {
+        if (spineBone == null || Camera.main == null) return;
+
+        bool shouldBend = IsShooting || Input.GetKey(aimKey);
+        spineBendWeight = Mathf.Lerp(spineBendWeight, shouldBend ? 1f : 0f, Time.deltaTime * 15f);
+
+        if (spineBendWeight > 0.01f)
+        {
+            float pitchAngle = Camera.main.transform.eulerAngles.x;
+            if (pitchAngle > 180f) pitchAngle -= 360f;
+
+            // 计算出最终需要旋转的实际角度
+            float finalAngle = pitchAngle * spineBendWeight;
+
+            // 1. 旋转脊椎
+            spineBone.Rotate(transform.right, finalAngle, Space.World);
+
+            // 2. 【核心修复】：同步旋转不隶属于脊椎的手臂骨骼
+            // 只要你把右大臂和左大臂拖进来，它们就会像长在脊椎上一样，跟着摄像机完美抬起！
+            if (rightArmBone != null) rightArmBone.Rotate(transform.right, finalAngle, Space.World);
+            if (leftArmBone != null) leftArmBone.Rotate(transform.right, finalAngle, Space.World);
+        }
     }
 
     private void HandleFireModeSwitch()
     {
         if (Input.GetKeyDown(switchModeKey))
         {
+            InterruptShooting();
             currentFireMode = (FireMode)(((int)currentFireMode + 1) % 3);
         }
     }
 
     private void HandleReloading()
     {
-        if (Input.GetKeyDown(reloadKey) && currentAmmo < maxAmmo)
-        {
-            StartReload();
-        }
+        if (Input.GetKeyDown(reloadKey) && currentAmmo < maxAmmo) StartReload();
     }
 
     private void StartReload()
     {
+        InterruptShooting();
         IsReloading = true;
         shootActionTimer = 0f;
-
         playerAnimation.PlayForce("Reload", 1);
         Invoke(nameof(FinishReload), reloadTime);
     }
@@ -98,108 +132,113 @@ public class PlayerCombat : MonoBehaviour
     {
         currentAmmo = maxAmmo;
         IsReloading = false;
-
         playerAnimation.StopLayer(1);
     }
 
     private void HandleShooting()
     {
-        IsShooting = false;
         if (IsReloading) return;
-
         Health playerHealth = GetComponent<Health>();
         if (playerHealth != null && playerHealth.CurrentHealth <= 0) return;
 
-        if (Time.time < nextFireTime) return;
-        if (currentAmmo <= 0) return;
+        bool fireDown = Input.GetKeyDown(fireKey);
+        bool fireUp = Input.GetKeyUp(fireKey);
 
-        bool fireInput = currentFireMode == FireMode.Auto
-            ? Input.GetKey(fireKey)
-            : Input.GetKeyDown(fireKey);
-
-        if (fireInput)
+        if (currentFireMode == FireMode.Auto && fireUp)
         {
-            Shoot();
+            InterruptShooting();
+            return;
         }
+
+        if (fireDown && Time.time >= nextFireTime && currentAmmo > 0) Shoot();
     }
 
     private void Shoot()
     {
-        IsShooting = true;
-        currentAmmo--;
-
+        if (activeFireCoroutine != null) StopCoroutine(activeFireCoroutine);
         float spawnDelay = shootActionTimer <= 0f ? firstShotDelay : 0f;
-        float baseNextFireTime = Time.time + spawnDelay;
+        int shotsToFire = 1;
+        float interval = 0f;
 
         switch (currentFireMode)
         {
             case FireMode.Single:
                 playerAnimation.PlayForce("Shoot_SingleShot_AR", 1, 0.1f);
-                nextFireTime = baseNextFireTime + fireRateSingle;
                 shootActionTimer = spawnDelay + 0.5f;
+                shotsToFire = 1;
+                interval = 0f;
+                nextFireTime = Time.time + spawnDelay + fireRateSingle;
                 break;
-
             case FireMode.Burst:
                 playerAnimation.PlayForce("Shoot_BurstShot_AR", 1, 0.1f);
-                nextFireTime = baseNextFireTime + fireRateSingle * 1.5f;
-                shootActionTimer = spawnDelay + 0.8f;
+                shootActionTimer = spawnDelay + (burstCount * burstInterval) + 0.3f;
+                shotsToFire = burstCount;
+                interval = burstInterval;
+                nextFireTime = Time.time + spawnDelay + (burstCount * burstInterval) + fireRateSingle;
                 break;
-
             case FireMode.Auto:
                 playerAnimation.Play("Shoot_Autoshot_AR", 1, 0.1f);
-                nextFireTime = baseNextFireTime + fireRateAuto;
-                shootActionTimer = spawnDelay + 0.15f;
+                shootActionTimer = 999f;
+                shotsToFire = currentAmmo;
+                interval = fireRateAuto;
                 break;
         }
+        activeFireCoroutine = StartCoroutine(SpawnBulletRoutine(spawnDelay, shotsToFire, interval));
+    }
 
-        StartCoroutine(SpawnBulletRoutine(spawnDelay));
+    private void InterruptShooting()
+    {
+        if (activeFireCoroutine != null)
+        {
+            StopCoroutine(activeFireCoroutine);
+            activeFireCoroutine = null;
+        }
+        playerAnimation.StopLayer(1);
+        shootActionTimer = 0f;
+        IsShooting = false;
+        if (currentFireMode == FireMode.Auto) nextFireTime = Time.time + fireRateAuto;
     }
 
     private void LockCrosshairToScreenCenter()
     {
         if (crosshairUI == null) return;
-
         crosshairUI.anchoredPosition = Vector2.zero;
     }
 
     private Vector3 GetAimTarget()
     {
-        if (Camera.main == null)
-        {
-            return firePoint.position + firePoint.forward * 1000f;
-        }
-
+        if (Camera.main == null) return firePoint.position + firePoint.forward * 1000f;
         Ray camRay = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         int layerMask = ~LayerMask.GetMask("Player");
-
-        if (Physics.Raycast(camRay, out RaycastHit hit, 1000f, layerMask, QueryTriggerInteraction.Ignore))
-        {
-            return hit.point;
-        }
-
+        if (Physics.Raycast(camRay, out RaycastHit hit, 1000f, layerMask, QueryTriggerInteraction.Ignore)) return hit.point;
         return camRay.GetPoint(1000f);
     }
 
-    private IEnumerator SpawnBulletRoutine(float delay)
+    private IEnumerator SpawnBulletRoutine(float delay, int shotsToFire, float interval)
     {
-        if (delay > 0f)
+        IsShooting = true;
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        for (int i = 0; i < shotsToFire; i++)
         {
-            yield return new WaitForSeconds(delay);
+            if (currentAmmo <= 0 || IsReloading) break;
+            currentAmmo--;
+            if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f, 0.25f, 0.05f);
+
+            if (bulletPrefab != null && firePoint != null)
+            {
+                Vector3 aimTarget = GetAimTarget();
+                Vector3 aimDirection = (aimTarget - firePoint.position).normalized;
+                if (aimDirection.sqrMagnitude <= 0.001f) aimDirection = firePoint.forward;
+                ObjectPoolManager.Instance.Spawn(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
+            }
+            if (i < shotsToFire - 1) yield return new WaitForSeconds(interval);
         }
 
-        if (bulletPrefab == null || firePoint == null || Camera.main == null)
+        if (currentFireMode == FireMode.Auto) InterruptShooting();
+        else
         {
-            yield break;
+            IsShooting = false;
+            activeFireCoroutine = null;
         }
-
-        Vector3 aimTarget = GetAimTarget();
-        Vector3 aimDirection = (aimTarget - firePoint.position).normalized;
-
-        if (aimDirection.sqrMagnitude <= 0.001f)
-        {
-            aimDirection = firePoint.forward;
-        }
-
-        Instantiate(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
     }
 }
