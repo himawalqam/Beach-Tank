@@ -44,7 +44,11 @@ public class PlayerCombat : MonoBehaviour
     private CameraFollow cameraFollow;
     private Coroutine activeFireCoroutine;
 
+    private GameObject originalBulletPrefab;
+    private float originalFireRateAuto;
+    private Coroutine buffCoroutine;
     private float spineBendWeight = 0f;
+    private Health health;
 
     public bool IsReloading { get; private set; }
     public bool IsShooting { get; private set; }
@@ -53,7 +57,10 @@ public class PlayerCombat : MonoBehaviour
     {
         playerAnimation = GetComponent<PlayerAnimation>();
         animator = GetComponent<Animator>();
+        health = GetComponent<Health>();
         currentAmmo = maxAmmo;
+        originalBulletPrefab = bulletPrefab;
+        originalFireRateAuto = fireRateAuto;
     }
 
     private void Start()
@@ -63,6 +70,18 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
+        if (health != null && health.CurrentHealth <= 0)
+        {
+            if (IsReloading)
+            {
+                CancelInvoke(nameof(FinishReload)); 
+                IsReloading = false;
+                playerAnimation.StopLayer(1);      
+            }
+            if (IsShooting) InterruptShooting();    
+            return;                                 
+        }
+
         if (IsReloading) return;
         if (shootActionTimer > 0f && shootActionTimer != 999f)
         {
@@ -218,9 +237,17 @@ public class PlayerCombat : MonoBehaviour
     {
         IsShooting = true;
         if (delay > 0f) yield return new WaitForSeconds(delay);
+
         for (int i = 0; i < shotsToFire; i++)
         {
             if (currentAmmo <= 0 || IsReloading) break;
+
+            
+            if (currentFireMode == FireMode.Auto && !Input.GetKey(fireKey))
+            {
+                break;
+            }
+
             currentAmmo--;
             if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f, 0.25f, 0.05f);
 
@@ -240,5 +267,38 @@ public class PlayerCombat : MonoBehaviour
             IsShooting = false;
             activeFireCoroutine = null;
         }
+    }
+    /// <summary>
+    /// 吃到强化道具，或者看完激励视频广告后调用此方法
+    /// </summary>
+    /// <param name="newBullet">高级子弹（比如散弹、爆炸弹）</param>
+    /// <param name="newFireRate">新的射速</param>
+    /// <param name="duration">持续时间，例如 30 秒</param>
+    public void ApplyWeaponBuff(GameObject newBullet, float newFireRate, float duration)
+    {
+        // 记录原始数据（如果还没记的话）
+        if (originalBulletPrefab == null)
+        {
+            originalBulletPrefab = bulletPrefab;
+            originalFireRateAuto = fireRateAuto;
+        }
+
+        // 替换为变异火力
+        bulletPrefab = newBullet;
+        fireRateAuto = newFireRate;
+        currentFireMode = FireMode.Auto; // 强制切成全自动爽快模式
+
+        // 重置倒计时
+        if (buffCoroutine != null) StopCoroutine(buffCoroutine);
+        buffCoroutine = StartCoroutine(WeaponBuffRoutine(duration));
+    }
+
+    private IEnumerator WeaponBuffRoutine(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+
+        // 时间到，火力打回原形
+        bulletPrefab = originalBulletPrefab;
+        fireRateAuto = originalFireRateAuto;
     }
 }
