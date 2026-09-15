@@ -278660,11 +278660,16 @@ MonoBehaviour:
   alertRange: 15
   attackRange: 10
   maintainDistance: 6
+  patrolRadius: 10
+  patrolWaitTime: 2
   firePoint: {fileID: 685493936}
   bulletPrefab: {fileID: 2422632955086379738, guid: 9de235eaa2923724398f942cba248589,
     type: 3}
   fireRate: 1.5
   hitStunDuration: 0.5
+  flightHeight: 5
+  hoverBobAmplitude: 0.3
+  hoverBobSpeed: 3
 --- !u!114 &1002394106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -502735,7 +502740,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1791053898
 MonoBehaviour:
   m_ObjectHideFlags: 0
