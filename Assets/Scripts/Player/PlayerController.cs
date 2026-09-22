@@ -11,7 +11,12 @@ public class PlayerController : MonoBehaviour
     [Header("跳跃")]
     [SerializeField] private float jumpHeight = 1.2f;
     [SerializeField] private float gravity = -20f;
-    [SerializeField] private float stickToGroundForce = -10f; // 【新增】：强大的斜坡吸附力，防止乱跳起飞
+    [SerializeField] private float groundedVerticalVelocity = -2f;
+
+    [Header("状态")]
+    [SerializeField] private bool logMovementStateTransitions = true;
+    [SerializeField] private bool logJumpDiagnostics = true;
+    [SerializeField] private float unexpectedRiseLogThreshold = 0.003f;
 
     [Header("输入")]
     [SerializeField] private KeyCode runKey = KeyCode.LeftShift;
@@ -26,14 +31,29 @@ public class PlayerController : MonoBehaviour
     private Camera mainCamera;
 
     private float verticalVelocity;
-    private float defaultStepOffset;
     private Vector3 moveDirection;
+    private Vector3 frameStartPosition;
+    private Vector3 positionAfterControllerMove;
+    private float controllerMoveDeltaY;
+    private CollisionFlags lastCollisionFlags;
 
     private bool isAiming;
     private bool isDucking;
     private bool isJumping;
+    private bool jumpConsumed;
+    private bool jumpPressedThisFrame;
+    private bool jumpHeldThisFrame;
     private bool isRunning;
     private bool isDead;
+
+    private MovementState movementState = MovementState.Falling;
+
+    private enum MovementState
+    {
+        Grounded,
+        Jumping,
+        Falling
+    }
 
     private void Awake()
     {
@@ -41,7 +61,7 @@ public class PlayerController : MonoBehaviour
         playerAnimation = GetComponent<PlayerAnimation>();
         playerCombat = GetComponent<PlayerCombat>();
         health = GetComponent<Health>();
-        defaultStepOffset = controller.stepOffset;
+        controller.stepOffset = 0f;
     }
 
     private void Start()
@@ -66,18 +86,44 @@ public class PlayerController : MonoBehaviour
     {
         if (isDead) return;
 
+        frameStartPosition = transform.position;
+        jumpPressedThisFrame = Input.GetKeyDown(jumpKey);
+        jumpHeldThisFrame = Input.GetKey(jumpKey);
+        if (jumpPressedThisFrame) LogJumpDiagnostic("SPACE_DOWN", "Space key was detected this frame");
+
         CalculateMovement();
         HandleRotation();
-        CalculateGravityAndJump();
-        controller.stepOffset = controller.isGrounded && !isRunning ? defaultStepOffset : 0f;
+        CalculateGravityAndJump(jumpPressedThisFrame);
+        controller.stepOffset = 0f;
 
         float currentSpeed = isRunning ? runSpeed : walkSpeed;
-        Vector3 finalMovement = moveDirection * currentSpeed;
-        finalMovement.y = verticalVelocity;
-
-        controller.Move(finalMovement * Time.deltaTime);
+        MoveCharacter(moveDirection * currentSpeed);
 
         UpdateAnimation();
+    }
+
+    private void MoveCharacter(Vector3 horizontalMovement)
+    {
+        Vector3 positionBeforeMove = transform.position;
+        float requestedDeltaY = verticalVelocity * Time.deltaTime;
+        horizontalMovement.y = verticalVelocity;
+        CollisionFlags collisionFlags = controller.Move(horizontalMovement * Time.deltaTime);
+        positionAfterControllerMove = transform.position;
+        controllerMoveDeltaY = positionAfterControllerMove.y - positionBeforeMove.y;
+
+        CollisionFlags previousCollisionFlags = lastCollisionFlags;
+        lastCollisionFlags = collisionFlags;
+        if (collisionFlags != previousCollisionFlags)
+            LogJumpDiagnostic("COLLISION_FLAGS_CHANGED", $"previous={previousCollisionFlags}, current={collisionFlags}");
+
+        if (controllerMoveDeltaY > unexpectedRiseLogThreshold && !jumpPressedThisFrame && !isJumping)
+            LogJumpDiagnostic("UPWARD_WITHOUT_SPACE", $"requestedDeltaY={requestedDeltaY:F4}, actualDeltaY={controllerMoveDeltaY:F4}, horizontalSpeed={new Vector2(horizontalMovement.x, horizontalMovement.z).magnitude:F3}, flags={collisionFlags}");
+        else if (jumpPressedThisFrame)
+            LogJumpDiagnostic("MOVE_AFTER_SPACE", $"requestedDeltaY={requestedDeltaY:F4}, actualDeltaY={controllerMoveDeltaY:F4}, flags={collisionFlags}");
+        else if (isJumping && Time.frameCount % 10 == 0)
+            LogJumpDiagnostic("JUMP_FLIGHT_SAMPLE", $"requestedDeltaY={requestedDeltaY:F4}, actualDeltaY={controllerMoveDeltaY:F4}, flags={collisionFlags}");
+
+        UpdateMovementState(collisionFlags);
     }
 
     private void CalculateMovement()
@@ -138,27 +184,79 @@ public class PlayerController : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, currentRotSpeed * Time.deltaTime);
         }
     }
-    private void CalculateGravityAndJump()
+    private void LateUpdate()
     {
-        if (controller.isGrounded)
-        {
-            if (verticalVelocity < 0f)
-            {
-                // 【核心修复】：加大向下的力，遇到小坡时死死吸在地上，防止起飞
-                verticalVelocity = stickToGroundForce;
-                isJumping = false;
-            }
+        if (isDead || !logJumpDiagnostics) return;
 
-            // 【细节优化】：只有在没有换弹的时候才允许起跳，防止换弹动画穿模
-            if (Input.GetKeyDown(jumpKey) && !isDucking && !isAiming && !playerCombat.IsReloading)
-            {
-                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-                isJumping = true;
-                playerAnimation.PlayForce("Jump", 0);
-            }
+        float externalDeltaY = transform.position.y - positionAfterControllerMove.y;
+        if (Mathf.Abs(externalDeltaY) > unexpectedRiseLogThreshold)
+            LogJumpDiagnostic("Y_CHANGED_AFTER_CONTROLLER_MOVE", $"externalDeltaY={externalDeltaY:F4}, controllerDeltaY={controllerMoveDeltaY:F4}");
+
+        float frameDeltaY = transform.position.y - frameStartPosition.y;
+        if (isRunning && Time.frameCount % 30 == 0)
+            LogJumpDiagnostic("RUN_SAMPLE", $"frameDeltaY={frameDeltaY:F4}, controllerDeltaY={controllerMoveDeltaY:F4}, spaceDown={jumpPressedThisFrame}, spaceHeld={jumpHeldThisFrame}");
+    }
+
+    private void CalculateGravityAndJump(bool jumpPressed)
+    {
+        if (jumpPressed) TryStartJump();
+
+        if (movementState == MovementState.Grounded)
+            verticalVelocity = groundedVerticalVelocity;
+        else
+            verticalVelocity += gravity * Time.deltaTime;
+
+        if (movementState == MovementState.Jumping && verticalVelocity <= 0f) SetMovementState(MovementState.Falling, "Reached jump apex");
+    }
+
+    private void TryStartJump()
+    {
+        if (movementState != MovementState.Grounded || jumpConsumed)
+        {
+            LogJumpDiagnostic("JUMP_REJECTED", $"state={movementState}, consumed={jumpConsumed}");
+            return;
         }
 
-        verticalVelocity += gravity * Time.deltaTime;
+        jumpConsumed = true;
+        isJumping = true;
+        verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        LogJumpDiagnostic("JUMP_ACCEPTED", $"launchVelocity={verticalVelocity:F3}");
+        SetMovementState(MovementState.Jumping, "Jump key pressed");
+        LogJumpDiagnostic("JUMP_ANIMATION_REQUEST", "animation=Jump, layer=0");
+        playerAnimation.PlayForce("Jump", 0);
+    }
+
+    private void UpdateMovementState(CollisionFlags collisionFlags)
+    {
+        if ((collisionFlags & CollisionFlags.Above) != 0 && verticalVelocity > 0f)
+        {
+            verticalVelocity = 0f;
+            SetMovementState(MovementState.Falling, "Ceiling collision");
+        }
+
+        if ((collisionFlags & CollisionFlags.Below) != 0 && verticalVelocity <= 0f)
+        {
+            verticalVelocity = groundedVerticalVelocity;
+            jumpConsumed = false;
+            isJumping = false;
+            SetMovementState(MovementState.Grounded, "CollisionFlags.Below");
+            return;
+        }
+
+        if (movementState == MovementState.Grounded) SetMovementState(MovementState.Falling, "No lower collision");
+    }
+
+    private void SetMovementState(MovementState nextState, string reason)
+    {
+        if (movementState == nextState) return;
+        if (logMovementStateTransitions) LogJumpDiagnostic("STATE_CHANGE", $"{movementState} -> {nextState}, reason={reason}");
+        movementState = nextState;
+    }
+
+    private void LogJumpDiagnostic(string eventName, string details)
+    {
+        if (!logJumpDiagnostics) return;
+        Debug.Log($"[JumpDiag] event={eventName} frame={Time.frameCount} time={Time.time:F3} state={movementState} spaceDown={jumpPressedThisFrame} spaceHeld={jumpHeldThisFrame} consumed={jumpConsumed} isJumping={isJumping} vv={verticalVelocity:F3} pos={transform.position.ToString("F3")} flags={lastCollisionFlags} | {details}", this);
     }
 
     private void UpdateAnimation()
