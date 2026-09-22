@@ -1,0 +1,232 @@
+{
+  "fbx": "C:\\Users\\Test\\Documents\\Codex\\2026-09-20\\ni-y\\Unity_EliteEnemy\\character_unity_fixed.fbx",
+  "object_count": 23,
+  "mesh_count": 18,
+  "armatures": [
+    "Armature"
+  ],
+  "bones": [
+    "Chest",
+    "Foot_L",
+    "Foot_R",
+    "Forearm_L",
+    "Forearm_R",
+    "Hand_L",
+    "Hand_R",
+    "Head",
+    "LeftShield",
+    "Neck",
+    "Pelvis",
+    "RightShoulder",
+    "Root",
+    "Shin_L",
+    "Shin_R",
+    "Spine",
+    "Thigh_L",
+    "Thigh_R",
+    "UpperArm_L",
+    "UpperArm_R"
+  ],
+  "actions": {
+    "Armature|Armature|Attack": [
+      1.0,
+      29.0
+    ],
+    "Armature|Armature|GetHit": [
+      1.0,
+      13.0
+    ],
+    "Armature|Armature|Idle": [
+      1.0,
+      73.0
+    ]
+  },
+  "required_actions_found": {
+    "Idle": true,
+    "GetHit": true,
+    "Attack": true
+  },
+  "hand_meshes": [
+    "Hand_R",
+    "Hand_L",
+    "Forearm_R.001",
+    "Forearm_L.001"
+  ],
+  "attack_motion": {
+    "0": {
+      "Hand_R": [
+        -1.098387,
+        0.016661,
+        2.373264
+      ],
+      "Hand_L": [
+        1.061951,
+        -0.005169,
+        2.354901
+      ],
+      "Forearm_R": [
+        -1.063654,
+        0.003791,
+        2.813653
+      ],
+      "Forearm_L": [
+        1.030192,
+        -0.019876,
+        2.795752
+      ]
+    },
+    "6": {
+      "Hand_R": [
+        -1.116248,
+        0.050499,
+        2.3851
+      ],
+      "Hand_L": [
+        1.025827,
+        0.068639,
+        2.3376
+      ],
+      "Forearm_R": [
+        -1.075638,
+        0.029581,
+        2.82222
+      ],
+      "Forearm_L": [
+        0.997382,
+        0.012846,
+        2.772243
+      ]
+    },
+    "11": {
+      "Hand_R": [
+        -1.125607,
+        0.09815,
+        2.401346
+      ],
+      "Hand_L": [
+        0.991906,
+        0.130496,
+        2.334584
+      ],
+      "Forearm_R": [
+        -1.082307,
+        0.063105,
+        2.834425
+      ],
+      "Forearm_L": [
+        0.971414,
+        0.042266,
+        2.762437
+      ]
+    },
+    "12": {
+      "Hand_R": [
+        -1.125603,
+        0.100358,
+        2.401971
+      ],
+      "Hand_L": [
+        0.969847,
+        0.136324,
+        2.328914
+      ],
+      "Forearm_R": [
+        -1.082346,
+        0.064596,
+        2.834893
+      ],
+      "Forearm_L": [
+        0.955114,
+        0.045447,
+        2.755454
+      ]
+    },
+    "18": {
+      "Hand_R": [
+        -1.08214,
+        -0.019384,
+        2.362102
+      ],
+      "Hand_L": [
+        1.01395,
+        -0.044934,
+        2.332588
+      ],
+      "Forearm_R": [
+        -1.049427,
+        -0.025382,
+        2.802948
+      ],
+      "Forearm_L": [
+        0.990006,
+        -0.040967,
+        2.770856
+      ]
+    },
+    "28": {
+      "Hand_R": [
+        -1.098464,
+        0.016648,
+        2.373256
+      ],
+      "Hand_L": [
+        1.061924,
+        -0.005275,
+        2.354887
+      ],
+      "Forearm_R": [
+        -1.063683,
+        0.003801,
+        2.813634
+      ],
+      "Forearm_L": [
+        1.030168,
+        -0.019911,
+        2.795734
+      ]
+    }
+  },
+  "eye_mesh": "Eyes",
+  "eye_materials": [
+    {
+      "name": "EyeCatchlight",
+      "textures": [
+        "EyeCatchlight.png",
+        "EyeCatchlight.png"
+      ]
+    },
+    {
+      "name": "EyeRed",
+      "textures": [
+        "EyeRed.png"
+      ]
+    },
+    {
+      "name": "EyePupil",
+      "textures": [
+        "EyePupil.png"
+      ]
+    },
+    {
+      "name": "EyeWhite",
+      "textures": [
+        "EyeWhite.png"
+      ]
+    }
+  ],
+  "fire_point": {
+    "exists": true,
+    "parent": "RightShoulderCannon",
+    "world_location": [
+      -1.479948,
+      -0.757982,
+      4.295037
+    ],
+    "world_forward": [
+      3.8e-05,
+      -1.0,
+      1.6e-05
+    ]
+  },
+  "no_leaf_bones": true
+}

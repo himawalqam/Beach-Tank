@@ -26,6 +26,7 @@ public class PlayerController : MonoBehaviour
     private Camera mainCamera;
 
     private float verticalVelocity;
+    private float defaultStepOffset;
     private Vector3 moveDirection;
 
     private bool isAiming;
@@ -40,6 +41,7 @@ public class PlayerController : MonoBehaviour
         playerAnimation = GetComponent<PlayerAnimation>();
         playerCombat = GetComponent<PlayerCombat>();
         health = GetComponent<Health>();
+        defaultStepOffset = controller.stepOffset;
     }
 
     private void Start()
@@ -67,6 +69,7 @@ public class PlayerController : MonoBehaviour
         CalculateMovement();
         HandleRotation();
         CalculateGravityAndJump();
+        controller.stepOffset = controller.isGrounded && !isRunning ? defaultStepOffset : 0f;
 
         float currentSpeed = isRunning ? runSpeed : walkSpeed;
         Vector3 finalMovement = moveDirection * currentSpeed;

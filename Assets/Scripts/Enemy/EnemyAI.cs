@@ -4,18 +4,14 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent), typeof(Animator), typeof(Health))]
 public class EnemyAI : MonoBehaviour
 {
-    // 【新增】：将 Idle 升级为 Patrol (巡逻)
-    public enum AIState { Patrol, ChaseAndAttack, Hit, Dead }
+    public enum AIState { ChaseAndAttack, Hit, Dead }
 
     [Header("状态")]
-    [SerializeField] private AIState currentState = AIState.Patrol;
+    [SerializeField] private AIState currentState = AIState.ChaseAndAttack;
 
-    [Header("巡逻与范围参数")]
-    [SerializeField] private float alertRange = 15f;
+    [Header("追击与范围参数")]
     [SerializeField] private float attackRange = 10f;
     [SerializeField] private float maintainDistance = 6f;
-    [SerializeField] private float patrolRadius = 10f;    // 巡逻半径
-    [SerializeField] private float patrolWaitTime = 2f;   // 到达目标后的发呆时间
 
     [Header("射击参数")]
     [SerializeField] private Transform firePoint;
@@ -35,10 +31,8 @@ public class EnemyAI : MonoBehaviour
     private Health health;
     private Transform playerTarget;
 
-    private Vector3 startPosition; // 出生点，防止怪物全图乱跑
     private float nextFireTime;
     private float stunTimer;
-    private float patrolTimer;
 
     private void Awake()
     {
@@ -51,9 +45,6 @@ public class EnemyAI : MonoBehaviour
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null) playerTarget = player.transform;
-
-        startPosition = transform.position; // 记录初始位置作为巡逻中心
-        patrolTimer = patrolWaitTime;
 
         health.OnDeath += HandleDeath;
         health.OnTakeDamageEvent += HandleTakeDamage;
@@ -74,14 +65,11 @@ public class EnemyAI : MonoBehaviour
 
         switch (currentState)
         {
-            case AIState.Patrol:
-                UpdatePatrol(distanceToPlayer);
-                break;
             case AIState.ChaseAndAttack:
                 UpdateChaseAndAttack(distanceToPlayer);
                 break;
             case AIState.Hit:
-                UpdateHit(distanceToPlayer);
+                UpdateHit();
                 break;
         }
     }
@@ -153,52 +141,12 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    private void UpdatePatrol(float distance)
-    {
-        // 发现玩家，立刻打断巡逻
-        if (distance <= alertRange)
-        {
-            currentState = AIState.ChaseAndAttack;
-            return;
-        }
-
-        if (!agent.isOnNavMesh) return;
-
-        agent.isStopped = false; // 允许移动
-
-        // 如果到达了巡逻目标点
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
-        {
-            animator.Play("Idle");
-            patrolTimer -= Time.deltaTime;
-
-            // 发呆结束，寻找下一个巡逻点
-            if (patrolTimer <= 0f)
-            {
-                // 以出生点为圆心，随机找一个点，防止越跑越远
-                Vector3 randomPos = startPosition + Random.insideUnitSphere * patrolRadius;
-
-                // 确保这个随机点在 NavMesh 烘焙的网格上
-                if (NavMesh.SamplePosition(randomPos, out NavMeshHit hit, patrolRadius, NavMesh.AllAreas))
-                {
-                    agent.SetDestination(hit.position);
-                    patrolTimer = patrolWaitTime; // 重置发呆时间
-                }
-            }
-        }
-        else
-        {
-            // 正在前往巡逻点的路上
-            animator.Play("Swarm09_MoveBWD");
-        }
-    }
-
     private void UpdateChaseAndAttack(float distance)
     {
-        // 如果玩家跑太远，丢失仇恨，回到出生点附近巡逻
-        if (distance > alertRange * 1.5f)
+        if (playerTarget == null)
         {
-            currentState = AIState.Patrol;
+            if (agent.isOnNavMesh) agent.isStopped = true;
+            animator.Play("Idle");
             return;
         }
 
@@ -224,14 +172,14 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    private void UpdateHit(float distance)
+    private void UpdateHit()
     {
         stunTimer -= Time.deltaTime;
         nextFireTime = Time.time + fireRate * 0.5f;
 
         if (stunTimer <= 0f)
         {
-            currentState = distance <= alertRange ? AIState.ChaseAndAttack : AIState.Patrol;
+            currentState = AIState.ChaseAndAttack;
         }
     }
 
