@@ -17,6 +17,8 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private int maxAmmo = 30;
     [SerializeField] private float reloadTime = 2f;
     [SerializeField] private float firstShotDelay = 0.25f;
+    [SerializeField] private float aimDamageBonus = 3f;
+    [SerializeField, Range(0f, 1f)] private float aimRecoilMultiplier = 0.45f;
     public int CurrentAmmo => currentAmmo;
     public int MaxAmmo => maxAmmo;
     [Header("Burst (三连发) 参数")]
@@ -34,9 +36,9 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private KeyCode fireKey = KeyCode.Mouse0;
     [SerializeField] private KeyCode reloadKey = KeyCode.R;
     [SerializeField] private KeyCode switchModeKey = KeyCode.B;
-    [SerializeField] private KeyCode aimKey = KeyCode.Mouse1;
 
     private PlayerAnimation playerAnimation;
+    private PlayerController playerController;
     private Animator animator;
     private int currentAmmo;
     private float nextFireTime;
@@ -56,6 +58,7 @@ public class PlayerCombat : MonoBehaviour
     private void Awake()
     {
         playerAnimation = GetComponent<PlayerAnimation>();
+        playerController = GetComponent<PlayerController>();
         animator = GetComponent<Animator>();
         health = GetComponent<Health>();
         currentAmmo = maxAmmo;
@@ -103,7 +106,7 @@ public class PlayerCombat : MonoBehaviour
     {
         if (spineBone == null || Camera.main == null) return;
 
-        bool shouldBend = IsShooting || Input.GetKey(aimKey);
+        bool shouldBend = IsShooting || (playerController != null && playerController.IsAiming);
         spineBendWeight = Mathf.Lerp(spineBendWeight, shouldBend ? 1f : 0f, Time.deltaTime * 15f);
 
         if (spineBendWeight > 0.01f)
@@ -121,6 +124,25 @@ public class PlayerCombat : MonoBehaviour
             // 只要你把右大臂和左大臂拖进来，它们就会像长在脊椎上一样，跟着摄像机完美抬起！
             if (rightArmBone != null) rightArmBone.Rotate(transform.right, finalAngle, Space.World);
             if (leftArmBone != null) leftArmBone.Rotate(transform.right, finalAngle, Space.World);
+
+            AlignWeaponToAim(spineBendWeight);
+        }
+    }
+
+    private void AlignWeaponToAim(float weight)
+    {
+        if (firePoint == null || rightArmBone == null) return;
+
+        float correctionWeight = 1f - Mathf.Sqrt(1f - Mathf.Clamp01(weight));
+        for (int i = 0; i < 2; i++)
+        {
+            Vector3 aimDirection = GetAimTarget() - firePoint.position;
+            if (aimDirection.sqrMagnitude <= 0.001f) return;
+
+            Quaternion correction = Quaternion.FromToRotation(firePoint.forward, aimDirection.normalized);
+            correction = Quaternion.Slerp(Quaternion.identity, correction, correctionWeight);
+            rightArmBone.rotation = correction * rightArmBone.rotation;
+            if (leftArmBone != null) leftArmBone.rotation = correction * leftArmBone.rotation;
         }
     }
 
@@ -249,14 +271,18 @@ public class PlayerCombat : MonoBehaviour
             }
 
             currentAmmo--;
-            if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f, 0.25f, 0.05f);
+            bool isAiming = playerController != null && playerController.IsAiming;
+            float recoilMultiplier = isAiming ? aimRecoilMultiplier : 1f;
+            if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);
 
             if (bulletPrefab != null && firePoint != null)
             {
                 Vector3 aimTarget = GetAimTarget();
                 Vector3 aimDirection = (aimTarget - firePoint.position).normalized;
                 if (aimDirection.sqrMagnitude <= 0.001f) aimDirection = firePoint.forward;
-                ObjectPoolManager.Instance.Spawn(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
+                GameObject bulletObject = ObjectPoolManager.Instance.Spawn(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
+                Bullet bullet = bulletObject.GetComponent<Bullet>();
+                if (bullet != null) bullet.SetDamageBonus(isAiming ? aimDamageBonus : 0f);
             }
             if (i < shotsToFire - 1) yield return new WaitForSeconds(interval);
         }

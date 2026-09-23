@@ -12,6 +12,7 @@ public class Bullet : MonoBehaviour
 
     private Rigidbody rb;
     private TrailRenderer trail;
+    private float damageBonus;
 
     private void Awake()
     {
@@ -21,6 +22,7 @@ public class Bullet : MonoBehaviour
 
     private void OnEnable()
     {
+        damageBonus = 0f;
         if (trail != null) trail.Clear();
         rb.velocity = transform.forward * speed;
         Invoke(nameof(ReturnToPool), lifeTime);
@@ -36,6 +38,11 @@ public class Bullet : MonoBehaviour
         ObjectPoolManager.Instance.Despawn(gameObject);
     }
 
+    public void SetDamageBonus(float bonus)
+    {
+        damageBonus = bonus;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag(ignoreTag)) return;
@@ -43,8 +50,9 @@ public class Bullet : MonoBehaviour
         IDamageable damageable = other.GetComponent<IDamageable>();
         if (damageable != null)
         {
-            damageable.TakeDamage(damage);
-            Debug.Log($"<color=orange>命中目标: {other.name}，造成伤害: {damage}，剩余血量: {damageable.CurrentHealth}</color>");
+            float finalDamage = damage + damageBonus;
+            damageable.TakeDamage(finalDamage);
+            Debug.Log($"<color=orange>命中目标: {other.name}，造成伤害: {finalDamage}，剩余血量: {damageable.CurrentHealth}</color>");
 
             if (Time.timeScale > 0.1f)
             {

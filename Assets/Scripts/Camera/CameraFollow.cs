@@ -15,6 +15,15 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float targetHeight = 1.5f;
     [SerializeField] private float cameraHeight = 1.2f;
 
+    [Header("瞄准镜头")]
+    [SerializeField] private float aimDistance = 2.4f;
+    [SerializeField] private float aimSideOffset = 0.85f;
+    [SerializeField] private float aimTargetHeight = 1.5f;
+    [SerializeField] private float aimCameraHeight = 0.25f;
+    [SerializeField] private float aimMinPitch = -50f;
+    [SerializeField] private float aimMaxPitch = 55f;
+    [SerializeField] private float aimTransitionSpeed = 8f;
+
     [Header("鼠标控制")]
     [SerializeField] private float mouseSensitivity = 3f;
     [SerializeField] private float minPitch = -30f;
@@ -38,8 +47,13 @@ public class CameraFollow : MonoBehaviour
 
     private float yaw;
     private float pitch;
+    private float currentDistance;
+    private float currentSideOffset;
+    private float currentTargetHeight;
+    private float currentCameraHeight;
     private Vector3 positionVelocity;
     private Vector3 currentCameraPosition;
+    private PlayerController playerController;
 
     // --- 真实后坐力状态 ---
     private float recoilPitchVelocity; // 动态上跳速度
@@ -53,7 +67,12 @@ public class CameraFollow : MonoBehaviour
 
         yaw = target.eulerAngles.y;
         pitch = 15f;
+        currentDistance = distance;
+        currentSideOffset = sideOffset;
+        currentTargetHeight = targetHeight;
+        currentCameraHeight = cameraHeight;
         currentCameraPosition = transform.position;
+        playerController = target.GetComponent<PlayerController>();
 
         collisionLayers &= ~LayerMask.GetMask("Player");
 
@@ -104,21 +123,29 @@ public class CameraFollow : MonoBehaviour
         recoilPitchVelocity = Mathf.Lerp(recoilPitchVelocity, 0f, Time.deltaTime * recoilSnappiness);
         recoilYawVelocity = Mathf.Lerp(recoilYawVelocity, 0f, Time.deltaTime * recoilSnappiness);
 
-        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+        bool isAiming = playerController != null && playerController.IsAiming;
+        pitch = Mathf.Clamp(pitch, isAiming ? aimMinPitch : minPitch, isAiming ? aimMaxPitch : maxPitch);
     }
 
     private void FollowTarget()
     {
-        Vector3 targetPosition = target.position + Vector3.up * targetHeight;
+        bool isAiming = playerController != null && playerController.IsAiming;
+        float transitionT = 1f - Mathf.Exp(-aimTransitionSpeed * Time.deltaTime);
+        currentDistance = Mathf.Lerp(currentDistance, isAiming ? aimDistance : distance, transitionT);
+        currentSideOffset = Mathf.Lerp(currentSideOffset, isAiming ? aimSideOffset : sideOffset, transitionT);
+        currentTargetHeight = Mathf.Lerp(currentTargetHeight, isAiming ? aimTargetHeight : targetHeight, transitionT);
+        currentCameraHeight = Mathf.Lerp(currentCameraHeight, isAiming ? aimCameraHeight : cameraHeight, transitionT);
+
+        Vector3 targetPosition = target.position + Vector3.up * currentTargetHeight;
         Quaternion cameraRotation = Quaternion.Euler(pitch, yaw, 0f);
 
-        float safeDistance = Mathf.Clamp(distance, minDistance, maxDistance);
-        float safeSideOffset = Mathf.Clamp(sideOffset, -safeDistance + 0.01f, safeDistance - 0.01f);
+        float safeDistance = Mathf.Clamp(currentDistance, minDistance, maxDistance);
+        float safeSideOffset = Mathf.Clamp(currentSideOffset, -safeDistance + 0.01f, safeDistance - 0.01f);
         float backwardDistance = Mathf.Sqrt(safeDistance * safeDistance - safeSideOffset * safeSideOffset);
 
         Vector3 backwardOffset = cameraRotation * Vector3.back * backwardDistance;
         Vector3 shoulderOffset = cameraRotation * Vector3.right * safeSideOffset;
-        Vector3 heightOffset = Vector3.up * cameraHeight;
+        Vector3 heightOffset = Vector3.up * currentCameraHeight;
 
         Vector3 desiredCameraPosition = targetPosition + backwardOffset + shoulderOffset + heightOffset;
         desiredCameraPosition = CheckCameraCollision(targetPosition, desiredCameraPosition);

@@ -42020,18 +42020,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1926563955}
   m_PrefabAsset: {fileID: 0}
---- !u!134 &154547999
-PhysicMaterial:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  dynamicFriction: 0.6
-  staticFriction: 0.6
-  bounciness: 0
-  frictionCombine: 0
-  bounceCombine: 0
 --- !u!1001 &154598767
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92658,6 +92646,13 @@ MonoBehaviour:
   sideOffset: 1.5
   targetHeight: 1.5
   cameraHeight: 1.2
+  aimDistance: 2.4
+  aimSideOffset: 0.85
+  aimTargetHeight: 1.5
+  aimCameraHeight: 0.25
+  aimMinPitch: -50
+  aimMaxPitch: 55
+  aimTransitionSpeed: 8
   mouseSensitivity: 1
   minPitch: -30
   maxPitch: 30
@@ -316437,9 +316432,6 @@ MonoBehaviour:
   jumpHeight: 1.5
   gravity: -20
   groundedVerticalVelocity: -2
-  logMovementStateTransitions: 1
-  logJumpDiagnostics: 1
-  unexpectedRiseLogThreshold: 0.003
   runKey: 304
   jumpKey: 32
   duckKey: 306
@@ -316451,7 +316443,7 @@ CharacterController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1139621057}
-  m_Material: {fileID: 154547999}
+  m_Material: {fileID: 1735647628}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -316485,7 +316477,6 @@ MonoBehaviour:
   defaultTransitionDuration: 0.2
   quickTransitionDuration: 0.1
   layerFadeSpeed: 5
-  logAnimationTransitions: 1
 --- !u!114 &1139621063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316498,7 +316489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b74d9d44400b17c4c9696cf9e7f6da9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 300
+  maxHealth: 3000
 --- !u!114 &1139621064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316520,6 +316511,8 @@ MonoBehaviour:
   maxAmmo: 400
   reloadTime: 2
   firstShotDelay: 0.2
+  aimDamageBonus: 3
+  aimRecoilMultiplier: 0.45
   burstCount: 3
   burstInterval: 0.2
   spineBone: {fileID: 845441885}
@@ -316529,7 +316522,6 @@ MonoBehaviour:
   fireKey: 323
   reloadKey: 114
   switchModeKey: 98
-  aimKey: 324
 --- !u!4 &1139883459 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9041632340663739334, guid: 7a6a882ccff172a4ab88251cbec55e19,
@@ -486779,6 +486771,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 745f567864e47194cb8a1e02878681ec, type: 3}
+--- !u!134 &1735647628
+PhysicMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ' (Instance)'
+  dynamicFriction: 0.6
+  staticFriction: 0.6
+  bounciness: 0
+  frictionCombine: 0
+  bounceCombine: 0
 --- !u!4 &1736013406 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7555299939445916378, guid: 703f471ca1e66a54785303bd75b5a84e,
@@ -537260,13 +537264,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1921079281}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.28303847, y: -0.6479886, z: 0.27292803, w: 0.6523115}
+  m_LocalRotation: {x: 0.24596374, y: -0.64956236, z: 0.30929708, w: 0.6495429}
   m_LocalPosition: {x: -90.2, y: -91.8, z: 0.4}
   m_LocalScale: {x: 100, y: 100, z: 99.99998}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1266090135}
-  m_LocalEulerAnglesHint: {x: 46.3, y: -90, z: -0.8909912}
+  m_LocalEulerAnglesHint: {x: 46.166, y: -87.092, z: 6.822}
 --- !u!4 &1921782555 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6934187204398559036, guid: 60793e52dc35a8f41870bb700c54d09f,

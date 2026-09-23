@@ -8,12 +8,8 @@ public class PlayerAnimation : MonoBehaviour
     [SerializeField] private float quickTransitionDuration = 0.1f;
     [SerializeField] private float layerFadeSpeed = 5f; // 新增：图层权重的淡入淡出速度 (5f 代表大约 0.2 秒淡出)
 
-    [Header("诊断")]
-    [SerializeField] private bool logAnimationTransitions = true;
-
     private Animator animator;
     private string[] currentAnimations = new string[2] { "", "" };
-    private int lastBaseStateHash;
 
     // 记录每层目标权重的数组（Layer 0 永远是 1，Layer 1 默认是 0）
     private float[] targetLayerWeights = new float[2] { 1f, 0f };
@@ -33,19 +29,6 @@ public class PlayerAnimation : MonoBehaviour
         }
     }
 
-    private void LateUpdate()
-    {
-        if (!logAnimationTransitions) return;
-
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        if (stateInfo.fullPathHash == lastBaseStateHash) return;
-
-        lastBaseStateHash = stateInfo.fullPathHash;
-        AnimatorClipInfo[] clips = animator.GetCurrentAnimatorClipInfo(0);
-        string clipName = clips.Length > 0 && clips[0].clip != null ? clips[0].clip.name : "None";
-        Debug.Log($"[AnimDiag] event=ANIMATOR_STATE frame={Time.frameCount} requested={currentAnimations[0]} clip={clipName} stateHash={stateInfo.fullPathHash} inTransition={animator.IsInTransition(0)}", this);
-    }
-
     public void Play(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f)
     {
         // 如果要在上半身播放动画，立刻将目标权重设为 1
@@ -58,7 +41,6 @@ public class PlayerAnimation : MonoBehaviour
         currentAnimations[layer] = animationName;
 
         float duration = transitionDuration >= 0f ? transitionDuration : defaultTransitionDuration;
-        if (logAnimationTransitions) Debug.Log($"[AnimDiag] event=PLAY frame={Time.frameCount} animation={animationName} layer={layer} duration={duration:F3}", this);
         animator.CrossFadeInFixedTime(animationName, duration, layer, normalizedTime);
     }
 
@@ -68,7 +50,6 @@ public class PlayerAnimation : MonoBehaviour
 
         currentAnimations[layer] = animationName;
         float duration = transitionDuration >= 0f ? transitionDuration : quickTransitionDuration;
-        if (logAnimationTransitions) Debug.Log($"[AnimDiag] event=PLAY_FORCE frame={Time.frameCount} animation={animationName} layer={layer} duration={duration:F3}", this);
         animator.CrossFadeInFixedTime(animationName, duration, layer, normalizedTime);
     }
 
