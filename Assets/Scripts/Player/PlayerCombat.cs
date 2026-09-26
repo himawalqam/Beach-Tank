@@ -8,8 +8,11 @@ public class PlayerCombat : MonoBehaviour
 {
     [Header("武器设置")]
     [SerializeField] private Transform firePoint;
-    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField, Min(0f)] private float shotDamage = 20f;
+    [SerializeField, Min(1f)] private float shotRange = 1000f;
+    [SerializeField] private LayerMask hitMask = Physics.DefaultRaycastLayers;
     [SerializeField] private FireMode currentFireMode = FireMode.Auto;
+    [SerializeField] private ShotFeedback shotFeedback;
 
     [Header("射击参数")]
     [SerializeField] private float fireRateAuto = 0.1f;
@@ -22,6 +25,7 @@ public class PlayerCombat : MonoBehaviour
     public int CurrentAmmo => currentAmmo;
     public int MaxAmmo => maxAmmo;
     public FireMode CurrentFireMode => currentFireMode;
+    public float ReloadProgress => IsReloading ? Mathf.Clamp01((Time.time - reloadStartedAt) / Mathf.Max(0.01f, reloadTime)) : 0f;
     [Header("Burst (三连发) 参数")]
     [SerializeField] private int burstCount = 3;
     [SerializeField] private float burstInterval = 0.2f;
@@ -47,11 +51,14 @@ public class PlayerCombat : MonoBehaviour
     private CameraFollow cameraFollow;
     private Coroutine activeFireCoroutine;
 
-    private GameObject originalBulletPrefab;
+    private float originalShotDamage;
     private float originalFireRateAuto;
     private Coroutine buffCoroutine;
     private float spineBendWeight = 0f;
     private Health health;
+    private Camera aimCamera;
+    private readonly HitscanWeapon hitscan = new HitscanWeapon();
+    private float reloadStartedAt;
 
     public bool IsReloading { get; private set; }
     public bool IsShooting { get; private set; }
@@ -62,14 +69,16 @@ public class PlayerCombat : MonoBehaviour
         playerController = GetComponent<PlayerController>();
         animator = GetComponent<Animator>();
         health = GetComponent<Health>();
+        if (shotFeedback == null) shotFeedback = GetComponent<ShotFeedback>();
         currentAmmo = maxAmmo;
-        originalBulletPrefab = bulletPrefab;
+        originalShotDamage = shotDamage;
         originalFireRateAuto = fireRateAuto;
     }
 
     private void Start()
     {
-        if (Camera.main != null) cameraFollow = Camera.main.GetComponent<CameraFollow>();
+        aimCamera = Camera.main;
+        if (aimCamera != null) cameraFollow = aimCamera.GetComponent<CameraFollow>();
     }
 
     private void Update()
@@ -105,14 +114,15 @@ public class PlayerCombat : MonoBehaviour
 
     private void HandleSpineBending()
     {
-        if (spineBone == null || Camera.main == null) return;
+        if (aimCamera == null) aimCamera = Camera.main;
+        if (spineBone == null || aimCamera == null) return;
 
         bool shouldBend = IsShooting || (playerController != null && playerController.IsAiming);
         spineBendWeight = Mathf.Lerp(spineBendWeight, shouldBend ? 1f : 0f, Time.deltaTime * 15f);
 
         if (spineBendWeight > 0.01f)
         {
-            float pitchAngle = Camera.main.transform.eulerAngles.x;
+            float pitchAngle = aimCamera.transform.eulerAngles.x;
             if (pitchAngle > 180f) pitchAngle -= 360f;
 
             // 计算出最终需要旋转的实际角度
@@ -135,9 +145,10 @@ public class PlayerCombat : MonoBehaviour
         if (firePoint == null || rightArmBone == null) return;
 
         float correctionWeight = 1f - Mathf.Sqrt(1f - Mathf.Clamp01(weight));
+        Vector3 aimTarget = GetAimTarget();
         for (int i = 0; i < 2; i++)
         {
-            Vector3 aimDirection = GetAimTarget() - firePoint.position;
+            Vector3 aimDirection = aimTarget - firePoint.position;
             if (aimDirection.sqrMagnitude <= 0.001f) return;
 
             Quaternion correction = Quaternion.FromToRotation(firePoint.forward, aimDirection.normalized);
@@ -165,6 +176,7 @@ public class PlayerCombat : MonoBehaviour
     {
         InterruptShooting();
         IsReloading = true;
+        reloadStartedAt = Time.time;
         shootActionTimer = 0f;
         playerAnimation.PlayForce("Reload", 1);
         Invoke(nameof(FinishReload), reloadTime);
@@ -180,8 +192,7 @@ public class PlayerCombat : MonoBehaviour
     private void HandleShooting()
     {
         if (IsReloading) return;
-        Health playerHealth = GetComponent<Health>();
-        if (playerHealth != null && playerHealth.CurrentHealth <= 0) return;
+        if (health != null && health.CurrentHealth <= 0) return;
 
         bool fireDown = Input.GetKeyDown(fireKey);
         bool fireUp = Input.GetKeyUp(fireKey);
@@ -225,7 +236,7 @@ public class PlayerCombat : MonoBehaviour
                 interval = fireRateAuto;
                 break;
         }
-        activeFireCoroutine = StartCoroutine(SpawnBulletRoutine(spawnDelay, shotsToFire, interval));
+        activeFireCoroutine = StartCoroutine(FireHitscanRoutine(spawnDelay, shotsToFire, interval));
     }
 
     private void InterruptShooting()
@@ -249,21 +260,57 @@ public class PlayerCombat : MonoBehaviour
 
     private Vector3 GetAimTarget()
     {
-        if (Camera.main == null) return firePoint.position + firePoint.forward * 1000f;
-        Ray camRay = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        int layerMask = ~LayerMask.GetMask("Player");
-        if (Physics.Raycast(camRay, out RaycastHit hit, 1000f, layerMask, QueryTriggerInteraction.Ignore)) return hit.point;
-        return camRay.GetPoint(1000f);
+        if (aimCamera == null) aimCamera = Camera.main;
+        if (aimCamera == null)
+        {
+            Transform origin = firePoint != null ? firePoint : transform;
+            return origin.position + origin.forward * shotRange;
+        }
+        Ray camRay = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        if (hitscan.TryGetHit(camRay, shotRange, hitMask, transform, out RaycastHit hit)) return hit.point;
+        return camRay.GetPoint(shotRange);
     }
 
-    private IEnumerator SpawnBulletRoutine(float delay, int shotsToFire, float interval)
+    private void FireHitscan(bool isAiming)
+    {
+        if (firePoint == null) return;
+        Vector3 aimTarget = GetAimTarget();
+        Vector3 direction = aimTarget - firePoint.position;
+        if (direction.sqrMagnitude < 0.0001f) return;
+        // A close obstruction behind the muzzle must not turn a shot backwards.
+        if (aimCamera != null && Vector3.Dot(direction, aimCamera.transform.forward) <= 0f)
+        {
+            if (shotFeedback != null) shotFeedback.ShowShot(firePoint, firePoint.position, false, false);
+            return;
+        }
+
+        // Prevent a gun pushed through a wall from shooting from its far side.
+        Vector3 bodyOrigin = transform.position + Vector3.up;
+        Vector3 muzzleOffset = firePoint.position - bodyOrigin;
+        if (hitscan.TryGetHit(new Ray(bodyOrigin, muzzleOffset.normalized), muzzleOffset.magnitude,
+            hitMask, transform, out RaycastHit obstruction))
+        {
+            if (shotFeedback != null) shotFeedback.ShowShot(firePoint, obstruction.point, true, false, obstruction.normal);
+            return;
+        }
+
+        float range = Mathf.Min(shotRange, direction.magnitude + 0.02f);
+        bool hasHit = hitscan.TryGetHit(new Ray(firePoint.position, direction.normalized), range,
+            hitMask, transform, out RaycastHit hit);
+        bool damaged = hasHit && HitscanWeapon.ApplyDamage(hit, shotDamage + (isAiming ? aimDamageBonus : 0f));
+        Vector3 endPoint = hasHit ? hit.point : firePoint.position + direction.normalized * range;
+        if (shotFeedback != null) shotFeedback.ShowShot(firePoint, endPoint, hasHit, damaged, hasHit ? hit.normal : Vector3.zero);
+    }
+
+    private IEnumerator FireHitscanRoutine(float delay, int shotsToFire, float interval)
     {
         IsShooting = true;
         if (delay > 0f) yield return new WaitForSeconds(delay);
+        WaitForSeconds shotInterval = interval > 0f ? new WaitForSeconds(interval) : null;
 
         for (int i = 0; i < shotsToFire; i++)
         {
-            if (currentAmmo <= 0 || IsReloading) break;
+            if (currentAmmo <= 0 || IsReloading || (health != null && health.CurrentHealth <= 0f)) break;
 
             
             if (currentFireMode == FireMode.Auto && !Input.GetKey(fireKey))
@@ -276,16 +323,8 @@ public class PlayerCombat : MonoBehaviour
             float recoilMultiplier = isAiming ? aimRecoilMultiplier : 1f;
             if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);
 
-            if (bulletPrefab != null && firePoint != null)
-            {
-                Vector3 aimTarget = GetAimTarget();
-                Vector3 aimDirection = (aimTarget - firePoint.position).normalized;
-                if (aimDirection.sqrMagnitude <= 0.001f) aimDirection = firePoint.forward;
-                GameObject bulletObject = ObjectPoolManager.Instance.Spawn(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
-                Bullet bullet = bulletObject.GetComponent<Bullet>();
-                if (bullet != null) bullet.SetDamageBonus(isAiming ? aimDamageBonus : 0f);
-            }
-            if (i < shotsToFire - 1) yield return new WaitForSeconds(interval);
+            FireHitscan(isAiming);
+            if (i < shotsToFire - 1) yield return shotInterval;
         }
 
         if (currentFireMode == FireMode.Auto) InterruptShooting();
@@ -298,21 +337,13 @@ public class PlayerCombat : MonoBehaviour
     /// <summary>
     /// 吃到强化道具，或者看完激励视频广告后调用此方法
     /// </summary>
-    /// <param name="newBullet">高级子弹（比如散弹、爆炸弹）</param>
+    /// <param name="newDamage">强化后的射线伤害</param>
     /// <param name="newFireRate">新的射速</param>
     /// <param name="duration">持续时间，例如 30 秒</param>
-    public void ApplyWeaponBuff(GameObject newBullet, float newFireRate, float duration)
+    public void ApplyWeaponBuff(float newDamage, float newFireRate, float duration)
     {
-        // 记录原始数据（如果还没记的话）
-        if (originalBulletPrefab == null)
-        {
-            originalBulletPrefab = bulletPrefab;
-            originalFireRateAuto = fireRateAuto;
-        }
-
-        // 替换为变异火力
-        bulletPrefab = newBullet;
-        fireRateAuto = newFireRate;
+        shotDamage = Mathf.Max(0f, newDamage);
+        fireRateAuto = Mathf.Max(0.01f, newFireRate);
         currentFireMode = FireMode.Auto; // 强制切成全自动爽快模式
 
         // 重置倒计时
@@ -325,7 +356,21 @@ public class PlayerCombat : MonoBehaviour
         yield return new WaitForSeconds(duration);
 
         // 时间到，火力打回原形
-        bulletPrefab = originalBulletPrefab;
+        shotDamage = originalShotDamage;
+        fireRateAuto = originalFireRateAuto;
+        buffCoroutine = null;
+    }
+
+    private void OnDisable()
+    {
+        CancelInvoke(nameof(FinishReload));
+        StopAllCoroutines();
+        activeFireCoroutine = null;
+        buffCoroutine = null;
+        IsReloading = false;
+        IsShooting = false;
+        shootActionTimer = 0f;
+        shotDamage = originalShotDamage;
         fireRateAuto = originalFireRateAuto;
     }
 }

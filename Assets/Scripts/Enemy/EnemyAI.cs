@@ -1,207 +1,381 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent), typeof(Animator), typeof(Health))]
+[DefaultExecutionOrder(200)]
 public class EnemyAI : MonoBehaviour
 {
-    public enum AIState { ChaseAndAttack, Hit, Dead }
-
-    [Header("状态")]
-    [SerializeField] private AIState currentState = AIState.ChaseAndAttack;
-
-    [Header("追击与范围参数")]
+    // Keep the original serialized values 0 / 1 / 2.
+    public enum AIState { ChaseAndAttack = 0, Hit = 1, Dead = 2, Patrol, Search, Pursue, Engage, Reposition, Retreat }
+    [Header("状态（运行时）")]
+    [SerializeField] private AIState currentState = AIState.Patrol;
+    [SerializeField] private EnemyTactics.Role role;
+    [Header("感知 / 决策")]
+    [SerializeField, Min(1f)] private float detectionRange = 28f;
+    [SerializeField, Range(30f, 360f)] private float fieldOfView = 170f;
+    [SerializeField, Min(0f)] private float memoryDuration = 5f;
+    [SerializeField, Min(0.1f)] private float decisionInterval = 0.3f;
+    [SerializeField, Min(1f)] private float patrolRadius = 6f;
+    [Header("选位 / 分散")]
     [SerializeField] private float attackRange = 10f;
     [SerializeField] private float maintainDistance = 6f;
-
-    [Header("射击参数")]
+    [SerializeField, Min(0.5f)] private float separationRadius = 2.4f;
+    [SerializeField, Range(0f, 1f)] private float retreatHealthFraction = 0.25f;
+    [Header("射击：一次蓄力只释放一次射线")]
     [SerializeField] private Transform firePoint;
-    [SerializeField] private GameObject bulletPrefab;
-    [SerializeField] private float fireRate = 1.5f;
-
-    [Header("受击参数")]
+    [SerializeField, Min(0f)] private float shotDamage = 10f;
+    [SerializeField, Min(1f)] private float shotRange = 100f;
+    [SerializeField] private LayerMask hitMask = Physics.DefaultRaycastLayers;
+    [SerializeField, Min(0.1f)] private float fireRate = 2f;
+    [SerializeField, Min(0f)] private float attackWindup = 0.45f;
+    [SerializeField] private ShotFeedback shotFeedback;
     [SerializeField] private float hitStunDuration = 0.5f;
+    [Header("低空悬浮：每个实例有独立高度 / 速度 / 相位")]
+    [SerializeField, Min(0.2f)] private float flightHeight = 1.4f;
+    [SerializeField, Min(0f)] private float heightVariation = 0.4f;
+    [SerializeField] private float hoverBobAmplitude = 0.12f;
+    [SerializeField] private float hoverBobSpeed = 1.6f;
+    [Header("Controller 中真实的状态名")]
+    [SerializeField] private string idleAnimation = "Idle";
+    [SerializeField] private string moveAnimation = "Swarm09_MoveBWD";
+    [SerializeField] private string attackAnimation = "Swarm09_Attack";
+    [SerializeField] private string hitAnimation = "Swarm09_GetHit";
+    [SerializeField] private string deathAnimation = "Die";
 
-    [Header("飞行与悬浮")]
-    [SerializeField] private float flightHeight = 2.5f;      // 基础飞行高度（嫌低就改大）
-    [SerializeField] private float hoverBobAmplitude = 0.3f; // 上下浮动的幅度
-    [SerializeField] private float hoverBobSpeed = 3f;       // 浮动的速度
-
+    private static readonly List<EnemyAI> activeEnemies = new List<EnemyAI>();
+    private static int nextIdentity;
+    private static readonly System.Predicate<Collider> IgnoreAllyForVision = IsEnemyCollider;
+    private static bool IsEnemyCollider(Collider collider) => collider.GetComponentInParent<EnemyAI>() != null;
+    public static IReadOnlyList<EnemyAI> ActiveEnemies => activeEnemies;
+    public AIState State => currentState;
+    public EnemyTactics.Role TacticalRole => role;
+    private int identity;
     private NavMeshAgent agent;
     private Animator animator;
     private Health health;
     private Transform playerTarget;
+    private Collider playerCollider;
+    private Health playerHealth;
+    private PlayerWaterRefuge refuge;
+    private WaterRefugeZone waterZone;
+    private ArenaBoundary arena;
+    private EnemyHabitat habitat;
+    public EnemyHabitat HabitatSettings => habitat;
+    private readonly HitscanWeapon hitscan = new HitscanWeapon();
+    private readonly EnemyShotSchedule attackSchedule = new EnemyShotSchedule();
+    private NavMeshPath navigationPath;
+    private Vector3 home, lastSeenPoint;
+    private float lastSeenAt = float.NegativeInfinity;
+    private float nextThink, nextPatrol, stunUntil, personalHeight, bobPhase, preferredRange, cadence, baseSpeed;
+    private float waterHeightOffset;
+    private bool visible, hasHome;
+    private int idleHash, moveHash, attackHash, hitHash, deathHash, playedHash;
+    private bool CanNavigate => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
 
-    private float nextFireTime;
-    private float stunTimer;
-
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRegistry() { activeEnemies.Clear(); nextIdentity = 0; }
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        navigationPath = new NavMeshPath();
         animator = GetComponent<Animator>();
         health = GetComponent<Health>();
+        habitat = GetComponent<EnemyHabitat>();
+        if (shotFeedback == null) shotFeedback = GetComponent<ShotFeedback>();
+        baseSpeed = agent.speed;
+        idleHash = Animator.StringToHash(idleAnimation);
+        moveHash = Animator.StringToHash(moveAnimation);
+        attackHash = Animator.StringToHash(attackAnimation);
+        hitHash = Animator.StringToHash(hitAnimation);
+        deathHash = Animator.StringToHash(deathAnimation);
+        animator.applyRootMotion = false;
     }
-
-    private void Start()
+    private void OnEnable()
     {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null) playerTarget = player.transform;
-
+        identity = nextIdentity++;
+        if (!activeEnemies.Contains(this)) activeEnemies.Add(this);
         health.OnDeath += HandleDeath;
         health.OnTakeDamageEvent += HandleTakeDamage;
+        role = (EnemyTactics.Role)(identity % 3);
+        agent.speed = baseSpeed * Random.Range(0.85f, 1.15f) * (role == EnemyTactics.Role.Flanker ? 1.1f : 1f);
+        personalHeight = Mathf.Max(0.4f, flightHeight + Random.Range(-heightVariation, heightVariation));
+        if (habitat != null) personalHeight = Random.Range(habitat.FlightHeightRange.x, habitat.FlightHeightRange.y);
+        waterHeightOffset = 0f;
+        bobPhase = Random.Range(0f, Mathf.PI * 2f);
+        preferredRange = Mathf.Clamp(maintainDistance + Random.Range(-0.8f, 0.8f)
+            + (role == EnemyTactics.Role.Sentinel ? 1.3f : 0f), 3f, attackRange - 1f);
+        cadence = Random.Range(1f, 1.2f);
+        agent.baseOffset = personalHeight;
+        agent.avoidancePriority = 25 + identity * 7 % 50;
+        agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
+        agent.stoppingDistance = 0.6f;
+        agent.updateRotation = false;
+        currentState = AIState.Patrol;
+        hasHome = visible = false;
+        lastSeenAt = float.NegativeInfinity;
+        nextThink = Time.time + Random.Range(0f, decisionInterval);
+        nextPatrol = 0f;
+        playedHash = 0;
+        attackSchedule.Reset(Time.time + Random.Range(0.6f, 1.4f));
     }
-
-
-
+    private void Start()
+    {
+        if (playerTarget != null) return;
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null) ConfigureTarget(player.transform, player.GetComponent<PlayerWaterRefuge>());
+    }
+    public void ConfigureTarget(Transform target, PlayerWaterRefuge playerRefuge)
+    {
+        playerTarget = target;
+        playerCollider = target != null ? target.GetComponent<Collider>() : null;
+        playerHealth = target != null ? target.GetComponent<Health>() : null;
+        refuge = playerRefuge;
+        waterZone = refuge != null ? refuge.WaterZone : null;
+        arena = refuge != null ? refuge.Arena : null;
+    }
     private void Update()
     {
         if (currentState == AIState.Dead) return;
-
-        if (agent.isOnNavMesh)
+        if (CanNavigate)
         {
-            agent.baseOffset = flightHeight + Mathf.Sin(Time.time * hoverBobSpeed) * hoverBobAmplitude;
-        }
-
-        float distanceToPlayer = playerTarget != null ? Vector3.Distance(transform.position, playerTarget.position) : float.MaxValue;
-
-        switch (currentState)
-        {
-            case AIState.ChaseAndAttack:
-                UpdateChaseAndAttack(distanceToPlayer);
-                break;
-            case AIState.Hit:
-                UpdateHit();
-                break;
-        }
-    }
-
-
-
-    private void OnDestroy()
-    {
-        if (health != null)
-        {
-            health.OnDeath -= HandleDeath;
-            health.OnTakeDamageEvent -= HandleTakeDamage;
-        }
-    }
-
-    private void HandleTakeDamage(float damage)
-    {
-        if (currentState == AIState.Dead) return;
-
-        currentState = AIState.Hit;
-        stunTimer = hitStunDuration;
-
-        if (agent.isOnNavMesh) agent.isStopped = true;
-
-        animator.Play("Swarm09_GetHit", 0, 0f);
-    }
-
-    private void HandleDeath()
-    {
-        currentState = AIState.Dead;
-
-        if (agent.isOnNavMesh) agent.isStopped = true;
-        agent.enabled = false;
-
-        Collider col = GetComponent<Collider>();
-        if (col != null) col.enabled = false;
-
-        animator.Play("Die");
-
-        StartCoroutine(FallToGroundRoutine());
-
-        // （注意：如果以后完全改用对象池，这里的 Destroy 要换成 Despawn）
-        Destroy(gameObject, 3f);
-    }
-    private System.Collections.IEnumerator FallToGroundRoutine()
-    {
-        float fallSpeed = 0f;
-        float gravity = 25f; 
-
-        float targetY = transform.position.y - flightHeight; // 兜底高度
-
-        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, 50f))
-        {
-            targetY = hit.point.y + 0.2f;
-        }
-
-        while (transform.position.y > targetY)
-        {
-            fallSpeed += gravity * Time.deltaTime;
-            transform.position += Vector3.down * fallSpeed * Time.deltaTime;
-
-            if (transform.position.y <= targetY)
+            if (!hasHome)
             {
-                transform.position = new Vector3(transform.position.x, targetY, transform.position.z);
-                break;
+                NavMeshHit homeGround;
+                home = NavMesh.SamplePosition(agent.nextPosition, out homeGround, 4f, agent.areaMask)
+                    ? homeGround.position : agent.nextPosition;
+                hasHome = true;
             }
-
-            yield return null; // 等待下一帧
+            float height = personalHeight + waterHeightOffset + Mathf.Sin(Time.time * hoverBobSpeed + bobPhase) * hoverBobAmplitude;
+            agent.baseOffset = Mathf.Lerp(agent.baseOffset, height, Time.deltaTime * 3f);
+        }
+        if (refuge != null && refuge.IsHidden) { visible = false; CancelPendingShot(); }
+        if (currentState == AIState.Hit)
+        {
+            if (Time.time < stunUntil) return;
+            currentState = AIState.Search;
+            nextThink = 0f;
+        }
+        if (Time.time >= nextThink)
+        {
+            nextThink = Time.time + decisionInterval * Random.Range(0.85f, 1.25f);
+            Think();
+        }
+        if (visible && playerTarget != null) Face(playerTarget.position - transform.position);
+        else if (CanNavigate && agent.velocity.sqrMagnitude > 0.05f) Face(agent.velocity);
+        if (attackSchedule.IsPending)
+        {
+            Vector3 lockedAim;
+            if (attackSchedule.TryRelease(Time.time, out lockedAim))
+            {
+                if (CanSeePlayer(false)) FireAtLockedPoint(lockedAim);
+                else CancelPendingShot();
+            }
+        }
+        else if (visible && currentState == AIState.Engage && CanNavigate && !agent.pathPending)
+        {
+            Vector3 aim = playerCollider != null ? playerCollider.bounds.center : playerTarget.position + Vector3.up;
+            if (attackSchedule.TryBegin(Time.time, fireRate * cadence, attackWindup, aim))
+            {
+                Stop();
+                Play(attackHash);
+                if (shotFeedback != null) shotFeedback.BeginCharge(firePoint, aim, attackWindup);
+            }
         }
     }
-
-    private void UpdateChaseAndAttack(float distance)
+    private bool CanSeePlayer(bool useFieldOfView)
     {
-        if (playerTarget == null)
-        {
-            if (agent.isOnNavMesh) agent.isStopped = true;
-            animator.Play("Idle");
-            return;
-        }
+        if (playerTarget == null || firePoint == null || (playerHealth != null && playerHealth.IsDead)
+            || (refuge != null && refuge.IsHidden)) return false;
+        Vector3 aim = playerCollider != null ? playerCollider.bounds.center : playerTarget.position + Vector3.up;
+        Vector3 direction = aim - firePoint.position;
+        if (direction.sqrMagnitude > detectionRange * detectionRange) return false;
+        Vector3 planar = direction; planar.y = 0f;
+        if (useFieldOfView && Time.time - lastSeenAt > memoryDuration && planar.sqrMagnitude > 16f
+            && Vector3.Angle(transform.forward, planar) > fieldOfView * 0.5f) return false;
+        RaycastHit hit;
+        return hitscan.TryGetHit(new Ray(firePoint.position, direction.normalized), direction.magnitude + 0.1f,
+            hitMask, transform, out hit, IgnoreAllyForVision) && hit.collider.transform.IsChildOf(playerTarget);
+    }
 
-        if (agent.isOnNavMesh)
+    private bool AllyBlocksFire()
+    {
+        if (playerTarget == null || firePoint == null) return false;
+        Vector3 aim = playerCollider != null ? playerCollider.bounds.center : playerTarget.position + Vector3.up;
+        Vector3 delta = aim - firePoint.position;
+        RaycastHit hit;
+        return hitscan.TryGetHit(new Ray(firePoint.position, delta.normalized), delta.magnitude + 0.1f,
+            hitMask, transform, out hit) && IsEnemyCollider(hit.collider);
+    }
+    private void Think()
+    {
+        if (habitat != null && habitat.IsWater && waterZone != null && CanNavigate)
         {
-            if (distance > maintainDistance)
+            Vector3 surface;
+            NavMeshHit ground;
+            if (waterZone.TryGetSurfacePoint(transform.position, out surface)
+                && NavMesh.SamplePosition(agent.nextPosition, out ground, 12f, agent.areaMask))
+                waterHeightOffset = Mathf.Max(0f, surface.y - ground.position.y);
+        }
+        visible = CanSeePlayer(true);
+        if (!visible)
+        {
+            CancelPendingShot();
+            if (Time.time - lastSeenAt <= memoryDuration)
             {
-                agent.isStopped = false;
-                agent.SetDestination(playerTarget.position);
-                animator.Play("Swarm09_MoveBWD");
+                currentState = AIState.Search;
+                // Last known position still respects the enemy's own habitat.
+                Navigate(EnemyTactics.Slot(lastSeenPoint, identity, preferredRange, 0f));
             }
             else
             {
-                agent.isStopped = true;
-                animator.Play("Idle");
+                currentState = AIState.Patrol;
+                if (Time.time >= nextPatrol || (CanNavigate && !agent.pathPending && agent.remainingDistance < 1f))
+                {
+                    nextPatrol = Time.time + Random.Range(3f, 6f);
+                    Navigate(EnemyTactics.Slot(home, identity, Random.Range(2f, patrolRadius), Random.Range(-180f, 180f)));
+                }
             }
+            UpdateMovementAnimation();
+            return;
         }
-
-        if (distance <= attackRange)
+        lastSeenPoint = playerTarget.position;
+        lastSeenAt = Time.time;
+        Vector3 delta = playerTarget.position - transform.position; delta.y = 0f;
+        float distance = delta.magnitude;
+        float radius = preferredRange;
+        float angle = 0f;
+        bool retreat = health.CurrentHealth < health.MaxHealth * retreatHealthFraction;
+        bool allyBlocking = distance <= attackRange && AllyBlocksFire();
+        if (retreat) radius = attackRange + 3f;
+        else if (role == EnemyTactics.Role.Flanker) angle = Mathf.Sin(Time.time * 0.22f + bobPhase) * 55f;
+        else if (role == EnemyTactics.Role.Skirmisher) angle = Mathf.Sin(Time.time * 0.5f + bobPhase) * 20f;
+        if (allyBlocking) angle += identity % 2 == 0 ? 45f : -45f;
+        Vector3 separation = GetSeparation();
+        Vector3 goal = EnemyTactics.Slot(lastSeenPoint, identity, radius, angle) + separation;
+        currentState = retreat ? AIState.Retreat : distance > attackRange ? AIState.Pursue
+            : allyBlocking || separation.sqrMagnitude > 0.5f || distance < 3f ? AIState.Reposition : AIState.Engage;
+        if (currentState != AIState.Engage) CancelPendingShot();
+        if (!attackSchedule.IsPending)
         {
-            FaceTarget();
-            if (Time.time >= nextFireTime) Shoot();
+            Vector3 toGoal = transform.position - goal; toGoal.y = 0f;
+            if (currentState == AIState.Engage && (role == EnemyTactics.Role.Sentinel || toGoal.sqrMagnitude < 2f)) Stop();
+            else Navigate(goal);
+            UpdateMovementAnimation();
         }
     }
-
-    private void UpdateHit()
+    private Vector3 GetSeparation()
     {
-        stunTimer -= Time.deltaTime;
-        nextFireTime = Time.time + fireRate * 0.5f;
-
-        if (stunTimer <= 0f)
+        Vector3 offset = Vector3.zero;
+        for (int i = 0; i < activeEnemies.Count; i++)
         {
-            currentState = AIState.ChaseAndAttack;
+            EnemyAI other = activeEnemies[i];
+            if (other == null || other == this || other.currentState == AIState.Dead) continue;
+            offset += EnemyTactics.Separation(transform.position, other.transform.position, identity, other.identity, separationRadius);
         }
+        return Vector3.ClampMagnitude(offset * 2.2f, 3f);
     }
-
-    private void FaceTarget()
+    private bool Navigate(Vector3 desired)
     {
-        Vector3 direction = (playerTarget.position - transform.position).normalized;
-        direction.y = 0;
+        if (!CanNavigate) return false;
+        if (arena != null) desired = arena.Clamp(desired, 2f);
+        NavMeshHit hit;
+        for (int i = 0; i < 5; i++)
+        {
+            Vector3 candidate = i == 0 ? desired : EnemyTactics.Slot(desired, identity + i, 1f + i * 0.7f, 0f);
+            if (arena != null) candidate = arena.Clamp(candidate, 2f);
+            if (habitat != null)
+            {
+                Vector3 projected;
+                if (!habitat.TryProject(candidate, waterZone, arena, agent.areaMask, out projected)) continue;
+                candidate = projected;
+            }
+            if (!NavMesh.SamplePosition(candidate, out hit, 3f, agent.areaMask)) continue;
+            if (arena != null && !arena.Contains(hit.position, 1.5f)) continue;
+            if (habitat != null ? !habitat.Allows(hit.position, waterZone, arena)
+                : waterZone != null && waterZone.ContainsFeet(hit.position)) continue;
+            if (!agent.CalculatePath(hit.position, navigationPath) || navigationPath.status != NavMeshPathStatus.PathComplete) continue;
+            if (habitat != null && !habitat.AllowsPath(navigationPath, waterZone, arena)) continue;
+            agent.isStopped = false;
+            return agent.SetPath(navigationPath);
+        }
+        Stop();
+        return false;
+    }
+    private void Stop() { if (CanNavigate) agent.isStopped = true; }
+    private void UpdateMovementAnimation() { Play(CanNavigate && !agent.isStopped && agent.velocity.sqrMagnitude > 0.02f ? moveHash : idleHash); }
+    private void Play(int hash)
+    {
+        if (!animator.HasState(0, hash)) return;
+        bool currentMatches = animator.GetCurrentAnimatorStateInfo(0).shortNameHash == hash;
+        bool nextMatches = animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).shortNameHash == hash;
+        if (playedHash == hash && (currentMatches || nextMatches)) return;
+        playedHash = hash;
+        animator.CrossFadeInFixedTime(hash, 0.12f, 0);
+    }
+    private void Face(Vector3 direction)
+    {
+        direction.y = 0f;
         if (direction.sqrMagnitude > 0.01f)
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * 6f);
+    }
+    private void HandleTakeDamage(float amount)
+    {
+        if (health.IsDead || currentState == AIState.Dead) return;
+        currentState = AIState.Hit;
+        stunUntil = Time.time + hitStunDuration;
+        CancelPendingShot();
+        attackSchedule.DelayUntil(stunUntil + fireRate * 0.5f);
+        Stop();
+        Play(hitHash);
+    }
+    private void HandleDeath()
+    {
+        currentState = AIState.Dead;
+        CancelPendingShot();
+        Stop();
+        agent.enabled = false;
+        foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
+        Play(deathHash);
+        StartCoroutine(FallToGroundRoutine());
+        Destroy(gameObject, 3f);
+    }
+    private IEnumerator FallToGroundRoutine()
+    {
+        float speed = 0f;
+        float ground = transform.position.y - personalHeight;
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, Vector3.down, out hit, 50f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            ground = hit.point.y + 0.2f;
+        while (transform.position.y > ground)
         {
-            Quaternion lookRotation = Quaternion.LookRotation(direction);
-            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 10f);
+            speed += 25f * Time.deltaTime;
+            Vector3 position = transform.position;
+            position.y = Mathf.Max(ground, position.y - speed * Time.deltaTime);
+            transform.position = position;
+            yield return null;
         }
     }
-
-    private void Shoot()
+    private void FireAtLockedPoint(Vector3 aimPoint)
     {
-        nextFireTime = Time.time + fireRate;
-        if (bulletPrefab != null && firePoint != null)
-        {
-            Vector3 targetPos = playerTarget.position + Vector3.up * 1.0f;
-            Vector3 aimDirection = (targetPos - firePoint.position).normalized;
-            ObjectPoolManager.Instance.Spawn(bulletPrefab, firePoint.position, Quaternion.LookRotation(aimDirection));
-        }
+        if (firePoint == null || playerTarget == null || (refuge != null && refuge.IsHidden)) return;
+        Vector3 direction = (aimPoint - firePoint.position).normalized;
+        RaycastHit hit;
+        bool hasHit = hitscan.TryGetHit(new Ray(firePoint.position, direction), shotRange, hitMask, transform, out hit);
+        bool damaged = hasHit && HitscanWeapon.ApplyDamage(hit, shotDamage, playerTarget);
+        if (shotFeedback != null) shotFeedback.ShowShot(firePoint,
+            hasHit ? hit.point : firePoint.position + direction * shotRange, hasHit, damaged, hasHit ? hit.normal : Vector3.zero);
+    }
+    private void CancelPendingShot()
+    {
+        attackSchedule.CancelPending();
+        if (shotFeedback != null) shotFeedback.CancelCharge();
+    }
+    private void OnDisable()
+    {
+        activeEnemies.Remove(this);
+        if (health != null) { health.OnDeath -= HandleDeath; health.OnTakeDamageEvent -= HandleTakeDamage; }
+        CancelPendingShot();
     }
 }

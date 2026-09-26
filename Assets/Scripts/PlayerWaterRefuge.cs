@@ -1,0 +1,74 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Health), typeof(CharacterController))]
+[DefaultExecutionOrder(100)]
+public sealed class PlayerWaterRefuge : MonoBehaviour
+{
+    [SerializeField] private WaterRefugeZone waterZone;
+    [SerializeField] private ArenaBoundary arena;
+    [SerializeField] private RegenerationFeedback feedback;
+    [SerializeField, Range(0.001f, 0.03f)] private float healFractionPerSecond = 0.005f;
+    [SerializeField, Min(0f)] private float entryDelay = 2f;
+    [SerializeField, Min(0f)] private float damageDelay = 4f;
+    private Health health;
+    private CharacterController controller;
+    private float recoveryReadyAt;
+    private float lastDamageAt = float.NegativeInfinity;
+    public bool IsHidden { get; private set; }
+    public bool IsHealing { get; private set; }
+    public WaterRefugeZone WaterZone => waterZone;
+    public ArenaBoundary Arena => arena;
+
+    private void Awake()
+    {
+        health = GetComponent<Health>();
+        controller = GetComponent<CharacterController>();
+        if (feedback == null) feedback = GetComponent<RegenerationFeedback>();
+        // The mesh is only a height probe, never a walking surface for the player.
+        if (waterZone != null && waterZone.SurfaceProbe != null)
+            Physics.IgnoreCollision(controller, waterZone.SurfaceProbe, true);
+    }
+
+    private void OnEnable()
+    {
+        if (health == null) health = GetComponent<Health>();
+        health.OnTakeDamageEvent += OnDamaged;
+    }
+
+    private void OnDamaged(float amount)
+    {
+        lastDamageAt = Time.time;
+        recoveryReadyAt = Mathf.Max(recoveryReadyAt, lastDamageAt + damageDelay);
+    }
+
+    private void Update()
+    {
+        Vector3 feet = new Vector3(transform.position.x, controller.bounds.min.y, transform.position.z);
+        TickRecovery(feet, Time.time, Time.deltaTime);
+        if (feedback != null)
+        {
+            Vector3 effectPosition = feet, surface;
+            // Keep the subtle ring visible above opaque water, not buried on the seabed.
+            if (IsHealing && waterZone.TryGetSurfacePoint(feet, out surface))
+                effectPosition.y = Mathf.Max(feet.y, surface.y + 0.03f);
+            feedback.SetHealing(IsHealing, effectPosition);
+        }
+    }
+
+    // Explicit time inputs also permit deterministic Edit Mode validation.
+    public void TickRecovery(Vector3 feet, float now, float deltaTime)
+    {
+        bool inside = !health.IsDead && waterZone != null && waterZone.ContainsFeet(feet, IsHidden);
+        if (inside && !IsHidden) recoveryReadyAt = Mathf.Max(now + entryDelay, lastDamageAt + damageDelay);
+        IsHidden = inside;
+        IsHealing = inside && now >= recoveryReadyAt && deltaTime > 0f
+            && health.Heal(health.MaxHealth * healFractionPerSecond * deltaTime) > 0f;
+    }
+
+    private void OnDisable()
+    {
+        if (health != null) health.OnTakeDamageEvent -= OnDamaged;
+        IsHidden = IsHealing = false;
+        if (feedback != null) feedback.SetHealing(false, transform.position);
+    }
+}

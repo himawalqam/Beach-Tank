@@ -1,0 +1,98 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+/// <summary>Prefab configuration, not object names/tags. Navigation remains on the existing baked mesh.</summary>
+[DisallowMultipleComponent]
+public sealed class EnemyHabitat : MonoBehaviour
+{
+    public enum Region { Land, Water }
+    [SerializeField] private Region region = Region.Land;
+    [SerializeField, Min(0f)] private float spawnWeight = 1f;
+    [SerializeField, Min(1)] private int populationLimit = 8;
+    [SerializeField] private Vector2 spawnDistance = new Vector2(15f, 25f);
+    [SerializeField] private Vector2 flightHeightRange = new Vector2(0.8f, 2.4f);
+    private static WaterRefugeZone cachedZone;
+    private static Vector3[] waterPoints, landPoints;
+    private Vector3[] corners = new Vector3[32];
+    public Region Habitat => region;
+    public bool IsWater => region == Region.Water;
+    public float SpawnWeight => spawnWeight;
+    public int PopulationLimit => populationLimit;
+    public Vector2 SpawnDistance => spawnDistance;
+    public Vector2 FlightHeightRange => flightHeightRange;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCache() { cachedZone = null; waterPoints = landPoints = null; }
+
+    public static void Prime(WaterRefugeZone zone)
+    {
+        if (waterPoints != null && cachedZone == zone) return;
+        var wet = new List<Vector3>();
+        var dry = new List<Vector3>();
+        foreach (Vector3 point in NavMesh.CalculateTriangulation().vertices)
+        {
+            if (zone != null && zone.ContainsFeet(point + Vector3.up * 0.08f)) wet.Add(point);
+            else dry.Add(point);
+        }
+        cachedZone = zone;
+        waterPoints = wet.ToArray(); landPoints = dry.ToArray();
+    }
+
+    public bool Allows(Vector3 ground, WaterRefugeZone zone, ArenaBoundary arena = null)
+    {
+        if (arena != null && !arena.Contains(ground, 1.5f)) return false;
+        bool wet = zone != null && zone.ContainsFeet(ground + Vector3.up * 0.08f);
+        return IsWater ? wet : !wet;
+    }
+
+    public bool TryProject(Vector3 desired, WaterRefugeZone zone, ArenaBoundary arena,
+        int areaMask, out Vector3 ground, float maxDistance = 18f)
+    {
+        ground = desired;
+        if (arena != null) desired = arena.Clamp(desired, 2f);
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(desired, out hit, 4f, areaMask) && Allows(hit.position, zone, arena))
+        { ground = hit.position; return true; }
+        Prime(zone);
+        var points = IsWater ? waterPoints : landPoints;
+        float best = maxDistance * maxDistance;
+        bool found = false;
+        foreach (Vector3 point in points)
+        {
+            if (arena != null && !arena.Contains(point, 2f)) continue;
+            Vector3 delta = point - desired; delta.y = 0f;
+            if (delta.sqrMagnitude >= best) continue;
+            best = delta.sqrMagnitude; ground = point; found = true;
+        }
+        return found;
+    }
+
+    public bool AllowsPath(NavMeshPath path, WaterRefugeZone zone, ArenaBoundary arena)
+    {
+        int count = path.GetCornersNonAlloc(corners);
+        while (count == corners.Length && corners.Length < 128)
+        {
+            System.Array.Resize(ref corners, corners.Length * 2);
+            count = path.GetCornersNonAlloc(corners);
+        }
+        if (count == 0 || count == corners.Length) return false;
+        for (int i = 0; i < count; i++)
+        {
+            if (!Allows(corners[i], zone, arena)) return false;
+            if (i == 0) continue;
+            int steps = Mathf.CeilToInt(Vector3.Distance(corners[i - 1], corners[i]) / 1.25f);
+            for (int j = 1; j < steps; j++)
+                if (!Allows(Vector3.Lerp(corners[i - 1], corners[i], j / (float)steps), zone, arena)) return false;
+        }
+        return true;
+    }
+
+    private void OnValidate()
+    {
+        spawnDistance.x = Mathf.Max(2f, spawnDistance.x);
+        spawnDistance.y = Mathf.Max(spawnDistance.x, spawnDistance.y);
+        flightHeightRange.x = Mathf.Max(0.4f, flightHeightRange.x);
+        flightHeightRange.y = Mathf.Max(flightHeightRange.x, flightHeightRange.y);
+    }
+}

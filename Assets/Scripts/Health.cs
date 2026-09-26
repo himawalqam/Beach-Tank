@@ -18,6 +18,17 @@ public class Health : MonoBehaviour, IDamageable
 
     // 实现接口：向外公开当前血量（只读）
     public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
+    public bool IsDead => isDead;
+
+    public float Heal(float amount)
+    {
+        if (isDead || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return 0f;
+        float before = currentHealth;
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+        if (currentHealth > before) OnHealthChanged?.Invoke(currentHealth / maxHealth);
+        return currentHealth - before;
+    }
 
     public event Action OnDeath;
     public event Action<float> OnHealthChanged;
@@ -30,7 +41,7 @@ public class Health : MonoBehaviour, IDamageable
 
     public void TakeDamage(float amount)
     {
-        if (isDead) return;
+        if (isDead || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
 
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);

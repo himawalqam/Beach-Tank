@@ -9,6 +9,9 @@ public class PlayerAnimation : MonoBehaviour
     [SerializeField] private float layerFadeSpeed = 5f; // 新增：图层权重的淡入淡出速度 (5f 代表大约 0.2 秒淡出)
 
     private Animator animator;
+    private bool hasDirectionalWalk;
+    private static readonly int MoveX = Animator.StringToHash("MoveX");
+    private static readonly int MoveZ = Animator.StringToHash("MoveZ");
     private string[] currentAnimations = new string[2] { "", "" };
 
     // 记录每层目标权重的数组（Layer 0 永远是 1，Layer 1 默认是 0）
@@ -17,6 +20,20 @@ public class PlayerAnimation : MonoBehaviour
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        hasDirectionalWalk = animator.HasState(0, Animator.StringToHash("DirectionalWalk"));
+    }
+
+    public void PlayLocomotion(Vector2 direction)
+    {
+        if (hasDirectionalWalk)
+        {
+            animator.SetFloat(MoveX, direction.x, 0.08f, Time.deltaTime);
+            animator.SetFloat(MoveZ, direction.y, 0.08f, Time.deltaTime);
+            Play("DirectionalWalk", 0);
+        }
+        else if (Mathf.Abs(direction.y) >= Mathf.Abs(direction.x))
+            Play(direction.y >= 0f ? "WalkFront_Shoot_AR" : "WalkBack_Shoot_AR", 0);
+        else Play(direction.x >= 0f ? "WalkRight_Shoot_AR" : "WalkLeft_Shoot_AR", 0);
     }
 
     private void Update()

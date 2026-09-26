@@ -7,6 +7,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float walkSpeed = 2f;
     [SerializeField] private float runSpeed = 5f;
     [SerializeField] private float rotationSpeed = 15f;
+    [SerializeField, Min(1f)] private float acceleration = 16f;
+    [SerializeField, Min(1f)] private float deceleration = 22f;
+    [SerializeField, Range(0f, 1f)] private float airControl = 0.35f;
+    [SerializeField, Min(0f)] private float groundProbeDistance = 0.22f;
+    [SerializeField, Min(0f)] private float groundedStepOffset = 0.18f;
 
     [Header("跳跃")]
     [SerializeField] private float jumpHeight = 1.2f;
@@ -24,6 +29,11 @@ public class PlayerController : MonoBehaviour
     private PlayerCombat playerCombat;
     private Health health;
     private Camera mainCamera;
+    private CameraFollow cameraFollow;
+    private Vector3 planarVelocity;
+    private Vector3 groundNormal = Vector3.up;
+    private float yawVelocity;
+    private readonly RaycastHit[] groundHits = new RaycastHit[16];
 
     private float verticalVelocity;
     private Vector3 moveDirection;
@@ -52,11 +62,14 @@ public class PlayerController : MonoBehaviour
         playerCombat = GetComponent<PlayerCombat>();
         health = GetComponent<Health>();
         controller.stepOffset = 0f;
+        controller.minMoveDistance = 0f;
+        GetComponent<Animator>().applyRootMotion = false;
     }
 
     private void Start()
     {
         mainCamera = Camera.main;
+        if (mainCamera != null) cameraFollow = mainCamera.GetComponent<CameraFollow>();
         health.OnDeath += HandleDeath;
     }
 
@@ -78,18 +91,24 @@ public class PlayerController : MonoBehaviour
 
         CalculateMovement();
         HandleRotation();
+        ProbeGround();
         CalculateGravityAndJump(Input.GetKeyDown(jumpKey));
-        controller.stepOffset = 0f;
+        controller.stepOffset = movementState == MovementState.Grounded ? groundedStepOffset : 0f;
 
         float currentSpeed = isRunning ? runSpeed : walkSpeed;
-        MoveCharacter(moveDirection * currentSpeed);
+        float response = moveDirection.sqrMagnitude > 0.001f ? acceleration : deceleration;
+        if (movementState != MovementState.Grounded) response *= airControl;
+        planarVelocity = PlayerMovementMath.Accelerate(planarVelocity, moveDirection * currentSpeed, response, Time.deltaTime);
+        Vector3 displacementVelocity = movementState == MovementState.Grounded
+            ? PlayerMovementMath.AlongGround(planarVelocity, groundNormal) : planarVelocity;
+        MoveCharacter(displacementVelocity);
 
         UpdateAnimation();
     }
 
     private void MoveCharacter(Vector3 horizontalMovement)
     {
-        horizontalMovement.y = verticalVelocity;
+        horizontalMovement.y += verticalVelocity;
         CollisionFlags collisionFlags = controller.Move(horizontalMovement * Time.deltaTime);
         UpdateMovementState(collisionFlags);
     }
@@ -111,19 +130,11 @@ public class PlayerController : MonoBehaviour
 
         if (mainCamera != null)
         {
-            Vector3 camForward = mainCamera.transform.forward;
-            camForward.y = 0;
-            camForward.Normalize();
-
-            Vector3 camRight = mainCamera.transform.right;
-            camRight.y = 0;
-            camRight.Normalize();
-
-            Vector3 inputDirection = camForward * vertical + camRight * horizontal;
-            if (inputDirection.sqrMagnitude > 1f) inputDirection.Normalize();
-
-            moveDirection = inputDirection;
+            Quaternion basis = cameraFollow != null ? cameraFollow.PlanarRotation
+                : Quaternion.Euler(0f, mainCamera.transform.eulerAngles.y, 0f);
+            moveDirection = PlayerMovementMath.CameraRelative(new Vector2(horizontal, vertical), basis);
         }
+        else moveDirection = PlayerMovementMath.CameraRelative(new Vector2(horizontal, vertical), transform.rotation);
 
         bool isShooting = playerCombat != null && playerCombat.IsShooting;
         isRunning = Input.GetKey(runKey) && moveDirection.sqrMagnitude > 0.01f && !isDucking && !isAiming && !isShooting;
@@ -142,15 +153,43 @@ public class PlayerController : MonoBehaviour
         // 【PUBG核心逻辑 1】：瞄准或开火时，身体必须强行对齐摄像机的正前方
         bool shouldFaceCamera = isAiming || (playerCombat != null && playerCombat.IsShooting);
 
-        Vector3 lookDirection = shouldFaceCamera ? mainCamera.transform.forward : moveDirection;
+        Vector3 lookDirection = shouldFaceCamera
+            ? (cameraFollow != null ? cameraFollow.PlanarRotation * Vector3.forward : mainCamera.transform.forward) : moveDirection;
         lookDirection.y = 0;
 
         if (lookDirection.sqrMagnitude > 0.01f)
         {
-            Quaternion targetRot = Quaternion.LookRotation(lookDirection);
-            // 开火时，转身速度翻倍，保证准星跟手
-            float currentRotSpeed = shouldFaceCamera ? rotationSpeed * 3f : rotationSpeed;
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, currentRotSpeed * Time.deltaTime);
+            float targetYaw = Mathf.Atan2(lookDirection.x, lookDirection.z) * Mathf.Rad2Deg;
+            float turnTime = 1f / Mathf.Max(1f, rotationSpeed * (shouldFaceCamera ? 2f : 1f));
+            float yaw = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetYaw, ref yawVelocity,
+                turnTime, Mathf.Infinity, Time.deltaTime);
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+        }
+    }
+
+    private void ProbeGround()
+    {
+        groundNormal = Vector3.up;
+        if (verticalVelocity > 0f) return;
+        Bounds bounds = controller.bounds;
+        float radius = controller.radius * Mathf.Max(transform.lossyScale.x, transform.lossyScale.z) * 0.9f;
+        Vector3 origin = new Vector3(bounds.center.x, bounds.min.y + radius + 0.1f, bounds.center.z);
+        int count = Physics.SphereCastNonAlloc(origin, radius, Vector3.down, groundHits,
+            groundProbeDistance + 0.1f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        float nearest = float.PositiveInfinity;
+        bool supported = false;
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit hit = groundHits[i];
+            if (hit.collider == null || hit.collider.transform.IsChildOf(transform)
+                || Vector3.Angle(hit.normal, Vector3.up) > controller.slopeLimit || hit.distance >= nearest) continue;
+            nearest = hit.distance; groundNormal = hit.normal; supported = true;
+        }
+        if (supported || controller.isGrounded)
+        {
+            movementState = MovementState.Grounded;
+            jumpConsumed = false;
+            isJumping = false;
         }
     }
     private void CalculateGravityAndJump(bool jumpPressed)
@@ -215,7 +254,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        bool isMoving = moveDirection.sqrMagnitude > 0.01f;
+        bool isMoving = planarVelocity.sqrMagnitude > 0.01f;
 
         if (isMoving)
         {
@@ -225,16 +264,8 @@ public class PlayerController : MonoBehaviour
                 return;
             }
 
-            Vector3 localDirection = transform.InverseTransformDirection(moveDirection);
-
-            if (localDirection.z > 0.1f)
-                playerAnimation.Play("WalkFront_Shoot_AR", 0);
-            else if (localDirection.z < -0.1f)
-                playerAnimation.Play("WalkBack_Shoot_AR", 0);
-            else if (localDirection.x < -0.1f)
-                playerAnimation.Play("WalkLeft_Shoot_AR", 0);
-            else if (localDirection.x > 0.1f)
-                playerAnimation.Play("WalkRight_Shoot_AR", 0);
+            Vector3 localDirection = transform.InverseTransformDirection(planarVelocity / Mathf.Max(0.1f, walkSpeed));
+            playerAnimation.PlayLocomotion(Vector2.ClampMagnitude(new Vector2(localDirection.x, localDirection.z), 1f));
 
             return;
         }

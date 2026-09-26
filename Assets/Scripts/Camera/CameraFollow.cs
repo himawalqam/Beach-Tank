@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(-50)]
 public class CameraFollow : MonoBehaviour
 {
     [Header("跟随目标")]
@@ -54,6 +55,7 @@ public class CameraFollow : MonoBehaviour
     private Vector3 positionVelocity;
     private Vector3 currentCameraPosition;
     private PlayerController playerController;
+    public Quaternion PlanarRotation => Quaternion.Euler(0f, yaw, 0f);
 
     // --- 真实后坐力状态 ---
     private float recoilPitchVelocity; // 动态上跳速度
@@ -159,7 +161,8 @@ public class CameraFollow : MonoBehaviour
         // 将后撞位移叠加到摄像机最终位置上
         transform.position = currentCameraPosition + kickPositionOffset;
 
-        transform.rotation = Quaternion.Slerp(transform.rotation, cameraRotation, Time.deltaTime * (1f / rotationSmoothTime));
+        transform.rotation = Quaternion.Slerp(transform.rotation, cameraRotation,
+            1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.001f, rotationSmoothTime)));
     }
 
     private Vector3 CheckCameraCollision(Vector3 targetPosition, Vector3 desiredPosition)
