@@ -21,6 +21,7 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float aimRecoilMultiplier = 0.45f;
     public int CurrentAmmo => currentAmmo;
     public int MaxAmmo => maxAmmo;
+    public FireMode CurrentFireMode => currentFireMode;
     [Header("Burst (三连发) 参数")]
     [SerializeField] private int burstCount = 3;
     [SerializeField] private float burstInterval = 0.2f;
