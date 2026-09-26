@@ -49,31 +49,37 @@ public class EnemyDirector : MonoBehaviour
 
     private void SpawnSingleEnemy()
     {
-        // 1. 在玩家周围 360 度随机找一个方向
-        float randomAngle = Random.Range(0f, 360f);
-        Vector3 direction = new Vector3(Mathf.Sin(randomAngle), 0f, Mathf.Cos(randomAngle));
+        if (playerTransform == null || enemyPrefabs == null || enemyPrefabs.Length == 0 || ObjectPoolManager.Instance == null)
+            return;
 
-        // 2. 在甜甜圈范围内随机一个距离
-        float randomDistance = Random.Range(minSpawnRadius, maxSpawnRadius);
-        Vector3 randomPos = playerTransform.position + direction * randomDistance;
-
-        // 3. 询问 NavMesh 这个点能不能站人（比如沙滩上的合法区域）
-        if (NavMesh.SamplePosition(randomPos, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+        // 地形边缘或障碍物附近的随机点可能不在 NavMesh 上，多尝试几次避免整波刷空。
+        for (int attempt = 0; attempt < 8; attempt++)
         {
-            // 随机抽选一种虫子
+            float randomAngle = Random.Range(0f, Mathf.PI * 2f);
+            Vector3 direction = new Vector3(Mathf.Sin(randomAngle), 0f, Mathf.Cos(randomAngle));
+            float randomDistance = Random.Range(minSpawnRadius, maxSpawnRadius);
+            Vector3 randomPos = playerTransform.position + direction * randomDistance;
+
+            if (!NavMesh.SamplePosition(randomPos, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+                continue;
+
             GameObject prefabToSpawn = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+            if (prefabToSpawn == null)
+                continue;
 
-            // 使用我们之前写好的对象池生成！
             GameObject enemy = ObjectPoolManager.Instance.Spawn(prefabToSpawn, hit.position, Quaternion.identity);
+            if (enemy == null)
+                return;
 
-            // 监听死亡事件，扣减同屏怪物数量
             Health hp = enemy.GetComponent<Health>();
             if (hp != null)
             {
+                hp.OnDeath -= OnEnemyDied;
                 hp.OnDeath += OnEnemyDied;
             }
 
             currentEnemiesAlive++;
+            return;
         }
     }
 
