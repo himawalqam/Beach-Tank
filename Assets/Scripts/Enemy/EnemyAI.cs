@@ -71,8 +71,11 @@ public class EnemyAI : MonoBehaviour
     private float nextThink, nextPatrol, stunUntil, personalHeight, bobPhase, preferredRange, cadence, baseSpeed;
     private float waterHeightOffset;
     private bool visible, hasHome;
+    private bool encounterActive = true;
     private int idleHash, moveHash, attackHash, hitHash, deathHash, playedHash;
     private bool CanNavigate => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
+    private bool TargetConcealedByWater => refuge != null && refuge.IsInWater
+        && (habitat == null || !habitat.IsWater);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetRegistry() { activeEnemies.Clear(); nextIdentity = 0; }
@@ -94,6 +97,7 @@ public class EnemyAI : MonoBehaviour
     }
     private void OnEnable()
     {
+        encounterActive = true;
         identity = nextIdentity++;
         if (!activeEnemies.Contains(this)) activeEnemies.Add(this);
         health.OnDeath += HandleDeath;
@@ -137,7 +141,7 @@ public class EnemyAI : MonoBehaviour
     }
     private void Update()
     {
-        if (currentState == AIState.Dead) return;
+        if (!encounterActive || currentState == AIState.Dead) return;
         if (CanNavigate)
         {
             if (!hasHome)
@@ -150,7 +154,7 @@ public class EnemyAI : MonoBehaviour
             float height = personalHeight + waterHeightOffset + Mathf.Sin(Time.time * hoverBobSpeed + bobPhase) * hoverBobAmplitude;
             agent.baseOffset = Mathf.Lerp(agent.baseOffset, height, Time.deltaTime * 3f);
         }
-        if (refuge != null && refuge.IsHidden) { visible = false; CancelPendingShot(); }
+        if (TargetConcealedByWater) { visible = false; CancelPendingShot(); }
         if (currentState == AIState.Hit)
         {
             if (Time.time < stunUntil) return;
@@ -187,7 +191,7 @@ public class EnemyAI : MonoBehaviour
     private bool CanSeePlayer(bool useFieldOfView)
     {
         if (playerTarget == null || firePoint == null || (playerHealth != null && playerHealth.IsDead)
-            || (refuge != null && refuge.IsHidden)) return false;
+            || TargetConcealedByWater) return false;
         Vector3 aim = playerCollider != null ? playerCollider.bounds.center : playerTarget.position + Vector3.up;
         Vector3 direction = aim - firePoint.position;
         if (direction.sqrMagnitude > detectionRange * detectionRange) return false;
@@ -210,6 +214,23 @@ public class EnemyAI : MonoBehaviour
     }
     private void Think()
     {
+        // Agent avoidance can nudge even a valid path beyond the shore. Repair only this
+        // agent's runtime position, never terrain or the baked mesh.
+        NavMeshHit habitatGround;
+        // Test the navigation surface, not the hovering agent's baseOffset-adjusted height.
+        if (habitat != null && CanNavigate
+            && NavMesh.SamplePosition(agent.nextPosition, out habitatGround, Mathf.Max(4f, agent.baseOffset + 1f), agent.areaMask)
+            && !habitat.Allows(habitatGround.position, waterZone, arena))
+        {
+            Vector3 safeGround;
+            if (habitat.TryProject(habitatGround.position, waterZone, arena, agent.areaMask, out safeGround, 12f))
+            {
+                CancelPendingShot();
+                if (!agent.Warp(safeGround)) { Stop(); return; }
+                agent.ResetPath();
+            }
+            else { CancelPendingShot(); Stop(); return; }
+        }
         if (habitat != null && habitat.IsWater && waterZone != null && CanNavigate)
         {
             Vector3 surface;
@@ -294,7 +315,7 @@ public class EnemyAI : MonoBehaviour
             if (!NavMesh.SamplePosition(candidate, out hit, 3f, agent.areaMask)) continue;
             if (arena != null && !arena.Contains(hit.position, 1.5f)) continue;
             if (habitat != null ? !habitat.Allows(hit.position, waterZone, arena)
-                : waterZone != null && waterZone.ContainsFeet(hit.position)) continue;
+                : waterZone != null && !waterZone.IsDryGround(hit.position)) continue;
             if (!agent.CalculatePath(hit.position, navigationPath) || navigationPath.status != NavMeshPathStatus.PathComplete) continue;
             if (habitat != null && !habitat.AllowsPath(navigationPath, waterZone, arena)) continue;
             agent.isStopped = false;
@@ -359,7 +380,7 @@ public class EnemyAI : MonoBehaviour
     }
     private void FireAtLockedPoint(Vector3 aimPoint)
     {
-        if (firePoint == null || playerTarget == null || (refuge != null && refuge.IsHidden)) return;
+        if (firePoint == null || playerTarget == null || TargetConcealedByWater) return;
         Vector3 direction = (aimPoint - firePoint.position).normalized;
         RaycastHit hit;
         bool hasHit = hitscan.TryGetHit(new Ray(firePoint.position, direction), shotRange, hitMask, transform, out hit);
@@ -371,6 +392,11 @@ public class EnemyAI : MonoBehaviour
     {
         attackSchedule.CancelPending();
         if (shotFeedback != null) shotFeedback.CancelCharge();
+    }
+    public void SetEncounterActive(bool active)
+    {
+        encounterActive = active;
+        if (!active) CancelPendingShot();
     }
     private void OnDisable()
     {

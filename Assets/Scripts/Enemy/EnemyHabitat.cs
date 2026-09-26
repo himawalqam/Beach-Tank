@@ -12,6 +12,7 @@ public sealed class EnemyHabitat : MonoBehaviour
     [SerializeField, Min(1)] private int populationLimit = 8;
     [SerializeField] private Vector2 spawnDistance = new Vector2(15f, 25f);
     [SerializeField] private Vector2 flightHeightRange = new Vector2(0.8f, 2.4f);
+    [SerializeField, Min(0.5f)] private float shoreClearance = 1.25f;
     private static WaterRefugeZone cachedZone;
     private static Vector3[] waterPoints, landPoints;
     private Vector3[] corners = new Vector3[32];
@@ -32,8 +33,8 @@ public sealed class EnemyHabitat : MonoBehaviour
         var dry = new List<Vector3>();
         foreach (Vector3 point in NavMesh.CalculateTriangulation().vertices)
         {
-            if (zone != null && zone.ContainsFeet(point + Vector3.up * 0.08f)) wet.Add(point);
-            else dry.Add(point);
+            if (zone != null && zone.IsWaterGround(point)) wet.Add(point);
+            else if (zone == null || zone.IsDryGround(point)) dry.Add(point);
         }
         cachedZone = zone;
         waterPoints = wet.ToArray(); landPoints = dry.ToArray();
@@ -42,8 +43,9 @@ public sealed class EnemyHabitat : MonoBehaviour
     public bool Allows(Vector3 ground, WaterRefugeZone zone, ArenaBoundary arena = null)
     {
         if (arena != null && !arena.Contains(ground, 1.5f)) return false;
-        bool wet = zone != null && zone.ContainsFeet(ground + Vector3.up * 0.08f);
-        return IsWater ? wet : !wet;
+        // Missing water configuration must never admit sea enemies into an arbitrary habitat.
+        if (zone == null) return !IsWater;
+        return IsWater ? zone.IsWaterGround(ground) : zone.IsDryGround(ground, shoreClearance);
     }
 
     public bool TryProject(Vector3 desired, WaterRefugeZone zone, ArenaBoundary arena,
@@ -60,7 +62,7 @@ public sealed class EnemyHabitat : MonoBehaviour
         bool found = false;
         foreach (Vector3 point in points)
         {
-            if (arena != null && !arena.Contains(point, 2f)) continue;
+            if (!Allows(point, zone, arena)) continue;
             Vector3 delta = point - desired; delta.y = 0f;
             if (delta.sqrMagnitude >= best) continue;
             best = delta.sqrMagnitude; ground = point; found = true;
@@ -90,6 +92,7 @@ public sealed class EnemyHabitat : MonoBehaviour
 
     private void OnValidate()
     {
+        shoreClearance = Mathf.Max(0.5f, shoreClearance);
         spawnDistance.x = Mathf.Max(2f, spawnDistance.x);
         spawnDistance.y = Mathf.Max(spawnDistance.x, spawnDistance.y);
         flightHeightRange.x = Mathf.Max(0.4f, flightHeightRange.x);

@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundedVerticalVelocity = -2f;
 
     [Header("输入")]
+    [SerializeField] private PlayerInputRouter inputSource;
     [SerializeField] private KeyCode runKey = KeyCode.LeftShift;
     [SerializeField] private KeyCode jumpKey = KeyCode.Space;
     [SerializeField] private KeyCode duckKey = KeyCode.LeftControl;
@@ -43,6 +44,7 @@ public class PlayerController : MonoBehaviour
     private bool jumpConsumed;
     private bool isRunning;
     private bool isDead;
+    private float runSpeedMultiplier = 1f;
 
     public bool IsAiming => isAiming;
 
@@ -87,15 +89,15 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (isDead) return;
+        if (isDead || !controller.enabled || Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled)) return;
 
         CalculateMovement();
         HandleRotation();
         ProbeGround();
-        CalculateGravityAndJump(Input.GetKeyDown(jumpKey));
+        CalculateGravityAndJump(inputSource != null ? inputSource.JumpPressed : Input.GetKeyDown(jumpKey));
         controller.stepOffset = movementState == MovementState.Grounded ? groundedStepOffset : 0f;
 
-        float currentSpeed = isRunning ? runSpeed : walkSpeed;
+        float currentSpeed = (isRunning ? runSpeed : walkSpeed) * runSpeedMultiplier;
         float response = moveDirection.sqrMagnitude > 0.001f ? acceleration : deceleration;
         if (movementState != MovementState.Grounded) response *= airControl;
         planarVelocity = PlayerMovementMath.Accelerate(planarVelocity, moveDirection * currentSpeed, response, Time.deltaTime);
@@ -115,8 +117,8 @@ public class PlayerController : MonoBehaviour
 
     private void CalculateMovement()
     {
-        isDucking = Input.GetKey(duckKey);
-        isAiming = Input.GetKey(aimKey);
+        isDucking = inputSource != null ? inputSource.Crouch : Input.GetKey(duckKey);
+        isAiming = inputSource != null ? inputSource.Aim : Input.GetKey(aimKey);
 
         if (isDucking)
         {
@@ -125,8 +127,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        float horizontal = Input.GetAxisRaw("Horizontal");
-        float vertical = Input.GetAxisRaw("Vertical");
+        float horizontal = inputSource != null ? inputSource.Move.x : Input.GetAxisRaw("Horizontal");
+        float vertical = inputSource != null ? inputSource.Move.y : Input.GetAxisRaw("Vertical");
 
         if (mainCamera != null)
         {
@@ -137,7 +139,8 @@ public class PlayerController : MonoBehaviour
         else moveDirection = PlayerMovementMath.CameraRelative(new Vector2(horizontal, vertical), transform.rotation);
 
         bool isShooting = playerCombat != null && playerCombat.IsShooting;
-        isRunning = Input.GetKey(runKey) && moveDirection.sqrMagnitude > 0.01f && !isDucking && !isAiming && !isShooting;
+        isRunning = (inputSource != null ? inputSource.Run : Input.GetKey(runKey))
+            && moveDirection.sqrMagnitude > 0.01f && !isDucking && !isAiming && !isShooting;
 
         // 【核心修复】：如果正在换弹，强制打断奔跑，降级为走路状态
         if (playerCombat != null && playerCombat.IsReloading)
@@ -271,5 +274,21 @@ public class PlayerController : MonoBehaviour
         }
 
         playerAnimation.Play(isAiming ? "Idle_gunMiddle_AR" : "Idle_Guard_AR", 0);
+    }
+
+    public void SetRunMovementBonus(int level) => runSpeedMultiplier = 1f + Mathf.Clamp(level, 0, 2) * 0.12f;
+
+    public void ResetForRun(Vector3 position, Quaternion rotation)
+    {
+        controller.enabled = false;
+        transform.SetPositionAndRotation(position, rotation);
+        controller.enabled = true;
+        isDead = isAiming = isDucking = isJumping = jumpConsumed = isRunning = false;
+        planarVelocity = moveDirection = Vector3.zero;
+        verticalVelocity = yawVelocity = 0f;
+        groundNormal = Vector3.up;
+        movementState = MovementState.Falling;
+        runSpeedMultiplier = 1f;
+        if (playerAnimation != null) playerAnimation.ResetForRun();
     }
 }

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -21,8 +22,40 @@ public class EnemyDirector : MonoBehaviour
     private int currentEnemiesAlive = 0;
     private PlayerWaterRefuge refuge;
     private EnemyHabitat[] habitatSettings;
+    private readonly List<GameObject> ownedEnemies = new List<GameObject>();
+    private bool encounterControlled, encounterRunning, encounterSuspended;
+    private int pendingLand, pendingWater;
+    private float nextEncounterSpawn;
+    public event System.Action EncounterCleared;
+    public int LivingCount => currentEnemiesAlive;
+    public int PendingCount => pendingLand + pendingWater;
+    public int PendingLand => pendingLand;
+    public bool EncounterRunning => encounterRunning;
+
+    public Transform GetNearestLivingEnemy()
+    {
+        if (playerTransform == null) return null;
+        Transform nearest = null;
+        float distance = float.PositiveInfinity;
+        foreach (GameObject enemy in ownedEnemies)
+        {
+            if (enemy == null || !enemy.activeInHierarchy) continue;
+            var hp = enemy.GetComponent<Health>();
+            if (hp == null || hp.IsDead) continue;
+            float squared = (enemy.transform.position - playerTransform.position).sqrMagnitude;
+            if (squared >= distance) continue;
+            distance = squared; nearest = enemy.transform;
+        }
+        return nearest;
+    }
 
     private void Start()
+    {
+        InitializeReferences();
+        if (!encounterControlled) StartCoroutine(SpawnRoutine());
+    }
+
+    private void InitializeReferences()
     {
         if (playerTransform == null)
         {
@@ -35,7 +68,75 @@ public class EnemyDirector : MonoBehaviour
         for (int i = 0; i < habitatSettings.Length; i++)
             if (enemyPrefabs[i] != null) habitatSettings[i] = enemyPrefabs[i].GetComponent<EnemyHabitat>();
         EnemyHabitat.Prime(refuge != null ? refuge.WaterZone : null);
-        StartCoroutine(SpawnRoutine());
+    }
+
+    public void UseEncounterControl()
+    {
+        encounterControlled = true;
+        StopAllCoroutines();
+    }
+
+    public void BeginEncounter(int landCount, int waterCount)
+    {
+        UseEncounterControl();
+        ClearEncounter();
+        InitializeReferences();
+        pendingLand = Mathf.Max(0, landCount);
+        pendingWater = Mathf.Max(0, waterCount);
+        encounterRunning = true;
+        encounterSuspended = false;
+        nextEncounterSpawn = Time.time;
+    }
+
+    private void Update()
+    {
+        TickEncounter(Time.time, Time.deltaTime);
+    }
+
+    public void TickEncounter(float now, float deltaTime)
+    {
+        if (!encounterControlled || !encounterRunning || encounterSuspended || deltaTime <= 0f) return;
+        if (now >= nextEncounterSpawn && PendingCount > 0)
+        {
+            nextEncounterSpawn = now + Mathf.Max(0.2f, spawnInterval);
+            for (int i = 0; i < Mathf.Max(1, enemiesPerWave) && currentEnemiesAlive < maxEnemiesAlive && PendingCount > 0; i++)
+                SpawnSingleEnemy();
+        }
+        if (PendingCount == 0 && currentEnemiesAlive == 0)
+        {
+            encounterRunning = false;
+            EncounterCleared?.Invoke();
+        }
+    }
+
+    public void ClearEncounter()
+    {
+        encounterRunning = false;
+        StopAllCoroutines();
+        pendingLand = pendingWater = currentEnemiesAlive = 0;
+        // Only runtime objects spawned by this director; never touch scene Geometry or manually placed enemies.
+        for (int i = 0; i < ownedEnemies.Count; i++)
+        {
+            GameObject enemy = ownedEnemies[i];
+            if (enemy == null) continue;
+            Health hp = enemy.GetComponent<Health>();
+            if (hp != null) hp.OnDeath -= OnEnemyDied;
+            enemy.SetActive(false);
+            if (Application.isPlaying) Destroy(enemy);
+            else DestroyImmediate(enemy);
+        }
+        ownedEnemies.Clear();
+    }
+
+    public void SetEncounterActive(bool active)
+    {
+        encounterSuspended = !active;
+        foreach (GameObject enemy in ownedEnemies)
+        {
+            if (enemy == null) continue;
+            var ai = enemy.GetComponent<EnemyAI>();
+            if (ai != null) ai.SetEncounterActive(active);
+        }
     }
 
     private IEnumerator SpawnRoutine()
@@ -45,8 +146,7 @@ public class EnemyDirector : MonoBehaviour
         {
             yield return interval;
 
-            if (playerTransform == null || currentEnemiesAlive >= maxEnemiesAlive
-                || (refuge != null && refuge.IsHidden))
+            if (playerTransform == null || currentEnemiesAlive >= maxEnemiesAlive)
                 continue;
 
             for (int i = 0; i < enemiesPerWave; i++)
@@ -99,7 +199,7 @@ public class EnemyDirector : MonoBehaviour
                 continue;
             if (habitat != null ? !habitat.Allows(hit.position, refuge != null ? refuge.WaterZone : null,
                 refuge != null ? refuge.Arena : null)
-                : refuge != null && refuge.WaterZone != null && refuge.WaterZone.ContainsFeet(hit.position)) continue;
+                : refuge != null && refuge.WaterZone != null && !refuge.WaterZone.IsDryGround(hit.position)) continue;
             Vector3 actualDistance = hit.position - playerTransform.position; actualDistance.y = 0f;
             if (actualDistance.magnitude < distances.x || actualDistance.magnitude > maxActualDistance) continue;
             if (refuge != null && refuge.Arena != null && !refuge.Arena.Contains(hit.position, 2f)) continue;
@@ -126,6 +226,12 @@ public class EnemyDirector : MonoBehaviour
             }
 
             currentEnemiesAlive++;
+            ownedEnemies.Add(enemy);
+            if (encounterControlled)
+            {
+                if (habitat != null && habitat.IsWater) pendingWater--;
+                else pendingLand--;
+            }
             return;
         }
     }
@@ -134,9 +240,6 @@ public class EnemyDirector : MonoBehaviour
     {
         currentEnemiesAlive = Mathf.Max(0, currentEnemiesAlive - 1);
 
-        // 【抖音小游戏广告挂钩点】：
-        // 以后可以在这里写：如果打死了特殊怪，或者 Combo 达到 50，
-        // 就在怪物尸体位置生成一个“看广告解锁神器”的光柱。
     }
 
     private int ChoosePrefab()
@@ -158,11 +261,25 @@ public class EnemyDirector : MonoBehaviour
     {
         if (enemyPrefabs[index] == null) return false;
         var settings = habitatSettings[index];
+        if (encounterControlled && (!encounterRunning || (settings != null && settings.IsWater ? pendingWater <= 0 : pendingLand <= 0))) return false;
+        // Water remains a refuge from land enemies, not an invulnerability / spawn-pause exploit.
+        if (refuge != null && refuge.IsInWater && (settings == null || !settings.IsWater)) return false;
         if (settings == null) return true;
         int population = 0;
         foreach (EnemyAI enemy in EnemyAI.ActiveEnemies)
             if (enemy != null && enemy.State != EnemyAI.AIState.Dead && enemy.HabitatSettings != null
                 && enemy.HabitatSettings.Habitat == settings.Habitat) population++;
         return population < settings.PopulationLimit;
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        foreach (GameObject enemy in ownedEnemies)
+        {
+            if (enemy == null) continue;
+            var hp = enemy.GetComponent<Health>();
+            if (hp != null) hp.OnDeath -= OnEnemyDied;
+        }
     }
 }

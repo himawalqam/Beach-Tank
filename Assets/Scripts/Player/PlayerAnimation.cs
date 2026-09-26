@@ -85,4 +85,16 @@ public class PlayerAnimation : MonoBehaviour
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(layer);
         return stateInfo.normalizedTime >= 1f && !animator.IsInTransition(layer);
     }
+
+    public void ResetForRun()
+    {
+        currentAnimations[0] = currentAnimations[1] = "";
+        targetLayerWeights[0] = 1f;
+        targetLayerWeights[1] = 0f;
+        animator.Rebind();
+        animator.Update(0f);
+        animator.SetLayerWeight(0, 1f);
+        animator.SetLayerWeight(1, 0f);
+        PlayForce("Idle_Guard_AR", 0, 0f);
+    }
 }

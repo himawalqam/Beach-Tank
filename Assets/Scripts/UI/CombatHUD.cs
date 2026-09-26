@@ -12,6 +12,8 @@ public class CombatHUD : MonoBehaviour
     [SerializeField] private TextMeshProUGUI ammoLabel;
     [SerializeField] private TextMeshProUGUI modeLabel;
     private int lastAmmo = -1;
+    private int lastMaxAmmo = -1;
+    private int lastReserve = -1;
     private FireMode lastFireMode;
 
     private void Awake()
@@ -65,17 +67,20 @@ public class CombatHUD : MonoBehaviour
         if (playerCombat == null) return;
 
         lastFireMode = playerCombat.CurrentFireMode;
-        if (modeLabel != null) modeLabel.text = playerCombat.CurrentFireMode.ToString().ToUpperInvariant();
+        if (modeLabel != null) modeLabel.text = playerCombat.CurrentFireMode == FireMode.Auto ? "全自动"
+            : playerCombat.CurrentFireMode == FireMode.Burst ? "三连发" : "单发";
     }
 
     private void UpdateAmmoLabel(bool force)
     {
         if (playerCombat == null || ammoLabel == null) return;
-        if (!force && playerCombat.CurrentAmmo == lastAmmo) return;
+        if (!force && playerCombat.CurrentAmmo == lastAmmo && playerCombat.MaxAmmo == lastMaxAmmo && playerCombat.ReserveAmmo == lastReserve) return;
 
         lastAmmo = playerCombat.CurrentAmmo;
-        ammoLabel.text = string.Format("{0:00} / {1:00}", playerCombat.CurrentAmmo, playerCombat.MaxAmmo);
-        ammoLabel.color = lastAmmo <= 5 ? new Color(1f, 0.35f, 0.25f) : Color.white;
+        lastMaxAmmo = playerCombat.MaxAmmo;
+        lastReserve = playerCombat.ReserveAmmo;
+        ammoLabel.text = string.Format("{0:00}<size=60%> / {1:00}  ·  备弹 {2:00}</size>", lastAmmo, lastMaxAmmo, lastReserve);
+        ammoLabel.color = lastAmmo <= 5 ? new Color(1f, 0.65f, 0.45f) : new Color32(255, 247, 223, 255);
     }
 
     private void UpdateReloadVisuals()

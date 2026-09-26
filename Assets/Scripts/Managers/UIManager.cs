@@ -56,7 +56,7 @@ public class UIManager : MonoBehaviour
             if (recoveryLabel != null && lastRecoveryState != recoveryState)
             {
                 lastRecoveryState = recoveryState;
-                recoveryLabel.text = recoveryState == 2 ? "+ RECOVERING" : recoveryState == 1 ? "WATER COVER" : "";
+                recoveryLabel.text = recoveryState == 2 ? "+ 缓慢恢复" : recoveryState == 1 ? "水域 · 陆敌隐蔽" : "";
                 recoveryLabel.color = recoveryState == 2 ? new Color(0.3f, 1f, 0.65f) : new Color(0.5f, 0.85f, 1f);
             }
             if (healthFill != null)

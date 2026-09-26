@@ -1,0 +1,98 @@
+using System;
+
+public enum BeachRunPhase { Menu, Combat, Upgrade, Paused, Victory, Defeat, Supply }
+public enum BeachSupply { Ammo, Healing, WaterRecovery }
+public enum BeachUpgrade { Damage, Magazine, Reload, FireRate, Movement, Recoil }
+
+/// <summary>Finite encounter rules. Currency is awarded once per cleared wave, never on UI redraw.</summary>
+public sealed class BeachRunModel
+{
+    public const int WaveCount = 3;
+    private readonly int[] upgrades = new int[6];
+    private readonly int[] rewards = { 30, 50, 80 };
+    public BeachRunPhase Phase { get; private set; } = BeachRunPhase.Menu;
+    public int Wave { get; private set; }
+    public int EarnedCoins { get; private set; }
+    public int CompletedWaves { get; private set; }
+    public int Level(BeachUpgrade upgrade) => upgrades[(int)upgrade];
+    public int LandCount => Wave == 1 ? 4 : Wave == 2 ? 5 : 6;
+    public int WaterCount => Wave == 1 ? 0 : Wave == 2 ? 1 : 2;
+
+    public void Begin()
+    {
+        Array.Clear(upgrades, 0, upgrades.Length);
+        Wave = 1;
+        EarnedCoins = CompletedWaves = 0;
+        Phase = BeachRunPhase.Combat;
+    }
+
+    public int ClearWave()
+    {
+        if (Phase != BeachRunPhase.Combat) return 0;
+        int reward = rewards[Wave - 1];
+        EarnedCoins += reward;
+        CompletedWaves++;
+        Phase = Wave == WaveCount ? BeachRunPhase.Victory : BeachRunPhase.Upgrade;
+        return reward;
+    }
+
+    public bool Choose(BeachUpgrade upgrade)
+    {
+        if (Phase != BeachRunPhase.Upgrade || (int)upgrade < 0 || (int)upgrade >= upgrades.Length
+            || upgrades[(int)upgrade] >= 2) return false;
+        upgrades[(int)upgrade]++;
+        Wave++;
+        Phase = BeachRunPhase.Combat;
+        return true;
+    }
+
+    public bool Pause()
+    {
+        if (Phase != BeachRunPhase.Combat) return false;
+        Phase = BeachRunPhase.Paused;
+        return true;
+    }
+
+    public bool Resume()
+    {
+        if (Phase != BeachRunPhase.Paused) return false;
+        Phase = BeachRunPhase.Combat;
+        return true;
+    }
+
+    public void Fail()
+    {
+        if (Phase == BeachRunPhase.Combat || Phase == BeachRunPhase.Paused || Phase == BeachRunPhase.Supply) Phase = BeachRunPhase.Defeat;
+    }
+
+    public bool OpenSupply()
+    {
+        if (Phase != BeachRunPhase.Combat) return false;
+        Phase = BeachRunPhase.Supply;
+        return true;
+    }
+    public bool CloseSupply()
+    {
+        if (Phase != BeachRunPhase.Supply) return false;
+        Phase = BeachRunPhase.Combat;
+        return true;
+    }
+
+    public void Menu() => Phase = BeachRunPhase.Menu;
+
+    public void GetChoices(BeachUpgrade[] destination, Random random)
+    {
+        // Six choices and two upgrade stops guarantee at least three available choices.
+        int count = 0;
+        for (int i = 0; i < upgrades.Length; i++) if (upgrades[i] < 2) count++;
+        int[] available = new int[count];
+        int next = 0;
+        for (int i = 0; i < upgrades.Length; i++) if (upgrades[i] < 2) available[next++] = i;
+        for (int i = 0; i < destination.Length; i++)
+        {
+            int pick = random.Next(i, available.Length);
+            int temporary = available[i]; available[i] = available[pick]; available[pick] = temporary;
+            destination[i] = (BeachUpgrade)available[i];
+        }
+    }
+}

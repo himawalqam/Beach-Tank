@@ -5,6 +5,7 @@ public class CameraFollow : MonoBehaviour
 {
     [Header("跟随目标")]
     [SerializeField] private Transform target;
+    [SerializeField] private PlayerInputRouter inputSource;
 
     [Header("摄像机距离与偏移")]
     [SerializeField] private float distance = 6f;
@@ -78,7 +79,7 @@ public class CameraFollow : MonoBehaviour
 
         collisionLayers &= ~LayerMask.GetMask("Player");
 
-        if (lockCursor)
+        if (lockCursor && inputSource == null)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -87,13 +88,13 @@ public class CameraFollow : MonoBehaviour
 
     private void Update()
     {
-        if (target == null) return;
+        if (target == null || Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled)) return;
         HandleMouseInput();
     }
 
     private void LateUpdate()
     {
-        if (target == null) return;
+        if (target == null || Time.deltaTime <= 0f) return;
         FollowTarget();
     }
 
@@ -110,11 +111,17 @@ public class CameraFollow : MonoBehaviour
 
     private void HandleMouseInput()
     {
-        float mouseX = Input.GetAxis("Mouse X");
-        float mouseY = Input.GetAxis("Mouse Y");
+        bool mouseAllowed = inputSource == null || (!inputSource.UsesTouch && Cursor.lockState == CursorLockMode.Locked);
+        float mouseX = mouseAllowed ? Input.GetAxis("Mouse X") : 0f;
+        float mouseY = mouseAllowed ? Input.GetAxis("Mouse Y") : 0f;
 
         yaw += mouseX * mouseSensitivity;
         pitch -= mouseY * mouseSensitivity;
+        if (inputSource != null)
+        {
+            yaw += inputSource.LookDegrees.x;
+            pitch -= inputSource.LookDegrees.y;
+        }
 
         // 【核心打击感】：将后坐力速度平滑地注入真实的视角中
         // 这会让准星真实地“飘高”，玩家必须手动下拉鼠标来压枪
@@ -185,7 +192,7 @@ public class CameraFollow : MonoBehaviour
 
     private void OnApplicationFocus(bool hasFocus)
     {
-        if (!lockCursor) return;
+        if (!lockCursor || inputSource != null) return;
         if (hasFocus)
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -197,5 +204,21 @@ public class CameraFollow : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+    }
+
+    public void ResetForRun()
+    {
+        if (target == null) return;
+        yaw = target.eulerAngles.y;
+        pitch = 15f;
+        recoilPitchVelocity = recoilYawVelocity = kickOffset = kickVelocity = 0f;
+        positionVelocity = Vector3.zero;
+        currentDistance = distance;
+        currentSideOffset = sideOffset;
+        currentTargetHeight = targetHeight;
+        currentCameraHeight = cameraHeight;
+        currentCameraPosition = target.position + Vector3.up * (targetHeight + cameraHeight)
+            + Quaternion.Euler(pitch, yaw, 0f) * (Vector3.back * distance + Vector3.right * sideOffset);
+        transform.SetPositionAndRotation(currentCameraPosition, Quaternion.Euler(pitch, yaw, 0f));
     }
 }

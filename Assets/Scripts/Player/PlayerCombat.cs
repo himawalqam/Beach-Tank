@@ -18,11 +18,15 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private float fireRateAuto = 0.1f;
     [SerializeField] private float fireRateSingle = 0.3f;
     [SerializeField] private int maxAmmo = 30;
+    [SerializeField, Min(0)] private int initialReserveAmmo = 150;
     [SerializeField] private float reloadTime = 2f;
     [SerializeField] private float firstShotDelay = 0.25f;
     [SerializeField] private float aimDamageBonus = 3f;
     [SerializeField, Range(0f, 1f)] private float aimRecoilMultiplier = 0.45f;
-    public int CurrentAmmo => currentAmmo;
+    public int CurrentAmmo => ammo.Loaded;
+    public int ReserveAmmo => ammo.Reserve;
+    public int TotalAmmo => ammo.Total;
+    public bool CanReload => ammo.CanReload;
     public int MaxAmmo => maxAmmo;
     public FireMode CurrentFireMode => currentFireMode;
     public float ReloadProgress => IsReloading ? Mathf.Clamp01((Time.time - reloadStartedAt) / Mathf.Max(0.01f, reloadTime)) : 0f;
@@ -38,6 +42,7 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private RectTransform crosshairUI;
 
     [Header("按键输入")]
+    [SerializeField] private PlayerInputRouter inputSource;
     [SerializeField] private KeyCode fireKey = KeyCode.Mouse0;
     [SerializeField] private KeyCode reloadKey = KeyCode.R;
     [SerializeField] private KeyCode switchModeKey = KeyCode.B;
@@ -45,7 +50,7 @@ public class PlayerCombat : MonoBehaviour
     private PlayerAnimation playerAnimation;
     private PlayerController playerController;
     private Animator animator;
-    private int currentAmmo;
+    private readonly WeaponAmmo ammo = new WeaponAmmo();
     private float nextFireTime;
     private float shootActionTimer;
     private CameraFollow cameraFollow;
@@ -53,10 +58,15 @@ public class PlayerCombat : MonoBehaviour
 
     private float originalShotDamage;
     private float originalFireRateAuto;
+    private int originalMaxAmmo;
+    private float originalReloadTime, originalFireRateSingle, originalBurstInterval;
+    private float runDamage, runFireRate, runRecoilMultiplier = 1f;
+    private FireMode originalFireMode;
     private Coroutine buffCoroutine;
     private float spineBendWeight = 0f;
     private Health health;
     private Camera aimCamera;
+    private Canvas crosshairCanvas;
     private readonly HitscanWeapon hitscan = new HitscanWeapon();
     private float reloadStartedAt;
 
@@ -70,19 +80,28 @@ public class PlayerCombat : MonoBehaviour
         animator = GetComponent<Animator>();
         health = GetComponent<Health>();
         if (shotFeedback == null) shotFeedback = GetComponent<ShotFeedback>();
-        currentAmmo = maxAmmo;
+        ammo.Reset(maxAmmo, initialReserveAmmo);
         originalShotDamage = shotDamage;
         originalFireRateAuto = fireRateAuto;
+        originalMaxAmmo = maxAmmo;
+        originalReloadTime = reloadTime;
+        originalFireRateSingle = fireRateSingle;
+        originalBurstInterval = burstInterval;
+        runDamage = shotDamage;
+        runFireRate = fireRateAuto;
+        originalFireMode = currentFireMode;
     }
 
     private void Start()
     {
         aimCamera = Camera.main;
         if (aimCamera != null) cameraFollow = aimCamera.GetComponent<CameraFollow>();
+        if (crosshairUI != null) crosshairCanvas = crosshairUI.GetComponentInParent<Canvas>();
     }
 
     private void Update()
     {
+        if (Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled)) return;
         if (health != null && health.CurrentHealth <= 0)
         {
             if (IsReloading)
@@ -109,6 +128,7 @@ public class PlayerCombat : MonoBehaviour
     private void LateUpdate()
     {
         LockCrosshairToScreenCenter();
+        if (Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled)) return;
         HandleSpineBending();
     }
 
@@ -160,7 +180,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void HandleFireModeSwitch()
     {
-        if (Input.GetKeyDown(switchModeKey))
+        if (inputSource != null ? inputSource.ModePressed : Input.GetKeyDown(switchModeKey))
         {
             InterruptShooting();
             currentFireMode = (FireMode)(((int)currentFireMode + 1) % 3);
@@ -169,11 +189,13 @@ public class PlayerCombat : MonoBehaviour
 
     private void HandleReloading()
     {
-        if (Input.GetKeyDown(reloadKey) && currentAmmo < maxAmmo) StartReload();
+        if ((inputSource != null ? inputSource.ReloadPressed : Input.GetKeyDown(reloadKey)) && CanReload) StartReload();
+        if (inputSource != null && CurrentAmmo <= 0 && CanReload && !IsReloading) StartReload();
     }
 
     private void StartReload()
     {
+        if (IsReloading || !CanReload || (health != null && health.IsDead)) return;
         InterruptShooting();
         IsReloading = true;
         reloadStartedAt = Time.time;
@@ -184,7 +206,8 @@ public class PlayerCombat : MonoBehaviour
 
     private void FinishReload()
     {
-        currentAmmo = maxAmmo;
+        if (!IsReloading) return;
+        ammo.Reload();
         IsReloading = false;
         playerAnimation.StopLayer(1);
     }
@@ -194,8 +217,8 @@ public class PlayerCombat : MonoBehaviour
         if (IsReloading) return;
         if (health != null && health.CurrentHealth <= 0) return;
 
-        bool fireDown = Input.GetKeyDown(fireKey);
-        bool fireUp = Input.GetKeyUp(fireKey);
+        bool fireDown = inputSource != null ? inputSource.FirePressed : Input.GetKeyDown(fireKey);
+        bool fireUp = inputSource != null ? inputSource.FireReleased : Input.GetKeyUp(fireKey);
 
         if (currentFireMode == FireMode.Auto && fireUp)
         {
@@ -203,7 +226,8 @@ public class PlayerCombat : MonoBehaviour
             return;
         }
 
-        if (fireDown && Time.time >= nextFireTime && currentAmmo > 0) Shoot();
+        bool autoHeld = currentFireMode == FireMode.Auto && inputSource != null && inputSource.FireHeld && !IsShooting;
+        if ((fireDown || autoHeld) && Time.time >= nextFireTime && CurrentAmmo > 0) Shoot();
     }
 
     private void Shoot()
@@ -232,7 +256,7 @@ public class PlayerCombat : MonoBehaviour
             case FireMode.Auto:
                 playerAnimation.Play("Shoot_Autoshot_AR", 1, 0.1f);
                 shootActionTimer = 999f;
-                shotsToFire = currentAmmo;
+                shotsToFire = CurrentAmmo;
                 interval = fireRateAuto;
                 break;
         }
@@ -255,7 +279,12 @@ public class PlayerCombat : MonoBehaviour
     private void LockCrosshairToScreenCenter()
     {
         if (crosshairUI == null) return;
-        crosshairUI.anchoredPosition = Vector2.zero;
+        var parent = crosshairUI.parent as RectTransform;
+        Camera uiCamera = crosshairCanvas != null && crosshairCanvas.renderMode != RenderMode.ScreenSpaceOverlay
+            ? crosshairCanvas.worldCamera : null;
+        if (parent != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(parent,
+            new Vector2(Screen.width * 0.5f, Screen.height * 0.5f), uiCamera, out Vector2 point))
+            crosshairUI.anchoredPosition = point - parent.rect.center;
     }
 
     private Vector3 GetAimTarget()
@@ -310,17 +339,17 @@ public class PlayerCombat : MonoBehaviour
 
         for (int i = 0; i < shotsToFire; i++)
         {
-            if (currentAmmo <= 0 || IsReloading || (health != null && health.CurrentHealth <= 0f)) break;
+            if (CurrentAmmo <= 0 || IsReloading || (health != null && health.CurrentHealth <= 0f)) break;
 
             
-            if (currentFireMode == FireMode.Auto && !Input.GetKey(fireKey))
+            if (currentFireMode == FireMode.Auto && !(inputSource != null ? inputSource.FireHeld : Input.GetKey(fireKey)))
             {
                 break;
             }
 
-            currentAmmo--;
+            if (!ammo.SpendRound()) break;
             bool isAiming = playerController != null && playerController.IsAiming;
-            float recoilMultiplier = isAiming ? aimRecoilMultiplier : 1f;
+            float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier;
             if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);
 
             FireHitscan(isAiming);
@@ -356,8 +385,8 @@ public class PlayerCombat : MonoBehaviour
         yield return new WaitForSeconds(duration);
 
         // 时间到，火力打回原形
-        shotDamage = originalShotDamage;
-        fireRateAuto = originalFireRateAuto;
+        shotDamage = runDamage;
+        fireRateAuto = runFireRate;
         buffCoroutine = null;
     }
 
@@ -373,4 +402,40 @@ public class PlayerCombat : MonoBehaviour
         shotDamage = originalShotDamage;
         fireRateAuto = originalFireRateAuto;
     }
+
+    public void SuspendShooting()
+    {
+        if (IsShooting) InterruptShooting();
+    }
+
+    public void CancelActions()
+    {
+        CancelInvoke(nameof(FinishReload));
+        IsReloading = false;
+        InterruptShooting();
+    }
+
+    public void ResetFireMode() => currentFireMode = originalFireMode;
+
+    public void ApplyRunStats(BeachRunModel run, int permanentLevel)
+    {
+        CancelActions();
+        if (buffCoroutine != null) StopCoroutine(buffCoroutine);
+        buffCoroutine = null;
+        runDamage = originalShotDamage * (1f + permanentLevel * 0.1f + run.Level(BeachUpgrade.Damage) * 0.15f);
+        runFireRate = originalFireRateAuto / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
+        shotDamage = runDamage;
+        fireRateAuto = runFireRate;
+        fireRateSingle = originalFireRateSingle / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
+        burstInterval = originalBurstInterval / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
+        maxAmmo = originalMaxAmmo + run.Level(BeachUpgrade.Magazine) * 6;
+        reloadTime = originalReloadTime * (1f - run.Level(BeachUpgrade.Reload) * 0.15f);
+        runRecoilMultiplier = 1f - run.Level(BeachUpgrade.Recoil) * 0.2f;
+        ammo.SetCapacity(maxAmmo); // No free wave-end refill; finite supply persists throughout this run.
+        nextFireTime = Time.time;
+        spineBendWeight = 0f;
+    }
+
+    public void ResetAmmoForRun() => ammo.Reset(originalMaxAmmo, initialReserveAmmo);
+    public int AddReserveAmmo(int amount) => ammo.AddReserve(amount);
 }

@@ -21,6 +21,13 @@ public class Health : MonoBehaviour, IDamageable
     public float MaxHealth => maxHealth;
     public bool IsDead => isDead;
 
+    public void ResetHealth()
+    {
+        isDead = false;
+        currentHealth = maxHealth;
+        OnHealthChanged?.Invoke(1f);
+    }
+
     public float Heal(float amount)
     {
         if (isDead || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return 0f;

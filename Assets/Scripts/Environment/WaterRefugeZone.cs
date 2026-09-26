@@ -9,6 +9,26 @@ public sealed class WaterRefugeZone : MonoBehaviour
     [SerializeField, Min(0f)] private float exitTolerance = 0.08f;
     public MeshCollider SurfaceProbe => surfaceProbe;
 
+    // Navigation must not use the player's submerged-feet hysteresis: the baked mesh can sit
+    // slightly ABOVE a rendered shoreline. Keep a dry buffer for agents' radii/avoidance.
+    public bool IsWaterGround(Vector3 ground, float surfaceTolerance = 0.25f)
+    {
+        Vector3 surface;
+        return TryGetSurfacePoint(ground, out surface) && ground.y <= surface.y + surfaceTolerance;
+    }
+
+    public bool IsDryGround(Vector3 ground, float shoreClearance = 1.25f)
+    {
+        if (IsWaterGround(ground)) return false;
+        for (int i = 0; i < 8; i++)
+        {
+            float angle = i * Mathf.PI * 0.25f;
+            Vector3 sample = ground + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * shoreClearance;
+            if (IsWaterGround(sample)) return false;
+        }
+        return true;
+    }
+
     public bool ContainsFeet(Vector3 feet, bool previouslyInside = false)
     {
         if (surfaceProbe == null || refugeVolume == null || !isActiveAndEnabled) return false;

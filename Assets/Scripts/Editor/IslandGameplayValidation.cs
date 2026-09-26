@@ -51,6 +51,8 @@ public static class IslandGameplayValidation
             settings.ApplyModifiedPropertiesWithoutUndo();
             Invoke(refuge, "Awake");
             Invoke(refuge, "OnEnable");
+            Check(!refuge.RecoveryUnlocked, "Water recovery starts locked"); checks++;
+            refuge.UnlockRecoveryForRun();
             health.TakeDamage(50f);
             float testTime = Time.time + 100f;
             refuge.TickRecovery(wet, testTime, 1f);
@@ -166,14 +168,57 @@ public static class IslandGameplayValidation
             Physics.SyncTransforms();
             Check(!(bool)see.Invoke(ai, new object[] { false }), "Opaque walls block enemy vision"); checks++;
             wall.enabled = false;
+            Physics.SyncTransforms();
             refuge.TickRecovery(wet, 201f, 0f);
-            Check(!(bool)see.Invoke(ai, new object[] { false }), "Water cover defeats clear LOS"); checks++;
+            Check(refuge.IsInWater && (bool)see.Invoke(ai, new object[] { false }), "Water enemy sees player in water with clear LOS"); checks++;
             var schedule = (EnemyShotSchedule)typeof(EnemyAI).GetField("attackSchedule", Private).GetValue(ai);
-            schedule.Reset(0f);
-            schedule.TryBegin(0f, 2f, 0.45f, player.transform.position);
+            schedule.Reset(Time.time);
+            schedule.TryBegin(Time.time, 2f, 10f, hitbox.bounds.center);
             typeof(EnemyAI).GetField("nextThink", Private).SetValue(ai, float.PositiveInfinity);
             Invoke(ai, "Update");
-            Check(!schedule.IsPending, "Entering water cancels pending attack before release"); checks++;
+            Check(schedule.IsPending, "Water enemy keeps its pending attack after player enters water"); checks++;
+            var fire = typeof(EnemyAI).GetMethod("FireAtLockedPoint", Private);
+            value = health.CurrentHealth;
+            fire.Invoke(ai, new object[] { hitbox.bounds.center });
+            foreach (var filter in ai.GetComponentsInChildren<MeshFilter>())
+                if (filter.sharedMesh != null && !AssetDatabase.Contains(filter.sharedMesh)
+                    && !ownedMeshes.Contains(filter.sharedMesh)) ownedMeshes.Add(filter.sharedMesh);
+            Check(Mathf.Approximately(health.CurrentHealth, value - 10f), "Water enemy applies one configured shot of damage in water"); checks++;
+            refuge.TickRecovery(wet, Time.time + 3f, 1f);
+            Check(!refuge.IsHealing, "Water enemy damage still interrupts recovery"); checks++;
+            wall.enabled = true; Physics.SyncTransforms();
+            Check(!(bool)see.Invoke(ai, new object[] { false }), "Water enemy still needs unobstructed line of sight"); checks++;
+            wall.enabled = false; Physics.SyncTransforms();
+
+            // Exercise the same AI with the real land prefab's habitat configuration.
+            var landHabitat = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemy/Swarm09PA.prefab").GetComponent<EnemyHabitat>();
+            var habitatField = typeof(EnemyAI).GetField("habitat", Private);
+            var waterHabitat = (EnemyHabitat)habitatField.GetValue(ai);
+            habitatField.SetValue(ai, landHabitat);
+            Check(!(bool)see.Invoke(ai, new object[] { false }), "Water still conceals player from land enemy"); checks++;
+            value = health.CurrentHealth;
+            fire.Invoke(ai, new object[] { hitbox.bounds.center });
+            Check(health.CurrentHealth == value, "Land enemy cannot release damage through water cover"); checks++;
+            Invoke(ai, "Update");
+            Check(!schedule.IsPending, "Land enemy cancels pending attack on water entry"); checks++;
+            refuge.TickRecovery(dry, Time.time + 4f, 0f);
+            Check((bool)see.Invoke(ai, new object[] { false }), "Land enemy reacquires player after leaving water"); checks++;
+            refuge.TickRecovery(wet, Time.time + 5f, 0f);
+            habitatField.SetValue(ai, waterHabitat);
+
+            var director = new GameObject("SyntheticDirector").AddComponent<EnemyDirector>();
+            var waterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemy/Swarm08.prefab");
+            var landPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemy/Swarm09PA.prefab");
+            typeof(EnemyDirector).GetField("enemyPrefabs", Private).SetValue(director, new[] { waterPrefab, landPrefab });
+            typeof(EnemyDirector).GetField("habitatSettings", Private).SetValue(director, new[] { waterHabitat, landHabitat });
+            typeof(EnemyDirector).GetField("refuge", Private).SetValue(director, refuge);
+            foreach (var enemy in enemies) Invoke(enemy, "OnDisable");
+            var canSpawn = typeof(EnemyDirector).GetMethod("CanSpawn", Private);
+            Check((bool)canSpawn.Invoke(director, new object[] { 0 }) && !(bool)canSpawn.Invoke(director, new object[] { 1 }),
+                "While in water, water spawning continues and land spawning pauses"); checks++;
+            refuge.TickRecovery(dry, Time.time + 6f, 0f);
+            Check((bool)canSpawn.Invoke(director, new object[] { 0 }) && (bool)canSpawn.Invoke(director, new object[] { 1 }),
+                "Both habitats can spawn after leaving water"); checks++;
 
             Vector3 outside = arena.PlayableBounds.max + new Vector3(10f, 0f, 10f);
             Check(!arena.Contains(outside) && arena.Contains(arena.Clamp(outside, 2f)), "Navigation / spawn boundary clamp"); checks++;
