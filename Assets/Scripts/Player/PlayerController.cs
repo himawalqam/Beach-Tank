@@ -47,6 +47,7 @@ public class PlayerController : MonoBehaviour
     private float runSpeedMultiplier = 1f;
 
     public bool IsAiming => isAiming;
+    public void BindInput(PlayerInputRouter source) => inputSource = source;
 
     private MovementState movementState = MovementState.Falling;
 

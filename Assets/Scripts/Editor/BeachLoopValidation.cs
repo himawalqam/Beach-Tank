@@ -41,7 +41,7 @@ public static class BeachLoopValidation
         check(run.EarnedCoins == 80 && bank.Coins == 80, "Rewards accumulate");
         run.Choose(BeachUpgrade.Magazine);
         check(run.Level(BeachUpgrade.Damage) == 1 && run.Level(BeachUpgrade.Magazine) == 1, "Previous buffs retained");
-        check(run.LandCount == 6 && run.WaterCount == 2, "Final wave uses existing habitat limits");
+        check(run.LandCount == 0 && run.WaterCount == 0 && run.BossTier == 1, "First chapter ends in a solo Boss");
         bank.AddCoins(run.ClearWave());
         check(run.Phase == BeachRunPhase.Victory && run.CompletedWaves == 3 && bank.Coins == 160, "Finite victory and exact total");
         check(run.ClearWave() == 0 && !run.Pause(), "Victory cannot award again");
@@ -93,6 +93,7 @@ public static class BeachLoopValidation
             var view = clone.GetComponent<BeachRunUI>();
             var controller = new GameObject("SyntheticLoop").AddComponent<BeachRunController>();
             Field(controller, "view", view);
+            Field(controller, "ads", controller.gameObject.AddComponent<BeachRewardedAds>());
             var syntheticBank = new BeachProgress(160);
             Field(controller, "progress", syntheticBank);
             view.Bind(controller);
@@ -234,7 +235,7 @@ public static class BeachLoopValidation
             if (phase != "menu" && phase != "ad") run.Begin();
             if (phase == "upgrade") run.ClearWave();
             if (phase == "result") run.Fail();
-            if (phase == "supply") run.OpenSupply();
+            if (phase.StartsWith("supply")) run.OpenSupply();
             var view = canvasObject.GetComponent<BeachRunUI>();
             view.Show(run, new BeachProgress(160, 1), choices);
             view.UpdateEncounter(run, run.LandCount + run.WaterCount, 0, false);
@@ -242,7 +243,7 @@ public static class BeachLoopValidation
             var actualHealth = UnityEngine.Object.FindObjectOfType<PlayerController>().GetComponent<Health>();
             healthLabel.text = actualHealth.MaxHealth + " <size=55%>/ " + actualHealth.MaxHealth + "</size>";
             if (phase == "ad") view.ShowAdPlaceholder();
-            if (phase == "supply")
+            if (phase.StartsWith("supply"))
             {
                 var previewPlayer = UnityEngine.Object.FindObjectOfType<PlayerController>();
                 // Render initialized preview values without invoking Awake on the live player.
@@ -250,8 +251,13 @@ public static class BeachLoopValidation
                 previewAvatar.transform.position = Vector3.one * 19000f;
                 var previewHealth = previewAvatar.GetComponent<Health>(); var previewCombat = previewAvatar.GetComponent<PlayerCombat>();
                 Invoke(previewHealth, "Awake"); Invoke(previewCombat, "Awake"); previewHealth.TakeDamage(25f);
+                if (phase == "supply-empty")
+                {
+                    var ledger = (WeaponAmmo)typeof(PlayerCombat).GetField("ammo", Private).GetValue(previewCombat);
+                    ledger.Reset(30, 0); for (int i = 0; i < 30; i++) ledger.SpendRound();
+                }
                 view.ShowSupply(previewCombat, previewHealth, previewAvatar.GetComponent<PlayerWaterRefuge>(),
-                    "免费补给或本局广告能力 · 选一项继续战斗");
+                    phase == "supply-empty" ? "弹药已用尽，要补给吗？ · 观看广告领取 · 可以暂不领取" : "按需补给 · 观看广告领取 · 可以暂不领取");
             }
             var safe = (RectTransform)canvasObject.transform.Find("SafeArea");
             safe.anchorMin = Vector2.zero; safe.anchorMax = Vector2.one; safe.offsetMin = safe.offsetMax = Vector2.zero;

@@ -16,6 +16,10 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI supplyDetail, supplyHint, saveStatus, adDetail;
     [SerializeField] private UnityEngine.UI.Button simulateAdButton;
     [SerializeField] private UnityEngine.UI.Button skipSupplyButton;
+    [SerializeField] private UnityEngine.UI.Button skipUpgradeButton;
+    [SerializeField] private GameObject bossHud;
+    [SerializeField] private TextMeshProUGUI bossTitle;
+    [SerializeField] private UnityEngine.UI.Image bossFill;
     private BeachRunController controller;
     public bool AdPlaceholderOpen => adPanel != null && adPanel.activeSelf;
     private static readonly string[] Titles = { "威力强化", "扩容弹匣", "快速换弹", "高速射击", "轻快步伐", "稳定握持" };
@@ -41,6 +45,7 @@ public sealed class BeachRunUI : MonoBehaviour
         closeAdButton.onClick.AddListener(owner.CloseAd);
         if (simulateAdButton != null) simulateAdButton.onClick.AddListener(owner.SimulateRewardAd);
         if (skipSupplyButton != null) skipSupplyButton.onClick.AddListener(owner.SkipSupply);
+        if (skipUpgradeButton != null) skipUpgradeButton.onClick.AddListener(owner.SkipUpgrade);
         if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
         { int index = i; supplyButtons[i].onClick.AddListener(() => owner.ChooseSupply(index)); }
         for (int i = 0; i < upgradeButtons.Length; i++)
@@ -58,11 +63,12 @@ public sealed class BeachRunUI : MonoBehaviour
         pausePanel.SetActive(run.Phase == BeachRunPhase.Paused);
         resultPanel.SetActive(run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat);
         adPanel.SetActive(false);
+        if (bossHud != null) bossHud.SetActive(false);
         if (supplyPanel != null) supplyPanel.SetActive(run.Phase == BeachRunPhase.Supply);
-        if (saveStatus != null) saveStatus.text = BeachProgressStore.Status;
+        if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
         walletLabel.text = "金币 " + progress.Coins;
         menuDetail.text = "武器等级 " + progress.WeaponLevel + " / " + BeachProgress.MaxWeaponLevel
-            + "   ·   永久伤害 +" + progress.WeaponLevel * 10 + "%\n三波挑战 · 波间免费强化 · 失败保留已赚金币";
+            + "   ·   永久伤害 +" + progress.WeaponLevel * 10 + "%\n三关挑战 · 波间广告强化 · 失败保留已赚金币";
         SetUpgradeButton(menuUpgradeButton, progress);
         SetUpgradeButton(resultUpgradeButton, progress);
         if (run.Phase == BeachRunPhase.Upgrade)
@@ -71,7 +77,7 @@ public sealed class BeachRunUI : MonoBehaviour
             {
                 BeachUpgrade choice = choices[i];
                 upgradeLabels[i].text = Titles[(int)choice] + "\n<size=65%>" + Descriptions[(int)choice]
-                    + "\n本局等级 " + (run.Level(choice) + 1) + " / 2</size>";
+                    + "\n观看广告 · 本局有效</size>";
             }
         }
         if (run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
@@ -89,15 +95,14 @@ public sealed class BeachRunUI : MonoBehaviour
     private static void SetUpgradeButton(UnityEngine.UI.Button button, BeachProgress progress)
     {
         var label = button.GetComponentInChildren<TextMeshProUGUI>();
-        label.text = progress.WeaponLevel >= BeachProgress.MaxWeaponLevel ? "武器已满级"
-            : "升级武器  ·  " + progress.UpgradeCost + " 金币";
-        button.interactable = progress.CanUpgrade;
+        label.text = progress.WeaponLevel >= BeachProgress.MaxWeaponLevel ? "武器已满级" : "观看广告 · 武器强化";
+        button.interactable = progress.WeaponLevel < BeachProgress.MaxWeaponLevel;
     }
 
     public void UpdateEncounter(BeachRunModel run, int living, int pending, bool needsShore,
         Transform nearest = null, Transform player = null, Quaternion facing = default(Quaternion))
     {
-        waveLabel.text = "海岸挑战  " + run.Wave + " / 3";
+        waveLabel.text = "第 " + run.Chapter + " 章 · 关卡 " + ((run.Chapter - 1) * 3 + run.Wave) + " / 9";
         encounterLabel.text = needsShore ? "回到岸边，清理剩余陆地敌人"
             : "剩余敌人 " + (living + pending) + "  ·  本局金币 " + run.EarnedCoins;
         if (!needsShore && nearest != null && player != null)
@@ -123,8 +128,8 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         adPanel.SetActive(true);
         if (adDetail != null) adDetail.text = Application.isEditor
-            ? "Editor 测试 · 模拟完整观看才能获得本局能力\n关闭不发奖 · 正式发布需要配置抖音广告位"
-            : "仅完整观看可获得本局能力\n若广告暂不可用，请选择免费补给";
+            ? "此处有广告 · 未接入真实 SDK\nEditor 模拟完整观看才发奖 · 暂不领取不发奖"
+            : "此处有广告 · 未接入真实 SDK\n可以暂不领取，继续游戏";
         if (simulateAdButton != null) simulateAdButton.gameObject.SetActive(Application.isEditor);
     }
     public void ShowSupply(PlayerCombat combat, Health health, PlayerWaterRefuge refuge, string message)
@@ -132,13 +137,28 @@ public sealed class BeachRunUI : MonoBehaviour
         if (supplyPanel == null) return;
         supplyPanel.SetActive(true);
         supplyDetail.text = message;
-        supplyLabels[0].text = "弹药补给\n<size=65%>备弹 +60\n当前备弹 " + combat.ReserveAmmo + "\n免费领取</size>";
-        supplyLabels[1].text = "清凉急救\n<size=65%>生命 +30\n当前生命 " + Mathf.CeilToInt(health.CurrentHealth) + " / " + health.MaxHealth + "\n免费领取</size>";
+        supplyLabels[0].text = "弹药补给\n<size=65%>备弹 +60\n当前备弹 " + combat.ReserveAmmo + "\n观看广告领取</size>";
+        supplyLabels[1].text = "清凉急救\n<size=65%>恢复生命 +" + Mathf.CeilToInt(Mathf.Min(30f, health.MaxHealth - health.CurrentHealth)) + "\n当前生命 " + Mathf.CeilToInt(health.CurrentHealth) + " / " + health.MaxHealth + "\n观看广告领取</size>";
         bool unlocked = refuge != null && refuge.RecoveryUnlocked;
         supplyLabels[2].text = "海水疗愈\n<size=65%>水中慢速回血\n仅本局生效\n" + (unlocked ? "本局已获得" : "观看广告解锁") + "</size>";
-        supplyButtons[0].interactable = combat.ReserveAmmo < WeaponAmmo.ReserveLimit;
-        supplyButtons[1].interactable = !health.IsDead && health.CurrentHealth < health.MaxHealth;
-        supplyButtons[2].interactable = refuge != null && !unlocked;
+        int count = 0;
+        for (int i = 0; i < supplyButtons.Length; i++)
+        {
+            bool needed = BeachSupplyRules.CanOffer(i, combat, health, refuge);
+            supplyButtons[i].gameObject.SetActive(needed);
+            supplyButtons[i].interactable = needed;
+            if (needed) count++;
+        }
+        int slot = 0;
+        for (int i = 0; i < supplyButtons.Length; i++)
+        {
+            if (!supplyButtons[i].gameObject.activeSelf) continue;
+            var rect = (RectTransform)supplyButtons[i].transform;
+            var position = rect.anchoredPosition;
+            position.x = (slot++ - (count - 1) * 0.5f) * 248f;
+            rect.anchoredPosition = position;
+        }
+        if (count == 0) supplyDetail.text = "状态良好 · 暂时不需要补给 · 可以继续战斗";
     }
     public void UpdateSupplyHint(BeachSupplyDirector supplies, Transform player, PlayerWaterRefuge refuge, Quaternion facing)
     {
@@ -152,5 +172,15 @@ public sealed class BeachRunUI : MonoBehaviour
             ability = "光束补给：" + direction + " " + Mathf.CeilToInt(delta.magnitude) + " 米\n" + ability;
         }
         supplyHint.text = ability;
+    }
+    public void UpdateBoss(BeachBossController boss)
+    {
+        if (bossHud == null) return;
+        bool visible = boss != null && boss.Health != null && !boss.Health.IsDead;
+        bossHud.SetActive(visible);
+        if (!visible) return;
+        bossTitle.text = boss.Title + "  ·  " + Mathf.CeilToInt(boss.Health.CurrentHealth) + " / " + Mathf.CeilToInt(boss.Health.MaxHealth)
+            + (boss.Telegraphing ? "\n离开红圈！" : "\n" + boss.Mechanic);
+        bossFill.fillAmount = boss.Health.CurrentHealth / boss.Health.MaxHealth;
     }
 }

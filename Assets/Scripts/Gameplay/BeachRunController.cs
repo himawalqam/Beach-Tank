@@ -13,6 +13,9 @@ public sealed class BeachRunController : MonoBehaviour
     [SerializeField] private BeachRunUI view;
     [SerializeField] private BeachSupplyDirector supplies;
     [SerializeField] private BeachRewardedAds ads;
+    [SerializeField] private BeachCharacterCatalog characters;
+    [SerializeField] private CombatHUD combatHud;
+    [SerializeField] private UIManager healthHud;
     private readonly BeachRunModel run = new BeachRunModel();
     private readonly BeachUpgrade[] choices = new BeachUpgrade[3];
     private readonly System.Random random = new System.Random();
@@ -22,15 +25,21 @@ public sealed class BeachRunController : MonoBehaviour
     private float initialTimeScale = 1f;
     private bool initialized;
     private bool started;
+    [SerializeField] private bool useStandaloneHub = true;
+    private int selectedChapter = 1;
+    private BeachProfile profile;
     private int lastLiving = -1, lastPending = -1;
     private bool lastWet;
     private float nextHudRefresh;
+    private readonly BeachAmmoInvitation ammoInvitation = new BeachAmmoInvitation();
     public BeachRunModel Run => run;
     public BeachProgress Progress => progress;
     public bool AdPlaceholderOpen => view != null && view.AdPlaceholderOpen;
 
     private void Awake()
     {
+        profile = BeachProfileStore.Load();
+        BindSelectedCharacter();
         // Serialized references are set by the scene setup tool; do not create a parallel runtime bootstrap.
         if (player == null || combat == null || playerHealth == null || input == null || director == null || view == null)
         {
@@ -47,6 +56,27 @@ public sealed class BeachRunController : MonoBehaviour
         initialized = true;
     }
 
+    private void BindSelectedCharacter()
+    {
+        if (characters == null || player == null || view == null || director == null || cameraFollow == null) return;
+        var entry = characters.Find(profile.selectedCharacter);
+        if (entry == null || entry.isDefault || !entry.Available || !profile.unlockedCharacters.Contains(entry.id)) return;
+        var old = player.gameObject; var oldRefuge = old.GetComponent<PlayerWaterRefuge>();
+        var crosshair = old.GetComponent<PlayerCombat>().Crosshair;
+        var avatar = Instantiate(entry.playerPrefab, old.transform.position, old.transform.rotation);
+        avatar.tag = old.tag; avatar.layer = old.layer;
+        player = avatar.GetComponent<PlayerController>(); combat = avatar.GetComponent<PlayerCombat>();
+        playerHealth = avatar.GetComponent<Health>(); input = avatar.GetComponent<PlayerInputRouter>(); waterRefuge = avatar.GetComponent<PlayerWaterRefuge>();
+        player.BindInput(input); combat.BindInput(input); cameraFollow.BindPlayer(avatar.transform, input);
+        combat.BindCrosshair(crosshair);
+        waterRefuge.BindEnvironment(oldRefuge.WaterZone, oldRefuge.Arena); director.BindPlayer(avatar.transform);
+        if (supplies != null) supplies.BindPlayer(player, combat);
+        if (combatHud != null) combatHud.BindPlayer(combat);
+        if (healthHud != null) healthHud.BindPlayer(playerHealth, combat, waterRefuge);
+        foreach (var control in view.GetComponentsInChildren<BeachTouchControl>(true)) control.BindInput(input);
+        old.SetActive(false); if (Application.isPlaying) Destroy(old); else DestroyImmediate(old);
+    }
+
     private void OnEnable()
     {
         if (!initialized) return;
@@ -60,7 +90,11 @@ public sealed class BeachRunController : MonoBehaviour
         if (!initialized) return;
         view.Bind(this);
         started = true;
-        Present();
+        int chapter;
+        if (BeachSceneFlow.Consume(out chapter)) { selectedChapter = chapter; StartRun(); }
+        else if (useStandaloneHub && Application.isEditor) StartRun();
+        else if (useStandaloneHub) BeachSceneFlow.ReturnToHub();
+        else Present();
     }
 
     private void Update()
@@ -74,6 +108,11 @@ public sealed class BeachRunController : MonoBehaviour
             else if (run.Phase == BeachRunPhase.Supply) SkipSupply();
         }
         if (run.Phase != BeachRunPhase.Combat) return;
+        if (!playerHealth.IsDead && ammoInvitation.TryInvite(true, combat.TotalAmmo))
+        {
+            OpenSupply();
+            return;
+        }
         bool wet = waterRefuge != null && waterRefuge.IsInWater;
         if (lastLiving != director.LivingCount || lastPending != director.PendingCount || lastWet != wet || Time.unscaledTime >= nextHudRefresh)
         {
@@ -83,6 +122,7 @@ public sealed class BeachRunController : MonoBehaviour
                 director.GetNearestLivingEnemy(), player.transform, cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
             view.UpdateSupplyHint(supplies, player.transform, waterRefuge,
                 cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
+            view.UpdateBoss(director.ActiveBoss);
         }
     }
 
@@ -91,10 +131,11 @@ public sealed class BeachRunController : MonoBehaviour
         if (!initialized || AdPlaceholderOpen || run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Supply) return;
         if (ads != null) ads.Cancel();
         director.ClearEncounter();
-        run.Begin();
+        run.Begin(selectedChapter);
         combat.CancelActions();
         combat.ResetFireMode();
         combat.ResetAmmoForRun();
+        ammoInvitation.Reset();
         playerHealth.ResetHealth();
         player.ResetForRun(startPosition, startRotation);
         if (waterRefuge != null) waterRefuge.ResetForRun();
@@ -109,7 +150,7 @@ public sealed class BeachRunController : MonoBehaviour
         player.SetRunMovementBonus(run.Level(BeachUpgrade.Movement));
         lastLiving = lastPending = -1;
         Present();
-        director.BeginEncounter(run.LandCount, run.WaterCount);
+        director.BeginEncounter(run.LandCount, run.WaterCount, run.BossTier);
     }
 
     private void OnEncounterCleared()
@@ -119,6 +160,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (reward == 0) return;
         progress.AddCoins(reward);
         BeachProgressStore.Save(progress);
+        if (run.Phase == BeachRunPhase.Victory) { profile.CompleteChapter(run.Chapter); BeachProfileStore.Save(profile); }
         combat.CancelActions();
         director.ClearEncounter();
         if (run.Phase == BeachRunPhase.Victory && supplies != null) supplies.StopRun();
@@ -128,9 +170,16 @@ public sealed class BeachRunController : MonoBehaviour
 
     public void ChooseUpgrade(int index)
     {
-        if (AdPlaceholderOpen || index < 0 || index >= choices.Length || !run.Choose(choices[index])) return;
-        StartWave();
+        if (AdPlaceholderOpen || run.Phase != BeachRunPhase.Upgrade || ads == null || index < 0 || index >= choices.Length) return;
+        BeachUpgrade choice = choices[index];
+        view.ShowRewardAd();
+        ads.Request(watched => {
+            if (run.Phase != BeachRunPhase.Upgrade) return;
+            view.HideAdPlaceholder();
+            if (watched && run.Choose(choice)) StartWave();
+        });
     }
+    public void SkipUpgrade() { if (!AdPlaceholderOpen && run.SkipUpgrade()) StartWave(); }
 
     private void OnPlayerDied()
     {
@@ -164,20 +213,21 @@ public sealed class BeachRunController : MonoBehaviour
         if (supplies != null) supplies.StopRun();
         if (ads != null) ads.Cancel();
         run.Menu();
-        Present();
+        if (useStandaloneHub) BeachSceneFlow.ReturnToHub(); else Present();
     }
 
     public void BuyWeaponUpgrade()
     {
         if (AdPlaceholderOpen || (run.Phase != BeachRunPhase.Menu && run.Phase != BeachRunPhase.Victory && run.Phase != BeachRunPhase.Defeat)) return;
-        if (progress.BuyUpgrade()) BeachProgressStore.Save(progress);
-        Present();
+        if (ads == null || progress.WeaponLevel >= BeachProgress.MaxWeaponLevel) return;
+        view.ShowRewardAd();
+        ads.Request(watched => { view.HideAdPlaceholder(); if (watched && progress.GrantRewardedUpgrade()) BeachProgressStore.Save(progress); Present(); });
     }
 
     public void ShowAdPlaceholder()
     {
         if (run.Phase != BeachRunPhase.Menu && run.Phase != BeachRunPhase.Victory && run.Phase != BeachRunPhase.Defeat) return;
-        view.ShowAdPlaceholder(); // No SDK, no timers, no currency or fake completed-ad callback.
+        BuyWeaponUpgrade();
     }
 
     public bool OpenSupply()
@@ -185,28 +235,29 @@ public sealed class BeachRunController : MonoBehaviour
         if (playerHealth.IsDead || !run.OpenSupply()) return false;
         combat.SuspendShooting();
         Present();
-        view.ShowSupply(combat, playerHealth, waterRefuge, "免费补给或本局广告能力 · 选一项继续战斗");
+        view.ShowSupply(combat, playerHealth, waterRefuge, combat.TotalAmmo == 0
+            ? "弹药已用尽，要补给吗？ · 观看广告领取 · 可以暂不领取"
+            : "只显示当前需要的补给 · 观看广告领取一项 · 或暂不领取");
         return true;
     }
     public void ChooseSupply(int index)
     {
         if (run.Phase != BeachRunPhase.Supply || AdPlaceholderOpen || index < 0 || index > 2) return;
-        if (index == (int)BeachSupply.Ammo)
-        { if (combat.AddReserveAmmo(60) == 0) return; FinishSupply(); }
-        else if (index == (int)BeachSupply.Healing)
-        { if (playerHealth.Heal(30f) <= 0) return; FinishSupply(); }
-        else
+        if (ads == null || !BeachSupplyRules.CanOffer(index, combat, playerHealth, waterRefuge)) return;
+        view.ShowRewardAd();
+        ads.Request(watched =>
         {
-            if (waterRefuge == null || waterRefuge.RecoveryUnlocked || ads == null) return;
-            view.ShowRewardAd();
-            ads.Request(watched =>
+            if (run.Phase != BeachRunPhase.Supply) return;
+            view.HideAdPlaceholder();
+            if (watched && BeachSupplyRules.CanOffer(index, combat, playerHealth, waterRefuge))
             {
-                if (run.Phase != BeachRunPhase.Supply) return;
-                view.HideAdPlaceholder();
-                if (watched && waterRefuge.UnlockRecoveryForRun()) FinishSupply();
-                else view.ShowSupply(combat, playerHealth, waterRefuge, "广告未完成或暂不可用 · 可以选择免费补给");
-            });
-        }
+                if (index == 0) combat.AddReserveAmmo(60);
+                else if (index == 1) playerHealth.Heal(30f);
+                else waterRefuge.UnlockRecoveryForRun();
+                FinishSupply();
+            }
+            else view.ShowSupply(combat, playerHealth, waterRefuge, "广告未完成 · 未发奖励 · 可以暂不领取");
+        });
     }
     private void FinishSupply()
     {
@@ -224,9 +275,9 @@ public sealed class BeachRunController : MonoBehaviour
         if (ads != null) ads.Cancel();
         view.HideAdPlaceholder();
         if (run.Phase == BeachRunPhase.Supply)
-            view.ShowSupply(combat, playerHealth, waterRefuge, "未获得广告能力 · 请选择一项补给");
+            view.ShowSupply(combat, playerHealth, waterRefuge, "未获得奖励 · 可重新选择或暂不领取");
     }
-    public void SimulateRewardAd() { if (run.Phase == BeachRunPhase.Supply && ads != null) ads.SimulateCompleted(); }
+    public void SimulateRewardAd() { if (ads != null) ads.SimulateCompleted(); }
 
     private void Present()
     {

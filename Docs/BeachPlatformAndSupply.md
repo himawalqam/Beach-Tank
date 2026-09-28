@@ -1,5 +1,7 @@
 # 本轮补给、抖音存储和游戏感设计
 
+后续更新：所有可选补给改为广告占位确认后领取，并增加独立大厅、个人操作布局与章节存档。当前实施与验证记录见 [BeachMainMenuAndBoss.md](BeachMainMenuAndBoss.md)；本文的早期“免费补给”描述不再适用，平台 SDK 仍未接入。
+
 ## 平台边界：先查官方要求，再设计接口
 
 抖音 Unity 小游戏不等同于直接托管一个普通 WebGL 网页。官方有 Android 原生与 WebGL/WASM 两条方案，仍需适配 SDK/转换链；当前保留 Unity 2022.3.62f3c1 与 StandaloneWindows64，没有擅自切平台、装 SDK 或发布。将来应先确认所选 TTSDK 对当前 Unity 版本的兼容性，并完成开发者账号/Unity 游戏类型注册。[官方 Unity 接入指南](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/game-engine/rd-to-SCgame/unity-game-access/install-connect/sc_access_guide)

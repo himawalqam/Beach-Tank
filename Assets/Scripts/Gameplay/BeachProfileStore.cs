@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[Serializable]
+public sealed class BeachControlPose
+{
+    public string id;
+    public float x, y, scale = 1f;
+    public BeachControlPose Copy() => new BeachControlPose { id = id, x = x, y = y, scale = scale };
+}
+
+[Serializable]
+public sealed class BeachProfile
+{
+    public int unlockedChapter = 1;
+    public string selectedCharacter = "default";
+    public List<string> unlockedCharacters = new List<string> { "default" };
+    public List<BeachControlPose> controls = new List<BeachControlPose>();
+    public void CompleteChapter(int chapter) => unlockedChapter = Mathf.Max(unlockedChapter, Mathf.Clamp(chapter + 1, 1, 3));
+    public bool Unlock(string id)
+    {
+        if (string.IsNullOrEmpty(id) || unlockedCharacters.Contains(id)) return false;
+        unlockedCharacters.Add(id); return true;
+    }
+    public BeachControlPose FindControl(string id) => controls.Find(p => p.id == id);
+}
+
+/// <summary>Independent versioned profile. Never rewrites the existing wallet v2 or saves run-only powers.</summary>
+public sealed class BeachProfileRepository
+{
+    public const string Key = "BeachTank.Profile.v1", BackupKey = Key + ".backup";
+    [Serializable] private sealed class Envelope { public int version; public string data, checksum; }
+    private readonly IBeachStorage storage;
+    private bool writable;
+    private string lastGood;
+    public string Status { get; private set; } = "";
+    public BeachProfileRepository(IBeachStorage storage) { this.storage = storage; }
+    public BeachProfile Load()
+    {
+        writable = false;
+        string raw;
+        if (!storage.TryRead(Key, out raw)) { Status = "存档读取失败 · 未覆盖原数据"; return new BeachProfile(); }
+        if (string.IsNullOrEmpty(raw)) { writable = true; return new BeachProfile(); }
+        BeachProfile profile; bool future;
+        if (Decode(raw, out profile, out future)) { writable = true; lastGood = raw; return profile; }
+        if (future) { Status = "存档来自新版本 · 当前仅可临时体验"; return new BeachProfile(); }
+        if (storage.TryRead(BackupKey, out raw) && Decode(raw, out profile, out future))
+        { writable = true; lastGood = raw; Status = "已恢复上次有效存档"; return profile; }
+        Status = "存档异常 · 保留原数据，当前仅可临时体验";
+        return new BeachProfile();
+    }
+    public bool Save(BeachProfile profile)
+    {
+        if (!writable) return false;
+        string next = Encode(profile); BeachProfile verified; bool future;
+        if (!Decode(next, out verified, out future)) { Status = "布局数据无效 · 本次未保存"; return false; }
+        if (!string.IsNullOrEmpty(lastGood) && !storage.TryWrite(BackupKey, lastGood))
+        { Status = "备份失败 · 本次未保存"; return false; }
+        if (!storage.TryWrite(Key, next)) { Status = "存档写入失败 · 本次未保存"; return false; }
+        lastGood = next; Status = ""; return true;
+    }
+    public static string Encode(BeachProfile profile)
+    {
+        string data = JsonUtility.ToJson(profile);
+        return JsonUtility.ToJson(new Envelope { version = 1, data = data, checksum = Hash(data) });
+    }
+    public static bool Decode(string raw, out BeachProfile profile, out bool future)
+    {
+        profile = null; future = false;
+        try
+        {
+            var env = JsonUtility.FromJson<Envelope>(raw);
+            if (env == null) return false;
+            if (env.version > 1) { future = true; return false; }
+            if (env.version != 1 || string.IsNullOrEmpty(env.data) || env.checksum != Hash(env.data)) return false;
+            var p = JsonUtility.FromJson<BeachProfile>(env.data);
+            if (p == null || p.unlockedChapter < 1 || p.unlockedChapter > 3 || p.controls == null || p.controls.Count > 16
+                || p.unlockedCharacters == null || p.unlockedCharacters.Count > 64 || string.IsNullOrEmpty(p.selectedCharacter)) return false;
+            var ids = new HashSet<string>();
+            foreach (var pose in p.controls)
+                if (pose == null || string.IsNullOrEmpty(pose.id) || !ids.Add(pose.id) || !Finite(pose.x) || !Finite(pose.y)
+                    || !Finite(pose.scale) || pose.x < 0 || pose.x > 1 || pose.y < 0 || pose.y > 1 || pose.scale < 0.65f || pose.scale > 1.6f) return false;
+            foreach (string id in p.unlockedCharacters) if (string.IsNullOrEmpty(id) || id.Length > 64) return false;
+            if (!p.unlockedCharacters.Contains("default") || !p.unlockedCharacters.Contains(p.selectedCharacter)) return false;
+            profile = p; return true;
+        }
+        catch (ArgumentException) { return false; }
+    }
+    private static bool Finite(float n) => !float.IsNaN(n) && !float.IsInfinity(n);
+    private static string Hash(string value)
+    {
+        uint h = 2166136261;
+        foreach (char c in value) { h ^= c; h = unchecked(h * 16777619); }
+        return h.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+}
+
+public static class BeachProfileStore
+{
+    private static BeachProfileRepository repository;
+    public static string Status => repository != null ? repository.Status : "";
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Reset() => repository = null;
+    public static BeachProfile Load() { repository = new BeachProfileRepository(new BeachPlatformStorage()); return repository.Load(); }
+    public static bool Save(BeachProfile profile) => repository != null && repository.Save(profile);
+}

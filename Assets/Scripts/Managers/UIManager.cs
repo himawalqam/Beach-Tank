@@ -3,6 +3,8 @@ using TMPro;
 
 public class UIManager : MonoBehaviour
 {
+    public void BindPlayer(Health health, PlayerCombat weapon, PlayerWaterRefuge refuge)
+    { playerHealth = health; playerCombat = weapon; playerRefuge = refuge; lastHealth = lastAmmo = lastRecoveryState = -1; }
     [Header("UI 引用")]
     [SerializeField] private TextMeshProUGUI healthText;
     [SerializeField] private TextMeshProUGUI ammoText;

@@ -1,5 +1,7 @@
 # 海岸小队：基础手游循环
 
+更新：独立大厅、广告领取强化、操作布局和 3 档 Boss 已接入。当前行为以 [BeachMainMenuAndBoss.md](BeachMainMenuAndBoss.md) 为准；以下保留基础版本记录，“免费三选一”等旧规则已被新版本替代。
+
 已接入 `Assets/Scenes/SampleScene.unity`。沿用现有角色、敌人、射线武器、水域规则和地形，不切换 Android、不安装广告 SDK、不重新烘焙 NavMesh。
 
 ## 循环与奖励

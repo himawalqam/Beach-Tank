@@ -12,6 +12,7 @@ public sealed class EnemyHabitat : MonoBehaviour
     [SerializeField, Min(1)] private int populationLimit = 8;
     [SerializeField] private Vector2 spawnDistance = new Vector2(15f, 25f);
     [SerializeField] private Vector2 flightHeightRange = new Vector2(0.8f, 2.4f);
+    [SerializeField] private bool groundedMovement;
     [SerializeField, Min(0.5f)] private float shoreClearance = 1.25f;
     private static WaterRefugeZone cachedZone;
     private static Vector3[] waterPoints, landPoints;
@@ -21,7 +22,7 @@ public sealed class EnemyHabitat : MonoBehaviour
     public float SpawnWeight => spawnWeight;
     public int PopulationLimit => populationLimit;
     public Vector2 SpawnDistance => spawnDistance;
-    public Vector2 FlightHeightRange => flightHeightRange;
+    public Vector2 FlightHeightRange => groundedMovement ? new Vector2(0.05f, 0.08f) : flightHeightRange;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetCache() { cachedZone = null; waterPoints = landPoints = null; }

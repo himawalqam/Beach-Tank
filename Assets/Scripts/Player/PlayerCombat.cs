@@ -6,6 +6,13 @@ public enum FireMode { Single, Burst, Auto }
 [RequireComponent(typeof(PlayerAnimation), typeof(Animator))]
 public class PlayerCombat : MonoBehaviour
 {
+    public void BindInput(PlayerInputRouter source) => inputSource = source;
+    public void BindCrosshair(RectTransform target)
+    {
+        crosshairUI = target;
+        crosshairCanvas = target != null ? target.GetComponentInParent<Canvas>() : null;
+    }
+    public RectTransform Crosshair => crosshairUI;
     [Header("武器设置")]
     [SerializeField] private Transform firePoint;
     [SerializeField, Min(0f)] private float shotDamage = 20f;
@@ -39,6 +46,9 @@ public class PlayerCombat : MonoBehaviour
     // 【新增】：用于解决手臂和脊椎脱节的额外骨骼槽位
     [SerializeField] private Transform rightArmBone;
     [SerializeField] private Transform leftArmBone;
+    [Tooltip("Optional rigid weapon for replacement characters. Original rig keeps its arm-based alignment.")]
+    [SerializeField] private Transform weaponVisual;
+    private Quaternion weaponRestLocalRotation;
     [SerializeField] private RectTransform crosshairUI;
 
     [Header("按键输入")]
@@ -80,6 +90,7 @@ public class PlayerCombat : MonoBehaviour
         animator = GetComponent<Animator>();
         health = GetComponent<Health>();
         if (shotFeedback == null) shotFeedback = GetComponent<ShotFeedback>();
+        weaponRestLocalRotation = weaponVisual != null ? weaponVisual.localRotation : Quaternion.identity;
         ammo.Reset(maxAmmo, initialReserveAmmo);
         originalShotDamage = shotDamage;
         originalFireRateAuto = fireRateAuto;
@@ -134,6 +145,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void HandleSpineBending()
     {
+        if (weaponVisual != null) weaponVisual.localRotation = weaponRestLocalRotation;
         if (aimCamera == null) aimCamera = Camera.main;
         if (spineBone == null || aimCamera == null) return;
 
@@ -162,7 +174,8 @@ public class PlayerCombat : MonoBehaviour
 
     private void AlignWeaponToAim(float weight)
     {
-        if (firePoint == null || rightArmBone == null) return;
+        Transform alignment = weaponVisual != null ? weaponVisual : rightArmBone;
+        if (firePoint == null || alignment == null) return;
 
         float correctionWeight = 1f - Mathf.Sqrt(1f - Mathf.Clamp01(weight));
         Vector3 aimTarget = GetAimTarget();
@@ -173,8 +186,8 @@ public class PlayerCombat : MonoBehaviour
 
             Quaternion correction = Quaternion.FromToRotation(firePoint.forward, aimDirection.normalized);
             correction = Quaternion.Slerp(Quaternion.identity, correction, correctionWeight);
-            rightArmBone.rotation = correction * rightArmBone.rotation;
-            if (leftArmBone != null) leftArmBone.rotation = correction * leftArmBone.rotation;
+            alignment.rotation = correction * alignment.rotation;
+            if (weaponVisual == null && leftArmBone != null) leftArmBone.rotation = correction * leftArmBone.rotation;
         }
     }
 

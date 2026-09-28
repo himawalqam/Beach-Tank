@@ -57,6 +57,7 @@ public class CameraFollow : MonoBehaviour
     private Vector3 currentCameraPosition;
     private PlayerController playerController;
     public Quaternion PlanarRotation => Quaternion.Euler(0f, yaw, 0f);
+    public void BindPlayer(Transform avatar, PlayerInputRouter source) { target = avatar; inputSource = source; playerController = avatar.GetComponent<PlayerController>(); }
 
     // --- 真实后坐力状态 ---
     private float recoilPitchVelocity; // 动态上跳速度

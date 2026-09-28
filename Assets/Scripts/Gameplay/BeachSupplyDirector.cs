@@ -23,6 +23,7 @@ public sealed class BeachSupplyDirector : MonoBehaviour
     private bool active, available, opened;
     public bool HasBeacon => available && !opened;
     public Vector3 Position => ground;
+    public void BindPlayer(PlayerController avatar, PlayerCombat weapon) { player = avatar; combat = weapon; }
 
     public void BeginRun() { StopRun(); active = true; nextAt = Time.time + firstDelay; }
     public void StopRun()
@@ -41,7 +42,7 @@ public sealed class BeachSupplyDirector : MonoBehaviour
         if (!active || owner == null || owner.Run.Phase != BeachRunPhase.Combat || player == null) return;
         if (!available)
         {
-            // Always leave a free ammunition route; running dry never requires an ad.
+            // Bring the optional rewarded supply sooner when ammunition runs dry.
             if (combat.TotalAmmo == 0) nextAt = Mathf.Min(nextAt, Time.time + 2f);
             if (Time.time < nextAt) return;
             nextAt = Time.time + 3f; // Failed projection retries, never a per-frame navigation query.

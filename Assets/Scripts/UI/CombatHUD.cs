@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class CombatHUD : MonoBehaviour
 {
+    public void BindPlayer(PlayerCombat weapon) { playerCombat = weapon; lastAmmo = lastMaxAmmo = lastReserve = -1; }
     [Header("References")]
     [SerializeField] private PlayerCombat playerCombat;
 

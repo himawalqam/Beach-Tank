@@ -26,6 +26,11 @@ public sealed class BeachProgress
         WeaponLevel++;
         return true;
     }
+    public bool GrantRewardedUpgrade()
+    {
+        if (WeaponLevel >= MaxWeaponLevel) return false;
+        WeaponLevel++; return true;
+    }
 }
 
 public static class BeachProgressStore

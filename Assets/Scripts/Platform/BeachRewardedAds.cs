@@ -29,6 +29,7 @@ public sealed class BeachAdGate
 [DisallowMultipleComponent]
 public sealed class BeachRewardedAds : MonoBehaviour
 {
+    [SerializeField] private bool placeholderOnly = true;
     [SerializeField] private string adUnitId = "";
     private readonly BeachAdGate gate = new BeachAdGate();
     [Serializable] private sealed class Result { public int id; public bool watched; }
@@ -42,6 +43,7 @@ public sealed class BeachRewardedAds : MonoBehaviour
     public void Request(Action<bool> completed)
     {
         int id = gate.Begin(completed);
+        if (placeholderOnly) return; // No platform call/SDK. Only explicit Editor completion or cancellation.
 #if UNITY_EDITOR
         // Intentional test control. No timer, closing the panel is not completion.
 #elif UNITY_WEBGL
@@ -59,13 +61,14 @@ public sealed class BeachRewardedAds : MonoBehaviour
     // Invoked only by the platform bridge's onClose/onError, never by successful show().
     public void OnPlatformRewardedResult(string json)
     {
+        if (placeholderOnly) return;
         try { var result = JsonUtility.FromJson<Result>(json); if (result != null) gate.Complete(result.id, result.watched); }
         catch (ArgumentException) { gate.Complete(gate.PendingId, false); }
     }
     public void Cancel()
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
-        if (Pending) BeachAdCancel(gate.PendingId);
+        if (!placeholderOnly && Pending) BeachAdCancel(gate.PendingId);
 #endif
         gate.Cancel();
     }

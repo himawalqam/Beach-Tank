@@ -20,6 +20,11 @@ public class Health : MonoBehaviour, IDamageable
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
     public bool IsDead => isDead;
+    public void SetEncounterMaxHealth(float value)
+    {
+        if (float.IsNaN(value) || float.IsInfinity(value)) return;
+        maxHealth = Mathf.Clamp(value, 1f, 10000f); ResetHealth();
+    }
 
     public void ResetHealth()
     {

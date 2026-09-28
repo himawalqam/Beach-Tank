@@ -9,6 +9,7 @@ public class EnemyDirector : MonoBehaviour
     [Header("核心引用")]
     [SerializeField] private Transform playerTransform;
     [SerializeField] private GameObject[] enemyPrefabs; // 可以放多种虫子
+    [SerializeField] private GameObject[] bossPrefabs; // Tier 1 / 2 / 3, independent visuals and animation rigs.
 
     [Header("动态刷怪圈 (甜甜圈区域)")]
     [SerializeField] private float minSpawnRadius = 15f; // 视野外，不穿帮
@@ -25,12 +26,22 @@ public class EnemyDirector : MonoBehaviour
     private readonly List<GameObject> ownedEnemies = new List<GameObject>();
     private bool encounterControlled, encounterRunning, encounterSuspended;
     private int pendingLand, pendingWater;
+    private int bossTier;
+    private bool pendingBoss;
+    public BeachBossController ActiveBoss { get; private set; }
     private float nextEncounterSpawn;
     public event System.Action EncounterCleared;
     public int LivingCount => currentEnemiesAlive;
-    public int PendingCount => pendingLand + pendingWater;
-    public int PendingLand => pendingLand;
+    public int PendingCount => pendingLand + pendingWater + (pendingBoss ? 1 : 0);
+    public int PendingLand => pendingLand + (pendingBoss ? 1 : 0);
     public bool EncounterRunning => encounterRunning;
+    public bool TryAddBossGuards(int count)
+    {
+        if (!encounterControlled || !encounterRunning || encounterSuspended || ActiveBoss == null || ActiveBoss.Health.IsDead) return false;
+        pendingLand += Mathf.Clamp(count, 0, 2);
+        return count > 0;
+    }
+    public void BindPlayer(Transform avatar) { playerTransform = avatar; InitializeReferences(); }
 
     public Transform GetNearestLivingEnemy()
     {
@@ -76,13 +87,14 @@ public class EnemyDirector : MonoBehaviour
         StopAllCoroutines();
     }
 
-    public void BeginEncounter(int landCount, int waterCount)
+    public void BeginEncounter(int landCount, int waterCount, int tier = 0)
     {
         UseEncounterControl();
         ClearEncounter();
         InitializeReferences();
         pendingLand = Mathf.Max(0, landCount);
         pendingWater = Mathf.Max(0, waterCount);
+        bossTier = Mathf.Clamp(tier, 0, 3); pendingBoss = bossTier > 0;
         encounterRunning = true;
         encounterSuspended = false;
         nextEncounterSpawn = Time.time;
@@ -114,6 +126,7 @@ public class EnemyDirector : MonoBehaviour
         encounterRunning = false;
         StopAllCoroutines();
         pendingLand = pendingWater = currentEnemiesAlive = 0;
+        pendingBoss = false; ActiveBoss = null;
         // Only runtime objects spawned by this director; never touch scene Geometry or manually placed enemies.
         for (int i = 0; i < ownedEnemies.Count; i++)
         {
@@ -136,6 +149,8 @@ public class EnemyDirector : MonoBehaviour
             if (enemy == null) continue;
             var ai = enemy.GetComponent<EnemyAI>();
             if (ai != null) ai.SetEncounterActive(active);
+            var boss = enemy.GetComponent<BeachBossController>();
+            if (boss != null) boss.SetEncounterActive(active);
         }
     }
 
@@ -162,10 +177,12 @@ public class EnemyDirector : MonoBehaviour
         if (playerTransform == null || enemyPrefabs == null || enemyPrefabs.Length == 0 || ObjectPoolManager.Instance == null)
             return;
 
-        int chosen = ChoosePrefab();
-        if (chosen < 0) return;
-        GameObject prefabToSpawn = enemyPrefabs[chosen];
-        EnemyHabitat habitat = habitatSettings[chosen];
+        bool dedicatedBoss = pendingBoss && bossPrefabs != null && bossTier <= bossPrefabs.Length && bossPrefabs[bossTier - 1] != null;
+        if (dedicatedBoss && refuge != null && refuge.IsInWater) return;
+        int chosen = dedicatedBoss ? -1 : ChoosePrefab();
+        if (!dedicatedBoss && chosen < 0) return;
+        GameObject prefabToSpawn = dedicatedBoss ? bossPrefabs[bossTier - 1] : enemyPrefabs[chosen];
+        EnemyHabitat habitat = dedicatedBoss ? prefabToSpawn.GetComponent<EnemyHabitat>() : habitatSettings[chosen];
         Vector2 distances = habitat != null ? habitat.SpawnDistance : new Vector2(minSpawnRadius, maxSpawnRadius);
         Vector3 spawnCenter = playerTransform.position;
         Vector2 samplingDistances = distances;
@@ -217,6 +234,15 @@ public class EnemyDirector : MonoBehaviour
                 return;
             EnemyAI ai = enemy.GetComponent<EnemyAI>();
             if (ai != null) ai.ConfigureTarget(playerTransform, refuge);
+            bool isBoss = pendingBoss && (habitat == null || !habitat.IsWater);
+            if (isBoss)
+            {
+                pendingBoss = false;
+                ActiveBoss = enemy.GetComponent<BeachBossController>();
+                if (ActiveBoss == null) ActiveBoss = enemy.AddComponent<BeachBossController>();
+                ActiveBoss.Configure(bossTier, playerTransform, refuge, this);
+                enemy.name = ActiveBoss.Title;
+            }
 
             Health hp = enemy.GetComponent<Health>();
             if (hp != null)
@@ -230,7 +256,7 @@ public class EnemyDirector : MonoBehaviour
             if (encounterControlled)
             {
                 if (habitat != null && habitat.IsWater) pendingWater--;
-                else pendingLand--;
+                else if (!isBoss) pendingLand--;
             }
             return;
         }
@@ -261,7 +287,7 @@ public class EnemyDirector : MonoBehaviour
     {
         if (enemyPrefabs[index] == null) return false;
         var settings = habitatSettings[index];
-        if (encounterControlled && (!encounterRunning || (settings != null && settings.IsWater ? pendingWater <= 0 : pendingLand <= 0))) return false;
+        if (encounterControlled && (!encounterRunning || (settings != null && settings.IsWater ? pendingWater <= 0 : pendingLand <= 0 && !pendingBoss))) return false;
         // Water remains a refuge from land enemies, not an invulnerability / spawn-pause exploit.
         if (refuge != null && refuge.IsInWater && (settings == null || !settings.IsWater)) return false;
         if (settings == null) return true;

@@ -19,8 +19,10 @@ public sealed class BeachTouchControl : MonoBehaviour, IPointerDownHandler, IPoi
     private bool lastActive;
     public BeachTouchAction Action => action;
     public PlayerInputRouter InputSource => input;
+    public void BindInput(PlayerInputRouter source) { Release(); input = source; }
 
     private void Awake() => CacheStick();
+    public void RefreshStickHome() { CacheStick(); Release(); stickRadius = stickBase != null ? stickBase.sizeDelta.x * 0.4166667f : stickRadius; }
     private void CacheStick()
     {
         rect = (RectTransform)transform;

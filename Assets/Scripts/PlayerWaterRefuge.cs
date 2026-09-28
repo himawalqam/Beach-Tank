@@ -21,6 +21,12 @@ public sealed class PlayerWaterRefuge : MonoBehaviour
     public bool IsHealing { get; private set; }
     public WaterRefugeZone WaterZone => waterZone;
     public ArenaBoundary Arena => arena;
+    public void BindEnvironment(WaterRefugeZone zone, ArenaBoundary bounds)
+    {
+        waterZone = zone; arena = bounds;
+        var capsule = GetComponent<CharacterController>();
+        if (zone != null && zone.SurfaceProbe != null) Physics.IgnoreCollision(capsule, zone.SurfaceProbe, true);
+    }
 
     public void ResetForRun()
     {
