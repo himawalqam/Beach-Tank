@@ -15,6 +15,7 @@ public class Health : MonoBehaviour, IDamageable
 
     private float currentHealth;
     private bool isDead;
+    private float protectedUntil;
 
     // 实现接口：向外公开当前血量（只读）
     public float CurrentHealth => currentHealth;
@@ -29,6 +30,7 @@ public class Health : MonoBehaviour, IDamageable
     public void ResetHealth()
     {
         isDead = false;
+        protectedUntil = 0f;
         currentHealth = maxHealth;
         OnHealthChanged?.Invoke(1f);
     }
@@ -40,6 +42,15 @@ public class Health : MonoBehaviour, IDamageable
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
         if (currentHealth > before) OnHealthChanged?.Invoke(currentHealth / maxHealth);
         return currentHealth - before;
+    }
+    public bool Revive(float health, float protectionSeconds = 3f)
+    {
+        if (!isDead || health <= 0f || float.IsNaN(health) || float.IsInfinity(health)) return false;
+        isDead = false;
+        currentHealth = Mathf.Clamp(health, 1f, maxHealth);
+        protectedUntil = Time.time + Mathf.Max(0f, protectionSeconds);
+        OnHealthChanged?.Invoke(currentHealth / maxHealth);
+        return true;
     }
 
     public event Action OnDeath;
@@ -53,7 +64,7 @@ public class Health : MonoBehaviour, IDamageable
 
     public void TakeDamage(float amount)
     {
-        if (isDead || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+        if (isDead || Time.time < protectedUntil || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
 
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);

@@ -1,0 +1,10 @@
+Original project HUD artwork generated with the built-in imagegen tool on 2026-09-29.
+WaterUnlocked.png: turquoise water droplet, ivory medical plus and open brass padlock.
+WaterLocked.png: matching gray-blue droplet, ivory medical plus and closed brass padlock.
+Both source PNGs preserve genuine transparency; Unity imports single sprites at 256px.
+
+Unlocked prompt:
+Use case: stylized-concept. Asset type: a single Unity mobile action game HUD sprite. Draw an original underwater healing UNLOCKED icon: a bold aqua turquoise water droplet containing a clear ivory medical plus, with a small open brass padlock attached at bottom right. Polished hand-painted stylized low-poly pirate/beach game art, thick dark navy outline, restrained highlights, simple readable silhouette at 48 pixels. Exactly one centered icon filling 85% of a square canvas, genuinely transparent background, no backdrop, no text, no letters, no watermark, no extra icon. This is the unlocked state; open padlock must clearly read as open.
+
+Locked edit prompt:
+Use case: precise-object-edit. Edit the just generated underwater healing unlocked HUD icon into its LOCKED state. Keep exactly the same droplet silhouette, centered square composition, navy outline, ivory medical plus and hand-painted low-poly beach game style. Change droplet palette to muted desaturated slate blue-gray and change the brass OPEN padlock into a clearly CLOSED padlock, shackle attached at both ends. No text, no watermark, no extra symbol, no background. Preserve genuinely transparent background. Readable at 48 pixels. Deliver a single isolated locked icon.

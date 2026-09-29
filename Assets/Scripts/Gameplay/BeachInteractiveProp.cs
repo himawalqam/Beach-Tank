@@ -1,0 +1,99 @@
+using UnityEngine;
+
+/// <summary>Optional tactical props: supplies are free, barrels and cannons can hurt enemies.</summary>
+public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
+{
+    public enum Kind { AmmoCrate, MedicineChest, PowderBarrel, Cannon }
+    private Kind kind;
+    private PlayerCombat combat;
+    private Health playerHealth;
+    private Transform player;
+    private EnemyDirector enemies;
+    private float durability = 35f, readyAt;
+    private int cannonShots = 3;
+    private bool used;
+    private readonly HitscanWeapon hitscan = new HitscanWeapon();
+    public float CurrentHealth => used ? 0f : durability;
+    public string ActionTitle => kind == Kind.AmmoCrate ? "拾取弹药" : kind == Kind.MedicineChest ? "打开急救箱" : kind == Kind.PowderBarrel ? "引爆火药桶" : "发射岸防炮";
+    public string Hint => kind == Kind.AmmoCrate ? "备弹 +24 · 免费" : kind == Kind.MedicineChest ? "恢复 20 生命 · 免费"
+        : kind == Kind.PowderBarrel ? "爆炸范围 6 米 · 也可射击引爆" : "近处敌人受击 · 剩余 " + cannonShots + " 发";
+    public void Initialize(Kind type, Transform avatar, PlayerCombat weapon, Health health, EnemyDirector director)
+    { kind = type; player = avatar; combat = weapon; playerHealth = health; enemies = director; }
+    public bool CanUse
+    {
+        get
+        {
+            if (used || player == null || playerHealth == null || playerHealth.IsDead || Time.time < readyAt) return false;
+            Vector3 delta = transform.position - player.position; delta.y = 0f;
+            if (delta.sqrMagnitude > 2.8f * 2.8f || Mathf.Abs(transform.position.y - player.position.y) > 3f) return false;
+            if (kind == Kind.AmmoCrate) return combat != null && combat.ReserveAmmo < WeaponAmmo.ReserveLimit;
+            if (kind == Kind.MedicineChest) return playerHealth.CurrentHealth < playerHealth.MaxHealth;
+            if (kind == Kind.Cannon)
+            {
+                RaycastHit hit; Transform target;
+                return cannonShots > 0 && enemies != null && TryCannonHit(out hit, out target);
+            }
+            return true;
+        }
+    }
+    public bool TryUse()
+    {
+        if (!CanUse) return false;
+        if (kind == Kind.Cannon) return FireCannon();
+        if (kind == Kind.AmmoCrate) combat.AddReserveAmmo(24);
+        else if (kind == Kind.MedicineChest) playerHealth.Heal(20f);
+        else Detonate();
+        used = true; gameObject.SetActive(false); return true;
+    }
+    public void TakeDamage(float amount)
+    {
+        if (used || kind != Kind.PowderBarrel || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+        durability -= amount;
+        if (durability > 0f) return;
+        Detonate(); used = true; gameObject.SetActive(false);
+    }
+    private void Detonate()
+    {
+        BeachPropBurst.Show(transform.position, transform.position, true, transform.parent);
+        // Only living enemies are affected; no chain reactions or collateral player death.
+        foreach (EnemyAI enemy in EnemyAI.ActiveEnemies)
+        {
+            if (enemy == null || enemy.State == EnemyAI.AIState.Dead || Vector3.Distance(enemy.transform.position, transform.position) > 6f) continue;
+            Vector3 origin = transform.position + Vector3.up * 0.9f;
+            Vector3 aim = enemy.transform.position + Vector3.up * 0.8f;
+            RaycastHit hit;
+            if (hitscan.TryGetHit(new Ray(origin, aim - origin), 8f, Physics.DefaultRaycastLayers, transform, out hit))
+                HitscanWeapon.ApplyDamage(hit, 75f, enemy.transform);
+        }
+    }
+    private bool FireCannon()
+    {
+        RaycastHit hit; Transform target;
+        if (!TryCannonHit(out hit, out target) || !HitscanWeapon.ApplyDamage(hit, 95f, target)) return false;
+        Vector3 direction = hit.point - (transform.position + Vector3.up * 1.1f);
+        Vector3 flat = direction; flat.y = 0f;
+        if (flat.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(flat);
+        BeachPropBurst.Show(transform.position + Vector3.up * 1.1f, hit.point, false, transform.parent);
+        cannonShots--; readyAt = Time.time + 8f;
+        if (cannonShots == 0) used = true;
+        return true;
+    }
+    private bool TryCannonHit(out RaycastHit nearest, out Transform target)
+    {
+        nearest = default; target = null;
+        float distance = 35f * 35f;
+        Vector3 origin = transform.position + Vector3.up * 1.1f;
+        foreach (var enemy in EnemyAI.ActiveEnemies)
+        {
+            if (enemy == null || enemy.State == EnemyAI.AIState.Dead) continue;
+            Vector3 aim = enemy.transform.position + Vector3.up;
+            float squared = (aim - origin).sqrMagnitude;
+            if (squared > distance) continue;
+            RaycastHit hit;
+            if (!hitscan.TryGetHit(new Ray(origin, aim - origin), 36f, Physics.DefaultRaycastLayers, transform, out hit)
+                || !hit.collider.transform.IsChildOf(enemy.transform)) continue;
+            distance = squared; nearest = hit; target = enemy.transform;
+        }
+        return target != null;
+    }
+}

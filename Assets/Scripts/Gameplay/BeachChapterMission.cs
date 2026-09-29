@@ -10,10 +10,33 @@ public sealed class BeachChapterMission : MonoBehaviour
     private EnemyDirector enemies;
     private Transform player;
     private Health playerHealth;
+    private PlayerCombat combat;
     private PlayerWaterRefuge refuge;
     private GameObject missionRoot, hazardMarker, escort;
     private readonly List<GameObject> objectiveObjects = new List<GameObject>();
     private readonly List<Vector3> route = new List<Vector3>();
+    private readonly List<BeachInteractiveProp> props = new List<BeachInteractiveProp>();
+    public BeachInteractiveProp NearbyProp
+    {
+        get
+        {
+            BeachInteractiveProp closest = null;
+            float distance = float.PositiveInfinity;
+            foreach (var prop in props)
+            {
+                if (prop == null || !prop.gameObject.activeInHierarchy || !prop.CanUse) continue;
+                float squared = (prop.transform.position - player.position).sqrMagnitude;
+                if (squared >= distance) continue;
+                closest = prop; distance = squared;
+            }
+            return closest;
+        }
+    }
+    public bool TryInteract()
+    {
+        var prop = NearbyProp;
+        return active && prop != null && prop.TryUse();
+    }
     private int objectiveGoal, objectiveCount, routeIndex;
     private float objectiveClock, zoneClock, hazardClock, hazardWarning;
     private bool active;
@@ -26,9 +49,9 @@ public sealed class BeachChapterMission : MonoBehaviour
     public bool HasObjectiveMarker => missionType == BeachMissionType.Recover || missionType == BeachMissionType.Demolish
         || missionType == BeachMissionType.Secure || missionType == BeachMissionType.Escort;
 
-    public void Configure(EnemyDirector director, Transform playerTransform, Health health, PlayerWaterRefuge water)
+    public void Configure(EnemyDirector director, Transform playerTransform, Health health, PlayerWaterRefuge water, PlayerCombat weapon = null)
     {
-        enemies = director; player = playerTransform; playerHealth = health; refuge = water;
+        enemies = director; player = playerTransform; playerHealth = health; refuge = water; combat = weapon;
     }
 
     public void Begin(int chapterId, int wave)
@@ -47,6 +70,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         missionRoot = new GameObject("Chapter " + chapter.Id + " · " + chapter.Title);
         active = true;
         SpawnSetpiece(chapter.Setpiece);
+        SpawnInteractiveProps(wave);
         if (missionType == BeachMissionType.Recover) SpawnCollectibles(chapter.ObjectiveProp);
         else if (missionType == BeachMissionType.Demolish) SpawnTargets(chapter.ObjectiveProp);
         else if (missionType == BeachMissionType.Secure) SpawnControlPoints(chapter.ObjectiveProp);
@@ -97,6 +121,57 @@ public sealed class BeachChapterMission : MonoBehaviour
             trigger.isTrigger = true; trigger.radius = 1.8f;
             item.AddComponent<BeachMissionPickup>().Initialize(this);
             objectiveObjects.Add(item);
+        }
+    }
+    private void SpawnInteractiveProps(int wave)
+    {
+        int count = Mathf.Min(9, 4 + chapter.Id / 4);
+        var path = new NavMeshPath();
+        NavMeshHit origin;
+        if (!NavMesh.SamplePosition(player.position, out origin, 8f, NavMesh.AllAreas)) return;
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 position = Vector3.zero;
+            bool placed = false;
+            for (int attempt = 0; attempt < 12; attempt++)
+            {
+                float angle = (i * 137.5f + attempt * 29f + chapter.Id * 17f + wave * 31f) * Mathf.Deg2Rad;
+                Vector3 desired = player.position + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * (5f + i * 2.8f + attempt * 0.3f);
+                if (refuge != null && refuge.Arena != null) desired = refuge.Arena.Clamp(desired, 3f);
+                NavMeshHit hit;
+                if (!NavMesh.SamplePosition(desired, out hit, 5f, NavMesh.AllAreas)
+                    || (refuge != null && refuge.WaterZone != null && !refuge.WaterZone.IsDryGround(hit.position, 2f))
+                    || !NavMesh.CalculatePath(origin.position, hit.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+                bool crowded = false;
+                foreach (var prop in props) if ((prop.transform.position - hit.position).sqrMagnitude < 4f * 4f) { crowded = true; break; }
+                if (crowded) continue;
+                position = hit.position; placed = true; break;
+            }
+            if (!placed) continue;
+            int kinds = chapter.Id >= 7 ? 4 : chapter.Id >= 3 ? 3 : 2;
+            var kind = (BeachInteractiveProp.Kind)(i % kinds);
+            string model = kind == BeachInteractiveProp.Kind.AmmoCrate ? "crate" : kind == BeachInteractiveProp.Kind.MedicineChest ? "chest"
+                : kind == BeachInteractiveProp.Kind.PowderBarrel ? "barrel" : "cannon-mobile";
+            var item = SpawnModel(model, position, Quaternion.Euler(0f, i * 83f, 0f));
+            if (item == null) continue;
+            var renderers = item.GetComponentsInChildren<Renderer>();
+            if (renderers.Length == 0) { Destroy(item); continue; }
+            Bounds bounds = renderers[0].bounds;
+            foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+            float height = kind == BeachInteractiveProp.Kind.Cannon ? 1.3f : 1f;
+            item.transform.localScale *= height / Mathf.Max(0.1f, bounds.size.y);
+            bounds = renderers[0].bounds;
+            foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+            item.transform.position += Vector3.up * (position.y - bounds.min.y);
+            var collider = item.AddComponent<BoxCollider>();
+            collider.center = item.transform.InverseTransformPoint(bounds.center + Vector3.up * (position.y - bounds.min.y));
+            Vector3 scale = item.transform.lossyScale;
+            collider.size = new Vector3(bounds.size.x / scale.x, bounds.size.y / scale.y, bounds.size.z / scale.z);
+            var obstacle = item.AddComponent<NavMeshObstacle>(); obstacle.shape = NavMeshObstacleShape.Box;
+            obstacle.center = collider.center; obstacle.size = collider.size; obstacle.carving = true;
+            var interaction = item.AddComponent<BeachInteractiveProp>();
+            interaction.Initialize(kind, player, combat, playerHealth, enemies);
+            props.Add(interaction);
         }
     }
 
@@ -280,7 +355,7 @@ public sealed class BeachChapterMission : MonoBehaviour
             else DestroyImmediate(missionRoot);
         }
         missionRoot = hazardMarker = escort = null;
-        objectiveObjects.Clear(); route.Clear();
+        objectiveObjects.Clear(); route.Clear(); props.Clear();
         active = false;
     }
 }

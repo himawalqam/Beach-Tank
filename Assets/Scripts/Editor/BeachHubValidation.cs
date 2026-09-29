@@ -150,7 +150,8 @@ public static class BeachHubValidation
                     view.transform.Find("SafeArea/GameplayHUD").gameObject.SetActive(true); Canvas.ForceUpdateCanvases(); apply.Apply();
                     var hud = (RectTransform)view.transform.Find("SafeArea/GameplayHUD");
                     var appliedFire = (RectTransform)hud.Find("Fire"); Vector3 fireLocal = hud.InverseTransformPoint(appliedFire.position);
-                    check(Mathf.Abs((fireLocal.x - hud.rect.xMin) / hud.rect.width - 0.52f) < 0.001f && appliedFire.localScale.x == 1.6f, "Saved coordinates/scale apply to actual combat control");
+                    check(Mathf.Abs((fireLocal.x - hud.rect.xMin) / hud.rect.width - 0.52f) < 0.001f && appliedFire.localScale == Vector3.one
+                        && Mathf.Abs(appliedFire.sizeDelta.x - defaults.sizes[1] * 1.6f) < 0.001f, "Saved control size changes width/height while scale stays one");
                     var moveArea = (RectTransform)hud.Find("MoveArea");
                     check(moveArea.anchorMin == new Vector2(0.25f, 0.2f) && moveArea.anchorMax == moveArea.anchorMin, "Actual joystick hit region follows its saved position");
                     var p = new BeachProfile(); p.Unlock("fixture"); p.selectedCharacter = "fixture";

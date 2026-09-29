@@ -37,7 +37,18 @@ public static class BeachUIRepair
     }
     private static void Prepare(Transform root)
     {
-        foreach (var rect in root.GetComponentsInChildren<RectTransform>(true)) Undo.RecordObject(rect, "Repair UI anchors");
+        var canvas = root.GetComponent<Canvas>(); var scaler = root.GetComponent<UnityEngine.UI.CanvasScaler>();
+        if (scaler != null)
+        {
+            Undo.RecordObject(scaler, "Keep UI scale at one");
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPixelSize; scaler.scaleFactor = 1f;
+        }
+        if (canvas != null) { Undo.RecordObject(canvas, "Keep canvas scale at one"); canvas.scaleFactor = 1f; }
+        foreach (var rect in root.GetComponentsInChildren<RectTransform>(true))
+        {
+            Undo.RecordObject(rect, "Repair UI anchors");
+            rect.localScale = Vector3.one;
+        }
         foreach (var label in root.GetComponentsInChildren<TextMeshProUGUI>(true))
         {
             Undo.RecordObject(label, "Fit UI text");
@@ -132,22 +143,26 @@ public static class BeachUIRepair
         Prepare(root);
         var safe = root.Find("SafeArea");
         var hud = safe.Find("GameplayHUD");
-        Region(hud, "WaveBackdrop", 0.32f, 0.73f, 0.73f, 0.985f);
-        Region(hud, "Wave", 0.33f, 0.92f, 0.72f, 0.978f);
-        Region(hud, "Encounter", 0.335f, 0.748f, 0.715f, 0.91f);
-        Region(hud, "HealthPanel", 0.018f, 0.84f, 0.205f, 0.985f);
-        Region(hud, "HealthPanel/HealthIcon", 0.05f, 0.55f, 0.20f, 0.90f);
-        Region(hud, "HealthPanel/HealthTitle", 0.25f, 0.79f, 0.93f, 0.94f);
-        Region(hud, "HealthPanel/HealthTMP", 0.25f, 0.49f, 0.93f, 0.78f);
-        Region(hud, "HealthPanel/RecoveryStatus", 0.25f, 0.31f, 0.93f, 0.46f);
+        Box(hud.Find("WaveBackdrop"), new Vector2(0.5f, 1f), new Vector2(0f, -57f), new Vector2(600f, 78f));
+        Box(hud.Find("Wave"), new Vector2(0.5f, 1f), new Vector2(0f, -39f), new Vector2(570f, 28f));
+        Box(hud.Find("Encounter"), new Vector2(0.5f, 1f), new Vector2(0f, -73f), new Vector2(570f, 26f));
+        Font(hud.Find("Wave"), 24f); Font(hud.Find("Encounter"), 21f);
+        Box(hud.Find("HealthPanel"), new Vector2(0f, 1f), new Vector2(145f, -59f), new Vector2(250f, 78f));
+        Region(hud, "HealthPanel/HealthIcon", 0.05f, 0.33f, 0.20f, 0.85f);
+        Region(hud, "HealthPanel/HealthTitle", 0.25f, 0.69f, 0.93f, 0.96f);
+        Region(hud, "HealthPanel/HealthTMP", 0.25f, 0.28f, 0.93f, 0.70f);
+        Font(hud.Find("HealthPanel/HealthTitle"), 18f); Font(hud.Find("HealthPanel/HealthTMP"), 28f);
+        hud.Find("HealthPanel/RecoveryStatus").gameObject.SetActive(false);
         Region(hud, "HealthPanel/HealthTrack", 0.06f, 0.15f, 0.94f, 0.25f);
         Region(hud, "HealthPanel/HealthTrail", 0.06f, 0.15f, 0.94f, 0.25f);
         Region(hud, "HealthPanel/HealthFill", 0.06f, 0.15f, 0.94f, 0.25f);
-        Region(hud, "Pause", 0.915f, 0.843f, 0.98f, 0.90f);
-        Region(hud, "BossHUD", 0.34f, 0.61f, 0.71f, 0.72f);
-        Region(hud, "BossHUD/Title", 0.04f, 0.25f, 0.96f, 0.95f);
-        Region(hud, "BossHUD/Track", 0.05f, 0.10f, 0.95f, 0.22f);
-        Region(hud, "SupplyHint", 0.34f, 0.29f, 0.68f, 0.37f);
+        Box(hud.Find("Pause"), Vector2.one, new Vector2(-46f, -98f), new Vector2(52f, 44f));
+        Box(hud.Find("BossHUD"), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(230f, 40f));
+        Region(hud, "BossHUD/Title", 0.02f, 0.35f, 0.98f, 1f);
+        Region(hud, "BossHUD/Track", 0.03f, 0.08f, 0.97f, 0.26f);
+        Font(hud.Find("BossHUD/Title"), 20f);
+        Box(hud.Find("SupplyHint"), new Vector2(0.5f, 0f), new Vector2(0f, 210f), new Vector2(400f, 26f));
+        Font(hud.Find("SupplyHint"), 19f);
         var hintBackground = hud.Find("SupplyHintBackdrop");
         if (hintBackground == null)
         {
@@ -159,19 +174,22 @@ public static class BeachUIRepair
             plate.transform.SetSiblingIndex(hud.Find("SupplyHint").GetSiblingIndex());
             hintBackground = plate.transform;
         }
-        Region(hintBackground, 0.33f, 0.28f, 0.69f, 0.38f);
+        hintBackground.gameObject.SetActive(false);
         Region(hud, "EditorHint", 0.22f, 0.015f, 0.78f, 0.045f);
         hud.Find("EditorHint").GetComponent<TextMeshProUGUI>().text = "WASD / 鼠标 / R / B / 空格 / Shift / Ctrl · E 领取补给 · Esc 暂停 · F1 触摸预览";
-        Region(hud, "CombatHUD", 0.34f, 0.05f, 0.66f, 0.205f);
-        Region(hud, "CombatHUD/WeaponSpinner", 0.025f, 0.30f, 0.20f, 0.87f);
-        Region(hud, "CombatHUD/AmmoValue", 0.23f, 0.50f, 0.97f, 0.95f);
-        Region(hud, "CombatHUD/FireMode", 0.23f, 0.28f, 0.97f, 0.49f);
-        Region(hud, "CombatHUD/ReloadTrack", 0.23f, 0.21f, 0.97f, 0.26f);
-        Region(hud, "CombatHUD/ReloadLabel", 0.23f, 0.10f, 0.97f, 0.20f);
-        Region(hud, "CombatHUD/Hint", 0.04f, 0.005f, 0.96f, 0.10f);
-        Region(hud, "CombatHUD/ReloadRadial", 0.025f, 0.30f, 0.20f, 0.87f);
-        Region(safe, "WalletBackdrop", 0.78f, 0.923f, 0.98f, 0.982f);
-        Region(safe, "Wallet", 0.79f, 0.928f, 0.97f, 0.977f);
+        hud.Find("EditorHint").gameObject.SetActive(false);
+        Box(hud.Find("CombatHUD"), new Vector2(0.5f, 0f), new Vector2(0f, 80f), new Vector2(300f, 74f));
+        Box(hud.Find("CombatHUD/WeaponSpinner"), new Vector2(0f, 0.5f), new Vector2(28f, 0f), new Vector2(36f, 36f));
+        Box(hud.Find("CombatHUD/ReloadRadial"), new Vector2(0f, 0.5f), new Vector2(28f, 0f), new Vector2(36f, 36f));
+        Region(hud, "CombatHUD/AmmoValue", 0.19f, 0.35f, 0.96f, 0.94f);
+        Region(hud, "CombatHUD/FireMode", 0.19f, 0.07f, 0.60f, 0.34f);
+        Region(hud, "CombatHUD/ReloadLabel", 0.60f, 0.07f, 0.96f, 0.34f);
+        Region(hud, "CombatHUD/ReloadTrack", 0.19f, 0.015f, 0.96f, 0.05f);
+        Font(hud.Find("CombatHUD/AmmoValue"), 30f); Font(hud.Find("CombatHUD/FireMode"), 18f); Font(hud.Find("CombatHUD/ReloadLabel"), 18f);
+        hud.Find("CombatHUD/Hint").gameObject.SetActive(false);
+        Box(safe.Find("WalletBackdrop"), Vector2.one, new Vector2(-116f, -40f), new Vector2(192f, 44f));
+        Box(safe.Find("Wallet"), Vector2.one, new Vector2(-116f, -40f), new Vector2(174f, 36f));
+        Font(safe.Find("Wallet"), 22f);
         Region(safe, "SaveStatus", 0.26f, 0.015f, 0.74f, 0.05f);
         var defaults = AssetDatabase.LoadAssetAtPath<BeachControlDefaults>(BeachHubSetup.DefaultsPath);
         var move = hud.Find("MoveArea") as RectTransform;
@@ -201,47 +219,49 @@ public static class BeachUIRepair
             button.GetComponentInChildren<TextMeshProUGUI>().text = "领取补给";
             collect = button.transform;
         }
-        Region(collect, 0.40f, 0.22f, 0.62f, 0.28f);
+        Box(collect, new Vector2(0.5f, 0f), new Vector2(0f, 170f), new Vector2(220f, 42f));
+        Font(collect.Find("Label"), 22f);
         settings.FindProperty("collectSupplyButton").objectReferenceValue = collect.GetComponent<UnityEngine.UI.Button>();
         settings.ApplyModifiedProperties();
         collect.gameObject.SetActive(false);
         foreach (string name in new[] { "StartPanel", "UpgradePanel", "PausePanel", "ResultPanel", "SupplyPanel", "AdPlaceholderPanel" })
         {
             var card = safe.Find(name + "/Card");
-            Region(card, 0.16f, 0.13f, 0.84f, 0.88f);
+            Box(card, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(860f, 560f));
             Region(card, "IllustratedFrame", 0f, 0f, 1f, 1f);
-            Region(card, "Title", 0.12f, 0.83f, 0.90f, 0.96f);
-            Region(card, "Subtitle", 0.07f, 0.69f, 0.93f, 0.81f);
+            Region(card, "Title", 0.12f, 0.73f, 0.90f, 0.85f);
+            Region(card, "Subtitle", 0.07f, 0.60f, 0.93f, 0.72f);
+            Font(card.Find("Title"), 36f); Font(card.Find("Subtitle"), 22f);
             Region(card, "Sun", 0.025f, 0.86f, 0.09f, 0.94f);
         }
         var upgrade = safe.Find("UpgradePanel/Card");
         upgrade.Find("Subtitle").GetComponent<TextMeshProUGUI>().text = "选择一项强化 · 本局有效 · 无需观看广告";
-        Row(upgrade, "Choice", 1, 3, new Rect(0.07f, 0.22f, 0.86f, 0.45f));
+        Row(upgrade, "Choice", 1, 3, new Rect(0.07f, 0.22f, 0.86f, 0.35f));
         Region(upgrade, "Skip", 0.32f, 0.07f, 0.68f, 0.17f);
         upgrade.Find("Skip/Label").GetComponent<TextMeshProUGUI>().text = "跳过强化";
         var supply = safe.Find("SupplyPanel/Card");
-        Row(supply, "Supply", 0, 3, new Rect(0.07f, 0.22f, 0.86f, 0.45f));
+        Row(supply, "Supply", 0, 3, new Rect(0.07f, 0.22f, 0.86f, 0.35f));
         Region(supply, "Skip", 0.32f, 0.07f, 0.68f, 0.17f);
         var pause = safe.Find("PausePanel/Card");
-        Region(pause, "Resume", 0.29f, 0.43f, 0.71f, 0.59f);
-        Region(pause, "Restart", 0.08f, 0.20f, 0.48f, 0.36f);
-        Region(pause, "Menu", 0.52f, 0.20f, 0.92f, 0.36f);
+        Region(pause, "Resume", 0.29f, 0.38f, 0.71f, 0.55f);
+        Region(pause, "Restart", 0.08f, 0.15f, 0.48f, 0.30f);
+        Region(pause, "Menu", 0.52f, 0.15f, 0.92f, 0.30f);
         var result = safe.Find("ResultPanel/Card");
-        Region(result, "ResultDetail", 0.07f, 0.46f, 0.93f, 0.68f);
-        Region(result, "Restart", 0.08f, 0.27f, 0.48f, 0.41f);
-        Region(result, "Menu", 0.52f, 0.27f, 0.92f, 0.41f);
-        Region(result, "WeaponUpgrade", 0.20f, 0.08f, 0.80f, 0.21f);
+        Region(result, "ResultDetail", 0.07f, 0.36f, 0.93f, 0.58f);
+        Region(result, "Restart", 0.08f, 0.21f, 0.48f, 0.33f);
+        Region(result, "Menu", 0.52f, 0.21f, 0.92f, 0.33f);
+        Region(result, "WeaponUpgrade", 0.20f, 0.08f, 0.80f, 0.19f);
         if (result.Find("Advertisement") != null) result.Find("Advertisement").gameObject.SetActive(false);
         var start = safe.Find("StartPanel/Card");
-        Region(start, "Detail", 0.07f, 0.46f, 0.93f, 0.68f);
-        Region(start, "StartGame", 0.27f, 0.26f, 0.73f, 0.41f);
-        Region(start, "WeaponUpgrade", 0.20f, 0.08f, 0.80f, 0.21f);
+        Region(start, "Detail", 0.07f, 0.36f, 0.93f, 0.58f);
+        Region(start, "StartGame", 0.27f, 0.21f, 0.73f, 0.33f);
+        Region(start, "WeaponUpgrade", 0.20f, 0.08f, 0.80f, 0.19f);
         if (start.Find("Advertisement") != null) start.Find("Advertisement").gameObject.SetActive(false);
         var ad = safe.Find("AdPlaceholderPanel/Card");
-        Region(ad, "Subtitle", 0.08f, 0.56f, 0.92f, 0.79f);
-        Region(ad, "AdMark", 0.37f, 0.41f, 0.63f, 0.54f);
-        Region(ad, "SimulateCompleted", 0.22f, 0.25f, 0.78f, 0.37f);
-        Region(ad, "Close", 0.30f, 0.08f, 0.70f, 0.21f);
+        Region(ad, "Subtitle", 0.08f, 0.52f, 0.92f, 0.70f);
+        Region(ad, "AdMark", 0.37f, 0.36f, 0.63f, 0.48f);
+        Region(ad, "SimulateCompleted", 0.22f, 0.22f, 0.78f, 0.34f);
+        Region(ad, "Close", 0.30f, 0.08f, 0.70f, 0.20f);
         ad.Find("SimulateCompleted/Label").GetComponent<TextMeshProUGUI>().text = "模拟完整观看";
         foreach (var director in view.gameObject.scene.GetRootGameObjects())
         {
@@ -263,6 +283,20 @@ public static class BeachUIRepair
             if (child != null) buttons.Add(child.GetComponent<UnityEngine.UI.Button>());
         }
         BeachUILayout.Row(buttons.ToArray(), area);
+    }
+    private static void Box(Transform item, Vector2 anchor, Vector2 position, Vector2 size)
+    {
+        if (item == null) return;
+        var rect = item as RectTransform;
+        rect.anchorMin = rect.anchorMax = anchor; rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = position; rect.sizeDelta = size; rect.localScale = Vector3.one;
+    }
+    private static void Font(Transform item, float size)
+    {
+        if (item == null) return;
+        var label = item.GetComponent<TextMeshProUGUI>();
+        label.enableAutoSizing = true; label.fontSizeMin = 16f; label.fontSizeMax = size; label.fontSize = size;
+        label.enableWordWrapping = false;
     }
     private static void Region(Transform parent, string path, float x0, float y0, float x1, float y1)
     {

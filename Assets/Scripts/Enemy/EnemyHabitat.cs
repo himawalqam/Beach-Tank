@@ -13,12 +13,14 @@ public sealed class EnemyHabitat : MonoBehaviour
     [SerializeField] private Vector2 spawnDistance = new Vector2(15f, 25f);
     [SerializeField] private Vector2 flightHeightRange = new Vector2(0.8f, 2.4f);
     [SerializeField] private bool groundedMovement;
+    [SerializeField, Range(1, 25)] private int unlockChapter = 1;
     [SerializeField, Min(0.5f)] private float shoreClearance = 1.25f;
     private static WaterRefugeZone cachedZone;
     private static Vector3[] waterPoints, landPoints;
     private Vector3[] corners = new Vector3[32];
     public Region Habitat => region;
     public bool IsWater => region == Region.Water;
+    public int UnlockChapter => unlockChapter;
     public float SpawnWeight => spawnWeight;
     public int PopulationLimit => populationLimit;
     public Vector2 SpawnDistance => spawnDistance;

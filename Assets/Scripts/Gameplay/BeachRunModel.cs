@@ -1,6 +1,6 @@
 using System;
 
-public enum BeachRunPhase { Menu, Combat, Upgrade, Paused, Victory, Defeat, Supply }
+public enum BeachRunPhase { Menu, Combat, Upgrade, Paused, Victory, Defeat, Supply, Revive }
 public enum BeachSupply { Ammo, Healing, WaterRecovery }
 public enum BeachUpgrade { Damage, Magazine, Reload, FireRate, Movement, Recoil }
 
@@ -70,7 +70,17 @@ public sealed class BeachRunModel
 
     public void Fail()
     {
-        if (Phase == BeachRunPhase.Combat || Phase == BeachRunPhase.Paused || Phase == BeachRunPhase.Supply) Phase = BeachRunPhase.Defeat;
+        if (Phase == BeachRunPhase.Combat || Phase == BeachRunPhase.Paused || Phase == BeachRunPhase.Supply || Phase == BeachRunPhase.Revive) Phase = BeachRunPhase.Defeat;
+    }
+    public bool OpenRevive()
+    {
+        if (Phase != BeachRunPhase.Combat && Phase != BeachRunPhase.Paused && Phase != BeachRunPhase.Supply) return false;
+        Phase = BeachRunPhase.Revive; return true;
+    }
+    public bool Revive()
+    {
+        if (Phase != BeachRunPhase.Revive) return false;
+        Phase = BeachRunPhase.Combat; return true;
     }
 
     public bool OpenSupply()

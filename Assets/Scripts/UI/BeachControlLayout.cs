@@ -7,8 +7,8 @@ public static class BeachControlGeometry
 {
     public static void Apply(RectTransform item, RectTransform safe, BeachControlPose pose, float size)
     {
-        item.localScale = Vector3.one * pose.scale;
-        item.sizeDelta = new Vector2(size, size);
+        item.localScale = Vector3.one;
+        item.sizeDelta = Vector2.one * (size * pose.scale);
         Vector2 half = new Vector2(size * pose.scale * 0.5f / Mathf.Max(1, safe.rect.width), size * pose.scale * 0.5f / Mathf.Max(1, safe.rect.height));
         pose.x = Mathf.Clamp(pose.x, half.x, 1f - half.x); pose.y = Mathf.Clamp(pose.y, half.y, 1f - half.y);
         Vector3 point = safe.TransformPoint(new Vector3(safe.rect.xMin + safe.rect.width * pose.x, safe.rect.yMin + safe.rect.height * pose.y));

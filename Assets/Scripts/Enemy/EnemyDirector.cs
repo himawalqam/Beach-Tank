@@ -28,6 +28,8 @@ public class EnemyDirector : MonoBehaviour
     private int pendingLand, pendingWater;
     private int bossTier;
     private bool pendingBoss;
+    private int chapter = 1;
+    public void SetChapter(int value) => chapter = Mathf.Clamp(value, 1, BeachChapterCatalog.ChapterCount);
     public BeachBossController ActiveBoss { get; private set; }
     private float nextEncounterSpawn;
     public event System.Action EncounterCleared;
@@ -287,6 +289,7 @@ public class EnemyDirector : MonoBehaviour
     {
         if (enemyPrefabs[index] == null) return false;
         var settings = habitatSettings[index];
+        if (encounterControlled && settings != null && settings.UnlockChapter > chapter) return false;
         if (encounterControlled && (!encounterRunning || (settings != null && settings.IsWater ? pendingWater <= 0 : pendingLand <= 0 && !pendingBoss))) return false;
         // Water remains a refuge from land enemies, not an invulnerability / spawn-pause exploit.
         if (refuge != null && refuge.IsInWater && (settings == null || !settings.IsWater)) return false;
