@@ -11,6 +11,8 @@ public sealed class BeachMainMenu : MonoBehaviour
     [SerializeField] private TextMeshProUGUI wallet, chapterDetail, status, characterDetail, adDetail;
     [SerializeField] private UnityEngine.UI.Button startButton, layoutButton, charactersButton, closeCharacters, unlockCharacter, skipAd, simulateAd, weaponReward;
     [SerializeField] private UnityEngine.UI.Button[] chapters, characterButtons;
+    [SerializeField] private BeachChapterMenu chapterMenu;
+    [SerializeField] private UnityEngine.UI.Button chapterSelectButton;
     private BeachProgress progress;
     private BeachProfile profile;
     private int chapter = 1, selectedCharacter;
@@ -24,6 +26,11 @@ public sealed class BeachMainMenu : MonoBehaviour
         if (homeInteraction == null) homeInteraction = home.AddComponent<CanvasGroup>();
         progress = BeachProgressStore.Load(); profile = BeachProfileStore.Load(); chapter = profile.unlockedChapter;
         startButton.onClick.AddListener(Launch);
+        if (chapterMenu != null && chapterSelectButton != null)
+        {
+            chapterMenu.Close();
+            chapterSelectButton.onClick.AddListener(OpenChapters);
+        }
         layoutButton.onClick.AddListener(() => layoutEditor.Open(profile));
         charactersButton.onClick.AddListener(() => { selectedCharacter = Mathf.Max(0, System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter)); characterPanel.SetActive(true); RenderCharacter(); });
         closeCharacters.onClick.AddListener(() => characterPanel.SetActive(false));
@@ -36,9 +43,10 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void Update()
     {
-        if (homeInteraction != null) homeInteraction.interactable = !busy && !characterPanel.activeSelf && !layoutEditor.gameObject.activeSelf;
+        if (homeInteraction != null) homeInteraction.interactable = !busy && !characterPanel.activeSelf && !layoutEditor.gameObject.activeSelf && (chapterMenu == null || !chapterMenu.IsOpen);
         if (!Input.GetKeyDown(KeyCode.Escape)) return;
         if (adPanel.activeSelf) CancelAd();
+        else if (chapterMenu != null && chapterMenu.IsOpen) chapterMenu.Close();
         else if (layoutEditor.gameObject.activeSelf) layoutEditor.gameObject.SetActive(false);
         else characterPanel.SetActive(false);
     }
@@ -47,6 +55,12 @@ public sealed class BeachMainMenu : MonoBehaviour
         wallet.text = "金币 " + progress.Coins + "   /   武器 Lv." + progress.WeaponLevel;
         chapterDetail.text = "第 " + chapter + " 章 · " + (chapter == 1 ? "初夏海岸" : chapter == 2 ? "潮汐追击" : "深海警报")
             + "\n三关一轮 · 第 " + (chapter * 3) + " 关迎战 Boss\n" + (chapter == 1 ? "巨蟹守卫 · 单体蓄力 · 熟悉走位" : chapter == 2 ? "潮汐海怪 · 半血召唤护卫" : "烈焰幼龙 · 离开红圈躲避冲击");
+        if (chapterMenu != null)
+        {
+            var entry = chapterMenu.Find(chapter);
+            if (entry != null) chapterDetail.text = "第 " + entry.id + " 章 · " + entry.title + "\n" + entry.description;
+            startButton.GetComponentInChildren<TextMeshProUGUI>().text = "继续挑战 · 第 " + chapter + " 章";
+        }
         for (int i = 0; i < chapters.Length; i++)
         {
             chapters[i].interactable = !busy && i + 1 <= profile.unlockedChapter;
@@ -55,7 +69,13 @@ public sealed class BeachMainMenu : MonoBehaviour
         weaponReward.interactable = !busy && progress.WeaponLevel < BeachProgress.MaxWeaponLevel;
         weaponReward.GetComponentInChildren<TextMeshProUGUI>().text = progress.WeaponLevel >= BeachProgress.MaxWeaponLevel ? "武器已满级" : "观看广告 · 武器强化";
         startButton.interactable = !busy;
+        if (chapterSelectButton != null) chapterSelectButton.interactable = !busy;
         status.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
+    }
+    private void OpenChapters()
+    {
+        if (busy || characterPanel.activeSelf || layoutEditor.gameObject.activeSelf) return;
+        chapterMenu.Open(profile.unlockedChapter, chapter, id => { chapter = id; Render(); });
     }
     private void RenderCharacter()
     {
