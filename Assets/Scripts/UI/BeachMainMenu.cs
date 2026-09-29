@@ -53,8 +53,10 @@ public sealed class BeachMainMenu : MonoBehaviour
     private void Render()
     {
         wallet.text = "金币 " + progress.Coins + "   /   武器 Lv." + progress.WeaponLevel;
-        chapterDetail.text = "第 " + chapter + " 章 · " + (chapter == 1 ? "初夏海岸" : chapter == 2 ? "潮汐追击" : "深海警报")
-            + "\n三关一轮 · 第 " + (chapter * 3) + " 关迎战 Boss\n" + (chapter == 1 ? "巨蟹守卫 · 单体蓄力 · 熟悉走位" : chapter == 2 ? "潮汐海怪 · 半血召唤护卫" : "烈焰幼龙 · 离开红圈躲避冲击");
+        BeachChapterDefinition definition = BeachChapterCatalog.Get(chapter);
+        chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title
+            + "\n独立任务 · 关卡 " + ((chapter - 1) * BeachRunModel.WaveCount + 1) + "—" + (chapter * BeachRunModel.WaveCount)
+            + " / " + (BeachChapterCatalog.ChapterCount * BeachRunModel.WaveCount) + "\n" + definition.Briefing;
         if (chapterMenu != null)
         {
             var entry = chapterMenu.Find(chapter);
@@ -63,8 +65,9 @@ public sealed class BeachMainMenu : MonoBehaviour
         }
         for (int i = 0; i < chapters.Length; i++)
         {
-            chapters[i].interactable = !busy && i + 1 <= profile.unlockedChapter;
-            chapters[i].GetComponentInChildren<TextMeshProUGUI>().text = "第 " + (i + 1) + " 章\n<size=65%>" + (i + 1 > profile.unlockedChapter ? "通关上一章开启" : i + 1 == chapter ? "当前出击" : "点击选择") + "</size>";
+            int selectable = BeachRuntimeCapabilities.SelectableChapter(profile.unlockedChapter);
+            chapters[i].interactable = !busy && i + 1 <= selectable;
+            chapters[i].GetComponentInChildren<TextMeshProUGUI>().text = "第 " + (i + 1) + " 章\n<size=65%>" + (i + 1 > selectable ? "通关上一章开启" : i + 1 == chapter ? "当前出击" : "点击选择") + "</size>";
         }
         weaponReward.interactable = !busy && progress.WeaponLevel < BeachProgress.MaxWeaponLevel;
         weaponReward.GetComponentInChildren<TextMeshProUGUI>().text = progress.WeaponLevel >= BeachProgress.MaxWeaponLevel ? "武器已满级" : "观看广告 · 武器强化";
@@ -108,8 +111,9 @@ public sealed class BeachMainMenu : MonoBehaviour
     private void RequestAd(string reward, System.Action complete)
     {
         busy = true; adPanel.SetActive(true);
-        adDetail.text = reward + "\n此处有广告 · 目前未接入真实广告 SDK\n关闭不发奖 · Editor 可模拟完整观看";
-        simulateAd.gameObject.SetActive(Application.isEditor); Render();
+        adDetail.text = reward + "\n此处有广告 · 目前未接入真实广告 SDK\n关闭不发奖" + (BeachRuntimeCapabilities.DesktopTesting ? " · 可模拟完整观看" : "");
+        simulateAd.GetComponentInChildren<TextMeshProUGUI>().text = "模拟完整观看";
+        simulateAd.gameObject.SetActive(BeachRuntimeCapabilities.DesktopTesting); Render();
         ads.Request(watched => { busy = false; adPanel.SetActive(false); if (watched) complete(); Render(); });
     }
     private void CancelAd() { ads.Cancel(); adPanel.SetActive(false); busy = false; Render(); }

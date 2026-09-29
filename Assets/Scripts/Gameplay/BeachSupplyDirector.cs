@@ -12,20 +12,29 @@ public sealed class BeachSupplyDirector : MonoBehaviour
     [SerializeField] private WaterRefugeZone waterZone;
     [SerializeField] private ArenaBoundary arena;
     [SerializeField] private Material beamMaterial;
-    [SerializeField, Min(1f)] private float firstDelay = 10f;
-    [SerializeField] private Vector2 repeatDelay = new Vector2(18f, 28f);
+    [SerializeField, Min(1f)] private float firstDelay = 45f;
+    [SerializeField] private Vector2 repeatDelay = new Vector2(60f, 90f);
     private Transform beacon;
     private LineRenderer core, halo, ring;
     private readonly Vector3[] ringPoints = new Vector3[33];
     private NavMeshPath path;
     private Vector3 ground;
-    private float nextAt;
+    private float nextAt, cooldownUntil;
     private bool active, available, opened;
     public bool HasBeacon => available && !opened;
     public Vector3 Position => ground;
+    public bool CanCollect
+    {
+        get
+        {
+            if (!HasBeacon || player == null) return false;
+            Vector3 delta = player.transform.position - ground;
+            return new Vector2(delta.x, delta.z).sqrMagnitude <= 2.5f * 2.5f && Mathf.Abs(delta.y) < 3f;
+        }
+    }
     public void BindPlayer(PlayerController avatar, PlayerCombat weapon) { player = avatar; combat = weapon; }
 
-    public void BeginRun() { StopRun(); active = true; nextAt = Time.time + firstDelay; }
+    public void BeginRun() { StopRun(); active = true; cooldownUntil = Time.time; nextAt = Time.time + firstDelay; }
     public void StopRun()
     {
         active = available = opened = false;
@@ -36,6 +45,7 @@ public sealed class BeachSupplyDirector : MonoBehaviour
         available = opened = false;
         if (beacon != null) beacon.gameObject.SetActive(false);
         nextAt = Time.time + Random.Range(repeatDelay.x, repeatDelay.y);
+        cooldownUntil = nextAt;
     }
     private void Update()
     {
@@ -43,7 +53,7 @@ public sealed class BeachSupplyDirector : MonoBehaviour
         if (!available)
         {
             // Bring the optional rewarded supply sooner when ammunition runs dry.
-            if (combat.TotalAmmo == 0) nextAt = Mathf.Min(nextAt, Time.time + 2f);
+            if (combat.TotalAmmo == 0 && Time.time >= cooldownUntil) nextAt = Mathf.Min(nextAt, Time.time + 2f);
             if (Time.time < nextAt) return;
             nextAt = Time.time + 3f; // Failed projection retries, never a per-frame navigation query.
             if (TryChoosePosition(player.transform.position, out ground)) ShowBeam();
@@ -51,13 +61,13 @@ public sealed class BeachSupplyDirector : MonoBehaviour
         }
         float pulse = 0.9f + Mathf.Sin(Time.time * 2.5f) * 0.1f;
         core.widthMultiplier = 0.16f * pulse; halo.widthMultiplier = 0.65f * pulse;
-        Vector3 delta = player.transform.position - ground;
-        if (!opened && new Vector2(delta.x, delta.z).sqrMagnitude <= 1.4f * 1.4f && Mathf.Abs(delta.y) < 3f)
-        {
-            if (!owner.OpenSupply()) return;
-            opened = true;
-            beacon.gameObject.SetActive(false);
-        }
+    }
+    public bool TryCollect()
+    {
+        if (!CanCollect || owner == null || !owner.OpenSupply()) return false;
+        opened = true;
+        beacon.gameObject.SetActive(false);
+        return true;
     }
     public bool TryChoosePosition(Vector3 origin, out Vector3 position)
     {

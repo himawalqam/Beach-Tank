@@ -291,6 +291,10 @@ public static class BeachGameSetup
         {
             UnityEngine.TextCore.LowLevel.FontEngine.UnloadAllFontFaces();
             existing.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+            var settings = new SerializedObject(existing);
+            settings.FindProperty("m_AtlasWidth").intValue = 2048;
+            settings.FindProperty("m_AtlasHeight").intValue = 2048;
+            settings.ApplyModifiedPropertiesWithoutUndo();
             // Subsetting changes source glyph indices. Rebuild the atlas in place, retaining its GUID.
             existing.ClearFontAssetData();
             AddFontCharacters(existing);
@@ -302,7 +306,7 @@ public static class BeachGameSetup
         }
         var source = AssetDatabase.LoadAssetAtPath<Font>("Assets/UI/Beach/BeachSansSubset.otf");
         if (source == null) throw new InvalidOperationException("Import BeachSansSubset.otf first.");
-        var asset = TMP_FontAsset.CreateFontAsset(source, 40, 4, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 1024, 1024, AtlasPopulationMode.Dynamic, false);
+        var asset = TMP_FontAsset.CreateFontAsset(source, 40, 4, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 2048, 2048, AtlasPopulationMode.Dynamic, false);
         asset.name = "BeachSans";
         AddFontCharacters(asset);
         asset.atlasPopulationMode = AtlasPopulationMode.Static;
@@ -312,7 +316,7 @@ public static class BeachGameSetup
         foreach (var texture in asset.atlasTextures) { texture.name = "BeachSans Atlas"; AssetDatabase.AddObjectToAsset(texture, asset); }
         EditorUtility.SetDirty(asset);
         AssetDatabase.SaveAssets();
-        return "Static BeachSans: " + asset.characterTable.Count + " glyphs / one 1024 atlas.";
+        return "Static BeachSans: " + asset.characterTable.Count + " glyphs / one 2048 atlas.";
     }
 
     private static void AddFontCharacters(TMP_FontAsset asset)

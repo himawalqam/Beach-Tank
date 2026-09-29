@@ -12,7 +12,11 @@ public static class BeachControlGeometry
         Vector2 half = new Vector2(size * pose.scale * 0.5f / Mathf.Max(1, safe.rect.width), size * pose.scale * 0.5f / Mathf.Max(1, safe.rect.height));
         pose.x = Mathf.Clamp(pose.x, half.x, 1f - half.x); pose.y = Mathf.Clamp(pose.y, half.y, 1f - half.y);
         Vector3 point = safe.TransformPoint(new Vector3(safe.rect.xMin + safe.rect.width * pose.x, safe.rect.yMin + safe.rect.height * pose.y));
-        item.position = point;
+        var parent = item.parent as RectTransform;
+        Vector3 local = parent.InverseTransformPoint(point);
+        item.anchorMin = item.anchorMax = new Vector2((local.x - parent.rect.xMin) / Mathf.Max(1f, parent.rect.width), (local.y - parent.rect.yMin) / Mathf.Max(1f, parent.rect.height));
+        item.pivot = new Vector2(0.5f, 0.5f);
+        item.anchoredPosition = Vector2.zero;
     }
 }
 

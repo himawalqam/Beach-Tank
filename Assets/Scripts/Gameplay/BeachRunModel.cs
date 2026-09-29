@@ -15,14 +15,14 @@ public sealed class BeachRunModel
     public int EarnedCoins { get; private set; }
     public int CompletedWaves { get; private set; }
     public int Chapter { get; private set; } = 1;
-    public int BossTier => Wave == WaveCount ? Chapter : 0;
+    public int BossTier => Wave == WaveCount ? BeachChapterCatalog.Get(Chapter).BossTier : 0;
     public int Level(BeachUpgrade upgrade) => upgrades[(int)upgrade];
-    public int LandCount => Wave == 1 ? 4 + Chapter - 1 : Wave == 2 ? 5 + Chapter - 1 : Chapter == 1 ? 0 : Chapter == 2 ? 2 : 3;
-    public int WaterCount => Wave == 2 ? 1 : 0;
+    public int LandCount => BeachChapterCatalog.Get(Chapter).LandCount(Wave);
+    public int WaterCount => BeachChapterCatalog.Get(Chapter).WaterCount(Wave);
 
     public void Begin(int chapter = 1)
     {
-        Chapter = Math.Max(1, Math.Min(3, chapter));
+        Chapter = Math.Max(1, Math.Min(BeachChapterCatalog.ChapterCount, chapter));
         Array.Clear(upgrades, 0, upgrades.Length);
         Wave = 1;
         EarnedCoins = CompletedWaves = 0;

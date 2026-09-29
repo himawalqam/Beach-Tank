@@ -17,6 +17,7 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button simulateAdButton;
     [SerializeField] private UnityEngine.UI.Button skipSupplyButton;
     [SerializeField] private UnityEngine.UI.Button skipUpgradeButton;
+    [SerializeField] private UnityEngine.UI.Button collectSupplyButton;
     [SerializeField] private GameObject bossHud;
     [SerializeField] private TextMeshProUGUI bossTitle;
     [SerializeField] private UnityEngine.UI.Image bossFill;
@@ -25,7 +26,12 @@ public sealed class BeachRunUI : MonoBehaviour
     private static readonly string[] Titles = { "威力强化", "扩容弹匣", "快速换弹", "高速射击", "轻快步伐", "稳定握持" };
     private static readonly string[] Descriptions = { "射击伤害 +15%", "弹匣容量 +6", "换弹时间 -15%", "射击频率 +15%", "移动速度 +12%", "后坐反馈 -20%" };
 
-    private void Start() { if (editorHint != null) editorHint.SetActive(Application.isEditor); }
+    private void Start()
+    {
+        if (editorHint == null) return;
+        editorHint.SetActive(BeachRuntimeCapabilities.DesktopTesting);
+        editorHint.GetComponent<TextMeshProUGUI>().text = "WASD / 鼠标 / R / B / 空格 / Shift / Ctrl · E 领取补给 · Esc 暂停 · F1 触摸预览";
+    }
 
     public void Bind(BeachRunController owner)
     {
@@ -46,6 +52,7 @@ public sealed class BeachRunUI : MonoBehaviour
         if (simulateAdButton != null) simulateAdButton.onClick.AddListener(owner.SimulateRewardAd);
         if (skipSupplyButton != null) skipSupplyButton.onClick.AddListener(owner.SkipSupply);
         if (skipUpgradeButton != null) skipUpgradeButton.onClick.AddListener(owner.SkipUpgrade);
+        if (collectSupplyButton != null) collectSupplyButton.onClick.AddListener(owner.CollectNearbySupply);
         if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
         { int index = i; supplyButtons[i].onClick.AddListener(() => owner.ChooseSupply(index)); }
         for (int i = 0; i < upgradeButtons.Length; i++)
@@ -68,7 +75,7 @@ public sealed class BeachRunUI : MonoBehaviour
         if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
         walletLabel.text = "金币 " + progress.Coins;
         menuDetail.text = "武器等级 " + progress.WeaponLevel + " / " + BeachProgress.MaxWeaponLevel
-            + "   ·   永久伤害 +" + progress.WeaponLevel * 10 + "%\n三关挑战 · 波间广告强化 · 失败保留已赚金币";
+            + "   ·   永久伤害 +" + progress.WeaponLevel * 10 + "%\n25 章 · 75 个任务阶段 · 波间强化 · 金币随通关保存";
         SetUpgradeButton(menuUpgradeButton, progress);
         SetUpgradeButton(resultUpgradeButton, progress);
         if (run.Phase == BeachRunPhase.Upgrade)
@@ -77,13 +84,13 @@ public sealed class BeachRunUI : MonoBehaviour
             {
                 BeachUpgrade choice = choices[i];
                 upgradeLabels[i].text = Titles[(int)choice] + "\n<size=65%>" + Descriptions[(int)choice]
-                    + "\n观看广告 · 本局有效</size>";
+                    + "\n直接选择 · 本局有效</size>";
             }
         }
         if (run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
         {
             resultTitle.text = run.Phase == BeachRunPhase.Victory ? "海岛挑战完成！" : "下次再来，海岸等你！";
-            resultDetail.text = "完成 " + run.CompletedWaves + " / 3 波\n本局金币 +" + run.EarnedCoins
+            resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n本局金币 +" + run.EarnedCoins
                 + "  ·  " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示")
                 + "\n局内强化重置，永久升级保留";
         }
@@ -99,12 +106,21 @@ public sealed class BeachRunUI : MonoBehaviour
         button.interactable = progress.WeaponLevel < BeachProgress.MaxWeaponLevel;
     }
 
-    public void UpdateEncounter(BeachRunModel run, int living, int pending, bool needsShore,
+    public void UpdateEncounter(BeachRunModel run, string objectiveStatus, Vector3 objectivePosition, bool hasObjectiveMarker,
+        int living, int pending, bool needsShore,
         Transform nearest = null, Transform player = null, Quaternion facing = default(Quaternion))
     {
-        waveLabel.text = "第 " + run.Chapter + " 章 · 关卡 " + ((run.Chapter - 1) * 3 + run.Wave) + " / 9";
-        encounterLabel.text = needsShore ? "回到岸边，清理剩余陆地敌人"
-            : "剩余敌人 " + (living + pending) + "  ·  本局金币 " + run.EarnedCoins;
+        BeachChapterDefinition chapter = BeachChapterCatalog.Get(run.Chapter);
+        int level = (run.Chapter - 1) * BeachRunModel.WaveCount + run.Wave;
+        waveLabel.text = "第 " + run.Chapter + " 章 · " + chapter.Title + "\n任务 " + level + " / " + (BeachChapterCatalog.ChapterCount * BeachRunModel.WaveCount);
+        encounterLabel.text = (needsShore ? "回到岸边 · " : "") + objectiveStatus + "\n剩余敌人 " + (living + pending) + "  ·  金币 " + run.EarnedCoins;
+        if (hasObjectiveMarker && player != null)
+        {
+            Vector3 delta = objectivePosition - player.position; delta.y = 0f;
+            float angle = Vector3.SignedAngle(facing * Vector3.forward, delta, Vector3.up);
+            string direction = Mathf.Abs(angle) > 120f ? "身后" : angle > 35f ? "右侧" : angle < -35f ? "左侧" : "前方";
+            encounterLabel.text += "\n任务目标：" + direction + " · " + Mathf.CeilToInt(delta.magnitude) + " 米";
+        }
         if (!needsShore && nearest != null && player != null)
         {
             Vector3 delta = nearest.position - player.position; delta.y = 0f;
@@ -112,6 +128,12 @@ public sealed class BeachRunUI : MonoBehaviour
             string direction = Mathf.Abs(angle) > 120f ? "身后" : angle > 35f ? "右侧" : angle < -35f ? "左侧" : "前方";
             encounterLabel.text += "\n最近目标：" + direction + "  " + Mathf.CeilToInt(delta.magnitude) + " 米";
         }
+    }
+
+    public void UpdateEncounter(BeachRunModel run, int living, int pending, bool needsShore,
+        Transform nearest = null, Transform player = null, Quaternion facing = default(Quaternion))
+    {
+        UpdateEncounter(run, "清除本阶段全部敌人", Vector3.zero, false, living, pending, needsShore, nearest, player, facing);
     }
 
     public void ShowAdPlaceholder()
@@ -127,10 +149,14 @@ public sealed class BeachRunUI : MonoBehaviour
     public void ShowRewardAd()
     {
         adPanel.SetActive(true);
-        if (adDetail != null) adDetail.text = Application.isEditor
-            ? "此处有广告 · 未接入真实 SDK\nEditor 模拟完整观看才发奖 · 暂不领取不发奖"
+        if (adDetail != null) adDetail.text = BeachRuntimeCapabilities.DesktopTesting
+            ? "此处有广告 · 未接入真实 SDK\n模拟完整观看才发奖 · 暂不领取不发奖"
             : "此处有广告 · 未接入真实 SDK\n可以暂不领取，继续游戏";
-        if (simulateAdButton != null) simulateAdButton.gameObject.SetActive(Application.isEditor);
+        if (simulateAdButton != null)
+        {
+            simulateAdButton.gameObject.SetActive(BeachRuntimeCapabilities.DesktopTesting);
+            simulateAdButton.GetComponentInChildren<TextMeshProUGUI>().text = "模拟完整观看";
+        }
     }
     public void ShowSupply(PlayerCombat combat, Health health, PlayerWaterRefuge refuge, string message)
     {
@@ -149,27 +175,21 @@ public sealed class BeachRunUI : MonoBehaviour
             supplyButtons[i].interactable = needed;
             if (needed) count++;
         }
-        int slot = 0;
-        for (int i = 0; i < supplyButtons.Length; i++)
-        {
-            if (!supplyButtons[i].gameObject.activeSelf) continue;
-            var rect = (RectTransform)supplyButtons[i].transform;
-            var position = rect.anchoredPosition;
-            position.x = (slot++ - (count - 1) * 0.5f) * 248f;
-            rect.anchoredPosition = position;
-        }
+        BeachUILayout.Row(supplyButtons, new Rect(0.07f, 0.22f, 0.86f, 0.45f));
         if (count == 0) supplyDetail.text = "状态良好 · 暂时不需要补给 · 可以继续战斗";
     }
     public void UpdateSupplyHint(BeachSupplyDirector supplies, Transform player, PlayerWaterRefuge refuge, Quaternion facing)
     {
         if (supplyHint == null) return;
+        bool nearby = supplies != null && supplies.CanCollect;
+        if (collectSupplyButton != null) collectSupplyButton.gameObject.SetActive(nearby);
         string ability = refuge != null && refuge.RecoveryUnlocked ? "海水疗愈已解锁 · 本局有效" : "水下回血未解锁 · 寻找光束补给";
         if (supplies != null && supplies.HasBeacon)
         {
             Vector3 delta = supplies.Position - player.position; delta.y = 0;
             float angle = Vector3.SignedAngle(facing * Vector3.forward, delta, Vector3.up);
             string direction = Mathf.Abs(angle) > 120f ? "身后" : angle > 35f ? "右侧" : angle < -35f ? "左侧" : "前方";
-            ability = "光束补给：" + direction + " " + Mathf.CeilToInt(delta.magnitude) + " 米\n" + ability;
+            ability = (nearby ? "补给已就绪 · 点击领取" + (BeachRuntimeCapabilities.DesktopTesting ? " / 按 E" : "") : "光束补给：" + direction + " " + Mathf.CeilToInt(delta.magnitude) + " 米") + "\n" + ability;
         }
         supplyHint.text = ability;
     }

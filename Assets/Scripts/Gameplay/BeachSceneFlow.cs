@@ -17,7 +17,7 @@ public static class BeachSceneFlow
     }
     public static AsyncOperation Launch(int chapter)
     {
-        Chapter = pendingChapter = Mathf.Clamp(chapter, 1, 3);
+        Chapter = pendingChapter = Mathf.Clamp(chapter, 1, BeachChapterCatalog.ChapterCount);
         Time.timeScale = 1f;
         return SceneManager.LoadSceneAsync(BattleScene, LoadSceneMode.Single);
     }

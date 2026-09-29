@@ -17,7 +17,7 @@ public sealed class BeachProfile
     public string selectedCharacter = "default";
     public List<string> unlockedCharacters = new List<string> { "default" };
     public List<BeachControlPose> controls = new List<BeachControlPose>();
-    public void CompleteChapter(int chapter) => unlockedChapter = Mathf.Max(unlockedChapter, Mathf.Clamp(chapter + 1, 1, 3));
+    public void CompleteChapter(int chapter) => unlockedChapter = Mathf.Max(unlockedChapter, Mathf.Clamp(chapter + 1, 1, BeachChapterCatalog.ChapterCount));
     public bool Unlock(string id)
     {
         if (string.IsNullOrEmpty(id) || unlockedCharacters.Contains(id)) return false;
@@ -75,7 +75,7 @@ public sealed class BeachProfileRepository
             if (env.version > 1) { future = true; return false; }
             if (env.version != 1 || string.IsNullOrEmpty(env.data) || env.checksum != Hash(env.data)) return false;
             var p = JsonUtility.FromJson<BeachProfile>(env.data);
-            if (p == null || p.unlockedChapter < 1 || p.unlockedChapter > 3 || p.controls == null || p.controls.Count > 16
+            if (p == null || p.unlockedChapter < 1 || p.unlockedChapter > BeachChapterCatalog.ChapterCount || p.controls == null || p.controls.Count > 16
                 || p.unlockedCharacters == null || p.unlockedCharacters.Count > 64 || string.IsNullOrEmpty(p.selectedCharacter)) return false;
             var ids = new HashSet<string>();
             foreach (var pose in p.controls)

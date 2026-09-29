@@ -1,0 +1,114 @@
+# Unity Project Context
+
+<!-- unity-onboarding:generated:start -->
+
+## Project Summary
+
+- Project root: `E:/PrivateFile/UnityProject/Beach Tank` (`Beach Tank`)
+- Last analyzed: 2026-09-29
+- Last analyzed commit: `f8b50718a863ea1657df39975ceae0baf98a8e1c` (`feat: add paged chapter selection to main menu`)
+- Locally known branch: `cleanup-branch`; `origin/cleanup-branch` points to the same commit. It is 9 commits ahead of `origin/main` (`4daa027`). The remote could not be queried because GitHub credentials are unavailable, so remote freshness is unverified.
+- Existing uncommitted user changes at analysis time: modified `Assets/Gameplay/FreeArt/Crab_Boss.prefab` and untracked `Assets/PolygonNatureBiomes/`. Preserve these.
+
+## Confirmed Environment
+
+- Unity: `2022.3.62f3c1` (`ProjectVersion.txt` revision `1623fc0bbb97`).
+- Render pipeline: URP 14 (`com.unity.render-pipelines.universal` 14.0.12; `ProjectSettings/GraphicsSettings.asset` references a custom render pipeline asset).
+- Input: legacy Input Manager plus project `PlayerInputRouter` and touch controls. `activeInputHandler: 0`; no Input System package dependency.
+- Editor's current active build target: `StandaloneWindows64`. This is not proof that other platforms are unsupported.
+
+## Important Packages And Frameworks
+
+| Area | Finding | Confidence | Evidence |
+| --- | --- | --- | --- |
+| Rendering | URP 14.0.12 | Confirmed | `Packages/manifest.json`, `ProjectSettings/GraphicsSettings.asset` |
+| UI | uGUI 1.0.0, TextMeshPro 3.0.7 | Confirmed | `Packages/manifest.json` |
+| Navigation | AI Navigation 1.1.7 / NavMesh | Confirmed | `Packages/manifest.json`, `Assets/Scripts/Enemy/EnemyDirector.cs` |
+| Editor bridge | CoplayDev MCP for Unity v10.0.0, connected | Confirmed | `Packages/manifest.json`, active MCP instance `Beach Tank@6f5d2dec706e1f15` |
+| Tests | Unity Test Framework 1.1.33 | Confirmed | `Packages/manifest.json` |
+| Other | Timeline 1.7.7, Visual Scripting 1.9.4 | Confirmed dependency; first-party usage unclear | `Packages/manifest.json` |
+
+## Directory Structure
+
+| Path | Purpose | Confidence | Evidence |
+| --- | --- | --- | --- |
+| `Assets/Scripts/Gameplay` | Run/session orchestration, run model, progression/profile and persistence, scene flow, supplies | Confirmed | Representative source files |
+| `Assets/Scripts/Player`, `Camera`, `Weapon`, `Enemy`, `Environment` | Player movement/combat/input, camera, hitscan/ammo, enemy AI/spawning, arena and water systems | Confirmed | Folder contents and representative scripts |
+| `Assets/Scripts/UI`, `Managers`, `Platform` | HUD/menu/touch controls, object pool/UI manager, platform storage and rewarded-ad bridge | Confirmed | Folder contents and representative scripts |
+| `Assets/Scripts/Editor` | Editor setup utilities and menu-invoked structural/behavior validation | Confirmed | Seven `*Validation.cs` files plus setup scripts |
+| `Assets/Scenes` | `BeachMainMenu.unity`, gameplay `SampleScene.unity`, and NavMesh assets | Confirmed | Files and MCP Build Settings |
+| `Assets/Gameplay`, `Prefabs`, `Materials`, `Animations`, `Settings`, `Shaders`, `UI` | Game content and rendering/UI assets | Likely | First-party asset folders |
+| `Assets/ThirdParty`, `Plugins`, named art packs | Imported/vendor assets and integrations | Likely | Folder names and imported content |
+| `Docs` | Feature notes, release-overhaul baseline and next-session plan | Confirmed | Existing Markdown files |
+
+## Assembly Boundaries
+
+- No `.asmdef` or `.asmref` files were found under `Assets`; scripts use Unity's predefined `Assembly-CSharp` and `Assembly-CSharp-Editor` assemblies (the generated project files also reflect these names).
+- Editor-only scripts are separated under `Assets/Scripts/Editor` and `Assets/Editor`.
+- Runtime code is a fairly broad predefined assembly; no explicit module-level assembly boundaries are configured.
+
+## Scenes And Startup Flow
+
+- Enabled build scenes, confirmed with Unity MCP: index 0 `Assets/Scenes/BeachMainMenu.unity`; index 1 `Assets/Scenes/SampleScene.unity`.
+- Likely player startup: `BeachMainMenu` (build index 0), with menu UI and `BeachMainMenu` / `BeachRewardedAds`; `BeachSceneFlow` loads the battle scene and returns to the menu.
+- Current Editor scene: `BeachMainMenu` (loaded, 4 roots, reported dirty). The scene was only inspected; do not save it without an explicit task.
+- Menu scene root objects include Main Camera, Lobby Sun, BeachLobbyUI (Canvas/menu/ad components), and EventSystem. Gameplay scene hierarchy was not opened.
+
+## Architecture
+
+| Pattern | Finding | Confidence | Evidence |
+| --- | --- | --- | --- |
+| Runtime composition | Scene-wired MonoBehaviours with serialized references; `BeachRunController` coordinates player, combat, enemy director, UI and services | Confirmed | `Assets/Scripts/Gameplay/BeachRunController.cs` |
+| Domain state | Plain C# `BeachRunModel` owns run phase/waves/upgrades; progress/profile and save repository separate persistence logic | Confirmed | `BeachRunModel.cs`, `BeachProgressStore.cs`, `BeachProfileStore.cs`, `BeachSaveRepository.cs` |
+| Input | `PlayerInputRouter` samples keyboard/mouse and touch into one input snapshot consumed by player/camera/combat | Confirmed | `Assets/Scripts/Player/PlayerInputRouter.cs` |
+| Combat/world | Component-based MonoBehaviours; `EnemyDirector` manages encounter spawning and uses NavMesh / object pooling | Confirmed | `PlayerCombat.cs`, `EnemyDirector.cs`, `ObjectPoolManager.cs` |
+| Scene routing | Static `BeachSceneFlow` loads menu/gameplay scenes; not a persistent service locator | Confirmed | `Assets/Scripts/Gameplay/BeachSceneFlow.cs` |
+
+## Coding Conventions
+
+- No first-party namespaces found in `Assets/Scripts`; types live in the global namespace.
+- C# uses Allman braces and compact method/guard formatting; private serialized fields commonly use `[SerializeField] private camelCase`.
+- Unity lifecycle methods are used for component setup and updates; no async framework detected in the first-party code reviewed.
+- Follow repository `AGENTS.md` guidance: keep related fields together, preserve neighboring formatting, avoid unrelated reformatting.
+
+## Testing And Validation
+
+- Unity Test Framework 1.1.33 is installed. MCP enumerated two generic entries named “Beach Tank” (EditMode and PlayMode); concrete test names/coverage were not established.
+- No test `.asmdef`, test-specific C# files, or NUnit/UnityTest attributes were found in project `Assets` source during this pass.
+- Seven editor validation scripts exist under `Assets/Scripts/Editor` (free art, loop, hub, supply, combat, hitscan, island gameplay); these are project-specific editor checks, not confirmed Unity Test Framework fixtures.
+- No tests were run. No CI workflow/test command was identified in this pass.
+
+## Available Unity Tooling
+
+| Capability | Status | Evidence |
+| --- | --- | --- |
+| Unity connection and version | available | MCP instance `Beach Tank@6f5d2dec706e1f15`, Unity 2022.3.62f3c1 |
+| Editor/play state | available | Editor idle, not compiling, not in Play Mode |
+| Console read | available | MCP read returned 0 error/warning entries at inspection time |
+| Build settings / scene listing | available | MCP confirmed both enabled build scenes |
+| Active scene / hierarchy inspection | available | MCP read `BeachMainMenu`; scene reports dirty |
+| Asset, script, test and build tools | available | MCP exposes CoplayDev tools; only read-only inspection was used |
+
+## Important Constraints
+
+- Preserve the pre-existing dirty Editor scene state and the user’s uncommitted prefab/new-assets changes.
+- `Docs/ReleaseOverhaulBaseline.md` and feature docs are important project intent and validation context; consult before implementation.
+- Do not infer production mobile readiness from Android/WebGL bridges or project settings; this inspection confirmed the active target is Windows and did not run a build.
+
+## Unknowns And Confidence
+
+- Actual current remote branch tips: unverified because `git ls-remote` failed for missing GitHub credentials; local remote-tracking refs show `cleanup-branch` is ahead of `main` by 9 commits.
+- Detailed gameplay scene object wiring and serialized dependencies: not inspected in this read-only overview.
+- Test fixture coverage and CI: unknown.
+- Android/iOS/WebGL build and runtime support: not validated.
+
+## Source Files Inspected
+
+- `ProjectSettings/ProjectVersion.txt`, `ProjectSettings/EditorBuildSettings.asset`, `ProjectSettings/ProjectSettings.asset`, `ProjectSettings/GraphicsSettings.asset`
+- `Packages/manifest.json`, `Packages/packages-lock.json`
+- `Assets/Scripts/Gameplay/BeachRunController.cs`, `BeachRunModel.cs`, `BeachSceneFlow.cs`, `BeachSaveRepository.cs`, `BeachProfileStore.cs`, `BeachProgressStore.cs`
+- `Assets/Scripts/Player/PlayerInputRouter.cs`, `PlayerController.cs`, `PlayerCombat.cs`; `Assets/Scripts/Enemy/EnemyDirector.cs`
+- `Docs/ReleaseOverhaulBaseline.md`, `Docs/BeachGameLoop.md`, `Docs/IslandGameplay.md`
+- Unity MCP: instances, editor state, project info, custom tools, tests, build settings, active scene, menu hierarchy, console
+
+<!-- unity-onboarding:generated:end -->

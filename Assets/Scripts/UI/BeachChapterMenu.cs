@@ -24,16 +24,25 @@ public sealed class BeachChapterMenu : MonoBehaviour
     private Action[] cardActions;
 
     public bool IsOpen => gameObject.activeSelf;
-    public int ChapterCount => entries == null ? 0 : entries.Length;
+    public int ChapterCount { get { EnsureEntries(); return entries.Length; } }
     public int SelectedId => selectedId;
     public int Page => page;
     public static int PageCount(int count, int capacity) => capacity <= 0 ? 0 : (Mathf.Max(0, count) + capacity - 1) / capacity;
-    public Chapter Find(int id) => entries == null ? null : Array.Find(entries, entry => entry != null && entry.id == id);
+    public Chapter Find(int id) { EnsureEntries(); return Array.Find(entries, entry => entry != null && entry.id == id); }
+
+    private void Awake() => EnsureEntries();
+
+    private void EnsureEntries()
+    {
+        if (entries == null || entries.Length != BeachChapterCatalog.ChapterCount)
+            entries = BeachChapterCatalog.CreateMenuEntries();
+    }
 
     public void Open(int unlockedChapter, int currentChapter, Action<int> onSelected)
     {
+        EnsureEntries();
         Bind();
-        unlockedId = unlockedChapter;
+        unlockedId = BeachRuntimeCapabilities.SelectableChapter(unlockedChapter);
         selectedId = currentChapter;
         int index = entries == null ? -1 : Array.FindIndex(entries, entry => entry != null && entry.id == currentChapter);
         page = index < 0 || cards.Length == 0 ? 0 : index / cards.Length;
@@ -88,7 +97,6 @@ public sealed class BeachChapterMenu : MonoBehaviour
         pageLabel.text = ChapterCount == 0 ? "暂无章节" : "章节 " + entries[start].id + "—" + entries[Mathf.Min(start + cards.Length, ChapterCount) - 1].id + "   /   " + (page + 1) + " · " + count;
         previousButton.interactable = page > 0;
         nextButton.interactable = page + 1 < count;
-        int visibleCount = Mathf.Min(cards.Length, ChapterCount - start);
         for (int i = 0; i < cards.Length; i++)
         {
             int index = start + i;
@@ -99,10 +107,9 @@ public sealed class BeachChapterMenu : MonoBehaviour
             bool unlocked = entry.id <= unlockedId;
             cards[i].interactable = unlocked;
             cardLabels[i].text = "第 " + entry.id + " 章\n" + entry.title + "\n<size=70%>" + (!unlocked ? "通关上一章开启" : entry.id == selectedId ? "当前选择" : "点击查看目标") + "</size>";
-            var rect = (RectTransform)cards[i].transform;
-            rect.anchoredPosition = new Vector2((i - (visibleCount - 1) * 0.5f) * (rect.sizeDelta.x + 20f), rect.anchoredPosition.y);
             cards[i].image.color = !unlocked ? new Color32(118, 142, 151, 255) : entry.id == selectedId ? new Color32(226, 116, 98, 255) : new Color32(42, 145, 180, 255);
         }
+        BeachUILayout.Row(cards, new Rect(0.05f, 0.46f, 0.90f, 0.29f));
         Chapter chosen = Find(selectedId);
         detailLabel.text = chosen == null ? "选择章节查看目标" : "第 " + chosen.id + " 章 · " + chosen.title + "\n" + chosen.description;
         confirmButton.interactable = chosen != null && chosen.id <= unlockedId;

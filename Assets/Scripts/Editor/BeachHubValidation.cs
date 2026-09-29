@@ -35,20 +35,22 @@ public static class BeachHubValidation
         int count = 0;
         Action<bool, string> check = (value, name) => { if (!value) throw new InvalidOperationException("Hub check: " + name); count++; };
         var run = new BeachRunModel();
-        for (int chapter = 1; chapter <= 3; chapter++)
+        for (int chapter = 1; chapter <= BeachChapterCatalog.ChapterCount; chapter++)
         {
+            BeachChapterDefinition definition = BeachChapterCatalog.Get(chapter);
             run.Begin(chapter); check(run.Chapter == chapter && run.BossTier == 0, "Chapter starts normally");
             run.ClearWave(); check(run.SkipUpgrade() && run.Level(BeachUpgrade.Damage) == 0 && !run.SkipUpgrade(), "Skipping gives no free power and advances once");
             run.ClearWave(); run.SkipUpgrade();
-            check(run.BossTier == chapter && run.WaterCount == 0 && run.LandCount == (chapter == 1 ? 0 : chapter == 2 ? 2 : 3), "Progressive Boss entourage");
+            check(run.BossTier == definition.BossTier && run.WaterCount == definition.WaterCount(3)
+                && run.LandCount == definition.LandCount(3), "Chapter encounter and Boss configuration");
             check(run.ClearWave() == 80 && run.Phase == BeachRunPhase.Victory && run.ClearWave() == 0, "Boss clear finalizes once");
         }
-        run.Begin(999); check(run.Chapter == 3, "Invalid chapter clamped");
+        run.Begin(999); check(run.Chapter == BeachChapterCatalog.ChapterCount, "Invalid chapter clamped");
         check(BeachBossController.PulseHits(Vector3.zero, Vector3.zero, 4.5f), "Pulse hits locked ground target");
         check(!BeachBossController.PulseHits(Vector3.right * 5, Vector3.zero, 4.5f), "Walking outside warning evades pulse");
         check(!BeachBossController.PulseHits(Vector3.up * 1.5f, Vector3.zero, 4.5f), "Jumping clear evades pulse");
         var profile = new BeachProfile(); profile.CompleteChapter(1); profile.CompleteChapter(1); check(profile.unlockedChapter == 2, "Chapter progress doesn't duplicate");
-        profile.CompleteChapter(3); check(profile.unlockedChapter == 3, "Final chapter cap");
+        profile.CompleteChapter(BeachChapterCatalog.ChapterCount); check(profile.unlockedChapter == BeachChapterCatalog.ChapterCount, "Final chapter cap");
         check(profile.Unlock("summer") && !profile.Unlock("summer"), "Character unlock once");
         profile.selectedCharacter = "summer"; profile.controls.Add(new BeachControlPose { id = "Fire", x = 0.8f, y = 0.2f, scale = 1.3f });
         var memory = new Memory(); var repo = new BeachProfileRepository(memory); repo.Load();
