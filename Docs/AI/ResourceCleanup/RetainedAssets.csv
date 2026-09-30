@@ -1,0 +1,472 @@
+﻿path,protection
+Assets/Animations/PlayerGameplay.controller,Live scene dependency
+Assets/Animations/Swarm08Gameplay.controller,Dependency of Assets/Prefabs/Enemy/Swarm08.prefab
+Assets/Animations/Swarm09Gameplay.controller,Dependency of Assets/Prefabs/Enemy/Swarm09PA.prefab
+Assets/Beach - resort/Models/Beach_Bag.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Beach_Bag.prefab
+Assets/Beach - resort/Models/Beach_Ball.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Beach_Ball.prefab
+Assets/Beach - resort/Models/Beach_Toys.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Toy_Bucket.prefab
+Assets/Beach - resort/Models/Bigwavegun.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Bigwavegun_3.prefab
+Assets/Beach - resort/Models/Circle.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Circle.prefab
+Assets/Beach - resort/Models/DeckChair.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/DeckChair.prefab
+Assets/Beach - resort/Models/Dresser.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Dresser.prefab
+Assets/Beach - resort/Models/Duck.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Duck.prefab
+Assets/Beach - resort/Models/Hat.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Hat.prefab
+Assets/Beach - resort/Models/IceCream.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/IceCream.prefab
+Assets/Beach - resort/Models/Lifeguard.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Lifeguard.prefab
+Assets/Beach - resort/Models/Longboard.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Longboard_2.prefab
+Assets/Beach - resort/Models/Materials/Beach_Ball.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Beach_Ball.prefab
+Assets/Beach - resort/Models/Materials/Beach_bag.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Beach_Bag.prefab
+Assets/Beach - resort/Models/Materials/Beach_bag_2.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Beach_Bag_2.prefab
+Assets/Beach - resort/Models/Materials/BigWaveGun.mat,Dependency of Assets/Beach - resort/Models/Bigwavegun.fbx
+Assets/Beach - resort/Models/Materials/BigWaveGun_2.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Bigwavegun_2.prefab
+Assets/Beach - resort/Models/Materials/BigWaveGun_3.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Bigwavegun_3.prefab
+Assets/Beach - resort/Models/Materials/Circle.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Circle.prefab
+Assets/Beach - resort/Models/Materials/DeckChair.mat,Dependency of Assets/Beach - resort/Models/Prefabs/DeckChair.prefab
+Assets/Beach - resort/Models/Materials/Dresser.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Dresser.prefab
+Assets/Beach - resort/Models/Materials/Duck.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Duck.prefab
+Assets/Beach - resort/Models/Materials/Hat.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Hat.prefab
+Assets/Beach - resort/Models/Materials/IceCream.mat,Dependency of Assets/Beach - resort/Models/Prefabs/IceCream.prefab
+Assets/Beach - resort/Models/Materials/Lifeguard.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Lifeguard.prefab
+Assets/Beach - resort/Models/Materials/LongBoard.001.mat,Dependency of Assets/Beach - resort/Models/Longboard.fbx
+Assets/Beach - resort/Models/Materials/LongBoard_1.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Longboard.prefab
+Assets/Beach - resort/Models/Materials/LongBoard_2.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Longboard_2.prefab
+Assets/Beach - resort/Models/Materials/LongBoard_3.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Longboard_3.prefab
+Assets/Beach - resort/Models/Materials/M_Palm.mat,Dependency of Assets/Prefabs/Environment/TerrainPalmTree2.prefab
+Assets/Beach - resort/Models/Materials/Sign.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Sign.prefab
+Assets/Beach - resort/Models/Materials/Skybox.mat,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Materials/Slap_Sandal.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Slap_Sandal.prefab
+Assets/Beach - resort/Models/Materials/Sun_cram_Sunglasses.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Sunglasses.prefab
+Assets/Beach - resort/Models/Materials/Terrain.mat,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Materials/Towel.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Towel.prefab
+Assets/Beach - resort/Models/Materials/Towel_2.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Towel_2.prefab
+Assets/Beach - resort/Models/Materials/Towel_3.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Towel_3.prefab
+Assets/Beach - resort/Models/Materials/Toys.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Toy_Bucket.prefab
+Assets/Beach - resort/Models/Materials/Ukulele.mat,Dependency of Assets/Beach - resort/Models/Prefabs/ukulele.prefab
+Assets/Beach - resort/Models/Materials/Umbrella.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Umbrella.prefab
+Assets/Beach - resort/Models/Materials/Umbrella_2.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Umbrella_2.prefab
+Assets/Beach - resort/Models/Materials/Umbrella_3.mat,Dependency of Assets/Beach - resort/Models/Prefabs/Umbrella_3.prefab
+Assets/Beach - resort/Models/Materials/Water.mat,Dependency of Assets/Beach - resort/Models/water.fbx
+Assets/Beach - resort/Models/PalmTree.fbx,Dependency of Assets/Prefabs/Environment/TerrainPalmTree2.prefab
+Assets/Beach - resort/Models/Prefabs/Beach_Bag.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Beach_Bag_2.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Beach_Ball.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Bigwavegun.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Bigwavegun_2.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Bigwavegun_3.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Circle.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/DeckChair.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Dresser.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Duck.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Hat.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/IceCream.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Lifeguard.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Longboard.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Longboard_2.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Longboard_3.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/SM_PalmTree_1.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/SM_PalmTree_2.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/SM_PalmTree_3.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Sign.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Slap_Sandal.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Sun_Cream.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Sunglasses.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Towel.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Towel_2.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Towel_3.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Toy_Bucket.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Toy_Rake.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Toy_Shovel.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Umbrella.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Umbrella_2.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/Umbrella_3.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Prefabs/ukulele.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Beach - resort/Models/Sign.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Sign.prefab
+Assets/Beach - resort/Models/Slap_Sandal.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Slap_Sandal.prefab
+Assets/Beach - resort/Models/Small_Props.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Sunglasses.prefab
+Assets/Beach - resort/Models/Textures/Beach_Ball_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_Ball.mat
+Assets/Beach - resort/Models/Textures/Beach_Ball_tex_Height.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_Ball.mat
+Assets/Beach - resort/Models/Textures/Beach_Ball_tex_Mask.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_Ball.mat
+Assets/Beach - resort/Models/Textures/Beach_Ball_tex_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_Ball.mat
+Assets/Beach - resort/Models/Textures/Beach_Ball_tex_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_Ball.mat
+Assets/Beach - resort/Models/Textures/Beach_bag_Waves_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_bag_2.mat
+Assets/Beach - resort/Models/Textures/Beach_bag_Waves_tex_Height.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_bag_2.mat
+Assets/Beach - resort/Models/Textures/Beach_bag_Waves_tex_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_bag_2.mat
+Assets/Beach - resort/Models/Textures/Beach_bag_Waves_tex_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_bag_2.mat
+Assets/Beach - resort/Models/Textures/Beach_bag_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_bag.mat
+Assets/Beach - resort/Models/Textures/Beach_bag_tex_Height.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_bag.mat
+Assets/Beach - resort/Models/Textures/Beach_bag_tex_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_bag.mat
+Assets/Beach - resort/Models/Textures/Beach_bag_tex_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Beach_bag.mat
+Assets/Beach - resort/Models/Textures/BigWaveGun_Flowers_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/BigWaveGun.mat
+Assets/Beach - resort/Models/Textures/BigWaveGun_Lightning_tex_AO.png,Dependency of Assets/Beach - resort/Models/Materials/BigWaveGun_2.mat
+Assets/Beach - resort/Models/Textures/BigWaveGun_Lightning_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/BigWaveGun_2.mat
+Assets/Beach - resort/Models/Textures/BigWaveGun_Old_mask_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/BigWaveGun_3.mat
+Assets/Beach - resort/Models/Textures/BigWaveGun_Rainbow_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/BigWaveGun_3.mat
+Assets/Beach - resort/Models/Textures/Circle/Circle_Circle_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Circle.mat
+Assets/Beach - resort/Models/Textures/Circle/Circle_Circle_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Circle.mat
+Assets/Beach - resort/Models/Textures/Circle/Circle_Circle_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Circle.mat
+Assets/Beach - resort/Models/Textures/DeckChair/DeckChair_DeckChair_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/DeckChair.mat
+Assets/Beach - resort/Models/Textures/DeckChair/DeckChair_DeckChair_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/DeckChair.mat
+Assets/Beach - resort/Models/Textures/DeckChair/DeckChair_DeckChair_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/DeckChair.mat
+Assets/Beach - resort/Models/Textures/Dresser/Dresser_Dresser_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Dresser.mat
+Assets/Beach - resort/Models/Textures/Dresser/Dresser_Dresser_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Dresser.mat
+Assets/Beach - resort/Models/Textures/Dresser/Dresser_Dresser_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Dresser.mat
+Assets/Beach - resort/Models/Textures/Duck/Duck_Duck_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Duck.mat
+Assets/Beach - resort/Models/Textures/Duck/Duck_Duck_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Duck.mat
+Assets/Beach - resort/Models/Textures/Duck/Duck_Duck_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Duck.mat
+Assets/Beach - resort/Models/Textures/Hat/Hat_Hat_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Hat.mat
+Assets/Beach - resort/Models/Textures/Hat/Hat_Hat_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Hat.mat
+Assets/Beach - resort/Models/Textures/Hat/Hat_Hat_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Hat.mat
+Assets/Beach - resort/Models/Textures/IceCream/IceCream_IceCream_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/IceCream.mat
+Assets/Beach - resort/Models/Textures/IceCream/IceCream_IceCream_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/IceCream.mat
+Assets/Beach - resort/Models/Textures/IceCream/IceCream_IceCream_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/IceCream.mat
+Assets/Beach - resort/Models/Textures/Lifeguard/Lifeguard_Lifeguard_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Lifeguard.mat
+Assets/Beach - resort/Models/Textures/Lifeguard/Lifeguard_Lifeguard_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Lifeguard.mat
+Assets/Beach - resort/Models/Textures/Lifeguard/Lifeguard_Lifeguard_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Lifeguard.mat
+Assets/Beach - resort/Models/Textures/LongBoard_Arrow_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/LongBoard_1.mat
+Assets/Beach - resort/Models/Textures/LongBoard_Vintage_tex_AO.png,Dependency of Assets/Beach - resort/Models/Materials/LongBoard_2.mat
+Assets/Beach - resort/Models/Textures/LongBoard_Vintage_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/LongBoard_3.mat
+Assets/Beach - resort/Models/Textures/LongBoard_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/LongBoard_2.mat
+Assets/Beach - resort/Models/Textures/LongBoard_tex_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/LongBoard_2.mat
+Assets/Beach - resort/Models/Textures/Sign/Sign_Sign_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Sign.mat
+Assets/Beach - resort/Models/Textures/Sign/Sign_Sign_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Sign.mat
+Assets/Beach - resort/Models/Textures/Sign/Sign_Sign_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Sign.mat
+Assets/Beach - resort/Models/Textures/Skybox.png,Dependency of Assets/Beach - resort/Models/Materials/Skybox.mat
+Assets/Beach - resort/Models/Textures/Slap_Sandal_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Slap_Sandal.mat
+Assets/Beach - resort/Models/Textures/Slap_Sandal_tex_Height.png,Dependency of Assets/Beach - resort/Models/Materials/Slap_Sandal.mat
+Assets/Beach - resort/Models/Textures/Slap_Sandal_tex_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Slap_Sandal.mat
+Assets/Beach - resort/Models/Textures/Sun_cram_Sunglasses_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Sun_cram_Sunglasses.mat
+Assets/Beach - resort/Models/Textures/Sun_cram_Sunglasses_tex_Height.png,Dependency of Assets/Beach - resort/Models/Materials/Sun_cram_Sunglasses.mat
+Assets/Beach - resort/Models/Textures/Sun_cram_Sunglasses_tex_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Sun_cram_Sunglasses.mat
+Assets/Beach - resort/Models/Textures/Sun_cram_Sunglasses_tex_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Sun_cram_Sunglasses.mat
+Assets/Beach - resort/Models/Textures/Towel/1/Towel_Towel_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Towel.mat
+Assets/Beach - resort/Models/Textures/Towel/1/Towel_Towel_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Towel.mat
+Assets/Beach - resort/Models/Textures/Towel/1/Towel_Towel_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Towel.mat
+Assets/Beach - resort/Models/Textures/Towel/2/Towel_Towel_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Towel_2.mat
+Assets/Beach - resort/Models/Textures/Towel/2/Towel_Towel_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Towel_2.mat
+Assets/Beach - resort/Models/Textures/Towel/2/Towel_Towel_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Towel_2.mat
+Assets/Beach - resort/Models/Textures/Towel/3/Towel_Towel_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Towel_3.mat
+Assets/Beach - resort/Models/Textures/Towel/3/Towel_Towel_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Towel_3.mat
+Assets/Beach - resort/Models/Textures/Towel/3/Towel_Towel_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Towel_3.mat
+Assets/Beach - resort/Models/Textures/Toys_tex_AO.png,Dependency of Assets/Beach - resort/Models/Materials/Toys.mat
+Assets/Beach - resort/Models/Textures/Toys_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Toys.mat
+Assets/Beach - resort/Models/Textures/Toys_tex_Height.png,Dependency of Assets/Beach - resort/Models/Materials/Toys.mat
+Assets/Beach - resort/Models/Textures/Toys_tex_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Toys.mat
+Assets/Beach - resort/Models/Textures/Ukulele_tex_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Ukulele.mat
+Assets/Beach - resort/Models/Textures/Ukulele_tex_Height.png,Dependency of Assets/Beach - resort/Models/Materials/Ukulele.mat
+Assets/Beach - resort/Models/Textures/Ukulele_tex_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Ukulele.mat
+Assets/Beach - resort/Models/Textures/Ukulele_tex_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Ukulele.mat
+Assets/Beach - resort/Models/Textures/Umbrella/1/Umbrella_Umbrella_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella_2.mat
+Assets/Beach - resort/Models/Textures/Umbrella/1/Umbrella_Umbrella_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella_2.mat
+Assets/Beach - resort/Models/Textures/Umbrella/1/Umbrella_Umbrella_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella_2.mat
+Assets/Beach - resort/Models/Textures/Umbrella/2/Umbrella_Umbrella_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella_3.mat
+Assets/Beach - resort/Models/Textures/Umbrella/2/Umbrella_Umbrella_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella_3.mat
+Assets/Beach - resort/Models/Textures/Umbrella/2/Umbrella_Umbrella_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella_3.mat
+Assets/Beach - resort/Models/Textures/Umbrella/3/Umbrella_Umbrella_AlbedoTransparency.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella.mat
+Assets/Beach - resort/Models/Textures/Umbrella/3/Umbrella_Umbrella_MetallicSmoothness.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella.mat
+Assets/Beach - resort/Models/Textures/Umbrella/3/Umbrella_Umbrella_Normal.png,Dependency of Assets/Beach - resort/Models/Materials/Umbrella.mat
+Assets/Beach - resort/Models/Textures/palm.png,Dependency of Assets/Beach - resort/Models/Materials/M_Palm.mat
+Assets/Beach - resort/Models/Textures/sand_AlbedoTransparency.png,Dependency of Assets/Materials/BeachSand0.terrainlayer
+Assets/Beach - resort/Models/Textures/sand_Normal.png,Dependency of Assets/Materials/BeachSand1.terrainlayer
+Assets/Beach - resort/Models/Textures/sand_diffuse.png,Dependency of Assets/Materials/BeachSand1.terrainlayer
+Assets/Beach - resort/Models/Textures/water.png,Dependency of Assets/Beach - resort/Models/Materials/Water.mat
+Assets/Beach - resort/Models/Towel.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Towel.prefab
+Assets/Beach - resort/Models/Umbrella.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/Umbrella.prefab
+Assets/Beach - resort/Models/ukulele.fbx,Dependency of Assets/Beach - resort/Models/Prefabs/ukulele.prefab
+Assets/Beach - resort/Models/water.fbx,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Editor/McpPythonDebug.cs,Compiled source / shader / plugin
+Assets/Gameplay/BeachArenaTerrain.asset,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/BeachCharacters.asset,Code path: Assets/Scripts/Editor/BeachHubSetup.cs | Live scene dependency
+Assets/Gameplay/FreeArt/Bat_Enemy.controller,Dependency of Assets/Gameplay/FreeArt/Bat_Enemy.prefab
+Assets/Gameplay/FreeArt/Bat_Enemy.mat,Dependency of Assets/Gameplay/FreeArt/Bat_Enemy.prefab
+Assets/Gameplay/FreeArt/Bat_Enemy.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/BeachRifle.asset,Live scene dependency
+Assets/Gameplay/FreeArt/Bee_Enemy.controller,Dependency of Assets/Gameplay/FreeArt/Bee_Enemy.prefab
+Assets/Gameplay/FreeArt/Bee_Enemy.mat,Dependency of Assets/Gameplay/FreeArt/Bee_Enemy.prefab
+Assets/Gameplay/FreeArt/Bee_Enemy.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/BlueSoldier_Male_Black.mat,Live scene dependency
+Assets/Gameplay/FreeArt/BlueSoldier_Male_Face.mat,Live scene dependency
+Assets/Gameplay/FreeArt/BlueSoldier_Male_Grey.mat,Live scene dependency
+Assets/Gameplay/FreeArt/BlueSoldier_Male_Helmet.mat,Live scene dependency
+Assets/Gameplay/FreeArt/BlueSoldier_Male_Humanoid.asset,Live scene dependency
+Assets/Gameplay/FreeArt/BlueSoldier_Male_Main.mat,Live scene dependency
+Assets/Gameplay/FreeArt/BlueSoldier_Male_Player.prefab,Live scene dependency
+Assets/Gameplay/FreeArt/BlueSoldier_Male_Skin.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Cactus_Enemy.controller,Dependency of Assets/Gameplay/FreeArt/Cactus_Enemy.prefab
+Assets/Gameplay/FreeArt/Cactus_Enemy.mat,Dependency of Assets/Gameplay/FreeArt/Cactus_Enemy.prefab
+Assets/Gameplay/FreeArt/Cactus_Enemy.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/Casual_Female_Belt.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Casual_Female_Face.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Casual_Female_Hair.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Casual_Female_Humanoid.asset,Live scene dependency
+Assets/Gameplay/FreeArt/Casual_Female_Pants.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Casual_Female_Player.prefab,Live scene dependency
+Assets/Gameplay/FreeArt/Casual_Female_Shirt.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Casual_Female_Skin.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Crab_Boss.controller,Dependency of Assets/Gameplay/FreeArt/Crab_Boss.prefab
+Assets/Gameplay/FreeArt/Crab_Boss.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/Crab_Texture.mat,Dependency of Assets/Gameplay/FreeArt/Crab_Boss.prefab
+Assets/Gameplay/FreeArt/Cthulhu_Boss.controller,Dependency of Assets/Gameplay/FreeArt/Cthulhu_Boss.prefab
+Assets/Gameplay/FreeArt/Cthulhu_Boss.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/Cthulhu_Texture.mat,Dependency of Assets/Gameplay/FreeArt/Cthulhu_Boss.prefab
+Assets/Gameplay/FreeArt/Demon_Enemy.controller,Dependency of Assets/Gameplay/FreeArt/Demon_Enemy.prefab
+Assets/Gameplay/FreeArt/Demon_Enemy.mat,Dependency of Assets/Gameplay/FreeArt/Demon_Enemy.prefab
+Assets/Gameplay/FreeArt/Demon_Enemy.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/Ghost_Enemy.controller,Dependency of Assets/Gameplay/FreeArt/Ghost_Enemy.prefab
+Assets/Gameplay/FreeArt/Ghost_Enemy.mat,Dependency of Assets/Gameplay/FreeArt/Ghost_Enemy.prefab
+Assets/Gameplay/FreeArt/Ghost_Enemy.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/Mushroom_Enemy.controller,Dependency of Assets/Gameplay/FreeArt/Mushroom_Enemy.prefab
+Assets/Gameplay/FreeArt/Mushroom_Enemy.mat,Dependency of Assets/Gameplay/FreeArt/Mushroom_Enemy.prefab
+Assets/Gameplay/FreeArt/Mushroom_Enemy.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/Pirate_Female_Beige.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Black.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Brown.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Clothes.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Face.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Gold.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Hair.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Humanoid.asset,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Player.prefab,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Red.mat,Live scene dependency
+Assets/Gameplay/FreeArt/Pirate_Female_Skin.mat,Live scene dependency
+Assets/Gameplay/FreeArt/YellowDragon_Boss.controller,Dependency of Assets/Gameplay/FreeArt/YellowDragon_Boss.prefab
+Assets/Gameplay/FreeArt/YellowDragon_Boss.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Gameplay/FreeArt/YellowDragon_Texture.mat,Dependency of Assets/Gameplay/FreeArt/YellowDragon_Boss.prefab
+Assets/Gameplay/FreeArt/default_Portrait.png,Live scene dependency
+Assets/Gameplay/FreeArt/pirate_Portrait.png,Live scene dependency
+Assets/Gameplay/FreeArt/summer_Portrait.png,Live scene dependency
+Assets/Gameplay/FreeArt/tide_Portrait.png,Live scene dependency
+Assets/Materials/BeachCartoonWater.mat,Code path: Assets/Scripts/Editor/BeachHubSetup.cs
+Assets/Materials/BeachSand0.terrainlayer,Dependency of Assets/Gameplay/BeachArenaTerrain.asset
+Assets/Materials/BeachSand1.terrainlayer,Dependency of Assets/Gameplay/BeachArenaTerrain.asset
+Assets/Materials/HitscanFeedback.mat,Code path: Assets/Scripts/Editor/BeachSupplySetup.cs | Code path: Assets/Scripts/Editor/CombatRevisionValidation.cs | Code path: Assets/Scripts/Editor/HitscanValidation.cs | Code path: Assets/Scripts/Editor/IslandGameplayValidation.cs | Live scene dependency
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm08/Swarm08_Attack.fbx,Dependency of Assets/Animations/Swarm08Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm08/Swarm08_Die.fbx,Dependency of Assets/Animations/Swarm08Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm08/Swarm08_GetHit.fbx,Dependency of Assets/Animations/Swarm08Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm08/Swarm08_Idle.fbx,Dependency of Assets/Animations/Swarm08Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm08/Swarm08_MoveBWD.fbx,Dependency of Assets/Animations/Swarm08Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm08/Swarm08_MoveFWD.fbx,Dependency of Assets/Animations/Swarm08Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm08/Swarm08_MoveLFT.fbx,Dependency of Assets/Animations/Swarm08Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm08/Swarm08_MoveRGT.fbx,Dependency of Assets/Animations/Swarm08Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm09/Swarm09_Attack.fbx,Dependency of Assets/Animations/Swarm09Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm09/Swarm09_Die.fbx,Dependency of Assets/Animations/Swarm09Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm09/Swarm09_GetHit.fbx,Dependency of Assets/Animations/Swarm09Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm09/Swarm09_Idle.fbx,Dependency of Assets/Animations/Swarm09Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm09/Swarm09_MoveBWD.fbx,Dependency of Assets/Animations/Swarm09Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm09/Swarm09_MoveFWD.fbx,Dependency of Assets/Animations/Swarm09Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm09/Swarm09_MoveLFT.fbx,Dependency of Assets/Animations/Swarm09Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Animation/Swarm09/Swarm09_MoveRGT.fbx,Dependency of Assets/Animations/Swarm09Gameplay.controller
+Assets/Monster Minion Survivor PBR Polyart/Material/PA_Default.mat,Dependency of Assets/Prefabs/Enemy/Swarm09PA.prefab
+Assets/Monster Minion Survivor PBR Polyart/Material/PBR_Default.mat,Dependency of Assets/Prefabs/Enemy/Swarm08.prefab
+Assets/Monster Minion Survivor PBR Polyart/Mesh/Character/Swarm08.fbx,Dependency of Assets/Prefabs/Enemy/Swarm08.prefab
+Assets/Monster Minion Survivor PBR Polyart/Mesh/Character/Swarm09PA.fbx,Dependency of Assets/Prefabs/Enemy/Swarm09PA.prefab
+Assets/Monster Minion Survivor PBR Polyart/Texture/DefaultPBR/Albedo.png,Dependency of Assets/Monster Minion Survivor PBR Polyart/Material/PBR_Default.mat
+Assets/Monster Minion Survivor PBR Polyart/Texture/DefaultPBR/Metallic-Smoothness.png,Dependency of Assets/Monster Minion Survivor PBR Polyart/Material/PBR_Default.mat
+Assets/Plugins/WebGL/BeachPlatform.jslib,Platform integration
+Assets/Prefabs/Enemy/Swarm08.prefab,Code path: Assets/Scripts/Editor/BeachSupplyValidation.cs | Code path: Assets/Scripts/Editor/CombatRevisionValidation.cs | Code path: Assets/Scripts/Editor/IslandGameplayValidation.cs
+Assets/Prefabs/Enemy/Swarm09PA.prefab,Code path: Assets/Scripts/Editor/BeachCombatRevisionSetup.cs | Code path: Assets/Scripts/Editor/BeachFreeArtValidation.cs | Code path: Assets/Scripts/Editor/BeachFreeAssetsSetup.cs | Code path: Assets/Scripts/Editor/BeachHubValidation.cs | Code path: Assets/Scripts/Editor/BeachSupplyValidation.cs | Code path: Assets/Scripts/Editor/CombatRevisionValidation.cs | Code path: Assets/Scripts/Editor/IslandGameplayValidation.cs
+Assets/Prefabs/Environment/TerrainPalmTree1.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Prefabs/Environment/TerrainPalmTree2.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Prefabs/Environment/TerrainPalmTree3.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/Resources/BeachCampaign/Models/License.txt,Dynamic loading or streaming | License / asset provenance
+Assets/Resources/BeachCampaign/Models/barrel.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/cannon-mobile.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/cannon.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/chest.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/colormap.png,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/crate-bottles.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/crate.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/palm-bend.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/palm-straight.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/rocks-sand-a.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/rocks-sand-b.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/ship-ghost.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/ship-large.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/ship-pirate-medium.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/ship-wreck.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/structure-platform-dock.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/structure-platform.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/tower-complete-small.fbx,Dynamic loading or streaming
+Assets/Resources/BeachCampaign/Models/tower-watch.fbx,Dynamic loading or streaming
+Assets/Scenes/BeachMainMenu.unity,Build Settings scene | Code path: Assets/Scripts/Editor/BeachChapterMenuSetup.cs | Code path: Assets/Scripts/Editor/BeachHubSetup.cs | Loaded Editor scene | ProjectSettings reference: EditorBuildSettings.asset
+Assets/Scenes/SampleScene.unity,Build Settings scene | Code path: Assets/Scripts/Editor/BeachCombatRevisionSetup.cs | Code path: Assets/Scripts/Editor/BeachFreeAssetsSetup.cs | Code path: Assets/Scripts/Editor/BeachHubSetup.cs | Code path: Assets/Scripts/Editor/BeachHubValidation.cs | Code path: Assets/Scripts/Editor/BeachUIRepair.cs | ProjectSettings reference: EditorBuildSettings.asset
+Assets/Scenes/SampleScene/NavMesh-NavMesh Surface 1.asset,Dependency of Assets/Scenes/SampleScene.unity
+Assets/SciFiWarriorPBRHPPolyart/Animations/AvatarMask.mask,Dependency of Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_SingleShot_AR.fbx
+Assets/SciFiWarriorPBRHPPolyart/Animations/Die.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Idle_Ducking_ar.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Idle_Shoot_ar.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Idle_guard_ar.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Idle_gunMiddle_ar.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Jump.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Reload.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Run_guard_AR.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Run_gunMiddle_AR.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_AutoShot_AR.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_BurstShot_AR.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_SingleShot_AR.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/WalkBack_Shoot_ar.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/WalkFront_Shoot_ar.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/WalkLeft_Shoot_ar.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animations/WalkRight_Shoot_ar.fbx,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Animators/SciFiWarrior.controller,Dependency of Assets/SciFiWarriorPBRHPPolyart/Prefabs/PolyartCharacter.prefab
+Assets/SciFiWarriorPBRHPPolyart/Materials/Polyart.mat,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Mesh/Polyart_Mesh.fbx,Dependency of Assets/SciFiWarriorPBRHPPolyart/Prefabs/PolyartCharacter.prefab
+Assets/SciFiWarriorPBRHPPolyart/Prefabs/PolyartCharacter.prefab,Dependency of Assets/Scenes/SampleScene.unity
+Assets/SciFiWarriorPBRHPPolyart/Textures/Polyart.png,Live scene dependency
+Assets/SciFiWarriorPBRHPPolyart/Textures/PolyartEmission.png,Live scene dependency
+Assets/Scripts/AutoDespawn.cs,Compiled source / shader / plugin
+Assets/Scripts/Camera/CameraFollow.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachButtonLayoutWindow.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachChapterMenuSetup.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachCombatRevisionSetup.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachFreeArtValidation.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachFreeAssetsSetup.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachGameSetup.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachHubSetup.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachHubValidation.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachLoopValidation.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachSupplySetup.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachSupplyValidation.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/BeachUIRepair.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/CombatRevisionValidation.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/HitscanValidation.cs,Compiled source / shader / plugin
+Assets/Scripts/Editor/IslandGameplayValidation.cs,Compiled source / shader / plugin
+Assets/Scripts/Enemy/BeachBossController.cs,Compiled source / shader / plugin
+Assets/Scripts/Enemy/EnemyAI.cs,Compiled source / shader / plugin
+Assets/Scripts/Enemy/EnemyDirector.cs,Compiled source / shader / plugin
+Assets/Scripts/Enemy/EnemyHabitat.cs,Compiled source / shader / plugin
+Assets/Scripts/Enemy/EnemyShotSchedule.cs,Compiled source / shader / plugin
+Assets/Scripts/Enemy/EnemyTactics.cs,Compiled source / shader / plugin
+Assets/Scripts/Environment/ArenaBoundary.cs,Compiled source / shader / plugin
+Assets/Scripts/Environment/BeachPalmTint.cs,Compiled source / shader / plugin
+Assets/Scripts/Environment/WaterRefugeZone.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachChapterCatalog.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachChapterMission.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachCharacterBinding.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachCharacterCatalog.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/Gameplay/BeachInteractiveProp.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachProfileStore.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachProgressStore.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachPropBurst.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachRunController.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachRunModel.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachSaveRepository.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachSceneFlow.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachSupplyDirector.cs,Compiled source / shader / plugin
+Assets/Scripts/Gameplay/BeachSupplyRules.cs,Compiled source / shader / plugin
+Assets/Scripts/Health.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/Managers/ObjectPoolManager.cs,Compiled source / shader / plugin
+Assets/Scripts/Managers/UIManager.cs,Compiled source / shader / plugin
+Assets/Scripts/Platform/BeachPlatformStorage.cs,Compiled source / shader / plugin
+Assets/Scripts/Platform/BeachRewardedAds.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/Platform/BeachRuntimeCapabilities.cs,Compiled source / shader / plugin
+Assets/Scripts/Player/PlayerAnimation.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/Player/PlayerCombat.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/Player/PlayerController.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/Player/PlayerInputRouter.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/Player/PlayerMovementMath.cs,Compiled source / shader / plugin
+Assets/Scripts/PlayerWaterRefuge.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/RegenerationFeedback.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/UI/BeachChapterMenu.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/UI/BeachControlDefaults.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/UI/BeachControlDrag.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/UI/BeachControlLayout.cs,Compiled source / shader / plugin
+Assets/Scripts/UI/BeachHUDLayout.cs,Compiled source / shader / plugin
+Assets/Scripts/UI/BeachLayoutEditor.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/UI/BeachMainMenu.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/UI/BeachRunUI.cs,Compiled source / shader / plugin
+Assets/Scripts/UI/BeachSafeArea.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/UI/BeachTouchControl.cs,Compiled source / shader / plugin
+Assets/Scripts/UI/BeachUILayout.cs,Compiled source / shader / plugin
+Assets/Scripts/UI/CombatHUD.cs,Compiled source / shader / plugin
+Assets/Scripts/Weapon/Bullet.cs,Compiled source / shader / plugin
+Assets/Scripts/Weapon/HitscanWeapon.cs,Compiled source / shader / plugin
+Assets/Scripts/Weapon/ShotFeedback.cs,Compiled source / shader / plugin | Live scene dependency
+Assets/Scripts/Weapon/WeaponAmmo.cs,Compiled source / shader / plugin
+Assets/Scripts/接口/IDamageable.cs,Compiled source / shader / plugin
+Assets/Settings/SampleSceneProfile.asset,Render quality / project configuration
+Assets/Settings/URP-Balanced-Renderer.asset,Render quality / project configuration
+Assets/Settings/URP-Balanced.asset,ProjectSettings reference: QualitySettings.asset | Render quality / project configuration
+Assets/Settings/URP-HighFidelity-Renderer.asset,Render quality / project configuration
+Assets/Settings/URP-HighFidelity.asset,ProjectSettings reference: GraphicsSettings.asset | ProjectSettings reference: QualitySettings.asset | Render quality / project configuration
+Assets/Settings/URP-Performant-Renderer.asset,Render quality / project configuration
+Assets/Settings/URP-Performant.asset,ProjectSettings reference: QualitySettings.asset | Render quality / project configuration
+Assets/Shaders/BeachCartoonWater.shader,Compiled source / shader / plugin
+Assets/SimpleSpinner/SimpleSpinner.cs,Compiled source / shader / plugin
+Assets/SimpleSpinner/Spinners/1.png,Dependency of Assets/Scenes/SampleScene.unity
+Assets/SimpleSpinner/Spinners/15.png,Dependency of Assets/Scenes/SampleScene.unity
+Assets/SimpleSpinner/Spinners/19.png,Dependency of Assets/Scenes/SampleScene.unity
+Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt,License / asset provenance
+Assets/TextMesh Pro/Fonts/LiberationSans.ttf,Dependency of Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat,Dynamic loading or streaming
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset,Dynamic loading or streaming
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat,Dynamic loading or streaming
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset,Dynamic loading or streaming
+Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt,Dynamic loading or streaming
+Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt,Dynamic loading or streaming
+Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset,Dynamic loading or streaming
+Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset,Dynamic loading or streaming
+Assets/TextMesh Pro/Resources/TMP Settings.asset,Dynamic loading or streaming
+Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader,Compiled source / shader / plugin | Live scene dependency
+Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_SDF.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMP_Sprite.shader,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMPro.cginc,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc,Compiled source / shader / plugin
+Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc,Compiled source / shader / plugin
+Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt,License / asset provenance
+Assets/TextMesh Pro/Sprites/EmojiOne.png,Dependency of Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset
+Assets/ThirdParty/KenneyPirateKit/Source.txt,License / asset provenance
+Assets/ThirdParty/KenneyUI/License.txt,License / asset provenance
+Assets/ThirdParty/KenneyUI/button_rectangle_depth_gloss.png,Live scene dependency
+Assets/ThirdParty/KenneyUI/button_rectangle_flat.png,Live scene dependency
+Assets/ThirdParty/KenneyUI/button_round_depth_gloss.png,Live scene dependency
+Assets/ThirdParty/KenneyUI/button_square_depth_gloss.png,Live scene dependency
+Assets/ThirdParty/KenneyUI/button_square_flat.png,Live scene dependency
+Assets/ThirdParty/Quaternius/Characters/BlueSoldier_Male.fbx,Character / enemy creation tooling and catalog | Live scene dependency
+Assets/ThirdParty/Quaternius/Characters/Casual_Female.fbx,Character / enemy creation tooling and catalog | Live scene dependency
+Assets/ThirdParty/Quaternius/Characters/Pirate_Female.fbx,Character / enemy creation tooling and catalog | Live scene dependency
+Assets/ThirdParty/Quaternius/License.txt,Character / enemy creation tooling and catalog | License / asset provenance
+Assets/ThirdParty/Quaternius/Monsters/Bat.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Bat_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Bee.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Bee_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Cactus.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Cactus_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Crab.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Crab_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Cthulhu.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Cthulhu_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Demon.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Demon_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Ghost.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Ghost_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Mushroom.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/Mushroom_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/YellowDragon.fbx,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/Monsters/YellowDragon_Texture.png,Character / enemy creation tooling and catalog
+Assets/ThirdParty/Quaternius/NormalEnemiesSource.txt,Character / enemy creation tooling and catalog | License / asset provenance
+Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs,Compiled source / shader / plugin
+Assets/TutorialInfo/Scripts/Readme.cs,Compiled source / shader / plugin
+Assets/UI/Beach/BeachButtonEditor.uss,Code path: Assets/Scripts/Editor/BeachButtonLayoutWindow.cs | UI tooling / font source / creation record
+Assets/UI/Beach/BeachFontCharacters.txt,Code path: Assets/Scripts/Editor/BeachGameSetup.cs | UI tooling / font source / creation record
+Assets/UI/Beach/BeachLobbyBackground.png,Code path: Assets/Scripts/Editor/BeachHubSetup.cs | Live scene dependency
+Assets/UI/Beach/BeachPanelIllustrated.png,Code path: Assets/Scripts/Editor/BeachSupplySetup.cs
+Assets/UI/Beach/BeachSans.asset,Code path: Assets/Scripts/Editor/BeachGameSetup.cs | Live scene dependency
+Assets/UI/Beach/BeachSansSubset.otf,Code path: Assets/Scripts/Editor/BeachGameSetup.cs | Live scene dependency | UI tooling / font source / creation record
+Assets/UI/Beach/ControlDefaults.asset,Code path: Assets/Scripts/Editor/BeachHubSetup.cs | Live scene dependency
+Assets/UI/Beach/OFL.txt,License / asset provenance | UI tooling / font source / creation record
+Assets/UI/Beach/WaterRecovery/Creation.txt,License / asset provenance | UI tooling / font source / creation record
+Assets/UI/Beach/WaterRecovery/WaterLocked.png,Code path: Assets/Scripts/Editor/BeachCombatRevisionSetup.cs
+Assets/UI/Beach/WaterRecovery/WaterUnlocked.png,Code path: Assets/Scripts/Editor/BeachCombatRevisionSetup.cs
+Assets/UniversalRenderPipelineGlobalSettings.asset,ProjectSettings reference: GraphicsSettings.asset
+Assets/UpperBodyMask.mask,Live scene dependency

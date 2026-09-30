@@ -1,0 +1,26 @@
+{
+  "author": "DanKit / Poly Haven",
+  "page": "https://polyhaven.com/a/ammo_box",
+  "license": "CC0-1.0",
+  "date": "2026-09-30",
+  "files": [
+    {
+      "path": "Assets\\ThirdParty\\PolyHaven\\AmmoBox\\AmmoBox.fbx",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/ammo_box/ammo_box_1k.fbx",
+      "bytes": 169948,
+      "sha256": "eec84b80f2c412ab8134dee8d937ac9b4d39de9e8a05a0358d4813dbc0b6acff"
+    },
+    {
+      "path": "Assets\\ThirdParty\\PolyHaven\\AmmoBox\\AmmoBox_Diffuse.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ammo_box/ammo_box_diff_1k.jpg",
+      "bytes": 461002,
+      "sha256": "6a21a1ca96526f97bd05b52808986152d3266a056d1dbe90204bf191697f0f56"
+    },
+    {
+      "path": "Assets\\ThirdParty\\PolyHaven\\AmmoBox\\AmmoBox_Normal.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/ammo_box/ammo_box_nor_gl_1k.png",
+      "bytes": 757429,
+      "sha256": "c03d0490deac0d98e0f9833f36a1898a8684e6fb82e23ff762b162da30d90934"
+    }
+  ]
+}

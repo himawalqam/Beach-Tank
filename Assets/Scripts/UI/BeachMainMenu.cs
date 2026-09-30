@@ -120,7 +120,8 @@ public sealed class BeachMainMenu : MonoBehaviour
     private void Launch()
     {
         if (busy) return;
-        busy = true; Render(); status.text = "正在前往海岸…"; BeachSceneFlow.Launch(chapter);
+        if (BeachSceneFlow.Launch(chapter) == null) { status.text = "请先选择章节"; return; }
+        busy = true; Render(); status.text = "正在前往海岸…";
     }
     private void OnDisable() { if (ads != null) ads.Cancel(); }
 }

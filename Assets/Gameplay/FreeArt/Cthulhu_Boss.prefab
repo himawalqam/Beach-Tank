@@ -334,6 +334,7 @@ MonoBehaviour:
   spawnDistance: {x: 15, y: 25}
   flightHeightRange: {x: 1.1, y: 1.8}
   groundedMovement: 0
+  unlockChapter: 1
   shoreClearance: 1.25
 --- !u!114 &5669290957222094612
 MonoBehaviour:
@@ -385,7 +386,7 @@ MonoBehaviour:
   shotRange: 100
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 243
   fireRate: 2.8
   attackWindup: 0.65
   shotFeedback: {fileID: 5669290957222094612}

@@ -653,7 +653,7 @@ MonoBehaviour:
   shotRange: 1000
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 243
   currentFireMode: 2
   shotFeedback: {fileID: 5869063745090250151}
   fireRateAuto: 0.1

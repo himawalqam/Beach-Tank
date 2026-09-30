@@ -61,6 +61,9 @@ public sealed class BeachSupplyDirector : MonoBehaviour
         }
         float pulse = 0.9f + Mathf.Sin(Time.time * 2.5f) * 0.1f;
         core.widthMultiplier = 0.16f * pulse; halo.widthMultiplier = 0.65f * pulse;
+        // Entering the visible ring opens only the confirmation page. Ads require a separate click.
+        Vector3 contact = player.transform.position - ground;
+        if (!opened && contact.x * contact.x + contact.z * contact.z <= 1.2f * 1.2f && Mathf.Abs(contact.y) < 2.5f) TryCollect();
     }
     public bool TryCollect()
     {

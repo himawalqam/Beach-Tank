@@ -384,7 +384,7 @@ MonoBehaviour:
   shotRange: 100
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 243
   fireRate: 2.8
   attackWindup: 0.7
   shotFeedback: {fileID: 6176123133024566540}

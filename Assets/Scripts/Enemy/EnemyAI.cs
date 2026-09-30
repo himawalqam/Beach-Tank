@@ -51,6 +51,7 @@ public class EnemyAI : MonoBehaviour
     public static IReadOnlyList<EnemyAI> ActiveEnemies => activeEnemies;
     public AIState State => currentState;
     public EnemyTactics.Role TacticalRole => role;
+    public Transform CombatTarget => playerTarget;
     private int identity;
     private NavMeshAgent agent;
     private Animator animator;
@@ -74,7 +75,7 @@ public class EnemyAI : MonoBehaviour
     private bool encounterActive = true;
     private int idleHash, moveHash, attackHash, hitHash, deathHash, playedHash;
     private bool CanNavigate => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
-    private bool TargetConcealedByWater => refuge != null && refuge.IsInWater
+    private bool TargetConcealedByWater => refuge != null && playerTarget == refuge.transform && refuge.IsInWater
         && (habitat == null || !habitat.IsWater);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -132,6 +133,10 @@ public class EnemyAI : MonoBehaviour
     }
     public void ConfigureTarget(Transform target, PlayerWaterRefuge playerRefuge)
     {
+        if (playerTarget != target)
+        {
+            CancelPendingShot(); visible = false; lastSeenAt = float.NegativeInfinity; nextThink = 0f;
+        }
         playerTarget = target;
         playerCollider = target != null ? target.GetComponent<Collider>() : null;
         playerHealth = target != null ? target.GetComponent<Health>() : null;

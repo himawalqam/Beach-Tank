@@ -28,7 +28,7 @@ public sealed class BeachRunController : MonoBehaviour
     private bool initialized;
     private bool started;
     [SerializeField] private bool useStandaloneHub = true;
-    private int selectedChapter = 1;
+    private int selectedChapter;
     private BeachProfile profile;
     private int lastLiving = -1, lastPending = -1;
     private bool lastWet;
@@ -98,9 +98,12 @@ public sealed class BeachRunController : MonoBehaviour
         started = true;
         int chapter;
         if (BeachSceneFlow.Consume(out chapter)) { selectedChapter = chapter; StartRun(); }
-        else if (useStandaloneHub && Application.isEditor) StartRun();
-        else if (useStandaloneHub) BeachSceneFlow.ReturnToHub();
-        else Present();
+        else
+        {
+            Present();
+            if (useStandaloneHub) { view.gameObject.SetActive(false); BeachSceneFlow.ReturnToHub(); }
+            else selectedChapter = 1;
+        }
     }
 
     private void Update()
@@ -114,6 +117,8 @@ public sealed class BeachRunController : MonoBehaviour
             view.UpdateRevive(reviveRemaining);
         }
         if (run.Phase == BeachRunPhase.Combat && chapterMission != null) chapterMission.Tick(Time.deltaTime);
+        if (run.Phase == BeachRunPhase.Combat && chapterMission != null && !string.IsNullOrEmpty(chapterMission.FailureReason))
+        { FailEscort(chapterMission.FailureReason); return; }
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (AdPlaceholderOpen) CloseAd();
@@ -137,14 +142,16 @@ public sealed class BeachRunController : MonoBehaviour
                 director.GetNearestLivingEnemy(), player.transform, cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
             view.UpdateSupplyHint(supplies, player.transform, waterRefuge,
                 cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
-            view.UpdateInteraction(chapterMission != null ? chapterMission.NearbyProp : null, supplies);
+            view.UpdateInteraction(chapterMission != null ? chapterMission.NearbyProp : null, supplies, chapterMission != null ? chapterMission.Escort : null);
             view.UpdateBoss(director.ActiveBoss);
+            view.UpdateEscort(chapterMission != null ? chapterMission.Escort : null);
         }
     }
 
     public void StartRun()
     {
         if (!initialized || AdPlaceholderOpen || run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Supply || run.Phase == BeachRunPhase.Revive) return;
+        if (selectedChapter < 1 || selectedChapter > BeachChapterCatalog.ChapterCount) return;
         if (ads != null) ads.Cancel();
         if (chapterMission != null) chapterMission.End();
         director.ClearEncounter();
@@ -179,7 +186,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (chapterMission != null && !chapterMission.ObjectiveComplete)
         {
             int reinforcements = Mathf.Clamp(2 + run.Chapter / 8 + run.Wave, 2, 7);
-            director.BeginEncounter(reinforcements, run.Wave == 2 ? 1 : 0);
+            director.BeginEncounter(reinforcements, chapterMission.Escort != null ? 2 : run.Wave == 2 ? 1 : 0);
             return;
         }
         int reward = run.ClearWave();
@@ -238,6 +245,14 @@ public sealed class BeachRunController : MonoBehaviour
         if (ads != null) ads.Cancel();
         Present();
     }
+    private void FailEscort(string reason)
+    {
+        run.Fail(); combat.CancelActions();
+        chapterMission.End(); director.ClearEncounter();
+        if (supplies != null) supplies.StopRun();
+        if (ads != null) ads.Cancel();
+        Present(); view.ShowMissionFailure(reason);
+    }
 
     public void Pause()
     {
@@ -286,7 +301,7 @@ public sealed class BeachRunController : MonoBehaviour
         Present();
         view.ShowSupply(combat, playerHealth, waterRefuge, combat.TotalAmmo == 0
             ? "要加子弹吗？观看广告补充 60 备弹"
-            : "只显示当前需要的补给 · 观看广告领取一项 · 或暂不领取", ammoOnlySupply);
+            : "已到达补给光束 · 点击观看广告才领取 · 也可暂不领取", ammoOnlySupply);
         return true;
     }
     public void CollectNearbySupply()

@@ -1,0 +1,50 @@
+{
+  "date": "2026-09-29",
+  "unity": {
+    "missing": [],
+    "changedGuids": [],
+    "referencedDeleted": [],
+    "dependencyChanges": [],
+    "retainedAssets": 471,
+    "resolvedGuids": 534,
+    "playing": false,
+    "compiling": false
+  },
+  "sceneAndPrefabInspection": {
+    "missingScripts": [],
+    "scenes": [
+      {
+        "path": "Assets/Scenes/BeachMainMenu.unity",
+        "roots": 4,
+        "dirty": false
+      },
+      {
+        "path": "Assets/Scenes/SampleScene.unity",
+        "roots": 15,
+        "dirty": false
+      }
+    ]
+  },
+  "files": {
+    "changedRetainedFiles": [],
+    "missingRetainedFiles": [],
+    "deletedCandidatesStillPresent": [],
+    "hashedRetainedFiles": 942,
+    "deletedAssets": 194,
+    "deletedEmptyFolders": 38,
+    "beforeBytes": 676497037,
+    "afterBytes": 341523535,
+    "savedBytes": 334973502,
+    "beforeMiB": 645.16,
+    "afterMiB": 325.7,
+    "savedMiB": 319.46,
+    "reductionPercent": 49.52
+  },
+  "temporaryFilesRemoved": 27,
+  "temporaryBytesSaved": 26414501,
+  "totalBytesSaved": 361388003,
+  "consoleErrors": 0,
+  "consoleWarnings": 0,
+  "playModeEntered": false,
+  "runtimeTestsRun": false
+}

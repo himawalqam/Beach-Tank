@@ -34,6 +34,7 @@ public sealed class BeachChapterDefinition
     public int WaterCount(int wave)
     {
         if (wave == BeachRunModel.WaveCount && BossTier > 0) return WaterPressure > 0 ? 1 : 0;
+        if (Mission == BeachMissionType.Escort) return WaterPressure + wave - 1;
         return wave == 1 ? 0 : WaterPressure + (wave - 2);
     }
 }
@@ -52,14 +53,14 @@ public static class BeachChapterCatalog
         new BeachChapterDefinition(6, "海龟保育湾", "找到散落的四箱救援药品，敌人会从陆海两路包抄。", BeachMissionType.Recover, "palm-bend", "crate-bottles", 4, 0f, 2),
         new BeachChapterDefinition(7, "灯塔接力", "按顺序点亮三处岸防信标，每处都必须守满短暂时间。", BeachMissionType.Secure, "tower-complete-small", "tower-watch", 3, 6f, 1),
         new BeachChapterDefinition(8, "炮列沉默", "清除三座海盗炮台；命中炮台能直接削弱滩头火力。", BeachMissionType.Demolish, "ship-pirate-medium", "cannon", 3, 0f, 1, 0, 12f),
-        new BeachChapterDefinition(9, "补给渡航", "护送一艘小艇穿过三段海岸航线，保持在船边推进。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 3, 0f, 2),
+        new BeachChapterDefinition(9, "补给渡航", "沿岸护送补给船，清除水路拦截并分站转运；停靠可修复船体。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 3, 0f, 2),
         new BeachChapterDefinition(10, "巨蟹船长", "突破海盗防线，最后迎战会蓄力横扫的巨蟹首领。", BeachMissionType.Eliminate, "ship-pirate-medium", "barrel", 0, 0f, 1, 1),
         new BeachChapterDefinition(11, "涨潮时钟", "夺回三个潮位控制点；潮水每隔一段时间扫过岸线。", BeachMissionType.Secure, "structure-platform", "tower-watch", 3, 8f, 2, 0, 11f),
         new BeachChapterDefinition(12, "海底密舱", "从沉没仓库收回四只宝箱，迫使你离开熟悉的中心区域。", BeachMissionType.Recover, "ship-wreck", "chest", 4, 0f, 2),
-        new BeachChapterDefinition(13, "幽灵船队", "跟随鬼船穿越四段路线；离船太远时护航进度会停下。", BeachMissionType.Escort, "ship-ghost", "ship-ghost", 4, 0f, 2, 0, 13f),
+        new BeachChapterDefinition(13, "幽灵船队", "护送幽灵船穿过潮汐航道；等待通航窗口，保护船体并守住泊位。", BeachMissionType.Escort, "ship-ghost", "ship-ghost", 4, 0f, 2, 0, 13f),
         new BeachChapterDefinition(14, "信号熄灭", "逐个击毁四座海盗瞭望塔，夺回海岸通讯。", BeachMissionType.Demolish, "tower-complete-small", "tower-watch", 4, 0f, 1),
         new BeachChapterDefinition(15, "风墙前线", "顶住加速风暴与岸炮落点，最后迎战潮汐海怪。", BeachMissionType.Survive, "ship-ghost", "cannon-mobile", 0, 52f, 2, 2, 8f),
-        new BeachChapterDefinition(16, "黑沙撤离", "护送救生艇通过四段撤离路线；离队会让任务停滞。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 4, 0f, 2, 0, 14f),
+        new BeachChapterDefinition(16, "黑沙撤离", "护送救生艇分站接应幸存者，守住登船时间；仅有两包船体维修物资。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 4, 0f, 2, 0, 14f),
         new BeachChapterDefinition(17, "珊瑚瞭望", "夺下四座制高点信标，逐步打开被封锁的海岸线。", BeachMissionType.Secure, "tower-watch", "tower-complete-small", 4, 7f, 2),
         new BeachChapterDefinition(18, "深压闸门", "击毁五座压力锁，避免敌方重新封闭海湾通路。", BeachMissionType.Demolish, "tower-complete-small", "cannon", 5, 0f, 2, 0, 12f),
         new BeachChapterDefinition(19, "失散船团", "回收五箱漂流补给，水路敌人会争夺每个回收点。", BeachMissionType.Recover, "ship-large", "crate-bottles", 5, 0f, 2, 0, 10f),
@@ -67,7 +68,7 @@ public static class BeachChapterCatalog
         new BeachChapterDefinition(21, "漩涡锚链", "按次序解除四处锚链区，每一处都需要站稳占领。", BeachMissionType.Secure, "ship-pirate-medium", "cannon-mobile", 4, 8f, 2, 0, 10f),
         new BeachChapterDefinition(22, "逆流突围", "在不断缩短的安全间隔中坚守六十秒，避开风暴轰击。", BeachMissionType.Survive, "ship-ghost", "barrel", 0, 60f, 2, 0, 7f),
         new BeachChapterDefinition(23, "舰队拆解", "拆除五座海盗炮台，并应付持续增强的陆海援军。", BeachMissionType.Demolish, "ship-pirate-medium", "cannon-mobile", 5, 0f, 3, 0, 9f),
-        new BeachChapterDefinition(24, "风暴救援", "护送救援船穿过五段航线，终点由幼龙首领把守。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 5, 0f, 3, 3, 10f),
+        new BeachChapterDefinition(24, "风暴救援", "在风暴中护送救援船，船体重创会减速；保护泊位后迎战幼龙首领。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 5, 0f, 3, 3, 10f),
         new BeachChapterDefinition(25, "岛屿之心", "先稳住核心信标，再突破最终舰队，迎战三阶段巨龙。", BeachMissionType.Secure, "ship-ghost", "tower-complete-small", 3, 9f, 3, 3, 8f)
     };
 

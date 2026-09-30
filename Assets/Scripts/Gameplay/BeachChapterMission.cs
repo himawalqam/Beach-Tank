@@ -5,6 +5,9 @@ using UnityEngine.AI;
 /// <summary>Runtime mission props and hazards for one phase of the selected campaign chapter.</summary>
 public sealed class BeachChapterMission : MonoBehaviour
 {
+    [SerializeField] private GameObject ammoBoxPrefab, medicalBoxPrefab;
+    [SerializeField] private BeachEscortRoutes escortRoutes;
+    [SerializeField] private Material escortMarkerMaterial;
     private BeachChapterDefinition chapter;
     private BeachMissionType missionType;
     private EnemyDirector enemies;
@@ -12,9 +15,10 @@ public sealed class BeachChapterMission : MonoBehaviour
     private Health playerHealth;
     private PlayerCombat combat;
     private PlayerWaterRefuge refuge;
-    private GameObject missionRoot, hazardMarker, escort;
+    private GameObject missionRoot, hazardMarker;
+    public BeachEscortMission Escort { get; private set; }
+    public string FailureReason { get; private set; }
     private readonly List<GameObject> objectiveObjects = new List<GameObject>();
-    private readonly List<Vector3> route = new List<Vector3>();
     private readonly List<BeachInteractiveProp> props = new List<BeachInteractiveProp>();
     public BeachInteractiveProp NearbyProp
     {
@@ -34,10 +38,11 @@ public sealed class BeachChapterMission : MonoBehaviour
     }
     public bool TryInteract()
     {
+        if (active && Escort != null && Escort.TryRepair()) return true;
         var prop = NearbyProp;
         return active && prop != null && prop.TryUse();
     }
-    private int objectiveGoal, objectiveCount, routeIndex;
+    private int objectiveGoal, objectiveCount;
     private float objectiveClock, zoneClock, hazardClock, hazardWarning;
     private bool active;
     private Material hazardMaterial;
@@ -62,7 +67,8 @@ public sealed class BeachChapterMission : MonoBehaviour
         objectiveGoal = Mathf.Max(1, chapter.ObjectiveCount + wave - 1);
         if (missionType == BeachMissionType.Survive) objectiveGoal = Mathf.CeilToInt(chapter.ObjectiveSeconds + (wave - 1) * 12f);
         if (missionType == BeachMissionType.Eliminate) objectiveGoal = 0;
-        objectiveCount = routeIndex = 0;
+        objectiveCount = 0;
+        FailureReason = null;
         objectiveClock = zoneClock = hazardClock = hazardWarning = 0f;
         ObjectiveComplete = missionType == BeachMissionType.Eliminate;
         ObjectiveStatus = "";
@@ -74,7 +80,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         if (missionType == BeachMissionType.Recover) SpawnCollectibles(chapter.ObjectiveProp);
         else if (missionType == BeachMissionType.Demolish) SpawnTargets(chapter.ObjectiveProp);
         else if (missionType == BeachMissionType.Secure) SpawnControlPoints(chapter.ObjectiveProp);
-        else if (missionType == BeachMissionType.Escort) BeginEscort(chapter.ObjectiveProp);
+        else if (missionType == BeachMissionType.Escort) BeginEscort(chapter.ObjectiveProp, wave);
         RefreshStatus();
     }
 
@@ -150,23 +156,38 @@ public sealed class BeachChapterMission : MonoBehaviour
             if (!placed) continue;
             int kinds = chapter.Id >= 7 ? 4 : chapter.Id >= 3 ? 3 : 2;
             var kind = (BeachInteractiveProp.Kind)(i % kinds);
-            string model = kind == BeachInteractiveProp.Kind.AmmoCrate ? "crate" : kind == BeachInteractiveProp.Kind.MedicineChest ? "chest"
-                : kind == BeachInteractiveProp.Kind.PowderBarrel ? "barrel" : "cannon-mobile";
-            var item = SpawnModel(model, position, Quaternion.Euler(0f, i * 83f, 0f));
+            string model = kind == BeachInteractiveProp.Kind.PowderBarrel ? "barrel" : "cannon-mobile";
+            GameObject supplyPrefab = kind == BeachInteractiveProp.Kind.AmmoCrate ? ammoBoxPrefab : kind == BeachInteractiveProp.Kind.MedicineChest ? medicalBoxPrefab : null;
+            var item = kind == BeachInteractiveProp.Kind.AmmoCrate || kind == BeachInteractiveProp.Kind.MedicineChest
+                ? (supplyPrefab != null ? Instantiate(supplyPrefab, position, Quaternion.Euler(0f, i * 83f, 0f), missionRoot.transform) : null)
+                : SpawnModel(model, position, Quaternion.Euler(0f, i * 83f, 0f));
             if (item == null) continue;
+            if (kind == BeachInteractiveProp.Kind.MedicineChest)
+            {
+                Vector3 direction = player.position - position; direction.y = 0f;
+                if (direction.sqrMagnitude > 0.01f) item.transform.rotation = Quaternion.LookRotation(direction);
+            }
             var renderers = item.GetComponentsInChildren<Renderer>();
             if (renderers.Length == 0) { Destroy(item); continue; }
             Bounds bounds = renderers[0].bounds;
             foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
-            float height = kind == BeachInteractiveProp.Kind.Cannon ? 1.3f : 1f;
-            item.transform.localScale *= height / Mathf.Max(0.1f, bounds.size.y);
+            // Supply prefabs already have deliberately authored dimensions and root colliders.
+            if (supplyPrefab == null)
+            {
+                float height = kind == BeachInteractiveProp.Kind.Cannon ? 1.3f : 1f;
+                item.transform.localScale *= height / Mathf.Max(0.1f, bounds.size.y);
+            }
             bounds = renderers[0].bounds;
             foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
             item.transform.position += Vector3.up * (position.y - bounds.min.y);
-            var collider = item.AddComponent<BoxCollider>();
-            collider.center = item.transform.InverseTransformPoint(bounds.center + Vector3.up * (position.y - bounds.min.y));
-            Vector3 scale = item.transform.lossyScale;
-            collider.size = new Vector3(bounds.size.x / scale.x, bounds.size.y / scale.y, bounds.size.z / scale.z);
+            var collider = item.GetComponent<BoxCollider>();
+            if (collider == null)
+            {
+                collider = item.AddComponent<BoxCollider>();
+                collider.center = item.transform.InverseTransformPoint(bounds.center + Vector3.up * (position.y - bounds.min.y));
+                Vector3 scale = item.transform.lossyScale;
+                collider.size = new Vector3(bounds.size.x / scale.x, bounds.size.y / scale.y, bounds.size.z / scale.z);
+            }
             var obstacle = item.AddComponent<NavMeshObstacle>(); obstacle.shape = NavMeshObstacleShape.Box;
             obstacle.center = collider.center; obstacle.size = collider.size; obstacle.carving = true;
             var interaction = item.AddComponent<BeachInteractiveProp>();
@@ -214,17 +235,31 @@ public sealed class BeachChapterMission : MonoBehaviour
         ObjectivePosition = objectiveObjects.Count > 0 ? objectiveObjects[0].transform.position : player.position;
     }
 
-    private void BeginEscort(string model)
+    private void BeginEscort(string model, int wave)
     {
-        Vector3 start = ProjectAroundPlayer(8f, 16f);
-        escort = SpawnModel(model, start, Quaternion.identity);
-        if (escort == null) escort = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        escort.name = "Coastal rescue vessel";
-        escort.transform.SetParent(missionRoot.transform, true);
-        escort.transform.localScale *= 1.15f;
-        route.Clear();
-        for (int i = 1; i <= objectiveGoal; i++) route.Add(ProjectAroundPlayer(13f, 15f + i * 7f, i * 70f));
-        ObjectivePosition = start;
+        var path = escortRoutes != null ? escortRoutes.Find(chapter.Id, wave) : null;
+        var prefab = Resources.Load<GameObject>("BeachCampaign/Models/" + model);
+        if (path == null || path.waterPoints == null || path.waterPoints.Length < 2 || prefab == null)
+        {
+            FailureReason = "护送航线或船只资源缺失";
+            Debug.LogError(FailureReason, this); return;
+        }
+        var ship = new GameObject("Coastal rescue vessel"); ship.transform.SetParent(missionRoot.transform, false);
+        ship.transform.position = path.waterPoints[0];
+        var visual = Instantiate(prefab, ship.transform); visual.name = "VesselModel";
+        var renderers = visual.GetComponentsInChildren<MeshRenderer>();
+        Bounds bounds = renderers[0].bounds;
+        foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+        visual.transform.localScale *= 5f / Mathf.Max(bounds.size.x, bounds.size.z);
+        if (bounds.size.x > bounds.size.z) visual.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+        bounds = renderers[0].bounds;
+        foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+        visual.transform.position += Vector3.up * (ship.transform.position.y - bounds.min.y - 0.25f);
+        foreach (var oldCollider in visual.GetComponentsInChildren<Collider>()) Destroy(oldCollider);
+        var collider = ship.AddComponent<BoxCollider>(); collider.center = new Vector3(0f, 0.65f, 0f); collider.size = new Vector3(2f, 1.6f, 5f);
+        ship.AddComponent<Health>();
+        Escort = ship.AddComponent<BeachEscortMission>(); Escort.Initialize(path, chapter.Id, player, refuge, visual.transform, escortMarkerMaterial);
+        ObjectivePosition = Escort.GuidePosition;
     }
 
     private void TickControlPoint(float deltaTime)
@@ -244,14 +279,11 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     private void TickEscort(float deltaTime)
     {
-        if (escort == null || routeIndex >= route.Count) { ObjectiveComplete = true; return; }
-        Vector3 destination = route[routeIndex];
-        ObjectivePosition = escort.transform.position;
-        if (Vector3.Distance(player.position, escort.transform.position) <= 12f)
-            escort.transform.position = Vector3.MoveTowards(escort.transform.position, destination, (2.2f + chapter.Id * 0.035f) * deltaTime);
-        if (Vector3.Distance(escort.transform.position, destination) > 0.8f) return;
-        routeIndex++;
-        if (routeIndex >= route.Count) ObjectiveComplete = true;
+        if (Escort == null) return;
+        Escort.Tick(deltaTime);
+        ObjectivePosition = Escort.GuidePosition;
+        ObjectiveComplete = Escort.Complete;
+        if (Escort.Failed) FailureReason = "护送船已沉没 · 请保护船体并及时维修";
     }
 
     private void TickHazard(float deltaTime)
@@ -341,7 +373,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         else if (missionType == BeachMissionType.Secure)
             ObjectiveStatus = "稳住信标 " + (objectiveCount + 1) + " / " + objectiveGoal + " · " + Mathf.CeilToInt(Mathf.Max(0f, chapter.ObjectiveSeconds - zoneClock)) + " 秒";
         else if (missionType == BeachMissionType.Escort)
-            ObjectiveStatus = "护送进度 " + Mathf.Min(routeIndex + 1, objectiveGoal) + " / " + objectiveGoal + " · 留在船边";
+            ObjectiveStatus = Escort != null ? Escort.Status : "护送资源未就绪";
         else if (missionType == BeachMissionType.Survive)
             ObjectiveStatus = "坚守 " + Mathf.Min(objectiveGoal, Mathf.FloorToInt(objectiveClock)) + " / " + objectiveGoal + " 秒";
         if (HazardTelegraphing) ObjectiveStatus += " · 离开红色落点";
@@ -349,13 +381,14 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     private void Cleanup()
     {
+        if (Escort != null) Escort.RestoreTargets();
         if (missionRoot != null)
         {
             if (Application.isPlaying) Destroy(missionRoot);
             else DestroyImmediate(missionRoot);
         }
-        missionRoot = hazardMarker = escort = null;
-        objectiveObjects.Clear(); route.Clear(); props.Clear();
+        missionRoot = hazardMarker = null; Escort = null;
+        objectiveObjects.Clear(); props.Clear();
         active = false;
     }
 }

@@ -14,6 +14,7 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button[] supplyButtons;
     [SerializeField] private TextMeshProUGUI[] supplyLabels;
     [SerializeField] private TextMeshProUGUI supplyDetail, supplyHint, saveStatus, adDetail;
+    [SerializeField] private GameObject interactionBackdrop;
     [SerializeField] private UnityEngine.UI.Button simulateAdButton;
     [SerializeField] private UnityEngine.UI.Button skipSupplyButton;
     [SerializeField] private UnityEngine.UI.Button skipUpgradeButton;
@@ -21,6 +22,10 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private GameObject bossHud;
     [SerializeField] private TextMeshProUGUI bossTitle;
     [SerializeField] private UnityEngine.UI.Image bossFill;
+    [SerializeField] private GameObject escortHud;
+    [SerializeField] private TextMeshProUGUI escortTitle;
+    [SerializeField] private UnityEngine.UI.Image escortFill;
+    private BeachEscortMission trackedEscort;
     [SerializeField] private UnityEngine.UI.Image waterRecoveryIcon;
     [SerializeField] private Sprite waterLockedSprite, waterUnlockedSprite;
     [SerializeField] private GameObject revivePanel;
@@ -83,6 +88,7 @@ public sealed class BeachRunUI : MonoBehaviour
         resultPanel.SetActive(run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat);
         adPanel.SetActive(false);
         if (bossHud != null) bossHud.SetActive(false);
+        if (escortHud != null) escortHud.SetActive(false);
         if (supplyPanel != null) supplyPanel.SetActive(run.Phase == BeachRunPhase.Supply);
         if (revivePanel != null) revivePanel.SetActive(run.Phase == BeachRunPhase.Revive);
         if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
@@ -178,7 +184,7 @@ public sealed class BeachRunUI : MonoBehaviour
         var card = (RectTransform)supplyPanel.transform.Find("Card");
         Vector2 available = ((RectTransform)supplyPanel.transform.parent).rect.size;
         card.sizeDelta = new Vector2(Mathf.Min(ammoOnly ? 580f : 860f, available.x * 0.84f), Mathf.Min(ammoOnly ? 420f : 560f, available.y * 0.80f));
-        card.Find("Title").GetComponent<TextMeshProUGUI>().text = ammoOnly ? "弹药已用尽" : "海岛补给";
+        card.Find("Title").GetComponent<TextMeshProUGUI>().text = ammoOnly ? "弹药已用尽" : "广告补给确认";
         supplyDetail.text = message;
         supplyLabels[0].text = "弹药补给\n<size=65%>备弹 +60\n当前备弹 " + combat.ReserveAmmo + "\n观看广告领取</size>";
         supplyLabels[1].text = "清凉急救\n<size=65%>恢复生命 +" + Mathf.CeilToInt(Mathf.Min(30f, health.MaxHealth - health.CurrentHealth)) + "\n当前生命 " + Mathf.CeilToInt(health.CurrentHealth) + " / " + health.MaxHealth + "\n观看广告领取</size>";
@@ -203,19 +209,21 @@ public sealed class BeachRunUI : MonoBehaviour
         waterRecoveryIcon.sprite = refuge != null && refuge.RecoveryUnlocked ? waterUnlockedSprite : waterLockedSprite;
         waterRecoveryIcon.color = refuge != null && refuge.IsHealing ? new Color(0.65f, 1f, 0.85f) : Color.white;
     }
-    public void UpdateInteraction(BeachInteractiveProp prop, BeachSupplyDirector supplies)
+    public void UpdateInteraction(BeachInteractiveProp prop, BeachSupplyDirector supplies, BeachEscortMission escort = null)
     {
-        bool nearby = prop != null || (supplies != null && supplies.CanCollect);
+        bool repair = escort != null && escort.CanRepair;
+        bool nearby = repair || prop != null || (supplies != null && supplies.CanCollect);
+        if (interactionBackdrop != null) interactionBackdrop.SetActive(nearby);
         if (collectSupplyButton != null)
         {
             collectSupplyButton.gameObject.SetActive(nearby);
-            if (nearby) collectSupplyButton.GetComponentInChildren<TextMeshProUGUI>().text = (prop != null ? prop.ActionTitle : "领取补给")
+            if (nearby) collectSupplyButton.GetComponentInChildren<TextMeshProUGUI>().text = (repair ? "维修护送船" : prop != null ? prop.ActionTitle : "领取补给")
                 + (BeachRuntimeCapabilities.DesktopTesting ? " [E]" : "");
         }
         if (supplyHint != null)
         {
             supplyHint.gameObject.SetActive(nearby);
-            supplyHint.text = prop != null ? prop.Hint : "观看广告领取一项补给";
+            supplyHint.text = repair ? escort.RepairHint : prop != null ? prop.Hint : "踏入光束打开确认页 · 点击观看才开始广告";
         }
     }
     public void UpdateRevive(float remaining, string message = null)
@@ -236,7 +244,32 @@ public sealed class BeachRunUI : MonoBehaviour
         }
         PositionBossHUD();
     }
-    private void LateUpdate() => PositionBossHUD();
+    public void ShowMissionFailure(string reason)
+    {
+        resultTitle.text = "护送任务失败"; resultDetail.text = reason + "\n保护船体 · 清除拦截者 · 靠近使用维修包";
+    }
+    public void UpdateEscort(BeachEscortMission escort) { trackedEscort = escort; PositionEscortHUD(); }
+    private void LateUpdate() { PositionBossHUD(); PositionEscortHUD(); }
+    private void PositionEscortHUD()
+    {
+        if (escortHud == null) return;
+        var escort = trackedEscort;
+        if (gameplayCamera == null) gameplayCamera = Camera.main;
+        bool visible = gameplayHud.activeInHierarchy && escort != null && !escort.Failed && gameplayCamera != null;
+        escortHud.SetActive(visible);
+        if (!visible) return;
+        Vector3 screen = gameplayCamera.WorldToScreenPoint(escort.BarPosition);
+        if (screen.z <= 0f || screen.x < 0f || screen.x > Screen.width || screen.y < 0f || screen.y > Screen.height)
+        { escortHud.SetActive(false); return; }
+        var rect = (RectTransform)escortHud.transform;
+        var canvas = escortHud.GetComponentInParent<Canvas>();
+        Vector2 local;
+        Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)rect.parent, screen, uiCamera, out local)) rect.anchoredPosition = local;
+        escortTitle.text = "船体 " + Mathf.CeilToInt(escort.Hull.CurrentHealth) + "/" + Mathf.CeilToInt(escort.Hull.MaxHealth);
+        escortFill.fillAmount = escort.Hull.CurrentHealth / escort.Hull.MaxHealth;
+        escortFill.color = escortFill.fillAmount < 0.3f ? new Color(1f, 0.35f, 0.2f) : new Color(0.3f, 0.9f, 0.75f);
+    }
     private void PositionBossHUD()
     {
         if (bossHud == null) return;
