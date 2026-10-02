@@ -1,0 +1,72 @@
+using System.Collections;
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+
+/// <summary>The departing scene owns its loading screen; no persistent second Canvas.</summary>
+public sealed class BeachSceneLoader : MonoBehaviour
+{
+    [SerializeField] private GameObject panel;
+    [SerializeField] private BeachAudio soundscape;
+    [SerializeField] private GameObject arrivalShade;
+    [SerializeField] private UnityEngine.UI.Image fill;
+    [SerializeField] private TextMeshProUGUI title, progressLabel, tip;
+    private AsyncOperation operation;
+    private Tween progressMotion;
+    private bool loading;
+    public bool IsLoading => loading;
+    private void Awake()
+    {
+        if (arrivalShade != null)
+        {
+            var transition = arrivalShade.GetComponent<BeachUITransition>();
+            if (transition == null) transition = arrivalShade.AddComponent<BeachUITransition>();
+            transition.ConfigureInput(false);
+            foreach (var graphic in arrivalShade.GetComponentsInChildren<UnityEngine.UI.Graphic>(true)) graphic.raycastTarget = false;
+        }
+        BeachUITransition.Set(panel, false, true);
+        BeachUITransition.Set(arrivalShade, true, true);
+    }
+    private void Start() => BeachUITransition.Set(arrivalShade, false);
+    public bool Launch(int chapter, bool resume = false)
+    {
+        if (loading || chapter < 1 || chapter > BeachChapterCatalog.ChapterCount) return false;
+        operation = BeachSceneFlow.Launch(chapter, true, resume);
+        if (operation == null) return false;
+        StartCoroutine(Load(chapter, false)); return true;
+    }
+    public void ReturnToHub()
+    {
+        if (loading) return;
+        operation = BeachSceneFlow.ReturnToHub(true);
+        if (operation != null) StartCoroutine(Load(0, true));
+    }
+    private IEnumerator Load(int chapter, bool returning)
+    {
+        loading = true; Time.timeScale = 1f;
+        if (soundscape != null) soundscape.FadeForSceneChange();
+        title.text = returning ? "返回海岸营地" : "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title;
+        tip.text = returning ? "金币与收藏已保存 · 回营地更换装备" : "左手移动 · 右侧拖动转向\n按住开火可同时转向 · 冲刺越过险境";
+        fill.fillAmount = 0f; progressLabel.text = "准备航程  0%";
+        BeachUITransition.Set(panel, true);
+        yield return new WaitForSecondsRealtime(0.22f);
+        while (operation.progress < 0.9f)
+        {
+            float value = Mathf.Clamp01(operation.progress / 0.9f) * 0.94f;
+            progressMotion?.Kill();
+            progressMotion = fill.DOFillAmount(value, 0.12f).SetUpdate(true).SetEase(Ease.Linear);
+            progressLabel.text = "加载海岸  " + Mathf.FloorToInt(value * 100f) + "%";
+            yield return new WaitForSecondsRealtime(0.10f);
+        }
+        progressMotion?.Kill();
+        progressMotion = fill.DOFillAmount(1f, 0.18f).SetUpdate(true).SetEase(Ease.OutQuad);
+        progressLabel.text = "准备完成  100%";
+        yield return new WaitForSecondsRealtime(0.22f);
+        operation.allowSceneActivation = true;
+    }
+    private void OnDestroy()
+    {
+        progressMotion?.Kill();
+        if (operation != null && !operation.isDone) operation.allowSceneActivation = true;
+    }
+}

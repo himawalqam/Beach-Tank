@@ -116,13 +116,16 @@ public class CameraFollow : MonoBehaviour
         float mouseX = mouseAllowed ? Input.GetAxis("Mouse X") : 0f;
         float mouseY = mouseAllowed ? Input.GetAxis("Mouse Y") : 0f;
 
-        yaw += mouseX * mouseSensitivity;
-        pitch -= mouseY * mouseSensitivity;
+        bool isAiming = playerController != null && playerController.IsAiming;
+        float aimedSensitivity = inputSource != null ? inputSource.AimSensitivity : 1f;
+        bool invert = inputSource != null && inputSource.InvertLookY;
+        Vector2 look = BeachLookSettings.Scale(new Vector2(mouseX, mouseY) * mouseSensitivity,
+            inputSource != null ? inputSource.MouseSensitivity : 1f, aimedSensitivity, isAiming, invert);
         if (inputSource != null)
         {
-            yaw += inputSource.LookDegrees.x;
-            pitch -= inputSource.LookDegrees.y;
+            look += BeachLookSettings.Scale(inputSource.LookDegrees, inputSource.TouchSensitivity, aimedSensitivity, isAiming, invert);
         }
+        yaw += look.x; pitch -= look.y;
 
         // 【核心打击感】：将后坐力速度平滑地注入真实的视角中
         // 这会让准星真实地“飘高”，玩家必须手动下拉鼠标来压枪
@@ -133,7 +136,6 @@ public class CameraFollow : MonoBehaviour
         recoilPitchVelocity = Mathf.Lerp(recoilPitchVelocity, 0f, Time.deltaTime * recoilSnappiness);
         recoilYawVelocity = Mathf.Lerp(recoilYawVelocity, 0f, Time.deltaTime * recoilSnappiness);
 
-        bool isAiming = playerController != null && playerController.IsAiming;
         pitch = Mathf.Clamp(pitch, isAiming ? aimMinPitch : minPitch, isAiming ? aimMaxPitch : maxPitch);
     }
 

@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: BeachCartoonWater
-  m_Shader: {fileID: 4800000, guid: 0e0cc5cbc2ecac845872a9474615a75a, type: 3}
+  m_Shader: {fileID: 4800000, guid: 903d049575042594d9645e7c2bc890fd, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -29,7 +29,8 @@ Material:
     - _WaveAmplitude: 0.065
     - _WaveSpeed: 0.4
     m_Colors:
-    - _DeepColor: {r: 0.035, g: 0.47, b: 0.69, a: 0.95}
+    - _BaseColor: {r: 0.12, g: 0.76, b: 0.77, a: 1}
+    - _DeepColor: {r: 0.035, g: 0.47, b: 0.69, a: 1}
     - _FoamColor: {r: 0.95, g: 0.98999995, b: 0.91, a: 1}
     - _ShallowColor: {r: 0.12, g: 0.76, b: 0.77, a: 0.91}
   m_BuildTextureStacks: []

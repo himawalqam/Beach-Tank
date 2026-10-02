@@ -129,8 +129,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 8992457049989383440}
   m_AABB:
-    m_Center: {x: 0, y: 0.0016000723, z: 0.00058456627}
-    m_Extent: {x: 0.016962871, y: 0.01029437, z: 0.0074492777}
+    m_Center: {x: 0, y: -0.00058456743, z: 0.006432008}
+    m_Extent: {x: 0.016962875, y: 0.007449279, z: 0.01029437}
   m_DirtyAABB: 0
 --- !u!1 &835036569768614855
 GameObject:
@@ -299,10 +299,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.65
-  m_Height: 2
+  m_Radius: 1.5605844
+  m_Height: 3.1211689
   m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 0.7396809, z: 0.06722516}
 --- !u!114 &2296765128033399931
 MonoBehaviour:
   m_ObjectHideFlags: 0

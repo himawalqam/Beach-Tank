@@ -12,6 +12,11 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
     private float durability = 35f, readyAt;
     private int cannonShots = 3;
     private bool used;
+    public bool ChainEnabled { get; set; }
+    public Kind PropKind => kind;
+    private static readonly System.Collections.Generic.List<BeachInteractiveProp> activeProps = new System.Collections.Generic.List<BeachInteractiveProp>();
+    private void OnEnable() { if (!activeProps.Contains(this)) activeProps.Add(this); }
+    private void OnDisable() => activeProps.Remove(this);
     private readonly HitscanWeapon hitscan = new HitscanWeapon();
     public float CurrentHealth => used ? 0f : durability;
     public string ActionTitle => kind == Kind.AmmoCrate ? "拾取弹药" : kind == Kind.MedicineChest ? "打开急救箱" : kind == Kind.PowderBarrel ? "引爆火药桶" : "发射岸防炮";
@@ -42,7 +47,8 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
         if (kind == Kind.Cannon) return FireCannon();
         if (kind == Kind.AmmoCrate) combat.AddReserveAmmo(24);
         else if (kind == Kind.MedicineChest) playerHealth.Heal(20f);
-        else Detonate();
+        else { used = true; Detonate(); }
+        if (kind != Kind.PowderBarrel) BeachVfx.Play(BeachVfx.Cue.Collect, transform.position + Vector3.up * .5f);
         used = true; gameObject.SetActive(false); return true;
     }
     public void TakeDamage(float amount)
@@ -50,12 +56,23 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
         if (used || kind != Kind.PowderBarrel || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
         durability -= amount;
         if (durability > 0f) return;
-        Detonate(); used = true; gameObject.SetActive(false);
+        used = true; Detonate(); gameObject.SetActive(false);
     }
     private void Detonate()
     {
         BeachPropBurst.Show(transform.position, transform.position, true, transform.parent);
-        // Only living enemies are affected; no chain reactions or collateral player death.
+        if (ChainEnabled)
+        {
+            // Mark used before propagation so two nearby barrels cannot recurse forever.
+            for (int i = activeProps.Count - 1; i >= 0; i--)
+            {
+                if (i >= activeProps.Count) continue;
+                var prop = activeProps[i];
+                if (prop != this && !prop.used && prop.kind == Kind.PowderBarrel && (prop.transform.position-transform.position).sqrMagnitude < 49f)
+                    prop.TakeDamage(100f);
+            }
+        }
+        // Explosion damage affects living enemies; barrel propagation was handled above.
         foreach (EnemyAI enemy in EnemyAI.ActiveEnemies)
         {
             if (enemy == null || enemy.State == EnemyAI.AIState.Dead || Vector3.Distance(enemy.transform.position, transform.position) > 6f) continue;

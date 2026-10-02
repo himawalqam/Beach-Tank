@@ -14,7 +14,7 @@ public sealed class BeachSaveRepository
     public const string BackupKey = Key + ".backup";
     [Serializable] private sealed class Snapshot
     {
-        public int version, coins, weaponLevel;
+        public int version, coins, weaponLevel, weaponMask, selectedWeapon, characterMask;
         public string checksum;
     }
     private readonly IBeachStorage storage;
@@ -62,8 +62,14 @@ public sealed class BeachSaveRepository
 
     public static string Encode(BeachProgress progress)
     {
-        return JsonUtility.ToJson(new Snapshot { version = 2, coins = progress.Coins,
-            weaponLevel = progress.WeaponLevel, checksum = Checksum(progress.Coins, progress.WeaponLevel) });
+        var snapshot = new Snapshot { version = 5, coins = progress.Coins, weaponLevel = progress.WeaponLevel,
+            weaponMask = progress.WeaponMask, selectedWeapon = progress.SelectedWeapon, characterMask = progress.CharacterMask };
+        snapshot.checksum = ShopChecksum(snapshot);
+        return JsonUtility.ToJson(snapshot);
+    }
+    private static string ShopChecksum(Snapshot s)
+    {
+        unchecked { return (Checksum(s.coins, s.weaponLevel) + ":" + s.weaponMask + ":" + s.selectedWeapon + ":" + s.characterMask); }
     }
     private static string Checksum(int coins, int level)
     {
@@ -80,10 +86,20 @@ public sealed class BeachSaveRepository
         {
             var s = JsonUtility.FromJson<Snapshot>(raw);
             if (s == null) return false;
-            future = s.version > 2;
-            if (s.version != 2 || s.coins < 0 || s.weaponLevel < 0 || s.weaponLevel > BeachProgress.MaxWeaponLevel
-                || s.checksum != Checksum(s.coins, s.weaponLevel)) return false;
-            progress = new BeachProgress(s.coins, s.weaponLevel);
+            future = s.version > 5;
+            if ((s.version != 2 && s.version != 3 && s.version != 4 && s.version != 5) || s.coins < 0 || s.weaponLevel < 0 || s.weaponLevel > BeachProgress.MaxWeaponLevel) return false;
+            if (s.version == 2)
+            {
+                if (s.checksum != Checksum(s.coins, s.weaponLevel)) return false;
+                progress = new BeachProgress(s.coins, s.weaponLevel);
+            }
+            else
+            {
+                if (s.weaponMask < 1 || s.weaponMask > 7 || (s.weaponMask & 1) == 0 || s.selectedWeapon < 0 || s.selectedWeapon > 2
+                    || (s.weaponMask & (1 << s.selectedWeapon)) == 0 || s.characterMask < 1 || s.characterMask > (s.version == 3 ? 15 : s.version == 4 ? 63 : (1 << BeachProgress.CharacterCount) - 1) || (s.characterMask & 1) == 0
+                    || s.checksum != ShopChecksum(s)) return false;
+                progress = new BeachProgress(s.coins, s.weaponLevel, s.weaponMask, s.selectedWeapon, s.characterMask);
+            }
             return true;
         }
         catch (ArgumentException) { return false; }

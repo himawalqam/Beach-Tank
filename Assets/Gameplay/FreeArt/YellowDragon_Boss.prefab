@@ -327,10 +327,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.65
-  m_Height: 2
+  m_Radius: 1.5425302
+  m_Height: 3.0850604
   m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 0.7409402, z: 0.025308251}
 --- !u!114 &3194237504862561578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -362,6 +362,7 @@ MonoBehaviour:
   spawnDistance: {x: 15, y: 25}
   flightHeightRange: {x: 1.4, y: 2.1}
   groundedMovement: 0
+  unlockChapter: 1
   shoreClearance: 1.25
 --- !u!114 &5284009349676619764
 MonoBehaviour:
@@ -1007,8 +1008,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 5397255492541785290}
   m_AABB:
-    m_Center: {x: 0, y: 0.0016110232, z: 0.00022007246}
-    m_Extent: {x: 0.01676663, y: 0.010184116, z: 0.007084785}
+    m_Center: {x: 0, y: -0.00022007246, z: 0.006442959}
+    m_Extent: {x: 0.016766632, y: 0.007084786, z: 0.010184117}
   m_DirtyAABB: 0
 --- !u!1 &8447504677429324580
 GameObject:

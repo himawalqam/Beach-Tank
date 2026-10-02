@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using DG.Tweening;
 
 public class UIManager : MonoBehaviour
 {
@@ -18,7 +19,8 @@ public class UIManager : MonoBehaviour
     private int lastHealth = -1;
     private int lastAmmo = -1;
     private float previousFraction = 1f;
-    private float trailHoldUntil;
+    private Tween healthMotion, trailMotion, iconPulse;
+    private int pulseState = -1;
 
     [Header("玩家引用")]
     [SerializeField] private Health playerHealth;
@@ -49,7 +51,7 @@ public class UIManager : MonoBehaviour
                 healthText.text = $"{value:000} <size=55%>/ {Mathf.CeilToInt(playerHealth.MaxHealth)}</size>";
             }
             float fraction = Mathf.Clamp01(playerHealth.CurrentHealth / Mathf.Max(1f, playerHealth.MaxHealth));
-            if (fraction < previousFraction) trailHoldUntil = Time.unscaledTime + 0.4f;
+            bool changed = Mathf.Abs(fraction - previousFraction) > 0.0001f;
             previousFraction = fraction;
             Color tint = fraction > 0.5f ? new Color(0.2f, 0.95f, 0.8f)
                 : fraction > 0.25f ? new Color(1f, 0.75f, 0.22f) : new Color(1f, 0.25f, 0.22f);
@@ -63,20 +65,31 @@ public class UIManager : MonoBehaviour
             }
             if (healthFill != null)
             {
-                healthFill.fillAmount = fraction;
+                if (changed)
+                {
+                    healthMotion?.Kill();
+                    healthMotion = healthFill.DOFillAmount(fraction, 0.13f).SetUpdate(true).SetEase(Ease.OutQuad);
+                }
                 healthFill.color = tint;
             }
             if (healthTrail != null)
             {
-                if (healthTrail.fillAmount < fraction) healthTrail.fillAmount = fraction;
-                else if (Time.unscaledTime >= trailHoldUntil)
-                    healthTrail.fillAmount = Mathf.MoveTowards(healthTrail.fillAmount, fraction, Time.unscaledDeltaTime * 0.6f);
+                if (changed)
+                {
+                    trailMotion?.Kill();
+                    trailMotion = healthTrail.DOFillAmount(fraction, 0.40f).SetDelay(fraction < healthTrail.fillAmount ? 0.35f : 0f).SetUpdate(true).SetEase(Ease.OutQuad);
+                }
             }
             if (healthIcon != null)
             {
-                tint.a = recoveryState == 2 ? 0.8f + Mathf.Sin(Time.unscaledTime * 3f) * 0.2f
-                    : fraction <= 0.25f ? 0.65f + Mathf.Sin(Time.unscaledTime * 6f) * 0.25f : 1f;
-                healthIcon.color = tint;
+                int wanted = recoveryState == 2 ? 2 : fraction <= 0.25f ? 1 : 0;
+                if (wanted != pulseState)
+                {
+                    pulseState = wanted; iconPulse?.Kill(); healthIcon.color = tint;
+                    if (wanted != 0) iconPulse = healthIcon.DOFade(wanted == 1 ? 0.4f : 0.65f, wanted == 1 ? 0.45f : 0.8f)
+                        .SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetEase(Ease.InOutSine);
+                }
+                else if (wanted == 0) healthIcon.color = tint;
             }
         }
     }
@@ -90,4 +103,5 @@ public class UIManager : MonoBehaviour
             ammoText.text = $"{playerCombat.CurrentAmmo} / {playerCombat.MaxAmmo}";
         }
     }
+    private void OnDisable() { healthMotion?.Kill(); trailMotion?.Kill(); iconPulse?.Kill(); pulseState = -1; }
 }

@@ -45,7 +45,6 @@ public sealed class ShotFeedback : MonoBehaviour
     private bool charging;
     private float impactSize;
     private float impactAt = float.NegativeInfinity;
-    private bool hasImpact;
     private Vector3 impactWorldPoint;
     private Quaternion impactWorldRotation;
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -89,11 +88,12 @@ public sealed class ShotFeedback : MonoBehaviour
         effectsRoot.gameObject.SetActive(true);
         charging = false;
         muzzle = firePoint;
+        BeachVfx.Play(BeachVfx.Cue.Muzzle, firePoint.position, firePoint.forward);
         shotAt = Time.time;
         SetTint(muzzleFlash, shotColor);
-        muzzleFlash.enabled = true;
+        muzzleFlash.enabled = false;
         PositionMuzzle(muzzleSize);
-        // Actual impacts always show the whole muzzle-to-hit segment, never truncate at 80m.
+        // Preserve the actual hit distance while the visible tracer travels as a short segment.
         Vector3 offset = hitSurface ? endPoint - firePoint.position
             : Vector3.ClampMagnitude(endPoint - firePoint.position, maxTracerLength);
         Trace trace = traces[nextTrace];
@@ -124,7 +124,6 @@ public sealed class ShotFeedback : MonoBehaviour
         chargeStartedAt = Time.time;
         chargeDuration = Mathf.Max(0.01f, duration);
         charging = true;
-        hasImpact = false;
         impactFlash.enabled = false;
         muzzleFlash.enabled = true;
         tracer.enabled = true;
@@ -140,7 +139,6 @@ public sealed class ShotFeedback : MonoBehaviour
         if (!charging) return;
         charging = false;
         shotAt = float.NegativeInfinity;
-        hasImpact = false;
         foreach (Trace trace in traces) if (trace != null) trace.startedAt = float.NegativeInfinity;
         HideAll();
     }
@@ -158,10 +156,11 @@ public sealed class ShotFeedback : MonoBehaviour
             if (trace.hasImpact && !trace.impactShown && age >= trace.travelTime)
             {
                 trace.impactShown = true;
+                BeachVfx.Play(BeachVfx.Cue.Impact, trace.impactPoint, trace.impactRotation * Vector3.forward);
                 float arrivedAt = trace.startedAt + trace.travelTime;
                 if (arrivedAt >= impactAt && age < trace.travelTime + impactDuration)
                 {
-                    hasImpact = true; impactAt = arrivedAt; impactSize = trace.impactSize;
+                    impactAt = arrivedAt; impactSize = trace.impactSize;
                     impactWorldPoint = trace.impactPoint;
                     impactWorldRotation = trace.impactRotation;
                 }
@@ -174,10 +173,10 @@ public sealed class ShotFeedback : MonoBehaviour
             return;
         }
         float elapsed = Time.time - shotAt;
-        muzzleFlash.enabled = elapsed < flashDuration && muzzle != null;
+        muzzleFlash.enabled = false; // Authored textured particle flash owns normal firing; mesh remains for windup only.
         if (muzzleFlash.enabled) PositionMuzzle(muzzleSize * (1f - elapsed / flashDuration));
         float impactAge = Time.time - impactAt;
-        impactFlash.enabled = hasImpact && impactAge >= 0f && impactAge < impactDuration;
+        impactFlash.enabled = false; // Separate contact flare, ricochet and dust layers replace the flat procedural star.
         if (impactFlash.enabled)
         {
             // The renderer is pooled under the moving weapon, but impacts stay on the hit surface.
@@ -192,7 +191,8 @@ public sealed class ShotFeedback : MonoBehaviour
     {
         float progress = Mathf.Clamp01(elapsed / trace.travelTime);
         float alpha = 1f - Mathf.Clamp01((elapsed - trace.travelTime) / Mathf.Max(0.01f, tracerDuration - trace.travelTime));
-        trace.renderer.SetPosition(0, trace.start);
+        float tail = Mathf.Max(0f, progress - 3f / Mathf.Max(3f, (trace.end - trace.start).magnitude));
+        trace.renderer.SetPosition(0, Vector3.Lerp(trace.start, trace.end, tail));
         // A visible short leading segment avoids a zero-length flash on the first frame.
         trace.renderer.SetPosition(1, Vector3.Lerp(trace.start, trace.end, Mathf.Max(0.025f, progress)));
         trace.renderer.startWidth = tracerWidth;
@@ -328,7 +328,6 @@ public sealed class ShotFeedback : MonoBehaviour
     {
         charging = false;
         shotAt = float.NegativeInfinity;
-        hasImpact = false;
         impactAt = float.NegativeInfinity;
         foreach (Trace trace in traces) if (trace != null) trace.startedAt = float.NegativeInfinity;
         HideAll();

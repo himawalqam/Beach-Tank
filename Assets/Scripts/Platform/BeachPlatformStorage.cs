@@ -4,12 +4,22 @@ using UnityEngine;
 
 public sealed class BeachPlatformStorage : IBeachStorage
 {
+#if UNITY_EDITOR
+    // Editor validation redirects even repositories recreated by Store.Load().
+    public static IBeachStorage EditorValidationStorage { get; set; }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetValidationStorage() => EditorValidationStorage = null;
+#endif
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")] private static extern string BeachStorageRead(string key);
     [DllImport("__Internal")] private static extern int BeachStorageWrite(string key, string value);
 #endif
     public bool TryRead(string key, out string value)
     {
+#if UNITY_EDITOR
+        if (!Application.isPlaying && EditorValidationStorage != null)
+            return EditorValidationStorage.TryRead(key, out value);
+#endif
         value = null;
         try
         {
@@ -27,6 +37,10 @@ public sealed class BeachPlatformStorage : IBeachStorage
     }
     public bool TryWrite(string key, string value)
     {
+#if UNITY_EDITOR
+        if (!Application.isPlaying && EditorValidationStorage != null)
+            return EditorValidationStorage.TryWrite(key, value);
+#endif
         try
         {
 #if UNITY_WEBGL && !UNITY_EDITOR

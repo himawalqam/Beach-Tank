@@ -45,9 +45,23 @@ public class PlayerController : MonoBehaviour
     private bool isRunning;
     private bool isDead;
     private float runSpeedMultiplier = 1f;
+    private float characterMovement = 1f;
+    public void SetCharacterMovement(float multiplier) => characterMovement = Mathf.Clamp(multiplier, 0.75f, 1.3f);
+    private float dashRemaining;
+    private Vector3 dashDirection;
+    public bool BeginDash(float duration = 0.25f)
+    {
+        if (isDead || !controller.enabled || inputSource == null || !inputSource.GameplayEnabled || dashRemaining > 0f) return false;
+        dashDirection = moveDirection.sqrMagnitude > 0.01f ? moveDirection.normalized : transform.forward;
+        dashRemaining = Mathf.Max(0f, duration); health.Protect(duration + 0.15f); return dashRemaining > 0f;
+    }
 
     public bool IsAiming => isAiming;
     public void BindInput(PlayerInputRouter source) => inputSource = source;
+    private BeachAudio soundscape;
+    private float nextStep;
+    private bool alternateStep;
+    public void BindAudio(BeachAudio source) => soundscape = source;
 
     private MovementState movementState = MovementState.Falling;
 
@@ -74,12 +88,15 @@ public class PlayerController : MonoBehaviour
         mainCamera = Camera.main;
         if (mainCamera != null) cameraFollow = mainCamera.GetComponent<CameraFollow>();
         health.OnDeath += HandleDeath;
+        health.OnTakeDamageEvent += HurtSound;
     }
 
     private void OnDestroy()
     {
         if (health != null) health.OnDeath -= HandleDeath;
+        if (health != null) health.OnTakeDamageEvent -= HurtSound;
     }
+    private void HurtSound(float damage) { if (soundscape != null) soundscape.Play(BeachAudioCue.PlayerHurt); }
 
     private void HandleDeath()
     {
@@ -98,13 +115,26 @@ public class PlayerController : MonoBehaviour
         CalculateGravityAndJump(inputSource != null ? inputSource.JumpPressed : Input.GetKeyDown(jumpKey));
         controller.stepOffset = movementState == MovementState.Grounded ? groundedStepOffset : 0f;
 
-        float currentSpeed = (isRunning ? runSpeed : walkSpeed) * runSpeedMultiplier;
+        float currentSpeed = (isRunning ? runSpeed : walkSpeed) * runSpeedMultiplier * characterMovement;
         float response = moveDirection.sqrMagnitude > 0.001f ? acceleration : deceleration;
         if (movementState != MovementState.Grounded) response *= airControl;
         planarVelocity = PlayerMovementMath.Accelerate(planarVelocity, moveDirection * currentSpeed, response, Time.deltaTime);
         Vector3 displacementVelocity = movementState == MovementState.Grounded
             ? PlayerMovementMath.AlongGround(planarVelocity, groundNormal) : planarVelocity;
+        if (dashRemaining > 0f)
+        {
+            // Integrate the part of this frame occupied by the dash, even at very low frame rates.
+            float dashFraction = Mathf.Min(dashRemaining, Time.deltaTime) / Time.deltaTime;
+            displacementVelocity = Vector3.Lerp(displacementVelocity, dashDirection * 16f, dashFraction);
+            dashRemaining = Mathf.Max(0f, dashRemaining - Time.deltaTime);
+        }
         MoveCharacter(displacementVelocity);
+        if (soundscape != null && movementState == MovementState.Grounded && dashRemaining <= 0f
+            && controller.velocity.sqrMagnitude > 1f && Time.time >= nextStep)
+        {
+            nextStep = Time.time + (isRunning ? .28f : .42f);
+            alternateStep = !alternateStep; soundscape.Play(alternateStep ? BeachAudioCue.Step0 : BeachAudioCue.Step1);
+        }
 
         UpdateAnimation();
     }
@@ -220,6 +250,7 @@ public class PlayerController : MonoBehaviour
         verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         SetMovementState(MovementState.Jumping, "Jump key pressed");
         playerAnimation.PlayForce("Jump", 0);
+        if (soundscape != null) soundscape.Play(BeachAudioCue.Jump);
     }
 
     private void UpdateMovementState(CollisionFlags collisionFlags)
@@ -232,6 +263,7 @@ public class PlayerController : MonoBehaviour
 
         if ((collisionFlags & CollisionFlags.Below) != 0 && verticalVelocity <= 0f)
         {
+            if (movementState != MovementState.Grounded && verticalVelocity < -4f && soundscape != null) soundscape.Play(BeachAudioCue.Landing);
             verticalVelocity = groundedVerticalVelocity;
             jumpConsumed = false;
             isJumping = false;
@@ -290,6 +322,7 @@ public class PlayerController : MonoBehaviour
         groundNormal = Vector3.up;
         movementState = MovementState.Falling;
         runSpeedMultiplier = 1f;
+        dashRemaining = 0f;
         if (playerAnimation != null) playerAnimation.ResetForRun();
     }
 }

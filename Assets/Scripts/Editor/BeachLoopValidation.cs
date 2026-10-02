@@ -16,6 +16,10 @@ public static class BeachLoopValidation
 
     public static string Run()
     {
+        return BeachValidationStorageScope.Run(RunIsolated);
+    }
+    private static string RunIsolated()
+    {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required.");
         int checks = 0;
         Action<bool, string> check = (condition, name) => { if (!condition) throw new InvalidOperationException("Beach check: " + name); checks++; };
@@ -24,35 +28,36 @@ public static class BeachLoopValidation
         check(run.Phase == BeachRunPhase.Menu, "Starts at menu");
         check(run.ClearWave() == 0 && !run.Choose(BeachUpgrade.Damage), "No rewards outside combat");
         run.Begin();
-        check(run.Wave == 1 && run.LandCount == 4 && run.WaterCount == 0, "First finite land wave");
+        check(run.Wave == 1 && run.LandCount == 3 && run.WaterCount == 0, "First finite land wave");
         check(run.Pause() && !run.Pause() && run.ClearWave() == 0, "Pause blocks combat completion");
         check(run.Resume() && !run.Resume(), "Resume is idempotent");
         bank.AddCoins(run.ClearWave());
-        check(run.Phase == BeachRunPhase.Upgrade && run.CompletedWaves == 1 && bank.Coins == 30, "First clear banks 30 coins");
-        check(run.ClearWave() == 0 && run.EarnedCoins == 30, "Duplicate clear cannot duplicate reward");
+        check(run.Phase == BeachRunPhase.Upgrade && run.CompletedWaves == 1 && bank.Coins == 8, "First clear banks 8 coins");
+        check(run.ClearWave() == 0 && run.EarnedCoins == 8, "Duplicate clear cannot duplicate reward");
         check(!run.Choose((BeachUpgrade)100), "Invalid upgrade rejected");
         var choices = new BeachUpgrade[3];
         run.GetChoices(choices, new System.Random(7));
         check(new HashSet<BeachUpgrade>(choices).Count == 3, "Three unique free choices");
         check(run.Choose(BeachUpgrade.Damage) && run.Wave == 2 && run.Level(BeachUpgrade.Damage) == 1, "Upgrade begins next wave");
         check(!run.Choose(BeachUpgrade.Magazine), "Double click cannot choose twice");
-        check(run.LandCount == 5 && run.WaterCount == 1, "Second wave includes one water enemy");
+        check(run.LandCount == 4 && run.WaterCount == 0, "Opening patrol second stage has four land enemies");
         bank.AddCoins(run.ClearWave());
-        check(run.EarnedCoins == 80 && bank.Coins == 80, "Rewards accumulate");
+        check(run.EarnedCoins == 20 && bank.Coins == 20, "Rewards accumulate");
         run.Choose(BeachUpgrade.Magazine);
         check(run.Level(BeachUpgrade.Damage) == 1 && run.Level(BeachUpgrade.Magazine) == 1, "Previous buffs retained");
-        check(run.LandCount == 0 && run.WaterCount == 0 && run.BossTier == 1, "First chapter ends in a solo Boss");
+        check(run.LandCount == 5 && run.WaterCount == 1 && run.BossTier == 0, "Opening patrol ends with mixed land and water pressure");
         bank.AddCoins(run.ClearWave());
-        check(run.Phase == BeachRunPhase.Victory && run.CompletedWaves == 3 && bank.Coins == 160, "Finite victory and exact total");
+        check(run.Phase == BeachRunPhase.Victory && run.CompletedWaves == 3 && bank.Coins == 40, "Finite victory and exact total");
         check(run.ClearWave() == 0 && !run.Pause(), "Victory cannot award again");
         run.Fail(); check(run.Phase == BeachRunPhase.Victory, "Late death cannot overwrite finalized victory");
         run.Begin();
-        check(run.EarnedCoins == 0 && run.Level(BeachUpgrade.Damage) == 0 && bank.Coins == 160, "Restart resets run, not bank");
+        check(run.EarnedCoins == 0 && run.Level(BeachUpgrade.Damage) == 0 && bank.Coins == 40, "Restart resets run, not bank");
         bank.AddCoins(run.ClearWave()); run.Choose(BeachUpgrade.Reload); run.Fail();
-        check(run.Phase == BeachRunPhase.Defeat && run.EarnedCoins == 30 && bank.Coins == 190, "Failure keeps cleared-wave rewards");
+        check(run.Phase == BeachRunPhase.Defeat && run.EarnedCoins == 8 && bank.Coins == 48, "Failure keeps cleared-wave rewards");
         check(run.ClearWave() == 0, "No incomplete-wave reward on failure");
-        check(bank.BuyUpgrade() && bank.WeaponLevel == 1 && bank.Coins == 110 && bank.UpgradeCost == 120, "Permanent upgrade price and effect");
-        check(!bank.BuyUpgrade() && bank.Coins == 110, "Cannot buy without funds");
+        check(!bank.BuyUpgrade() && bank.Coins == 48, "Cannot buy without funds");
+        bank.AddCoins(100);
+        check(bank.BuyUpgrade() && bank.WeaponLevel == 1 && bank.Coins == 48 && bank.UpgradeCost == 175, "Permanent upgrade price and effect");
         check(!new BeachProgress(10000, 5).BuyUpgrade(), "Permanent upgrade has a cap");
         check(new BeachProgress(-20, 100).Coins == 0 && new BeachProgress(-20, 100).WeaponLevel == 5, "Invalid save values clamped");
         var capped = new BeachProgress(int.MaxValue); capped.AddCoins(100);
@@ -60,8 +65,12 @@ public static class BeachLoopValidation
 
         var source = GameObject.Find("BeachGameUI");
         check(source != null && UnityEngine.Object.FindObjectsOfType<BeachRunController>(true).Length == 1, "One scene loop owner");
-        check(source.GetComponent<UnityEngine.UI.CanvasScaler>().uiScaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize, "Responsive Canvas");
-        check(source.GetComponent<UnityEngine.UI.GraphicRaycaster>() != null && UnityEngine.Object.FindObjectsOfType<EventSystem>(true).Length == 1, "One EventSystem and UI raycaster");
+        var scaler = source.GetComponent<UnityEngine.UI.CanvasScaler>();
+        check(scaler.uiScaleMode == UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize && scaler.referenceResolution == new Vector2(1600,900)
+            && scaler.matchWidthOrHeight == 1f && source.GetComponent<BeachHUDLayout>() != null, "Phone HUD scales with the screen's short dimension");
+        int eventSystems = 0;
+        foreach (var events in UnityEngine.Object.FindObjectsOfType<EventSystem>(true)) if (events.gameObject.scene == source.scene) eventSystems++;
+        check(source.GetComponent<UnityEngine.UI.GraphicRaycaster>() != null && eventSystems == 1, "One battle EventSystem and UI raycaster");
         var sourceView = source.GetComponent<BeachRunUI>();
         foreach (string name in new[] { "startButton", "pauseButton", "resumeButton", "restartButton", "menuAdButton", "resultAdButton", "closeAdButton" })
             check(Ref<UnityEngine.UI.Button>(sourceView, name) != null, "Wired " + name);
@@ -70,10 +79,11 @@ public static class BeachLoopValidation
             check(Ref<PlayerInputRouter>(UnityEngine.Object.FindObjectOfType(type), "inputSource") == sourceInput, "Shared input " + type.Name);
         var hud = UnityEngine.Object.FindObjectOfType<CombatHUD>(true);
         var ammoRect = (RectTransform)hud.transform;
-        check(ammoRect.anchorMin == new Vector2(0.5f, 0) && ammoRect.anchorMax == ammoRect.anchorMin && ammoRect.pivot == new Vector2(0.5f, 0), "Ammo bottom center");
+        check(ammoRect.anchorMin == new Vector2(0.5f, 0) && ammoRect.anchorMax == ammoRect.anchorMin
+            && Mathf.Approximately(ammoRect.pivot.x, 0.5f), "Ammo anchored at bottom center");
         var reload = Ref<UnityEngine.UI.Image>(hud, "reloadFill");
         check(reload.type == UnityEngine.UI.Image.Type.Filled && reload.fillMethod == UnityEngine.UI.Image.FillMethod.Radial360, "One radial filled reload image");
-        check(source.GetComponentsInChildren<BeachTouchControl>(true).Length == 8, "Movement, look and six action controls");
+        check(source.GetComponentsInChildren<BeachTouchControl>(true).Length == 9, "Movement, look, legacy run and optional second fire");
         var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BeachGameSetup.FontPath);
         check(font.atlasPopulationMode == AtlasPopulationMode.Static && font.atlasTextures.Length == 1, "Bounded baked font atlas");
         bool glyphsCovered = true;
@@ -102,10 +112,10 @@ public static class BeachLoopValidation
             check(Ref<GameObject>(view, "menuPanel").activeSelf && !Ref<GameObject>(view, "gameplayHud").activeSelf, "Menu hides combat input regions");
             for (int i = 0; i < 5; i++)
             {
-                Ref<UnityEngine.UI.Button>(view, "menuAdButton").onClick.Invoke();
-                check(view.AdPlaceholderOpen, "Ad opens modal");
-                Ref<UnityEngine.UI.Button>(view, "closeAdButton").onClick.Invoke();
-                check(!view.AdPlaceholderOpen && syntheticBank.Coins == 160, "Ad closes without fake reward");
+                var button = Ref<UnityEngine.UI.Button>(view, "menuAdButton");
+                button.onClick.Invoke();
+                check(!button.gameObject.activeSelf && !view.AdPlaceholderOpen, "Unused ad entry is hidden and inert");
+                check(syntheticBank.Coins == 160, "Hidden ad entry cannot mutate wallet");
             }
             preview.Begin(); view.Show(preview, syntheticBank, choices);
             check(Ref<GameObject>(view, "gameplayHud").activeSelf && !Ref<GameObject>(view, "menuPanel").activeSelf, "Combat shows HUD only");
@@ -127,7 +137,7 @@ public static class BeachLoopValidation
             input.SetMove(Vector2.one * 2); input.Sample(); check(input.Move.magnitude <= 1.001f, "Joystick diagonal clamped");
             input.QueueJump(); input.QueueReload(); input.Sample(); check(input.JumpPressed && input.ReloadPressed, "One-shot touch commands");
             input.Sample(); check(!input.JumpPressed && !input.ReloadPressed, "Commands consumed once");
-            input.ToggleAim(); input.ToggleCrouch(); input.ToggleRun(); input.Sample(); check(input.Aim && input.Crouch && input.Run, "Mobile toggles");
+            input.ToggleAim(); input.ToggleCrouch(); input.Sample(); check(input.Aim && input.Crouch && input.Run, "Aim/crouch toggles and fully extended stick run");
             input.AddLook(new Vector2(2, 3)); input.Sample(); check(input.LookDegrees == new Vector2(2, 3), "Touch look delta");
             input.Sample(); check(input.LookDegrees == Vector2.zero, "Look consumed once");
 
@@ -187,9 +197,9 @@ public static class BeachLoopValidation
             var stats = new BeachRunModel(); stats.Begin(); stats.ClearWave(); stats.Choose(BeachUpgrade.Magazine);
             weapon.ApplyRunStats(stats, 2);
             check(weapon.MaxAmmo == baselineAmmo + 6 && weapon.CurrentAmmo == baselineAmmo, "Magazine buff adds capacity, not ammunition");
-            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage * 1.2f) < 0.001f, "Permanent damage is derived from baseline");
+            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage * 1.12f) < 0.001f, "Permanent damage is derived from baseline");
             weapon.ApplyRunStats(stats, 2);
-            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage * 1.2f) < 0.001f, "Repeated stat application does not compound");
+            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage * 1.12f) < 0.001f, "Repeated stat application does not compound");
             stats.Begin(); weapon.ApplyRunStats(stats, 0);
             check(weapon.MaxAmmo == baselineAmmo && weapon.CurrentAmmo == baselineAmmo
                 && Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage) < 0.001f, "New run removes temporary buffs");

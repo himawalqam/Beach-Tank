@@ -10,6 +10,8 @@ public sealed class BeachPropBurst : MonoBehaviour
     private bool ring;
     public static void Show(Vector3 start, Vector3 end, bool explosion, Transform parent = null)
     {
+        BeachVfx.Play(BeachVfx.Cue.Blast, explosion ? start + Vector3.up * .4f : end);
+        if (explosion) return;
         var go = new GameObject(explosion ? "PowderBlast" : "CannonTracer");
         if (parent != null) go.transform.SetParent(parent, false);
         var burst = go.AddComponent<BeachPropBurst>(); burst.center = start; burst.ring = explosion; burst.startedAt = Time.time;

@@ -21,6 +21,10 @@ public static class BeachHubValidation
     public static void Menu() => Debug.Log(Run());
     public static string Run()
     {
+        return BeachValidationStorageScope.Run(RunIsolated);
+    }
+    private static string RunIsolated()
+    {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required.");
         var original = SceneManager.GetActiveScene();
         var battle = SceneManager.GetSceneByPath("Assets/Scenes/SampleScene.unity"); bool opened = !battle.isLoaded;
@@ -43,7 +47,7 @@ public static class BeachHubValidation
             run.ClearWave(); run.SkipUpgrade();
             check(run.BossTier == definition.BossTier && run.WaterCount == definition.WaterCount(3)
                 && run.LandCount == definition.LandCount(3), "Chapter encounter and Boss configuration");
-            check(run.ClearWave() == 80 && run.Phase == BeachRunPhase.Victory && run.ClearWave() == 0, "Boss clear finalizes once");
+            check(run.ClearWave() == 20 && run.Phase == BeachRunPhase.Victory && run.ClearWave() == 0, "Boss clear finalizes once");
         }
         run.Begin(999); check(run.Chapter == BeachChapterCatalog.ChapterCount, "Invalid chapter clamped");
         check(BeachBossController.PulseHits(Vector3.zero, Vector3.zero, 4.5f), "Pulse hits locked ground target");
@@ -58,13 +62,13 @@ public static class BeachHubValidation
         string first = memory.values[BeachProfileRepository.Key]; profile.controls[0].scale = 1.4f;
         check(repo.Save(profile) && memory.values[BeachProfileRepository.BackupKey] == first, "Profile backup before overwrite");
         var loaded = new BeachProfileRepository(memory).Load();
-        check(loaded.unlockedChapter == 3 && loaded.selectedCharacter == "summer" && loaded.FindControl("Fire").scale == 1.4f, "Complete profile round trip");
+        check(loaded.unlockedChapter == BeachChapterCatalog.ChapterCount && loaded.selectedCharacter == "summer" && loaded.FindControl("Fire").scale == 1.4f, "Complete profile round trip");
         check(!memory.values.ContainsKey(BeachSaveRepository.Key), "Existing wallet namespace untouched");
         memory.values[BeachProfileRepository.Key] = "broken"; repo = new BeachProfileRepository(memory); loaded = repo.Load();
         check(loaded.FindControl("Fire").scale == 1.3f && repo.Status.Contains("恢复"), "Corrupt profile backup recovery");
         memory.failWrite = true; check(!repo.Save(loaded) && repo.Status.Contains("未保存"), "Storage failure visible"); memory.failWrite = false;
-        memory.values[BeachProfileRepository.Key] = "{\"version\":2}"; repo = new BeachProfileRepository(memory); repo.Load();
-        check(!repo.Save(profile) && memory.values[BeachProfileRepository.Key].Contains(":2"), "Future profile never overwritten");
+        memory.values[BeachProfileRepository.Key] = "{\"version\":3}"; repo = new BeachProfileRepository(memory); repo.Load();
+        check(!repo.Save(profile) && memory.values[BeachProfileRepository.Key] == "{\"version\":3}", "Future profile never overwritten");
         memory.failRead = true; repo = new BeachProfileRepository(memory); repo.Load(); check(!repo.Save(profile), "Unreadable storage preserved");
         BeachProfile decoded; bool future; profile.controls[0].scale = float.NaN;
         check(!BeachProfileRepository.Decode(BeachProfileRepository.Encode(profile), out decoded, out future), "Invalid saved scale rejected");
@@ -72,9 +76,9 @@ public static class BeachHubValidation
         check(granted == 0, "Ad opening doesn't grant"); ad.Cancel(); check(!ad.Complete(pending, true) && granted == 0, "Skip rejects late ad callback");
         pending = ad.Begin(w => { if (w) granted++; }); check(ad.Complete(pending, true) && !ad.Complete(pending, true) && granted == 1, "Completion exact once");
         var defaults = AssetDatabase.LoadAssetAtPath<BeachControlDefaults>(BeachHubSetup.DefaultsPath);
-        check(defaults != null && defaults.poses.Length == 7 && defaults.sizes.Length == 7, "Seven editable action controls");
+        check(defaults != null && defaults.poses.Length == 10 && defaults.sizes.Length == 10, "Ten stable control slots including optional left fire");
         var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);
-        check(catalog != null && catalog.characters.Length == 4 && catalog.characters[0].Available && catalog.characters[1].Available,
+        check(catalog != null && catalog.characters.Length == 6 && catalog.characters[0].Available && catalog.characters[1].Available,
             "Three downloaded compatible characters are actually available");
         check(!BeachCharacterBinding.Compatible(null), "Unavailable art still cannot be unlocked");
         check(EditorBuildSettings.scenes.Length >= 2 && EditorBuildSettings.scenes[0].path == BeachHubSetup.HubPath
@@ -96,7 +100,7 @@ public static class BeachHubValidation
             foreach (string name in new[] { "characters", "ads", "layoutEditor", "startButton", "layoutButton", "charactersButton", "unlockCharacter", "skipAd", "simulateAd", "weaponReward" })
                 check(so.FindProperty(name).objectReferenceValue != null, "Wired lobby " + name);
             var editor = (BeachLayoutEditor)so.FindProperty("layoutEditor").objectReferenceValue;
-            check(editor.GetComponentsInChildren<BeachControlDrag>(true).Length == 7 && editor.GetComponentsInChildren<BeachTouchControl>(true).Length == 0, "Preview drag cannot shoot or move player");
+            check(editor.GetComponentsInChildren<BeachControlDrag>(true).Length == 10 && editor.GetComponentsInChildren<BeachTouchControl>(true).Length == 0, "Preview drag cannot shoot or move player");
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BeachGameSetup.FontPath);
             foreach (var text in main.GetComponentsInChildren<TextMeshProUGUI>(true))
             {
@@ -128,7 +132,8 @@ public static class BeachHubValidation
                 check(synthetic.FindControl("Fire").scale == 1.6f, "Cancel discards layout draft");
                 layout.Open(synthetic); ((UnityEngine.UI.Button)layoutSettings.FindProperty("resetButton").objectReferenceValue).onClick.Invoke();
                 ((UnityEngine.UI.Button)layoutSettings.FindProperty("saveButton").objectReferenceValue).onClick.Invoke();
-                check(synthetic.FindControl("Fire").scale == 1 && Mathf.Abs(synthetic.FindControl("Fire").x - defaults.poses[1].x) < 0.001f, "Restore default is explicit and saveable");
+                var restoredDefault = BeachControlGeometry.DefaultPose(defaults.poses[1], preview);
+                check(synthetic.FindControl("Fire").scale == 1 && Mathf.Abs(synthetic.FindControl("Fire").x - restoredDefault.x) < 0.001f && Mathf.Abs(synthetic.FindControl("Fire").y - restoredDefault.y) < 0.001f, "Restore default uses safe-area thumb placement and is saveable");
                 var sourcePlayer = UnityEngine.Object.FindObjectOfType<PlayerController>();
                 var oldAvatar = UnityEngine.Object.Instantiate(sourcePlayer.gameObject); oldAvatar.transform.position = Vector3.one * 19000f;
                 var fakeCharacters = ScriptableObject.CreateInstance<BeachCharacterCatalog>();
@@ -150,8 +155,8 @@ public static class BeachHubValidation
                     view.transform.Find("SafeArea/GameplayHUD").gameObject.SetActive(true); Canvas.ForceUpdateCanvases(); apply.Apply();
                     var hud = (RectTransform)view.transform.Find("SafeArea/GameplayHUD");
                     var appliedFire = (RectTransform)hud.Find("Fire"); Vector3 fireLocal = hud.InverseTransformPoint(appliedFire.position);
-                    check(Mathf.Abs((fireLocal.x - hud.rect.xMin) / hud.rect.width - 0.52f) < 0.001f && appliedFire.localScale == Vector3.one
-                        && Mathf.Abs(appliedFire.sizeDelta.x - defaults.sizes[1] * 1.6f) < 0.001f, "Saved control size changes width/height while scale stays one");
+                    check(Mathf.Abs((fireLocal.x - hud.rect.xMin) / hud.rect.width - 0.52f) < 0.001f && appliedFire.localScale == defaults.ScaleAt(1)
+                        && Mathf.Abs(appliedFire.sizeDelta.x - defaults.SizeAt(1).x * 1.6f) < 0.001f, "Saved control size multiplies the authored dimensions and retains its authored scale");
                     var moveArea = (RectTransform)hud.Find("MoveArea");
                     check(moveArea.anchorMin == new Vector2(0.25f, 0.2f) && moveArea.anchorMax == moveArea.anchorMin, "Actual joystick hit region follows its saved position");
                     var p = new BeachProfile(); p.Unlock("fixture"); p.selectedCharacter = "fixture";
@@ -170,8 +175,8 @@ public static class BeachHubValidation
                     {
                         var enemy = UnityEngine.Object.Instantiate(enemyPrefab); enemy.transform.position = Vector3.one * 20000f;
                         var boss = enemy.AddComponent<BeachBossController>(); boss.Configure(tier, avatar.transform, avatar.GetComponent<PlayerWaterRefuge>());
-                        check(boss.Health.MaxHealth == (tier == 1 ? 280 : tier == 2 ? 380 : 480) && boss.Tier == tier, "Boss tier health configured on an instance only");
-                        check(enemy.GetComponentInChildren<LineRenderer>(true) != null == (tier == 3), "Only final tier owns skill telegraph renderer");
+                        check(boss.Health.MaxHealth == BeachBossController.MaxHealthFor(tier,1) && boss.Tier == tier, "Boss tier health configured on an instance only");
+                        check((enemy.GetComponentInChildren<LineRenderer>(true) != null) == (tier != 2), "Crab and dragon own dodgeable ground-attack telegraphs");
                     }
                     check(enemyPrefab.GetComponent<Health>().MaxHealth == 100f, "Original enemy prefab health untouched");
                 }

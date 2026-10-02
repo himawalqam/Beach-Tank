@@ -31,7 +31,7 @@ public sealed class EnemyHabitat : MonoBehaviour
 
     public static void Prime(WaterRefugeZone zone)
     {
-        if (waterPoints != null && cachedZone == zone) return;
+        if (waterPoints != null && cachedZone == zone && waterPoints.Length + landPoints.Length > 0) return;
         var wet = new List<Vector3>();
         var dry = new List<Vector3>();
         foreach (Vector3 point in NavMesh.CalculateTriangulation().vertices)

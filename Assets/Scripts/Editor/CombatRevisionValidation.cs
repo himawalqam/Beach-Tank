@@ -16,6 +16,10 @@ public static class CombatRevisionValidation
 
     public static string Run()
     {
+        return BeachValidationStorageScope.Run(RunIsolated);
+    }
+    private static string RunIsolated()
+    {
         if (EditorApplication.isPlaying) throw new InvalidOperationException("Edit Mode required");
         int checks = 0;
         var terrain = UnityEngine.Object.FindObjectOfType<Terrain>();
@@ -136,9 +140,9 @@ public static class CombatRevisionValidation
         foreach (string field in new[] { "healthFill", "healthTrail" })
         {
             var image = uiSettings.FindProperty(field).objectReferenceValue as UnityEngine.UI.Image;
-            Check(image != null && image.sprite == null && image.type == UnityEngine.UI.Image.Type.Filled
+            Check(image != null && image.sprite != null && image.type == UnityEngine.UI.Image.Type.Filled
                 && image.fillMethod == UnityEngine.UI.Image.FillMethod.Horizontal && image.fillOrigin == 0,
-                "Opaque fill without transparent sprite padding"); checks++;
+                "Filled health image has a source sprite for fill geometry"); checks++;
         }
 
         var originalScene = SceneManager.GetActiveScene();
@@ -167,19 +171,25 @@ public static class CombatRevisionValidation
             int visible = 0;
             foreach (var line in weapon.GetComponentsInChildren<LineRenderer>())
             {
-                Check(line.GetPosition(0) == weapon.transform.position, "Trajectory retains full starting point");
+                Check(Vector3.Distance(line.GetPosition(0),line.GetPosition(1)) > .01f && Vector3.Distance(line.GetPosition(0),line.GetPosition(1)) <= 3.01f,
+                    "Travelling tracer retains a short visible segment");
+                Check(Vector3.Distance(line.GetPosition(1),weapon.transform.position) >= 9.99f,
+                    "Tracer reaches the actual impact distance");
                 if (line.enabled) visible++;
             }
-            Check(visible == 3, "Three overlapping full-length trajectories retained"); checks++;
+            Check(visible == 3, "Three overlapping travelling tracers retained"); checks++;
             Check(weapon.GetComponentsInChildren<Renderer>().Length == 5 && weapon.GetComponentsInChildren<Collider>().Length == 0,
                 "Bounded visual-only effects"); checks++;
             var impact = weapon.transform.Find("ShotVisuals/ImpactFlash").GetComponent<Renderer>();
-            Check(impact.enabled, "Impact appears after arrival, even during repeated shooting"); checks++;
-            Vector3 impactPoint = impact.transform.position;
+            Check(!impact.enabled && !float.IsNegativeInfinity((float)typeof(ShotFeedback).GetField("impactAt",flags).GetValue(feedback)), "Arrival uses the layered impact cue instead of the old flat mesh"); checks++;
+            foreach(object trace in traces)Check((bool)trace.GetType().GetField("impactShown").GetValue(trace),"Every arriving shot consumes its impact cue once");
+            var contact=Resources.Load<GameObject>("BeachAnime/Impact");
+            Check(contact!=null&&contact.GetComponentsInChildren<ParticleSystem>().Length==3,"Separate contact, ricochet and dust layers");checks++;
+            Vector3 impactPoint = (Vector3)typeof(ShotFeedback).GetField("impactWorldPoint",flags).GetValue(feedback);
             Vector3 traceStart = weapon.GetComponentInChildren<LineRenderer>().GetPosition(0);
             weapon.transform.position += Vector3.right * 3f;
             typeof(ShotFeedback).GetMethod("LateUpdate", flags).Invoke(feedback, null);
-            Check(impact.transform.position == impactPoint
+            Check((Vector3)typeof(ShotFeedback).GetField("impactWorldPoint",flags).GetValue(feedback) == impactPoint
                 && weapon.GetComponentInChildren<LineRenderer>().GetPosition(0) == traceStart,
                 "Surface impacts and trajectories do not move with the weapon"); checks++;
         }

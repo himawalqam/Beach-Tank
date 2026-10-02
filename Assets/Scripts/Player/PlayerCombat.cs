@@ -7,6 +7,8 @@ public enum FireMode { Single, Burst, Auto }
 public class PlayerCombat : MonoBehaviour
 {
     public void BindInput(PlayerInputRouter source) => inputSource = source;
+    private BeachAudio soundscape;
+    public void BindAudio(BeachAudio source) => soundscape = source;
     public void BindCrosshair(RectTransform target)
     {
         crosshairUI = target;
@@ -15,7 +17,7 @@ public class PlayerCombat : MonoBehaviour
     public RectTransform Crosshair => crosshairUI;
     [Header("武器设置")]
     [SerializeField] private Transform firePoint;
-    [SerializeField, Min(0f)] private float shotDamage = 20f;
+    [SerializeField, Min(0f)] private float shotDamage = 10f;
     [SerializeField, Min(1f)] private float shotRange = 1000f;
     [SerializeField] private LayerMask hitMask = Physics.DefaultRaycastLayers;
     [SerializeField] private FireMode currentFireMode = FireMode.Auto;
@@ -28,13 +30,14 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField, Min(0)] private int initialReserveAmmo = 150;
     [SerializeField] private float reloadTime = 2f;
     [SerializeField] private float firstShotDelay = 0.25f;
-    [SerializeField] private float aimDamageBonus = 3f;
+    [SerializeField] private float aimDamageBonus = 1.5f;
     [SerializeField, Range(0f, 1f)] private float aimRecoilMultiplier = 0.45f;
     public int CurrentAmmo => ammo.Loaded;
     public int ReserveAmmo => ammo.Reserve;
     public int TotalAmmo => ammo.Total;
     public bool CanReload => ammo.CanReload;
     public int MaxAmmo => maxAmmo;
+    public string WeaponTitle => BeachWeaponCatalog.Title(equippedWeapon);
     public FireMode CurrentFireMode => currentFireMode;
     public float ReloadProgress => IsReloading ? Mathf.Clamp01((Time.time - reloadStartedAt) / Mathf.Max(0.01f, reloadTime)) : 0f;
     [Header("Burst (三连发) 参数")]
@@ -71,6 +74,17 @@ public class PlayerCombat : MonoBehaviour
     private int originalMaxAmmo;
     private float originalReloadTime, originalFireRateSingle, originalBurstInterval;
     private float runDamage, runFireRate, runRecoilMultiplier = 1f;
+    private int equippedWeapon;
+    private float experienceDamage = 1f;
+    private float characterReload = 1f, characterRecoil = 1f;
+    public void SetCharacterTraits(float reload, float recoil)
+    { characterReload = Mathf.Clamp(reload, 0.6f, 1.2f); characterRecoil = Mathf.Clamp(recoil, 0.5f, 1.2f); }
+    public void ConfigureAdventure(int weapon, int level)
+    {
+        equippedWeapon = Mathf.Clamp(weapon, 0, 2);
+        experienceDamage = 1f + Mathf.Clamp(level - 1, 0, 14) * 0.025f;
+        shotDamage = runDamage * experienceDamage;
+    }
     private FireMode originalFireMode;
     private Coroutine buffCoroutine;
     private float spineBendWeight = 0f;
@@ -82,6 +96,7 @@ public class PlayerCombat : MonoBehaviour
 
     public bool IsReloading { get; private set; }
     public bool IsShooting { get; private set; }
+    public int ShotsFired { get; private set; }
 
     private void Awake()
     {
@@ -211,6 +226,7 @@ public class PlayerCombat : MonoBehaviour
         if (IsReloading || !CanReload || (health != null && health.IsDead)) return;
         InterruptShooting();
         IsReloading = true;
+        if (soundscape != null) soundscape.Play(BeachAudioCue.Reload);
         reloadStartedAt = Time.time;
         shootActionTimer = 0f;
         playerAnimation.PlayForce("Reload", 1);
@@ -342,6 +358,7 @@ public class PlayerCombat : MonoBehaviour
         bool damaged = hasHit && HitscanWeapon.ApplyDamage(hit, shotDamage + (isAiming ? aimDamageBonus : 0f));
         Vector3 endPoint = hasHit ? hit.point : firePoint.position + direction.normalized * range;
         if (shotFeedback != null) shotFeedback.ShowShot(firePoint, endPoint, hasHit, damaged, hasHit ? hit.normal : Vector3.zero);
+        if (hasHit && !damaged && soundscape != null) soundscape.Play(BeachAudioCue.WorldHit, hit.point);
     }
 
     private IEnumerator FireHitscanRoutine(float delay, int shotsToFire, float interval)
@@ -361,6 +378,8 @@ public class PlayerCombat : MonoBehaviour
             }
 
             if (!ammo.SpendRound()) break;
+            ShotsFired++;
+            if (soundscape != null) soundscape.Play((BeachAudioCue)((int)BeachAudioCue.Shot0 + equippedWeapon));
             bool isAiming = playerController != null && playerController.IsAiming;
             float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier;
             if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);
@@ -398,7 +417,7 @@ public class PlayerCombat : MonoBehaviour
         yield return new WaitForSeconds(duration);
 
         // 时间到，火力打回原形
-        shotDamage = runDamage;
+        shotDamage = runDamage * experienceDamage;
         fireRateAuto = runFireRate;
         buffCoroutine = null;
     }
@@ -435,20 +454,20 @@ public class PlayerCombat : MonoBehaviour
         CancelActions();
         if (buffCoroutine != null) StopCoroutine(buffCoroutine);
         buffCoroutine = null;
-        runDamage = originalShotDamage * (1f + permanentLevel * 0.1f + run.Level(BeachUpgrade.Damage) * 0.15f);
-        runFireRate = originalFireRateAuto / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
-        shotDamage = runDamage;
+        runDamage = originalShotDamage * BeachWeaponCatalog.Damage(equippedWeapon) * (1f + permanentLevel * 0.06f + run.Level(BeachUpgrade.Damage) * 0.10f);
+        runFireRate = originalFireRateAuto * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
+        shotDamage = runDamage * experienceDamage;
         fireRateAuto = runFireRate;
-        fireRateSingle = originalFireRateSingle / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
-        burstInterval = originalBurstInterval / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
-        maxAmmo = originalMaxAmmo + run.Level(BeachUpgrade.Magazine) * 6;
-        reloadTime = originalReloadTime * (1f - run.Level(BeachUpgrade.Reload) * 0.15f);
-        runRecoilMultiplier = 1f - run.Level(BeachUpgrade.Recoil) * 0.2f;
+        fireRateSingle = originalFireRateSingle * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
+        burstInterval = originalBurstInterval * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
+        maxAmmo = originalMaxAmmo + BeachWeaponCatalog.Magazine(equippedWeapon) + run.Level(BeachUpgrade.Magazine) * 6;
+        reloadTime = originalReloadTime * (1f - run.Level(BeachUpgrade.Reload) * 0.15f) * characterReload;
+        runRecoilMultiplier = (1f - run.Level(BeachUpgrade.Recoil) * 0.2f) * characterRecoil;
         ammo.SetCapacity(maxAmmo); // No free wave-end refill; finite supply persists throughout this run.
         nextFireTime = Time.time;
         spineBendWeight = 0f;
     }
 
-    public void ResetAmmoForRun() => ammo.Reset(originalMaxAmmo, initialReserveAmmo);
+    public void ResetAmmoForRun() => ammo.Reset(originalMaxAmmo + BeachWeaponCatalog.Magazine(equippedWeapon), initialReserveAmmo);
     public int AddReserveAmmo(int amount) => ammo.AddReserve(amount);
 }

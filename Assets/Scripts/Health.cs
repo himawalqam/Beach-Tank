@@ -21,6 +21,13 @@ public class Health : MonoBehaviour, IDamageable
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
     public bool IsDead => isDead;
+    public void Protect(float seconds) => protectedUntil = Mathf.Max(protectedUntil, Time.time + Mathf.Max(0f, seconds));
+    public void IncreaseMaximum(float amount)
+    {
+        if (isDead || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+        maxHealth = Mathf.Min(10000f, maxHealth + amount);
+        Heal(amount + 12f);
+    }
     public void SetEncounterMaxHealth(float value)
     {
         if (float.IsNaN(value) || float.IsInfinity(value)) return;

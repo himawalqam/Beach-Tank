@@ -7,7 +7,9 @@ public sealed class BeachControlPose
 {
     public string id;
     public float x, y, scale = 1f;
-    public BeachControlPose Copy() => new BeachControlPose { id = id, x = x, y = y, scale = scale };
+    // False when absent from an older save: previously visible controls stay visible.
+    public bool hidden;
+    public BeachControlPose Copy() => new BeachControlPose { id = id, x = x, y = y, scale = scale, hidden = hidden };
 }
 
 [Serializable]
@@ -17,6 +19,19 @@ public sealed class BeachProfile
     public string selectedCharacter = "default";
     public List<string> unlockedCharacters = new List<string> { "default" };
     public List<BeachControlPose> controls = new List<BeachControlPose>();
+    public float mouseSensitivity = 1f, touchSensitivity = 1f, aimSensitivity = 0.75f;
+    public bool invertLookY;
+    public bool dualFire; // Missing in older saves: one fire button remains the default.
+    public bool tutorialCompleted;
+    public float musicVolume = .55f, effectsVolume = .8f;
+    public List<BeachChapterCheckpoint> checkpoints = new List<BeachChapterCheckpoint>();
+    public BeachChapterCheckpoint FindCheckpoint(int chapter) => checkpoints.Find(c => c.chapter == chapter);
+    public void PutCheckpoint(BeachChapterCheckpoint checkpoint)
+    {
+        if (checkpoint == null || !checkpoint.Valid) return;
+        checkpoints.RemoveAll(c => c.chapter == checkpoint.chapter); checkpoints.Add(checkpoint);
+    }
+    public void ClearCheckpoint(int chapter) => checkpoints.RemoveAll(c => c.chapter == chapter);
     public void CompleteChapter(int chapter) => unlockedChapter = Mathf.Max(unlockedChapter, Mathf.Clamp(chapter + 1, 1, BeachChapterCatalog.ChapterCount));
     public bool Unlock(string id)
     {
@@ -26,7 +41,7 @@ public sealed class BeachProfile
     public BeachControlPose FindControl(string id) => controls.Find(p => p.id == id);
 }
 
-/// <summary>Independent versioned profile. Never rewrites the existing wallet v2 or saves run-only powers.</summary>
+/// <summary>Versioned profile, input settings and resumable chapter checkpoints; wallet remains independent.</summary>
 public sealed class BeachProfileRepository
 {
     public const string Key = "BeachTank.Profile.v1", BackupKey = Key + ".backup";
@@ -63,7 +78,7 @@ public sealed class BeachProfileRepository
     public static string Encode(BeachProfile profile)
     {
         string data = JsonUtility.ToJson(profile);
-        return JsonUtility.ToJson(new Envelope { version = 1, data = data, checksum = Hash(data) });
+        return JsonUtility.ToJson(new Envelope { version = 2, data = data, checksum = Hash(data) });
     }
     public static bool Decode(string raw, out BeachProfile profile, out bool future)
     {
@@ -72,8 +87,8 @@ public sealed class BeachProfileRepository
         {
             var env = JsonUtility.FromJson<Envelope>(raw);
             if (env == null) return false;
-            if (env.version > 1) { future = true; return false; }
-            if (env.version != 1 || string.IsNullOrEmpty(env.data) || env.checksum != Hash(env.data)) return false;
+            if (env.version > 2) { future = true; return false; }
+            if ((env.version != 1 && env.version != 2) || string.IsNullOrEmpty(env.data) || env.checksum != Hash(env.data)) return false;
             var p = JsonUtility.FromJson<BeachProfile>(env.data);
             if (p == null || p.unlockedChapter < 1 || p.unlockedChapter > BeachChapterCatalog.ChapterCount || p.controls == null || p.controls.Count > 16
                 || p.unlockedCharacters == null || p.unlockedCharacters.Count > 64 || string.IsNullOrEmpty(p.selectedCharacter)) return false;
@@ -83,6 +98,15 @@ public sealed class BeachProfileRepository
                     || !Finite(pose.scale) || pose.x < 0 || pose.x > 1 || pose.y < 0 || pose.y > 1 || pose.scale < 0.65f || pose.scale > 1.6f) return false;
             foreach (string id in p.unlockedCharacters) if (string.IsNullOrEmpty(id) || id.Length > 64) return false;
             if (!p.unlockedCharacters.Contains("default") || !p.unlockedCharacters.Contains(p.selectedCharacter)) return false;
+            if (!Finite(p.mouseSensitivity) || !Finite(p.touchSensitivity) || !Finite(p.aimSensitivity)
+                || p.mouseSensitivity < 0.25f || p.mouseSensitivity > 3f || p.touchSensitivity < 0.25f || p.touchSensitivity > 3f
+                || p.aimSensitivity < 0.25f || p.aimSensitivity > 1.5f) return false;
+            if (p.checkpoints == null) p.checkpoints = new List<BeachChapterCheckpoint>();
+            if (!Finite(p.musicVolume) || !Finite(p.effectsVolume) || p.musicVolume < 0f || p.musicVolume > 1f || p.effectsVolume < 0f || p.effectsVolume > 1f) return false;
+            if (p.checkpoints.Count > BeachChapterCatalog.ChapterCount) return false;
+            var chapters = new HashSet<int>();
+            foreach (var checkpoint in p.checkpoints)
+                if (checkpoint == null || !checkpoint.Valid || !chapters.Add(checkpoint.chapter)) return false;
             profile = p; return true;
         }
         catch (ArgumentException) { return false; }

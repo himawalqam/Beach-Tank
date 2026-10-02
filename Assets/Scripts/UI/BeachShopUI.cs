@@ -1,0 +1,79 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Permanent coin purchases; inventory and wallet commit in one verified snapshot.</summary>
+public sealed class BeachShopUI : MonoBehaviour
+{
+    [SerializeField] private GameObject panel;
+    [SerializeField] private TextMeshProUGUI wallet, message;
+    [SerializeField] private Button close, upgrade;
+    [SerializeField] private Button[] weapons, characters;
+    [SerializeField] private ScrollRect characterScroll;
+    private BeachMainMenu menu;
+    public bool IsOpen => panel != null && panel.activeSelf;
+    private void Start()
+    {
+        menu = GetComponent<BeachMainMenu>(); close.onClick.AddListener(Close);
+        upgrade.onClick.AddListener(() => Done(menu.PurchaseUpgrade()));
+        for (int i = 0; i < weapons.Length; i++) { int index = i; weapons[i].onClick.AddListener(() => Done(menu.PurchaseWeapon(index))); }
+        for (int i = 0; i < characters.Length; i++) { int index = i; characters[i].onClick.AddListener(() => Done(menu.PurchaseCharacter(index))); }
+        BeachUITransition.Set(panel, false, true);
+    }
+    public void Open() { if (menu == null) return; Layout(); BeachUITransition.Set(panel, true); message.text = "击败怪物赚金币 · 永久收藏 · 随时更换装备"; Render(); }
+    public void Close() { BeachUITransition.Set(panel, false); menu.RefreshMenu(); }
+    private void Update() { if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close(); }
+    private void Done(bool success) { message.text = success ? "已保存 · 下次出击生效" : "购买未完成 · " + BeachProgressStore.Status + " " + BeachProfileStore.Status; Render(); }
+    private void Render()
+    {
+        var progress = menu.Progress; wallet.text = "金币 " + progress.Coins + "  ·  永久强化 Lv." + progress.WeaponLevel;
+        for (int i = 0; i < weapons.Length; i++)
+        {
+            bool owned = progress.OwnsWeapon(i);
+            weapons[i].GetComponentInChildren<TextMeshProUGUI>().text = BeachWeaponCatalog.Title(i) + "\n<size=80%>" + BeachWeaponCatalog.Description(i)
+                + "\n" + (progress.SelectedWeapon == i ? "已装备" : owned ? "点击装备" : BeachWeaponCatalog.Cost(i) + " 金币购买") + "</size>";
+            weapons[i].interactable = progress.SelectedWeapon != i && (owned || progress.Coins >= BeachWeaponCatalog.Cost(i));
+        }
+        for (int i = 0; i < characters.Length; i++)
+        {
+            var entry = menu.Characters.characters[i]; bool owned = menu.OwnsCharacter(i);
+            var portrait = characters[i].transform.Find("Portrait"); if (portrait != null) portrait.GetComponent<Image>().sprite = entry.portrait;
+            characters[i].GetComponentInChildren<TextMeshProUGUI>().text = entry.title + "\n<size=80%>"
+                + entry.specialty + "\n" + (menu.Profile.selectedCharacter == entry.id ? "正在使用" : owned ? "点击使用" : BeachMainMenu.CharacterCost(i) + " 金币收藏") + "</size>";
+            characters[i].interactable = entry.Available && menu.Profile.selectedCharacter != entry.id && (owned || progress.Coins >= BeachMainMenu.CharacterCost(i));
+        }
+        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = progress.WeaponLevel >= BeachProgress.MaxWeaponLevel ? "永久强化已满级" : "永久伤害 +6% · " + progress.UpgradeCost + " 金币";
+        upgrade.interactable = progress.CanUpgrade;
+    }
+    private void Layout()
+    {
+        var card = (RectTransform)panel.transform.Find("Card");
+        var safe = panel.transform.parent as RectTransform;
+        Vector2 available = safe != null ? safe.rect.size : ((RectTransform)panel.transform).rect.size;
+        card.sizeDelta = new Vector2(Mathf.Min(1240, available.x * .92f), Mathf.Min(800, available.y * .92f));
+        Region(card.Find("Title"), .05f, .83f, .95f, .96f);
+        Region(wallet.transform, .05f, .75f, .95f, .81f);
+        for (int i = 0; i < weapons.Length; i++)
+            Region(weapons[i].transform, .04f + i * .31f, .565f, .34f + i * .31f, .735f);
+        if (characterScroll != null) Region(characterScroll.transform, .04f, .26f, .96f, .53f);
+        for (int i = 0; i < characters.Length; i++)
+        {
+            Region(characters[i].transform.Find("Portrait"), .08f, .02f, .92f, .59f);
+            Region(characters[i].GetComponentInChildren<TextMeshProUGUI>().transform, .04f, .60f, .96f, .98f);
+        }
+        Region(upgrade.transform, .055f, .07f, .48f, .21f);
+        Region(close.transform, .52f, .07f, .945f, .21f);
+        Region(message.transform, .04f, .015f, .96f, .055f);
+        foreach (var label in card.GetComponentsInChildren<TextMeshProUGUI>(true))
+        {
+            label.enableAutoSizing = false; label.enableWordWrapping = true;
+            label.fontSize = label.name == "Title" ? 40 : label == wallet ? 28 : label == message ? 20 : 26;
+        }
+        foreach (var button in new[]{upgrade, close}) button.GetComponentInChildren<TextMeshProUGUI>().fontSize = 30;
+        foreach (var button in characters) button.GetComponentInChildren<TextMeshProUGUI>().fontSize = 24;
+        Canvas.ForceUpdateCanvases();
+        if (characterScroll is BeachRosterStrip strip) strip.Layout();
+    }
+    private static void Region(Transform rect, float x, float y, float x1, float y1)
+    { if (rect != null) BeachUILayout.Region((RectTransform)rect, new Vector2(x,y), new Vector2(x1,y1)); }
+}

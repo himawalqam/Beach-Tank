@@ -17,6 +17,16 @@ public sealed class BeachEscortMission : MonoBehaviour
     private bool joined, waitingAtDock;
     private string state;
     public Health Hull => health;
+    public int CompletedStops => checkpoint;
+    public void RestoreStops(int stops)
+    {
+        checkpoint = Mathf.Clamp(stops, 0, route.checkpointIndices.Length); joined = checkpoint > 0;
+        waitingAtDock = false; dockClock = 0;
+        int previous = checkpoint > 0 ? route.checkpointIndices[checkpoint - 1] : 0;
+        transform.position = route.waterPoints[previous]; pointIndex = Mathf.Min(previous + 1, route.waterPoints.Length - 1);
+        for (int i = 0; i < dockMarkers.Count; i++) dockMarkers[i].SetActive(i > checkpoint || i == 0 && !joined);
+        Complete = checkpoint == route.checkpointIndices.Length; state = Complete ? "船只安全抵达" : "继续护航 · 前往蓝色标记";
+    }
     public bool Complete { get; private set; }
     public bool Failed => health == null || health.IsDead;
     public string Status => "护航 " + checkpoint + "/" + route.checkpointIndices.Length + " · " + state;

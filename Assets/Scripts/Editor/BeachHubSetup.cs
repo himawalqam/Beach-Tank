@@ -134,14 +134,14 @@ public static class BeachHubSetup
         var detail = Label("ChapterDetail", right.transform, "第 1 章 · 初夏海岸\n三关一轮 · 第 3 关迎战 Boss\n首领单独出战 · 熟悉走位", 24, Ink);
         Place(detail.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -127), new Vector2(548, 125));
         var chapters = new UnityEngine.UI.Button[3];
-        for (int i = 0; i < 3; i++) { chapters[i] = Button("Chapter" + (i + 1), right.transform, "第 " + (i + 1) + " 章\n<size=65%>" + (i == 0 ? "当前出击" : "通关上一章开启") + "</size>", new Vector2((i - 1) * 176, -4), new Vector2(162, 70), i == 0 ? Sea : new Color32(130, 153, 157, 255)); }
+        for (int i = 0; i < 3; i++) { chapters[i] = Button("Chapter" + (i + 1), right.transform, "第 " + (i + 1) + " 章\n<size=80%>" + (i == 0 ? "当前出击" : "通关上一章开启") + "</size>", new Vector2((i - 1) * 176, -4), new Vector2(162, 70), i == 0 ? Sea : new Color32(130, 153, 157, 255)); }
         var start = Button("StartGame", right.transform, "马上出击", new Vector2(0, -107), new Vector2(526, 78), Coral); start.GetComponentInChildren<TextMeshProUGUI>().fontSize = 33;
         var upgrade = Button("WeaponReward", right.transform, "观看广告 · 武器强化", new Vector2(0, -188), new Vector2(526, 55), Sea);
         var status = Label("SaveStatus", safe, "", 18, Ink); Place(status.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 28), new Vector2(1350, 45));
         var controls = CreateLayoutPanel(safe, defaults);
         var characterPanel = Modal("CharacterPanel", safe, "角色收藏", out RectTransform characterCard);
         var characterButtons = new UnityEngine.UI.Button[3];
-        for (int i = 0; i < 3; i++) characterButtons[i] = Button("Character" + i, characterCard, i == 0 ? "初始角色\n<size=65%>已解锁</size>" : "新角色\n<size=65%>等待素材</size>", new Vector2((i - 1) * 265, 30), new Vector2(245, 145), i == 0 ? Sea : new Color32(139, 159, 163, 255));
+        for (int i = 0; i < 3; i++) characterButtons[i] = Button("Character" + i, characterCard, i == 0 ? "初始角色\n<size=80%>已解锁</size>" : "新角色\n<size=80%>等待素材</size>", new Vector2((i - 1) * 265, 30), new Vector2(245, 145), i == 0 ? Sea : new Color32(139, 159, 163, 255));
         var characterDetail = Label("Detail", characterCard, "海岸小队 · 初始角色\n现在沿用原角色", 24, Ink);
         Place(characterDetail.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -110), new Vector2(800, 80));
         var unlock = Button("Unlock", characterCard, "使用此角色", new Vector2(-200, -225), new Vector2(350, 65), Coral);

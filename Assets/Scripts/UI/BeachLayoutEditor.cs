@@ -10,47 +10,123 @@ public sealed class BeachLayoutEditor : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Slider sizeSlider;
     [SerializeField] private UnityEngine.UI.Button saveButton, resetButton, cancelButton;
     [SerializeField] private TextMeshProUGUI selectedLabel, statusLabel;
+    [SerializeField] private UnityEngine.UI.Slider mouseSlider, touchSlider, aimSlider;
+    [SerializeField] private UnityEngine.UI.Toggle invertToggle;
+    [SerializeField] private TextMeshProUGUI sensitivityLabel;
+    [SerializeField] private UnityEngine.UI.Button closeButton;
+    [SerializeField] private UnityEngine.UI.Toggle dualFireToggle;
+    [SerializeField] private UnityEngine.UI.Toggle visibleToggle;
+    [SerializeField] private UnityEngine.UI.Button layoutTab, preferencesTab;
+    [SerializeField] private GameObject preferencesPane;
+    [SerializeField] private BeachAudio soundscape;
+    [SerializeField] private UnityEngine.UI.Slider musicSlider, effectsSlider;
+    [SerializeField] private TextMeshProUGUI musicLabel, effectsLabel;
+    [SerializeField] private bool preserveToolbarLayout;
+    [SerializeField] private Vector2 toolbarLayoutPosition;
+    private System.Action<BeachProfile> applied;
+    public bool IsOpen => gameObject.activeSelf;
     private BeachProfile profile;
     private readonly List<BeachControlPose> draft = new List<BeachControlPose>();
     private int selected;
     private Vector2 lastSize;
     private bool bound;
-    public void Open(BeachProfile source)
+    public void Open(BeachProfile source, System.Action<BeachProfile> onApplied = null)
     {
-        profile = source;
+        profile = source; applied = onApplied;
         if (!bound)
         {
             bound = true;
             sizeSlider.onValueChanged.AddListener(Resize);
             saveButton.onClick.AddListener(Save); resetButton.onClick.AddListener(ResetDraft);
-            cancelButton.onClick.AddListener(() => gameObject.SetActive(false));
+            cancelButton.onClick.AddListener(Close);
+            if (closeButton != null) closeButton.onClick.AddListener(Close);
+            if (layoutTab != null) layoutTab.onClick.AddListener(() => ShowPreferences(false));
+            if (preferencesTab != null) preferencesTab.onClick.AddListener(() => ShowPreferences(true));
+            if (dualFireToggle != null) dualFireToggle.onValueChanged.AddListener(_ => Render());
+            if (visibleToggle != null) visibleToggle.onValueChanged.AddListener(SetSelectedVisible);
+            foreach (var slider in new[] { mouseSlider, touchSlider, aimSlider })
+                if (slider != null) slider.onValueChanged.AddListener(_ => RenderSensitivity());
+            foreach (var slider in new[] { musicSlider, effectsSlider })
+                if (slider != null) slider.onValueChanged.AddListener(_ => PreviewAudio());
             for (int i = 0; i < previews.Length; i++)
             {
                 var drag = previews[i].GetComponent<BeachControlDrag>(); drag.Owner = this; drag.Index = i;
             }
         }
         draft.Clear();
-        foreach (var p in defaults.poses) draft.Add((profile.FindControl(p.id) ?? p).Copy());
-        gameObject.SetActive(true); statusLabel.text = "拖动圆形按钮调整位置 · 下方滑条调整大小 · 保存后下次出击生效";
+        for(int i=0;i<defaults.poses.Length;i++)draft.Add(BeachControlGeometry.Resolve(profile,defaults,i,previewArea));
+        SetSensitivity(profile.mouseSensitivity, profile.touchSensitivity, profile.aimSensitivity, profile.invertLookY);
+        SetAudio(profile.musicVolume, profile.effectsVolume);
+        if (dualFireToggle != null) dualFireToggle.SetIsOnWithoutNotify(profile.dualFire);
+        ShowPreferences(false);
+        BeachUITransition.Set(gameObject, true); statusLabel.text = "拖动按键 · 淡色按键可重新显示";
         Canvas.ForceUpdateCanvases(); Render(); Select(0);
+    }
+    public void Close() { if (soundscape != null) soundscape.ApplySettings(profile); BeachUITransition.Set(gameObject, false); }
+    public void ShowPreferences(bool value)
+    {
+        var toolbar = transform.Find("Toolbar") as RectTransform;
+        if (toolbar != null)
+        {
+            if (preserveToolbarLayout)
+            {
+                float footerY = Mathf.Max(previewArea.rect.height * -.38f, previewArea.rect.yMin + toolbar.rect.height * toolbar.localScale.y * .77f + 24f);
+                toolbar.anchoredPosition = value ? new Vector2(0, footerY) : toolbarLayoutPosition;
+            }
+            else
+            {
+            toolbar.anchorMin = toolbar.anchorMax = new Vector2(.5f,.5f);
+            toolbar.sizeDelta = new Vector2(Mathf.Min(630f, previewArea.rect.width * .44f), value ? 106f : 240f);
+            toolbar.anchoredPosition = new Vector2(value ? 0 : -100f, previewArea.rect.height * (value ? -.38f : .29f));
+            float bottom=value?.06f:.045f, top=value?.94f:.415f;
+            BeachUILayout.Region((RectTransform)resetButton.transform,new Vector2(.025f,bottom),new Vector2(.315f,top));
+            BeachUILayout.Region((RectTransform)saveButton.transform,new Vector2(.35f,bottom),new Vector2(.65f,top));
+            BeachUILayout.Region((RectTransform)cancelButton.transform,new Vector2(.685f,bottom),new Vector2(.975f,top));
+            }
+        }
+        if (preferencesPane != null) BeachUITransition.Set(preferencesPane, value);
+        BeachUITransition.Set(previewArea.gameObject, !value);
+        if (sizeSlider != null) sizeSlider.gameObject.SetActive(!value);
+        if (selectedLabel != null) selectedLabel.gameObject.SetActive(!value);
+        if (visibleToggle != null) visibleToggle.gameObject.SetActive(!value);
+        if (statusLabel != null) statusLabel.text = value ? "保存后生效" : "拖动按键 · 淡色按键可重新显示";
     }
     private void LateUpdate() { if (draft.Count > 0 && lastSize != previewArea.rect.size) Render(); }
     private void Render()
     {
         lastSize = previewArea.rect.size;
-        for (int i = 0; i < draft.Count; i++) BeachControlGeometry.Apply(previews[i], previewArea, draft[i], defaults.sizes[i]);
+        for (int i = 0; i < draft.Count && i < previews.Length; i++)
+        {
+            BeachControlGeometry.Apply(previews[i], previewArea, draft[i], defaults.SizeAt(i), defaults.ScaleAt(i));
+            // Keep hidden controls selectable so they can always be restored.
+            previews[i].gameObject.SetActive(draft[i].id != "Run");
+            var group = previews[i].GetComponent<CanvasGroup>();
+            if (group != null) group.alpha = draft[i].hidden || draft[i].id == "FireLeft" && (dualFireToggle == null || !dualFireToggle.isOn) ? .35f : 1f;
+        }
     }
     public void Select(int index)
     {
-        if (index < 0 || index >= draft.Count) return;
+        if (index < 0 || index >= draft.Count || defaults.poses[index].id == "Run") return;
         selected = index; sizeSlider.SetValueWithoutNotify(draft[index].scale);
         selectedLabel.text = defaults.titles[index] + "  ·  " + Mathf.RoundToInt(draft[index].scale * 100) + "%";
+        if (visibleToggle != null)
+        {
+            visibleToggle.interactable = BeachControlGeometry.CanHide(draft[index].id);
+            visibleToggle.SetIsOnWithoutNotify(!draft[index].hidden && (draft[index].id != "FireLeft" || dualFireToggle != null && dualFireToggle.isOn));
+        }
         for (int i = 0; i < previews.Length; i++) previews[i].GetComponent<UnityEngine.UI.Image>().color = i == index
             ? new Color32(243, 139, 118, 245) : new Color32(42, 145, 180, 215);
     }
+    private void SetSelectedVisible(bool value)
+    {
+        if (selected >= draft.Count || !BeachControlGeometry.CanHide(draft[selected].id)) return;
+        draft[selected].hidden = !value;
+        if (value && draft[selected].id == "FireLeft" && dualFireToggle != null) dualFireToggle.SetIsOnWithoutNotify(true);
+        Render(); Select(selected);
+    }
     public void Move(int index, Vector2 screenPoint, Camera camera)
     {
-        if (index < 0 || index >= draft.Count) return;
+        if (index < 0 || index >= draft.Count || defaults.poses[index].id == "Run") return;
         Vector2 local;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(previewArea, screenPoint, camera, out local)) return;
         Select(index); var p = draft[index];
@@ -59,12 +135,57 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         Render();
     }
     private void Resize(float value) { if (draft.Count == 0) return; draft[selected].scale = Mathf.Clamp(value, 0.65f, 1.6f); Render(); Select(selected); }
-    private void ResetDraft() { draft.Clear(); foreach (var p in defaults.poses) draft.Add(p.Copy()); Render(); Select(0); statusLabel.text = "已恢复默认预览 · 点击保存才会应用"; }
+    private void ResetDraft() { draft.Clear(); foreach (var p in defaults.poses) draft.Add(BeachControlGeometry.DefaultPose(p, previewArea)); SetSensitivity(1f, 1f, 0.75f, false); SetAudio(.55f,.8f); if (dualFireToggle != null) dualFireToggle.SetIsOnWithoutNotify(false); Render(); Select(0); statusLabel.text = "已恢复默认预览 · 点击保存才会应用"; }
+    private void SetSensitivity(float mouse, float touch, float aim, bool invert)
+    {
+        if (mouseSlider != null) mouseSlider.SetValueWithoutNotify(mouse);
+        if (touchSlider != null) touchSlider.SetValueWithoutNotify(touch);
+        if (aimSlider != null) aimSlider.SetValueWithoutNotify(aim);
+        if (invertToggle != null) invertToggle.SetIsOnWithoutNotify(invert);
+        RenderSensitivity();
+    }
+    private void RenderSensitivity()
+    {
+        if (sensitivityLabel != null) sensitivityLabel.text = "鼠标 " + Mathf.RoundToInt(mouseSlider.value * 100) + "%  ·  屏幕滑动 "
+            + Mathf.RoundToInt(touchSlider.value * 100) + "%  ·  瞄准 " + Mathf.RoundToInt(aimSlider.value * 100) + "%";
+    }
     private void Save()
     {
+        float oldMusic = profile.musicVolume, oldEffects = profile.effectsVolume;
         var previous = profile.controls;
+        float oldMouse = profile.mouseSensitivity, oldTouch = profile.touchSensitivity, oldAim = profile.aimSensitivity;
+        bool oldInvert = profile.invertLookY, oldDualFire = profile.dualFire;
         profile.controls = new List<BeachControlPose>(); foreach (var p in draft) profile.controls.Add(p.Copy());
-        if (BeachProfileStore.Save(profile)) gameObject.SetActive(false);
-        else { profile.controls = previous; statusLabel.text = BeachProfileStore.Status + " · 原布局仍然保留"; }
+        if (mouseSlider != null) profile.mouseSensitivity = mouseSlider.value;
+        if (touchSlider != null) profile.touchSensitivity = touchSlider.value;
+        if (aimSlider != null) profile.aimSensitivity = aimSlider.value;
+        if (invertToggle != null) profile.invertLookY = invertToggle.isOn;
+        if (dualFireToggle != null) profile.dualFire = dualFireToggle.isOn;
+        if (musicSlider != null) profile.musicVolume = musicSlider.value;
+        if (effectsSlider != null) profile.effectsVolume = effectsSlider.value;
+        if (BeachProfileStore.Save(profile)) { applied?.Invoke(profile); Close(); }
+        else
+        {
+            profile.controls = previous; profile.mouseSensitivity = oldMouse; profile.touchSensitivity = oldTouch;
+            profile.aimSensitivity = oldAim; profile.invertLookY = oldInvert; profile.dualFire = oldDualFire;
+            profile.musicVolume = oldMusic; profile.effectsVolume = oldEffects;
+            if (soundscape != null) soundscape.ApplySettings(profile);
+            statusLabel.text = BeachProfileStore.Status + " · 原设置仍然保留";
+        }
     }
+    private void SetAudio(float background, float effects)
+    {
+        if (musicSlider != null) musicSlider.SetValueWithoutNotify(background);
+        if (effectsSlider != null) effectsSlider.SetValueWithoutNotify(effects);
+        PreviewAudio();
+    }
+    private void PreviewAudio()
+    {
+        if (musicSlider == null || effectsSlider == null) return;
+        if (musicLabel != null) musicLabel.text = "音乐 " + Mathf.RoundToInt(musicSlider.value * 100) + "%";
+        if (effectsLabel != null) effectsLabel.text = "音效 " + Mathf.RoundToInt(effectsSlider.value * 100) + "%";
+        if (soundscape != null) soundscape.SetVolumes(musicSlider.value, effectsSlider.value);
+    }
+    private void OnDisable() { if (soundscape != null) soundscape.ApplySettings(profile); }
 }
+

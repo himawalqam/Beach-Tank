@@ -9,7 +9,7 @@ public sealed class BeachRunModel
 {
     public const int WaveCount = 3;
     private readonly int[] upgrades = new int[6];
-    private readonly int[] rewards = { 30, 50, 80 };
+    private readonly int[] rewards = { 8, 12, 20 };
     public BeachRunPhase Phase { get; private set; } = BeachRunPhase.Menu;
     public int Wave { get; private set; }
     public int EarnedCoins { get; private set; }
@@ -17,8 +17,24 @@ public sealed class BeachRunModel
     public int Chapter { get; private set; } = 1;
     public int BossTier => Wave == WaveCount ? BeachChapterCatalog.Get(Chapter).BossTier : 0;
     public int Level(BeachUpgrade upgrade) => upgrades[(int)upgrade];
+    public void AddKillReward(int amount) { if (Phase == BeachRunPhase.Combat && amount > 0) EarnedCoins += amount; }
     public int LandCount => BeachChapterCatalog.Get(Chapter).LandCount(Wave);
     public int WaterCount => BeachChapterCatalog.Get(Chapter).WaterCount(Wave);
+
+    public BeachChapterCheckpoint CaptureCheckpoint()
+    {
+        var checkpoint = new BeachChapterCheckpoint { chapter = Chapter, wave = Wave, earnedCoins = EarnedCoins,
+            upgradePending = Phase == BeachRunPhase.Upgrade };
+        Array.Copy(upgrades, checkpoint.upgrades, upgrades.Length); return checkpoint;
+    }
+    public bool Restore(BeachChapterCheckpoint checkpoint)
+    {
+        if (checkpoint == null || !checkpoint.Valid) return false;
+        Chapter = checkpoint.chapter; Wave = checkpoint.wave; EarnedCoins = checkpoint.earnedCoins;
+        CompletedWaves = Wave - 1 + (checkpoint.upgradePending ? 1 : 0);
+        Array.Copy(checkpoint.upgrades, upgrades, upgrades.Length);
+        Phase = checkpoint.upgradePending ? BeachRunPhase.Upgrade : BeachRunPhase.Combat; return true;
+    }
 
     public void Begin(int chapter = 1)
     {

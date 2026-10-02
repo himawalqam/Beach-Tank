@@ -50,9 +50,9 @@ public static class BeachSupplySetup
                     new Vector2((i - 1) * 248, -36), new Vector2(230, 224));
                 labels[i] = buttons[i].GetComponentInChildren<TextMeshProUGUI>(); labels[i].fontSize = 30;
             }
-            labels[0].text = "弹药补给\n<size=65%>备弹 +60\n免费领取</size>";
-            labels[1].text = "清凉急救\n<size=65%>生命 +30\n免费领取</size>";
-            labels[2].text = "海水疗愈\n<size=65%>水中慢速回血\n观看广告 · 仅本局</size>";
+            labels[0].text = "弹药补给\n<size=80%>备弹 +60\n免费领取</size>";
+            labels[1].text = "清凉急救\n<size=80%>生命 +30\n免费领取</size>";
+            labels[2].text = "海水疗愈\n<size=80%>水中慢速回血\n观看广告 · 仅本局</size>";
             SetArray(view, "supplyButtons", buttons); SetArray(view, "supplyLabels", labels);
             Set(view, "supplyDetail", detail);
         }
