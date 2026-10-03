@@ -42,6 +42,12 @@ public sealed class BeachRunUI : MonoBehaviour
     public BeachLayoutEditor ControlsEditor => controlsEditor;
     private BeachRunController controller;
     private string missionHeading = "";
+    private int headingChapter = -1, headingWave = -1;
+    private string objectiveText, compactObjective, writtenObjective, writtenDirection;
+    private int objectiveLiving = -1, objectivePending = -1, objectiveTotal = -1, objectiveBoss = -1, writtenDistance = -1;
+    private bool objectiveNeedsShore;
+    private string headingHint = "", writtenHeading, writtenHint;
+    private int escortCurrent = -1, escortMaximum = -1;
     public bool AdPlaceholderOpen => adPanel != null && adPanel.activeSelf;
     public bool AmmoOnlySupply { get; private set; }
     private static readonly string[] Titles = { "威力强化", "扩容弹匣", "快速换弹", "高速射击", "轻快步伐", "稳定握持" };
@@ -141,9 +147,18 @@ public sealed class BeachRunUI : MonoBehaviour
         int living, int pending, bool needsShore,
         Transform nearest = null, Transform player = null, Quaternion facing = default(Quaternion))
     {
-        BeachChapterDefinition chapter = BeachChapterCatalog.Get(run.Chapter);
-        missionHeading = chapter.ObjectiveTitle(run.Wave) + " · 阶段 " + run.Wave + "/3";
-        waveLabel.text = missionHeading;
+        if (headingChapter != run.Chapter || headingWave != run.Wave)
+        {
+            headingChapter = run.Chapter; headingWave = run.Wave;
+            missionHeading = BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave) + " · 阶段 " + run.Wave + "/3";
+            RefreshHeading();
+        }
+        int total = run.LandCount + run.WaterCount;
+        if (objectiveText != objectiveStatus || objectiveLiving != living || objectivePending != pending
+            || objectiveTotal != total || objectiveBoss != run.BossTier || objectiveNeedsShore != needsShore)
+        {
+        objectiveText = objectiveStatus; objectiveLiving = living; objectivePending = pending;
+        objectiveTotal = total; objectiveBoss = run.BossTier; objectiveNeedsShore = needsShore;
         string compact = objectiveStatus.Replace("站进蓝色大圈守住信标", "蓝圈守点")
             .Replace(" · 靠近光圈完成占领", "").Replace(" · 跟随蓝色岸线标记", "")
             .Replace("走近蓝光补给箱 · 回收", "走近蓝箱 · 回收").Replace("射击蓝光设施 · 摧毁", "射击蓝设施 · 摧毁")
@@ -155,24 +170,24 @@ public sealed class BeachRunUI : MonoBehaviour
             .Replace("重创减速 · 请维修", "靠近维修船只")
             .Replace("在区域内生存", "区域生存").Replace("目标完成 · 选择强化后进入下一阶段", "目标完成 · 下一步选择强化")
             .Replace(" · 限时 ", " · 限时").Replace(" 秒", "秒").Replace(" / ", "/");
-        int total = run.LandCount + run.WaterCount;
         if (run.BossTier > 0) compact = "击败区域 Boss";
         else if (objectiveStatus == "清除本阶段全部敌人") compact = "击败敌人 " + Mathf.Clamp(total - living - pending, 0, total) + " / " + total;
-        encounterLabel.text = "当前目标 · " + (needsShore ? "回岸 · " : "") + compact;
-        if (objectiveGuide != null) objectiveGuide.Track(hasObjectiveMarker, objectivePosition, player);
-        if (hasObjectiveMarker && player != null)
-        {
-            Vector3 delta = objectivePosition - player.position; delta.y = 0f;
-            float angle = Vector3.SignedAngle(facing * Vector3.forward, delta, Vector3.up);
-            string direction = Mathf.Abs(angle) > 120f ? "身后" : angle > 35f ? "右侧" : angle < -35f ? "左侧" : "前方";
-            encounterLabel.text += " · " + direction + Mathf.CeilToInt(delta.magnitude) + "m";
+        compactObjective = "当前目标 · " + (needsShore ? "回岸 · " : "") + compact;
         }
-        if (!needsShore && !hasObjectiveMarker && nearest != null && player != null)
+        if (objectiveGuide != null) objectiveGuide.Track(hasObjectiveMarker, objectivePosition, player);
+        string direction = ""; int distance = -1;
+        bool showDirection = player != null && (hasObjectiveMarker || !needsShore && nearest != null);
+        if (showDirection)
         {
-            Vector3 delta = nearest.position - player.position; delta.y = 0f;
+            Vector3 delta = (hasObjectiveMarker ? objectivePosition : nearest.position) - player.position; delta.y = 0f;
             float angle = Vector3.SignedAngle(facing * Vector3.forward, delta, Vector3.up);
-            string direction = Mathf.Abs(angle) > 120f ? "身后" : angle > 35f ? "右侧" : angle < -35f ? "左侧" : "前方";
-            encounterLabel.text += " · " + direction + Mathf.CeilToInt(delta.magnitude) + "m";
+            direction = Mathf.Abs(angle) > 120f ? "身后" : angle > 35f ? "右侧" : angle < -35f ? "左侧" : "前方";
+            distance = Mathf.CeilToInt(delta.magnitude);
+        }
+        if (writtenObjective != compactObjective || writtenDirection != direction || writtenDistance != distance)
+        {
+            writtenObjective = compactObjective; writtenDirection = direction; writtenDistance = distance;
+            encounterLabel.text = compactObjective + (showDirection ? " · " + direction + distance + "m" : "");
         }
     }
 
@@ -185,9 +200,15 @@ public sealed class BeachRunUI : MonoBehaviour
     public void UpdateGuidance(string tutorial,string arrival)
     {
         // Guidance must never erase the mission or its progress.
-        string hint = !string.IsNullOrEmpty(tutorial) ? tutorial.Contains("摇杆") ? "移动摇杆" : tutorial.Contains("视角") ? "转动镜头"
+        headingHint = !string.IsNullOrEmpty(tutorial) ? tutorial.Contains("摇杆") ? "移动摇杆" : tutorial.Contains("视角") ? "转动镜头"
             : tutorial.Contains("光圈") ? "移动躲避" : "点击开火" : arrival;
-        waveLabel.text = missionHeading + (string.IsNullOrEmpty(hint) ? "" : " · " + hint);
+        RefreshHeading();
+    }
+    private void RefreshHeading()
+    {
+        if (writtenHeading == missionHeading && writtenHint == headingHint) return;
+        writtenHeading = missionHeading; writtenHint = headingHint;
+        waveLabel.text = missionHeading + (string.IsNullOrEmpty(headingHint) ? "" : " · " + headingHint);
     }
 
     public void ShowAdPlaceholder()
@@ -296,7 +317,11 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         resultTitle.text = "护送任务失败"; resultDetail.text = reason + "\n保护船体 · 清除拦截者 · 靠近使用维修包";
     }
-    public void UpdateEscort(BeachEscortMission escort) { trackedEscort = escort; PositionEscortHUD(); }
+    public void UpdateEscort(BeachEscortMission escort)
+    {
+        if (trackedEscort != escort) escortCurrent = escortMaximum = -1;
+        trackedEscort = escort; PositionEscortHUD();
+    }
     private void LateUpdate() { PositionBossHUD(); PositionEscortHUD(); }
     private void PositionEscortHUD()
     {
@@ -314,7 +339,9 @@ public sealed class BeachRunUI : MonoBehaviour
         Vector2 local;
         Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)rect.parent, screen, uiCamera, out local)) rect.anchoredPosition = local;
-        escortTitle.text = "船体 " + Mathf.CeilToInt(escort.Hull.CurrentHealth) + "/" + Mathf.CeilToInt(escort.Hull.MaxHealth);
+        int hp = Mathf.CeilToInt(escort.Hull.CurrentHealth), maximum = Mathf.CeilToInt(escort.Hull.MaxHealth);
+        if (escortCurrent != hp || escortMaximum != maximum)
+        { escortCurrent = hp; escortMaximum = maximum; escortTitle.text = "船体 " + hp + "/" + maximum; }
         escortFill.fillAmount = escort.Hull.CurrentHealth / escort.Hull.MaxHealth;
         escortFill.color = escortFill.fillAmount < 0.3f ? new Color(1f, 0.35f, 0.2f) : new Color(0.3f, 0.9f, 0.75f);
     }

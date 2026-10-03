@@ -128,6 +128,8 @@ public static class BeachUserCharactersSetup
             if (finalBounds.size.y < 1.35f || finalBounds.size.y > 2.2f || Mathf.Abs(finalBounds.center.x) > .25f || Mathf.Abs(finalBounds.center.z) > .35f)
                 throw new InvalidOperationException("Animated geometry escaped the player capsule: " + slug + " " + finalBounds);
             BeachCombatExperienceSetup.ConfigurePlayer(go);
+            BeachCurrentCombatRepairSetup.PrepareController();
+            BeachCurrentCombatRepairSetup.ConfigureAnimation(source, go);
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, Output + go.name + ".prefab");
             string portrait = Output + slug + ".png";
             BeachFreeAssetsSetup.CaptureActor(prefab, portrait, 640, 800, true);

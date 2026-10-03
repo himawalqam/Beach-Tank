@@ -37,7 +37,7 @@ public sealed class BeachEnemyBolt : MonoBehaviour
         if(owner==null||target==null||!owner.gameObject.activeInHierarchy){gameObject.SetActive(false);return;}
         float step=Mathf.Min(deltaTime,remaining);Vector3 move=velocity*step;RaycastHit hit;
         if(weapon.TryGetHit(new Ray(transform.position,move.normalized),move.magnitude+.1f,mask,owner,out hit,c=>c.GetComponentInParent<EnemyAI>()!=null))
-        {HitscanWeapon.ApplyDamage(hit,damage,target);BeachVfx.Play(BeachVfx.Cue.Impact,hit.point,hit.normal);gameObject.SetActive(false);return;}
+        {HitscanWeapon.ApplyDamage(hit,damage,target);BeachVfx.Play(BeachVfx.Cue.Impact,hit.point+hit.normal*.04f,hit.normal);gameObject.SetActive(false);return;}
         transform.position+=move;remaining-=step;if(remaining<=0)gameObject.SetActive(false);
     }
 }

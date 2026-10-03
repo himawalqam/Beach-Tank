@@ -26,12 +26,15 @@ public sealed class BeachAdventure : MonoBehaviour
     private float nextSave;
     private Tween experienceMotion, feedbackMotion;
     private float lastExperience = -1f;
+    private int displayedLevel = -1, displayedExperience = -1;
+    private int displayedDash = -2, displayedNova = -2;
     public BeachAdventureModel Model { get; } = new BeachAdventureModel();
     public float DashRemaining => Mathf.Max(0f, dashReady - Time.time);
     public float NovaRemaining => Mathf.Max(0f, novaReady - Time.time);
     public void Configure(BeachRunController run, PlayerController avatar, PlayerCombat weapon, Health hp, PlayerInputRouter controls)
     {
         owner = run; player = avatar; combat = weapon; health = hp; input = controls; baseHealth = hp.MaxHealth;
+        displayedDash = displayedNova = -2;
         soundscape = BeachAudio.FindInScene(this);
         var entry = run.Characters != null ? run.Characters.Find(run.CharacterId) : null;
         if (entry != null)
@@ -48,6 +51,7 @@ public sealed class BeachAdventure : MonoBehaviour
     public void Begin()
     {
         Model.Reset(); dashReady = novaReady = 0f;
+        displayedLevel = displayedExperience = -1; displayedDash = displayedNova = -2;
         pendingSave = false; nextSave = Time.unscaledTime + 4f;
         health.SetEncounterMaxHealth(baseHealth);
         combat.ConfigureAdventure(owner.Progress.SelectedWeapon, 1);
@@ -113,20 +117,31 @@ public sealed class BeachAdventure : MonoBehaviour
     }
     private void Refresh()
     {
-        if (progression != null) progression.text = "Lv." + Model.Level + "   " + (Model.Level == 15 ? "MAX" : Model.Experience + " / " + Model.Needed + " XP");
+        if (progression != null && (displayedLevel != Model.Level || displayedExperience != Model.Experience))
+        {
+            displayedLevel = Model.Level; displayedExperience = Model.Experience;
+            progression.text = "Lv." + Model.Level + "   " + (Model.Level == 15 ? "MAX" : Model.Experience + " / " + Model.Needed + " XP");
+        }
         float xp = Model.Level == 15 ? 1f : Model.Experience / (float)Model.Needed;
         if (experienceFill != null && Mathf.Abs(lastExperience - xp) > 0.0001f)
         {
             lastExperience = xp; experienceMotion?.Kill();
             experienceMotion = experienceFill.DOFillAmount(xp, 0.22f).SetUpdate(true).SetEase(Ease.OutQuad);
         }
-        if (dashLabel != null) dashLabel.text = DashRemaining > 0 ? DashRemaining.ToString("0.0") : dashTitle;
-        if (novaLabel != null) novaLabel.text = NovaRemaining > 0 ? NovaRemaining.ToString("0.0") : novaTitle;
+        CooldownLabel(dashLabel, DashRemaining, dashTitle, ref displayedDash);
+        CooldownLabel(novaLabel, NovaRemaining, novaTitle, ref displayedNova);
         if (dashCooldown != null) dashCooldown.fillAmount = DashRemaining / dashDuration;
         if (novaCooldown != null) novaCooldown.fillAmount = NovaRemaining / novaDuration;
         if (dashButton != null) dashButton.interactable = CanAct() && DashRemaining <= 0;
         if (novaButton != null) novaButton.interactable = CanAct() && NovaRemaining <= 0;
         if (feedback != null && Time.time > messageUntil) feedback.text = "";
+    }
+    private static void CooldownLabel(TextMeshProUGUI label, float remaining, string title, ref int displayed)
+    {
+        if (label == null) return;
+        int tenth = remaining > 0f ? Mathf.RoundToInt(remaining * 10f) : -1;
+        if (displayed == tenth && label.text.Length > 0) return;
+        displayed = tenth; label.text = remaining > 0f ? remaining.ToString("0.0") : title;
     }
     private void Message(string text)
     {

@@ -10,7 +10,7 @@ public sealed class BeachAudio : MonoBehaviour
 {
     [Serializable] public sealed class Sound { public BeachAudioCue cue; public AudioClip clip; [Range(0,1)] public float gain = .5f; public float cooldown; }
     [SerializeField] private AudioSource music;
-    [Tooltip("Enable after assigning a suitable licensed modern summer/anime music clip. Legacy clips remain archived on the source.")]
+    [Tooltip("Play the existing scene BGM. Volume, fade and duck settings remain controlled by this soundscape.")]
     [SerializeField] private bool musicEnabled = true;
     public bool MusicEnabled => musicEnabled;
     [SerializeField] private AudioSource[] voices;

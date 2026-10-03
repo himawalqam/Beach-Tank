@@ -1724,6 +1724,7 @@ MonoBehaviour:
   defaultTransitionDuration: 0.2
   quickTransitionDuration: 0.1
   layerFadeSpeed: 5
+  profile: {fileID: 11400000, guid: 25870a84086677640a80d0e20b15d7cb, type: 2}
 --- !u!114 &3814019277045439922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2138,7 +2139,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5662344581454363247}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.12417844, y: 0.2734748, z: 0.6659101, w: -0.6829019}
+  m_LocalRotation: {x: 0.12417845, y: 0.27347487, z: 0.6659101, w: -0.6829019}
   m_LocalPosition: {x: 0.0033657323, y: 0.051512476, z: 0.08067371}
   m_LocalScale: {x: 0.99999964, y: 1, z: 1.0000004}
   m_ConstrainProportionsScale: 0

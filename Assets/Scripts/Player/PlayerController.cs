@@ -249,7 +249,7 @@ public class PlayerController : MonoBehaviour
         isJumping = true;
         verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         SetMovementState(MovementState.Jumping, "Jump key pressed");
-        playerAnimation.PlayForce("Jump", 0);
+        playerAnimation.PlayMovement(PlayerMovementAnimation.Jump, true);
         if (soundscape != null) soundscape.Play(BeachAudioCue.Jump);
     }
 
@@ -282,11 +282,17 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateAnimation()
     {
-        if (isDead || isJumping) return;
+        if (isDead) return;
+        if (movementState != MovementState.Grounded)
+        {
+            playerAnimation.PlayMovement(movementState == MovementState.Jumping
+                ? PlayerMovementAnimation.Jump : PlayerMovementAnimation.Fall);
+            return;
+        }
 
         if (isDucking)
         {
-            playerAnimation.Play("Idle_Ducking_AR", 0);
+            playerAnimation.PlayMovement(PlayerMovementAnimation.Crouch);
             return;
         }
 
@@ -296,7 +302,7 @@ public class PlayerController : MonoBehaviour
         {
             if (isRunning)
             {
-                playerAnimation.Play("Run_guard_AR", 0);
+                playerAnimation.PlayMovement(PlayerMovementAnimation.Run);
                 return;
             }
 
@@ -306,7 +312,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        playerAnimation.Play(isAiming ? "Idle_gunMiddle_AR" : "Idle_Guard_AR", 0);
+        playerAnimation.PlayMovement(PlayerMovementAnimation.Idle);
     }
 
     public void SetRunMovementBonus(int level) => runSpeedMultiplier = 1f + Mathf.Clamp(level, 0, 2) * 0.12f;

@@ -7,33 +7,60 @@ public sealed class BeachVfx : MonoBehaviour
     public enum Cue { Impact, Blast, Water, Collect, Muzzle }
     private static readonly List<BeachVfx> pool=new List<BeachVfx>(36);
     private static readonly GameObject[] prefabs=new GameObject[5];
+    private static readonly bool[] loaded=new bool[5];
     private ParticleSystem[] systems;
     private Cue kind;
-    private float availableAt;
+    private float availableAt, lifetime;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetPool(){pool.Clear();for(int i=0;i<prefabs.Length;i++)prefabs[i]=null;}
+    private static void ResetPool(){pool.Clear();for(int i=0;i<prefabs.Length;i++){prefabs[i]=null;loaded[i]=false;}}
+    private static int Capacity(Cue cue) => cue==Cue.Impact?12:cue==Cue.Muzzle?6:cue==Cue.Blast?12:3;
+    public static void Prewarm() { if(Application.isPlaying) WarmPool(); }
+    private static void WarmPool()
+    {
+        for(int i=pool.Count-1;i>=0;i--)if(pool[i]==null)pool.RemoveAt(i);
+        for(int i=0;i<prefabs.Length;i++)
+        {
+            int count=0;foreach(var item in pool)if(item!=null && (int)item.kind==i)count++;
+            for(;count<Capacity((Cue)i) && pool.Count<36;count++)if(Create((Cue)i)==null)break;
+        }
+    }
+    private static BeachVfx Create(Cue cue)
+    {
+        int index=(int)cue;
+        if(!loaded[index]){loaded[index]=true;prefabs[index]=Resources.Load<GameObject>("BeachAnime/"+cue);}
+        if(prefabs[index]==null)return null;
+        var root=Instantiate(prefabs[index]);root.SetActive(false);
+        var effect=root.AddComponent<BeachVfx>();effect.kind=cue;
+        effect.systems=effect.GetComponentsInChildren<ParticleSystem>(true);
+        effect.lifetime=.1f;
+        foreach(var ps in effect.systems)effect.lifetime=Mathf.Max(effect.lifetime,ps.main.startDelay.constantMax+ps.main.startLifetime.constantMax+.05f);
+        pool.Add(effect);return effect;
+    }
     public static void Play(Cue cue,Vector3 point,Vector3 normal=default)
     {
         if(!Application.isPlaying)return;
-        int index=(int)cue;
-        if(prefabs[index]==null)prefabs[index]=Resources.Load<GameObject>("BeachAnime/"+cue);
-        if(prefabs[index]==null)return;
-        BeachVfx effect=null;
+        PlayAt(cue,point,normal,Time.time);
+    }
+    private static bool PlayAt(Cue cue,Vector3 point,Vector3 normal,float now)
+    {
+        BeachVfx effect=null,oldest=null;int kindCount=0;
         for(int i=pool.Count-1;i>=0;i--)
         {
             if(pool[i]==null){pool.RemoveAt(i);continue;}
-            if(pool[i].kind==cue && pool[i].availableAt<=Time.time)effect=pool[i];
+            var item=pool[i];if(item.kind!=cue)continue;
+            kindCount++;
+            if(item.availableAt<=now)effect=item;
+            if(oldest==null || item.availableAt<oldest.availableAt)oldest=item;
         }
-        int capacity=cue==Cue.Impact?12:cue==Cue.Muzzle?6:cue==Cue.Blast?12:3;
-        int kindCount=0;foreach(var item in pool)if(item!=null && item.kind==cue)kindCount++;
-        if(effect==null && kindCount<capacity && pool.Count<36)
-        {
-            effect=Instantiate(prefabs[index]).AddComponent<BeachVfx>();effect.kind=cue;
-            effect.systems=effect.GetComponentsInChildren<ParticleSystem>();pool.Add(effect);
-        }
-        if(effect==null)return;
+        if(effect==null && kindCount<Capacity(cue) && pool.Count<36)effect=Create(cue);
+        // Preserve the newest surface feedback under saturation without allocating another object.
+        if(effect==null && (cue==Cue.Impact || cue==Cue.Muzzle))effect=oldest;
+        if(effect==null)return false;
         effect.transform.SetPositionAndRotation(point,Quaternion.LookRotation(normal.sqrMagnitude>.01f?normal:Vector3.up));
-        effect.availableAt=Time.time+(cue==Cue.Blast?2.8f:cue==Cue.Water?1.4f:cue==Cue.Collect?1.2f:.55f);
+        effect.gameObject.SetActive(true);effect.availableAt=now+effect.lifetime;
         foreach(var ps in effect.systems){ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);ps.Play(false);}
+        return true;
     }
+    private void Update(){if(Time.time>=availableAt)gameObject.SetActive(false);}
+    private void OnDestroy()=>pool.Remove(this);
 }

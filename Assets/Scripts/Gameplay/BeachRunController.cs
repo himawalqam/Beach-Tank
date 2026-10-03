@@ -115,6 +115,7 @@ public sealed class BeachRunController : MonoBehaviour
     private void Start()
     {
         if (!initialized) return;
+        BeachVfx.Prewarm();
         view.Bind(this);
         started = true;
         int chapter;

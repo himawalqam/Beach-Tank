@@ -149,20 +149,20 @@ public static class BeachCombatExperienceSetup
             foreach (var graphic in guide.GetComponentsInChildren<UnityEngine.UI.Graphic>(true)) graphic.raycastTarget = false;
             var pointer = guide.transform.Find("Pointer"); if (pointer != null) pointer.gameObject.SetActive(false);
             var audio = roots.SelectMany(r => r.GetComponentsInChildren<BeachAudio>(true)).Single();
-            var audioSettings = new SerializedObject(audio); audioSettings.FindProperty("musicEnabled").boolValue = false; audioSettings.ApplyModifiedPropertiesWithoutUndo();
+            var audioSettings = new SerializedObject(audio); audioSettings.FindProperty("musicEnabled").boolValue = true; audioSettings.ApplyModifiedPropertiesWithoutUndo();
             EditorSceneManager.MarkSceneDirty(battle); EditorSceneManager.SaveScene(battle);
         }
         finally { if (own) EditorSceneManager.CloseScene(battle, true); }
-        // Keep both old music clips available; they no longer play by default while replacement resources are pending.
+        // Preserve and play the existing clips; rerunning setup must not silently mute the game.
         var menu = UnityEngine.SceneManagement.SceneManager.GetSceneByPath("Assets/Scenes/BeachMainMenu.unity");
         if (menu.isLoaded && !menu.isDirty)
         {
             foreach (var audio in menu.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<BeachAudio>(true)))
-            { var so = new SerializedObject(audio); so.FindProperty("musicEnabled").boolValue = false; so.ApplyModifiedPropertiesWithoutUndo(); }
+            { var so = new SerializedObject(audio); so.FindProperty("musicEnabled").boolValue = true; so.ApplyModifiedPropertiesWithoutUndo(); }
             EditorSceneManager.MarkSceneDirty(menu); EditorSceneManager.SaveScene(menu);
         }
         AssetDatabase.SaveAssets();
-        return "Enemy cadence / bursts / bounded hit reactions configured without HP changes; existing objective pointer enabled; legacy BGM disabled, clips retained";
+        return "Enemy cadence / bursts / bounded hit reactions configured without HP changes; existing objective pointer enabled; existing BGM enabled, clips retained";
     }
     private static void Guard()
     {

@@ -7,6 +7,8 @@ public class PlayerAnimation : MonoBehaviour
     [SerializeField] private float defaultTransitionDuration = 0.2f;
     [SerializeField] private float quickTransitionDuration = 0.1f;
     [SerializeField] private float layerFadeSpeed = 5f; // 新增：图层权重的淡入淡出速度 (5f 代表大约 0.2 秒淡出)
+    [SerializeField] private PlayerAnimationProfile profile;
+    public PlayerAnimationProfile Profile => profile;
 
     private Animator animator;
     private bool hasDirectionalWalk;
@@ -25,8 +27,29 @@ public class PlayerAnimation : MonoBehaviour
         animator = GetComponent<Animator>();
         combat = GetComponent<PlayerCombat>();
         health = GetComponent<Health>();
-        hasDirectionalWalk = animator.HasState(0, Animator.StringToHash("DirectionalWalk"));
+        hasDirectionalWalk = animator.HasState(0, Animator.StringToHash(profile != null ? profile.walkState : "DirectionalWalk"));
         RestoreWeaponPose();
+    }
+
+    public string MovementStateName(PlayerMovementAnimation movement)
+    {
+        if (profile != null) return profile.State(movement);
+        switch (movement)
+        {
+            case PlayerMovementAnimation.Walk: return "DirectionalWalk";
+            case PlayerMovementAnimation.Run: return "Run_guard_AR";
+            case PlayerMovementAnimation.Jump:
+            case PlayerMovementAnimation.Fall: return "Jump";
+            case PlayerMovementAnimation.Crouch: return "Idle_Ducking_AR";
+            default: return "Idle_Guard_AR";
+        }
+    }
+    public void PlayMovement(PlayerMovementAnimation movement, bool force = false)
+    {
+        string state = MovementStateName(movement);
+        if (force) PlayForce(state, 0);
+        else Play(state, 0, movement == PlayerMovementAnimation.Jump || movement == PlayerMovementAnimation.Fall
+            ? quickTransitionDuration : defaultTransitionDuration);
     }
 
     public void PlayLocomotion(Vector2 direction)
@@ -35,7 +58,7 @@ public class PlayerAnimation : MonoBehaviour
         {
             animator.SetFloat(MoveX, direction.x, 0.08f, Time.deltaTime);
             animator.SetFloat(MoveZ, direction.y, 0.08f, Time.deltaTime);
-            Play("DirectionalWalk", 0);
+            Play(profile != null ? profile.walkState : "DirectionalWalk", 0);
         }
         else if (Mathf.Abs(direction.y) >= Mathf.Abs(direction.x))
             Play(direction.y >= 0f ? "WalkFront_Shoot_AR" : "WalkBack_Shoot_AR", 0);
@@ -109,7 +132,7 @@ public class PlayerAnimation : MonoBehaviour
         animator.Update(0f);
         animator.SetLayerWeight(0, 1f);
         animator.SetLayerWeight(1, 0f);
-        PlayForce("Idle_Guard_AR", 0, 0f);
+        PlayForce(MovementStateName(PlayerMovementAnimation.Idle), 0, 0f);
         RestoreWeaponPose();
     }
 }

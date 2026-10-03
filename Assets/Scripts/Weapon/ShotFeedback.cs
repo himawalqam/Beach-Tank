@@ -97,6 +97,7 @@ public sealed class ShotFeedback : MonoBehaviour
         Vector3 offset = hitSurface ? endPoint - firePoint.position
             : Vector3.ClampMagnitude(endPoint - firePoint.position, maxTracerLength);
         Trace trace = traces[nextTrace];
+        if (trace.hasImpact && !trace.impactShown) PresentImpact(trace, Time.time);
         nextTrace = (nextTrace + 1) % TraceCapacity;
         trace.start = firePoint.position;
         trace.end = trace.start + offset;
@@ -108,7 +109,7 @@ public sealed class ShotFeedback : MonoBehaviour
         if (hitSurface)
         {
             trace.impactSize = impactRadius * (damagedTarget ? 1.25f : 1f);
-            trace.impactPoint = endPoint + surfaceNormal * 0.015f;
+            trace.impactPoint = endPoint + surfaceNormal.normalized * 0.04f;
             if (surfaceNormal.sqrMagnitude > 0.01f)
                 trace.impactRotation = Quaternion.LookRotation(surfaceNormal) * Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
             else trace.impactRotation = viewCamera != null ? viewCamera.transform.rotation : Quaternion.identity;
@@ -139,31 +140,26 @@ public sealed class ShotFeedback : MonoBehaviour
         if (!charging) return;
         charging = false;
         shotAt = float.NegativeInfinity;
-        foreach (Trace trace in traces) if (trace != null) trace.startedAt = float.NegativeInfinity;
+        impactAt = float.NegativeInfinity;
+        foreach (Trace trace in traces) if (trace != null) { trace.startedAt = float.NegativeInfinity; trace.hasImpact = false; }
         HideAll();
     }
 
     private void LateUpdate()
+        => TickVisuals(Time.time);
+    public void TickVisuals(float now)
     {
         if (effectsRoot == null) return;
         for (int i = 0; i < TraceCapacity; i++)
         {
             if (charging && i == 0) continue;
             Trace trace = traces[i];
-            float age = Time.time - trace.startedAt;
+            float age = now - trace.startedAt;
             trace.renderer.enabled = age >= 0f && age < tracerDuration && (trace.end - trace.start).sqrMagnitude > 0.0001f;
             if (trace.renderer.enabled) UpdateTrace(trace, age);
-            if (trace.hasImpact && !trace.impactShown && age >= trace.travelTime)
+            if (trace.hasImpact && !trace.impactShown && !float.IsNegativeInfinity(trace.startedAt) && age >= trace.travelTime)
             {
-                trace.impactShown = true;
-                BeachVfx.Play(BeachVfx.Cue.Impact, trace.impactPoint, trace.impactRotation * Vector3.forward);
-                float arrivedAt = trace.startedAt + trace.travelTime;
-                if (arrivedAt >= impactAt && age < trace.travelTime + impactDuration)
-                {
-                    impactAt = arrivedAt; impactSize = trace.impactSize;
-                    impactWorldPoint = trace.impactPoint;
-                    impactWorldRotation = trace.impactRotation;
-                }
+                PresentImpact(trace, trace.startedAt + trace.travelTime);
             }
         }
         if (charging)
@@ -175,8 +171,8 @@ public sealed class ShotFeedback : MonoBehaviour
         float elapsed = Time.time - shotAt;
         muzzleFlash.enabled = false; // Authored textured particle flash owns normal firing; mesh remains for windup only.
         if (muzzleFlash.enabled) PositionMuzzle(muzzleSize * (1f - elapsed / flashDuration));
-        float impactAge = Time.time - impactAt;
-        impactFlash.enabled = false; // Separate contact flare, ricochet and dust layers replace the flat procedural star.
+        float impactAge = now - impactAt;
+        impactFlash.enabled = impactAge >= 0f && impactAge < impactDuration;
         if (impactFlash.enabled)
         {
             // The renderer is pooled under the moving weapon, but impacts stay on the hit surface.
@@ -185,6 +181,15 @@ public sealed class ShotFeedback : MonoBehaviour
             impactFlash.transform.localScale = Vector3.one * impactSize * Mathf.Lerp(0.8f, 1.7f, progress);
             SetTint(impactFlash, new Color(3f, 1.6f, 0.4f, 1f - progress));
         }
+    }
+
+    private void PresentImpact(Trace trace, float arrivedAt)
+    {
+        trace.impactShown = true;
+        BeachVfx.Play(BeachVfx.Cue.Impact, trace.impactPoint, trace.impactRotation * Vector3.forward);
+        if (arrivedAt < impactAt) return;
+        impactAt = arrivedAt; impactSize = trace.impactSize;
+        impactWorldPoint = trace.impactPoint; impactWorldRotation = trace.impactRotation;
     }
 
     private void UpdateTrace(Trace trace, float elapsed)
@@ -297,7 +302,7 @@ public sealed class ShotFeedback : MonoBehaviour
             Vector3 radial = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
             int core = 1 + i, inner = 1 + segments + i, outer = 1 + segments * 2 + i;
             int nextCore = 1 + (i + 1) % segments, nextInner = nextCore + segments, nextOuter = nextInner + segments;
-            vertices[core] = radial * 0.32f; colors[core] = new Color(1f, 1f, 1f, 0f);
+            vertices[core] = radial * 0.18f; colors[core] = new Color(1f, 1f, 1f, .75f);
             vertices[inner] = radial * 0.44f; colors[inner] = new Color(1f, 1f, 1f, 0.3f);
             vertices[outer] = radial * 0.6f; colors[outer] = new Color(1f, 1f, 1f, 0f);
             int t = i * 9;
@@ -329,14 +334,14 @@ public sealed class ShotFeedback : MonoBehaviour
         charging = false;
         shotAt = float.NegativeInfinity;
         impactAt = float.NegativeInfinity;
-        foreach (Trace trace in traces) if (trace != null) trace.startedAt = float.NegativeInfinity;
+        foreach (Trace trace in traces) if (trace != null) { trace.startedAt = float.NegativeInfinity; trace.hasImpact = false; }
         HideAll();
     }
 
     private void OnDestroy()
     {
-        if (effectsRoot != null) Destroy(effectsRoot.gameObject);
-        if (sparkMesh != null) Destroy(sparkMesh);
-        if (impactMesh != null) Destroy(impactMesh);
+        Release(effectsRoot != null ? effectsRoot.gameObject : null);
+        Release(sparkMesh); Release(impactMesh);
     }
+    private static void Release(Object item) { if(item==null)return;if(Application.isPlaying)Destroy(item);else DestroyImmediate(item); }
 }

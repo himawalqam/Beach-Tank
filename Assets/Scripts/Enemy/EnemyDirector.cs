@@ -24,6 +24,7 @@ public class EnemyDirector : MonoBehaviour
     private PlayerWaterRefuge refuge;
     private EnemyHabitat[] habitatSettings;
     private readonly List<GameObject> ownedEnemies = new List<GameObject>();
+    private NavMeshPath spawnRoute;
     private bool encounterControlled, encounterRunning, encounterSuspended;
     private int pendingLand, pendingWater;
     private int bossTier;
@@ -210,6 +211,7 @@ public class EnemyDirector : MonoBehaviour
     {
         if (playerTransform == null || enemyPrefabs == null || enemyPrefabs.Length == 0 || ObjectPoolManager.Instance == null)
             return;
+        if (spawnRoute == null) spawnRoute = new NavMeshPath();
 
         bool dedicatedBoss = pendingBoss && bossPrefabs != null && bossTier <= bossPrefabs.Length && bossPrefabs[bossTier - 1] != null;
         if (dedicatedBoss && refuge != null && refuge.IsInWater) return;
@@ -268,10 +270,10 @@ public class EnemyDirector : MonoBehaviour
             if (crowded) continue;
             if (habitat == null || !habitat.IsWater)
             {
-                NavMeshHit playerGround; var route = new NavMeshPath();
+                NavMeshHit playerGround;
                 if (!NavMesh.SamplePosition(playerTransform.position,out playerGround,6f,NavMesh.AllAreas)
-                    || !NavMesh.CalculatePath(hit.position,playerGround.position,NavMesh.AllAreas,route)
-                    || route.status != NavMeshPathStatus.PathComplete) continue;
+                    || !NavMesh.CalculatePath(hit.position,playerGround.position,NavMesh.AllAreas,spawnRoute)
+                    || spawnRoute.status != NavMeshPathStatus.PathComplete) continue;
             }
 
             GameObject enemy = ObjectPoolManager.Instance.Spawn(prefabToSpawn, hit.position, Quaternion.identity);

@@ -181,7 +181,7 @@ public static class CombatRevisionValidation
             Check(weapon.GetComponentsInChildren<Renderer>().Length == 5 && weapon.GetComponentsInChildren<Collider>().Length == 0,
                 "Bounded visual-only effects"); checks++;
             var impact = weapon.transform.Find("ShotVisuals/ImpactFlash").GetComponent<Renderer>();
-            Check(!impact.enabled && !float.IsNegativeInfinity((float)typeof(ShotFeedback).GetField("impactAt",flags).GetValue(feedback)), "Arrival uses the layered impact cue instead of the old flat mesh"); checks++;
+            Check(impact.enabled && !float.IsNegativeInfinity((float)typeof(ShotFeedback).GetField("impactAt",flags).GetValue(feedback)), "Arrival retains a cached fallback beside the layered impact cue"); checks++;
             foreach(object trace in traces)Check((bool)trace.GetType().GetField("impactShown").GetValue(trace),"Every arriving shot consumes its impact cue once");
             var contact=Resources.Load<GameObject>("BeachAnime/Impact");
             Check(contact!=null&&contact.GetComponentsInChildren<ParticleSystem>().Length==3,"Separate contact, ricochet and dust layers");checks++;

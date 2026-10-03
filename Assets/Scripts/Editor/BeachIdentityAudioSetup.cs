@@ -83,6 +83,7 @@ public static class BeachIdentityAudioSetup
         foreach (var voice in voices) { voice.priority = Array.IndexOf(voices,voice) < 2 ? 32 : 80; voice.minDistance = 4f; voice.maxDistance = 28f; voice.rolloffMode = AudioRolloffMode.Linear; }
         Wire(owner,"music",music);
         var so = new SerializedObject(owner); var pool = so.FindProperty("voices"); pool.arraySize = voices.Length;
+        so.FindProperty("musicEnabled").boolValue = true;
         for (int i=0;i<voices.Length;i++) pool.GetArrayElementAtIndex(i).objectReferenceValue = voices[i];
         var cueNames = Enum.GetNames(typeof(BeachAudioCue)); var sounds = so.FindProperty("sounds"); sounds.arraySize = cueNames.Length;
         for (int i=0;i<cueNames.Length;i++)

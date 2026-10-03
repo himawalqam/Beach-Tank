@@ -32,6 +32,8 @@ public static class BeachControlGeometry
     {
         // Preserve the authored scale: labels, borders and icons must shrink with the button.
         item.localScale = scale;
+        var motion = item.GetComponent<BeachButtonMotion>();
+        if (motion != null) motion.SetBaseScale(scale);
         item.sizeDelta = new Vector2(Mathf.Max(1f, size.x * pose.scale), Mathf.Max(1f, size.y * pose.scale));
         Vector2 half = new Vector2(item.sizeDelta.x * scale.x * 0.5f / Mathf.Max(1, safe.rect.width), item.sizeDelta.y * scale.y * 0.5f / Mathf.Max(1, safe.rect.height));
         pose.x = Mathf.Clamp(pose.x, half.x, 1f - half.x); pose.y = Mathf.Clamp(pose.y, half.y, 1f - half.y);

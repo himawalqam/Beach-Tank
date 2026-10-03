@@ -222,7 +222,7 @@ public static class BeachCombatExperienceValidation
                 }
                 foreach (var s in new[] { battle, SceneManager.GetSceneByPath("Assets/Scenes/BeachMainMenu.unity") })
                 foreach (var audio in s.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<BeachAudio>(true)))
-                    Check(!audio.MusicEnabled && Get<AudioSource>(audio, "music").clip != null, "Legacy music retained and muted; effects/settings preserved");
+                    Check(audio.MusicEnabled && Get<AudioSource>(audio, "music").clip != null, "Existing music restored; effects/settings preserved");
                 return checks + " real enemy / actual aerial skills / 75 mission goals / phone widths / BGM checks in Edit Mode";
             }
         });

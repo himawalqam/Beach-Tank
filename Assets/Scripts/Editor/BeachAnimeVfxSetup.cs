@@ -25,6 +25,7 @@ public static class BeachAnimeVfxSetup
                 Layer(go,"Contact flare","flare_01",1,.14f,.6f,0,new Color(1,.83f,.53f),true);
                 var spark=Layer(go,"Ricochet","spark_05",9,.36f,.07f,5,new Color(1,.68f,.34f),true);Streak(spark,4f);
                 Layer(go,"Surface dust","smoke_04",4,.5f,.34f,1,new Color(.72f,.62f,.48f,.5f),false);
+                ConfigureImpact(go);
             }
             else if(cue==BeachVfx.Cue.Blast)
             {
@@ -48,7 +49,7 @@ public static class BeachAnimeVfxSetup
             }
             PrefabUtility.SaveAsPrefabAsset(go,Root+cue+".prefab");UnityEngine.Object.DestroyImmediate(go);
         }
-        AssetDatabase.SaveAssets();return "Five differentiated, layered CC0 effects; 28 pooled bursts maximum; no dynamic lights or physics particles.";
+        AssetDatabase.SaveAssets();return "Five differentiated, layered CC0 effects; 36 pooled bursts maximum; no dynamic lights or physics particles.";
     }
     private static ParticleSystem Layer(GameObject parent,string name,string texture,int count,float life,float size,float speed,Color color,bool additive)
     {
@@ -72,4 +73,27 @@ public static class BeachAnimeVfxSetup
     }
     private static void Streak(ParticleSystem ps,float stretch)
     {var r=ps.GetComponent<ParticleSystemRenderer>();r.renderMode=ParticleSystemRenderMode.Stretch;r.lengthScale=stretch;r.velocityScale=.06f;var gravity=ps.main;gravity.gravityModifier=.4f;}
+    public static void ConfigureImpact(GameObject root)
+    {
+        var flare=root.transform.Find("Contact flare").GetComponent<ParticleSystem>();
+        var main=flare.main;main.duration=.24f;main.startLifetime=new ParticleSystem.MinMaxCurve(.18f,.24f);
+        main.startSize=new ParticleSystem.MinMaxCurve(.5f,.65f);main.startColor=Color.white;
+        const string materialPath=Root+"ImpactContact.mat";
+        var contact=AssetDatabase.LoadAssetAtPath<Material>(materialPath);
+        if(contact==null){contact=new Material(flare.GetComponent<ParticleSystemRenderer>().sharedMaterial);contact.name="ImpactContact";AssetDatabase.CreateAsset(contact,materialPath);}
+        // Particle vertex colors are Color32: put HDR brightness in this impact-only material.
+        // The old flare texture has a very small bright core and is barely visible on sunlit sand.
+        contact.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/ThirdParty/KenneyParticles/light_01.png"));
+        contact.SetColor("_BaseColor",new Color(3f,2.3f,1.1f,1f));EditorUtility.SetDirty(contact);
+        flare.GetComponent<ParticleSystemRenderer>().sharedMaterial=contact;
+        var gradient=new Gradient();gradient.SetKeys(new[]{new GradientColorKey(Color.white,0),new GradientColorKey(Color.white,1)},
+            new[]{new GradientAlphaKey(1,0),new GradientAlphaKey(.85f,.35f),new GradientAlphaKey(0,1)});
+        var color=flare.colorOverLifetime;color.color=gradient;
+        foreach(string name in new[]{"Ricochet","Surface dust"})
+        {
+            var ps=root.transform.Find(name).GetComponent<ParticleSystem>();var shape=ps.shape;
+            shape.shapeType=ParticleSystemShapeType.Cone;shape.angle=name=="Ricochet"?45f:65f;shape.radius=.015f;
+            if(name=="Ricochet"){var m=ps.main;m.startColor=new Color(2.7f,1.6f,.5f,1f);m.startSize=new ParticleSystem.MinMaxCurve(.075f,.11f);}
+        }
+    }
 }
