@@ -149,7 +149,8 @@ public sealed class BeachRunController : MonoBehaviour
         if (run.Phase == BeachRunPhase.Combat && chapterMission != null && !onboarding.BlocksArrivals) chapterMission.Tick(Time.deltaTime);
         if (run.Phase == BeachRunPhase.Combat && chapterMission != null && !string.IsNullOrEmpty(chapterMission.FailureReason))
         { FailEscort(chapterMission.FailureReason); return; }
-        if (run.Phase == BeachRunPhase.Combat && chapterMission != null && chapterMission.IsObjectiveMission && chapterMission.ObjectiveComplete)
+        if (run.Phase == BeachRunPhase.Combat && chapterMission != null && chapterMission.ObjectiveComplete
+            && (chapterMission.IsObjectiveMission || chapterMission.RequiresRegionVisit && director.LivingCount == 0 && director.PendingCount == 0))
         { OnEncounterCleared(); return; }
         if (run.Phase == BeachRunPhase.Combat && (Time.unscaledTime >= nextCheckpoint || chapterMission != null && chapterMission.ProgressStamp != lastCheckpointObjective))
         { SaveCheckpoint(); lastCheckpointObjective = chapterMission != null ? chapterMission.ProgressStamp : 0; nextCheckpoint = Time.unscaledTime + 5f; }

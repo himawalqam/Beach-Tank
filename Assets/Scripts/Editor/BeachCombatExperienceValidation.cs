@@ -29,9 +29,9 @@ public static class BeachCombatExperienceValidation
             light.transform.rotation = Quaternion.Euler(30, 145, 0); light.intensity = 1.2f;
             var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Animations/PlayerGameplay.controller");
-            Check(AssetDatabase.GetAssetPath(controller.layers[1].avatarMask) == "Assets/UpperBodyMask.mask" && controller.layers[1].iKPass && !controller.layers[0].iKPass, "Original mask and one final IK owner");
+            Check(AssetDatabase.GetAssetPath(controller.layers[1].avatarMask) == "Assets/Animations/UpperBodyWeaponNoHead.mask" && controller.layers[1].iKPass && !controller.layers[0].iKPass, "Head-isolated weapon mask and one final IK owner");
             var mask = controller.layers[1].avatarMask;
-            Check(mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Body) && !mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Root)
+            Check(!mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Head) && mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Body) && !mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Root)
                 && !mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.LeftLeg) && !mask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.RightFootIK), "Torso enabled; root and lower body excluded");
             foreach (var entry in catalog.characters.Where(e => e.id != "polyart"))
             {

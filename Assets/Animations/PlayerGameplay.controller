@@ -215,14 +215,14 @@ AnimatorController:
     m_Behaviours: []
     m_BlendingMode: 0
     m_SyncedLayerIndex: -1
-    m_DefaultWeight: 0
+    m_DefaultWeight: 1
     m_IKPass: 0
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
   - serializedVersion: 5
     m_Name: UpperBody
     m_StateMachine: {fileID: 7156023329470575492}
-    m_Mask: {fileID: 31900000, guid: 4c7faf28c6b1239428dad988a429d534, type: 2}
+    m_Mask: {fileID: 31900000, guid: 3249e84800c845649833b6d92878f9fb, type: 2}
     m_Motions: []
     m_Behaviours: []
     m_BlendingMode: 0

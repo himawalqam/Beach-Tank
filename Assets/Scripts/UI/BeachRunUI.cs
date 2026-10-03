@@ -41,6 +41,7 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button controlsButton;
     public BeachLayoutEditor ControlsEditor => controlsEditor;
     private BeachRunController controller;
+    private BeachRewardedAds activeRewardAds;
     private string missionHeading = "";
     private int headingChapter = -1, headingWave = -1;
     private string objectiveText, compactObjective, writtenObjective, writtenDirection;
@@ -197,6 +198,13 @@ public sealed class BeachRunUI : MonoBehaviour
         UpdateEncounter(run, "清除本阶段全部敌人", Vector3.zero, false, living, pending, needsShore, nearest, player, facing);
     }
 
+    private void Update()
+    {
+        if (!AdPlaceholderOpen || activeRewardAds == null || !activeRewardAds.Pending || BeachRuntimeCapabilities.DesktopTesting || activeRewardAds.NeedsConsent) return;
+        if (adDetail != null && adDetail.text != activeRewardAds.StatusMessage) adDetail.text = activeRewardAds.StatusMessage;
+        if (simulateAdButton != null && simulateAdButton.gameObject.activeSelf) simulateAdButton.gameObject.SetActive(false);
+    }
+
     public void UpdateGuidance(string tutorial,string arrival)
     {
         // Guidance must never erase the mission or its progress.
@@ -219,7 +227,11 @@ public sealed class BeachRunUI : MonoBehaviour
         if (UnityEngine.EventSystems.EventSystem.current != null)
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
     }
-    public void HideAdPlaceholder() => BeachUITransition.Set(adPanel, false);
+    public void HideAdPlaceholder()
+    {
+        activeRewardAds = null;
+        BeachUITransition.Set(adPanel, false);
+    }
     public void SetReviveOffer(bool first, bool configured, int coins = int.MaxValue)
     {
         bool affordable = coins >= BeachEconomy.ReviveCost;
@@ -234,6 +246,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void ShowRewardAd(BeachRewardedAds ads = null)
     {
+        activeRewardAds = ads;
         BeachUITransition.Set(adPanel, true);
         if (adDetail != null) adDetail.text = BeachRuntimeCapabilities.DesktopTesting
             ? "编辑器广告测试\n模拟完整观看才发奖 · 取消不发奖"

@@ -11,12 +11,13 @@ public static class BeachCombatExperienceSetup
     public static string RepairPlayers()
     {
         Guard();
-        var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>("Assets/UpperBodyMask.mask");
+        var noHead = AssetDatabase.LoadAssetAtPath<AvatarMask>("Assets/Animations/UpperBodyWeaponNoHead.mask");
+        var mask = noHead ?? AssetDatabase.LoadAssetAtPath<AvatarMask>("Assets/UpperBodyMask.mask");
         Undo.RecordObject(mask, "Repair existing upper body mask");
         foreach (AvatarMaskBodyPart part in Enum.GetValues(typeof(AvatarMaskBodyPart)))
         {
             if (part == AvatarMaskBodyPart.LastBodyPart) continue;
-            mask.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.Body || part == AvatarMaskBodyPart.Head
+            mask.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.Body || part == AvatarMaskBodyPart.Head && noHead == null
                 || part == AvatarMaskBodyPart.LeftArm || part == AvatarMaskBodyPart.RightArm
                 || part == AvatarMaskBodyPart.LeftFingers || part == AvatarMaskBodyPart.RightFingers
                 || part == AvatarMaskBodyPart.LeftHandIK || part == AvatarMaskBodyPart.RightHandIK);

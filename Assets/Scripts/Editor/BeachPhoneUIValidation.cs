@@ -38,7 +38,7 @@ public static class BeachPhoneUIValidation
         BeachProfile migrated; bool future;
         check(BeachProfileRepository.Decode(JsonUtility.ToJson(oldEnvelope),out migrated,out future) && !migrated.dualFire && migrated.unlockedChapter==3 && migrated.touchSensitivity==1.4f, "Old profile without dual fire migrates without losing progress or sensitivity");
         var round = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BeachGameSetup.FontPath);
-        check(round.faceInfo.familyName=="BeachRound" && round.atlasPopulationMode==AtlasPopulationMode.Static && round.atlasTextures.Length==1, "Rounded CJK font uses one bounded static atlas");
+        check(round.faceInfo.familyName=="BeachRound" && round.atlasPopulationMode==AtlasPopulationMode.Dynamic && round.sourceFontFile!=null && round.fallbackFontAssetTable.Count==1, "Existing rounded CJK style uses complete dynamic source and shared fallback");
         using (var fixture = new Fixture(false))
         {
             var source = fixture.Root.GetComponent<BeachRunUI>();

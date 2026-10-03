@@ -10,6 +10,7 @@ public class EnemyDirector : MonoBehaviour
     [SerializeField] private Transform playerTransform;
     [SerializeField] private GameObject[] enemyPrefabs; // 可以放多种虫子
     [SerializeField] private GameObject[] bossPrefabs; // Tier 1 / 2 / 3, independent visuals and animation rigs.
+    [SerializeField] private BeachTownLayout townLayout;
 
     [Header("动态刷怪圈 (甜甜圈区域)")]
     [SerializeField] private float minSpawnRadius = 15f; // 视野外，不穿帮
@@ -361,7 +362,8 @@ public class EnemyDirector : MonoBehaviour
         int offset=(chapter+stageWave+batchIndex)%entryGates.Length;
         for(int i=0;i<entryGates.Length;i++)
         {
-            var gate=entryGates[(i+offset)%entryGates.Length];if(gate==null||gate.water!=water)continue;
+            var gate=entryGates[(i+offset)%entryGates.Length];if(gate==null||gate.water!=water
+                || townLayout != null && !townLayout.AllowsGate(gate, stageWave, pendingBoss))continue;
             float d=Vector3.Distance(gate.transform.position,playerTransform.position);
             if(d>best){best=d;fallback=gate;}
             if(d>=14f && d<90f)return gate;

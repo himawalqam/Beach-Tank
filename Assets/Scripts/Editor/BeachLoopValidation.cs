@@ -85,7 +85,7 @@ public static class BeachLoopValidation
         check(reload.type == UnityEngine.UI.Image.Type.Filled && reload.fillMethod == UnityEngine.UI.Image.FillMethod.Radial360, "One radial filled reload image");
         check(source.GetComponentsInChildren<BeachTouchControl>(true).Length == 9, "Movement, look, legacy run and optional second fire");
         var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BeachGameSetup.FontPath);
-        check(font.atlasPopulationMode == AtlasPopulationMode.Static && font.atlasTextures.Length == 1, "Bounded baked font atlas");
+        check(font.atlasPopulationMode == AtlasPopulationMode.Dynamic && font.sourceFontFile != null && font.fallbackFontAssetTable.Count == 1, "Complete-source dynamic font with shared CJK fallback");
         bool glyphsCovered = true;
         foreach (var text in source.GetComponentsInChildren<TextMeshProUGUI>(true))
             foreach (char c in text.text) if (!char.IsControl(c) && !font.HasCharacter(c)) glyphsCovered = false;

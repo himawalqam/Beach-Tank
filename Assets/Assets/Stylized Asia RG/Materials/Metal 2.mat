@@ -45,7 +45,7 @@ Material:
     - _SmoothnessTextureChannel: 0
     m_Colors:
     - _BaseColor: {r: 0.51001245, g: 0.5993458, b: 0.6886792, a: 1}
-    - _Color: {r: 0.51001245, g: 0.5993458, b: 0.6886792, a: 1}
+    - _Color: {r: 0.5100124, g: 0.5993458, b: 0.6886792, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &6447513010491594981
 MonoBehaviour:

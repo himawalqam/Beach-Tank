@@ -47,7 +47,7 @@ public static class BeachCurrentCombatRepairSetup
         if(fall==null)fall=machine.AddState("Fall");fall.motion=FallFallback();EditorUtility.SetDirty(fall);
         // Layer 1 owns OnAnimatorIK; leaving Base IK off does not disable that callback.
         var layers=c.layers;layers[0].iKPass=false;layers[1].iKPass=true;
-        layers[1].avatarMask=AssetDatabase.LoadAssetAtPath<AvatarMask>("Assets/UpperBodyMask.mask");c.layers=layers;EditorUtility.SetDirty(c);
+        layers[1].avatarMask=AssetDatabase.LoadAssetAtPath<AvatarMask>("Assets/Animations/UpperBodyWeaponNoHead.mask") ?? AssetDatabase.LoadAssetAtPath<AvatarMask>("Assets/UpperBodyMask.mask");c.layers=layers;EditorUtility.SetDirty(c);
     }
     public static void ConfigureAnimation(BeachUserCharactersSetup.Source source,GameObject actor)
     {
@@ -57,7 +57,7 @@ public static class BeachCurrentCombatRepairSetup
         if(create)p=ScriptableObject.CreateInstance<PlayerAnimationProfile>();
         p.idle=Own(source,"NewIdle")??Motion("Idle_Guard_AR");p.walk=Own(source,"NewWalk")??Motion("WalkFront_Shoot_AR");
         p.walkBack=Own(source,"NewWalkBack")??Motion("WalkBack_Shoot_AR");p.run=Own(source,"NewRun")??Motion("Run_guard_AR");
-        p.jump=Own(source,"NewJump")??Motion("Jump");p.fall=Own(source,"NewFall")??FallFallback();
+        p.jump=BeachNativeAnimationRepair.NativeJump(source)??Own(source,"NewJump")??Motion("Jump");p.fall=Own(source,"NewFall")??FallFallback();
         p.crouch=Own(source,"NewCrouch")??Own(source,"NewDuck")??Motion("Idle_Ducking_AR");
         if(source.slug=="tactical")p.idle=AssetDatabase.LoadAllAssetsAtPath(source.path).OfType<AnimationClip>().Single(c=>c.name=="Armature|ArmatureAction");
         if(source.slug=="stylized")p.walk=AssetDatabase.LoadAllAssetsAtPath("Assets/ThirdParty/UserCharacters/stylized/Animations/OriginalWalk.fbx").OfType<AnimationClip>().Single(c=>c.name=="mixamo.com");

@@ -22,6 +22,6 @@ MonoBehaviour:
   walk: {fileID: 7400000, guid: 54e270c40b1cdf54893566b8b88d4b7a, type: 2}
   walkBack: {fileID: 7400000, guid: 17253d33eb00cec43b03528c9cb1e282, type: 2}
   run: {fileID: 7400000, guid: e48f35cb17dbb3d40aef2f60e33bfcec, type: 2}
-  jump: {fileID: 7400000, guid: 1b53e2a504b9a974c9e9167986de0c5d, type: 2}
+  jump: {fileID: 7400000, guid: dc107b8304143f740a2212e89c7eaf24, type: 2}
   fall: {fileID: 7400000, guid: 85ee3a4e7a12cfc4d9affc9b18207a3c, type: 2}
   crouch: {fileID: 7400000, guid: 3ad7c5979f6586d4a9532a55492a0ebe, type: 3}

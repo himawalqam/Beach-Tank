@@ -124,7 +124,7 @@ public static class BeachCurrentCombatRepairValidation
         checks=0;maxGripError=0;using(var fixture=new Fixture())
         {
             var c=AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Animations/PlayerGameplay.controller");
-            Check(!c.layers[0].iKPass && c.layers[1].iKPass && AssetDatabase.GetAssetPath(c.layers[1].avatarMask)=="Assets/UpperBodyMask.mask","Layer 1 owns the original masked IK pass");
+            Check(!c.layers[0].iKPass && c.layers[1].iKPass && AssetDatabase.GetAssetPath(c.layers[1].avatarMask)=="Assets/Animations/UpperBodyWeaponNoHead.mask" && !c.layers[1].avatarMask.GetHumanoidBodyPartActive(AvatarMaskBodyPart.Head),"Layer 1 owns weapon IK while Base owns Head/Neck");
             foreach(var source in BeachUserCharactersSetup.Sources)
             {
                 var actor=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(BeachUserCharactersSetup.Output+"User_"+source.slug+"_Player.prefab"));
@@ -136,7 +136,7 @@ public static class BeachCurrentCombatRepairValidation
                     Check(Get<float>(movement,"walkSpeed")==2f && Get<float>(movement,"runSpeed")==6f && Get<float>(movement,"jumpHeight")==1.5f,"Authored prefab movement physics preserved "+source.slug);
                     var p=animation.Profile;var runtime=a.runtimeAnimatorController as AnimatorOverrideController;
                     foreach(var clip in new[]{p.idle,p.walk,p.run,p.jump,p.fall,p.crouch})Check(clip!=null && clip.humanMotion,"Valid locomotion clip "+source.slug);
-                    if(new[]{"arisa","souta","yong"}.Contains(source.slug))Check(p.idle.name=="NewIdle" && p.walk.name=="NewWalk" && p.run.name=="NewRun" && p.jump.name=="NewJump" && p.fall.name=="NewFall","All available native locomotion selected "+source.slug);
+                    if(new[]{"arisa","souta","yong"}.Contains(source.slug))Check(p.idle.name=="NewIdle" && p.walk.name=="NewWalk" && p.run.name=="NewRun" && AssetDatabase.GetAssetPath(p.jump)=="Assets/Gameplay/UserCharacters/AnimationProfiles/"+source.slug+"_NativeJump.anim" && !p.jump.isLooping && Mathf.Abs(p.jump.length-Mathf.Sqrt(-2f*Get<float>(movement,"jumpHeight")/Get<float>(movement,"gravity")))<.001f && p.fall.name=="NewFall","Native locomotion and same-character Jump takeoff aligned to existing physics "+source.slug);
                     if(runtime!=null)
                     {
                         var pairs=new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<AnimationClip,AnimationClip>>();runtime.GetOverrides(pairs);

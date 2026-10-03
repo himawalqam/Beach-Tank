@@ -76,6 +76,11 @@ public sealed class BeachMainMenu : MonoBehaviour
     private void Update()
     {
         if (homeInteraction != null) homeInteraction.interactable = !busy && !characterPanel.activeSelf && !layoutEditor.gameObject.activeSelf && (exitPanel == null || !exitPanel.activeSelf) && (resumePanel == null || !resumePanel.activeSelf) && (chapterMenu == null || !chapterMenu.IsOpen) && (shop == null || !shop.IsOpen);
+        if (busy && adPanel.activeSelf && ads != null && ads.Pending && !BeachRuntimeCapabilities.DesktopTesting && !ads.NeedsConsent)
+        {
+            if (adDetail.text != ads.StatusMessage) adDetail.text = ads.StatusMessage;
+            if (simulateAd.gameObject.activeSelf) simulateAd.gameObject.SetActive(false);
+        }
         if (!Input.GetKeyDown(KeyCode.Escape)) return;
         if (adPanel.activeSelf) CancelAd();
         else if (resumePanel != null && resumePanel.activeSelf) BeachUITransition.Set(resumePanel, false);
@@ -179,7 +184,23 @@ public sealed class BeachMainMenu : MonoBehaviour
         adDetail.text = ads.NeedsConsent ? ads.ConsentNotice : reward + "\n自愿观看 · 随时可取消" + (BeachRuntimeCapabilities.DesktopTesting ? "\n编辑器广告测试" : "");
         simulateAd.GetComponentInChildren<TextMeshProUGUI>().text = ads.NeedsConsent ? "同意并观看" : "模拟完整观看";
         simulateAd.gameObject.SetActive(BeachRuntimeCapabilities.DesktopTesting || ads.NeedsConsent); Render();
-        ads.Request(watched => { busy = false; BeachUITransition.Set(adPanel, false); if (watched) complete(); Render(); });
+        ads.Request(watched =>
+        {
+            busy = false; BeachUITransition.Set(adPanel, false);
+            if (watched) complete();
+            else
+            {
+                notice = string.IsNullOrEmpty(ads.LastError) ? "广告未完成，可稍后重试" : ads.LastError.Split('\n')[0];
+                if (BeachRuntimeCapabilities.DeveloperVersion && !string.IsNullOrEmpty(ads.LastError))
+                {
+                    // 开发者包保留失败详情，方便真机截图；沿用现有面板和返回按钮。
+                    busy = true; BeachUITransition.Set(adPanel, true);
+                    simulateAd.gameObject.SetActive(false);
+                    adDetail.text = ads.LastError;
+                }
+            }
+            Render();
+        });
     }
     public void SupportAuthor()
     {

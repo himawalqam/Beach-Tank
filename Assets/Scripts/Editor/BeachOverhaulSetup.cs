@@ -25,8 +25,8 @@ public static class BeachOverhaulSetup
         string allText="海岸救援海风珊瑚巡逻晴空中继争夺归仓限时转运耐久行动超时炮火路标发生器穿越拆除风暴情报保持移动清敌后守圈交付药品最终救生艇补给";
         for(int chapter=1;chapter<=25;chapter++) for(int wave=1;wave<=3;wave++) allText += BeachStageCatalog.Get(chapter,wave).Title;
         foreach(var entry in catalog.characters) allText+=entry.title;
-        string missing=new string(allText.Where(c=>!font.HasCharacter(c)).Distinct().ToArray());
-        if(missing.Length>0)throw new InvalidOperationException("Rebuild the BeachRound subset and font atlas for: "+missing);
+        string missing=new string(allText.Where(c=>!font.HasCharacter(c,true,true)).Distinct().ToArray());
+        if(missing.Length>0)throw new InvalidOperationException("Missing glyphs in complete round/CJK font chain: "+missing);
         foreach(var scene in new[]{SceneManager.GetSceneByPath(BeachHubSetup.HubPath),SceneManager.GetSceneByPath("Assets/Scenes/SampleScene.unity")})
         { EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); }
         AssetDatabase.SaveAssets(); return "HUD, 75 stages, PBR props, reusable particle effects and six smooth Humanoid characters installed. Missing glyphs: "+missing;

@@ -1,5 +1,13 @@
 # Unity Project Context
 
+## 2026-10-03 Asian coastal town update
+
+- Baseline `cleanup-branch` HEAD `59dd214`, clean before this task. Official Stylized Asia Demo analyzed read-only before rebuilding the environment in SampleScene. See [AsianCoastalTown.md](AsianCoastalTown.md) for layout, assets, evidence, preserved systems and limitations.
+- SampleScene now has arrival / winding streets / raised shrine courtyard / open Boss terrace, two tidal bridges, authored cover and region-specific objective/spawn points. Legacy environment objects remain in a disabled group. Existing UI dimensions and core player/enemy/save systems are retained.
+- Shared PlayerGameplay weapon layer uses the new UpperBodyWeaponNoHead derivative; original mask and all character/animation assets are preserved. Edit Mode sampling isolates Head/Neck while retaining foregrip IK across all 11 supplied Humanoids.
+- Collider-based NavMesh has short bridge-lip links and a shallow-water navigation exclusion band; deep sea remains navigable for water enemies. No PlayMode, external resource or new plugin. No Graphics/Quality/URP replacement. Device/runtime performance remains unverified.
+- The earlier developer APK/WeChat handoff was interrupted and is not evidence of a successful handoff. Current task prioritizes this user's subsequent environment reconstruction and static validation.
+
 ## 2026-10-02 current workspace update
 
 - Current root: `D:/unityProject/Beach-Tank`; Unity `2022.3.62f3c1`, URP 14, active Android target.
