@@ -3,6 +3,7 @@
 ## 2026-10-02 current workspace update
 
 - Current root: `D:/unityProject/Beach-Tank`; Unity `2022.3.62f3c1`, URP 14, active Android target.
+- 2026-10-03 combat revision: restored the existing upper-body mask, shared Humanoid grip IK for 11 supplied characters, gradual enemy cadence, fixed-area rapid aerial attacks and persistent mission goals. Legacy chip BGM is retained but disabled pending suitable licensed loops. See [CombatExperienceRevision.md](CombatExperienceRevision.md). No Play Mode or new APK build; preserve authored controls and the robot.
 - Current local branch: `cleanup-branch`, HEAD `6a34cca`. There were many existing local edits and untracked assets before this request; preserve them.
 - Latest revision restores cartoon sand, enlarges mobile controls and cards, adds optional button visibility / held feedback, fixes victory-to-next-chapter flow, strengthens bosses and allows both landscape directions. See [MobileComfortRevision.md](MobileComfortRevision.md). User explicitly prohibits Play Mode; use isolated Edit Mode validation and static previews.
 - Follow-up UI sizing is user-authored: joystick 215, most combat buttons keep their original dimensions with 0.7 scale (left fire 0.8). `BeachControlDefaults.dimensions/scales` are authoritative for gameplay and preview. Preserve the authored Toolbar/Handle in both scenes; do not rerun old styling installers to enlarge them.

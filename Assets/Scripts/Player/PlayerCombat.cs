@@ -52,6 +52,9 @@ public class PlayerCombat : MonoBehaviour
     [Tooltip("Optional rigid weapon for replacement characters. Original rig keeps its arm-based alignment.")]
     [SerializeField] private Transform weaponVisual;
     private Quaternion weaponRestLocalRotation;
+    private PlayerWeaponPose weaponPose;
+    public bool HasEquippedWeapon => firePoint != null && firePoint.gameObject.activeInHierarchy;
+    public Vector3 WeaponAimTarget => GetAimTarget();
     [SerializeField] private RectTransform crosshairUI;
 
     [Header("按键输入")]
@@ -103,6 +106,7 @@ public class PlayerCombat : MonoBehaviour
         playerAnimation = GetComponent<PlayerAnimation>();
         playerController = GetComponent<PlayerController>();
         animator = GetComponent<Animator>();
+        weaponPose = GetComponent<PlayerWeaponPose>();
         health = GetComponent<Health>();
         if (shotFeedback == null) shotFeedback = GetComponent<ShotFeedback>();
         weaponRestLocalRotation = weaponVisual != null ? weaponVisual.localRotation : Quaternion.identity;
@@ -160,6 +164,9 @@ public class PlayerCombat : MonoBehaviour
 
     private void HandleSpineBending()
     {
+        // Humanoid weapons are aimed and gripped in the Animator IK pass, before solving both arms.
+        // Rotating the gun here afterwards would detach the solved left hand from its grip.
+        if (weaponPose != null && weaponPose.HasGrip) return;
         if (weaponVisual != null) weaponVisual.localRotation = weaponRestLocalRotation;
         if (aimCamera == null) aimCamera = Camera.main;
         if (spineBone == null || aimCamera == null) return;

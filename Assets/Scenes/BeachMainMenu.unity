@@ -42828,6 +42828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   music: {fileID: 1934308434}
+  musicEnabled: 0
   voices:
   - {fileID: 2110326063}
   - {fileID: 1107189228}

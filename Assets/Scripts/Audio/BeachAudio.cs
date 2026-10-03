@@ -10,6 +10,9 @@ public sealed class BeachAudio : MonoBehaviour
 {
     [Serializable] public sealed class Sound { public BeachAudioCue cue; public AudioClip clip; [Range(0,1)] public float gain = .5f; public float cooldown; }
     [SerializeField] private AudioSource music;
+    [Tooltip("Enable after assigning a suitable licensed modern summer/anime music clip. Legacy clips remain archived on the source.")]
+    [SerializeField] private bool musicEnabled = true;
+    public bool MusicEnabled => musicEnabled;
     [SerializeField] private AudioSource[] voices;
     [SerializeField] private Sound[] sounds;
     private float musicVolume = .55f, effectsVolume = .8f;
@@ -42,7 +45,7 @@ public sealed class BeachAudio : MonoBehaviour
     }
     private void Start()
     {
-        if (!Application.isPlaying || music == null || music.clip == null) return;
+        if (!Application.isPlaying || !musicEnabled || music == null || music.clip == null) return;
         music.volume = 0f; music.Play(); RefreshMusic(.7f);
     }
     public void ApplySettings(BeachProfile profile)
@@ -74,7 +77,7 @@ public sealed class BeachAudio : MonoBehaviour
     {
         if (!Application.isPlaying || music == null) return;
         musicFade?.Kill();
-        musicFade = music.DOFade(departing ? 0f : musicVolume * .42f * duck, duration).SetUpdate(true).SetLink(gameObject);
+        musicFade = music.DOFade(departing || !musicEnabled ? 0f : musicVolume * .42f * duck, duration).SetUpdate(true).SetLink(gameObject);
     }
     public void Play(BeachAudioCue cue) => Play(cue, Vector3.zero, false);
     public void Play(BeachAudioCue cue, Vector3 position) => Play(cue, position, true);

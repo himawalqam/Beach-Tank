@@ -242,6 +242,11 @@ public sealed class BeachRunController : MonoBehaviour
         Present();
         director.SetStage(run.Chapter,run.Wave);
         director.BeginEncounter(run.LandCount, run.WaterCount, run.BossTier);
+        // Present the actual goal immediately, before the first arrival or the first periodic HUD refresh.
+        view.UpdateEncounter(run, chapterMission != null ? chapterMission.ObjectiveStatus : "清除本阶段全部敌人",
+            chapterMission != null ? chapterMission.ObjectivePosition : Vector3.zero,
+            chapterMission != null && chapterMission.HasObjectiveMarker, director.LivingCount, director.PendingCount,
+            false, null, player.transform, cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
         if(run.Chapter==1 && run.Wave==1 && !profile.tutorialCompleted)
         {onboarding.Begin(player.transform.position,combat.ShotsFired);director.SetEncounterActive(false);}
     }

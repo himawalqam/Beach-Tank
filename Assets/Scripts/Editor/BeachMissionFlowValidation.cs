@@ -57,7 +57,7 @@ public static class BeachMissionFlowValidation
         foreach (string name in new[] { "escortRoutes", "escortMarkerMaterial", "objectiveMarkerMaterial", "objectiveFont" }) Field(mission, name, original.GetType().GetField(name, Flags).GetValue(original));
         try
         {
-            mission.Begin(11, 1); check(mission.HasObjectiveMarker && mission.ObjectiveStatus.Contains("守住信标") && Get<int>(mission, "objectiveGoal") == 3, "Chapter 11 has an explicit three-beacon objective");
+            mission.Begin(11, 1); check(mission.HasObjectiveMarker && mission.ObjectiveStatus.Contains("占领信标 0/3") && Get<int>(mission, "objectiveGoal") == 3, "Chapter 11 has an explicit three-beacon objective starting at zero completed");
             var origin = avatar.transform.position; NavMeshHit start; check(NavMesh.SamplePosition(origin, out start, 8, NavMesh.AllAreas), "Avatar begins on authored navigation");
             var objectives = Get<List<GameObject>>(mission, "objectiveObjects");
             foreach (var objective in objectives) { var path = new NavMeshPath(); check(NavMesh.CalculatePath(start.position, objective.transform.position, NavMesh.AllAreas, path) && path.status == NavMeshPathStatus.PathComplete, "Objective is reachable on original terrain"); }

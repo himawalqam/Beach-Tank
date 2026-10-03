@@ -41,6 +41,7 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button controlsButton;
     public BeachLayoutEditor ControlsEditor => controlsEditor;
     private BeachRunController controller;
+    private string missionHeading = "";
     public bool AdPlaceholderOpen => adPanel != null && adPanel.activeSelf;
     public bool AmmoOnlySupply { get; private set; }
     private static readonly string[] Titles = { "威力强化", "扩容弹匣", "快速换弹", "高速射击", "轻快步伐", "稳定握持" };
@@ -105,7 +106,7 @@ public sealed class BeachRunUI : MonoBehaviour
         SetUpgradeButton(resultUpgradeButton, progress);
         if (run.Phase == BeachRunPhase.Upgrade)
         {
-            if (stageHint != null) stageHint.text = "阶段 " + run.Wave + "/3 已完成并保存\n选择强化后进入：" + BeachChapterCatalog.Get(run.Chapter).StageTitle(run.Wave + 1);
+            if (stageHint != null) stageHint.text = "目标完成 · 阶段 " + run.Wave + "/3 已保存\n下一步：选择强化，开始" + BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave + 1);
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
                 BeachUpgrade choice = choices[i];
@@ -141,11 +142,23 @@ public sealed class BeachRunUI : MonoBehaviour
         Transform nearest = null, Transform player = null, Quaternion facing = default(Quaternion))
     {
         BeachChapterDefinition chapter = BeachChapterCatalog.Get(run.Chapter);
-        waveLabel.text = "第 " + run.Chapter + " 章 · " + chapter.Title + "    阶段 " + run.Wave + "/3";
+        missionHeading = chapter.ObjectiveTitle(run.Wave) + " · 阶段 " + run.Wave + "/3";
+        waveLabel.text = missionHeading;
         string compact = objectiveStatus.Replace("站进蓝色大圈守住信标", "蓝圈守点")
             .Replace(" · 靠近光圈完成占领", "").Replace(" · 跟随蓝色岸线标记", "")
-            .Replace("走近蓝光补给箱 · 回收", "走近蓝箱 · 回收").Replace("射击蓝光设施 · 摧毁", "射击蓝设施 · 摧毁");
-        encounterLabel.text = (needsShore ? "回岸 · " : "") + (objectiveStatus == "清除本阶段全部敌人" ? "清除敌人 · 剩余 " + (living + pending) : compact);
+            .Replace("走近蓝光补给箱 · 回收", "走近蓝箱 · 回收").Replace("射击蓝光设施 · 摧毁", "射击蓝设施 · 摧毁")
+            .Replace("蓝圈内守住 ", "蓝圈守").Replace("先清除圈内敌人", "圈内先清敌")
+            .Replace(" · 蓝圈守", " 蓝圈守").Replace(" · 圈内先清敌", " 圈内先清敌")
+            .Replace("走近蓝箱搬运物资", "走近搬运").Replace("走近蓝箱回收补给", "走近回收")
+            .Replace("射击摧毁敌方设施", "射击摧毁设施").Replace("前往蓝圈撤离点", "穿过蓝圈")
+            .Replace("跟随蓝色岸线 · ", "").Replace("继续护航 · 前往蓝色标记", "沿蓝色岸线跟船")
+            .Replace("重创减速 · 请维修", "靠近维修船只")
+            .Replace("在区域内生存", "区域生存").Replace("目标完成 · 选择强化后进入下一阶段", "目标完成 · 下一步选择强化")
+            .Replace(" · 限时 ", " · 限时").Replace(" 秒", "秒").Replace(" / ", "/");
+        int total = run.LandCount + run.WaterCount;
+        if (run.BossTier > 0) compact = "击败区域 Boss";
+        else if (objectiveStatus == "清除本阶段全部敌人") compact = "击败敌人 " + Mathf.Clamp(total - living - pending, 0, total) + " / " + total;
+        encounterLabel.text = "当前目标 · " + (needsShore ? "回岸 · " : "") + compact;
         if (objectiveGuide != null) objectiveGuide.Track(hasObjectiveMarker, objectivePosition, player);
         if (hasObjectiveMarker && player != null)
         {
@@ -171,8 +184,10 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void UpdateGuidance(string tutorial,string arrival)
     {
-        if(!string.IsNullOrEmpty(tutorial))encounterLabel.text=tutorial;
-        else if(!string.IsNullOrEmpty(arrival))waveLabel.text=arrival;
+        // Guidance must never erase the mission or its progress.
+        string hint = !string.IsNullOrEmpty(tutorial) ? tutorial.Contains("摇杆") ? "移动摇杆" : tutorial.Contains("视角") ? "转动镜头"
+            : tutorial.Contains("光圈") ? "移动躲避" : "点击开火" : arrival;
+        waveLabel.text = missionHeading + (string.IsNullOrEmpty(hint) ? "" : " · " + hint);
     }
 
     public void ShowAdPlaceholder()

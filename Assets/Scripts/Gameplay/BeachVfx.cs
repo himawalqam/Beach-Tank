@@ -5,7 +5,7 @@ using UnityEngine;
 public sealed class BeachVfx : MonoBehaviour
 {
     public enum Cue { Impact, Blast, Water, Collect, Muzzle }
-    private static readonly List<BeachVfx> pool=new List<BeachVfx>(28);
+    private static readonly List<BeachVfx> pool=new List<BeachVfx>(36);
     private static readonly GameObject[] prefabs=new GameObject[5];
     private ParticleSystem[] systems;
     private Cue kind;
@@ -24,9 +24,9 @@ public sealed class BeachVfx : MonoBehaviour
             if(pool[i]==null){pool.RemoveAt(i);continue;}
             if(pool[i].kind==cue && pool[i].availableAt<=Time.time)effect=pool[i];
         }
-        int capacity=cue==Cue.Impact?12:cue==Cue.Muzzle?6:cue==Cue.Blast?4:3;
+        int capacity=cue==Cue.Impact?12:cue==Cue.Muzzle?6:cue==Cue.Blast?12:3;
         int kindCount=0;foreach(var item in pool)if(item!=null && item.kind==cue)kindCount++;
-        if(effect==null && kindCount<capacity && pool.Count<28)
+        if(effect==null && kindCount<capacity && pool.Count<36)
         {
             effect=Instantiate(prefabs[index]).AddComponent<BeachVfx>();effect.kind=cue;
             effect.systems=effect.GetComponentsInChildren<ParticleSystem>();pool.Add(effect);

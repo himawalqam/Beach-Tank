@@ -278,7 +278,7 @@ public class EnemyDirector : MonoBehaviour
             if (enemy == null)
                 return;
             EnemyAI ai = enemy.GetComponent<EnemyAI>();
-            if (ai != null) ai.ConfigureTarget(playerTransform, refuge);
+            if (ai != null) { ai.ConfigureTarget(playerTransform, refuge); ai.ConfigureChapterPressure(chapter); }
             bool isBoss = pendingBoss && (habitat == null || !habitat.IsWater);
             if (isBoss)
             {

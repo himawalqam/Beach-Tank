@@ -10,6 +10,15 @@ public sealed class BeachChapterMission : MonoBehaviour
     [SerializeField] private Material escortMarkerMaterial;
     [SerializeField] private Material objectiveMarkerMaterial;
     [SerializeField] private TMPro.TMP_FontAsset objectiveFont;
+    [Header("空中连击：每次释放锁定一次区域")]
+    [SerializeField, Range(6, 12)] private int barrageStrikes = 8;
+    [SerializeField, Range(.1f, .3f)] private float barrageInterval = .22f;
+    [SerializeField, Min(.65f)] private float barrageWarning = 1.1f;
+    [SerializeField, Min(1f)] private float barrageSpread = 6f;
+    [SerializeField, Min(.5f)] private float barrageHitRadius = 1.6f;
+    [SerializeField, Min(0f)] private float barrageDamage = 10f;
+    private readonly BeachBarrageSchedule barrage = new BeachBarrageSchedule();
+    private readonly GameObject[] barrageMarkers = new GameObject[BeachBarrageSchedule.Capacity];
     private BeachObjectiveBeacon beacon;
     private BeachChapterDefinition chapter;
     private BeachMissionType missionType;
@@ -30,7 +39,7 @@ public sealed class BeachChapterMission : MonoBehaviour
     private Health playerHealth;
     private PlayerCombat combat;
     private PlayerWaterRefuge refuge;
-    private GameObject missionRoot, hazardMarker;
+    private GameObject missionRoot;
     public BeachEscortMission Escort { get; private set; }
     public string FailureReason { get; private set; }
     private readonly List<GameObject> objectiveObjects = new List<GameObject>();
@@ -58,13 +67,13 @@ public sealed class BeachChapterMission : MonoBehaviour
         return active && prop != null && prop.TryUse();
     }
     private int objectiveGoal, objectiveCount;
-    private float objectiveClock, zoneClock, hazardClock, hazardWarning;
+    private float objectiveClock, zoneClock, hazardClock;
     private bool active;
 
     public bool ObjectiveComplete { get; private set; }
     public string ObjectiveStatus { get; private set; } = "";
     public Vector3 ObjectivePosition { get; private set; }
-    public bool HazardTelegraphing => hazardWarning > 0f;
+    public bool HazardTelegraphing => barrage.Active;
     public bool IsObjectiveMission => missionType != BeachMissionType.Eliminate;
     public int ProgressStamp => objectiveCount + (Escort != null ? Escort.CompletedStops * 8 : 0) + (cargoCarried ? 64 : 0);
     public bool HasObjectiveMarker => !ObjectiveComplete && (missionType == BeachMissionType.Recover || missionType == BeachMissionType.Demolish
@@ -87,7 +96,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         if (missionType == BeachMissionType.Eliminate) objectiveGoal = 0;
         objectiveCount = 0;
         FailureReason = null;
-        objectiveClock = zoneClock = hazardClock = hazardWarning = 0f;
+        objectiveClock = zoneClock = hazardClock = 0f;
         pressureClock = defenderScan = heatClock = heatWarning = 0f; pressurePulses = 0;
         cargoCarried = contested = false;
         ObjectiveComplete = missionType == BeachMissionType.Eliminate;
@@ -358,33 +367,32 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     private void TickHazard(float deltaTime)
     {
-        if (hazardWarning > 0f)
+        if (!barrage.Active)
         {
-            hazardWarning -= deltaTime;
-            if (hazardMarker != null) hazardMarker.SetActive(true);
-            if (hazardWarning <= 0f)
-            {
-                Vector3 delta = player.position - hazardMarker.transform.position;
-                delta.y = 0f;
-                if (delta.sqrMagnitude < 4f * 4f) playerHealth.TakeDamage(18f);
-                BeachVfx.Play(BeachVfx.Cue.Blast,hazardMarker.transform.position);
-                if (hazardMarker != null) hazardMarker.SetActive(false);
-                hazardClock = 0f;
-            }
-            return;
+            hazardClock += deltaTime;
+            if (hazardClock < (chapter.HazardInterval > 0 ? chapter.HazardInterval : 9f)) return;
+            hazardClock = 0f;
+            int strikes = chapter.Id <= 5 ? 6 : chapter.Id < 15 ? barrageStrikes : Mathf.Min(12, barrageStrikes + 2);
+            // Capture exactly once. All later strikes belong to this fixed footprint.
+            barrage.Begin(ProjectGround(player.position), strikes, barrageInterval, barrageWarning, barrageSpread, chapter.Id * .7f);
         }
-        hazardClock += deltaTime;
-        if (hazardClock < (chapter.HazardInterval > 0 ? chapter.HazardInterval : 9f)) return;
-        if (hazardMarker == null)
+        barrage.Advance(deltaTime);
+        int index; Vector3 point;
+        while (barrage.TryIssue(out index, out point))
         {
-            hazardMarker = SpawnModel("danger-ring", player.position, Quaternion.identity);
-            if (hazardMarker == null) return;
-            hazardMarker.name = "Storm impact warning · leave the ring";
-            hazardMarker.transform.localScale = Vector3.one * (8f / 7f);
+            if (barrageMarkers[index] == null) barrageMarkers[index] = SpawnModel("danger-ring", point, Quaternion.identity);
+            var marker = barrageMarkers[index]; if (marker == null) continue;
+            marker.name = "Locked storm strike " + index;
+            marker.transform.position = point + Vector3.up * .08f;
+            marker.transform.localScale = Vector3.one * (barrageHitRadius * 2f / 7f);
+            marker.SetActive(true);
         }
-        hazardMarker.transform.position = ProjectAroundPlayer(3f, 10f, chapter.Id * 79f + objectiveClock * 13f) + Vector3.up * .08f;
-        hazardMarker.SetActive(true);
-        hazardWarning = 1.8f;
+        while (barrage.TryRelease(out index, out point))
+        {
+            if (barrageMarkers[index] != null) barrageMarkers[index].SetActive(false);
+            if (BeachBossController.PulseHits(player.position, point, barrageHitRadius)) playerHealth.TakeDamage(barrageDamage);
+            BeachVfx.Play(BeachVfx.Cue.Blast, point);
+        }
     }
 
     private Vector3 ProjectAroundPlayer(float minRadius, float maxRadius, float angleOffset = 0f)
@@ -477,35 +485,33 @@ public sealed class BeachChapterMission : MonoBehaviour
     private void RefreshStatus()
     {
         if (missionType == BeachMissionType.Eliminate) { ObjectiveStatus = "清除本阶段全部敌人"; return; }
-        if (ObjectiveComplete) { ObjectiveStatus = "核心任务完成 · 进入下一阶段"; if (beacon != null) beacon.gameObject.SetActive(false); return; }
+        if (ObjectiveComplete) { ObjectiveStatus = "目标完成 · 选择强化后进入下一阶段"; if (beacon != null) beacon.gameObject.SetActive(false); return; }
         if (missionType == BeachMissionType.Recover || missionType == BeachMissionType.Demolish)
         {
             for (int i = 0; i < objectiveObjects.Count; i++)
                 if (objectiveObjects[i] != null && objectiveObjects[i].activeInHierarchy) { ObjectivePosition = objectiveObjects[i].transform.position; break; }
-            ObjectiveStatus = (missionType == BeachMissionType.Recover ? "走近蓝光补给箱 · 回收 " : "射击蓝光设施 · 摧毁 ") + objectiveCount + " / " + objectiveGoal;
+            ObjectiveStatus = (missionType == BeachMissionType.Recover ? "走近蓝箱回收补给 " : "射击摧毁敌方设施 ") + objectiveCount + " / " + objectiveGoal;
         }
         else if (missionType == BeachMissionType.Secure)
         {
             if (objectiveCount < objectiveObjects.Count) ObjectivePosition = objectiveObjects[objectiveCount].transform.position;
-            ObjectiveStatus = "守住信标 " + (objectiveCount + 1) + " / " + objectiveGoal + " · " + (contested ? "敌人争夺中 · 清除圈内敌人" : "剩余 " + Mathf.CeilToInt(Mathf.Max(0f, stage.Seconds - zoneClock)) + " 秒");
+            ObjectiveStatus = "占领信标 " + objectiveCount + "/" + objectiveGoal + " · " + (contested ? "先清除圈内敌人" : "蓝圈内守住 " + Mathf.CeilToInt(Mathf.Max(0f, stage.Seconds - zoneClock)) + " 秒");
         }
         else if (missionType == BeachMissionType.Escort)
-            ObjectiveStatus = Escort != null ? Escort.Status + " · 跟随蓝色岸线标记" : "护送资源未就绪";
+            ObjectiveStatus = Escort != null ? "跟随蓝色岸线 · " + Escort.Status : "护送资源未就绪";
         else if (missionType == BeachMissionType.Survive)
-            ObjectiveStatus = "坚守 " + Mathf.Min(objectiveGoal, Mathf.FloorToInt(objectiveClock)) + " / " + objectiveGoal + " 秒";
+            ObjectiveStatus = "在区域内生存 " + Mathf.Min(objectiveGoal, Mathf.FloorToInt(objectiveClock)) + " / " + objectiveGoal + " 秒";
         else if (missionType == BeachMissionType.Deliver)
         {
             ObjectivePosition = depotPosition;
             if (!cargoCarried) foreach(var item in objectiveObjects) if(item != null && item.activeSelf) { ObjectivePosition = item.transform.position; break; }
-            ObjectiveStatus = (cargoCarried ? "携带物资 · 送回蓝色仓库 " : "寻找物资 · 每次转运一箱 ") + objectiveCount + "/" + objectiveGoal;
+            ObjectiveStatus = (cargoCarried ? "送回蓝色仓库 " : "走近蓝箱搬运物资 ") + objectiveCount + "/" + objectiveGoal;
         }
         else if (missionType == BeachMissionType.Sprint)
-        { if(objectiveCount < objectiveObjects.Count) ObjectivePosition = objectiveObjects[objectiveCount].transform.position; ObjectiveStatus = "依次穿过蓝色路标 " + objectiveCount + "/" + objectiveGoal; }
+        { if(objectiveCount < objectiveObjects.Count) ObjectivePosition = objectiveObjects[objectiveCount].transform.position; ObjectiveStatus = "前往蓝圈撤离点 " + objectiveCount + "/" + objectiveGoal; }
         else if (missionType == BeachMissionType.Defend)
-        { ObjectivePosition = depotPosition; ObjectiveStatus = "保护中继 · 耐久 " + Mathf.CeilToInt(defenseHealth.CurrentHealth) + " · 剩余 " + Mathf.CeilToInt(Mathf.Max(0,objectiveGoal-objectiveClock)) + " 秒"; }
-        if (stage.Deadline > 0f) ObjectiveStatus += " · " + Mathf.CeilToInt(Mathf.Max(0f,stage.Deadline-objectiveClock)) + "s";
-        if (stage.Has(BeachStageRule.HotGround)) ObjectiveStatus += " · 保持移动";
-        if (HazardTelegraphing) ObjectiveStatus += " · 离开红色落点";
+        { ObjectivePosition = depotPosition; ObjectiveStatus = "保护中继 " + Mathf.CeilToInt(Mathf.Max(0,objectiveGoal-objectiveClock)) + " 秒 · 耐久 " + Mathf.CeilToInt(defenseHealth.CurrentHealth); }
+        if (stage.Deadline > 0f) ObjectiveStatus += " · 限时 " + Mathf.CeilToInt(Mathf.Max(0f,stage.Deadline-objectiveClock)) + "s";
         if (beacon != null) beacon.Show(ObjectivePosition, missionType == BeachMissionType.Secure ? "当前信标 " + (objectiveCount + 1) + "/" + objectiveGoal + "\n清敌后守圈 " + stage.Seconds + " 秒"
             : missionType == BeachMissionType.Recover ? "任务补给箱\n走近自动回收" : missionType == BeachMissionType.Demolish ? "干扰发生器\n射击摧毁"
             : missionType == BeachMissionType.Deliver ? cargoCarried ? "转运仓库\n将物资送到这里" : "任务货箱\n走近搬运一箱"
@@ -517,6 +523,7 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     private void Cleanup()
     {
+        barrage.Cancel(); System.Array.Clear(barrageMarkers, 0, barrageMarkers.Length);
         foreach(var enemy in defenders) if(enemy != null && enemy.State != EnemyAI.AIState.Dead) enemy.ConfigureTarget(player,refuge);
         defenders.Clear(); defenseHealth = null; depot = heatMarker = null;
         if(atmosphereApplied)
@@ -530,7 +537,7 @@ public sealed class BeachChapterMission : MonoBehaviour
             if (Application.isPlaying) Destroy(missionRoot);
             else DestroyImmediate(missionRoot);
         }
-        missionRoot = hazardMarker = null; Escort = null; beacon = null;
+        missionRoot = null; Escort = null; beacon = null;
         objectiveObjects.Clear(); props.Clear();
         active = false;
     }

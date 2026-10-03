@@ -49,7 +49,7 @@ public static class BeachPhoneUIValidation
             var model = new BeachRunModel(); model.Begin(11); source.Show(model, new BeachProgress(150), new BeachUpgrade[3]);
             var avatar = new GameObject("Pointer avatar");
             source.UpdateEncounter(model, "占领信标 1/3 · 靠近光圈完成占领", Vector3.forward * 48, true, 3, 0, false, null, avatar.transform, Quaternion.identity);
-            check(!hud.Find("ObjectiveGuide").gameObject.activeSelf && !hud.Find("ObjectiveGuide").GetComponent<BeachObjectiveGuide>().enabled, "Floating mission pointer stays disabled even when a target is tracked");
+            check(hud.Find("ObjectiveGuide").gameObject.activeSelf && hud.Find("ObjectiveGuide").GetComponent<BeachObjectiveGuide>().enabled, "Existing objective navigation is enabled when a mission target is tracked");
             check(hud.Find("Encounter").GetComponent<TextMeshProUGUI>().text.Contains("48m"), "Compact mission text retains direction and distance");
             check(!hud.Find("Encounter").GetComponent<TextMeshProUGUI>().text.Contains("\n"), "Mission instruction uses one concise line");
             check(!hud.Find("Run").gameObject.activeSelf && !hud.Find("Run").GetComponent<BeachTouchControl>().enabled, "Legacy run button hidden and inert");
@@ -366,7 +366,9 @@ public static class BeachPhoneUIValidation
             foreach (var canvas in sourceCanvases) canvas.enabled = false;
             var sourceScene = SceneManager.GetSceneByPath(hub ? BeachHubSetup.HubPath : "Assets/Scenes/SampleScene.unity");
             var source = hub ? Single<BeachMainMenu>(sourceScene).gameObject : Single<BeachRunUI>(sourceScene).gameObject;
-            scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive); SceneManager.SetActiveScene(scene);
+            try { scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive); }
+            catch { for (int i = 0; i < sourceCanvases.Length; i++) sourceCanvases[i].enabled = canvasEnabled[i]; throw; }
+            SceneManager.SetActiveScene(scene);
             Root = UnityEngine.Object.Instantiate(source); Root.name = "Phone UI disposable fixture";
             Canvas = Root.GetComponent<Canvas>(); Canvas.enabled = true;
             Camera = new GameObject("Phone preview camera").AddComponent<Camera>();

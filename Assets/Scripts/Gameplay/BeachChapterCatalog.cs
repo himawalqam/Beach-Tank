@@ -6,7 +6,7 @@ public sealed class BeachChapterDefinition
 {
     public readonly int Id;
     public readonly string Title;
-    public string Briefing => StageTitle(1) + " → " + StageTitle(2) + " → " + StageTitle(3);
+    public string Briefing => ObjectiveTitle(1) + " → " + ObjectiveTitle(2) + " → " + ObjectiveTitle(3);
     public readonly BeachMissionType Mission;
     public readonly string Setpiece;
     public readonly string ObjectiveProp;
@@ -39,6 +39,22 @@ public sealed class BeachChapterDefinition
     }
     public BeachMissionType MissionForWave(int wave) => BeachStageCatalog.Get(Id, wave).Mission;
     public string StageTitle(int wave) => BeachStageCatalog.Get(Id, wave).Title;
+    public string ObjectiveTitle(int wave)
+    {
+        if (wave == BeachRunModel.WaveCount && BossTier > 0) return "Boss 战";
+        switch (MissionForWave(wave))
+        {
+            case BeachMissionType.Eliminate: return "海滩清理";
+            case BeachMissionType.Secure: return "夺取信标";
+            case BeachMissionType.Recover: return "回收补给";
+            case BeachMissionType.Demolish: return "拆除敌方设施";
+            case BeachMissionType.Escort: return "护送补给船";
+            case BeachMissionType.Survive: return "守住区域";
+            case BeachMissionType.Deliver: return "物资转运";
+            case BeachMissionType.Defend: return "补给点防守";
+            default: return "前往撤离点";
+        }
+    }
 }
 
 /// <summary>One authored campaign table drives menu text, mission rules, encounter pressure and set pieces.</summary>

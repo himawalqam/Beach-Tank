@@ -10,6 +10,9 @@ public class PlayerAnimation : MonoBehaviour
 
     private Animator animator;
     private bool hasDirectionalWalk;
+    private PlayerCombat combat;
+    private Health health;
+    private const string WeaponPose = "Idle_Shoot_Ar";
     private static readonly int MoveX = Animator.StringToHash("MoveX");
     private static readonly int MoveZ = Animator.StringToHash("MoveZ");
     private string[] currentAnimations = new string[2] { "", "" };
@@ -20,7 +23,10 @@ public class PlayerAnimation : MonoBehaviour
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        combat = GetComponent<PlayerCombat>();
+        health = GetComponent<Health>();
         hasDirectionalWalk = animator.HasState(0, Animator.StringToHash("DirectionalWalk"));
+        RestoreWeaponPose();
     }
 
     public void PlayLocomotion(Vector2 direction)
@@ -38,6 +44,7 @@ public class PlayerAnimation : MonoBehaviour
 
     private void Update()
     {
+        if (health != null && health.IsDead) targetLayerWeights[1] = 0f;
         // 核心魔法：每帧平滑过渡 Layer 1 的权重
         float currentWeight = animator.GetLayerWeight(1);
         if (!Mathf.Approximately(currentWeight, targetLayerWeights[1]))
@@ -75,9 +82,16 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (layer > 0)
         {
-            targetLayerWeights[layer] = 0f; // 目标权重归零，Update 里会平滑淡出
-            currentAnimations[layer] = "";  // 清除状态记录，允许下次重新触发
+            if (layer == 1 && combat != null && combat.HasEquippedWeapon && (health == null || !health.IsDead))
+                RestoreWeaponPose();
+            else { targetLayerWeights[layer] = 0f; currentAnimations[layer] = ""; }
         }
+    }
+
+    private void RestoreWeaponPose()
+    {
+        if (animator != null && animator.layerCount > 1 && combat != null && combat.HasEquippedWeapon
+            && animator.HasState(1, Animator.StringToHash(WeaponPose))) Play(WeaponPose, 1);
     }
 
     public bool IsAnimationFinished(int layer = 0)
@@ -96,5 +110,6 @@ public class PlayerAnimation : MonoBehaviour
         animator.SetLayerWeight(0, 1f);
         animator.SetLayerWeight(1, 0f);
         PlayForce("Idle_Guard_AR", 0, 0f);
+        RestoreWeaponPose();
     }
 }

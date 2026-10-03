@@ -32,6 +32,21 @@ public class EnemyAI : MonoBehaviour
     [SerializeField, Min(0f)] private float attackWindup = 0.45f;
     [SerializeField] private ShotFeedback shotFeedback;
     [SerializeField] private float hitStunDuration = 0.5f;
+    [SerializeField, Min(.1f)] private float hitReactionCooldown = .9f;
+    [Header("渐进火力：fireRate 表示两轮攻击之间的秒数")]
+    [SerializeField] private Vector3 roleIntervalMultipliers = new Vector3(1f, .82f, 1.12f);
+    [SerializeField, Min(1f)] private float openingIntervalMultiplier = 1.6f;
+    [SerializeField, Min(1f)] private float openingWindupMultiplier = 1.35f;
+    [SerializeField, Min(2)] private int fullPressureChapter = 10;
+    [SerializeField, Range(1, 3)] private int burstCount = 1;
+    [SerializeField, Min(2)] private int burstFromChapter = 4;
+    [SerializeField, Range(.1f, .4f)] private float burstInterval = .22f;
+    [Header("Boss 连射配置")]
+    [SerializeField] private Vector3 bossIntervals = new Vector3(1.8f, 1.55f, 1.35f);
+    [SerializeField] private Vector3Int bossBurstCounts = new Vector3Int(3, 3, 4);
+    [SerializeField] private Vector3 bossDamage = new Vector3(14f, 16f, 18f);
+    [SerializeField, Range(.5f, 1f)] private float enrageIntervalMultiplier = .82f;
+    [SerializeField, Range(1f, 1.5f)] private float enrageDamageMultiplier = 1.2f;
     [Header("低空悬浮：每个实例有独立高度 / 速度 / 相位")]
     [SerializeField, Min(0.2f)] private float flightHeight = 1.4f;
     [SerializeField, Min(0f)] private float heightVariation = 0.4f;
@@ -74,6 +89,17 @@ public class EnemyAI : MonoBehaviour
     private float waterHeightOffset;
     private bool visible, hasHome;
     private bool encounterActive = true;
+    private int encounterChapter = 1, configuredBossTier;
+    private bool bossEnraged;
+    private float nextHitReaction;
+    private float PressureProgress => Mathf.Clamp01((encounterChapter - 1f) / Mathf.Max(1f, fullPressureChapter - 1f));
+    public float EffectiveFireInterval => configuredBossTier > 0
+        ? bossIntervals[configuredBossTier - 1] * (bossEnraged ? enrageIntervalMultiplier : 1f)
+        : fireRate * cadence * Mathf.Lerp(openingIntervalMultiplier, 1f, PressureProgress);
+    public float EffectiveWindup => attackWindup * Mathf.Lerp(openingWindupMultiplier, 1f, PressureProgress);
+    public int EffectiveBurstCount => configuredBossTier > 0 ? Mathf.Clamp(bossBurstCounts[configuredBossTier - 1], 1, 4)
+        : encounterChapter >= burstFromChapter ? burstCount : 1;
+    public void ConfigureChapterPressure(int chapter) => encounterChapter = Mathf.Clamp(chapter, 1, BeachChapterCatalog.ChapterCount);
     private int idleHash, moveHash, attackHash, hitHash, deathHash, playedHash;
     private bool CanNavigate => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
     private bool TargetConcealedByWater => refuge != null && playerTarget == refuge.transform && refuge.IsInWater
@@ -113,8 +139,8 @@ public class EnemyAI : MonoBehaviour
         bobPhase = Random.Range(0f, Mathf.PI * 2f);
         preferredRange = Mathf.Clamp(maintainDistance
             + (role == EnemyTactics.Role.Sentinel ? 1.3f : 0f), 3f, attackRange - 1f);
-        cadence = 1f + (identity % 3)*.12f;
-        attackWindup = Mathf.Max(.85f, attackWindup);
+        cadence = Mathf.Max(.5f, roleIntervalMultipliers[(int)role]) * (1f + (identity % 5) * .025f);
+        encounterChapter = 1; configuredBossTier = 0; bossEnraged = false; nextHitReaction = 0f;
         agent.baseOffset = personalHeight;
         agent.avoidancePriority = 25 + identity * 7 % 50;
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
@@ -136,9 +162,8 @@ public class EnemyAI : MonoBehaviour
     }
     public void ConfigureBossCombat(int tier, bool enraged)
     {
-        shotDamage = (tier == 1 ? 14f : tier == 2 ? 16f : 18f) * (enraged ? 1.2f : 1f);
-        fireRate = (tier == 1 ? 2.8f : tier == 2 ? 2.4f : 2.2f) * (enraged ? .8f : 1f);
-        attackWindup = enraged ? .65f : .85f;
+        configuredBossTier = Mathf.Clamp(tier, 1, 3); bossEnraged = enraged;
+        shotDamage = bossDamage[configuredBossTier - 1] * (enraged ? enrageDamageMultiplier : 1f);
         if (agent != null) agent.speed = baseSpeed * (enraged ? 1.18f : 1f);
     }
     public void ConfigureTarget(Transform target, PlayerWaterRefuge playerRefuge)
@@ -195,11 +220,11 @@ public class EnemyAI : MonoBehaviour
         else if (visible && currentState == AIState.Engage && CanNavigate && !agent.pathPending)
         {
             Vector3 aim = playerCollider != null ? playerCollider.bounds.center : playerTarget.position + Vector3.up;
-            if (attackSchedule.TryBegin(Time.time, fireRate * cadence, attackWindup, aim))
+            if (attackSchedule.TryBegin(Time.time, EffectiveFireInterval, EffectiveWindup, aim, EffectiveBurstCount, burstInterval))
             {
                 Stop();
                 Play(attackHash);
-                if (shotFeedback != null) shotFeedback.BeginCharge(firePoint, aim, attackWindup);
+                if (shotFeedback != null) shotFeedback.BeginCharge(firePoint, aim, EffectiveWindup);
             }
         }
     }
@@ -367,10 +392,13 @@ public class EnemyAI : MonoBehaviour
     {
         if (soundscape != null) soundscape.Play(BeachAudioCue.Hit, transform.position);
         if (health.IsDead || currentState == AIState.Dead) return;
+        // A held automatic weapon must not indefinitely reset every enemy's windup.
+        if (Time.time < nextHitReaction) return;
+        nextHitReaction = Time.time + hitReactionCooldown;
         currentState = AIState.Hit;
         stunUntil = Time.time + hitStunDuration;
         CancelPendingShot();
-        attackSchedule.DelayUntil(stunUntil + fireRate * 0.5f);
+        attackSchedule.DelayUntil(stunUntil + .15f);
         Stop();
         Play(hitHash);
     }

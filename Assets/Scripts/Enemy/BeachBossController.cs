@@ -3,12 +3,28 @@ using UnityEngine;
 /// <summary>Boss-only durability, half-health escalation and dodgeable ground attacks.</summary>
 public sealed class BeachBossController : MonoBehaviour
 {
+    [Header("技能节奏")]
+    [SerializeField, Min(1f)] private float firstSkillDelay = 7f;
+    [SerializeField, Min(1f)] private float skillCooldown = 6.5f;
+    [SerializeField, Min(1f)] private float enragedSkillCooldown = 4.8f;
+    [SerializeField, Min(.65f)] private float pulseWarning = 1.35f;
+    [SerializeField, Min(1f)] private float pulseRadius = 3.5f;
+    [SerializeField, Min(0f)] private float pulseDamage = 16f;
+    [Header("幼龙空袭：固定区域内连续落下")]
+    [SerializeField, Range(6, 12)] private int airStrikes = 8;
+    [SerializeField, Range(.1f, .3f)] private float airInterval = .18f;
+    [SerializeField, Min(.65f)] private float airWarning = 1.05f;
+    [SerializeField, Min(1f)] private float airSpread = 6f;
+    [SerializeField, Min(.5f)] private float airHitRadius = 1.5f;
+    [SerializeField, Min(0f)] private float airDamage = 12f;
+    private readonly BeachBarrageSchedule airBarrage = new BeachBarrageSchedule();
+    private readonly LineRenderer[] airRings = new LineRenderer[BeachBarrageSchedule.Capacity];
     public Health Health { get; private set; }
     public int Tier { get; private set; }
     public bool Telegraphing { get; private set; }
     public bool Enraged { get; private set; }
     public string Title => Tier == 1 ? "巨蟹守卫" : Tier == 2 ? "潮汐海怪" : "烈焰幼龙";
-    public string Mechanic => (Enraged ? "狂怒 · " : "") + (Tier == 1 ? "近身震地 · 退出红圈再反击" : Tier == 2 ? "半血召唤护卫 · 清理小怪再集火" : "预警冲击 · 离开红圈或跳跃躲避");
+    public string Mechanic => (Enraged ? "狂怒 · " : "") + (Tier == 1 ? "近身震地 · 退出红圈再反击" : Tier == 2 ? "半血召唤护卫 · 清理小怪再集火" : "连续空袭 · 离开红圈区域再反击");
     public bool GuardsCalled { get; private set; }
     private EnemyDirector director;
     private BeachAudio soundscape;
@@ -22,7 +38,7 @@ public sealed class BeachBossController : MonoBehaviour
     private bool active = true;
     private EnemyAI combat;
     private readonly HitscanWeapon vision = new HitscanWeapon();
-    private float Radius => Tier == 1 ? 3.5f : 4.5f;
+    private float Radius => pulseRadius;
     public static int MaxHealthFor(int tier, int chapter) => Mathf.RoundToInt((tier == 1 ? 520 : tier == 2 ? 760 : 1040) * (1f + Mathf.Clamp(chapter - 1, 0, 24) * .0125f));
     public void Configure(int tier, Transform target, PlayerWaterRefuge playerRefuge, EnemyDirector owner = null, int chapter = 1)
     {
@@ -33,7 +49,7 @@ public sealed class BeachBossController : MonoBehaviour
         Health = GetComponent<Health>(); Health.SetEncounterMaxHealth(MaxHealthFor(Tier, chapter));
         Enraged = false; combat = GetComponent<EnemyAI>(); if (combat != null) combat.ConfigureBossCombat(Tier, false);
         // Reuse the authored enemy rig without altering its prefab or agent/collider scale.
-        nextPulse = Time.time + 7f;
+        nextPulse = Time.time + firstSkillDelay;
         if (Tier == 2) return;
         if (ring != null) return;
         var go = new GameObject("BossPulseWarning"); go.transform.SetParent(transform, false);
@@ -55,12 +71,13 @@ public sealed class BeachBossController : MonoBehaviour
         if (Tier == 2) return;
         // Land Bosses retain the existing water concealment rule; no unavoidable attacks into the sea.
         if (refuge != null && refuge.IsInWater) { CancelPulse(); return; }
+        if (Tier == 3) { TickAirBarrage(now, deltaTime); return; }
         if (!Telegraphing && now >= nextPulse)
         {
             if ((player.position - transform.position).sqrMagnitude > 25f * 25f) { nextPulse = now + 1f; return; }
             if (Tier == 1 && (player.position - transform.position).sqrMagnitude > 8f * 8f) { nextPulse = now + 1f; return; }
             lockedCenter = (Tier == 1 ? transform.position : player.position) + Vector3.up * 0.12f;
-            Telegraphing = true; releaseAt = now + (Tier == 1 ? 1.35f : 1.6f);
+            Telegraphing = true; releaseAt = now + pulseWarning;
             for (int i = 0; i < ring.positionCount; i++)
             { float a = i * Mathf.PI * 2 / ring.positionCount; ring.SetPosition(i, lockedCenter + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * Radius); }
             ring.enabled = true;
@@ -73,15 +90,54 @@ public sealed class BeachBossController : MonoBehaviour
         Vector3 delta = player.position + Vector3.up - from;
         RaycastHit hit;
         if (PulseHits(player.position, lockedCenter, Radius) && vision.TryGetHit(new Ray(from, delta.normalized), delta.magnitude + 0.1f,
-            Physics.DefaultRaycastLayers, transform, out hit) && hit.collider.transform.IsChildOf(player)) playerHealth.TakeDamage((Tier == 1 ? 16f : 18f) * (Enraged ? 1.2f : 1f));
+            Physics.DefaultRaycastLayers, transform, out hit) && hit.collider.transform.IsChildOf(player)) playerHealth.TakeDamage(pulseDamage * (Enraged ? 1.2f : 1f));
         BeachVfx.Play(BeachVfx.Cue.Blast, lockedCenter, Vector3.up);
-        CancelPulse(); nextPulse = now + (Enraged ? 4.8f : 6.5f);
+        CancelPulse(); nextPulse = now + (Enraged ? enragedSkillCooldown : skillCooldown);
+    }
+    private void TickAirBarrage(float now, float deltaTime)
+    {
+        if (!airBarrage.Active)
+        {
+            if (now < nextPulse || (player.position - transform.position).sqrMagnitude > 25f * 25f) return;
+            lockedCenter = player.position; // Read the player once for the whole skill.
+            UnityEngine.AI.NavMeshHit ground;
+            if (UnityEngine.AI.NavMesh.SamplePosition(lockedCenter, out ground, 6f, UnityEngine.AI.NavMesh.AllAreas)) lockedCenter = ground.position;
+            airBarrage.Begin(lockedCenter, airStrikes, airInterval, airWarning, airSpread, transform.eulerAngles.y * Mathf.Deg2Rad);
+            Telegraphing = true;
+        }
+        airBarrage.Advance(deltaTime);
+        int index; Vector3 point;
+        while (airBarrage.TryIssue(out index, out point))
+        {
+            var warning = airRings[index];
+            if (warning == null)
+            {
+                warning = index == 0 ? ring : Instantiate(ring, transform);
+                warning.name = "Boss locked air warning " + index; airRings[index] = warning;
+            }
+            for (int i = 0; i < warning.positionCount; i++)
+            { float a = i * Mathf.PI * 2f / warning.positionCount; warning.SetPosition(i, point + Vector3.up * .12f + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * airHitRadius); }
+            warning.enabled = true;
+        }
+        while (airBarrage.TryRelease(out index, out point))
+        {
+            if (airRings[index] != null) airRings[index].enabled = false;
+            if (PulseHits(player.position, point, airHitRadius)) playerHealth.TakeDamage(airDamage);
+            BeachVfx.Play(BeachVfx.Cue.Blast, point, Vector3.up);
+            if (soundscape != null && index == 0) soundscape.Play(BeachAudioCue.Nova, point);
+        }
+        if (!airBarrage.Active)
+        { Telegraphing = false; nextPulse = now + (Enraged ? enragedSkillCooldown : skillCooldown); }
     }
     public static bool PulseHits(Vector3 feet, Vector3 center, float radius)
     { Vector3 delta = feet - center; return Mathf.Abs(delta.y) < 1f && new Vector2(delta.x, delta.z).sqrMagnitude <= radius * radius; }
     public static bool ShouldCallGuards(int tier, bool called, float healthFraction) => tier == 2 && !called && healthFraction > 0f && healthFraction <= 0.5f;
     public void SetEncounterActive(bool value) { active = value; if (!value) CancelPulse(); }
-    private void CancelPulse() { Telegraphing = false; if (ring != null) ring.enabled = false; }
+    private void CancelPulse()
+    {
+        Telegraphing = false; airBarrage.Cancel(); if (ring != null) ring.enabled = false;
+        foreach (var warning in airRings) if (warning != null) warning.enabled = false;
+    }
     private void OnDisable() => CancelPulse();
     private void OnDestroy() { if (ringMaterial != null) { if (Application.isPlaying) Destroy(ringMaterial); else DestroyImmediate(ringMaterial); } }
 }
