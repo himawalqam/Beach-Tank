@@ -180,10 +180,11 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void RequestAd(string reward, System.Action complete)
     {
+        BeachAdErrorText.Restore(adDetail);
         busy = true; BeachUITransition.Set(adPanel, true);
-        adDetail.text = ads.NeedsConsent ? ads.ConsentNotice : reward + "\n自愿观看 · 随时可取消" + (BeachRuntimeCapabilities.DesktopTesting ? "\n编辑器广告测试" : "");
+        adDetail.text = ads.NeedsConsent ? ads.ConsentNotice : reward + "\n自愿观看 · 随时可取消";
         simulateAd.GetComponentInChildren<TextMeshProUGUI>().text = ads.NeedsConsent ? "同意并观看" : "模拟完整观看";
-        simulateAd.gameObject.SetActive(BeachRuntimeCapabilities.DesktopTesting || ads.NeedsConsent); Render();
+        simulateAd.gameObject.SetActive(!Application.isEditor && (BeachRuntimeCapabilities.DesktopTesting || ads.NeedsConsent)); Render();
         ads.Request(watched =>
         {
             busy = false; BeachUITransition.Set(adPanel, false);
@@ -191,12 +192,12 @@ public sealed class BeachMainMenu : MonoBehaviour
             else
             {
                 notice = string.IsNullOrEmpty(ads.LastError) ? "广告未完成，可稍后重试" : ads.LastError.Split('\n')[0];
-                if (BeachRuntimeCapabilities.DeveloperVersion && !string.IsNullOrEmpty(ads.LastError))
+                if (!string.IsNullOrEmpty(ads.LastError))
                 {
-                    // 开发者包保留失败详情，方便真机截图；沿用现有面板和返回按钮。
+                    // 手机保留完整失败详情，手动返回后才关闭；长消息可在原文字区域滚动。
                     busy = true; BeachUITransition.Set(adPanel, true);
                     simulateAd.gameObject.SetActive(false);
-                    adDetail.text = ads.LastError;
+                    BeachAdErrorText.Show(adDetail, ads.LastError);
                 }
             }
             Render();
@@ -205,6 +206,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     public void SupportAuthor()
     {
         if (busy) return;
+        BeachAdErrorText.Restore(adDetail);
         skipAd.GetComponentInChildren<TextMeshProUGUI>().text = "返回营地";
         var heading = adPanel.transform.Find("Card/Title")?.GetComponent<TextMeshProUGUI>();
         if (heading != null) heading.text = "支持作者";

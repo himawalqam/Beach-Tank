@@ -95,7 +95,8 @@ public sealed class BeachSaveRepository
             }
             else
             {
-                if (s.weaponMask < 1 || s.weaponMask > 7 || (s.weaponMask & 1) == 0 || s.selectedWeapon < 0 || s.selectedWeapon > 2
+                int weaponCount = s.version < 5 ? 3 : BeachWeaponCatalog.Count;
+                if (s.weaponMask < 1 || s.weaponMask > (1 << weaponCount) - 1 || (s.weaponMask & 1) == 0 || s.selectedWeapon < 0 || s.selectedWeapon >= weaponCount
                     || (s.weaponMask & (1 << s.selectedWeapon)) == 0 || s.characterMask < 1 || s.characterMask > (s.version == 3 ? 15 : s.version == 4 ? 63 : (1 << BeachProgress.CharacterCount) - 1) || (s.characterMask & 1) == 0
                     || s.checksum != ShopChecksum(s)) return false;
                 progress = new BeachProgress(s.coins, s.weaponLevel, s.weaponMask, s.selectedWeapon, s.characterMask);

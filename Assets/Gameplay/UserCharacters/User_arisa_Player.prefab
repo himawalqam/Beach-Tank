@@ -1663,6 +1663,7 @@ GameObject:
   - component: {fileID: 201943481074029543}
   - component: {fileID: 1461694117927881147}
   - component: {fileID: 6107597678840143610}
+  - component: {fileID: 3343344985852837668}
   m_Layer: 7
   m_Name: User_arisa_Player
   m_TagString: Player
@@ -1749,6 +1750,7 @@ MonoBehaviour:
   defaultTransitionDuration: 0.2
   quickTransitionDuration: 0.1
   layerFadeSpeed: 5
+  airborneUpperBodyWeight: 0.5
   profile: {fileID: 11400000, guid: 705f4d967a9bb6246ad4d4021ac5f030, type: 2}
 --- !u!114 &6927978561653587592
 MonoBehaviour:
@@ -1945,9 +1947,34 @@ MonoBehaviour:
   rightHandRotationOffset: {x: 349.36038, y: 33.060024, z: 85.44673}
   gripBlendTime: 0.18
   aimBlendTime: 0.16
-  maxAimCorrection: 55
+  maxAimCorrection: 75
+  shootingRightHandWeight: 0.1
+  airborneRightHandWeight: 0.5
+  recoilReleaseTime: 0.06
+  maxWeaponAnimationAngle: 10
   rightGoalOffset: {x: -0.004529737, y: 0.7307607, z: 0.6809287, w: 0.048008017}
   leftGoalOffset: {x: 0.0045355354, y: 0.7307726, z: 0.6809151, w: -0.048017405}
+--- !u!114 &3343344985852837668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4328566049903781867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1d499fd7a49701428cb56918f7b0a20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponRoot: {fileID: 4588616600538222451}
+  firePoint: {fileID: 8754747122668898517}
+  leftHandGrip: {fileID: 2162283649906459703}
+  originalRenderer: {fileID: 7703849465527499132}
+  models:
+  - {fileID: 0}
+  - {fileID: 8232876086462650362, guid: 1edfbb9c96ee0dd4fbd13b0b96c5f052, type: 3}
+  - {fileID: 627139736020473661, guid: f4be28fe907d67749873b068b755fa06, type: 3}
+  - {fileID: 1884499703605658534, guid: c42e969095248684aa3e454f1754ff6e, type: 3}
 --- !u!1 &4357862485940253361
 GameObject:
   m_ObjectHideFlags: 0

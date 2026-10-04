@@ -53,8 +53,9 @@ public sealed class BeachShopUI : MonoBehaviour
         card.sizeDelta = new Vector2(Mathf.Min(1240, available.x * .92f), Mathf.Min(800, available.y * .92f));
         Region(card.Find("Title"), .05f, .83f, .95f, .96f);
         Region(wallet.transform, .05f, .75f, .95f, .81f);
+        float slot = .93f / Mathf.Max(1, weapons.Length);
         for (int i = 0; i < weapons.Length; i++)
-            Region(weapons[i].transform, .04f + i * .31f, .565f, .34f + i * .31f, .735f);
+            Region(weapons[i].transform, .04f + i * slot, .565f, .04f + (i + 1) * slot - .01f, .735f);
         if (characterScroll != null) Region(characterScroll.transform, .04f, .26f, .96f, .53f);
         for (int i = 0; i < characters.Length; i++)
         {

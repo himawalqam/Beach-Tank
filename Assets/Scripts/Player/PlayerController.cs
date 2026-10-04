@@ -57,6 +57,7 @@ public class PlayerController : MonoBehaviour
     }
 
     public bool IsAiming => isAiming;
+    public bool IsAirborne => movementState != MovementState.Grounded;
     public void BindInput(PlayerInputRouter source) => inputSource = source;
     private BeachAudio soundscape;
     private float nextStep;

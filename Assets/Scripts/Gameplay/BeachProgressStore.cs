@@ -17,8 +17,8 @@ public sealed class BeachProgress
     {
         Coins = Mathf.Max(0, coins);
         WeaponLevel = Mathf.Clamp(level, 0, MaxWeaponLevel);
-        WeaponMask = (weapons & 7) | 1;
-        SelectedWeapon = Mathf.Clamp(selected, 0, 2);
+        WeaponMask = (weapons & ((1 << BeachWeaponCatalog.Count) - 1)) | 1;
+        SelectedWeapon = Mathf.Clamp(selected, 0, BeachWeaponCatalog.Count - 1);
         if (!OwnsWeapon(SelectedWeapon)) SelectedWeapon = 0;
         CharacterMask = (characters & ((1 << CharacterCount) - 1)) | 1;
     }
@@ -41,12 +41,12 @@ public sealed class BeachProgress
         if (amount <= 0 || Coins < amount) return false;
         Coins -= amount; return true;
     }
-    public bool OwnsWeapon(int index) => index >= 0 && index < 3 && (WeaponMask & (1 << index)) != 0;
+    public bool OwnsWeapon(int index) => index >= 0 && index < BeachWeaponCatalog.Count && (WeaponMask & (1 << index)) != 0;
     public bool OwnsCharacter(int index) => index >= 0 && index < CharacterCount && (CharacterMask & (1 << index)) != 0;
     public bool SelectWeapon(int index) { if (!OwnsWeapon(index)) return false; SelectedWeapon = index; return true; }
     public bool BuyWeapon(int index)
     {
-        if (index < 1 || index > 2 || OwnsWeapon(index)) return false;
+        if (index < 1 || index >= BeachWeaponCatalog.Count || OwnsWeapon(index)) return false;
         int cost = BeachWeaponCatalog.Cost(index);
         if (Coins < cost) return false;
         Coins -= cost; WeaponMask |= 1 << index; SelectedWeapon = index; return true;

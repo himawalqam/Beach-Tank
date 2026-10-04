@@ -84,7 +84,9 @@ public class PlayerCombat : MonoBehaviour
     { characterReload = Mathf.Clamp(reload, 0.6f, 1.2f); characterRecoil = Mathf.Clamp(recoil, 0.5f, 1.2f); }
     public void ConfigureAdventure(int weapon, int level)
     {
-        equippedWeapon = Mathf.Clamp(weapon, 0, 2);
+        equippedWeapon = Mathf.Clamp(weapon, 0, BeachWeaponCatalog.Count - 1);
+        var visuals = GetComponent<BeachWeaponVisuals>();
+        if (visuals != null) visuals.Select(equippedWeapon);
         experienceDamage = 1f + Mathf.Clamp(level - 1, 0, 14) * 0.025f;
         shotDamage = runDamage * experienceDamage;
     }
@@ -386,7 +388,7 @@ public class PlayerCombat : MonoBehaviour
 
             if (!ammo.SpendRound()) break;
             ShotsFired++;
-            if (soundscape != null) soundscape.Play((BeachAudioCue)((int)BeachAudioCue.Shot0 + equippedWeapon));
+            if (soundscape != null) soundscape.Play((BeachAudioCue)((int)BeachAudioCue.Shot0 + BeachWeaponCatalog.SoundIndex(equippedWeapon)));
             bool isAiming = playerController != null && playerController.IsAiming;
             float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier;
             if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);

@@ -142,7 +142,8 @@ namespace Dirichlet.Ad.Editor
             
             // The core AAR is Support/AndroidX-neutral. OkHttp is its only
             // external runtime dependency when consumed as a local AAR.
-            depsBlock.AppendLine("    implementation 'com.squareup.okhttp3:okhttp:3.12.1'");
+            // 与已验证的 Android Demo 使用同一传输依赖；TapADN AAR 版本保持 5.3.0.1。
+            depsBlock.AppendLine("    implementation 'com.squareup.okhttp3:okhttp:3.12.12'");
             
             depsBlock.AppendLine($"    {DIRICHLET_DEPS_END}");
             

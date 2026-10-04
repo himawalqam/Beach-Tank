@@ -1968,6 +1968,7 @@ GameObject:
   - component: {fileID: 7031920108209144168}
   - component: {fileID: 5631122317356304313}
   - component: {fileID: 8862882467429050540}
+  - component: {fileID: 3925844121900480788}
   m_Layer: 7
   m_Name: User_mona_Player
   m_TagString: Player
@@ -2055,6 +2056,7 @@ MonoBehaviour:
   defaultTransitionDuration: 0.2
   quickTransitionDuration: 0.1
   layerFadeSpeed: 5
+  airborneUpperBodyWeight: 0.5
   profile: {fileID: 11400000, guid: ab6262a4a83a64c4abdfc7f03179782c, type: 2}
 --- !u!114 &913446000072356063
 MonoBehaviour:
@@ -2252,9 +2254,34 @@ MonoBehaviour:
   rightHandRotationOffset: {x: 285.13446, y: 295.10474, z: 200.67714}
   gripBlendTime: 0.18
   aimBlendTime: 0.16
-  maxAimCorrection: 55
+  maxAimCorrection: 75
+  shootingRightHandWeight: 0.1
+  airborneRightHandWeight: 0.5
+  recoilReleaseTime: 0.06
+  maxWeaponAnimationAngle: 10
   rightGoalOffset: {x: -0.39957097, y: 0.48121712, z: 0.52425516, w: 0.5778669}
   leftGoalOffset: {x: -0.4335709, y: -0.5193954, z: -0.4916169, w: 0.5482316}
+--- !u!114 &3925844121900480788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5441023655554799796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1d499fd7a49701428cb56918f7b0a20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponRoot: {fileID: 8308649996044810682}
+  firePoint: {fileID: 2840980654231637310}
+  leftHandGrip: {fileID: 743949738850659349}
+  originalRenderer: {fileID: 1251462195587214660}
+  models:
+  - {fileID: 0}
+  - {fileID: 8232876086462650362, guid: 1edfbb9c96ee0dd4fbd13b0b96c5f052, type: 3}
+  - {fileID: 627139736020473661, guid: f4be28fe907d67749873b068b755fa06, type: 3}
+  - {fileID: 1884499703605658534, guid: c42e969095248684aa3e454f1754ff6e, type: 3}
 --- !u!1 &5473813231475195904
 GameObject:
   m_ObjectHideFlags: 0

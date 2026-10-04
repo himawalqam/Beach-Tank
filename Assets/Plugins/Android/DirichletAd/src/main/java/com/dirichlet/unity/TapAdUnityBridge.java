@@ -1,7 +1,6 @@
 package com.dirichlet.unity;
 
 import android.app.Activity;
-import android.app.Application;
 import android.graphics.Color;
 import android.text.TextUtils;
 import android.util.Log;
@@ -12,6 +11,7 @@ import android.view.ViewParent;
 import android.widget.FrameLayout;
 
 import com.tapsdk.tapad.AdRequest;
+import com.tapsdk.tapad.CustomUser;
 import com.tapsdk.tapad.TapAdConfig;
 import com.tapsdk.tapad.TapAdCustomController;
 import com.tapsdk.tapad.TapAdManager;
@@ -52,7 +52,7 @@ public final class TapAdUnityBridge {
     private static final int TYPE_SPLASH = 3;
 
     private static final Map<String, AdEntry> AD_CACHE = new ConcurrentHashMap<>();
-    private static final TapAdCustomController UNITY_CUSTOM_CONTROLLER = new UnityCustomController();
+    private static volatile boolean diagnosticLogging;
 
     private TapAdUnityBridge() {
     }
@@ -106,15 +106,26 @@ public final class TapAdUnityBridge {
             return false;
         }
 
-        final Application application = activity.getApplication();
+        diagnosticLogging = enableLog;
+        // Unity JNI 调用来自 Unity 线程：先构建参数，再到 Android UI 线程初始化。
+        final TapAdConfig config;
+        try {
+            config = buildConfig(appId, channel, subChannel, enableLog, mediaName, mediaKey,
+                    tapClientId, dataJson, shakeEnabled, mediaVersion, aggregationChannel);
+            logConfig(config);
+        } catch (Throwable t) {
+            Log.e(TAG, "TapAdConfig build failed", t);
+            return false;
+        }
         final CountDownLatch latch = new CountDownLatch(1);
         final AtomicBoolean success = new AtomicBoolean(false);
 
         activity.runOnUiThread(() -> {
             try {
-                TapAdConfig config = buildConfig(appId, channel, subChannel, enableLog, mediaName, mediaKey, tapClientId, dataJson, shakeEnabled, mediaVersion, aggregationChannel);
-                TapAdSdk.init(application, config);
-                success.set(true);
+                // 与成功 Demo 相同：传 Activity，且检查真实初始化状态。
+                TapAdSdk.init(activity, config);
+                success.set(TapAdSdk.isInitialized());
+                diagnosticLog("TapAdSdk.init isInitialized=" + success.get());
             } catch (Throwable t) {
                 Log.e(TAG, "initialize error", t);
             } finally {
@@ -147,7 +158,7 @@ public final class TapAdUnityBridge {
                 .withMediaId(mediaId)
                 .enableDebug(enableLog)
                 .shakeEnabled(shakeEnabled)
-                .withCustomController(UNITY_CUSTOM_CONTROLLER);
+                .withCustomController(new UnityCustomController(enableLog));
 
         if (!TextUtils.isEmpty(mediaName)) {
             builder.withMediaName(mediaName);
@@ -194,6 +205,20 @@ public final class TapAdUnityBridge {
             Log.w(TAG, "buildSubChannelPayload error", e);
             return null;
         }
+    }
+
+    private static void diagnosticLog(String message) {
+        if (diagnosticLogging) Log.i(TAG, message);
+    }
+
+    private static void logConfig(TapAdConfig config) {
+        // 输出真实原生对象，禁止输出完整 config、密钥或设备标识。
+        diagnosticLog("nativeConfig mediaId=" + config.mMediaId + "; mediaName=" + config.mMediaName
+                + "; mediaKeyLength=" + (config.mMediaKey == null ? 0 : config.mMediaKey.length())
+                + "; mediaVersion=" + config.mMediaVersion + "; gameChannel=" + config.gameChannel
+                + "; aggregationChannel=" + config.aggregationChannel + "; debug=" + config.mIsDebug
+                + "; shake=" + config.shakeEnabled + "; customUser=Demo fixture in debug builds"
+                + "; SDK=" + TapAdSdk.getVersion());
     }
 
     private static long safeParseLong(String value, long fallback) {
@@ -284,24 +309,36 @@ public final class TapAdUnityBridge {
 
                 switch (adType) {
                     case TYPE_REWARD:
+                        entry.rewardNative = adNative;
+                        diagnosticLog("handle=" + handle + " loadRewardVideoAd nativeRequest spaceId=" + request.spaceId
+                                + "; extra1=" + request.extra1 + "; userId=" + request.userId + "; query=" + request.query
+                                + "; rewardName=" + request.rewardName + "; rewardAmount=" + request.rewardAmount);
                         adNative.loadRewardVideoAd(request, new TapAdNative.RewardVideoAdListener() {
                             @Override
                             public void onRewardVideoAdLoad(TapRewardVideoAd rewardVideoAd) {
+                                if (AD_CACHE.get(handle) != entry) { rewardVideoAd.dispose(); return; }
                                 entry.rewardAd = rewardVideoAd;
-                                attachRewardListener(entry);
-                                if (listener != null) {
-                                    listener.onSuccess();
-                                }
+                                diagnosticLog("handle=" + handle + " onRewardVideoAdLoad; waiting for cache");
                             }
 
                             @Override
                             public void onRewardVideoCached(TapRewardVideoAd rewardVideoAd) {
-                                // Intentionally ignored to match Unity bridge semantics (load event already emitted).
+                                if (AD_CACHE.get(handle) != entry) { rewardVideoAd.dispose(); return; }
+                                if (!entry.rewardLoadComplete.compareAndSet(false, true)) return;
+                                entry.rewardAd = rewardVideoAd;
+                                entry.rewardCached = true;
+                                attachRewardListener(entry);
+                                diagnosticLog("handle=" + handle + " onRewardVideoCached; ready to show");
+                                // Unity 的加载成功意味着可以展示，不能在视频缓存前回调。
+                                if (listener != null) listener.onSuccess();
                             }
 
                             @Override
                             public void onError(int code, String message) {
-                                AD_CACHE.remove(handle);
+                                if (!entry.rewardLoadComplete.compareAndSet(false, true)) return;
+                                AD_CACHE.remove(handle, entry);
+                                diagnosticLog("handle=" + handle + " reward load error code=" + code);
+                                entry.destroy();
                                 if (listener != null) {
                                     listener.onError(String.valueOf(code), message);
                                 }
@@ -477,7 +514,8 @@ public final class TapAdUnityBridge {
             try {
                 switch (entry.type) {
                     case TYPE_REWARD:
-                        if (entry.rewardAd != null) {
+                        if (entry.rewardAd != null && entry.rewardCached && !activity.isFinishing() && !activity.isDestroyed()) {
+                            diagnosticLog("handle=" + handle + " showRewardVideoAd");
                             entry.rewardAd.showRewardVideoAd(activity);
                             result.set(true);
                         }
@@ -582,17 +620,19 @@ public final class TapAdUnityBridge {
         entry.rewardAd.setRewardAdInteractionListener(new TapRewardVideoAd.RewardAdInteractionListener() {
             @Override
             public void onAdShow(TapRewardVideoAd ad) {
+                diagnosticLog("handle=" + entry.handle + " onAdShow");
                 emitEvent(entry.handle, EVENT_SHOW, resolveAdType(entry.type));
             }
 
             @Override
             public void onAdClose(TapRewardVideoAd ad) {
+                diagnosticLog("handle=" + entry.handle + " onAdClose");
                 emitEvent(entry.handle, EVENT_CLOSE, resolveAdType(entry.type));
             }
 
             @Override
             public void onVideoComplete(TapRewardVideoAd ad) {
-                // no-op
+                diagnosticLog("handle=" + entry.handle + " onVideoComplete");
             }
 
             @Override
@@ -602,6 +642,7 @@ public final class TapAdUnityBridge {
 
             @Override
             public void onRewardVerify(TapRewardVideoAd ad, boolean rewardVerify, int rewardAmount, String rewardName, int code, String msg) {
+                diagnosticLog("handle=" + entry.handle + " onRewardVerify verified=" + rewardVerify + "; code=" + code);
                 JSONObject data = new JSONObject();
                 try {
                     data.put("rewardVerify", rewardVerify);
@@ -617,6 +658,7 @@ public final class TapAdUnityBridge {
 
             @Override
             public void onSkippedVideo(TapRewardVideoAd ad) {
+                diagnosticLog("handle=" + entry.handle + " onSkippedVideo");
                 emitEvent(entry.handle, EVENT_SKIP, resolveAdType(entry.type));
             }
 
@@ -627,7 +669,7 @@ public final class TapAdUnityBridge {
 
             @Override
             public void onAdValidShow(TapRewardVideoAd ad) {
-                // no-op
+                diagnosticLog("handle=" + entry.handle + " onAdValidShow");
             }
         });
     }
@@ -828,6 +870,9 @@ public final class TapAdUnityBridge {
         long spaceId;
 
         TapRewardVideoAd rewardAd;
+        TapAdNative rewardNative;
+        volatile boolean rewardCached;
+        final AtomicBoolean rewardLoadComplete = new AtomicBoolean(false);
         TapInterstitialAd interstitialAd;
         TapBannerAd bannerAd;
         TapSplashAd splashAd;
@@ -845,10 +890,15 @@ public final class TapAdUnityBridge {
             try {
                 switch (type) {
                     case TYPE_REWARD:
+                        rewardCached = false;
                         if (rewardAd != null) {
                             rewardAd.setRewardAdInteractionListener(null);
                             rewardAd.dispose();
                             rewardAd = null;
+                        }
+                        if (rewardNative != null) {
+                            rewardNative.dispose();
+                            rewardNative = null;
                         }
                         break;
                     case TYPE_INTERSTITIAL:
@@ -881,5 +931,19 @@ public final class TapAdUnityBridge {
     }
 
     private static final class UnityCustomController extends TapAdCustomController {
+        private final boolean diagnosticProfile;
+
+        UnityCustomController(boolean diagnosticProfile) {
+            this.diagnosticProfile = diagnosticProfile;
+        }
+
+        @Override
+        public CustomUser provideCustomUser() {
+            if (!diagnosticProfile) return null;
+            // 仅诊断包对照 Demo 的固定测试画像，不代表真实玩家信息，不用于正式发行。
+            return new CustomUser.Builder().withRealAge(1).withRealSex(1).withAvatarSex(1)
+                    .withAvatarLevel(-1).withNewUserStatus(1).withPayedUserStatus(1)
+                    .withBeginMissionFinished(1).withAvatarPayedToolCnt(1).build();
+        }
     }
 }

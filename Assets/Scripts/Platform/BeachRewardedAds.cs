@@ -64,7 +64,7 @@ public sealed class BeachRewardedAds : MonoBehaviour
 #endif
         }
     }
-    public bool CanSimulate => BeachRuntimeCapabilities.DesktopTesting && Pending;
+    public bool CanSimulate => !Application.isEditor && BeachRuntimeCapabilities.DesktopTesting && Pending;
 #if UNITY_WEBGL && !UNITY_EDITOR
     [DllImport("__Internal")] private static extern void BeachAdShow(string unit, string receiver, int id);
     [DllImport("__Internal")] private static extern void BeachAdCancel(int id);
@@ -74,6 +74,11 @@ public sealed class BeachRewardedAds : MonoBehaviour
         Cancel();
         LastError = "";
         int id = gate.Begin(completed);
+#if UNITY_EDITOR
+        // SDK 的编辑器 Noop 会假装成功；真实广告入口必须明确失败，不能模拟发奖。
+        FailNativeSdk(id, "编辑器真实广告不可用（本地检查）",
+            new DirichletError(BeachAdDiagnostics.EditorErrorCode, BeachAdDiagnostics.EditorErrorMessage));
+#else
         if (BeachRuntimeCapabilities.DesktopTesting) return;
 #if UNITY_ANDROID && !UNITY_EDITOR
         if (!CanShow) { FailNative(id, "广告暂未开放"); return; }
@@ -81,12 +86,11 @@ public sealed class BeachRewardedAds : MonoBehaviour
         StartNativeRequest(id);
 #else
         if (placeholderOnly) { gate.Complete(id, false); return; }
-#if UNITY_EDITOR
-        // Intentional test control. No timer, closing the panel is not completion.
-#elif UNITY_WEBGL
+#if UNITY_WEBGL
         BeachAdShow(adUnitId, gameObject.name, id);
 #else
         gate.Complete(id, false);
+#endif
 #endif
 #endif
     }
@@ -112,12 +116,15 @@ public sealed class BeachRewardedAds : MonoBehaviour
             // No initialization or network requests before the player's explicit consent.
             using (var privacy = new AndroidJavaClass("com.beach.operations.BeachAdPrivacy")) privacy.CallStatic("disablePersonalization");
             if (DirichletAdSdk.IsInitialized) { LoadNative(id); return; }
-            var config = new DirichletAdConfig.Builder().WithMediaId(Configuration.mediaId).WithMediaKey(Configuration.mediaKey)
-                .WithMediaName(Application.productName).WithMediaVersion(Application.version).WithGameChannel("TapTap")
-                .EnableDebug(false).ShakeEnabled(false).Build();
-            DirichletAdSdk.Init(config, result => LoadNative(id), error => FailNativeSdk(id, "广告初始化失败", error));
+            var config = BeachAdDiagnostics.CreateSdkConfiguration(Configuration);
+            BeachAdDiagnostics.LogStage(id, "Initialize", Configuration);
+            DirichletAdSdk.Init(config, result =>
+            {
+                BeachAdDiagnostics.LogStage(id, "InitializeSuccess nativeSDK=" + DirichletAdSdk.GetVersion(), Configuration);
+                LoadNative(id);
+            }, error => FailNativeSdk(id, "广告初始化失败", error));
         }
-        catch (Exception) { FailNative(id, "广告初始化失败，请稍后重试"); }
+        catch (Exception ex) { FailNativeSdk(id, "广告初始化异常", new DirichletError(ex.GetType().Name, ex.Message)); }
 #else
         gate.Complete(id, false);
 #endif
@@ -127,29 +134,36 @@ public sealed class BeachRewardedAds : MonoBehaviour
         if (this == null || !isActiveAndEnabled || gate.PendingId != id) return;
         try
         {
-            var request = new DirichletAdRequest.Builder().WithSpaceId(Configuration.rewardedSpaceId)
-                .WithRewardName("海岸支持或额外救援").WithRewardAmount(1).Build();
+            var request = BeachAdDiagnostics.CreateRewardRequest(Configuration);
+            BeachAdDiagnostics.LogStage(id, "LoadRewardVideoAd", Configuration);
             if (adNative == null) adNative = DirichletAdManager.CreateAdNative();
             adNative.LoadRewardVideoAd(request, ad =>
             {
                 if (this == null || !isActiveAndEnabled || gate.PendingId != id) { DestroyNative(ad); return; }
                 if (ad == null) { FailNative(id, "广告加载失败，请稍后重试"); return; }
                 BindNativeCallbacks(id, ad);
-                try
-                {
-                    // Show queues an Android UI operation; Shown can arrive after Unity resumes.
-                    presentationRequested = true;
-                    requestDeadline = Time.realtimeSinceStartup + Mathf.Max(1f, nativeShowTimeout);
-                    StatusMessage = "正在打开激励视频\n奖励以广告服务核验结果为准";
-                    if (!ad.IsLoaded || !ad.IsValid || !ad.Show()) FailNative(id, "广告无法播放，请稍后重试");
-                }
-                catch (Exception) { FailNative(id, "广告无法播放，请稍后重试"); }
+                // Android Bridge 现在仅在 onRewardVideoCached 后进入此成功回调。
+                BeachAdDiagnostics.LogStage(id, "RewardVideoCached", Configuration);
+                TryPresentNative(id, ad);
             }, error => FailNativeSdk(id, "广告加载失败", error));
         }
-        catch (Exception) { FailNative(id, "广告加载失败，请稍后重试"); }
+        catch (Exception ex) { FailNativeSdk(id, "广告加载异常", new DirichletError(ex.GetType().Name, ex.Message)); }
     }
     private bool IsCurrentNative(int id, DirichletRewardVideoAd ad)
         => this != null && isActiveAndEnabled && gate.PendingId == id && nativeAd == ad;
+    private void TryPresentNative(int id, DirichletRewardVideoAd ad)
+    {
+        // 和成功 Demo 一样，缓存完成后还要等待应用处于前台。
+        if (!IsCurrentNative(id, ad) || applicationPaused || !applicationFocused || presentationRequested || nativeClosed) return;
+        try
+        {
+            presentationRequested = true;
+            requestDeadline = Time.realtimeSinceStartup + Mathf.Max(1f, nativeShowTimeout);
+            StatusMessage = "正在打开激励视频\n奖励以广告服务核验结果为准";
+            if (!ad.IsLoaded || !ad.IsValid || !ad.Show()) FailNative(id, "广告无法播放，请稍后重试");
+        }
+        catch (Exception ex) { FailNativeSdk(id, "广告展示异常", new DirichletError(ex.GetType().Name, ex.Message)); }
+    }
     private void BindNativeCallbacks(int id, DirichletRewardVideoAd ad)
     {
         nativeAd = ad;
@@ -159,7 +173,12 @@ public sealed class BeachRewardedAds : MonoBehaviour
             if (!IsCurrentNative(id, ad)) return;
             verificationReceived = true;
             nativeVerified |= args.IsVerified;
-            if (!nativeVerified) LastError = "广告奖励未通过核验 · " + args.Code;
+            if (!nativeVerified)
+            {
+                var error = new DirichletError(args.Code.ToString(), args.Message);
+                BeachAdDiagnostics.LogFailure(id, "广告奖励未通过核验", error, Configuration);
+                LastError = SdkFailureDetails(id, "广告奖励未通过核验", error);
+            }
             if (nativeClosed) FinishNative(id, nativeVerified);
         };
         ad.Shown += () =>
@@ -198,19 +217,15 @@ public sealed class BeachRewardedAds : MonoBehaviour
     private void FailNativeSdk(int id, string stage, DirichletError error)
     {
         if (this == null || id == 0 || gate.PendingId != id) return;
-        // 保留 SDK 的原因及 session_id；只显示错误码无法诊断后台拒绝原因。
-        string detail = error == null ? "SDK 未提供详细原因" : error.Message;
-        string key = Configuration == null ? "" : Configuration.mediaKey;
-        if (!string.IsNullOrEmpty(key)) detail = detail.Replace(key, "[已隐藏密钥]");
-        detail = System.Text.RegularExpressions.Regex.Replace(detail,
-            @"(?i)(\b(?:media_?key|access_?token|authorization|oaid|imei|android_?id)\b\s*[\""']?\s*[:=]\s*[\""']?)[^\s,;\}""']+", "$1[已隐藏]");
-        // 防止服务端文本被 TMP 当作富文本执行；不打开 SDK 全局调试日志。
-        detail = detail.Replace('<', '‹').Replace('>', '›').Trim();
-        if (detail.Length > 1024) detail = detail.Substring(0, 1024) + "…";
-        string message = stage + " · " + (error == null ? "unknown" : error.Code)
-            + (string.IsNullOrEmpty(detail) ? "\nSDK 未提供详细原因" : "\n" + detail);
-        Debug.LogWarning("[Beach-Tank/TapADN] " + message);
-        FailNative(id, message);
+        BeachAdDiagnostics.LogFailure(id, stage, error, Configuration);
+        FailNative(id, SdkFailureDetails(id, stage, error));
+    }
+    private string SdkFailureDetails(int id, string stage, DirichletError error)
+    {
+        return BeachAdDiagnostics.FormatFailure(stage, error, Configuration, true)
+            + "\n\n以上为完整错误详情。SDK 若只返回 HTTP 状态码，则未提供响应正文或具体拒绝原因。"
+            + "\n\n本地诊断：" + DateTimeOffset.Now.ToString("o") + "\nlocalRequestId=" + id
+            + "（客户端关联号）\n" + BeachAdDiagnostics.ConfigurationSummary(Configuration);
     }
     private void ResetNativeState()
     {
@@ -249,6 +264,8 @@ public sealed class BeachRewardedAds : MonoBehaviour
     {
         // Let queued SDK callbacks run before a foreground timeout is considered.
         resumeGraceUntil = Time.realtimeSinceStartup + 0.75f;
+        if (Pending && nativeAd != null && !presentationRequested && !nativeClosed)
+            TryPresentNative(gate.PendingId, nativeAd);
         if (Pending && presentationRequested && !nativeShowing && !nativeClosed)
             requestDeadline = Time.realtimeSinceStartup + Mathf.Max(1f, nativeShowTimeout);
     }

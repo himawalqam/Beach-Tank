@@ -221,6 +221,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void ShowAdPlaceholder()
     {
+        BeachAdErrorText.Restore(adDetail);
         if (adDetail != null) adDetail.text = "广告暂未开放，请稍后再来\n可以继续自由游玩";
         if (simulateAdButton != null) simulateAdButton.gameObject.SetActive(false);
         BeachUITransition.Set(adPanel, true);
@@ -246,6 +247,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void ShowRewardAd(BeachRewardedAds ads = null)
     {
+        BeachAdErrorText.Restore(adDetail);
         activeRewardAds = ads;
         BeachUITransition.Set(adPanel, true);
         if (adDetail != null) adDetail.text = BeachRuntimeCapabilities.DesktopTesting
@@ -258,6 +260,13 @@ public sealed class BeachRunUI : MonoBehaviour
             simulateAdButton.gameObject.SetActive(BeachRuntimeCapabilities.DesktopTesting || consent);
             simulateAdButton.GetComponentInChildren<TextMeshProUGUI>().text = consent ? "同意并观看" : "模拟完整观看";
         }
+    }
+    public void ShowAdError(string message)
+    {
+        activeRewardAds = null;
+        BeachUITransition.Set(adPanel, true);
+        if (simulateAdButton != null) simulateAdButton.gameObject.SetActive(false);
+        BeachAdErrorText.Show(adDetail, message);
     }
     public void ShowSupply(PlayerCombat combat, Health health, PlayerWaterRefuge refuge, string message, bool ammoOnly = false, int coins = int.MaxValue)
     {

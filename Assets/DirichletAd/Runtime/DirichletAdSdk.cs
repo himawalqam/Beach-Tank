@@ -302,7 +302,9 @@ namespace Dirichlet.Ad
             MediaName = builder.mediaName;
             MediaKey = builder.mediaKey;
             MediaVersion = builder.mediaVersion;
-            GameChannel = string.IsNullOrEmpty(builder.gameChannel) ? "default" : builder.gameChannel;
+            // 保留调用方显式传入的 null；Android JNI 将其转为空串，原生 Builder 不设置渠道。
+            // 未调用 WithGameChannel 的调用方仍使用 Builder 的 "default"。
+            GameChannel = builder.gameChannel;
             SubChannel = builder.subChannel;
             AggregationChannel = builder.aggregationChannel;
             DebugEnabled = builder.enableDebug;
@@ -1738,5 +1740,4 @@ namespace Dirichlet.Ad
 
     #endregion
 }
-
 

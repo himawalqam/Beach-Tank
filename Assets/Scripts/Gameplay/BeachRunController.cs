@@ -315,6 +315,12 @@ public sealed class BeachRunController : MonoBehaviour
         ads.Request(watched =>
         {
             if (run.Phase != BeachRunPhase.Revive) return;
+            if (!watched && !string.IsNullOrEmpty(ads.LastError))
+            {
+                view.ShowAdError(ads.LastError);
+                view.UpdateRevive(reviveRemaining, "广告失败 · 关闭错误详情后可重试或放弃");
+                return;
+            }
             view.HideAdPlaceholder();
             if (!watched) { view.UpdateRevive(reviveRemaining, "广告未完成 · 可重试或放弃"); return; }
             if (!playerHealth.Revive(50f) || !run.Revive()) return;

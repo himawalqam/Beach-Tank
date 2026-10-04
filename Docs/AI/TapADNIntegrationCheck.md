@@ -123,3 +123,26 @@ Unity 版本为 2022.3.62f3c1；Android 包名为 `com.beach.operations`。项�
 - 明天（2026-10-05）用户回来后优先连接手机 USB，读取本游戏的失败请求日志；确认实际请求服务、SDK 上报的设备标识是否取得，以及可用的响应/请求标识。若客户端仍只有泛化 400，则整理媒体/广告位、SDK 版本、包名、设备系统和实际失败时间，供用户交平台技术支持查询服务端拒绝记录。未经用户授权不要向外发送日志或消息。
 - 持续约束：不进入 PlayMode；保留当前游戏、场景、UI、存档及所有现有工作区改动；不改广告类型，不添加开屏广告。当前 ADB 未连接设备，后台页面读取超时。
 - 用户明确要求今天休息，记录后停止本轮工作；未约定自动执行时间，不创建自动运行或提醒。
+
+## USB 真机续接结果（2026-10-04）
+
+- 用户明确恢复排查，手机已授权 USB 调试，com.beach.operations 已安装且运行。已安装 APK 哈希与交付诊断开发者包完全一致。
+- 起初游戏主进程日志为空；短时调整日志标签并重启游戏后成功采集 Unity 和原生 SDK 日志。系统拒绝修改 persist.sys.log.ctrl，没有绕过限制。
+- 关键新证据：2026-10-04 12:31:08 与 12:33:02（手机 UTC+08:00），DirichletNative 均输出 `dirichlet::host_api::functions: GlobalConfig HTTP error: 400`，随后 Unity 错误回调显示 `HTTP error: status=400`。用户确认 Wi-Fi 与切换后的手机流量都失败。
+- 目前定位到 GlobalConfig HTTP 请求失败，没有实际请求地址、响应正文或 session_id，具体拒绝条件仍未确认。不能继续凭 400 猜测实名认证、密钥或 OAID。
+- 采集结束，临时日志标签已恢复原值；未修改游戏/SDK/广告配置、未打包、未进入 PlayMode。
+- 完整脱敏记录与可交技术支持的材料见 [TapADNDevice400Report.md](TapADNDevice400Report.md)。下一步需要平台查询对应时间的 GlobalConfig 拒绝记录，核对当前媒体密钥/准入状态及 SDK 请求校验。材料未对外发送。
+
+## 编辑器诊断续接（2026-10-04）
+
+- 用户要求停止手机测试，改为编辑器按钮和日志诊断。已添加无需 PlayMode 的 `Tools/Beach Game/Ad Diagnostics` 窗口。
+- 检查 SDK 源码确认：Unity Editor 使用 Noop，Init/Load/Show 模拟成功，无真实网络或广告。不能承诺编辑器真实观看或用编辑器限制代替真机 400 的原因。
+- 本地窗口检查同一份运行时 SDK 参数构建和实际包装层映射，并输出编辑器限制及已有 400 历史日志；编辑器游戏入口不再模拟观看成功。运行时增强完整脱敏错误日志和初始化/加载阶段日志。
+- Editor/EditorWindow/Android 分支离线编译成功，19 项真实 SDK 参数映射和日志检查通过。当前 MCP 本地服务未运行，live Editor 按钮验收等待连接；未连接手机或进入 PlayMode。
+- 使用说明与限制：[TapADNEditorDiagnostics.md](TapADNEditorDiagnostics.md)。400 根因仍未确认，接入代码没有被排除。
+
+## 手机 TMP 错误详情（2026-10-04）
+
+- 用户要求在手机 TMP 显示完整错误。移除 1024 字符截断，菜单/额外救援失败面板持续显示完整 Code/Message 和脱敏的请求配置上下文，长文字在原区域内竖向滚动；奖励核验 Message 同样保留。重新请求恢复普通提示样式。
+- 未改场景布局、字体、SDK、广告 ID/密钥、存档或奖励发放条件。SDK 没有提供的响应正文不编造；HTTP 400 根因仍未确认。
+- 离线 Editor/EditorWindow/Android 编译及 19 项检查通过。没有连接手机、进入 PlayMode 或重新打包。
