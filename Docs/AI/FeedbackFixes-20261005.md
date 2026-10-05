@@ -17,5 +17,14 @@
 - `BeachSupplyValidation.PaidChoiceRegression()`：10 项通过。实际控制器配合隔离存储验证金币不能复活、一海晶不足、写入失败、两海晶恰好支付一次、复活次数、卡片不足/失败/重复点击/免费跳过。
 - `BeachBuildValidation.Run()`：34 项通过；阶段完成重复调用不发奖/不再给卡，XP 不产生额外弹窗。`BeachEconomyValidation.Run()`：71 项通过，旧库存/退款和广告核验流程仍有效。
 - 手机 UI 原有 172 项与动态文字 108 项通过；四个真实 PlayerPrefs 存档快照未改动。静态检查结算、构筑、复活和商店截图，最终复活文字分两行显示。
-- 旧综合 `BeachSupplyValidation.Run()` 在原有硬编码岸边坐标断言处失败（`Reported near-water reproduction rejected`），未到达其付费流程。未修改或关闭该岸边断言；本次付费回归独立执行并通过。此次没有改海水/导航规则，不能把综合旧测试描述为全部通过。
+- 旧综合 `BeachSupplyValidation.Run()` 在原有硬编码岸边坐标断言处失败（`Reported near-water reproduction rejected`），未到达其付费流程。实查 SampleScene 中该点 `(-47.64,-12.57,-10.56)` 的 `IsWaterGround` 为 false，旧测试输入已不符合当前场景。未修改或关闭该岸边断言；本次付费回归独立执行并通过。此次没有改海水/导航规则，不能把综合旧测试描述为全部通过。
 - 尚未进行手机上的真实敌人冲锋、动画及帧率复验；由用户安装修复包确认。
+
+## Android 交付
+
+- APK：`Builds/Android/海岸行动-反馈修复开发者版-0.3.1-20261005.apk`；407,408,389 字节，约 407 MB / 388.5 MiB，比 0.3.0 小 92,851,732 字节。
+- 0.3.1 / versionCode 5，`com.beach.operations`，开发者版 IL2CPP ARM64 + ARMv7，min API 22 / target API 34。
+- 2026-10-05 16:46:41（中国时间）构建成功，约 4 分 24 秒，0 errors / 4 warnings。四项提示为既有字体主对象/文件名差异、SDK XML 版本差异、PlayerCombat 未使用的 aimDamageBonus 字段、广告 SDK 自动补 Gradle repositories。没有尚待编译代码提示。
+- 全部 99 个 APK 条目 CRC 通过；两套 libil2cpp 存在；aapt 核验包名/版本/API/开发者标记；v1/v2 签名通过且与上一版一致，可以覆盖安装。
+- SHA-256：`B17BF7B4A8E07253EFACF56E12910BD3452249B038AAA4221193DA022E325CDD`。
+- 源码修复提交 `cdbe8ac`，仅本地 cleanup-branch。交付时停留 BeachMainMenu，无待保存场景改动，不进入 PlayMode，等待用户测试。

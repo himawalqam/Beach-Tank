@@ -2,6 +2,8 @@
 
 ## 2026-10-05 构筑循环重构
 
+最新手机反馈修复：0.3.1 / code 5 已生成，约 407 MB，0 errors / 4 warnings，签名/版本/完整性核验通过。结算四按钮分区；XP 不再弹构筑卡，前两阶段各一次付费三选一（10/15/20 金币），最终阶段直接结算；复活只用 2 海晶或视频。Arisa/Souta/Yong 退役，保留历史库存位，免费起始/回退角色为 Futaba（casual，slot 5）。冲锋蟹根朝向始终对齐锁定方向，模型本身 +Z 正面正确。详见 FeedbackFixes-20261005.md；本轮始终未进入 PlayMode，等待用户实机复验。
+
 最新指示：不再进入 PlayMode。完成全部修改、确认编译并打包，等待用户实机测试。第 1/4/5 章机制改动已完成；没有建立完整 PlayMode 通关或手感验收结论。后续不得把 Edit Mode 检查当成真人游玩验证。
 
 - 当前根目录 D:/unityProject/Beach-Tank，基线 cleanup-branch / 493cf6b；Unity 2022.3.62f3c1 / URP 14 / Android，现有 CoplayDev MCP 已连接。保留用户字体资产修改。
