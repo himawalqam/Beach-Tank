@@ -22,6 +22,14 @@ Baseline: cleanup-branch / dd90af2. Only the user's new Free3DVFXSamplerVol2 imp
 
 ## Phone test
 
-Use the developer chapter selector to reach artillery encounters and the dragon Boss. Check that the glyph locks before the attack, dodging outside its outer edge avoids damage, the beam ends at that same point, and pause/death/water refuge/return to camp leave no old warning or looping beam. Check consecutive barrage effects and readability on both streets and sand. Existing 0.3.1 gameplay fixes remain included.
+Use the developer chapter selector: artillery appears from chapter 11; the dragon Boss is in chapters 24 and 25, final stage. Check that the glyph locks before the attack, dodging outside its outer edge avoids damage, the beam ends at that same point, pausing/resuming creates no duplicate effects, and death/water refuge/return to camp leave no old warning or looping beam. Check consecutive barrage effects and readability on both streets and sand. Existing 0.3.1 gameplay fixes remain included.
 
-Android build and integrity results are recorded below after packaging.
+## Android handoff
+
+- Builds/Android/海岸行动-光束技能开发者版-0.3.2-20261006.apk, version 0.3.2 / code 6, com.beach.operations, Android 22–34, IL2CPP ARM64 + ARMv7, Development Build. 407,673,367 bytes (~407.7 MB / 388.8 MiB).
+- Unity BuildReport: Succeeded, 0 errors / 4 existing warnings (BeachRound main object versus BeachSans filename; SDK XML metadata version; unused PlayerCombat.aimDamageBonus; DirichletAd auto-added Gradle repositories). No unresolved script/shader compilation error.
+- Completed 2026-10-06 00:48:44 Shanghai; managed build job took ~682s, BuildReport pipeline ~672s. New runtime script required native rebuild.
+- ZIP/CRC integrity and both libil2cpp.so ABIs verified; aapt confirms version, package and SDK; apksigner verifies v1/v2 signatures with the same signer as 0.3.1. Certificate SHA256: 788e71d5e43cd07d2e86efda1f23ba38546d9b46157f9ca20ea257136dda704b.
+- APK SHA256: D26BDACB3B12890CC3D43DB034497D090FE50F15D936F62A5E166B9DF9F05DBC.
+- Code/resources committed locally as b03986a. No remote push, installation, PlayMode or phone gameplay test. Scene remains clean BeachMainMenu.
+- TMP's existing clear-dynamic-data-on-build hook regenerated the local BeachSans atlas cache; that generated font-only change is excluded from this feature commit. Source font, styling and configuration were not edited.

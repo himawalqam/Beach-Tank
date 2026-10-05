@@ -2,7 +2,7 @@
 
 ## 2026-10-06 Imported sky beam effects
 
-User-imported Free3DVFXSamplerVol2 has been selectively integrated after inspecting its MeshFxPlayer, geometry and shaders on Unity 2022.3 / URP 14. Artillery and dragon barrage warnings use ground glyphs matching their original damage radii; impact explosions use a short 6m downward LaserBeam derivative. Damage, warning time and barrage schedule remain unchanged. Originals preserved. 78 new Edit Mode checks, semantic VFX validation, 51 threat checks and 20 chapter checks passed; static rendering inspected. No PlayMode. Android 0.3.2 / code 6 packaging follows the user's standing instruction. See SkyBeamVfx-20261006.md for evidence and phone checks.
+User-imported Free3DVFXSamplerVol2 has been selectively integrated after inspecting its MeshFxPlayer, geometry and shaders on Unity 2022.3 / URP 14. Artillery and dragon barrage warnings use ground glyphs matching their original damage radii; impact explosions use a short 6m downward LaserBeam derivative. Damage, warning time and barrage schedule remain unchanged. Originals preserved. 78 new Edit Mode checks, semantic VFX validation, 51 threat checks and 20 chapter checks passed; static rendering inspected. No PlayMode. Android 0.3.2 / code 6 built successfully, ~407.7 MB, 0 errors / 4 existing warnings; APK integrity, two IL2CPP ABIs, version and matching v1/v2 signer verified. Local b03986a, no push; generated TMP atlas cache excluded. Waiting for user phone test. See SkyBeamVfx-20261006.md for artifact/hash and phone checks.
 
 ## 2026-10-05 构筑循环重构
 

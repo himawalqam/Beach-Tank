@@ -2,6 +2,8 @@
 
 2026-10-06 update: the user imported Free 3D VFX Sampler Vol. 2 into Assets/Free3DVFXSamplerVol2 (189 files including metadata, 2,936,617 bytes locally). The earlier deferral below was superseded by inspection and Edit Mode validation: MeshFxPlayer compiles on 2022.3, Taproot/VFX Mesh shaders render in this project's URP, and 78 integration checks pass. Only MagicCircle and LaserBeam dependencies are used through derivative Resources prefabs/materials; originals and the user's full import are preserved. Author's royalty-free commercial permission was already checked on 2026-10-05 at the source linked below; no new acquisition or license inference. No whole demo/prefab pack placed under Resources. See SkyBeamVfx-20261006.md for actual changes, bounds and unverified phone performance.
 
+The imported Assets/Free3DVFXSamplerVol2/LICENSE.txt also explicitly permits modification and commercial game distribution, with no required attribution. It prohibits standalone asset redistribution and uploading extractable effects to public repositories. The pack is retained in this local project; no remote push was performed. Future publication must respect that restriction.
+
 Target: Unity 2022.3.62f3c1, URP 14.0.12, Android / prospective WebGL. Source archive sizes are not build/runtime memory measurements.
 
 No new third-party download was made in this pass. Asset Store and itch login pages were opened in Codex; browser creation initially timed out. A later inventory shows Asset Store tabs and an itch `my-feed` tab, but browser control still times out and authentication has not been verified. No credentials were read or entered. Login-gated acquisition remains pending the user's handoff. Existing licensed assets keep the implementation playable.
