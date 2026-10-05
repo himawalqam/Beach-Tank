@@ -420,6 +420,8 @@ public class PlayerCombat : MonoBehaviour
         float damage = shotDamage * (shotAiming ? 1f + Definition.AimBonus + (equippedWeapon == 0 && mastery >= 2 ? .15f : 0f) : 1f);
         if (equippedWeapon == 2) damage *= Mathf.Lerp(1f,.35f,Mathf.InverseLerp(6f,16f,hit.distance));
         if (equippedWeapon == 3 && mastery >= 2 && shotAiming && hit.point.y > hit.collider.bounds.center.y) damage *= 1.35f;
+        var archetype = hp != null ? hp.GetComponent<BeachEnemyArchetype>() : null;
+        if (archetype != null) damage *= archetype.DirectDamageFactor(transform.position);
         if (build != null)
         {
             damage = build.Damage(damage, hp, (hit.point-transform.position).magnitude);

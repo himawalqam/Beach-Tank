@@ -31318,6 +31318,13 @@ MonoBehaviour:
   - {fileID: 5429587101851759778, guid: b249092c47f93254c9e2e7cf6c1b3054, type: 3}
   - {fileID: 1359796847101508095, guid: 077d235be106a9e4bb68c35871efd96f, type: 3}
   - {fileID: 2454566183027930050, guid: 16219ed7cfb3aef4783d6b385bf88847, type: 3}
+  tacticalEnemyPrefabs:
+  - {fileID: 3859199220065672935, guid: e65feb5e512cfe843b0981b26bc5e358, type: 3}
+  - {fileID: 1932744571376275323, guid: f3a089191ad4d124a89e924ae3eedbe5, type: 3}
+  - {fileID: 2087650962680461262, guid: 514d14e3b01d72c42ba5469353ee2ea6, type: 3}
+  - {fileID: 7041622103866154973, guid: a6e94fdae051f714f9e5906432917acb, type: 3}
+  - {fileID: 5581639216033782, guid: 9e472a0194e3172428096f7b6eeabb72, type: 3}
+  - {fileID: 4269823506179224347, guid: f79bd3daad649ac4bbbb44df29b1a1b4, type: 3}
   townLayout: {fileID: 853160615}
   minSpawnRadius: 15
   maxSpawnRadius: 25
@@ -44172,6 +44179,7 @@ MonoBehaviour:
   defaultTransitionDuration: 0.2
   quickTransitionDuration: 0.1
   layerFadeSpeed: 5
+  airborneUpperBodyWeight: 0.5
   profile: {fileID: 0}
 --- !u!114 &1139621063
 MonoBehaviour:
@@ -69179,6 +69187,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   placeholderOnly: 1
   adUnitId: 
+  nativeLoadTimeout: 25
+  nativeShowTimeout: 10
+  rewardVerificationTimeout: 5
 --- !u!114 &1782494645
 MonoBehaviour:
   m_ObjectHideFlags: 0

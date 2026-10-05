@@ -10,6 +10,15 @@ public class EnemyDirector : MonoBehaviour
     [SerializeField] private Transform playerTransform;
     [SerializeField] private GameObject[] enemyPrefabs; // 可以放多种虫子
     [SerializeField] private GameObject[] bossPrefabs; // Tier 1 / 2 / 3, independent visuals and animation rigs.
+    [SerializeField] private GameObject[] tacticalEnemyPrefabs;
+    private BeachEnemyKind[] threatPlan;
+    private int threatCursor;
+    private bool healerGuards;
+    public int ThreatLimit => chapter == 1 ? 6 : chapter <= 5 ? 9 : 12;
+    public int LivingThreat
+    {
+        get { int threat=0; foreach(var enemy in ownedEnemies) { if(enemy==null || !enemy.activeInHierarchy)continue;var hp=enemy.GetComponent<Health>();if(hp==null || hp.IsDead)continue;var kind=enemy.GetComponent<BeachEnemyArchetype>();threat+=enemy.GetComponent<BeachBossController>()!=null?5:kind!=null?kind.ThreatCost:1; } return threat; }
+    }
     [SerializeField] private BeachTownLayout townLayout;
 
     [Header("动态刷怪圈 (甜甜圈区域)")]
@@ -58,6 +67,7 @@ public class EnemyDirector : MonoBehaviour
     {
         if (!encounterControlled || !encounterRunning || encounterSuspended || ActiveBoss == null || ActiveBoss.Health.IsDead) return false;
         pendingLand += Mathf.Clamp(count, 0, 3);
+        healerGuards = ActiveBoss.Tier == 2;
         return count > 0;
     }
     public void BindPlayer(Transform avatar) { playerTransform = avatar; InitializeReferences(); }
@@ -114,6 +124,12 @@ public class EnemyDirector : MonoBehaviour
         pendingLand = Mathf.Max(0, landCount);
         pendingWater = Mathf.Max(0, waterCount);
         bossTier = Mathf.Clamp(tier, 0, 3); pendingBoss = bossTier > 0;
+        threatCursor=0;healerGuards=false;threatPlan=null;
+        if(tacticalEnemyPrefabs!=null && tacticalEnemyPrefabs.Length==6)
+        {
+            threatPlan=BeachThreatPlan.Create(chapter,stageWave);
+            pendingLand=bossTier>0?0:threatPlan.Length;pendingWater=Mathf.Min(pendingWater,2);
+        }
         encounterRunning = true;
         encounterSuspended = false;
         entryGates = GetComponentsInChildren<BeachSpawnGate>();
@@ -135,7 +151,7 @@ public class EnemyDirector : MonoBehaviour
         if (now >= nextEncounterSpawn && PendingCount > 0)
         {
             // A stable lane is announced before every group. No arrivals inside the player's moving circle.
-            if (currentEnemiesAlive >= Mathf.Min(maxEnemiesAlive, chapter == 1 ? 4 : 10)) return;
+            if (currentEnemiesAlive >= Mathf.Min(maxEnemiesAlive, chapter == 1 ? 4 : 6) || LivingThreat >= ThreatLimit) return;
             if (!arrivalAnnounced)
             {
                 announcedGate = SelectGate(!(pendingBoss || pendingLand > 0) || refuge != null && refuge.IsInWater && pendingWater > 0);
@@ -144,7 +160,7 @@ public class EnemyDirector : MonoBehaviour
                 return;
             }
             if (now < arrivalAt) return;
-            for (int i = 0; i < Mathf.Min(chapter == 1 ? 2 : 3,Mathf.Max(1,enemiesPerWave)) && currentEnemiesAlive < Mathf.Min(maxEnemiesAlive,chapter == 1 ? 4 : 10) && PendingCount > 0; i++)
+            for (int i = 0; i < Mathf.Min(chapter == 1 ? 2 : 3,Mathf.Max(1,enemiesPerWave)) && currentEnemiesAlive < Mathf.Min(maxEnemiesAlive,chapter == 1 ? 4 : 6) && PendingCount > 0; i++)
                 SpawnSingleEnemy();
             batchIndex++; arrivalAnnounced = false;
             nextEncounterSpawn = now + Mathf.Max(chapter == 1 ? 6f : 4.5f, spawnInterval);
@@ -219,7 +235,14 @@ public class EnemyDirector : MonoBehaviour
         int chosen = dedicatedBoss ? -1 : ChoosePrefab();
         if (!dedicatedBoss && chosen < 0) return;
         GameObject prefabToSpawn = dedicatedBoss ? bossPrefabs[bossTier - 1] : enemyPrefabs[chosen];
-        EnemyHabitat habitat = dedicatedBoss ? prefabToSpawn.GetComponent<EnemyHabitat>() : habitatSettings[chosen];
+        bool plannedLand = !dedicatedBoss && !pendingBoss && threatPlan!=null && pendingLand>0 && (announcedGate==null || !announcedGate.water);
+        if(plannedLand)
+        {
+            var kind=healerGuards ? BeachEnemyKind.Healer : threatCursor<threatPlan.Length ? threatPlan[threatCursor] : BeachEnemyKind.Shooter;
+            if(tacticalEnemyPrefabs[(int)kind]!=null)prefabToSpawn=tacticalEnemyPrefabs[(int)kind];
+            if(LivingThreat+BeachThreatPlan.Cost(kind)>ThreatLimit)return;
+        }
+        EnemyHabitat habitat = prefabToSpawn.GetComponent<EnemyHabitat>();
         Vector2 distances = habitat != null ? habitat.SpawnDistance : new Vector2(minSpawnRadius, maxSpawnRadius);
         Vector3 spawnCenter = playerTransform.position;
         Vector2 samplingDistances = distances;
@@ -282,6 +305,7 @@ public class EnemyDirector : MonoBehaviour
                 return;
             EnemyAI ai = enemy.GetComponent<EnemyAI>();
             if (ai != null) { ai.ConfigureTarget(playerTransform, refuge); ai.ConfigureChapterPressure(chapter); }
+            if(enemy.GetComponent<BeachEnemyStatus>()==null)enemy.AddComponent<BeachEnemyStatus>();
             bool isBoss = pendingBoss && (habitat == null || !habitat.IsWater);
             if (isBoss)
             {
@@ -308,6 +332,7 @@ public class EnemyDirector : MonoBehaviour
             }
             ownedEnemies.Add(enemy);
             spawnOrdinal++;
+            if(plannedLand)threatCursor++;
             if (encounterControlled)
             {
                 if (habitat != null && habitat.IsWater) pendingWater--;

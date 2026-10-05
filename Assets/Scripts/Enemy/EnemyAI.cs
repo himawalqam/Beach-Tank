@@ -104,6 +104,10 @@ public class EnemyAI : MonoBehaviour
     private bool CanNavigate => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
     private bool TargetConcealedByWater => refuge != null && playerTarget == refuge.transform && refuge.IsInWater
         && (habitat == null || !habitat.IsWater);
+    private BeachEnemyArchetype archetype;
+    public void ArchetypeMove(Vector3 point) { currentState=AIState.Pursue; Navigate(point); Play(moveHash); }
+    public void ArchetypeStop() { Stop(); Play(idleHash); }
+    public void ArchetypeFace(Vector3 direction) => Face(direction);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetRegistry() { activeEnemies.Clear(); nextIdentity = 0; }
@@ -114,6 +118,7 @@ public class EnemyAI : MonoBehaviour
         animator = GetComponent<Animator>();
         health = GetComponent<Health>();
         habitat = GetComponent<EnemyHabitat>();
+        archetype = GetComponent<BeachEnemyArchetype>();
         if (shotFeedback == null) shotFeedback = GetComponent<ShotFeedback>();
         baseSpeed = agent.speed;
         idleHash = Animator.StringToHash(idleAnimation);
@@ -201,6 +206,7 @@ public class EnemyAI : MonoBehaviour
             currentState = AIState.Search;
             nextThink = 0f;
         }
+        if(archetype!=null && archetype.Tick(Time.time,Time.deltaTime,TargetConcealedByWater))return;
         if (Time.time >= nextThink)
         {
             nextThink = Time.time + decisionInterval * Random.Range(0.85f, 1.25f);
@@ -447,7 +453,7 @@ public class EnemyAI : MonoBehaviour
     public void SetEncounterActive(bool active)
     {
         encounterActive = active;
-        if (!active) CancelPendingShot();
+        if (!active) { CancelPendingShot(); if(archetype!=null)archetype.Cancel(); }
     }
     private void OnDisable()
     {

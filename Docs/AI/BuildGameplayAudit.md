@@ -55,3 +55,10 @@ Unity Edit Mode：BeachEconomyValidation.Run 71 项通过，覆盖钱包 v2–v5
 - Reuses Adventure XP. Short chapters use Lv2–6 choices (rather than Lv2/4/6/8/10, which rarely reached enough choices under the existing XP curve), plus two major objective choices. Representative 12-enemy chapter reaches five choices before the result. Objective completion grants 80 XP; interactions grant 10 XP.
 - Upgrade HP/damage growth removed. Mid-wave offers pause and resume the same encounter. Build mask, offer and queued levels persist in checkpoints. Active ad reroll is limited to one per chapter and preserves quota on resume.
 - `BeachBuildValidation.Run()` passed 28 checks covering checkpoint round trip, pacing, finite ammo, range/focus and real Health-based wet-chain behavior in a disposable scene. `BeachEconomyValidation.Run()` rerun after integration. Console errors: zero.
+
+## Phase 4 — readable threats and budgets
+
+- Added charge windup/locked sweep, healing link with sight checks, directional frontal shield, locked artillery ground strike, and suicide/death explosion with friendly damage. These compose on existing EnemyAI, habitat navigation and death/reward lifecycle.
+- Authored five visibly different CC0 rigs already present: crab, ghost, cactus, bee and bat. Healer/Shield/Artillery/Explosive retain functional names appropriate to those rigs; external jellyfish/fugu replacement is optional pending login/GLB conversion, not required to play.
+- Director uses deterministic threat plans. Act unlocks: charge 1, healing 6, shield 7, artillery 11, explosive 16. At most eight scheduled land threats, six living enemies, and 6/9/12 living threat caps. Sea populations cap at two. Sea-monster guards prioritize healer threats.
+- `BeachThreatValidation.Run()` passed 51 budget/unlock/flank/rig checks. Console errors: zero. Runtime attack timing is evaluated in the later PlayMode pass.
