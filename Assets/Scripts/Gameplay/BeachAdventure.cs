@@ -160,8 +160,9 @@ public sealed class BeachAdventure : MonoBehaviour
         if (feedback != null)
         {
             feedbackMotion?.Kill(); feedback.text = text;
-            feedback.rectTransform.localScale = Vector3.one * 0.96f;
-            feedbackMotion = feedback.rectTransform.DOScale(1f, 0.25f).SetEase(Ease.OutBack).SetUpdate(true);
+            feedback.rectTransform.localScale = Vector3.one;
+            var tint = feedback.color; tint.a = .35f; feedback.color = tint;
+            feedbackMotion = feedback.DOFade(1f, .18f).SetEase(Ease.OutQuad).SetUpdate(true);
         }
         messageUntil = Time.time + 3f;
     }

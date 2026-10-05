@@ -91,6 +91,8 @@ public sealed class BeachRunUI : MonoBehaviour
             float middle = (rect.anchorMin.x + rect.anchorMax.x) * .5f;
             BeachUILayout.Region(clone, new Vector2(middle + .015f, rect.anchorMin.y), rect.anchorMax);
             BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - .015f, rect.anchorMax.y));
+            BeachUIRewardDecoration.Apply(rerollButton);
+            rerollButton.GetComponentInChildren<TextMeshProUGUI>().fontSize = 24f;
         }
         if (collectSupplyButton != null) collectSupplyButton.onClick.AddListener(owner.CollectNearbySupply);
         if (reviveButton != null) reviveButton.onClick.AddListener(owner.RequestRevive);
@@ -104,6 +106,7 @@ public sealed class BeachRunUI : MonoBehaviour
             var adRect = (RectTransform)adReviveButton.transform;
             BeachUILayout.Region(adRect, new Vector2(middle + .015f, rect.anchorMin.y), rect.anchorMax);
             BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - .015f, rect.anchorMax.y));
+            BeachUIRewardDecoration.Apply(adReviveButton);
         }
         if (declineReviveButton != null) declineReviveButton.onClick.AddListener(owner.DeclineRevive);
         if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
@@ -141,13 +144,14 @@ public sealed class BeachRunUI : MonoBehaviour
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
                 BeachBuild choice = choices[i];
-                upgradeLabels[i].text = BeachBuildState.Title(choice) + "\n<size=80%>" + BeachBuildState.Description(choice)
+                BeachUIVariant.Build(upgradeButtons[i], choice);
+                upgradeLabels[i].text = "<b>" + BeachBuildState.Title(choice) + "</b>\n<size=80%>" + BeachBuildState.Description(choice)
                     + "\n直接选择 · 本局有效</size>";
             }
             if (rerollButton != null)
             {
                 bool used = controller != null && controller.Rewards.RerollUsed;
-                rerollButton.GetComponentInChildren<TextMeshProUGUI>().text = used ? "本章重抽已用" : "视频 · 重抽三张\n本章 1 次";
+                rerollButton.GetComponentInChildren<TextMeshProUGUI>().text = used ? "本章重抽已用" : "重抽三张\n<size=75%>视频 · 本章 1 次</size>";
                 rerollButton.interactable = controller != null && controller.Rewards.CanOffer(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
             }
         }

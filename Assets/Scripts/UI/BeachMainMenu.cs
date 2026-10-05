@@ -119,6 +119,9 @@ public sealed class BeachMainMenu : MonoBehaviour
             chapters[i].interactable = !busy && i + 1 <= selectable;
             chapters[i].GetComponentInChildren<TextMeshProUGUI>().text = "第 " + (i + 1) + " 章\n<size=80%>" + (i + 1 > selectable ? "通关上一章开启" : i + 1 == chapter ? "当前出击" : "点击选择") + "</size>";
         }
+        if (chapter == 1 || chapter == 4 || chapter == 5)
+            chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title + "\n" + BeachStageCatalog.Get(chapter,1).Title
+                + "\n<size=85%>" + BeachStageCatalog.Get(chapter,2).Title + " → " + BeachStageCatalog.Get(chapter,3).Title + "</size>";
         var checkpoint = profile.FindCheckpoint(chapter);
         if (checkpoint != null) chapterDetail.text += "\n<size=80%>续玩档：" + checkpoint.Description + "</size>";
         weaponReward.interactable = !busy;
@@ -145,6 +148,7 @@ public sealed class BeachMainMenu : MonoBehaviour
                 + item.specialty + "\n" + (profile.selectedCharacter == item.id ? "当前角色" : OwnsCharacter(i) ? "已解锁" : CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i)) + "</size>";
             var portrait = characterButtons[i].transform.Find("Portrait");
             if (portrait != null) portrait.GetComponent<UnityEngine.UI.Image>().sprite = item.portrait;
+            BeachUIVariant.State(characterButtons[i], !OwnsCharacter(i), profile.selectedCharacter == item.id);
         }
     }
     private void ClaimCharacter()

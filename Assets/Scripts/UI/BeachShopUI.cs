@@ -33,6 +33,7 @@ public sealed class BeachShopUI : MonoBehaviour
             weapons[i].GetComponentInChildren<TextMeshProUGUI>().text = BeachWeaponCatalog.Title(i) + "\n<size=80%>" + BeachWeaponCatalog.Description(i)
                 + "\n" + (progress.SelectedWeapon == i ? "已装备" : owned ? "点击装备" : BeachWeaponCatalog.Cost(i) + " 金币购买") + "</size>";
             weapons[i].interactable = progress.SelectedWeapon != i && (owned || progress.Coins >= BeachWeaponCatalog.Cost(i));
+            BeachUIVariant.State(weapons[i], !owned, progress.SelectedWeapon == i);
         }
         for (int i = 0; i < characters.Length; i++)
         {
@@ -41,6 +42,7 @@ public sealed class BeachShopUI : MonoBehaviour
             characters[i].GetComponentInChildren<TextMeshProUGUI>().text = entry.title + "\n<size=80%>"
                 + entry.specialty + "\n" + (menu.Profile.selectedCharacter == entry.id ? "正在使用" : owned ? "点击使用" : BeachMainMenu.CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i) + "收藏") + "</size>";
             characters[i].interactable = entry.Available && menu.Profile.selectedCharacter != entry.id && (owned || BeachEconomy.CanBuyCharacter(progress, i));
+            BeachUIVariant.State(characters[i], !owned, menu.Profile.selectedCharacter == entry.id);
         }
         upgrade.GetComponentInChildren<TextMeshProUGUI>().text = progress.Mastery(progress.SelectedWeapon) >= BeachProgress.MaxMastery ? "本枪熟练度已满级"
             : BeachWeaponCatalog.MasteryDescription(progress.SelectedWeapon, progress.Mastery(progress.SelectedWeapon)) + "\n" + progress.UpgradeCost + " 金币";

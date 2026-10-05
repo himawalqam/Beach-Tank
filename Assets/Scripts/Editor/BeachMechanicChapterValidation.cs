@@ -68,6 +68,7 @@ public static class BeachMechanicChapterValidation
         }
         finally
         {
+            var mission=host.GetComponent<BeachChapterMission>();if(mission!=null)mission.End();
             UnityEngine.Object.DestroyImmediate(host); UnityEngine.Object.DestroyImmediate(avatar); UnityEngine.Object.DestroyImmediate(shell);
             SceneManager.SetActiveScene(original); if (opened) EditorSceneManager.CloseScene(battle,true);
         }

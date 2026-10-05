@@ -12,6 +12,7 @@ public sealed class BeachUITransition : MonoBehaviour
     private CanvasGroup group;
     private Sequence motion;
     private bool initialized, visible;
+    private Vector2 restingPosition;
     public bool Visible => initialized ? visible : gameObject.activeSelf;
     public void ConfigureInput(bool block, bool immediateInteraction = false)
     {
@@ -27,6 +28,7 @@ public sealed class BeachUITransition : MonoBehaviour
         group = GetComponent<CanvasGroup>();
         if (group == null) group = gameObject.AddComponent<CanvasGroup>();
         if (content == null) content = transform.Find("Card") as RectTransform ?? transform.Find("Body") as RectTransform;
+        if (content != null) restingPosition = content.anchoredPosition;
     }
     public static void Set(GameObject screen, bool show, bool immediate = false)
     {
@@ -44,7 +46,7 @@ public sealed class BeachUITransition : MonoBehaviour
         if (immediate)
         {
             group.alpha = 1f; group.interactable = show && blocksInput; group.blocksRaycasts = show && blocksInput;
-            if (content != null) content.localScale = Vector3.one;
+            if (content != null) { content.localScale = Vector3.one; content.anchoredPosition = restingPosition; }
             gameObject.SetActive(show); return;
         }
         group.interactable = show && interactiveDuringShow && blocksInput;
@@ -53,13 +55,13 @@ public sealed class BeachUITransition : MonoBehaviour
         if (show && !gameObject.activeSelf)
         {
             group.alpha = 0f;
-            if (content != null && !fadeOnly) content.localScale = Vector3.one * 0.94f;
+            if (content != null && !fadeOnly) content.anchoredPosition = restingPosition + Vector2.down * 10f;
             gameObject.SetActive(true);
         }
         motion = DOTween.Sequence().SetUpdate(true).SetLink(gameObject, LinkBehaviour.KillOnDestroy);
         motion.Join(group.DOFade(show ? 1f : 0f, show ? 0.22f : 0.16f));
         if (content != null && !fadeOnly)
-            motion.Join(content.DOScale(show ? 1f : 0.96f, show ? 0.30f : 0.16f).SetEase(show ? Ease.OutBack : Ease.InQuad));
+            motion.Join(content.DOAnchorPos(show ? restingPosition : restingPosition + Vector2.down * 8f, show ? .22f : .16f).SetEase(Ease.OutQuad));
         motion.OnComplete(() =>
         {
             motion = null;
@@ -70,6 +72,7 @@ public sealed class BeachUITransition : MonoBehaviour
     private void OnDisable()
     {
         motion?.Kill(); motion = null; visible = false;
+        if (content != null) { content.anchoredPosition = restingPosition; content.localScale = Vector3.one; }
         if (group != null) { group.interactable = false; group.blocksRaycasts = false; }
     }
     private void OnDestroy() { motion?.Kill(); }

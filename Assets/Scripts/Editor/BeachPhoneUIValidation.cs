@@ -147,7 +147,9 @@ public static class BeachPhoneUIValidation
                 BeachUITransition.Set(modal.gameObject, false, true);
             }
             var paused = new GameObject("Paused controls owner").AddComponent<BeachRunController>();
-            var settingsProfile = BeachProfileStore.Load(); string checkpointSnapshot = string.Join("|",settingsProfile.checkpoints.Select(c=>JsonUtility.ToJson(c)));
+            var settingsProfile = BeachProfileStore.Load();
+            BeachProgressStore.Load(settingsProfile, AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset"));
+            string checkpointSnapshot = string.Join("|",settingsProfile.checkpoints.Select(c=>JsonUtility.ToJson(c)));
             Field(paused, "profile", settingsProfile); Field(paused, "input", input); Field(paused, "view", source);
             paused.Run.Begin(11); paused.Run.Pause(); input.SetGameplayEnabled(false);
             var controlsEditor = source.ControlsEditor; check(controlsEditor != null, "Pause owns a serialized controls editor");
@@ -159,7 +161,7 @@ public static class BeachPhoneUIValidation
             ((Slider)controlFields.FindProperty("touchSlider").objectReferenceValue).value = 1.6f;
             ((Toggle)controlFields.FindProperty("dualFireToggle").objectReferenceValue).isOn = true;
             ((Button)controlFields.FindProperty("saveButton").objectReferenceValue).onClick.Invoke();
-            check(!controlsEditor.IsOpen && paused.Run.Phase == BeachRunPhase.Paused && !input.GameplayEnabled, "Saving settings returns to pause");
+            check(!controlsEditor.IsOpen && paused.Run.Phase == BeachRunPhase.Paused && !input.GameplayEnabled, "Saving settings returns to pause: " + BeachProfileStore.Status);
             check(settingsProfile.dualFire && hud.Find("FireLeft").gameObject.activeSelf && Mathf.Abs(input.TouchSensitivity - 1.6f) < .001f, "Dual fire and sensitivity apply immediately");
             check(Mathf.Abs(((RectTransform)fireControl.transform).rect.width - 244f * 1.35f) < .01f, "Paused fire-button size applies immediately");
             check(BeachProfileStore.Load().dualFire && string.Join("|",settingsProfile.checkpoints.Select(c=>JsonUtility.ToJson(c))) == checkpointSnapshot, "Settings roundtrip preserves mission checkpoints");
@@ -221,6 +223,10 @@ public static class BeachPhoneUIValidation
                 if (!hub)
                 {
                     var model = new BeachRunModel(); model.Begin(11); var view = fixture.Root.GetComponent<BeachRunUI>();
+                    var owner=new GameObject("Capture reward controller").AddComponent<BeachRunController>();
+                    var rewardProgress=new BeachProgress(150);
+                    Field(owner,"rewards",new BeachRewardService(rewardProgress,p=>true));
+                    owner.Rewards.BeginRun(); view.Bind(owner);
                     view.Show(model, new BeachProgress(150), new BeachUpgrade[3]);
                     var avatar = new GameObject("Capture avatar");
                     view.UpdateEncounter(model, "占领信标 1/3 · 靠近光圈完成占领", Vector3.forward * 48, true, 3, 0, false, null, avatar.transform, Quaternion.identity);
@@ -229,6 +235,8 @@ public static class BeachPhoneUIValidation
                     safe.Find("GameplayHUD/CombatHUD/AmmoValue").GetComponent<TextMeshProUGUI>().text = "24 / 30";
                     if (screen == "RevivePanel")
                     { model.OpenRevive(); view.Show(model,new BeachProgress(30),new BeachUpgrade[3]); view.SetReviveOffer(true,false,30); view.UpdateRevive(15); }
+                    if(screen=="UpgradePanel")
+                    {model.OpenBuild();view.Show(model,rewardProgress,new[]{BeachBuild.TideRounds,BeachBuild.ElectricEel,BeachBuild.TacticalReload});}
                     if (screen == "ResultPanel" || screen == "VictoryPanel")
                     { model.ClearWave();model.SkipUpgrade();model.ClearWave();model.SkipUpgrade();if(screen=="VictoryPanel")model.ClearWave();else model.Fail();view.Show(model,new BeachProgress(150),new BeachUpgrade[3]); }
                     if (screen == "SupplyPanel")
@@ -362,10 +370,10 @@ public static class BeachPhoneUIValidation
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only");
             original = SceneManager.GetActiveScene(); cursor = Cursor.lockState; cursorVisible = Cursor.visible; mouseSimulation = Input.simulateMouseWithTouches; previousTimeScale = Time.timeScale;
-            sourceCanvases = UnityEngine.Object.FindObjectsOfType<Canvas>(true).Where(c => c.isRootCanvas).ToArray(); canvasEnabled = sourceCanvases.Select(c => c.enabled).ToArray();
-            foreach (var canvas in sourceCanvases) canvas.enabled = false;
             var sourceScene = SceneManager.GetSceneByPath(hub ? BeachHubSetup.HubPath : "Assets/Scenes/SampleScene.unity");
             var source = hub ? Single<BeachMainMenu>(sourceScene).gameObject : Single<BeachRunUI>(sourceScene).gameObject;
+            sourceCanvases = UnityEngine.Object.FindObjectsOfType<Canvas>(true).Where(c => c.isRootCanvas).ToArray(); canvasEnabled = sourceCanvases.Select(c => c.enabled).ToArray();
+            foreach (var canvas in sourceCanvases) canvas.enabled = false;
             try { scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive); }
             catch { for (int i = 0; i < sourceCanvases.Length; i++) sourceCanvases[i].enabled = canvasEnabled[i]; throw; }
             SceneManager.SetActiveScene(scene);
