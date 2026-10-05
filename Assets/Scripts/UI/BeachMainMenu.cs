@@ -45,7 +45,8 @@ public sealed class BeachMainMenu : MonoBehaviour
         profile = BeachProfileStore.Load(); progress = BeachProgressStore.Load(profile, characters); chapter = profile.unlockedChapter;
         rewards = new BeachRewardService(progress, BeachProgressStore.Save);
         int equipped = System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter);
-        if (equipped < 0 || !OwnsCharacter(equipped)) profile.selectedCharacter = "default";
+        if (equipped < 0 || !characters.characters[equipped].Available || !OwnsCharacter(equipped))
+        { profile.selectedCharacter = BeachCharacterCatalog.DefaultId; BeachProfileStore.Save(profile); }
         if (soundscape != null) soundscape.ApplySettings(profile);
         startButton.onClick.AddListener(Launch);
         if (chapterMenu != null && chapterSelectButton != null)
@@ -54,7 +55,7 @@ public sealed class BeachMainMenu : MonoBehaviour
             chapterSelectButton.onClick.AddListener(OpenChapters);
         }
         layoutButton.onClick.AddListener(() => layoutEditor.Open(profile));
-        charactersButton.onClick.AddListener(() => { selectedCharacter = Mathf.Max(0, System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter)); BeachUITransition.Set(characterPanel, true); if (characterScroll != null) characterScroll.Show(selectedCharacter); RenderCharacter(); });
+        charactersButton.onClick.AddListener(() => { selectedCharacter = Mathf.Max(0, System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter)); BeachUITransition.Set(characterPanel, true); RenderCharacter(); if (characterScroll != null) characterScroll.Show(selectedCharacter); });
         closeCharacters.onClick.AddListener(() => BeachUITransition.Set(characterPanel, false));
         unlockCharacter.onClick.AddListener(ClaimCharacter);
         shop = GetComponent<BeachShopUI>();
@@ -144,12 +145,15 @@ public sealed class BeachMainMenu : MonoBehaviour
         for (int i = 0; i < characterButtons.Length && i < characters.characters.Length; i++)
         {
             var item = characters.characters[i];
+            characterButtons[i].gameObject.SetActive(!item.Retired);
+            if (item.Retired) continue;
             characterButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = item.title + "\n<size=80%>"
                 + item.specialty + "\n" + (profile.selectedCharacter == item.id ? "当前角色" : OwnsCharacter(i) ? "已解锁" : CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i)) + "</size>";
             var portrait = characterButtons[i].transform.Find("Portrait");
             if (portrait != null) portrait.GetComponent<UnityEngine.UI.Image>().sprite = item.portrait;
             BeachUIVariant.State(characterButtons[i], !OwnsCharacter(i), profile.selectedCharacter == item.id);
         }
+        if (characterScroll != null) characterScroll.Layout();
     }
     private void ClaimCharacter()
     {
@@ -163,7 +167,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         PurchaseUpgrade();
     }
     public static int CharacterCost(int index) => BeachEconomy.CharacterCost(index);
-    public bool OwnsCharacter(int index) => index >= 0 && index < characters.characters.Length
+    public bool OwnsCharacter(int index) => index >= 0 && index < characters.characters.Length && characters.characters[index].Available
         && BeachEconomy.OwnsCharacter(progress, index);
     public bool PurchaseCharacter(int index)
     {

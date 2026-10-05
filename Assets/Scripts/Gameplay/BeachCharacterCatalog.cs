@@ -4,6 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Beach/Character Catalog")]
 public sealed class BeachCharacterCatalog : ScriptableObject
 {
+    public const string DefaultId = "casual";
+    public const int DefaultIndex = 5;
     [Serializable] public sealed class Entry
     {
         public string id, title;
@@ -17,8 +19,9 @@ public sealed class BeachCharacterCatalog : ScriptableObject
         public string dashTitle = "冲刺", novaTitle = "潮汐";
         public float novaRadius = 8f, novaDamageMultiplier = 1f, novaProtection = 0.4f;
         public int bonusCoins;
-        public bool Available => isDefault || BeachCharacterBinding.Compatible(playerPrefab);
+        public bool Retired => id == "default" || id == "summer" || id == "tide";
+        public bool Available => !Retired && (isDefault || BeachCharacterBinding.Compatible(playerPrefab));
     }
     public Entry[] characters;
-    public Entry Find(string id) => Array.Find(characters, e => e.id == id);
+    public Entry Find(string id) => Array.Find(characters, e => e.id == id && !e.Retired);
 }

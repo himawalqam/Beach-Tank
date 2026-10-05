@@ -50,13 +50,14 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
         {
             if(now<chargingUntil)
             {
+                ai.ArchetypeFace(chargeDirection);
                 Vector3 from=transform.position; if(agent!=null && agent.isOnNavMesh)agent.Move(chargeDirection*14f*delta);
                 if(!chargeHit && SegmentDistance(target.position,from,transform.position)<1.5f) { targetHP.TakeDamage(16f);chargeHit=true; }
                 return true;
             }
             if(winding)
             {
-                ai.ArchetypeStop();if(now<releaseAt)return true;
+                ai.ArchetypeFace(chargeDirection);ai.ArchetypeStop();if(now<releaseAt)return true;
                 winding=false;if(warning!=null)warning.enabled=false;chargingUntil=now+.6f;readyAt=chargingUntil+2f;chargeHit=false;return true;
             }
             if(now>=readyAt && distance<=12f && distance>1f)

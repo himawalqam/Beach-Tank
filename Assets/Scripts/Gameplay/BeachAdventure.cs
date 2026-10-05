@@ -73,8 +73,7 @@ public sealed class BeachAdventure : MonoBehaviour
         if (Model.Level > previous)
         {
             if (soundscape != null) soundscape.Play(BeachAudioCue.Upgrade);
-            owner.QueueLevelBuilds(previous, Model.Level);
-            Message("升级 Lv." + Model.Level + "！  准备选择本局构筑");
+            Message("经验等级 Lv." + Model.Level + " · 构筑在阶段结束时选择");
             BeachAbilityRing.Create(player.transform.position, new Color(1f, 0.8f, 0.25f), 2.8f);
         }
         else Message((boss ? "首领击破！" : "击杀！") + "  金币 +" + coins + "  经验 +" + (boss ? 45 : 10));
@@ -116,7 +115,7 @@ public sealed class BeachAdventure : MonoBehaviour
     private bool CanAct() => owner != null && owner.Run.Phase == BeachRunPhase.Combat && input.GameplayEnabled && !health.IsDead && Time.timeScale > 0f;
     public void AwardObjectiveExperience(int amount)
     {
-        int previous = Model.Level; Model.AddExperience(amount); owner.QueueLevelBuilds(previous, Model.Level);
+        Model.AddExperience(amount);
         Message("目标经验 +" + amount + " · Lv." + Model.Level); Refresh();
     }
     private void Update()

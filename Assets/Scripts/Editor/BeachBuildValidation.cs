@@ -29,9 +29,15 @@ public static class BeachBuildValidation
         restored.ClearWave(); check(restored.CompleteBuild() && restored.Wave==2,"Objective choice advances wave");
         var ammo=new WeaponAmmo(); ammo.Reset(8,20); for(int i=0;i<7;i++)ammo.SpendRound(); int total=ammo.Total;
         check(ammo.Reload(3)==3 && ammo.Loaded==4 && ammo.Total==total,"Dash reload transfers finite reserve");
-        var xp=new BeachAdventureModel(); int picks=0;
-        for(int wave=0;wave<3;wave++) { for(int kill=0;kill<4;kill++){int before=xp.Level;xp.Defeat(false);picks+=BeachBuildState.LevelChoices(before,xp.Level);} if(wave<2){int before=xp.Level;xp.AddExperience(80);picks+=BeachBuildState.LevelChoices(before,xp.Level);picks++;} }
-        check(picks>=5 && picks<=7,"Representative 12-enemy chapter offers 5–7 choices before final result");
+        var xp=new BeachAdventureModel(); var stages=new BeachRunModel();stages.Begin();int picks=0;
+        for(int wave=0;wave<3;wave++)
+        {
+            for(int kill=0;kill<4;kill++)xp.Defeat(false);xp.AddExperience(80);
+            check(stages.Phase==BeachRunPhase.Combat,"XP cannot open a second card offer");
+            stages.ClearWave();check(stages.ClearWave()==0,"Stage completion cannot pay or offer twice");
+            if(stages.Phase==BeachRunPhase.Upgrade){picks++;stages.CompleteBuild();}
+        }
+        check(picks==2 && stages.Phase==BeachRunPhase.Victory,"One offer after each non-final stage; final stage settles directly");
         var original=SceneManager.GetActiveScene(); var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
         try
         {

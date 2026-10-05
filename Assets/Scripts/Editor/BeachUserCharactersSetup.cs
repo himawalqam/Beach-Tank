@@ -220,11 +220,13 @@ public static class BeachUserCharactersSetup
             var entry = entries.FirstOrDefault(e => e.id == source.id);
             if (entry == null) { entry = new BeachCharacterCatalog.Entry { id = source.id, specialty = "海岸队员" }; entries.Add(entry); }
             entry.title = source.title;
+            if (entry.Retired) { entry.playerPrefab = null; entry.portrait = null; entry.isDefault = false; continue; }
             entry.playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Output + "User_" + source.slug + "_Player.prefab");
             entry.portrait = AssetDatabase.LoadAssetAtPath<Sprite>(Output + source.slug + ".png");
             if (!BeachCharacterBinding.Compatible(entry.playerPrefab) || entry.portrait == null) throw new InvalidOperationException("Unprepared character " + source.slug);
         }
         if (entries.Count != BeachProgress.CharacterCount || entries[4].id != "polyart") throw new InvalidOperationException("Stable roster index mismatch");
+        entries[BeachCharacterCatalog.DefaultIndex].isDefault = true;
         catalog.characters = entries.ToArray(); EditorUtility.SetDirty(catalog); AssetDatabase.SaveAssets();
         var scene = SceneManager.GetSceneByPath(BeachHubSetup.HubPath);
         if (!scene.isLoaded) scene = EditorSceneManager.OpenScene(BeachHubSetup.HubPath, OpenSceneMode.Additive);
@@ -238,7 +240,7 @@ public static class BeachUserCharactersSetup
         if (label != null) label.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发者版本\n角色 / 关卡全开放" : "正式版本\n通关解锁章节";
         foreach (var text in menu.GetComponentsInChildren<TextMeshProUGUI>(true))
         {
-            if (text.name == "ModelCredits") text.text = "Arisa / Yong / Souta / Baka / Elle / Futaba\nMona / Mike / Ryan / Aoi / Tactical · Polyart";
+            if (text.name == "ModelCredits") text.text = "Baka / Elle / Futaba / Mona / Mike\nRyan / Aoi / Tactical · Polyart";
             if (text.text.StartsWith("角色收藏 /")) text.text = "角色收藏 / " + catalog.characters.Length;
         }
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);

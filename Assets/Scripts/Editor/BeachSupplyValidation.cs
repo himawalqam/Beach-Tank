@@ -24,6 +24,45 @@ public static class BeachSupplyValidation
     {
         return BeachValidationStorageScope.Run(RunIsolated);
     }
+    public static string PaidChoiceRegression()
+    {
+        return BeachValidationStorageScope.Run(() =>
+        {
+            int count=0;Action<bool,string> check=(ok,label)=>{if(!ok)throw new InvalidOperationException(label);count++;};
+            var memory=new MemoryStorage();BeachPlatformStorage.EditorValidationStorage=memory;BeachProgressStore.Load();
+            using(var fixture=new BeachPhoneUIValidation.Fixture(false))
+            {
+                var catalog=AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");
+                var avatar=UnityEngine.Object.Instantiate(catalog.Find(BeachCharacterCatalog.DefaultId).playerPrefab);avatar.transform.position=Vector3.one*18000;
+                var hp=avatar.GetComponent<Health>();var combat=avatar.GetComponent<PlayerCombat>();var input=avatar.GetComponent<PlayerInputRouter>();var player=avatar.GetComponent<PlayerController>();
+                Invoke(hp,"Awake");Invoke(input,"Awake");Invoke(combat,"Awake");Invoke(player,"Awake");Invoke(avatar.GetComponent<PlayerAnimation>(),"Awake");
+                var loop=new GameObject("Payment regression owner").AddComponent<BeachRunController>();var view=fixture.Root.GetComponent<BeachRunUI>();
+                Field(loop,"player",player);Field(loop,"combat",combat);Field(loop,"playerHealth",hp);Field(loop,"input",input);Field(loop,"view",view);
+                Field(loop,"director",new GameObject("Payment regression director").AddComponent<EnemyDirector>());
+                var bank=new BeachProgress(100,crystals:1);Field(loop,"progress",bank);Field(loop,"rewards",new BeachRewardService(bank,BeachProgressStore.Save));view.Bind(loop);
+                hp.TakeDamage(2000);loop.Run.Begin();loop.Run.OpenRevive();Field(loop,"reviveRemaining",15f);loop.RequestRevive();
+                check(hp.IsDead && loop.Progress.Coins==100 && loop.Progress.Crystals==1,"Coins or one crystal cannot buy rescue");
+                bank=new BeachProgress(100,crystals:2);Field(loop,"progress",bank);memory.writeFails=true;loop.RequestRevive();
+                check(hp.IsDead && loop.Progress.Coins==100 && loop.Progress.Crystals==2 && loop.Run.Phase==BeachRunPhase.Revive,"Failed crystal save grants nothing or spends nothing");
+                memory.writeFails=false;loop.RequestRevive();loop.RequestRevive();
+                check(!hp.IsDead && hp.CurrentHealth==hp.MaxHealth*.5f && loop.Progress.Coins==100 && loop.Progress.Crystals==0,"Two-crystal rescue pays once and restores half HP");
+                check(BeachProgressStore.Load().Crystals==0 && BeachProgressStore.Load().Coins==100,"Rescue payment is durable");
+                hp.ResetHealth();hp.TakeDamage(2000);loop.Run.OpenRevive();loop.Progress.AddCrystals(2);loop.RequestRevive();
+                check(hp.IsDead && loop.Progress.Crystals==2,"Crystal rescue quota cannot be reused");hp.ResetHealth();loop.Run.Revive();
+                bank=new BeachProgress(10);Field(loop,"progress",bank);Field(loop,"rewards",new BeachRewardService(bank,BeachProgressStore.Save));
+                var offer=(BeachBuild[])typeof(BeachRunController).GetField("choices",Private).GetValue(loop);offer[0]=BeachBuild.TideRounds;offer[1]=BeachBuild.ElectricEel;offer[2]=BeachBuild.TacticalReload;
+                loop.Run.OpenBuild();loop.ChooseUpgrade(1);
+                check(loop.Progress.Coins==10 && loop.Build.Count==0 && loop.Run.Phase==BeachRunPhase.Upgrade,"Unaffordable card cannot be granted");
+                memory.writeFails=true;loop.ChooseUpgrade(0);
+                check(loop.Progress.Coins==10 && loop.Build.Count==0 && loop.Run.Phase==BeachRunPhase.Upgrade,"Failed Build save grants nothing or spends nothing");
+                memory.writeFails=false;loop.ChooseUpgrade(0);loop.ChooseUpgrade(0);
+                check(loop.Progress.Coins==0 && loop.Build.Has(BeachBuild.TideRounds) && loop.Build.Count==1 && loop.Run.Phase==BeachRunPhase.Combat,"Card pays its price exactly once");
+                check(BeachProgressStore.Load().Coins==0,"Card payment is durable");
+                loop.Run.OpenBuild();loop.SkipUpgrade();check(loop.Progress.Coins==0 && loop.Build.Count==1 && loop.Run.Phase==BeachRunPhase.Combat,"Skip costs nothing and cannot trap a zero-coin wallet");
+            }
+            return count+" paid card/crystal-rescue checks passed; isolated stores, no Play Mode";
+        });
+    }
     private static string RunIsolated()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required.");
@@ -184,13 +223,20 @@ public static class BeachSupplyValidation
             Field(loop, "initialized", false);
             loop.OpenSupply(); loop.SkipSupply(); check(loop.Run.Phase == BeachRunPhase.Combat, "Full inventory cannot trap player in supply modal");
             Invoke(avatar.GetComponent<PlayerController>(), "Awake");
-            hp.TakeDamage(2000); loop.Run.OpenRevive(); Field(loop,"reviveRemaining",15f); Field(loop,"progress",new BeachProgress(44));
+            hp.TakeDamage(2000); loop.Run.OpenRevive(); Field(loop,"reviveRemaining",15f); Field(loop,"progress",new BeachProgress(100,crystals:1));
             loop.RequestRevive();
-            check(hp.IsDead && loop.Run.Phase==BeachRunPhase.Revive && loop.Progress.Coins==44,"Insufficient rescue coins preserve death, pending mission and wallet");
-            Field(loop,"progress",new BeachProgress(100)); loop.RequestRevive(); loop.RequestRevive();
-            check(!hp.IsDead && hp.CurrentHealth==50 && loop.Run.Phase==BeachRunPhase.Combat && loop.Progress.Coins==55,
-                "Paid rescue restores half health, resumes the mission and charges 45 exactly once");
-            check(BeachProgressStore.Load().Coins==55,"Paid rescue wallet persists before benefits");
+            check(hp.IsDead && loop.Run.Phase==BeachRunPhase.Revive && loop.Progress.Coins==100 && loop.Progress.Crystals==1,"Coins cannot pay rescue; insufficient crystals preserve death and wallet");
+            Field(loop,"progress",new BeachProgress(100,crystals:2)); loop.RequestRevive(); loop.RequestRevive();
+            check(!hp.IsDead && hp.CurrentHealth==50 && loop.Run.Phase==BeachRunPhase.Combat && loop.Progress.Coins==100 && loop.Progress.Crystals==0,
+                "Rescue restores half health and charges two crystals exactly once");
+            check(BeachProgressStore.Load().Crystals==0 && BeachProgressStore.Load().Coins==100,"Crystal rescue wallet persists before benefits");
+            var bank=new BeachProgress(10);Field(loop,"progress",bank);Field(loop,"rewards",new BeachRewardService(bank,BeachProgressStore.Save));
+            var offer=(BeachBuild[])typeof(BeachRunController).GetField("choices",Private).GetValue(loop);offer[0]=BeachBuild.TideRounds;offer[1]=BeachBuild.ElectricEel;offer[2]=BeachBuild.TacticalReload;
+            loop.Run.OpenBuild();loop.ChooseUpgrade(1);
+            check(loop.Progress.Coins==10 && loop.Build.Count==0 && loop.Run.Phase==BeachRunPhase.Upgrade,"Unaffordable Build grants nothing and leaves the offer open");
+            loop.ChooseUpgrade(0);loop.ChooseUpgrade(0);
+            check(loop.Progress.Coins==0 && loop.Build.Has(BeachBuild.TideRounds) && loop.Build.Count==1 && loop.Run.Phase==BeachRunPhase.Combat,"Card purchase deducts its displayed cost and double click grants only once");
+            check(BeachProgressStore.Load().Coins==0,"Build payment persisted");
             var supplySource = owner.GetComponent<BeachSupplyDirector>();
             Vector3 p; bool found = false;
             for (int i = 0; i < 6; i++)

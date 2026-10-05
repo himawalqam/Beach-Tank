@@ -26,8 +26,6 @@ public sealed class BeachRunController : MonoBehaviour
     private readonly BeachRunModel run = new BeachRunModel();
     private readonly BeachBuild[] choices = new BeachBuild[3];
     public BeachBuildState Build { get; } = new BeachBuildState();
-    private int pendingLevelBuilds;
-    public void QueueLevelBuilds(int previous, int current) => pendingLevelBuilds = Mathf.Min(5, pendingLevelBuilds + BeachBuildState.LevelChoices(previous, current));
     private readonly System.Random random = new System.Random();
     private readonly BeachAmmoInvitation ammoInvitation = new BeachAmmoInvitation();
     private BeachProgress progress;
@@ -64,7 +62,8 @@ public sealed class BeachRunController : MonoBehaviour
         if (characters != null)
         {
             int equipped = System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter);
-            if (equipped < 0 || !BeachEconomy.OwnsCharacter(progress, equipped)) profile.selectedCharacter = "default";
+            if (equipped < 0 || !characters.characters[equipped].Available || !BeachEconomy.OwnsCharacter(progress, equipped))
+            { profile.selectedCharacter = BeachCharacterCatalog.DefaultId; BeachProfileStore.Save(profile); }
         }
         BindSelectedCharacter();
         // Serialized references are set by the scene setup tool; do not create a parallel runtime bootstrap.
@@ -147,10 +146,6 @@ public sealed class BeachRunController : MonoBehaviour
         }
         if (run.Phase == BeachRunPhase.Combat)
         {
-            if (pendingLevelBuilds > 0 && Build.Count < BeachBuildState.MaxPicks && !playerHealth.IsDead && !onboarding.BlocksArrivals)
-            {
-                pendingLevelBuilds--; run.OpenBuild(); Build.Choices(choices, random); combat.SuspendShooting(); Present(); SaveCheckpoint(); return;
-            }
             bool held=onboarding.BlocksArrivals;
             onboarding.Tick(Time.deltaTime,player.transform.position,input.LookDegrees,input.Aim,combat.ShotsFired);
             if(held && !onboarding.BlocksArrivals)director.SetEncounterActive(true);
@@ -207,7 +202,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (chapterMission != null) chapterMission.End();
         director.ClearEncounter();
         run.Begin(selectedChapter);
-        Build.Reset(); pendingLevelBuilds = 0;
+        Build.Reset();
         freeReviveUsed = false;
         extraReviveUsed = false;
         rewards.BeginRun();
@@ -226,7 +221,9 @@ public sealed class BeachRunController : MonoBehaviour
         {
             freeReviveUsed = checkpoint.freeReviveUsed; extraReviveUsed = checkpoint.extraReviveUsed;
             rewards.BeginRun(extraReviveUsed, checkpoint.buildRerollUsed);
-            Build.Reset(checkpoint.buildMask); pendingLevelBuilds = checkpoint.pendingLevelBuilds;
+            Build.Reset(checkpoint.buildMask);
+            // Old XP-popup checkpoints resume their encounter without another offer.
+            if (run.Phase == BeachRunPhase.Upgrade && run.MidWaveBuild) run.CompleteBuild();
             if (adventure != null) adventure.RestoreProgress(checkpoint);
             if (run.Phase == BeachRunPhase.Upgrade)
             {
@@ -311,7 +308,10 @@ public sealed class BeachRunController : MonoBehaviour
     public void ChooseUpgrade(int index)
     {
         if (AdPlaceholderOpen || run.Phase != BeachRunPhase.Upgrade || index < 0 || index >= choices.Length) return;
-        if (!Build.Pick(choices[index])) return;
+        var card = choices[index];
+        if ((int)card < 0 || (int)card >= BeachBuildState.CardCount || Build.Has(card) || Build.Count >= BeachBuildState.MaxPicks) return;
+        if (!TryPay(BeachEconomy.BuildCost(card))) { view.ShowBuildPaymentError(); return; }
+        if (!Build.Pick(card)) return;
         if (soundscape != null) soundscape.Play(BeachAudioCue.Collect);
         FinishBuild();
     }
@@ -354,11 +354,11 @@ public sealed class BeachRunController : MonoBehaviour
         if (run.Phase != BeachRunPhase.Revive || AdPlaceholderOpen || reviveRemaining <= 0f) return;
         if (!freeReviveUsed)
         {
-            if (!playerHealth.IsDead || !TryPay(BeachEconomy.ReviveCost))
-            { view.UpdateRevive(reviveRemaining, "金币不足或保存失败 · 可结算后重新挑战"); return; }
+            if (!playerHealth.IsDead || !TryPayCrystals(BeachEconomy.ReviveCrystalCost))
+            { view.UpdateRevive(reviveRemaining, "海晶不足或保存失败 · 可观看视频或放弃"); return; }
             if (!playerHealth.Revive(playerHealth.MaxHealth * 0.5f) || !run.Revive()) return;
             freeReviveUsed = true; player.ResetForRun(player.transform.position, player.transform.rotation);
-            player.SetRunMovementBonus(run.Level(BeachUpgrade.Movement)); Present(); return;
+            player.SetRunMovementBonus(run.Level(BeachUpgrade.Movement)); Present(); SaveCheckpoint(); return;
         }
     }
     public void RequestAdRevive()
@@ -509,9 +509,15 @@ public sealed class BeachRunController : MonoBehaviour
     }
     private bool TryPay(int cost)
     {
-        if (!progress.TrySpendCoins(cost)) return false;
-        if (BeachProgressStore.Save(progress)) return true;
-        progress.CopyFrom(BeachProgressStore.Load()); return false;
+        var next = progress.Copy();
+        if (!next.TrySpendCoins(cost) || !BeachProgressStore.Save(next)) return false;
+        progress.CopyFrom(next); return true;
+    }
+    private bool TryPayCrystals(int cost)
+    {
+        var next = progress.Copy();
+        if (!next.TrySpendCrystals(cost) || !BeachProgressStore.Save(next)) return false;
+        progress.CopyFrom(next); return true;
     }
     public void SkipSupply()
     {
@@ -549,7 +555,7 @@ public sealed class BeachRunController : MonoBehaviour
         Time.timeScale = playing ? initialTimeScale : 0f;
         input.SetGameplayEnabled(playing);
         view.Show(run, progress, choices);
-        if (run.Phase == BeachRunPhase.Revive) view.SetReviveOffer(!freeReviveUsed, !extraReviveUsed && ads != null && ads.CanShow, progress.Coins);
+        if (run.Phase == BeachRunPhase.Revive) view.SetReviveOffer(!freeReviveUsed, !extraReviveUsed && ads != null && ads.CanShow, progress.Crystals);
         if (run.Phase != BeachRunPhase.Combat) SavePending();
     }
 
@@ -558,7 +564,7 @@ public sealed class BeachRunController : MonoBehaviour
         var checkpoint = run.CaptureCheckpoint();
         checkpoint.freeReviveUsed = freeReviveUsed; checkpoint.extraReviveUsed = extraReviveUsed;
         checkpoint.buildRerollUsed = rewards.RerollUsed;
-        checkpoint.buildMask = Build.Mask; checkpoint.pendingLevelBuilds = pendingLevelBuilds;
+        checkpoint.buildMask = Build.Mask; checkpoint.pendingLevelBuilds = 0;
         if (run.Phase == BeachRunPhase.Upgrade) { checkpoint.buildChoices = new int[3]; for (int i = 0; i < 3; i++) checkpoint.buildChoices[i] = (int)choices[i]; }
         if (adventure != null) { checkpoint.level = adventure.Model.Level; checkpoint.experience = adventure.Model.Experience; }
         if ((!checkpoint.upgradePending || checkpoint.midWaveBuild) && chapterMission != null) chapterMission.CaptureProgress(checkpoint);

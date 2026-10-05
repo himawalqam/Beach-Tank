@@ -43,8 +43,6 @@ public sealed class BeachBuildState
             || card == BeachBuild.TacticalReload && Has(BeachBuild.ShoreHunter) || card == BeachBuild.ShoreHunter && Has(BeachBuild.TacticalReload)) return 4;
         return 2;
     }
-    public static int LevelChoices(int before, int after)
-    { int count = 0; for (int level = 2; level <= 6; level++) if (before < level && after >= level) count++; return count; }
     private static readonly string[] titles = { "潮汐弹", "电鳗", "火药弹", "连锁火药", "战术装填", "近海猎手", "穿透弹", "压制火力", "猎杀本能", "应急补给", "背水一战", "潮汐护盾" };
     private static readonly string[] details = {
         "同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。",

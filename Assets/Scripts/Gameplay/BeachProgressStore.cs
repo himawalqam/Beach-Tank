@@ -64,7 +64,7 @@ public sealed class BeachProgress
     }
     public bool BuyCharacter(int index, int cost)
     {
-        if (index < 1 || index >= CharacterCount || OwnsCharacter(index)) return false;
+        if (index < 3 || index >= CharacterCount || OwnsCharacter(index)) return false;
         bool paid = BeachEconomy.CharacterUsesCrystals(index) ? TrySpendCrystals(cost) : TrySpendCoins(cost);
         if (!paid) return false; CharacterMask |= 1 << index; return true;
     }

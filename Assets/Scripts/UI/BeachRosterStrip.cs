@@ -16,11 +16,15 @@ public sealed class BeachRosterStrip : ScrollRect
         if (viewport == null || content == null || viewport.rect.width <= 0) return;
         lastSize = viewport.rect.size;
         float width = (lastSize.x - 24f) / 3.15f, step = width + 12f;
-        content.sizeDelta = new Vector2(content.childCount * step - 12f, lastSize.y);
+        int visible = 0;
+        for (int i = 0; i < content.childCount; i++) if (content.GetChild(i).gameObject.activeSelf) visible++;
+        content.sizeDelta = new Vector2(Mathf.Max(0, visible * step - 12f), lastSize.y);
+        int slot = 0;
         for (int i = 0; i < content.childCount; i++)
         {
-            var rect = (RectTransform)content.GetChild(i); rect.anchorMin = rect.anchorMax = new Vector2(0, 0.5f);
-            rect.pivot = new Vector2(0, 0.5f); rect.anchoredPosition = new Vector2(i * step, 0); rect.sizeDelta = new Vector2(width, lastSize.y - 8);
+            var rect = (RectTransform)content.GetChild(i); if (!rect.gameObject.activeSelf) continue;
+            rect.anchorMin = rect.anchorMax = new Vector2(0, 0.5f);
+            rect.pivot = new Vector2(0, 0.5f); rect.anchoredPosition = new Vector2(slot++ * step, 0); rect.sizeDelta = new Vector2(width, lastSize.y - 8);
         }
         float max = Mathf.Max(0, content.rect.width - viewport.rect.width);
         content.anchoredPosition = new Vector2(Mathf.Clamp(content.anchoredPosition.x, -max, 0), 0);
@@ -30,6 +34,8 @@ public sealed class BeachRosterStrip : ScrollRect
         Canvas.ForceUpdateCanvases(); Layout(); StopMovement();
         float max = Mathf.Max(0, content.rect.width - viewport.rect.width);
         float width = content.childCount > 0 ? ((RectTransform)content.GetChild(0)).rect.width : 0;
-        content.anchoredPosition = new Vector2(-Mathf.Clamp(index * (width + 12f), 0, max), 0);
+        int slot = 0;
+        for (int i = 0; i < Mathf.Min(index, content.childCount); i++) if (content.GetChild(i).gameObject.activeSelf) slot++;
+        content.anchoredPosition = new Vector2(-Mathf.Clamp(slot * (width + 12f), 0, max), 0);
     }
 }

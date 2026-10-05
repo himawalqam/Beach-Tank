@@ -234,11 +234,11 @@ public static class BeachPhoneUIValidation
                     safe.Find("GameplayHUD/HealthPanel/HealthTMP").GetComponent<TextMeshProUGUI>().text = "100 / 100";
                     safe.Find("GameplayHUD/CombatHUD/AmmoValue").GetComponent<TextMeshProUGUI>().text = "24 / 30";
                     if (screen == "RevivePanel")
-                    { model.OpenRevive(); view.Show(model,new BeachProgress(30),new BeachUpgrade[3]); view.SetReviveOffer(true,false,30); view.UpdateRevive(15); }
+                    { model.OpenRevive(); view.Show(model,new BeachProgress(30,crystals:2),new BeachUpgrade[3]); view.SetReviveOffer(true,true,2); view.UpdateRevive(15); }
                     if(screen=="UpgradePanel")
                     {model.OpenBuild();view.Show(model,rewardProgress,new[]{BeachBuild.TideRounds,BeachBuild.ElectricEel,BeachBuild.TacticalReload});}
                     if (screen == "ResultPanel" || screen == "VictoryPanel")
-                    { model.ClearWave();model.SkipUpgrade();model.ClearWave();model.SkipUpgrade();if(screen=="VictoryPanel")model.ClearWave();else model.Fail();view.Show(model,new BeachProgress(150),new BeachUpgrade[3]); }
+                    { model.ClearWave();model.SkipUpgrade();model.ClearWave();model.SkipUpgrade();if(screen=="VictoryPanel")model.ClearWave();else model.Fail();owner.Rewards.SealResult(model.EarnedCoins);view.Show(model,new BeachProgress(150),new BeachUpgrade[3]); }
                     if (screen == "SupplyPanel")
                     {
                         var supplyAvatar = new GameObject("Supply capture avatar");
@@ -299,6 +299,77 @@ public static class BeachPhoneUIValidation
             System.IO.File.WriteAllText(".utmp/controls-ui/typography.txt",report.ToString());
             if(report.Length>0)throw new InvalidOperationException("Typography overflow: "+report);
             return checkedLabels+" labels passed: no overflow at desktop / 1.5K / 2K sizes";
+        });
+    }
+
+    public static string FeedbackRegression()
+    {
+        return BeachValidationStorageScope.Run(() =>
+        {
+            int count=0; Action<bool,string> check=(ok,label)=>{if(!ok)throw new InvalidOperationException(label);count++;};
+            using(var fixture=new Fixture(false))
+            {
+                var view=fixture.Root.GetComponent<BeachRunUI>();var fields=new SerializedObject(view);
+                var owner=new GameObject("Feedback UI owner").AddComponent<BeachRunController>();var bank=new BeachProgress(1000,crystals:2);
+                Field(owner,"rewards",new BeachRewardService(bank,p=>true));owner.Rewards.BeginRun();view.Bind(owner);
+                foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(2400,1080),new Vector2Int(3200,1440)})
+                {
+                    foreach(string panel in new[]{"ResultPanel","UpgradePanel","RevivePanel"})BeachUITransition.Set(fixture.Safe.Find(panel).gameObject,false,true);
+                    fixture.Resize(size.x,size.y,new Rect(70,24,size.x-96,size.y-24));
+                    foreach(int chapter in new[]{1,25})
+                    {
+                        var model=new BeachRunModel();model.Begin(chapter);model.ClearWave();model.CompleteBuild();model.ClearWave();model.CompleteBuild();model.ClearWave();
+                        owner.Rewards.SealResult(model.EarnedCoins);view.Show(model,bank,new BeachBuild[3]);
+                        BeachUITransition.Set(fixture.Safe.Find("ResultPanel").gameObject,true,true);fixture.Layout();fixture.Camera.Render();
+                        var buttons=new Button[4];int index=0;
+                        foreach(string key in new[]{"restartButton","resultAdButton","resultMenuButton","resultUpgradeButton"})buttons[index++]=(Button)fields.FindProperty(key).objectReferenceValue;
+                        for(int i=0;i<buttons.Length;i++)
+                        {
+                            var bounds=fixture.Pixels((RectTransform)buttons[i].transform);
+                            for(int j=i+1;j<buttons.Length;j++)check(!bounds.Overlaps(fixture.Pixels((RectTransform)buttons[j].transform)),"Result actions overlap "+size+" "+buttons[i].name+"/"+buttons[j].name);
+                            var hit=fixture.Raycast(bounds.center);check(hit!=null && hit.GetComponentInParent<Button>()==buttons[i],"Result action cannot receive its own touch "+buttons[i].name);
+                        }
+                        foreach(var label in fixture.Safe.Find("ResultPanel").GetComponentsInChildren<TextMeshProUGUI>(false)){label.ForceMeshUpdate();check(!label.isTextOverflowing,"Result text overflow: "+label.name);}
+                    }
+                    var upgrade=new BeachRunModel();upgrade.Begin();upgrade.ClearWave();
+                    for(int first=0;first<12;first+=3)
+                    {
+                        view.Show(upgrade,bank,new[]{(BeachBuild)first,(BeachBuild)(first+1),(BeachBuild)(first+2)});
+                        BeachUITransition.Set(fixture.Safe.Find("UpgradePanel").gameObject,true,true);fixture.Layout();
+                        foreach(var label in fixture.Safe.Find("UpgradePanel").GetComponentsInChildren<TextMeshProUGUI>(false)){label.ForceMeshUpdate();check(!label.isTextOverflowing,"Build text overflow: "+label.text);}
+                    }
+                    var revive=new BeachRunModel();revive.Begin();revive.OpenRevive();view.Show(revive,bank,new BeachBuild[3]);
+                    var crystalButton=(Button)fields.FindProperty("reviveButton").objectReferenceValue;
+                    view.SetReviveOffer(true,true,1);check(!crystalButton.interactable,"One crystal cannot buy rescue");
+                    view.SetReviveOffer(true,true,2);check(crystalButton.interactable && crystalButton.GetComponentInChildren<TextMeshProUGUI>().text.Contains("2 海晶"),"Rescue shows two-crystal price");
+                    BeachUITransition.Set(fixture.Safe.Find("RevivePanel").gameObject,true,true);fixture.Layout();
+                    foreach(var label in fixture.Safe.Find("RevivePanel").GetComponentsInChildren<TextMeshProUGUI>(false)){label.ForceMeshUpdate();check(!label.isTextOverflowing,"Available revive text overflow: "+label.text);}
+                }
+                var crab=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Gameplay/TacticalEnemies/Charge.prefab"));
+                try
+                {
+                    foreach(var direction in new[]{Vector3.back,Vector3.left,Vector3.right})
+                    {
+                        crab.GetComponent<EnemyAI>().ArchetypeFace(direction);
+                        check(Vector3.Dot(crab.transform.forward,direction)>.999f,"Charge did not face locked direction");
+                        var bones=crab.GetComponentsInChildren<Transform>();var brow=bones.Single(t=>t.name=="Eyebrow.L");var head=bones.Single(t=>t.name=="Head");
+                        Vector3 front=brow.position-head.position;front.y=0;check(Vector3.Dot(front.normalized,direction)>.5f,"Crab visual front opposes charge");
+                    }
+                }
+                finally{UnityEngine.Object.DestroyImmediate(crab);}
+            }
+            var catalog=AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");var stored=BeachProfileStore.Load();BeachProgressStore.Load(stored,catalog);stored.selectedCharacter="default";check(BeachProfileStore.Save(stored),"Save retired selection in isolated store");
+            using(var fixture=new Fixture(true))
+            {
+                var menu=fixture.Root.GetComponent<BeachMainMenu>();Invoke(menu,"Start");Invoke(fixture.Root.GetComponent<BeachShopUI>(),"Start");
+                check(menu.Profile.selectedCharacter==BeachCharacterCatalog.DefaultId && menu.OwnsCharacter(BeachCharacterCatalog.DefaultIndex),"Retired selection did not migrate to a free compatible character");
+                ((Button)new SerializedObject(menu).FindProperty("charactersButton").objectReferenceValue).onClick.Invoke();fixture.Layout();
+                var strip=fixture.Safe.Find("CharacterPanel").GetComponentInChildren<BeachRosterStrip>(true);
+                check(strip.content.Cast<Transform>().Count(t=>t.gameObject.activeSelf)==9,"Collection contains retired cards");
+                fixture.Root.GetComponent<BeachShopUI>().Open();fixture.Layout();var shopFields=new SerializedObject(fixture.Root.GetComponent<BeachShopUI>());
+                for(int i=0;i<3;i++)check(!((Button)shopFields.FindProperty("characters").GetArrayElementAtIndex(i).objectReferenceValue).gameObject.activeSelf && !menu.PurchaseCharacter(i) && catalog.Find(catalog.characters[i].id)==null,"Retired character remains purchasable");
+            }
+            return count+" feedback regression checks passed in Edit Mode";
         });
     }
 

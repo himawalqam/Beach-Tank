@@ -107,7 +107,11 @@ public class EnemyAI : MonoBehaviour
     private BeachEnemyArchetype archetype;
     public void ArchetypeMove(Vector3 point) { currentState=AIState.Pursue; Navigate(point); Play(moveHash); }
     public void ArchetypeStop() { Stop(); Play(idleHash); }
-    public void ArchetypeFace(Vector3 direction) => Face(direction);
+    public void ArchetypeFace(Vector3 direction)
+    {
+        direction.y = 0f;
+        if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetRegistry() { activeEnemies.Clear(); nextIdentity = 0; }

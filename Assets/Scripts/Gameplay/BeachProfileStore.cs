@@ -16,7 +16,7 @@ public sealed class BeachControlPose
 public sealed class BeachProfile
 {
     public int unlockedChapter = 1;
-    public string selectedCharacter = "default";
+    public string selectedCharacter = BeachCharacterCatalog.DefaultId;
     // Read only from old envelopes, never consulted for ownership or written to v3.
     [NonSerialized] internal List<string> LegacyCharacterIds;
     public bool NeedsOwnershipMigration => LegacyCharacterIds != null;

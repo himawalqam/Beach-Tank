@@ -140,13 +140,14 @@ public sealed class BeachRunUI : MonoBehaviour
         SetUpgradeButton(resultUpgradeButton, progress);
         if (run.Phase == BeachRunPhase.Upgrade)
         {
-            if (stageHint != null) stageHint.text = (run.MidWaveBuild ? "经验升级 · 战斗已暂停" : "目标完成 · 阶段 " + run.Wave + "/3 已保存") + "\n选择构筑 · 仅本章有效";
+            if (stageHint != null) stageHint.text = "阶段 " + run.Wave + "/3 完成 · 本阶段仅选一次\n金币 " + progress.Coins + " · 可购买一张或跳过";
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
                 BeachBuild choice = choices[i];
                 BeachUIVariant.Build(upgradeButtons[i], choice);
                 upgradeLabels[i].text = "<b>" + BeachBuildState.Title(choice) + "</b>\n<size=80%>" + BeachBuildState.Description(choice)
-                    + "\n直接选择 · 本局有效</size>";
+                    + "\n" + BeachEconomy.BuildCost(choice) + " 金币 · 本局有效</size>";
+                upgradeButtons[i].interactable = progress.Coins >= BeachEconomy.BuildCost(choice);
             }
             if (rerollButton != null)
             {
@@ -158,6 +159,7 @@ public sealed class BeachRunUI : MonoBehaviour
         if (checkpointHint != null) checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 进度自动保存\n返回营地后可选择继续或重新开始";
         if (run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
         {
+            LayoutResultActions();
             bool victory = run.Phase == BeachRunPhase.Victory;
             bool final = run.Chapter == BeachChapterCatalog.ChapterCount;
             resultTitle.text = victory ? (final ? "海岸远征全部完成！" : "本章挑战完成！") : "下次再来，海岸等你！";
@@ -166,7 +168,7 @@ public sealed class BeachRunUI : MonoBehaviour
                 + "  ·  " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示")
                 + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
             resultAdButton.gameObject.SetActive(true);
-            resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "视频 · +" + run.EarnedCoins / 2 + " 金币（+50%）";
+            resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "额外金币 +50%\n<size=75%>视频 · +" + run.EarnedCoins / 2 + " 金币</size>";
             resultAdButton.interactable = controller != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
         }
         // Remove stale selection so holding Enter cannot activate a hidden menu button.
@@ -235,6 +237,16 @@ public sealed class BeachRunUI : MonoBehaviour
         UpdateEncounter(run, "清除本阶段全部敌人", Vector3.zero, false, living, pending, needsShore, nearest, player, facing);
     }
 
+    private void LayoutResultActions()
+    {
+        BeachUILayout.Region((RectTransform)restartButton.transform, new Vector2(.08f,.27f), new Vector2(.47f,.43f));
+        BeachUILayout.Region((RectTransform)resultAdButton.transform, new Vector2(.53f,.27f), new Vector2(.92f,.43f));
+        BeachUILayout.Region((RectTransform)resultMenuButton.transform, new Vector2(.08f,.07f), new Vector2(.47f,.21f));
+        BeachUILayout.Region((RectTransform)resultUpgradeButton.transform, new Vector2(.53f,.07f), new Vector2(.92f,.21f));
+    }
+    public void ShowBuildPaymentError()
+    { if (stageHint != null) stageHint.text = "金币不足或保存失败 · 未购买卡片\n可重新选择或跳过"; }
+
     private void Update()
     {
         if (!AdPlaceholderOpen || activeRewardAds == null || !activeRewardAds.Pending || BeachRuntimeCapabilities.DesktopTesting || activeRewardAds.NeedsConsent) return;
@@ -270,19 +282,19 @@ public sealed class BeachRunUI : MonoBehaviour
         activeRewardAds = null;
         BeachUITransition.Set(adPanel, false);
     }
-    public void SetReviveOffer(bool first, bool configured, int coins = int.MaxValue)
+    public void SetReviveOffer(bool first, bool configured, int crystals = int.MaxValue)
     {
-        bool affordable = coins >= BeachEconomy.ReviveCost;
-        if (reviveDetail != null) reviveDetail.text = "金币救援或视频救援 · 分别限本章一次\n恢复 50% 生命 · 保留任务进度 · 保护 3 秒\n钱包 " + coins + " 金币 · 放弃可直接结算";
+        bool affordable = crystals >= BeachEconomy.ReviveCrystalCost;
+        if (reviveDetail != null) reviveDetail.text = "2 海晶或观看视频 · 分别限本章一次\n恢复 50% 生命 · 保留任务进度 · 保护 3 秒\n钱包 " + crystals + " 海晶 · 放弃可直接结算";
         if (reviveButton != null)
         {
             reviveButton.interactable = first && affordable;
-            reviveButton.GetComponentInChildren<TextMeshProUGUI>().text = first ? BeachEconomy.ReviveCost + " 金币 · 50% HP" : "金币救援已使用";
+            reviveButton.GetComponentInChildren<TextMeshProUGUI>().text = first ? "2 海晶复活\n<size=75%>恢复 50% 生命</size>" : "海晶救援已使用";
         }
         if (adReviveButton != null)
         {
             adReviveButton.interactable = configured;
-            adReviveButton.GetComponentInChildren<TextMeshProUGUI>().text = configured ? "视频 · 50% HP\n<size=75%>剩余 1 次</size>" : "视频救援不可用";
+            adReviveButton.GetComponentInChildren<TextMeshProUGUI>().text = configured ? "视频复活\n<size=75%>50% 生命 · 1 次</size>" : "视频救援不可用";
         }
     }
 
