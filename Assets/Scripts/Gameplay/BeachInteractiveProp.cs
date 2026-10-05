@@ -18,6 +18,15 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
     private void OnEnable() { if (!activeProps.Contains(this)) activeProps.Add(this); }
     private void OnDisable() => activeProps.Remove(this);
     private readonly HitscanWeapon hitscan = new HitscanWeapon();
+    public static void DetonateNear(Vector3 point, float radius)
+    {
+        for (int i = activeProps.Count - 1; i >= 0; i--)
+        {
+            if (i >= activeProps.Count) continue;
+            var prop = activeProps[i];
+            if (prop != null && !prop.used && prop.kind == Kind.PowderBarrel && (prop.transform.position-point).sqrMagnitude <= radius*radius) prop.TakeDamage(100f);
+        }
+    }
     public float CurrentHealth => used ? 0f : durability;
     public string ActionTitle => kind == Kind.AmmoCrate ? "拾取弹药" : kind == Kind.MedicineChest ? "打开急救箱" : kind == Kind.PowderBarrel ? "引爆火药桶" : "发射岸防炮";
     public string Hint => kind == Kind.AmmoCrate ? "备弹 +24 · 免费" : kind == Kind.MedicineChest ? "恢复 20 生命 · 免费"
@@ -73,8 +82,10 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
             }
         }
         // Explosion damage affects living enemies; barrel propagation was handled above.
-        foreach (EnemyAI enemy in EnemyAI.ActiveEnemies)
+        for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0; i--)
         {
+            if (i >= EnemyAI.ActiveEnemies.Count) continue;
+            var enemy = EnemyAI.ActiveEnemies[i];
             if (enemy == null || enemy.State == EnemyAI.AIState.Dead || Vector3.Distance(enemy.transform.position, transform.position) > 6f) continue;
             Vector3 origin = transform.position + Vector3.up * 0.9f;
             Vector3 aim = enemy.transform.position + Vector3.up * 0.8f;

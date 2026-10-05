@@ -14,9 +14,13 @@ public sealed class BeachAdventureModel
     public int Defeat(bool boss, int bonus = 0)
     {
         Kills++; int reward = (boss ? 15 : 2) + Math.Max(0, bonus); Coins += reward;
-        if (Level < 15) Experience += boss ? 45 : 10;
+        AddExperience(boss ? 45 : 10);
+        return reward;
+    }
+    public void AddExperience(int amount)
+    {
+        if (Level < 15) Experience += Math.Max(0, amount);
         while (Level < 15 && Experience >= Needed) { Experience -= Needed; Level++; }
         if (Level == 15) Experience = 0;
-        return reward;
     }
 }

@@ -48,3 +48,10 @@ Unity Edit Mode：BeachEconomyValidation.Run 71 项通过，覆盖钱包 v2–v5
 - Existing weapon rig bindings, muzzle, tracer and impact assets retained. Magazine resets after the selected definition is applied.
 - `BeachWeaponGameplayValidation.Run()` passed 15 checks using real Unity physics in a disposable additive scene; penetration stops at walls and never damages the same multi-collider target twice. Compilation and Console error check passed.
 - This is physics verification, not a claim about human play feel or device performance; short PlayMode evaluation follows with the new chapter loop.
+
+## Phase 3 — chapter Build inventory
+
+- Twelve unique behavior cards, capped at seven picks. Direct-shot procs support wet/eel chain, powder/barrels, Dash reload/close combat, and sustained/focus output. Secondary damage cannot recursively re-trigger cards. Ammo drops cap at six and Dash reload transfers existing reserve.
+- Reuses Adventure XP. Short chapters use Lv2–6 choices (rather than Lv2/4/6/8/10, which rarely reached enough choices under the existing XP curve), plus two major objective choices. Representative 12-enemy chapter reaches five choices before the result. Objective completion grants 80 XP; interactions grant 10 XP.
+- Upgrade HP/damage growth removed. Mid-wave offers pause and resume the same encounter. Build mask, offer and queued levels persist in checkpoints. Active ad reroll is limited to one per chapter and preserves quota on resume.
+- `BeachBuildValidation.Run()` passed 28 checks covering checkpoint round trip, pacing, finite ammo, range/focus and real Health-based wet-chain behavior in a disposable scene. `BeachEconomyValidation.Run()` rerun after integration. Console errors: zero.

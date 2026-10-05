@@ -89,6 +89,9 @@ public class PlayerCombat : MonoBehaviour
     private int pelletHits;
     public int EquippedWeapon => equippedWeapon;
     public BeachWeaponDefinition Definition => BeachWeaponCatalog.Get(equippedWeapon);
+    private BeachBuildCombat build;
+    public void BindBuild(BeachBuildCombat effects) => build = effects;
+    public int TacticalReload() => ammo.Reload(Mathf.CeilToInt(maxAmmo * .3f));
     private float characterReload = 1f, characterRecoil = 1f;
     public void SetCharacterTraits(float reload, float recoil)
     { characterReload = Mathf.Clamp(reload, 0.6f, 1.2f); characterRecoil = Mathf.Clamp(recoil, 0.5f, 1.2f); }
@@ -381,12 +384,14 @@ public class PlayerCombat : MonoBehaviour
         int pellets = weapon.PelletCount + (equippedWeapon == 2 && mastery >= 1 ? 1 : 0);
         float spread = weapon.Spread * (aiming ? .3f : 1f) * (moving ? equippedWeapon == 1 && mastery >= 2 ? 1f : weapon.MoveAccuracy : 1f);
         if (Time.time < precisionBuffUntil) spread *= .6f;
+        if (build != null) spread *= build.BeginShot();
         float rotation = Random.Range(0f, Mathf.PI * 2f); bool anyHit = false;
         for (int i = 0; i < pellets; i++)
         {
             pelletDamaged = false;
             Vector3 shot = BeachWeaponBallistics.PelletDirection(direction, i, pellets, spread, rotation);
             int pierce = weapon.Pierce + (equippedWeapon == 3 && mastery >= 1 ? 1 : 0);
+            if (build != null) pierce += build.ExtraPierce;
             Vector3 end, normal; bool surface;
             ballistics.Cast(new Ray(origin, shot), weapon.Range, pierce, hitMask, transform,
                 resolveHit ?? (resolveHit = ResolveWeaponHit), out end, out normal, out surface);
@@ -394,7 +399,7 @@ public class PlayerCombat : MonoBehaviour
             if (shotFeedback != null && firePoint != null) shotFeedback.ShowShot(firePoint, end, surface, pelletDamaged, normal, i == 0);
             if (surface && !pelletDamaged && soundscape != null && i == 0) soundscape.Play(BeachAudioCue.WorldHit, end);
         }
-        if (!anyHit) { consecutiveHits = aimedHits = 0; streakTarget = null; }
+        if (!anyHit) { consecutiveHits = aimedHits = 0; streakTarget = null; if (build != null) build.Miss(); }
         if (equippedWeapon == 2 && mastery >= 3 && pelletTarget != null && pelletHits >= 6
             && (pelletTarget.transform.position - origin).sqrMagnitude <= 49f)
         {
@@ -415,7 +420,14 @@ public class PlayerCombat : MonoBehaviour
         float damage = shotDamage * (shotAiming ? 1f + Definition.AimBonus + (equippedWeapon == 0 && mastery >= 2 ? .15f : 0f) : 1f);
         if (equippedWeapon == 2) damage *= Mathf.Lerp(1f,.35f,Mathf.InverseLerp(6f,16f,hit.distance));
         if (equippedWeapon == 3 && mastery >= 2 && shotAiming && hit.point.y > hit.collider.bounds.center.y) damage *= 1.35f;
+        if (build != null)
+        {
+            damage = build.Damage(damage, hp, (hit.point-transform.position).magnitude);
+            var prop = hit.collider.GetComponentInParent<BeachInteractiveProp>();
+            if (prop != null && prop.PropKind == BeachInteractiveProp.Kind.PowderBarrel && build.ChainPowder) damage *= 2f;
+        }
         if (!HitscanWeapon.ApplyDamage(hit, damage)) return;
+        if (build != null) build.Hit(hp, damage, alive);
         pelletDamaged = true;
         if (!alive || hp == null || hit.collider.GetComponentInParent<EnemyAI>() == null) return;
         if (streakTarget == hp) consecutiveHits++; else { streakTarget = hp; consecutiveHits = 1; aimedHits = 0; }
@@ -432,7 +444,6 @@ public class PlayerCombat : MonoBehaviour
     {
         IsShooting = true;
         if (delay > 0f) yield return new WaitForSeconds(delay);
-        WaitForSeconds shotInterval = interval > 0f ? new WaitForSeconds(interval) : null;
 
         for (int i = 0; i < shotsToFire; i++)
         {
@@ -452,7 +463,7 @@ public class PlayerCombat : MonoBehaviour
             if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);
 
             FireHitscan(isAiming);
-            if (i < shotsToFire - 1) yield return shotInterval;
+            if (i < shotsToFire - 1) { float ready = Time.time + interval * (build != null ? build.IntervalFactor : 1f); while (Time.time < ready) yield return null; }
         }
 
         if (currentFireMode == FireMode.Auto) InterruptShooting();

@@ -22,6 +22,7 @@ public sealed class BeachAdventure : MonoBehaviour
     private float novaRadius = 8f, novaDamageMultiplier = 1f, novaProtection = 0.4f;
     private string dashTitle = "冲刺", novaTitle = "潮汐";
     private int characterBonus;
+    private BeachBuildCombat buildCombat;
     private bool pendingSave;
     private float nextSave;
     private Tween experienceMotion, feedbackMotion;
@@ -34,6 +35,9 @@ public sealed class BeachAdventure : MonoBehaviour
     public void Configure(BeachRunController run, PlayerController avatar, PlayerCombat weapon, Health hp, PlayerInputRouter controls)
     {
         owner = run; player = avatar; combat = weapon; health = hp; input = controls; baseHealth = hp.MaxHealth;
+        buildCombat = avatar.GetComponent<BeachBuildCombat>();
+        if (buildCombat == null) buildCombat = avatar.gameObject.AddComponent<BeachBuildCombat>();
+        buildCombat.Bind(run.Build, weapon, hp); weapon.BindBuild(buildCombat);
         displayedDash = displayedNova = -2;
         soundscape = BeachAudio.FindInScene(this);
         var entry = run.Characters != null ? run.Characters.Find(run.CharacterId) : null;
@@ -51,6 +55,7 @@ public sealed class BeachAdventure : MonoBehaviour
     public void Begin()
     {
         Model.Reset(); dashReady = novaReady = 0f;
+        buildCombat.ResetRun();
         displayedLevel = displayedExperience = -1; displayedDash = displayedNova = -2;
         pendingSave = false; nextSave = Time.unscaledTime + 4f;
         health.SetEncounterMaxHealth(baseHealth);
@@ -68,9 +73,8 @@ public sealed class BeachAdventure : MonoBehaviour
         if (Model.Level > previous)
         {
             if (soundscape != null) soundscape.Play(BeachAudioCue.Upgrade);
-            health.IncreaseMaximum((Model.Level - previous) * 8f);
-            combat.ConfigureAdventure(owner.Progress.SelectedWeapon, Model.Level);
-            Message("升级 Lv." + Model.Level + "！  伤害 +2.5% · 生命上限 +8 · 恢复生命");
+            owner.QueueLevelBuilds(previous, Model.Level);
+            Message("升级 Lv." + Model.Level + "！  准备选择本局构筑");
             BeachAbilityRing.Create(player.transform.position, new Color(1f, 0.8f, 0.25f), 2.8f);
         }
         else Message((boss ? "首领击破！" : "击杀！") + "  金币 +" + coins + "  经验 +" + (boss ? 45 : 10));
@@ -79,13 +83,14 @@ public sealed class BeachAdventure : MonoBehaviour
     public void RestoreProgress(BeachChapterCheckpoint checkpoint)
     {
         Model.Restore(checkpoint.level, checkpoint.experience);
-        health.SetEncounterMaxHealth(baseHealth + (Model.Level - 1) * 8f);
+        health.SetEncounterMaxHealth(baseHealth);
         combat.ConfigureAdventure(owner.Progress.SelectedWeapon, Model.Level); Refresh();
     }
     public void Dash()
     {
         if (!CanAct() || DashRemaining > 0f || !player.BeginDash()) return;
-        dashReady = Time.time + dashDuration;
+        dashReady = Time.time + dashDuration * (buildCombat.LowHealth ? .7f : 1f);
+        buildCombat.Dash();
         if (soundscape != null) soundscape.Play(BeachAudioCue.Dash);
         BeachAbilityRing.Create(player.transform.position, new Color(0.25f, 0.9f, 1f), 1.1f);
     }
@@ -100,13 +105,19 @@ public sealed class BeachAdventure : MonoBehaviour
         {
             var enemy = enemies[i]; if (enemy == null || enemy.State == EnemyAI.AIState.Dead) continue;
             if ((enemy.transform.position - player.transform.position).sqrMagnitude > novaRadius * novaRadius) continue;
-            enemy.GetComponent<Health>().TakeDamage(45f * novaDamageMultiplier * (1f + (Model.Level - 1) * 0.025f)); hits++;
+            var enemyHealth = enemy.GetComponent<Health>();
+            enemyHealth.TakeDamage(45f * novaDamageMultiplier); buildCombat.NovaHit(enemyHealth); hits++;
         }
-        health.Protect(novaProtection);
+        health.Protect(Mathf.Max(novaProtection, buildCombat.NovaProtection));
         BeachAbilityRing.Create(player.transform.position, new Color(0.1f, 0.8f, 1f), novaRadius);
         Message(novaTitle + "爆发 · 命中 " + hits + " 个敌人");
     }
     private bool CanAct() => owner != null && owner.Run.Phase == BeachRunPhase.Combat && input.GameplayEnabled && !health.IsDead && Time.timeScale > 0f;
+    public void AwardObjectiveExperience(int amount)
+    {
+        int previous = Model.Level; Model.AddExperience(amount); owner.QueueLevelBuilds(previous, Model.Level);
+        Message("目标经验 +" + amount + " · Lv." + Model.Level); Refresh();
+    }
     private void Update()
     {
         if (pendingSave && owner != null && Time.unscaledTime >= nextSave)

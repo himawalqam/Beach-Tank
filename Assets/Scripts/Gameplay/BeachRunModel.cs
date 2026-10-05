@@ -15,6 +15,14 @@ public sealed class BeachRunModel
     public int EarnedCoins { get; private set; }
     public int CompletedWaves { get; private set; }
     public int Chapter { get; private set; } = 1;
+    public bool MidWaveBuild { get; private set; }
+    public bool OpenBuild() { if (Phase != BeachRunPhase.Combat) return false; MidWaveBuild = true; Phase = BeachRunPhase.Upgrade; return true; }
+    public bool CompleteBuild()
+    {
+        if (Phase != BeachRunPhase.Upgrade) return false;
+        if (!MidWaveBuild) Wave++;
+        MidWaveBuild = false; Phase = BeachRunPhase.Combat; return true;
+    }
     public int BossTier => Wave == WaveCount ? BeachChapterCatalog.Get(Chapter).BossTier : 0;
     public int Level(BeachUpgrade upgrade) => upgrades[(int)upgrade];
     public void AddKillReward(int amount) { if (Phase == BeachRunPhase.Combat && amount > 0) EarnedCoins += amount; }
@@ -24,14 +32,15 @@ public sealed class BeachRunModel
     public BeachChapterCheckpoint CaptureCheckpoint()
     {
         var checkpoint = new BeachChapterCheckpoint { chapter = Chapter, wave = Wave, earnedCoins = EarnedCoins,
-            upgradePending = Phase == BeachRunPhase.Upgrade };
+            upgradePending = Phase == BeachRunPhase.Upgrade, midWaveBuild = MidWaveBuild };
         Array.Copy(upgrades, checkpoint.upgrades, upgrades.Length); return checkpoint;
     }
     public bool Restore(BeachChapterCheckpoint checkpoint)
     {
         if (checkpoint == null || !checkpoint.Valid) return false;
         Chapter = checkpoint.chapter; Wave = checkpoint.wave; EarnedCoins = checkpoint.earnedCoins;
-        CompletedWaves = Wave - 1 + (checkpoint.upgradePending ? 1 : 0);
+        MidWaveBuild = checkpoint.midWaveBuild;
+        CompletedWaves = Wave - 1 + (checkpoint.upgradePending && !MidWaveBuild ? 1 : 0);
         Array.Copy(checkpoint.upgrades, upgrades, upgrades.Length);
         Phase = checkpoint.upgradePending ? BeachRunPhase.Upgrade : BeachRunPhase.Combat; return true;
     }
@@ -43,12 +52,14 @@ public sealed class BeachRunModel
         Wave = 1;
         EarnedCoins = CompletedWaves = 0;
         Phase = BeachRunPhase.Combat;
+        MidWaveBuild = false;
     }
 
     public int ClearWave()
     {
         if (Phase != BeachRunPhase.Combat) return 0;
         int reward = rewards[Wave - 1];
+        MidWaveBuild = false;
         EarnedCoins += reward;
         CompletedWaves++;
         Phase = Wave == WaveCount ? BeachRunPhase.Victory : BeachRunPhase.Upgrade;
@@ -67,7 +78,7 @@ public sealed class BeachRunModel
     public bool SkipUpgrade()
     {
         if (Phase != BeachRunPhase.Upgrade) return false;
-        Wave++; Phase = BeachRunPhase.Combat; return true;
+        return CompleteBuild();
     }
 
     public bool Pause()

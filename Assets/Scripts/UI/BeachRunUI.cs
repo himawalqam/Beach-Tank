@@ -43,6 +43,7 @@ public sealed class BeachRunUI : MonoBehaviour
     private BeachRunController controller;
     private BeachRewardedAds activeRewardAds;
     private UnityEngine.UI.Button adReviveButton;
+    private UnityEngine.UI.Button rerollButton;
     private string missionHeading = "";
     private int headingChapter = -1, headingWave = -1;
     private string objectiveText, compactObjective, writtenObjective, writtenDirection;
@@ -82,6 +83,15 @@ public sealed class BeachRunUI : MonoBehaviour
         if (simulateAdButton != null) simulateAdButton.onClick.AddListener(owner.SimulateRewardAd);
         if (skipSupplyButton != null) skipSupplyButton.onClick.AddListener(owner.SkipSupply);
         if (skipUpgradeButton != null) skipUpgradeButton.onClick.AddListener(owner.SkipUpgrade);
+        if (skipUpgradeButton != null)
+        {
+            rerollButton = Instantiate(skipUpgradeButton, skipUpgradeButton.transform.parent); rerollButton.name = "BuildReroll";
+            rerollButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent(); rerollButton.onClick.AddListener(owner.RequestBuildReroll);
+            var rect = (RectTransform)skipUpgradeButton.transform; var clone = (RectTransform)rerollButton.transform;
+            float middle = (rect.anchorMin.x + rect.anchorMax.x) * .5f;
+            BeachUILayout.Region(clone, new Vector2(middle + .015f, rect.anchorMin.y), rect.anchorMax);
+            BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - .015f, rect.anchorMax.y));
+        }
         if (collectSupplyButton != null) collectSupplyButton.onClick.AddListener(owner.CollectNearbySupply);
         if (reviveButton != null) reviveButton.onClick.AddListener(owner.RequestRevive);
         if (reviveButton != null)
@@ -105,7 +115,9 @@ public sealed class BeachRunUI : MonoBehaviour
         }
     }
 
-    public void Show(BeachRunModel run, BeachProgress progress, BeachUpgrade[] choices)
+    public void Show(BeachRunModel run, BeachProgress progress, BeachUpgrade[] legacy)
+    { var cards = new BeachBuild[legacy.Length]; for (int i = 0; i < cards.Length; i++) cards[i] = (BeachBuild)(int)legacy[i]; Show(run,progress,cards); }
+    public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
     {
         BeachUITransition.Set(gameplayHud, run.Phase == BeachRunPhase.Combat);
         BeachUITransition.Set(menuPanel, run.Phase == BeachRunPhase.Menu);
@@ -125,12 +137,18 @@ public sealed class BeachRunUI : MonoBehaviour
         SetUpgradeButton(resultUpgradeButton, progress);
         if (run.Phase == BeachRunPhase.Upgrade)
         {
-            if (stageHint != null) stageHint.text = "目标完成 · 阶段 " + run.Wave + "/3 已保存\n下一步：选择强化，开始" + BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave + 1);
+            if (stageHint != null) stageHint.text = (run.MidWaveBuild ? "经验升级 · 战斗已暂停" : "目标完成 · 阶段 " + run.Wave + "/3 已保存") + "\n选择构筑 · 仅本章有效";
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
-                BeachUpgrade choice = choices[i];
-                upgradeLabels[i].text = Titles[(int)choice] + "\n<size=80%>" + Descriptions[(int)choice]
+                BeachBuild choice = choices[i];
+                upgradeLabels[i].text = BeachBuildState.Title(choice) + "\n<size=80%>" + BeachBuildState.Description(choice)
                     + "\n直接选择 · 本局有效</size>";
+            }
+            if (rerollButton != null)
+            {
+                bool used = controller != null && controller.Rewards.RerollUsed;
+                rerollButton.GetComponentInChildren<TextMeshProUGUI>().text = used ? "本章重抽已用" : "视频 · 重抽三张\n本章 1 次";
+                rerollButton.interactable = controller != null && controller.Rewards.CanOffer(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
             }
         }
         if (checkpointHint != null) checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 进度自动保存\n返回营地后可选择继续或重新开始";
@@ -144,8 +162,8 @@ public sealed class BeachRunUI : MonoBehaviour
                 + "  ·  " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示")
                 + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
             resultAdButton.gameObject.SetActive(true);
-            resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller.Rewards.ResultUsed ? "额外金币已领取" : "视频 · +" + controller.Rewards.ResultBonus + " 金币（+50%）";
-            resultAdButton.interactable = controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
+            resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "视频 · +" + run.EarnedCoins / 2 + " 金币（+50%）";
+            resultAdButton.interactable = controller != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
         }
         // Remove stale selection so holding Enter cannot activate a hidden menu button.
         if (UnityEngine.EventSystems.EventSystem.current != null)
