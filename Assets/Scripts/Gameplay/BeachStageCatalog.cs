@@ -32,11 +32,11 @@ public static class BeachStageCatalog
     private static BeachStageDefinition Ship(string title) => new BeachStageDefinition(BeachMissionType.Escort, title);
     private static readonly BeachStageDefinition[][] stages =
     {
-        new[]{Kill("学会移动与射击"), new BeachStageDefinition(BeachMissionType.Recover,"走向蓝色光圈 · 走近补给箱",2), new BeachStageDefinition(BeachMissionType.Sprint,"走向蓝色光圈 · 到达撤离点",2,radius:3f)},
+        new[]{Kill("教学 · 移动、瞄准与射击"), Kill("组合 · 横向 Dash 躲冲锋"), Kill("考试 · 冲锋蟹与射手组合")},
         new[]{Hold("校准双浮标",2,5), Guard("保护回波中继",22), Hold("夺回岸线",1,8)},
         new[]{Collect("沉船拾荒",3), Carry("补给转运",2,100), Route("携情报撤离",3,80)},
-        new[]{Break("引爆岸防炮",2), Kill("火药连锁",Chain), Break("拆除火药仓",3)},
-        new[]{Live("穿过黑雨",24,Rain), Guard("风雨中守灯",24,Rain), Kill("黑雨巨蟹",Rain)},
+        new[]{Break("教学 · 引爆火药桶摧毁炮位",2), Carry("组合 · 搬运炸药时无法 Dash",2,120,Chain), Kill("考试 · 环境爆破破开巨蟹甲壳",Chain)},
+        new[]{Live("教学 · 离开锁定炮击落点",18,Rain), Kill("组合 · 炮击下处理冲锋蟹",Rain), Kill("考试 · 炮击与破甲窗口",Rain|Chain)},
         new[]{Carry("药品归仓",3,120), Guard("保护救护站",28), Collect("抢救最后药品",2,65)},
         new[]{Hold("灯塔接力",3,5), Route("信号接力跑",4,85), Hold("最后的光",1,10)},
         new[]{Break("炮列沉默",3,Rain|Chain), Route("穿越炮火",3,75,Rain), Break("拔除主炮",1,Rain)},

@@ -24,8 +24,12 @@ public sealed class BeachBossController : MonoBehaviour
     public bool Telegraphing { get; private set; }
     public bool Enraged { get; private set; }
     public string Title => Tier == 1 ? "巨蟹守卫" : Tier == 2 ? "潮汐海怪" : "烈焰幼龙";
-    public string Mechanic => (Enraged ? "狂怒 · " : "") + (Tier == 1 ? "近身震地 · 退出红圈再反击" : Tier == 2 ? "半血召唤护卫 · 清理小怪再集火" : "连续空袭 · 离开红圈区域再反击");
+    public string Mechanic => (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / Nova 破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "连续空袭 · 离开红圈区域再反击");
     public bool GuardsCalled { get; private set; }
+    private float armorBrokenUntil;
+    public bool ArmorClosed => Tier==1 && Time.time>=armorBrokenUntil;
+    public float DirectDamageFactor => ArmorClosed ? .3f : 1f;
+    public void BreakArmor() { if(Tier==1) { armorBrokenUntil=Time.time+6f;BeachVfx.Play(BeachVfx.Cue.GroundSlam,transform.position); } }
     private EnemyDirector director;
     private BeachAudio soundscape;
     private Transform player;
@@ -35,6 +39,7 @@ public sealed class BeachBossController : MonoBehaviour
     private float nextPulse, releaseAt;
     private LineRenderer ring;
     private Material ringMaterial;
+    private LineRenderer armorArc;
     private bool active = true;
     private EnemyAI combat;
     private readonly HitscanWeapon vision = new HitscanWeapon();
@@ -43,6 +48,7 @@ public sealed class BeachBossController : MonoBehaviour
     public void Configure(int tier, Transform target, PlayerWaterRefuge playerRefuge, EnemyDirector owner = null, int chapter = 1)
     {
         Tier = Mathf.Clamp(tier, 1, 3); player = target; refuge = playerRefuge;
+        armorBrokenUntil=0f;
         soundscape = BeachAudio.FindInScene(this);
         director = owner; GuardsCalled = false; active = true; CancelPulse();
         playerHealth = target != null ? target.GetComponent<Health>() : null;
@@ -62,6 +68,7 @@ public sealed class BeachBossController : MonoBehaviour
     private void Update() => TickEncounter(Time.time, Time.deltaTime);
     public void TickEncounter(float now, float deltaTime)
     {
+        if (Tier == 1) DrawArmor();
         if (Health != null && Health.IsDead) { CancelPulse(); return; }
         if (!active || Health == null || player == null || playerHealth == null || playerHealth.IsDead || deltaTime <= 0) return;
         if (!Enraged && Health.CurrentHealth <= Health.MaxHealth * .5f)
@@ -139,7 +146,25 @@ public sealed class BeachBossController : MonoBehaviour
         Telegraphing = false; airBarrage.Cancel(); if (ring != null) ring.enabled = false;
         foreach (var warning in airRings) if (warning != null) warning.enabled = false;
     }
-    private void OnDisable() => CancelPulse();
+    private void DrawArmor()
+    {
+        if (armorArc == null)
+        {
+            var shell = new GameObject("Closed shell highlight"); shell.transform.SetParent(transform, false);
+            armorArc = shell.AddComponent<LineRenderer>(); armorArc.useWorldSpace = true; armorArc.positionCount = 21;
+            armorArc.sharedMaterial = Resources.Load<Material>("BeachAdventure/AbilityGlow");
+            armorArc.startColor = armorArc.endColor = new Color(.3f,.85f,1f); armorArc.widthMultiplier = .14f;
+            armorArc.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; armorArc.receiveShadows = false;
+        }
+        armorArc.enabled = ArmorClosed && Health != null && !Health.IsDead;
+        if (!armorArc.enabled) return;
+        for (int i=0; i<21; i++)
+        {
+            float angle = Mathf.Lerp(-100f,100f,i/20f)*Mathf.Deg2Rad;
+            armorArc.SetPosition(i,transform.position+Vector3.up*1.1f+(transform.forward*Mathf.Cos(angle)+transform.right*Mathf.Sin(angle))*2f);
+        }
+    }
+    private void OnDisable() { CancelPulse(); if (armorArc != null) armorArc.enabled = false; }
     private void OnDestroy() { if (ringMaterial != null) { if (Application.isPlaying) Destroy(ringMaterial); else DestroyImmediate(ringMaterial); } }
 }
 

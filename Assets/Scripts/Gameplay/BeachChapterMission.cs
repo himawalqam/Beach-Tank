@@ -41,6 +41,17 @@ public sealed class BeachChapterMission : MonoBehaviour
     private PlayerCombat combat;
     private PlayerWaterRefuge refuge;
     private GameObject missionRoot;
+    private static BeachChapterMission current;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void ResetCurrent()=>current=null;
+    public static void BlastObjectives(Vector3 point,float radius,float damage)
+    {
+        if(current==null || current.missionType!=BeachMissionType.Demolish)return;
+        for(int i=current.objectiveObjects.Count-1;i>=0;i--)
+        {
+            var target=current.objectiveObjects[i];if(target==null || !target.activeSelf || (target.transform.position-point).sqrMagnitude>radius*radius)continue;
+            var hp=target.GetComponent<Health>();if(hp!=null)hp.TakeDamage(damage);
+        }
+    }
     public BeachEscortMission Escort { get; private set; }
     public string FailureReason { get; private set; }
     private readonly List<GameObject> objectiveObjects = new List<GameObject>();
@@ -75,6 +86,7 @@ public sealed class BeachChapterMission : MonoBehaviour
     public string ObjectiveStatus { get; private set; } = "";
     public Vector3 ObjectivePosition { get; private set; }
     public bool HazardTelegraphing => barrage.Active;
+    public bool IsExplosiveCargo => active && cargoCarried && chapter != null && chapter.Id==4;
     public bool IsObjectiveMission => missionType != BeachMissionType.Eliminate;
     public bool RequiresRegionVisit => townLayout != null && missionType == BeachMissionType.Eliminate;
     public int ProgressStamp => objectiveCount + (Escort != null ? Escort.CompletedStops * 8 : 0) + (cargoCarried ? 64 : 0);
@@ -90,6 +102,7 @@ public sealed class BeachChapterMission : MonoBehaviour
     public void Begin(int chapterId, int wave)
     {
         Cleanup();
+        current=this;
         chapter = BeachChapterCatalog.Get(chapterId);
         stage = BeachStageCatalog.Get(chapterId, wave); stageWave = wave;
         missionType = stage.Mission; stageOrigin = townLayout != null ? townLayout.Stage(wave).center : player.position;
@@ -294,6 +307,16 @@ public sealed class BeachChapterMission : MonoBehaviour
             health.OnTakeDamageEvent += amount => BeachVfx.Play(BeachVfx.Cue.Impact, target.transform.position + Vector3.up);
             health.OnDeath += () => { BeachVfx.Play(BeachVfx.Cue.Blast,target.transform.position + Vector3.up * .4f); RegisterObjective(target); };
             objectiveObjects.Add(target);
+            if(chapter.Id==4 && stageWave==1)
+            {
+                Vector3 barrelPoint=ProjectGround(target.transform.position+player.right*2.5f);
+                var barrel=SpawnModel("barrel",barrelPoint,Quaternion.identity);
+                if(barrel!=null)
+                {
+                    var box=barrel.GetComponent<BoxCollider>();if(box==null)box=barrel.AddComponent<BoxCollider>();BeachCollisionGeometry.FitBox(barrel,box);
+                    var interaction=barrel.AddComponent<BeachInteractiveProp>();interaction.Initialize(BeachInteractiveProp.Kind.PowderBarrel,player,combat,playerHealth,enemies);interaction.ChainEnabled=true;props.Add(interaction);
+                }
+            }
         }
     }
 
@@ -358,6 +381,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         point.SetActive(false);
         BeachVfx.Play(BeachVfx.Cue.Collect,point.transform.position+Vector3.up);
         objectiveCount++;
+        var adventure=GetComponent<BeachAdventure>();if(adventure!=null && Application.isPlaying)adventure.AwardObjectiveExperience(15);
         if (objectiveCount < objectiveGoal) objectiveObjects[objectiveCount].SetActive(true);
         else ObjectiveComplete = true;
     }
@@ -485,6 +509,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         {
             if (cargoCarried) return;
             cargoCarried = true; pickup.gameObject.SetActive(false);
+            var adventure=GetComponent<BeachAdventure>();if(adventure!=null && Application.isPlaying)adventure.AwardObjectiveExperience(15);
             BeachVfx.Play(BeachVfx.Cue.Collect,pickup.transform.position+Vector3.up); RefreshStatus(); return;
         }
         BeachVfx.Play(BeachVfx.Cue.Collect,pickup.transform.position+Vector3.up);
@@ -526,6 +551,7 @@ public sealed class BeachChapterMission : MonoBehaviour
             ObjectivePosition = depotPosition;
             if (!cargoCarried) foreach(var item in objectiveObjects) if(item != null && item.activeSelf) { ObjectivePosition = item.transform.position; break; }
             ObjectiveStatus = (cargoCarried ? "送回蓝色仓库 " : "走近蓝箱搬运物资 ") + objectiveCount + "/" + objectiveGoal;
+            if(IsExplosiveCargo)ObjectiveStatus+=" · 携带炸药时无法 Dash";
         }
         else if (missionType == BeachMissionType.Sprint)
         { if(objectiveCount < objectiveObjects.Count) ObjectivePosition = objectiveObjects[objectiveCount].transform.position; ObjectiveStatus = "前往蓝圈撤离点 " + objectiveCount + "/" + objectiveGoal; }
@@ -547,6 +573,7 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     private void Cleanup()
     {
+        if(current==this)current=null;
         barrage.Cancel(); System.Array.Clear(barrageMarkers, 0, barrageMarkers.Length);
         foreach(var enemy in defenders) if(enemy != null && enemy.State != EnemyAI.AIState.Dead) enemy.ConfigureTarget(player,refuge);
         defenders.Clear(); defenseHealth = null; depot = heatMarker = null;

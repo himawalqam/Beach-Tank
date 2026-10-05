@@ -58,6 +58,7 @@ public sealed class BeachBuildCombat : MonoBehaviour
     public bool ChainPowder => build != null && build.Has(BeachBuild.ChainPowder);
     public static void Explode(Vector3 point, float radius, float damage, bool barrels, BeachVfx.Cue cue = BeachVfx.Cue.PowderBlast)
     {
+        BeachChapterMission.BlastObjectives(point,radius,damage);
         BeachVfx.Play(cue, point + Vector3.up * .5f);
         BeachAbilityRing.Create(point, cue==BeachVfx.Cue.FishBlast?new Color(1f,.35f,.1f):new Color(1f,.75f,.15f),radius);
         for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0; i--)
@@ -65,7 +66,7 @@ public sealed class BeachBuildCombat : MonoBehaviour
             if (i >= EnemyAI.ActiveEnemies.Count) continue;
             var enemy = EnemyAI.ActiveEnemies[i];
             if (enemy != null && enemy.State != EnemyAI.AIState.Dead && (enemy.transform.position-point).sqrMagnitude <= radius*radius)
-                enemy.GetComponent<Health>().TakeDamage(damage);
+            { var boss=enemy.GetComponent<BeachBossController>();if(boss!=null)boss.BreakArmor();enemy.GetComponent<Health>().TakeDamage(damage); }
         }
         if (barrels) BeachInteractiveProp.DetonateNear(point, radius);
     }

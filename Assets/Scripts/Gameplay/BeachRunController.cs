@@ -50,6 +50,7 @@ public sealed class BeachRunController : MonoBehaviour
     private float nextCheckpoint;
     private int lastCheckpointObjective = -1;
     public BeachRunModel Run => run;
+    public bool CanDash => chapterMission == null || !chapterMission.IsExplosiveCargo;
     public BeachProgress Progress => progress;
     public BeachCharacterCatalog Characters => characters;
     public string CharacterId => profile != null ? profile.selectedCharacter : "default";
@@ -191,7 +192,8 @@ public sealed class BeachRunController : MonoBehaviour
             view.UpdateInteraction(chapterMission != null ? chapterMission.NearbyProp : null, supplies, chapterMission != null ? chapterMission.Escort : null);
             view.UpdateBoss(director.ActiveBoss);
             view.UpdateEscort(chapterMission != null ? chapterMission.Escort : null);
-            view.UpdateGuidance(onboarding.Prompt,director.ReinforcementStatus);
+            view.UpdateGuidance(onboarding.Prompt, director.ActiveBoss != null && !director.ActiveBoss.Health.IsDead
+                ? director.ActiveBoss.Mechanic : director.ReinforcementStatus);
         }
     }
 

@@ -2,6 +2,8 @@
 
 ## 2026-10-05 构筑循环重构
 
+最新指示：不再进入 PlayMode。完成全部修改、确认编译并打包，等待用户实机测试。第 1/4/5 章机制改动已完成；没有建立完整 PlayMode 通关或手感验收结论。后续不得把 Edit Mode 检查当成真人游玩验证。
+
 - 当前根目录 D:/unityProject/Beach-Tank，基线 cleanup-branch / 493cf6b；Unity 2022.3.62f3c1 / URP 14 / Android，现有 CoplayDev MCP 已连接。保留用户字体资产修改。
 - 当前用户明确允许短时 PlayMode 测试，覆盖下文历史的禁止 PlayMode 要求。进入前隔离/备份真实存档，测试后退出并还原。
 - 审计与阶段记录见 BuildGameplayAudit.md。钱包 v6 只有 Coins/Crystals/稳定库存槽/每枪 Mastery/营地每日奖励配额；旧统一等级按历史价格退款并立即迁移存档。Profile v3 不存角色所有权；旧角色列表先合并到钱包并保存后才移除。

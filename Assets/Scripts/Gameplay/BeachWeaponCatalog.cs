@@ -17,7 +17,7 @@ public static class BeachWeaponCatalog
     private static readonly BeachWeaponDefinition[] weapons = {
         new BeachWeaponDefinition(10,.13f,30,1.8f,1,1.6f,0,45,2f,.25f,.2f,BeachWeaponTrait.Precision),
         new BeachWeaponDefinition(6,.075f,42,2.1f,1,3.2f,0,22,1.12f,.10f,.1f,BeachWeaponTrait.Mobile),
-        new BeachWeaponDefinition(4,.65f,8,2f,7,8.5f,0,16,1.6f,.15f,1.1f,BeachWeaponTrait.Scatter),
+        new BeachWeaponDefinition(8,.65f,8,2f,7,8.5f,0,16,1.6f,.15f,1.1f,BeachWeaponTrait.Scatter),
         new BeachWeaponDefinition(27,.55f,10,2.3f,1,.7f,1,75,3f,.45f,.45f,BeachWeaponTrait.Piercing)
     };
     public static BeachWeaponDefinition Get(int index) => weapons[Mathf.Clamp(index,0,Count-1)];

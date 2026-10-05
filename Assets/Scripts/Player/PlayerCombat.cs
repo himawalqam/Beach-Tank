@@ -87,6 +87,7 @@ public class PlayerCombat : MonoBehaviour
     private bool shotAiming, pelletDamaged;
     private Health pelletTarget;
     private int pelletHits;
+    private Vector3 shotOrigin;
     public int EquippedWeapon => equippedWeapon;
     public BeachWeaponDefinition Definition => BeachWeaponCatalog.Get(equippedWeapon);
     private BeachBuildCombat build;
@@ -152,12 +153,12 @@ public class PlayerCombat : MonoBehaviour
         {
             if (IsReloading)
             {
-                CancelInvoke(nameof(FinishReload)); 
+                CancelInvoke(nameof(FinishReload));
                 IsReloading = false;
-                playerAnimation.StopLayer(1);      
+                playerAnimation.StopLayer(1);
             }
-            if (IsShooting) InterruptShooting();    
-            return;                                 
+            if (IsShooting) InterruptShooting();
+            return;
         }
 
         if (IsReloading) return;
@@ -380,7 +381,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void FirePattern(Vector3 origin, Vector3 direction, bool aiming, bool moving)
     {
-        var weapon = Definition; shotAiming = aiming; pelletTarget = null; pelletHits = 0;
+        var weapon = Definition; shotAiming = aiming; pelletTarget = null; pelletHits = 0; shotOrigin=origin;
         int pellets = weapon.PelletCount + (equippedWeapon == 2 && mastery >= 1 ? 1 : 0);
         float spread = weapon.Spread * (aiming ? .3f : 1f) * (moving ? equippedWeapon == 1 && mastery >= 2 ? 1f : weapon.MoveAccuracy : 1f);
         if (Time.time < precisionBuffUntil) spread *= .6f;
@@ -418,10 +419,12 @@ public class PlayerCombat : MonoBehaviour
         var hp = hit.collider.GetComponentInParent<Health>();
         bool alive = hp != null && !hp.IsDead;
         float damage = shotDamage * (shotAiming ? 1f + Definition.AimBonus + (equippedWeapon == 0 && mastery >= 2 ? .15f : 0f) : 1f);
-        if (equippedWeapon == 2) damage *= Mathf.Lerp(1f,.35f,Mathf.InverseLerp(6f,16f,hit.distance));
+        if (equippedWeapon == 2) damage *= Mathf.Lerp(1f,.35f,Mathf.InverseLerp(6f,16f,Vector3.Distance(shotOrigin,hit.point)));
         if (equippedWeapon == 3 && mastery >= 2 && shotAiming && hit.point.y > hit.collider.bounds.center.y) damage *= 1.35f;
         var archetype = hp != null ? hp.GetComponent<BeachEnemyArchetype>() : null;
         if (archetype != null) damage *= archetype.DirectDamageFactor(transform.position);
+        var boss = hp != null ? hp.GetComponent<BeachBossController>() : null;
+        if (boss != null) damage *= boss.DirectDamageFactor;
         if (build != null)
         {
             damage = build.Damage(damage, hp, (hit.point-transform.position).magnitude);
@@ -451,7 +454,7 @@ public class PlayerCombat : MonoBehaviour
         {
             if (CurrentAmmo <= 0 || IsReloading || (health != null && health.CurrentHealth <= 0f)) break;
 
-            
+
             if (currentFireMode == FireMode.Auto && !(inputSource != null ? inputSource.FireHeld : Input.GetKey(fireKey)))
             {
                 break;

@@ -69,6 +69,7 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
     }
     private void Detonate()
     {
+        BeachChapterMission.BlastObjectives(transform.position,6f,75f);
         BeachPropBurst.Show(transform.position, transform.position, true, transform.parent);
         if (ChainEnabled)
         {
@@ -87,6 +88,7 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
             if (i >= EnemyAI.ActiveEnemies.Count) continue;
             var enemy = EnemyAI.ActiveEnemies[i];
             if (enemy == null || enemy.State == EnemyAI.AIState.Dead || Vector3.Distance(enemy.transform.position, transform.position) > 6f) continue;
+            var boss = enemy.GetComponent<BeachBossController>(); if(boss!=null)boss.BreakArmor();
             Vector3 origin = transform.position + Vector3.up * 0.9f;
             Vector3 aim = enemy.transform.position + Vector3.up * 0.8f;
             RaycastHit hit;

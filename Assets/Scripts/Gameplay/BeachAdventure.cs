@@ -88,7 +88,7 @@ public sealed class BeachAdventure : MonoBehaviour
     }
     public void Dash()
     {
-        if (!CanAct() || DashRemaining > 0f || !player.BeginDash()) return;
+        if (!CanAct() || !owner.CanDash || DashRemaining > 0f || !player.BeginDash()) return;
         dashReady = Time.time + dashDuration * (buildCombat.LowHealth ? .7f : 1f);
         buildCombat.Dash();
         if (soundscape != null) soundscape.Play(BeachAudioCue.Dash);
@@ -106,6 +106,7 @@ public sealed class BeachAdventure : MonoBehaviour
             var enemy = enemies[i]; if (enemy == null || enemy.State == EnemyAI.AIState.Dead) continue;
             if ((enemy.transform.position - player.transform.position).sqrMagnitude > novaRadius * novaRadius) continue;
             var enemyHealth = enemy.GetComponent<Health>();
+            var boss=enemy.GetComponent<BeachBossController>();if(boss!=null)boss.BreakArmor();
             enemyHealth.TakeDamage(45f * novaDamageMultiplier); buildCombat.NovaHit(enemyHealth); hits++;
         }
         health.Protect(Mathf.Max(novaProtection, buildCombat.NovaProtection));
@@ -143,7 +144,7 @@ public sealed class BeachAdventure : MonoBehaviour
         CooldownLabel(novaLabel, NovaRemaining, novaTitle, ref displayedNova);
         if (dashCooldown != null) dashCooldown.fillAmount = DashRemaining / dashDuration;
         if (novaCooldown != null) novaCooldown.fillAmount = NovaRemaining / novaDuration;
-        if (dashButton != null) dashButton.interactable = CanAct() && DashRemaining <= 0;
+        if (dashButton != null) dashButton.interactable = CanAct() && owner.CanDash && DashRemaining <= 0;
         if (novaButton != null) novaButton.interactable = CanAct() && NovaRemaining <= 0;
         if (feedback != null && Time.time > messageUntil) feedback.text = "";
     }
