@@ -9,6 +9,7 @@
 - 审计与阶段记录见 BuildGameplayAudit.md。钱包 v6 只有 Coins/Crystals/稳定库存槽/每枪 Mastery/营地每日奖励配额；旧统一等级按历史价格退款并立即迁移存档。Profile v3 不存角色所有权；旧角色列表先合并到钱包并保存后才移除。
 - BeachRewardService 统一 CampCrystal / Revive / BuildReroll / ResultBonus 核验后的奖励。保留现有 TapADN SDK 和核验流程。营地每日 3 海晶（UTC 日界），广告复活/重抽每章一次，结算追加基础收益 50%。金币救援与广告救援独立可选。
 - BeachEconomyValidation.Run 已在 Unity Edit Mode 通过 71 项行为检查，全部使用内存存储；Unity 编译通过。重新编译暴露既有 SDK 条件编译 CS0414 警告，未改广告 SDK；没有编译 Error。
+- 七个阶段已分别本地提交。最终 Android 开发者 APK 为 0.3.0 / code 4，IL2CPP ARM64 + ARMv7，构建成功（0 errors / 2 warnings），约 500 MB。完整性、版本及与上一版一致的 v1/v2 签名已核验。文件、哈希与用户测试步骤见 BuildReworkUserTest.md。未推送，等待用户测试。
 
 ## 2026-10-03 Asian coastal town update
 
