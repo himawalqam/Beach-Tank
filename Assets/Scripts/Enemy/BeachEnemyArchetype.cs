@@ -75,7 +75,7 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
                 ai.ArchetypeStop();if(now<releaseAt)return true;
                 winding=false;if(warning!=null)warning.enabled=false;
                 BeachCombatBeam.Pulse(transform.position+Vector3.up,locked+Vector3.up*.1f,new Color(1,.4f,.1f));
-                BeachVfx.Play(BeachVfx.Cue.Blast,locked);if(BeachBossController.PulseHits(target.position,locked,2.5f))targetHP.TakeDamage(18f);readyAt=now+4.5f;return true;
+                BeachVfx.Play(BeachVfx.Cue.ArtilleryBurst,locked);if(BeachBossController.PulseHits(target.position,locked,2.5f))targetHP.TakeDamage(18f);readyAt=now+4.5f;return true;
             }
             if(now>=readyAt && distance<35f)
             {
@@ -118,7 +118,7 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
         if(kind!=BeachEnemyKind.Explosive || detonated)return;detonated=true;
         var target=ai.CombatTarget;var hp=target!=null?target.GetComponent<Health>():null;
         if(hp!=null && (target.position-transform.position).sqrMagnitude<16f)hp.TakeDamage(20f);
-        BeachBuildCombat.Explode(transform.position,4f,35f,true);
+        BeachBuildCombat.Explode(transform.position,4f,35f,true,BeachVfx.Cue.FishBlast);
     }
     public static float SegmentDistance(Vector3 point,Vector3 from,Vector3 to)
     { point.y=from.y=to.y=0f;Vector3 step=to-from;float t=step.sqrMagnitude<.001f?0f:Mathf.Clamp01(Vector3.Dot(point-from,step)/step.sqrMagnitude);return Vector3.Distance(point,from+step*t); }

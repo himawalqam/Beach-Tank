@@ -62,3 +62,9 @@ Unity Edit Mode：BeachEconomyValidation.Run 71 项通过，覆盖钱包 v2–v5
 - Authored five visibly different CC0 rigs already present: crab, ghost, cactus, bee and bat. Healer/Shield/Artillery/Explosive retain functional names appropriate to those rigs; external jellyfish/fugu replacement is optional pending login/GLB conversion, not required to play.
 - Director uses deterministic threat plans. Act unlocks: charge 1, healing 6, shield 7, artillery 11, explosive 16. At most eight scheduled land threats, six living enemies, and 6/9/12 living threat caps. Sea populations cap at two. Sea-monster guards prioritize healer threats.
 - `BeachThreatValidation.Run()` passed 51 budget/unlock/flank/rig checks. Console errors: zero. Runtime attack timing is evaluated in the later PlayMode pass.
+
+## Phase 5 — semantic combat VFX
+
+- Powder, ground slam, artillery and explosive-enemy bursts use separate authored prefabs. Existing Bullet/Impact/Muzzle kept. Green healing links and cyan chain links use a shared-material pool; shockwaves now reuse eight objects instead of allocating a GameObject/material per proc.
+- Reused existing Kenney CC0 masks. Requested external candidates checked with TinyFish against author/vendor pages; licensing/version decisions recorded in `FreeAssetAudit.md`. No external download/import or SDK added.
+- `BeachSemanticVfxSetup.Validate()` confirms four effects, 95 particles across one instance of each, bounded lifetimes, real texture dependencies, no particle lights/collision. Bursts cap 40, links 12, shockwaves 8. Console errors zero. Mobile/WebGL frame rate remains unmeasured.

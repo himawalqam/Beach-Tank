@@ -14,6 +14,7 @@ public static class BeachAnimeVfxSetup
         var warning=new Material(Shader.Find("Universal Render Pipeline/Unlit"));warning.SetColor("_BaseColor",new Color(1,.35f,.055f));BeachOverhaulSetup.Persist(warning,Root+"Warning.mat");
         foreach(BeachVfx.Cue cue in Enum.GetValues(typeof(BeachVfx.Cue)))
         {
+            if((int)cue>=5)continue; // Combat-specific effects are authored by BeachSemanticVfxSetup.
             var go=new GameObject(cue.ToString());
             if(cue==BeachVfx.Cue.Muzzle)
             {

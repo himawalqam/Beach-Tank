@@ -56,9 +56,10 @@ public sealed class BeachBuildCombat : MonoBehaviour
     public float NovaProtection => build != null && build.Has(BeachBuild.TidalShield) ? 1.5f : 0f;
     public void NovaHit(Health enemy) { if (build != null && build.Has(BeachBuild.TidalShield)) { var status = enemy.GetComponent<BeachEnemyStatus>(); if (status == null) status = enemy.gameObject.AddComponent<BeachEnemyStatus>(); status.Drench(4f); } }
     public bool ChainPowder => build != null && build.Has(BeachBuild.ChainPowder);
-    public static void Explode(Vector3 point, float radius, float damage, bool barrels)
+    public static void Explode(Vector3 point, float radius, float damage, bool barrels, BeachVfx.Cue cue = BeachVfx.Cue.PowderBlast)
     {
-        BeachVfx.Play(BeachVfx.Cue.Blast, point + Vector3.up * .5f);
+        BeachVfx.Play(cue, point + Vector3.up * .5f);
+        BeachAbilityRing.Create(point, cue==BeachVfx.Cue.FishBlast?new Color(1f,.35f,.1f):new Color(1f,.75f,.15f),radius);
         for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0; i--)
         {
             if (i >= EnemyAI.ActiveEnemies.Count) continue;

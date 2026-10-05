@@ -91,7 +91,8 @@ public sealed class BeachBossController : MonoBehaviour
         RaycastHit hit;
         if (PulseHits(player.position, lockedCenter, Radius) && vision.TryGetHit(new Ray(from, delta.normalized), delta.magnitude + 0.1f,
             Physics.DefaultRaycastLayers, transform, out hit) && hit.collider.transform.IsChildOf(player)) playerHealth.TakeDamage(pulseDamage * (Enraged ? 1.2f : 1f));
-        BeachVfx.Play(BeachVfx.Cue.Blast, lockedCenter, Vector3.up);
+        BeachVfx.Play(BeachVfx.Cue.GroundSlam, lockedCenter, Vector3.up);
+        BeachAbilityRing.Create(lockedCenter,new Color(1f,.45f,.15f),Radius);
         CancelPulse(); nextPulse = now + (Enraged ? enragedSkillCooldown : skillCooldown);
     }
     private void TickAirBarrage(float now, float deltaTime)
@@ -123,7 +124,7 @@ public sealed class BeachBossController : MonoBehaviour
         {
             if (airRings[index] != null) airRings[index].enabled = false;
             if (PulseHits(player.position, point, airHitRadius)) playerHealth.TakeDamage(airDamage);
-            BeachVfx.Play(BeachVfx.Cue.Blast, point, Vector3.up);
+            BeachVfx.Play(BeachVfx.Cue.ArtilleryBurst, point, Vector3.up);
             if (soundscape != null && index == 0) soundscape.Play(BeachAudioCue.Nova, point);
         }
         if (!airBarrage.Active)

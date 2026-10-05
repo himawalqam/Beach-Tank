@@ -4,16 +4,17 @@ using UnityEngine;
 /// <summary>Separate authored effects with a shared hard budget; visuals never decide gameplay damage.</summary>
 public sealed class BeachVfx : MonoBehaviour
 {
-    public enum Cue { Impact, Blast, Water, Collect, Muzzle }
-    private static readonly List<BeachVfx> pool=new List<BeachVfx>(36);
-    private static readonly GameObject[] prefabs=new GameObject[5];
-    private static readonly bool[] loaded=new bool[5];
+    public enum Cue { Impact, Blast, Water, Collect, Muzzle, PowderBlast, GroundSlam, ArtilleryBurst, FishBlast }
+    public const int PoolLimit = 40;
+    private static readonly List<BeachVfx> pool=new List<BeachVfx>(PoolLimit);
+    private static readonly GameObject[] prefabs=new GameObject[9];
+    private static readonly bool[] loaded=new bool[9];
     private ParticleSystem[] systems;
     private Cue kind;
     private float availableAt, lifetime;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetPool(){pool.Clear();for(int i=0;i<prefabs.Length;i++){prefabs[i]=null;loaded[i]=false;}}
-    private static int Capacity(Cue cue) => cue==Cue.Impact?12:cue==Cue.Muzzle?6:cue==Cue.Blast?12:3;
+    private static int Capacity(Cue cue) => cue==Cue.Impact?12:cue==Cue.Muzzle?6:cue==Cue.Blast || cue==Cue.PowderBlast?4:cue==Cue.GroundSlam?2:3;
     public static void Prewarm() { if(Application.isPlaying) WarmPool(); }
     private static void WarmPool()
     {
@@ -21,13 +22,13 @@ public sealed class BeachVfx : MonoBehaviour
         for(int i=0;i<prefabs.Length;i++)
         {
             int count=0;foreach(var item in pool)if(item!=null && (int)item.kind==i)count++;
-            for(;count<Capacity((Cue)i) && pool.Count<36;count++)if(Create((Cue)i)==null)break;
+            for(;count<Capacity((Cue)i) && pool.Count<PoolLimit;count++)if(Create((Cue)i)==null)break;
         }
     }
     private static BeachVfx Create(Cue cue)
     {
         int index=(int)cue;
-        if(!loaded[index]){loaded[index]=true;prefabs[index]=Resources.Load<GameObject>("BeachAnime/"+cue);}
+        if(!loaded[index]){loaded[index]=true;prefabs[index]=Resources.Load<GameObject>((index<5?"BeachAnime/":"BeachCombat/")+cue);}
         if(prefabs[index]==null)return null;
         var root=Instantiate(prefabs[index]);root.SetActive(false);
         var effect=root.AddComponent<BeachVfx>();effect.kind=cue;
@@ -52,7 +53,7 @@ public sealed class BeachVfx : MonoBehaviour
             if(item.availableAt<=now)effect=item;
             if(oldest==null || item.availableAt<oldest.availableAt)oldest=item;
         }
-        if(effect==null && kindCount<Capacity(cue) && pool.Count<36)effect=Create(cue);
+        if(effect==null && kindCount<Capacity(cue) && pool.Count<PoolLimit)effect=Create(cue);
         // Preserve the newest surface feedback under saturation without allocating another object.
         if(effect==null && (cue==Cue.Impact || cue==Cue.Muzzle))effect=oldest;
         if(effect==null)return false;

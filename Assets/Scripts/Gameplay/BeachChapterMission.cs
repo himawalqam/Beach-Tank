@@ -397,7 +397,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         {
             if (barrageMarkers[index] != null) barrageMarkers[index].SetActive(false);
             if (BeachBossController.PulseHits(player.position, point, barrageHitRadius)) playerHealth.TakeDamage(barrageDamage);
-            BeachVfx.Play(BeachVfx.Cue.Blast, point);
+            BeachVfx.Play(BeachVfx.Cue.ArtilleryBurst, point);
         }
     }
 
