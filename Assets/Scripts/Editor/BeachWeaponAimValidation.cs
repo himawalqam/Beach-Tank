@@ -81,7 +81,7 @@ public static class BeachWeaponAimValidation
             }
             var bank = new BeachProgress(500);
             if (!bank.BuyWeapon(3) || bank.SelectedWeapon != 3 || bank.Coins != 340 || bank.BuyWeapon(3)) throw new InvalidOperationException("Fourth gun purchase");
-            var restored = new BeachProgress(bank.Coins, bank.WeaponLevel, bank.WeaponMask, bank.SelectedWeapon);
+            var restored = new BeachProgress(bank.Coins, bank.Mastery(0), bank.WeaponMask, bank.SelectedWeapon);
             if (!restored.OwnsWeapon(3) || restored.SelectedWeapon != 3) throw new InvalidOperationException("Gun mask persistence");
             BeachProgress decoded; bool future;
             if (!BeachSaveRepository.Decode(BeachSaveRepository.Encode(bank), out decoded, out future)

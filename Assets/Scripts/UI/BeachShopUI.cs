@@ -26,7 +26,7 @@ public sealed class BeachShopUI : MonoBehaviour
     private void Done(bool success) { message.text = success ? "已保存 · 下次出击生效" : "购买未完成 · " + BeachProgressStore.Status + " " + BeachProfileStore.Status; Render(); }
     private void Render()
     {
-        var progress = menu.Progress; wallet.text = "金币 " + progress.Coins + "  ·  永久强化 Lv." + progress.WeaponLevel;
+        var progress = menu.Progress; wallet.text = "金币 " + progress.Coins + "  ·  海晶 " + progress.Crystals + "  ·  当前武器熟练度 " + progress.Mastery(progress.SelectedWeapon) + "/3";
         for (int i = 0; i < weapons.Length; i++)
         {
             bool owned = progress.OwnsWeapon(i);
@@ -39,10 +39,10 @@ public sealed class BeachShopUI : MonoBehaviour
             var entry = menu.Characters.characters[i]; bool owned = menu.OwnsCharacter(i);
             var portrait = characters[i].transform.Find("Portrait"); if (portrait != null) portrait.GetComponent<Image>().sprite = entry.portrait;
             characters[i].GetComponentInChildren<TextMeshProUGUI>().text = entry.title + "\n<size=80%>"
-                + entry.specialty + "\n" + (menu.Profile.selectedCharacter == entry.id ? "正在使用" : owned ? "点击使用" : BeachMainMenu.CharacterCost(i) + " 金币收藏") + "</size>";
-            characters[i].interactable = entry.Available && menu.Profile.selectedCharacter != entry.id && (owned || progress.Coins >= BeachMainMenu.CharacterCost(i));
+                + entry.specialty + "\n" + (menu.Profile.selectedCharacter == entry.id ? "正在使用" : owned ? "点击使用" : BeachMainMenu.CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i) + "收藏") + "</size>";
+            characters[i].interactable = entry.Available && menu.Profile.selectedCharacter != entry.id && (owned || BeachEconomy.CanBuyCharacter(progress, i));
         }
-        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = progress.WeaponLevel >= BeachProgress.MaxWeaponLevel ? "永久强化已满级" : "永久伤害 +6% · " + progress.UpgradeCost + " 金币";
+        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = progress.Mastery(progress.SelectedWeapon) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + progress.UpgradeCost + " 金币";
         upgrade.interactable = progress.CanUpgrade;
     }
     private void Layout()

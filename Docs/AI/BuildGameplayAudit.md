@@ -1,0 +1,43 @@
+# 构筑重构审计（2026-10-05）
+
+基线：cleanup-branch / 493cf6b。原有未提交修改：Assets/UI/Beach/BeachSans.asset，保留且不提交。Unity MCP 确认当前项目 D:/unityProject/Beach-Tank、2022.3.62f3c1、Android 目标、BeachMainMenu、非 PlayMode，Console Error/Warning 均为 0。
+
+## 已确认的循环与问题
+
+- 每章三个阶段；击杀即时给金币/XP/备弹，阶段给 8/12/20 金币；阶段间两次六选三数值强化。XP 只增加伤害/生命，不能构筑。
+- 钱包 v5 仍有共享 WeaponLevel；价格 100 + 已有等级 × 75，等级 0..5 的累计投入为 0/100/275/525/850/1250。历史没有购买交易记录，无法区分更早的赠送等级；迁移按全部等级退款，优先不损害已有玩家。
+- Profile v2 的 unlockedCharacters 与钱包 CharacterMask 双重保存；角色绑定还读 Profile 所有权。迁移必须合并两者，钱包提交成功之后才移除 Profile 旧字段。
+- 4 个稳定武器槽：0 初始 AR，1 SMG，2 现称重击枪但仍为单射线，3 与 AR 相同性能。保留槽位、已购装备和已校准枪口/握把，赋予槽 2 霰弹、槽 3 穿透精确射击身份。
+- Recover/Sprint 多数是奔跑接近点；Secure/Survive/Defend 都依赖停留/清敌，Defend 和 Escort 的被保护目标、Barrage 的锁定警告已经确实改变压力。需要将教学、组合和考试围绕机制串联，而不是新增任务数量。
+- 敌人已有掩体感知、稳定选位、侧翼、撤退、水陆导航、可躲避弹道和蓄力锁定；差异主要隐藏在射击节奏，外形未代表战术职责。Director 有数量上限和提前增援警告，适合扩展威胁预算。
+- Boss 已有震地/半血护卫/锁区连击；机制可复用，但 Blast 被桶、热地、空袭、震地、设施和掩体共享。
+
+## 复用边界
+
+复用 RunController/RunModel 的阶段与暂停、AdventureModel 的 XP、版本化钱包/Profile 备份、TapADN 的 RewardVerified 与过期回调 gate、HitscanWeapon 的遮挡与非分配查询、现有导航/海水规则、BarrageSchedule、VFX 池、uGUI/TMP 与 Fade/Move。不要重新接 SDK、替换人物动画或推翻 UI。
+
+## 资源与平台
+
+URP 14.0.12、旧 Input Manager + 输入路由、AI Navigation 1.1.7、uGUI/TMP。代码主要使用预定义程序集，Dirichlet SDK 有独立运行程序集，验证采用 Editor 菜单检查并隔离存档。
+
+Assets/Resources 当前约 3.40 MiB 的序列化/源内容（不含间接依赖）；CoastalOperations 22 个音频源约 5.35 MiB。ThirdParty 既有 KenneyParticles、Quaternius/Guns、PolyHaven、BlenderStudio、AnimeHarbor 和 UserCharacters，已有许可证可复用；不能把源文件大小当成构建占用。AnimeHarbor 源约 654 MiB，UserCharacters 源约 310 MiB。
+
+见 WebGLSizeAssessment-20261004.md：现有 Android APK 454 MB；没有实测 WebGL 构建，之前确认缺 WebGLSupport。Resources 和菜单角色直接引用会进入包；新增资源需小规模、保留许可证、按依赖导入。新增特效应共享材质、限制粒子/池容量，实际 Mobile/WebGL 帧率与包体需要目标构建和设备验证。
+
+## 实施顺序及验收
+
+1. 钱包 v6、Profile v3 合并迁移、两种货币、每枪三层 Mastery、统一四种 Reward Placement；验证退款幂等、写入失败、未来/损坏存档、旧角色保留、回调重复/取消与配额。
+2. 四种武器实际距离/移动/散布/穿透差异；保持墙体遮挡。
+3. 约 12 张行为 Build，复用 XP，等级与阶段奖励共计约 5–7 次选择，存档恢复构筑。
+4. 五种可读特殊敌人及威胁预算，保留普通射手和现有 AI。
+5. 区分爆炸/冲击/炮击/治疗/护盾提示，许可证审计后才导入外部素材。
+6. 先做第 1、4、5 章机制链并短时 PlayMode 检查，再决定是否扩展。
+7. 在现有组件与布局上区分 Build、奖励、商店、危险操作；奖励入口显示奖励和限额。
+
+每阶段编译、Console 和针对性行为验证后单独提交，不 push。所有真实玩家存档应在运行 QA 前备份，结束后还原；测试广告不得伪装为真实奖励核验。
+
+## Phase 1 记录
+
+钱包 v6/Profile v3 迁移、Mastery 数据、Coins/Crystals、统一奖励服务及营地/复活/结算入口已接通。旧广告 SDK 不变；BuildReroll 配额与 placement 已有，卡片入口在 Phase 3 接入。币种仅将既有 shorter-Nova/scavenging 角色作为海晶横向解锁，既有所有权保留。
+
+Unity Edit Mode：BeachEconomyValidation.Run 71 项通过，覆盖钱包 v2–v5 六种等级退款与反复读取、库存、Mastery 独立、校验和、未来存档、未观看/取消/重复/跨局回调、限额、失败写入、Profile 所有权合并及重试。编译无 Error；既有 BeachRewardedAds.nativeLoadTimeout 在 Editor 条件编译下产生 CS0414，未新增 SDK 修改。未使用真实 PlayerPrefs 发奖，未进入 PlayMode。

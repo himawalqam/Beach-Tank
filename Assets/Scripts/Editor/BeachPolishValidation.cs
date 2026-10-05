@@ -59,8 +59,8 @@ public static class BeachPolishValidation
         var bank = new BeachProgress(500); check(bank.BuyCharacter(5, 120) && bank.Coins == 380 && !bank.BuyCharacter(5, 120), "Sixth character charges once");
         BeachProgress decoded; string snapshot = BeachSaveRepository.Encode(bank);
         check(BeachSaveRepository.Decode(snapshot, out decoded, out future) && decoded.OwnsCharacter(5) && decoded.Coins == 380, "Extended character wallet round trip");
-        string old = BeachSaveRepository.Encode(new BeachProgress(1260, 5)).Replace("\"version\":5", "\"version\":3");
-        check(BeachSaveRepository.Decode(old, out decoded, out future) && decoded.Coins == 1260 && decoded.WeaponLevel == 5, "v3 wallet compatibility");
+        string old = BeachEconomyValidation.LegacyWallet(3, 1260, 5);
+        check(BeachSaveRepository.Decode(old, out decoded, out future) && decoded.Coins == 2510 && decoded.Mastery(0) == 0, "v3 wallet refund compatibility");
         var scene = SceneManager.GetSceneByPath(BeachHubSetup.HubPath); var original = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<BeachMainMenu>(true)).Single();
         var clone = UnityEngine.Object.Instantiate(original.gameObject);
         try

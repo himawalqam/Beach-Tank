@@ -6,6 +6,7 @@ public sealed class BeachChapterCheckpoint
 {
     public int chapter, wave = 1, earnedCoins;
     public bool upgradePending, freeReviveUsed, extraReviveUsed;
+    public bool buildRerollUsed;
     public int[] upgrades = new int[6];
     public int level = 1, experience, objectiveDone, objectiveMask, escortStop;
     public float objectiveSeconds, holdSeconds;

@@ -67,20 +67,20 @@ public static class BeachSupplyValidation
 
         var memory = new MemoryStorage(); var repository = new BeachSaveRepository(memory);
         var progress = repository.Load(() => new BeachProgress(160, 2));
-        check(progress.Coins == 160 && progress.WeaponLevel == 2 && memory.data.ContainsKey(BeachSaveRepository.Key), "Legacy migration is complete and versioned");
+        check(progress.Coins == 435 && progress.Mastery(0) == 0 && memory.data.ContainsKey(BeachSaveRepository.Key), "Legacy migration is complete and versioned");
         string initial = memory.data[BeachSaveRepository.Key]; progress.AddCoins(30); check(repository.Save(progress), "Write new snapshot");
         check(memory.data[BeachSaveRepository.BackupKey] == initial, "Backup precedes primary overwrite");
-        var reopened = new BeachSaveRepository(memory).Load(null); check(reopened.Coins == 190 && reopened.WeaponLevel == 2, "Reload permanent progress");
+        var reopened = new BeachSaveRepository(memory).Load(null); check(reopened.Coins == 465 && reopened.Mastery(0) == 0, "Reload permanent progress");
         memory.data[BeachSaveRepository.Key] = "{broken";
         var recovered = new BeachSaveRepository(memory); reopened = recovered.Load(null);
-        check(reopened.Coins == 160 && recovered.Status.Contains("备份"), "Corrupt primary recovers verified backup");
+        check(reopened.Coins == 435 && recovered.Status.Contains("备份"), "Corrupt primary recovers verified backup");
         check(recovered.Save(reopened), "Recovered snapshot can be saved safely");
         memory.writeFails = true; reopened.AddCoins(50);
         check(!recovered.Save(reopened) && recovered.Status.Contains("未保存"), "Write failure visible");
         memory.writeFails = false; check(recovered.Save(reopened), "Subsequent save retries failed write");
-        memory.data[BeachSaveRepository.Key] = "{\"version\":6}";
+        memory.data[BeachSaveRepository.Key] = "{\"version\":7}";
         repository = new BeachSaveRepository(memory); repository.Load(null);
-        check(!repository.Save(new BeachProgress(1000)) && memory.data[BeachSaveRepository.Key].Contains(":6"), "Future save is never overwritten");
+        check(!repository.Save(new BeachProgress(1000)) && memory.data[BeachSaveRepository.Key].Contains(":7"), "Future save is never overwritten");
         memory.data[BeachSaveRepository.Key] = "bad"; memory.data[BeachSaveRepository.BackupKey] = "bad too";
         repository = new BeachSaveRepository(memory); repository.Load(null);
         check(!repository.Save(new BeachProgress()) && memory.data[BeachSaveRepository.Key] == "bad", "Unrecoverable save preserved");

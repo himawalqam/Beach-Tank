@@ -55,11 +55,11 @@ public static class BeachLoopValidation
         bank.AddCoins(run.ClearWave()); run.Choose(BeachUpgrade.Reload); run.Fail();
         check(run.Phase == BeachRunPhase.Defeat && run.EarnedCoins == 8 && bank.Coins == 48, "Failure keeps cleared-wave rewards");
         check(run.ClearWave() == 0, "No incomplete-wave reward on failure");
-        check(!bank.BuyUpgrade() && bank.Coins == 48, "Cannot buy without funds");
+        check(!bank.BuyMastery() && bank.Coins == 48, "Cannot buy without funds");
         bank.AddCoins(100);
-        check(bank.BuyUpgrade() && bank.WeaponLevel == 1 && bank.Coins == 48 && bank.UpgradeCost == 175, "Permanent upgrade price and effect");
-        check(!new BeachProgress(10000, 5).BuyUpgrade(), "Permanent upgrade has a cap");
-        check(new BeachProgress(-20, 100).Coins == 0 && new BeachProgress(-20, 100).WeaponLevel == 5, "Invalid save values clamped");
+        check(bank.BuyMastery() && bank.Mastery(0) == 1 && bank.Coins == 48 && bank.UpgradeCost == 200, "Permanent upgrade price and effect");
+        check(!new BeachProgress(10000, mastery: new[] { 3, 0, 0, 0 }).BuyMastery(), "Permanent upgrade has a cap");
+        check(new BeachProgress(-20, 100).Coins == 1250 && new BeachProgress(-20, 100).Mastery(0) == 0, "Invalid save values clamped");
         var capped = new BeachProgress(int.MaxValue); capped.AddCoins(100);
         check(capped.Coins == int.MaxValue, "Wallet does not overflow");
 

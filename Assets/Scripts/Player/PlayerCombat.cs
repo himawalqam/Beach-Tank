@@ -463,15 +463,15 @@ public class PlayerCombat : MonoBehaviour
         CancelActions();
         if (buffCoroutine != null) StopCoroutine(buffCoroutine);
         buffCoroutine = null;
-        runDamage = originalShotDamage * BeachWeaponCatalog.Damage(equippedWeapon) * (1f + permanentLevel * 0.06f + run.Level(BeachUpgrade.Damage) * 0.10f);
+        runDamage = originalShotDamage * BeachWeaponCatalog.Damage(equippedWeapon) * (1f + run.Level(BeachUpgrade.Damage) * 0.10f);
         runFireRate = originalFireRateAuto * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
         shotDamage = runDamage * experienceDamage;
         fireRateAuto = runFireRate;
         fireRateSingle = originalFireRateSingle * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
         burstInterval = originalBurstInterval * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
         maxAmmo = originalMaxAmmo + BeachWeaponCatalog.Magazine(equippedWeapon) + run.Level(BeachUpgrade.Magazine) * 6;
-        reloadTime = originalReloadTime * (1f - run.Level(BeachUpgrade.Reload) * 0.15f) * characterReload;
-        runRecoilMultiplier = (1f - run.Level(BeachUpgrade.Recoil) * 0.2f) * characterRecoil;
+        reloadTime = originalReloadTime * (1f - run.Level(BeachUpgrade.Reload) * 0.15f) * characterReload * (permanentLevel >= 2 ? .9f : 1f);
+        runRecoilMultiplier = (1f - run.Level(BeachUpgrade.Recoil) * 0.2f) * characterRecoil * (permanentLevel >= 1 ? .9f : 1f);
         ammo.SetCapacity(maxAmmo); // No free wave-end refill; finite supply persists throughout this run.
         nextFireTime = Time.time;
         spineBendWeight = 0f;

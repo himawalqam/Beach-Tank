@@ -1,5 +1,13 @@
 # Unity Project Context
 
+## 2026-10-05 构筑循环重构
+
+- 当前根目录 D:/unityProject/Beach-Tank，基线 cleanup-branch / 493cf6b；Unity 2022.3.62f3c1 / URP 14 / Android，现有 CoplayDev MCP 已连接。保留用户字体资产修改。
+- 当前用户明确允许短时 PlayMode 测试，覆盖下文历史的禁止 PlayMode 要求。进入前隔离/备份真实存档，测试后退出并还原。
+- 审计与阶段记录见 BuildGameplayAudit.md。钱包 v6 只有 Coins/Crystals/稳定库存槽/每枪 Mastery/营地每日奖励配额；旧统一等级按历史价格退款并立即迁移存档。Profile v3 不存角色所有权；旧角色列表先合并到钱包并保存后才移除。
+- BeachRewardService 统一 CampCrystal / Revive / BuildReroll / ResultBonus 核验后的奖励。保留现有 TapADN SDK 和核验流程。营地每日 3 海晶（UTC 日界），广告复活/重抽每章一次，结算追加基础收益 50%。金币救援与广告救援独立可选。
+- BeachEconomyValidation.Run 已在 Unity Edit Mode 通过 71 项行为检查，全部使用内存存储；Unity 编译通过。重新编译暴露既有 SDK 条件编译 CS0414 警告，未改广告 SDK；没有编译 Error。
+
 ## 2026-10-03 Asian coastal town update
 
 - Baseline `cleanup-branch` HEAD `59dd214`, clean before this task. Official Stylized Asia Demo analyzed read-only before rebuilding the environment in SampleScene. See [AsianCoastalTown.md](AsianCoastalTown.md) for layout, assets, evidence, preserved systems and limitations.

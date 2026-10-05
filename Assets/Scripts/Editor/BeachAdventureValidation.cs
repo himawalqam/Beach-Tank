@@ -103,8 +103,8 @@ public static class BeachAdventureValidation
         check(!BeachSaveRepository.Decode(snapshot.Replace("\"weaponMask\":3", "\"weaponMask\":7"), out decoded, out future), "Inventory corruption rejected");
         string checksum; unchecked { checksum = ((uint)160 * 16777619u ^ (uint)2 * 2166136261u ^ 0xBEAC0002u).ToString("X8"); }
         check(BeachSaveRepository.Decode("{\"version\":2,\"coins\":160,\"weaponLevel\":2,\"checksum\":\"" + checksum + "\"}", out decoded, out future)
-            && decoded.Coins == 160 && decoded.WeaponLevel == 2 && decoded.OwnsWeapon(0) && !decoded.OwnsWeapon(1), "v2 save migrates without losing coins");
-        check(!BeachSaveRepository.Decode("{\"version\":6}", out decoded, out future) && future, "Future version detected");
+            && decoded.Coins == 435 && decoded.Mastery(0) == 0 && decoded.OwnsWeapon(0) && !decoded.OwnsWeapon(1), "v2 save migrates without losing coins");
+        check(!BeachSaveRepository.Decode("{\"version\":7}", out decoded, out future) && future, "Future version detected");
         string before = memory.values[BeachSaveRepository.Key]; memory.fail = true;
         check(!repository.Save(new BeachProgress(1)) && memory.values[BeachSaveRepository.Key] == before, "Failed save preserves last committed snapshot");
         var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);

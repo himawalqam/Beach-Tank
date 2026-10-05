@@ -134,7 +134,7 @@ public static class BeachMobileUISetup
         var badge = home.Find("WalletBadge"); Skin(badge.GetComponent<Image>(), "OceanFrame"); Region(badge, 0.72f, 0.90f, 0.96f, 0.973f);
         badge.GetComponentInChildren<TextMeshProUGUI>().color = Cream;
         var previewProgress = BeachProgressStore.Load();
-        badge.GetComponentInChildren<TextMeshProUGUI>().text = previewProgress.Coins.ToString("N0") + "  金币   ·   强化 " + previewProgress.WeaponLevel;
+        badge.GetComponentInChildren<TextMeshProUGUI>().text = previewProgress.Coins.ToString("N0") + "  金币   ·   强化 " + previewProgress.Mastery(0);
         var coin = Picture("Coin", badge, Sprite("Coin"), Color.white); Region(coin.transform, 0.02f, 0.14f, 0.16f, 0.86f); coin.preserveAspect = true;
         Region(badge.Find("Wallet"), 0.17f, 0.07f, 0.96f, 0.93f);
         var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);

@@ -42,6 +42,7 @@ public sealed class BeachRunUI : MonoBehaviour
     public BeachLayoutEditor ControlsEditor => controlsEditor;
     private BeachRunController controller;
     private BeachRewardedAds activeRewardAds;
+    private UnityEngine.UI.Button adReviveButton;
     private string missionHeading = "";
     private int headingChapter = -1, headingWave = -1;
     private string objectiveText, compactObjective, writtenObjective, writtenDirection;
@@ -76,13 +77,24 @@ public sealed class BeachRunUI : MonoBehaviour
         menuUpgradeButton.onClick.AddListener(owner.BuyWeaponUpgrade);
         resultUpgradeButton.onClick.AddListener(owner.BuyWeaponUpgrade);
         menuAdButton.gameObject.SetActive(false);
-        resultAdButton.gameObject.SetActive(false);
+        resultAdButton.onClick.AddListener(owner.RequestResultBonus);
         closeAdButton.onClick.AddListener(owner.CloseAd);
         if (simulateAdButton != null) simulateAdButton.onClick.AddListener(owner.SimulateRewardAd);
         if (skipSupplyButton != null) skipSupplyButton.onClick.AddListener(owner.SkipSupply);
         if (skipUpgradeButton != null) skipUpgradeButton.onClick.AddListener(owner.SkipUpgrade);
         if (collectSupplyButton != null) collectSupplyButton.onClick.AddListener(owner.CollectNearbySupply);
         if (reviveButton != null) reviveButton.onClick.AddListener(owner.RequestRevive);
+        if (reviveButton != null)
+        {
+            adReviveButton = Instantiate(reviveButton, reviveButton.transform.parent);
+            adReviveButton.name = "AdRevive"; adReviveButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            adReviveButton.onClick.AddListener(owner.RequestAdRevive);
+            var rect = (RectTransform)reviveButton.transform;
+            float middle = (rect.anchorMin.x + rect.anchorMax.x) * .5f;
+            var adRect = (RectTransform)adReviveButton.transform;
+            BeachUILayout.Region(adRect, new Vector2(middle + .015f, rect.anchorMin.y), rect.anchorMax);
+            BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - .015f, rect.anchorMax.y));
+        }
         if (declineReviveButton != null) declineReviveButton.onClick.AddListener(owner.DeclineRevive);
         if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
         { int index = i; supplyButtons[i].onClick.AddListener(() => owner.ChooseSupply(index)); }
@@ -107,8 +119,8 @@ public sealed class BeachRunUI : MonoBehaviour
         BeachUITransition.Set(revivePanel, run.Phase == BeachRunPhase.Revive);
         if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
         walletLabel.text = "金币 " + progress.Coins;
-        menuDetail.text = "武器等级 " + progress.WeaponLevel + " / " + BeachProgress.MaxWeaponLevel
-            + "   ·   永久伤害 +" + progress.WeaponLevel * 6 + "%\n25 章 · 75 个任务阶段 · 波间强化 · 金币随通关保存";
+        menuDetail.text = BeachWeaponCatalog.Title(progress.SelectedWeapon) + " · 熟练度 " + progress.Mastery(progress.SelectedWeapon) + "/3"
+            + "\n金币用于武器成长 · 海晶用于角色收藏 · 构筑仅本局生效";
         SetUpgradeButton(menuUpgradeButton, progress);
         SetUpgradeButton(resultUpgradeButton, progress);
         if (run.Phase == BeachRunPhase.Upgrade)
@@ -131,6 +143,9 @@ public sealed class BeachRunUI : MonoBehaviour
             resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n本局金币 +" + run.EarnedCoins
                 + "  ·  " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示")
                 + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
+            resultAdButton.gameObject.SetActive(true);
+            resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller.Rewards.ResultUsed ? "额外金币已领取" : "视频 · +" + controller.Rewards.ResultBonus + " 金币（+50%）";
+            resultAdButton.interactable = controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
         }
         // Remove stale selection so holding Enter cannot activate a hidden menu button.
         if (UnityEngine.EventSystems.EventSystem.current != null)
@@ -140,7 +155,7 @@ public sealed class BeachRunUI : MonoBehaviour
     private static void SetUpgradeButton(UnityEngine.UI.Button button, BeachProgress progress)
     {
         var label = button.GetComponentInChildren<TextMeshProUGUI>();
-        label.text = progress.WeaponLevel >= BeachProgress.MaxWeaponLevel ? "武器已满级" : "强化武器 · " + progress.UpgradeCost + " 金币";
+        label.text = progress.Mastery(progress.SelectedWeapon) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + progress.UpgradeCost + " 金币";
         button.interactable = progress.CanUpgrade;
     }
 
@@ -236,23 +251,27 @@ public sealed class BeachRunUI : MonoBehaviour
     public void SetReviveOffer(bool first, bool configured, int coins = int.MaxValue)
     {
         bool affordable = coins >= BeachEconomy.ReviveCost;
-        if (reviveDetail != null) reviveDetail.text = first ? "救援 " + BeachEconomy.ReviveCost + " 金币 · 钱包 " + coins + "\n恢复一半生命 · 保留任务进度\n复活后保护 3 秒" + (affordable ? "" : "\n金币不足，可结算后重新挑战")
-            : configured ? "金币救援已使用 · 可自愿观看广告再救援" : "本局救援已使用 · 金币已保留，可重新挑战";
+        if (reviveDetail != null) reviveDetail.text = "金币救援或视频救援 · 分别限本章一次\n恢复 50% 生命 · 保留任务进度 · 保护 3 秒\n钱包 " + coins + " 金币 · 放弃可直接结算";
         if (reviveButton != null)
         {
-            reviveButton.interactable = first ? affordable : configured;
-            reviveButton.GetComponentInChildren<TextMeshProUGUI>().text = first ? "救援 · " + BeachEconomy.ReviveCost + " 金币" : configured ? "广告额外救援" : "本局救援已使用";
+            reviveButton.interactable = first && affordable;
+            reviveButton.GetComponentInChildren<TextMeshProUGUI>().text = first ? BeachEconomy.ReviveCost + " 金币 · 50% HP" : "金币救援已使用";
+        }
+        if (adReviveButton != null)
+        {
+            adReviveButton.interactable = configured;
+            adReviveButton.GetComponentInChildren<TextMeshProUGUI>().text = configured ? "视频 · 50% HP\n<size=75%>剩余 1 次</size>" : "视频救援不可用";
         }
     }
 
-    public void ShowRewardAd(BeachRewardedAds ads = null)
+    public void ShowRewardAd(BeachRewardedAds ads = null, string reward = "完整观看可领取奖励")
     {
         BeachAdErrorText.Restore(adDetail);
         activeRewardAds = ads;
         BeachUITransition.Set(adPanel, true);
         if (adDetail != null) adDetail.text = BeachRuntimeCapabilities.DesktopTesting
             ? "编辑器广告测试\n模拟完整观看才发奖 · 取消不发奖"
-            : "正在准备激励视频\n完整观看可额外救援 · 取消不发奖";
+            : reward + "\n正在准备激励视频 · 取消不发奖";
         bool consent = ads != null && ads.NeedsConsent;
         if (consent && adDetail != null) adDetail.text = ads.ConsentNotice;
         if (simulateAdButton != null)

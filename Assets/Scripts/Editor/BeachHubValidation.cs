@@ -55,7 +55,7 @@ public static class BeachHubValidation
         check(!BeachBossController.PulseHits(Vector3.up * 1.5f, Vector3.zero, 4.5f), "Jumping clear evades pulse");
         var profile = new BeachProfile(); profile.CompleteChapter(1); profile.CompleteChapter(1); check(profile.unlockedChapter == 2, "Chapter progress doesn't duplicate");
         profile.CompleteChapter(BeachChapterCatalog.ChapterCount); check(profile.unlockedChapter == BeachChapterCatalog.ChapterCount, "Final chapter cap");
-        check(profile.Unlock("summer") && !profile.Unlock("summer"), "Character unlock once");
+        var owned = new BeachProgress(); check(owned.GrantCharacter(1) && !owned.GrantCharacter(1), "Character unlock once");
         profile.selectedCharacter = "summer"; profile.controls.Add(new BeachControlPose { id = "Fire", x = 0.8f, y = 0.2f, scale = 1.3f });
         var memory = new Memory(); var repo = new BeachProfileRepository(memory); repo.Load();
         check(repo.Save(profile), "Fresh profile save");
@@ -67,8 +67,8 @@ public static class BeachHubValidation
         memory.values[BeachProfileRepository.Key] = "broken"; repo = new BeachProfileRepository(memory); loaded = repo.Load();
         check(loaded.FindControl("Fire").scale == 1.3f && repo.Status.Contains("恢复"), "Corrupt profile backup recovery");
         memory.failWrite = true; check(!repo.Save(loaded) && repo.Status.Contains("未保存"), "Storage failure visible"); memory.failWrite = false;
-        memory.values[BeachProfileRepository.Key] = "{\"version\":3}"; repo = new BeachProfileRepository(memory); repo.Load();
-        check(!repo.Save(profile) && memory.values[BeachProfileRepository.Key] == "{\"version\":3}", "Future profile never overwritten");
+        memory.values[BeachProfileRepository.Key] = "{\"version\":4}"; repo = new BeachProfileRepository(memory); repo.Load();
+        check(!repo.Save(profile) && memory.values[BeachProfileRepository.Key] == "{\"version\":4}", "Future profile never overwritten");
         memory.failRead = true; repo = new BeachProfileRepository(memory); repo.Load(); check(!repo.Save(profile), "Unreadable storage preserved");
         BeachProfile decoded; bool future; profile.controls[0].scale = float.NaN;
         check(!BeachProfileRepository.Decode(BeachProfileRepository.Encode(profile), out decoded, out future), "Invalid saved scale rejected");
@@ -159,7 +159,7 @@ public static class BeachHubValidation
                         && Mathf.Abs(appliedFire.sizeDelta.x - defaults.SizeAt(1).x * 1.6f) < 0.001f, "Saved control size multiplies the authored dimensions and retains its authored scale");
                     var moveArea = (RectTransform)hud.Find("MoveArea");
                     check(moveArea.anchorMin == new Vector2(0.25f, 0.2f) && moveArea.anchorMax == moveArea.anchorMin, "Actual joystick hit region follows its saved position");
-                    var p = new BeachProfile(); p.Unlock("fixture"); p.selectedCharacter = "fixture";
+                    var p = new BeachProfile(); p.selectedCharacter = "fixture";
                     Field(loop, "characters", fakeCharacters); Field(loop, "profile", p); Field(loop, "player", oldAvatar.GetComponent<PlayerController>());
                     Field(loop, "view", view); Field(loop, "director", director); Field(loop, "cameraFollow", camera); Field(loop, "combatHud", combatHud); Field(loop, "healthHud", healthHud);
                     typeof(BeachRunController).GetMethod("BindSelectedCharacter", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(loop, null);
