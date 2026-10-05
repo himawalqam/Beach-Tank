@@ -18,13 +18,13 @@ public sealed class BeachBossController : MonoBehaviour
     [SerializeField, Min(.5f)] private float airHitRadius = 1.5f;
     [SerializeField, Min(0f)] private float airDamage = 12f;
     private readonly BeachBarrageSchedule airBarrage = new BeachBarrageSchedule();
-    private readonly LineRenderer[] airRings = new LineRenderer[BeachBarrageSchedule.Capacity];
+    private readonly BeachAttackWarning[] airRings = new BeachAttackWarning[BeachBarrageSchedule.Capacity];
     public Health Health { get; private set; }
     public int Tier { get; private set; }
     public bool Telegraphing { get; private set; }
     public bool Enraged { get; private set; }
     public string Title => Tier == 1 ? "巨蟹守卫" : Tier == 2 ? "潮汐海怪" : "烈焰幼龙";
-    public string Mechanic => (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / Nova 破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "连续空袭 · 离开红圈区域再反击");
+    public string Mechanic => (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / Nova 破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "天降光束 · 离开法阵区域再反击");
     public bool GuardsCalled { get; private set; }
     private float armorBrokenUntil;
     public bool ArmorClosed => Tier==1 && Time.time>=armorBrokenUntil;
@@ -70,7 +70,8 @@ public sealed class BeachBossController : MonoBehaviour
     {
         if (Tier == 1) DrawArmor();
         if (Health != null && Health.IsDead) { CancelPulse(); return; }
-        if (!active || Health == null || player == null || playerHealth == null || playerHealth.IsDead || deltaTime <= 0) return;
+        if (!active || Health == null || player == null || playerHealth == null || playerHealth.IsDead) { CancelPulse(); return; }
+        if (deltaTime <= 0) return;
         if (!Enraged && Health.CurrentHealth <= Health.MaxHealth * .5f)
         { Enraged = true; if (combat != null) combat.ConfigureBossCombat(Tier, true); }
         if (ShouldCallGuards(Tier, GuardsCalled, Health.CurrentHealth / Health.MaxHealth) && director != null
@@ -117,19 +118,11 @@ public sealed class BeachBossController : MonoBehaviour
         int index; Vector3 point;
         while (airBarrage.TryIssue(out index, out point))
         {
-            var warning = airRings[index];
-            if (warning == null)
-            {
-                warning = index == 0 ? ring : Instantiate(ring, transform);
-                warning.name = "Boss locked air warning " + index; airRings[index] = warning;
-            }
-            for (int i = 0; i < warning.positionCount; i++)
-            { float a = i * Mathf.PI * 2f / warning.positionCount; warning.SetPosition(i, point + Vector3.up * .12f + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * airHitRadius); }
-            warning.enabled = true;
+            BeachAttackWarning.Show(ref airRings[index], transform, point, airHitRadius);
         }
         while (airBarrage.TryRelease(out index, out point))
         {
-            if (airRings[index] != null) airRings[index].enabled = false;
+            if (airRings[index] != null) airRings[index].Hide();
             if (PulseHits(player.position, point, airHitRadius)) playerHealth.TakeDamage(airDamage);
             BeachVfx.Play(BeachVfx.Cue.ArtilleryBurst, point, Vector3.up);
             if (soundscape != null && index == 0) soundscape.Play(BeachAudioCue.Nova, point);
@@ -144,7 +137,7 @@ public sealed class BeachBossController : MonoBehaviour
     private void CancelPulse()
     {
         Telegraphing = false; airBarrage.Cancel(); if (ring != null) ring.enabled = false;
-        foreach (var warning in airRings) if (warning != null) warning.enabled = false;
+        foreach (var warning in airRings) if (warning != null) warning.Hide();
     }
     private void DrawArmor()
     {

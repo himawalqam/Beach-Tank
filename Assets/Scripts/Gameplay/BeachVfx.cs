@@ -5,16 +5,17 @@ using UnityEngine;
 public sealed class BeachVfx : MonoBehaviour
 {
     public enum Cue { Impact, Blast, Water, Collect, Muzzle, PowderBlast, GroundSlam, ArtilleryBurst, FishBlast }
-    public const int PoolLimit = 40;
+    public const int PoolLimit = 43;
     private static readonly List<BeachVfx> pool=new List<BeachVfx>(PoolLimit);
     private static readonly GameObject[] prefabs=new GameObject[9];
     private static readonly bool[] loaded=new bool[9];
     private ParticleSystem[] systems;
+    private MeshFxPlayer mesh;
     private Cue kind;
     private float availableAt, lifetime;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetPool(){pool.Clear();for(int i=0;i<prefabs.Length;i++){prefabs[i]=null;loaded[i]=false;}}
-    private static int Capacity(Cue cue) => cue==Cue.Impact?12:cue==Cue.Muzzle?6:cue==Cue.Blast || cue==Cue.PowderBlast?4:cue==Cue.GroundSlam?2:3;
+    private static int Capacity(Cue cue) => cue==Cue.Impact?12:cue==Cue.Muzzle || cue==Cue.ArtilleryBurst?6:cue==Cue.Blast || cue==Cue.PowderBlast?4:cue==Cue.GroundSlam?2:3;
     public static void Prewarm() { if(Application.isPlaying) WarmPool(); }
     private static void WarmPool()
     {
@@ -33,7 +34,8 @@ public sealed class BeachVfx : MonoBehaviour
         var root=Instantiate(prefabs[index]);root.SetActive(false);
         var effect=root.AddComponent<BeachVfx>();effect.kind=cue;
         effect.systems=effect.GetComponentsInChildren<ParticleSystem>(true);
-        effect.lifetime=.1f;
+        effect.mesh=effect.GetComponent<MeshFxPlayer>();
+        effect.lifetime=effect.mesh!=null?effect.mesh.duration+.05f:.1f;
         foreach(var ps in effect.systems)effect.lifetime=Mathf.Max(effect.lifetime,ps.main.startDelay.constantMax+ps.main.startLifetime.constantMax+.05f);
         pool.Add(effect);return effect;
     }
@@ -55,13 +57,15 @@ public sealed class BeachVfx : MonoBehaviour
         }
         if(effect==null && kindCount<Capacity(cue) && pool.Count<PoolLimit)effect=Create(cue);
         // Preserve the newest surface feedback under saturation without allocating another object.
-        if(effect==null && (cue==Cue.Impact || cue==Cue.Muzzle))effect=oldest;
+        if(effect==null && (cue==Cue.Impact || cue==Cue.Muzzle || cue==Cue.ArtilleryBurst))effect=oldest;
         if(effect==null)return false;
-        effect.transform.SetPositionAndRotation(point,Quaternion.LookRotation(normal.sqrMagnitude>.01f?normal:Vector3.up));
+        effect.transform.SetPositionAndRotation(point,effect.mesh!=null?Quaternion.identity:Quaternion.LookRotation(normal.sqrMagnitude>.01f?normal:Vector3.up));
         effect.gameObject.SetActive(true);effect.availableAt=now+effect.lifetime;
-        foreach(var ps in effect.systems){ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);ps.Play(false);}
+        if(effect.mesh!=null)effect.mesh.Play();
+        else foreach(var ps in effect.systems){ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);ps.Play(false);}
         return true;
     }
     private void Update(){if(Time.time>=availableAt)gameObject.SetActive(false);}
+    private void OnDisable(){if(systems!=null)foreach(var ps in systems)ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);}
     private void OnDestroy()=>pool.Remove(this);
 }

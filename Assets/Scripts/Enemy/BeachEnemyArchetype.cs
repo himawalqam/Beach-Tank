@@ -13,6 +13,7 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
     private Health health;
     private NavMeshAgent agent;
     private LineRenderer warning, shield;
+    private BeachAttackWarning skyWarning;
     private Vector3 locked, chargeDirection;
     private float releaseAt, readyAt, chargingUntil, nextHeal;
     private bool winding, chargeHit, detonated;
@@ -22,7 +23,7 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
     private void Awake() { ai=GetComponent<EnemyAI>();health=GetComponent<Health>();agent=GetComponent<NavMeshAgent>(); }
     private void OnEnable() { winding=chargeHit=detonated=false; readyAt=Time.time+1.6f; nextHeal=0f;chargingUntil=0f; if(health!=null)health.OnDeath+=Died; }
     private void OnDisable() { if(health!=null)health.OnDeath-=Died; Cancel(); }
-    public void Cancel() { winding=false;chargingUntil=0f;if(warning!=null)warning.enabled=false; }
+    public void Cancel() { winding=false;chargingUntil=0f;if(warning!=null)warning.enabled=false;if(skyWarning!=null)skyWarning.Hide(); }
     public static float ShieldFactor(Vector3 forward, Vector3 toAttacker) { forward.y=toAttacker.y=0; return toAttacker.sqrMagnitude>.01f && Vector3.Dot(forward.normalized,toAttacker.normalized)>.5f ? .2f : 1f; }
     public float DirectDamageFactor(Vector3 attacker) => kind==BeachEnemyKind.Shield ? ShieldFactor(transform.forward,attacker-transform.position) : 1f;
     private LineRenderer MakeLine(string name, Color color)
@@ -75,13 +76,13 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
             {
                 ai.ArchetypeStop();if(now<releaseAt)return true;
                 winding=false;if(warning!=null)warning.enabled=false;
-                BeachCombatBeam.Pulse(transform.position+Vector3.up,locked+Vector3.up*.1f,new Color(1,.4f,.1f));
+                if(skyWarning!=null)skyWarning.Hide();
                 BeachVfx.Play(BeachVfx.Cue.ArtilleryBurst,locked);if(BeachBossController.PulseHits(target.position,locked,2.5f))targetHP.TakeDamage(18f);readyAt=now+4.5f;return true;
             }
             if(now>=readyAt && distance<35f)
             {
                 locked=target.position;NavMeshHit ground;if(NavMesh.SamplePosition(locked,out ground,3f,NavMesh.AllAreas))locked=ground.position;
-                winding=true;releaseAt=now+1.25f;Circle(locked,2.5f,new Color(1,.35f,.08f));ai.ArchetypeStop();
+                winding=true;releaseAt=now+1.25f;BeachAttackWarning.Show(ref skyWarning,transform,locked,2.5f);ai.ArchetypeStop();
             }
             else if(distance<14f)ai.ArchetypeMove(transform.position-offset.normalized*6f);else if(distance>26f)ai.ArchetypeMove(target.position);else ai.ArchetypeStop();
             return true;

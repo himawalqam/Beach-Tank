@@ -32,7 +32,7 @@ public static class BeachSemanticVfxSetup
             }
             finally{UnityEngine.Object.DestroyImmediate(root);}
         }
-        AssetDatabase.SaveAssets();return Validate();
+        BeachSkyVfxSetup.Install();AssetDatabase.SaveAssets();return Validate();
     }
     public static string Validate()
     {
@@ -40,12 +40,13 @@ public static class BeachSemanticVfxSetup
         foreach(var cue in new[]{BeachVfx.Cue.PowderBlast,BeachVfx.Cue.GroundSlam,BeachVfx.Cue.ArtilleryBurst,BeachVfx.Cue.FishBlast})
         {
             var asset=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"/"+cue+".prefab");if(asset==null)throw new InvalidOperationException("Missing effect "+cue);effects++;
+            var mesh=asset.GetComponent<MeshFxPlayer>();if(mesh!=null && (mesh.loop || mesh.duration>.5f))throw new InvalidOperationException("Unbounded mesh effect "+cue);
             foreach(var ps in asset.GetComponentsInChildren<ParticleSystem>())
             {
                 if(ps.main.loop || ps.main.maxParticles>10 || ps.main.startLifetime.constantMax>1.11f || ps.collision.enabled || ps.lights.enabled)throw new InvalidOperationException("Effect exceeds particle budget "+ps.name);
-                var material=ps.GetComponent<ParticleSystemRenderer>().sharedMaterial;if(material==null || material.shader==null || material.GetTexture("_BaseMap")==null)throw new InvalidOperationException("Missing particle material");particles+=ps.main.maxParticles;
+                var material=ps.GetComponent<ParticleSystemRenderer>().sharedMaterial;if(material==null || material.shader==null || !(material.HasProperty("_BaseMap") && material.GetTexture("_BaseMap")!=null || material.HasProperty("_MainTex") && material.GetTexture("_MainTex")!=null))throw new InvalidOperationException("Missing particle material");particles+=ps.main.maxParticles;
             }
         }
-        return effects+" separate combat effects; "+particles+" maximum particles across one of each. Pool caps: bursts 40, links 12, shockwaves 8; shared URP materials, no particle lights/collisions.";
+        return effects+" separate combat effects; "+particles+" maximum particles across one of each. Pool caps: bursts "+BeachVfx.PoolLimit+", links 12, shockwaves 8; shared materials, no particle lights/collisions.";
     }
 }

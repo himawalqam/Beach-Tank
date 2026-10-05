@@ -1,5 +1,9 @@
 # Unity Project Context
 
+## 2026-10-06 Imported sky beam effects
+
+User-imported Free3DVFXSamplerVol2 has been selectively integrated after inspecting its MeshFxPlayer, geometry and shaders on Unity 2022.3 / URP 14. Artillery and dragon barrage warnings use ground glyphs matching their original damage radii; impact explosions use a short 6m downward LaserBeam derivative. Damage, warning time and barrage schedule remain unchanged. Originals preserved. 78 new Edit Mode checks, semantic VFX validation, 51 threat checks and 20 chapter checks passed; static rendering inspected. No PlayMode. Android 0.3.2 / code 6 packaging follows the user's standing instruction. See SkyBeamVfx-20261006.md for evidence and phone checks.
+
 ## 2026-10-05 构筑循环重构
 
 最新手机反馈修复：0.3.1 / code 5 已生成，约 407 MB，0 errors / 4 warnings，签名/版本/完整性核验通过。结算四按钮分区；XP 不再弹构筑卡，前两阶段各一次付费三选一（10/15/20 金币），最终阶段直接结算；复活只用 2 海晶或视频。Arisa/Souta/Yong 退役，保留历史库存位，免费起始/回退角色为 Futaba（casual，slot 5）。冲锋蟹根朝向始终对齐锁定方向，模型本身 +Z 正面正确。详见 FeedbackFixes-20261005.md；本轮始终未进入 PlayMode，等待用户实机复验。
