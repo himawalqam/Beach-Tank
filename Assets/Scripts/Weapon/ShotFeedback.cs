@@ -81,14 +81,14 @@ public sealed class ShotFeedback : MonoBehaviour
         HideAll();
     }
 
-    public void ShowShot(Transform firePoint, Vector3 endPoint, bool hitSurface, bool damagedTarget, Vector3 surfaceNormal = default)
+    public void ShowShot(Transform firePoint, Vector3 endPoint, bool hitSurface, bool damagedTarget, Vector3 surfaceNormal = default, bool emitMuzzle = true)
     {
         Initialize();
         if (effectsRoot == null || firePoint == null) return;
         effectsRoot.gameObject.SetActive(true);
         charging = false;
         muzzle = firePoint;
-        BeachVfx.Play(BeachVfx.Cue.Muzzle, firePoint.position, firePoint.forward);
+        if (emitMuzzle) BeachVfx.Play(BeachVfx.Cue.Muzzle, firePoint.position, firePoint.forward);
         shotAt = Time.time;
         SetTint(muzzleFlash, shotColor);
         muzzleFlash.enabled = false;

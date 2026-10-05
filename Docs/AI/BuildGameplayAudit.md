@@ -41,3 +41,10 @@ Assets/Resources 当前约 3.40 MiB 的序列化/源内容（不含间接依赖�
 钱包 v6/Profile v3 迁移、Mastery 数据、Coins/Crystals、统一奖励服务及营地/复活/结算入口已接通。旧广告 SDK 不变；BuildReroll 配额与 placement 已有，卡片入口在 Phase 3 接入。币种仅将既有 shorter-Nova/scavenging 角色作为海晶横向解锁，既有所有权保留。
 
 Unity Edit Mode：BeachEconomyValidation.Run 71 项通过，覆盖钱包 v2–v5 六种等级退款与反复读取、库存、Mastery 独立、校验和、未来存档、未观看/取消/重复/跨局回调、限额、失败写入、Profile 所有权合并及重试。编译无 Error；既有 BeachRewardedAds.nativeLoadTimeout 在 Editor 条件编译下产生 CS0414，未新增 SDK 修改。未使用真实 PlayerPrefs 发奖，未进入 PlayMode。
+
+## Phase 2 — distinct weapon archetypes
+
+- AR precision/aim streak, mobile SMG, seven independent shotgun pellets with range falloff/knockback, DMR penetration/weakpoint chain. Each uses its own three-level Mastery.
+- Existing weapon rig bindings, muzzle, tracer and impact assets retained. Magazine resets after the selected definition is applied.
+- `BeachWeaponGameplayValidation.Run()` passed 15 checks using real Unity physics in a disposable additive scene; penetration stops at walls and never damages the same multi-collider target twice. Compilation and Console error check passed.
+- This is physics verification, not a claim about human play feel or device performance; short PlayMode evaluation follows with the new chapter loop.

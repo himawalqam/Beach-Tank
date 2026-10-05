@@ -205,6 +205,7 @@ public sealed class BeachRunController : MonoBehaviour
         ammoInvitation.Reset();
         combat.CancelActions();
         combat.ResetFireMode();
+        combat.ApplyRunStats(run, progress.Mastery(progress.SelectedWeapon));
         combat.ResetAmmoForRun();
         playerHealth.ResetHealth();
         player.ResetForRun(startPosition, startRotation);

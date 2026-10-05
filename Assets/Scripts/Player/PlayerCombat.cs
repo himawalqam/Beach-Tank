@@ -79,6 +79,16 @@ public class PlayerCombat : MonoBehaviour
     private float runDamage, runFireRate, runRecoilMultiplier = 1f;
     private int equippedWeapon;
     private float experienceDamage = 1f;
+    private int mastery, consecutiveHits, aimedHits;
+    private float precisionBuffUntil;
+    private Health streakTarget;
+    private readonly BeachWeaponBallistics ballistics = new BeachWeaponBallistics();
+    private System.Action<RaycastHit> resolveHit;
+    private bool shotAiming, pelletDamaged;
+    private Health pelletTarget;
+    private int pelletHits;
+    public int EquippedWeapon => equippedWeapon;
+    public BeachWeaponDefinition Definition => BeachWeaponCatalog.Get(equippedWeapon);
     private float characterReload = 1f, characterRecoil = 1f;
     public void SetCharacterTraits(float reload, float recoil)
     { characterReload = Mathf.Clamp(reload, 0.6f, 1.2f); characterRecoil = Mathf.Clamp(recoil, 0.5f, 1.2f); }
@@ -87,7 +97,7 @@ public class PlayerCombat : MonoBehaviour
         equippedWeapon = Mathf.Clamp(weapon, 0, BeachWeaponCatalog.Count - 1);
         var visuals = GetComponent<BeachWeaponVisuals>();
         if (visuals != null) visuals.Select(equippedWeapon);
-        experienceDamage = 1f + Mathf.Clamp(level - 1, 0, 14) * 0.025f;
+        experienceDamage = 1f;
         shotDamage = runDamage * experienceDamage;
     }
     private FireMode originalFireMode;
@@ -122,6 +132,7 @@ public class PlayerCombat : MonoBehaviour
         runDamage = shotDamage;
         runFireRate = fireRateAuto;
         originalFireMode = currentFireMode;
+        resolveHit = ResolveWeaponHit;
     }
 
     private void Start()
@@ -239,7 +250,7 @@ public class PlayerCombat : MonoBehaviour
         reloadStartedAt = Time.time;
         shootActionTimer = 0f;
         playerAnimation.PlayForce("Reload", 1);
-        Invoke(nameof(FinishReload), reloadTime);
+        Invoke(nameof(FinishReload), reloadTime * (Time.time < precisionBuffUntil ? .7f : 1f));
     }
 
     private void FinishReload()
@@ -361,13 +372,60 @@ public class PlayerCombat : MonoBehaviour
             return;
         }
 
-        float range = Mathf.Min(shotRange, direction.magnitude + 0.02f);
-        bool hasHit = hitscan.TryGetHit(new Ray(firePoint.position, direction.normalized), range,
-            hitMask, transform, out RaycastHit hit);
-        bool damaged = hasHit && HitscanWeapon.ApplyDamage(hit, shotDamage + (isAiming ? aimDamageBonus : 0f));
-        Vector3 endPoint = hasHit ? hit.point : firePoint.position + direction.normalized * range;
-        if (shotFeedback != null) shotFeedback.ShowShot(firePoint, endPoint, hasHit, damaged, hasHit ? hit.normal : Vector3.zero);
-        if (hasHit && !damaged && soundscape != null) soundscape.Play(BeachAudioCue.WorldHit, hit.point);
+        FirePattern(firePoint.position, direction.normalized, isAiming, playerController != null && playerController.PlanarSpeed > .5f);
+    }
+
+    public void FirePattern(Vector3 origin, Vector3 direction, bool aiming, bool moving)
+    {
+        var weapon = Definition; shotAiming = aiming; pelletTarget = null; pelletHits = 0;
+        int pellets = weapon.PelletCount + (equippedWeapon == 2 && mastery >= 1 ? 1 : 0);
+        float spread = weapon.Spread * (aiming ? .3f : 1f) * (moving ? equippedWeapon == 1 && mastery >= 2 ? 1f : weapon.MoveAccuracy : 1f);
+        if (Time.time < precisionBuffUntil) spread *= .6f;
+        float rotation = Random.Range(0f, Mathf.PI * 2f); bool anyHit = false;
+        for (int i = 0; i < pellets; i++)
+        {
+            pelletDamaged = false;
+            Vector3 shot = BeachWeaponBallistics.PelletDirection(direction, i, pellets, spread, rotation);
+            int pierce = weapon.Pierce + (equippedWeapon == 3 && mastery >= 1 ? 1 : 0);
+            Vector3 end, normal; bool surface;
+            ballistics.Cast(new Ray(origin, shot), weapon.Range, pierce, hitMask, transform,
+                resolveHit ?? (resolveHit = ResolveWeaponHit), out end, out normal, out surface);
+            anyHit |= pelletDamaged;
+            if (shotFeedback != null && firePoint != null) shotFeedback.ShowShot(firePoint, end, surface, pelletDamaged, normal, i == 0);
+            if (surface && !pelletDamaged && soundscape != null && i == 0) soundscape.Play(BeachAudioCue.WorldHit, end);
+        }
+        if (!anyHit) { consecutiveHits = aimedHits = 0; streakTarget = null; }
+        if (equippedWeapon == 2 && mastery >= 3 && pelletTarget != null && pelletHits >= 6
+            && (pelletTarget.transform.position - origin).sqrMagnitude <= 49f)
+        {
+            Vector3 point = pelletTarget.transform.position;
+            for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0; i--)
+            {
+                var enemy = EnemyAI.ActiveEnemies[i];
+                if (enemy != null && enemy.State != EnemyAI.AIState.Dead && (enemy.transform.position - point).sqrMagnitude <= 9f)
+                    enemy.GetComponent<Health>().TakeDamage(12f);
+            }
+            BeachAbilityRing.Create(point, new Color(.2f,.85f,1f), 3f);
+        }
+    }
+    private void ResolveWeaponHit(RaycastHit hit)
+    {
+        var hp = hit.collider.GetComponentInParent<Health>();
+        bool alive = hp != null && !hp.IsDead;
+        float damage = shotDamage * (shotAiming ? 1f + Definition.AimBonus + (equippedWeapon == 0 && mastery >= 2 ? .15f : 0f) : 1f);
+        if (equippedWeapon == 2) damage *= Mathf.Lerp(1f,.35f,Mathf.InverseLerp(6f,16f,hit.distance));
+        if (equippedWeapon == 3 && mastery >= 2 && shotAiming && hit.point.y > hit.collider.bounds.center.y) damage *= 1.35f;
+        if (!HitscanWeapon.ApplyDamage(hit, damage)) return;
+        pelletDamaged = true;
+        if (!alive || hp == null || hit.collider.GetComponentInParent<EnemyAI>() == null) return;
+        if (streakTarget == hp) consecutiveHits++; else { streakTarget = hp; consecutiveHits = 1; aimedHits = 0; }
+        if (pelletTarget == hp) pelletHits++; else if (pelletTarget == null) { pelletTarget = hp; pelletHits = 1; }
+        if (equippedWeapon == 1 && mastery >= 3 && consecutiveHits % 8 == 0 && !hp.IsDead) hp.TakeDamage(damage * .5f);
+        if (equippedWeapon == 0 && mastery >= 3 && shotAiming) { aimedHits++; if (aimedHits >= 4) precisionBuffUntil = Time.time + 4f; }
+        if (equippedWeapon == 3 && mastery >= 3 && hp.IsDead) precisionBuffUntil = Time.time + 4f;
+        var agent = hp.GetComponent<UnityEngine.AI.NavMeshAgent>();
+        if (!hp.IsDead && Definition.Knockback > .5f && agent != null && agent.isOnNavMesh)
+            agent.Move((hp.transform.position-transform.position).normalized * Definition.Knockback);
     }
 
     private IEnumerator FireHitscanRoutine(float delay, int shotsToFire, float interval)
@@ -463,20 +521,22 @@ public class PlayerCombat : MonoBehaviour
         CancelActions();
         if (buffCoroutine != null) StopCoroutine(buffCoroutine);
         buffCoroutine = null;
-        runDamage = originalShotDamage * BeachWeaponCatalog.Damage(equippedWeapon) * (1f + run.Level(BeachUpgrade.Damage) * 0.10f);
-        runFireRate = originalFireRateAuto * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
+        mastery = Mathf.Clamp(permanentLevel,0,BeachProgress.MaxMastery);
+        var weapon = Definition;
+        runDamage = weapon.Damage * (1f + run.Level(BeachUpgrade.Damage) * 0.10f);
+        runFireRate = weapon.FireInterval / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
         shotDamage = runDamage * experienceDamage;
         fireRateAuto = runFireRate;
-        fireRateSingle = originalFireRateSingle * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
-        burstInterval = originalBurstInterval * BeachWeaponCatalog.Interval(equippedWeapon) / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
-        maxAmmo = originalMaxAmmo + BeachWeaponCatalog.Magazine(equippedWeapon) + run.Level(BeachUpgrade.Magazine) * 6;
-        reloadTime = originalReloadTime * (1f - run.Level(BeachUpgrade.Reload) * 0.15f) * characterReload * (permanentLevel >= 2 ? .9f : 1f);
-        runRecoilMultiplier = (1f - run.Level(BeachUpgrade.Recoil) * 0.2f) * characterRecoil * (permanentLevel >= 1 ? .9f : 1f);
+        fireRateSingle = runFireRate;
+        burstInterval = runFireRate;
+        maxAmmo = weapon.Magazine + (equippedWeapon==1 && mastery>=1 ? 8 : 0) + run.Level(BeachUpgrade.Magazine)*6;
+        reloadTime = weapon.Reload * (1f-run.Level(BeachUpgrade.Reload)*.15f) * characterReload * (equippedWeapon==2 && mastery>=2 ? .8f : 1f);
+        runRecoilMultiplier = (1f-run.Level(BeachUpgrade.Recoil)*.2f) * characterRecoil * (equippedWeapon==0 && mastery>=1 ? .75f : 1f);
         ammo.SetCapacity(maxAmmo); // No free wave-end refill; finite supply persists throughout this run.
         nextFireTime = Time.time;
         spineBendWeight = 0f;
     }
 
-    public void ResetAmmoForRun() => ammo.Reset(originalMaxAmmo + BeachWeaponCatalog.Magazine(equippedWeapon), initialReserveAmmo);
+    public void ResetAmmoForRun() { ammo.Reset(maxAmmo, initialReserveAmmo); consecutiveHits = aimedHits = 0; streakTarget = null; precisionBuffUntil = 0f; }
     public int AddReserveAmmo(int amount) => ammo.AddReserve(amount);
 }

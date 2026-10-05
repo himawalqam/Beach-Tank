@@ -1,14 +1,38 @@
 using UnityEngine;
 
+public enum BeachWeaponTrait { Precision, Mobile, Scatter, Piercing }
+public readonly struct BeachWeaponDefinition
+{
+    public readonly float Damage, FireInterval, Reload, Spread, Range, MoveAccuracy, AimBonus, Knockback;
+    public readonly int Magazine, PelletCount, Pierce;
+    public readonly BeachWeaponTrait Trait;
+    public BeachWeaponDefinition(float damage, float interval, int magazine, float reload, int pellets, float spread,
+        int pierce, float range, float moving, float aim, float knockback, BeachWeaponTrait trait)
+    { Damage=damage; FireInterval=interval; Magazine=magazine; Reload=reload; PelletCount=pellets; Spread=spread;
+        Pierce=pierce; Range=range; MoveAccuracy=moving; AimBonus=aim; Knockback=knockback; Trait=trait; }
+}
 public static class BeachWeaponCatalog
 {
     public const int Count = 4;
-    public static string Title(int index) => index == 1 ? "浪花速射枪" : index == 2 ? "珊瑚重击枪" : index == 3 ? "海岸巡逻步枪" : "海风步枪";
-    public static string Description(int index) => index == 1 ? "射速 +45% · 伤害 -15%\n弹匣 +12" : index == 2 ? "伤害 +60% · 射速 -25%\n弹匣 -6" : index == 3 ? "均衡步枪 · 巡逻外观\n性能与海风步枪相同" : "均衡可靠 · 初始装备";
-    public static int Cost(int index) => index == 1 ? 120 : index == 2 ? 220 : index == 3 ? 160 : 0;
-    public static int SoundIndex(int index) => index == 3 ? 0 : Mathf.Clamp(index, 0, 2);
-    public static float Damage(int index) => index == 1 ? 0.85f : index == 2 ? 1.6f : 1f;
-    public static float Interval(int index) => index == 1 ? 1f / 1.45f : index == 2 ? 1f / 0.75f : 1f;
-    public static int Magazine(int index) => index == 1 ? 12 : index == 2 ? -6 : 0;
-    public static Color Tint(int index) => index == 1 ? new Color(0.15f, 0.85f, 1f) : index == 2 ? new Color(1f, 0.42f, 0.3f) : new Color(0.3f, 0.65f, 0.78f);
+    private static readonly BeachWeaponDefinition[] weapons = {
+        new BeachWeaponDefinition(10,.13f,30,1.8f,1,1.6f,0,45,2f,.25f,.2f,BeachWeaponTrait.Precision),
+        new BeachWeaponDefinition(6,.075f,42,2.1f,1,3.2f,0,22,1.12f,.10f,.1f,BeachWeaponTrait.Mobile),
+        new BeachWeaponDefinition(4,.65f,8,2f,7,8.5f,0,16,1.6f,.15f,1.1f,BeachWeaponTrait.Scatter),
+        new BeachWeaponDefinition(27,.55f,10,2.3f,1,.7f,1,75,3f,.45f,.45f,BeachWeaponTrait.Piercing)
+    };
+    public static BeachWeaponDefinition Get(int index) => weapons[Mathf.Clamp(index,0,Count-1)];
+    public static string Title(int index) => index==1 ? "浪花冲锋枪" : index==2 ? "珊瑚霰弹枪" : index==3 ? "海岸精确步枪" : "海风步枪";
+    public static string Description(int index) => index==1 ? "近战 · 移动射击 · 高射速\n有效距离 22m" : index==2 ? "7 弹丸 · 近战击退\n瞄准收束 · 有效距离 16m" : index==3 ? "低射速 · 穿透一个敌人\n瞄准增益 · 有效距离 75m" : "稳定中距 · 瞄准更精准\n有效距离 45m";
+    public static string MasteryDescription(int index, int level) => level>=3 ? "熟练度已满级" : index==1
+        ? (level==0 ? "弹匣 +8" : level==1 ? "移动散布降低" : "连续 8 发命中触发补射") : index==2
+        ? (level==0 ? "弹丸 +1" : level==1 ? "换弹时间 -20%" : "近距 6 弹丸命中触发冲击波") : index==3
+        ? (level==0 ? "再穿透一个敌人" : level==1 ? "瞄准弱点收益" : "击杀后 4 秒换弹加速")
+        : (level==0 ? "后坐反馈 -25%" : level==1 ? "瞄准收益提高" : "连续 4 发精准命中获得换弹加速");
+    public static int Cost(int index) => index==1 ? 120 : index==2 ? 220 : index==3 ? 160 : 0;
+    public static int SoundIndex(int index) => index==3 ? 0 : Mathf.Clamp(index,0,2);
+    // Legacy setup helpers retain serialized prefab defaults; runtime uses the full definition.
+    public static float Damage(int index) => Get(index).Damage/10f;
+    public static float Interval(int index) => Get(index).FireInterval/.1f;
+    public static int Magazine(int index) => Get(index).Magazine-30;
+    public static Color Tint(int index) => index==1 ? new Color(.15f,.85f,1f) : index==2 ? new Color(1f,.42f,.3f) : new Color(.3f,.65f,.78f);
 }

@@ -42,7 +42,8 @@ public sealed class BeachShopUI : MonoBehaviour
                 + entry.specialty + "\n" + (menu.Profile.selectedCharacter == entry.id ? "正在使用" : owned ? "点击使用" : BeachMainMenu.CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i) + "收藏") + "</size>";
             characters[i].interactable = entry.Available && menu.Profile.selectedCharacter != entry.id && (owned || BeachEconomy.CanBuyCharacter(progress, i));
         }
-        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = progress.Mastery(progress.SelectedWeapon) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + progress.UpgradeCost + " 金币";
+        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = progress.Mastery(progress.SelectedWeapon) >= BeachProgress.MaxMastery ? "本枪熟练度已满级"
+            : BeachWeaponCatalog.MasteryDescription(progress.SelectedWeapon, progress.Mastery(progress.SelectedWeapon)) + "\n" + progress.UpgradeCost + " 金币";
         upgrade.interactable = progress.CanUpgrade;
     }
     private void Layout()
