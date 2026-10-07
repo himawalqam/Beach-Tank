@@ -59,6 +59,13 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         }
     }
     private void Update() { if (Application.isPlaying) StepPose(Time.deltaTime); }
+    public void ReleaseShotPose()
+    {
+        Initialize();
+        // Release before this frame's IK pass so the firing pose is not blended back to idle.
+        rightHandWeight = Mathf.Min(shootingRightHandWeight,
+            controller != null && controller.IsAirborne ? airborneRightHandWeight : 1f);
+    }
     public void StepPose(float deltaTime)
     {
         Initialize();

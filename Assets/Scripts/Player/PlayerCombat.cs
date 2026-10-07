@@ -29,7 +29,6 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private int maxAmmo = 30;
     [SerializeField, Min(0)] private int initialReserveAmmo = 150;
     [SerializeField] private float reloadTime = 2f;
-    [SerializeField] private float firstShotDelay = 0.25f;
     [SerializeField] private float aimDamageBonus = 1.5f;
     [SerializeField, Range(0f, 1f)] private float aimRecoilMultiplier = 0.45f;
     public int CurrentAmmo => ammo.Loaded;
@@ -286,34 +285,35 @@ public class PlayerCombat : MonoBehaviour
     private void Shoot()
     {
         if (activeFireCoroutine != null) StopCoroutine(activeFireCoroutine);
-        float spawnDelay = shootActionTimer <= 0f ? firstShotDelay : 0f;
         int shotsToFire = 1;
         float interval = 0f;
+
+        playerAnimation.PlayShot(currentFireMode);
+        if (weaponPose != null) weaponPose.ReleaseShotPose();
 
         switch (currentFireMode)
         {
             case FireMode.Single:
-                playerAnimation.PlayForce("Shoot_SingleShot_AR", 1, 0.1f);
-                shootActionTimer = spawnDelay + 0.5f;
+                shootActionTimer = 0.25f;
                 shotsToFire = 1;
                 interval = 0f;
-                nextFireTime = Time.time + spawnDelay + fireRateSingle;
+                nextFireTime = Time.time + fireRateSingle;
                 break;
             case FireMode.Burst:
-                playerAnimation.PlayForce("Shoot_BurstShot_AR", 1, 0.1f);
-                shootActionTimer = spawnDelay + (burstCount * burstInterval) + 0.3f;
+                shootActionTimer = (burstCount * burstInterval) + 0.3f;
                 shotsToFire = burstCount;
                 interval = burstInterval;
-                nextFireTime = Time.time + spawnDelay + (burstCount * burstInterval) + fireRateSingle;
+                nextFireTime = Time.time + (burstCount * burstInterval) + fireRateSingle;
                 break;
             case FireMode.Auto:
-                playerAnimation.Play("Shoot_Autoshot_AR", 1, 0.1f);
                 shootActionTimer = 999f;
                 shotsToFire = CurrentAmmo;
                 interval = fireRateAuto;
                 break;
         }
-        activeFireCoroutine = StartCoroutine(FireHitscanRoutine(spawnDelay, shotsToFire, interval));
+        // StartCoroutine runs through the first shot before its first yield.
+        activeFireCoroutine = StartCoroutine(FireHitscanRoutine(shotsToFire, interval));
+        if (!IsShooting) activeFireCoroutine = null;
     }
 
     private void InterruptShooting()
@@ -326,7 +326,6 @@ public class PlayerCombat : MonoBehaviour
         playerAnimation.StopLayer(1);
         shootActionTimer = 0f;
         IsShooting = false;
-        if (currentFireMode == FireMode.Auto) nextFireTime = Time.time + fireRateAuto;
     }
 
     private void LockCrosshairToScreenCenter()
@@ -445,10 +444,9 @@ public class PlayerCombat : MonoBehaviour
             agent.Move((hp.transform.position-transform.position).normalized * Definition.Knockback);
     }
 
-    private IEnumerator FireHitscanRoutine(float delay, int shotsToFire, float interval)
+    private IEnumerator FireHitscanRoutine(int shotsToFire, float interval)
     {
         IsShooting = true;
-        if (delay > 0f) yield return new WaitForSeconds(delay);
 
         for (int i = 0; i < shotsToFire; i++)
         {
@@ -462,6 +460,8 @@ public class PlayerCombat : MonoBehaviour
 
             if (!ammo.SpendRound()) break;
             ShotsFired++;
+            if (currentFireMode == FireMode.Auto)
+                nextFireTime = Time.time + interval * (build != null ? build.IntervalFactor : 1f);
             if (soundscape != null) soundscape.Play((BeachAudioCue)((int)BeachAudioCue.Shot0 + BeachWeaponCatalog.SoundIndex(equippedWeapon)));
             bool isAiming = playerController != null && playerController.IsAiming;
             float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier;

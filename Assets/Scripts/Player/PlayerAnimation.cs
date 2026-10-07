@@ -127,6 +127,20 @@ public class PlayerAnimation : MonoBehaviour
         animator.CrossFadeInFixedTime(animationName, duration, layer, normalizedTime);
     }
 
+    public void PlayShot(FireMode mode)
+    {
+        // Sampled firing frames of the existing clips: Single .25s / .5s,
+        // Burst .20s / .5s, Auto 1/30s / (1/3)s. Skip the preparation pose.
+        string state = mode == FireMode.Single ? "Shoot_SingleShot_AR"
+            : mode == FireMode.Burst ? "Shoot_BurstShot_AR" : "Shoot_Autoshot_AR";
+        float normalizedTime = mode == FireMode.Single ? .5f : mode == FireMode.Burst ? .4f : .1f;
+        currentAnimations[1] = state;
+        targetLayerWeights[1] = 1f;
+        // The whole masked upper body owns the first firing frame, including the torso.
+        animator.SetLayerWeight(1, controller != null && controller.IsAirborne ? airborneUpperBodyWeight : 1f);
+        animator.Play(state, 1, normalizedTime);
+    }
+
     // 【全新方法】：停止某一层（通过平滑降权重的方式，将控制权还给 Base Layer）
     public void StopLayer(int layer)
     {

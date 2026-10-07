@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.IO;
 using System.Reflection;
 using System.Text;
@@ -160,6 +161,120 @@ public static class BeachAnimationOwnershipValidation
         finally { EditorSceneManager.ClosePreviewScene(scene); }
     }
 
+    [MenuItem("Tools/Beach/Validate Immediate Fire (Edit Mode)")]
+    public static void ValidateImmediateFireMenu() => Debug.Log(ValidateImmediateFire());
+
+    public static string ValidateImmediateFire()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || BuildPipeline.isBuildingPlayer)
+            throw new InvalidOperationException("Immediate fire validation requires idle Edit Mode.");
+        int checks = 0;
+        Action<bool, string> check = (valid, message) =>
+        {
+            if (!valid) throw new InvalidOperationException("Immediate fire: " + message);
+            checks++;
+        };
+        var scene = EditorSceneManager.NewPreviewScene();
+        var randomState = UnityEngine.Random.state;
+        try
+        {
+            var shared = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Animations/PlayerGameplay.controller");
+            foreach (var part in new[] { AvatarMaskBodyPart.Body, AvatarMaskBodyPart.LeftArm, AvatarMaskBodyPart.RightArm })
+                check(shared.layers[1].avatarMask.GetHumanoidBodyPartActive(part), "Entire torso and both arms enabled: " + part);
+            foreach (var source in BeachUserCharactersSetup.Sources)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BeachUserCharactersSetup.Output + "User_" + source.slug + "_Player.prefab");
+                var actor = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                try
+                {
+                    var animator = actor.GetComponent<Animator>();
+                    var animation = actor.GetComponent<PlayerAnimation>();
+                    var rig = actor.GetComponent<PlayerWeaponPose>();
+                    var movement = actor.GetComponent<PlayerController>();
+                    var combat = actor.GetComponent<PlayerCombat>();
+                    var input = actor.GetComponent<PlayerInputRouter>();
+                    var health = actor.GetComponent<Health>();
+                    health.ResetHealth();
+                    Call(combat, "Awake"); Call(movement, "Awake"); Call(animation, "Awake");
+                    combat.BindInput(input);
+                    Set(combat, "shotFeedback", null); Set(combat, "hitMask", (LayerMask)0);
+                    Set(input, "<FireHeld>k__BackingField", true);
+                    animator.Rebind(); animator.Update(0f);
+                    using (var handler = new HumanPoseHandler(animator.avatar, actor.transform))
+                    foreach (var mode in new[] { FireMode.Single, FireMode.Burst, FireMode.Auto })
+                    {
+                        SetMovement(movement, PlayerMovementAnimation.Idle);
+                        animator.Play(animation.MovementStateName(PlayerMovementAnimation.Idle), 0, .3f);
+                        animator.SetLayerWeight(1, 0f); animator.Update(0f);
+                        var basis = new HumanPose(); handler.GetHumanPose(ref basis);
+                        rig.StepPose(1f);
+                        animation.PlayShot(mode); rig.ReleaseShotPose();
+                        check(Mathf.Abs(animator.GetLayerWeight(1) - 1f) < .001f, source.slug + "/" + mode + " Full upper body on press");
+                        check(Mathf.Abs(rig.RightHandIKWeight - .1f) < .001f, source.slug + "/" + mode + " Recoil released on press");
+                        animator.Update(0f);
+                        string state = mode == FireMode.Single ? "Shoot_SingleShot_AR" : mode == FireMode.Burst ? "Shoot_BurstShot_AR" : "Shoot_Autoshot_AR";
+                        float time = mode == FireMode.Single ? .5f : mode == FireMode.Burst ? .4f : .1f;
+                        var info = animator.GetCurrentAnimatorStateInfo(1);
+                        check(info.IsName(state) && !animator.IsInTransition(1) && Mathf.Abs(info.normalizedTime - time) < .001f,
+                            source.slug + "/" + mode + " Already at firing frame without advancing time");
+                        var firing = new HumanPose(); handler.GetHumanPose(ref firing);
+                        float torsoMotion = 0f;
+                        for (int muscle = 0; muscle < HumanTrait.MuscleCount; muscle++)
+                        {
+                            string name = HumanTrait.MuscleName[muscle];
+                            float change = Mathf.Abs(firing.muscles[muscle] - basis.muscles[muscle]);
+                            if (name.StartsWith("Spine") || name.StartsWith("Chest")) torsoMotion = Mathf.Max(torsoMotion, change);
+                            if (name.Contains("Leg") || name.Contains("Foot") || name.Contains("Toes") || name.StartsWith("Head") || name.StartsWith("Neck"))
+                                check(change < .002f, source.slug + "/" + mode + " Base retains " + name);
+                        }
+                        check(torsoMotion > .015f, source.slug + "/" + mode + " Torso is already in shooting pose: " + torsoMotion);
+                        var rootPosition = actor.transform.position; var rootRotation = actor.transform.rotation;
+                        Set(combat, "currentFireMode", mode);
+                        int rounds = combat.CurrentAmmo, shots = combat.ShotsFired;
+                        var routine = (IEnumerator)typeof(PlayerCombat).GetMethod("FireHitscanRoutine", Hidden).Invoke(combat,
+                            new object[] { mode == FireMode.Single ? 1 : 3, .2f });
+                        bool waiting = routine.MoveNext();
+                        check(combat.CurrentAmmo == rounds - 1 && combat.ShotsFired == shots + 1,
+                            source.slug + "/" + mode + " First round spent before any yield");
+                        check(mode == FireMode.Single ? !waiting && !combat.IsShooting : waiting && combat.IsShooting,
+                            source.slug + "/" + mode + " Only subsequent rounds wait");
+                        if (waiting)
+                        {
+                            routine.MoveNext();
+                            check(combat.ShotsFired == shots + 1, source.slug + "/" + mode + " No second round without interval");
+                        }
+                        float cooldown = Get<float>(combat, "nextFireTime");
+                        combat.CancelActions();
+                        check(Get<float>(combat, "nextFireTime") == cooldown, source.slug + "/" + mode + " Release does not add a firing delay");
+                        SetMovement(movement, PlayerMovementAnimation.Jump);
+                        animation.PlayShot(mode); rig.ReleaseShotPose();
+                        check(Mathf.Abs(animator.GetLayerWeight(1) - .5f) < .001f, source.slug + "/" + mode + " Airborne blend retained");
+                        check(actor.transform.position == rootPosition && Quaternion.Angle(actor.transform.rotation, rootRotation) < .001f,
+                            source.slug + "/" + mode + " Root remains stationary");
+                    }
+                    foreach (string blocked in new[] { "reload", "dead", "empty", "released" })
+                    {
+                        var ammo = Get<WeaponAmmo>(combat, "ammo");
+                        ammo.Reset(30, 150); health.ResetHealth();
+                        Set(combat, "currentFireMode", FireMode.Auto);
+                        Set(combat, "<IsReloading>k__BackingField", blocked == "reload");
+                        Set(input, "<FireHeld>k__BackingField", blocked != "released");
+                        if (blocked == "empty") while (ammo.SpendRound()) { }
+                        if (blocked == "dead") Set(health, "currentHealth", 0f);
+                        int shots = combat.ShotsFired;
+                        var routine = (IEnumerator)typeof(PlayerCombat).GetMethod("FireHitscanRoutine", Hidden).Invoke(combat, new object[] { 3, .2f });
+                        routine.MoveNext();
+                        check(combat.ShotsFired == shots, source.slug + " Still blocks " + blocked);
+                    }
+                }
+                finally { UnityEngine.Object.DestroyImmediate(actor); }
+            }
+            return checks + " immediate-fire checks passed: all 11 Humanoids / three modes; real Animator and ammunition routine, no Play Mode.";
+        }
+        finally { UnityEngine.Random.state = randomState; EditorSceneManager.ClosePreviewScene(scene); }
+    }
+
+    private static void Set(object target, string field, object value) => target.GetType().GetField(field, Hidden).SetValue(target, value);
     private static void SetMovement(PlayerController movement, PlayerMovementAnimation state)
     {
         var kind = typeof(PlayerController).GetNestedType("MovementState", BindingFlags.NonPublic);
