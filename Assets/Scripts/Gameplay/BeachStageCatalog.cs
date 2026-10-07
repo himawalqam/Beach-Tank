@@ -38,10 +38,10 @@ public static class BeachStageCatalog
         new[]{Hold("校准双浮标",2,5), Guard("保护回波中继",22), Hold("夺回岸线",1,8)},
         new[]{Collect("沉船拾荒",3), Carry("补给转运",2,100), Route("携情报撤离",3,80)},
         new[]{Break("教学 · 引爆火药桶摧毁炮位",2), Carry("组合 · 搬运炸药时无法 Dash",2,120,Chain), Kill("考试 · 环境爆破破开巨蟹甲壳",Chain)},
-        new[]{BeachOperationPlan.Stage(BeachOperationKind.BeamLesson,"黑雨 · 锁定后离开法阵并接通信号",1), BeachOperationPlan.Stage(BeachOperationKind.Capacitor,"反击 · 引光束击破过载电容",2), BeachOperationPlan.Stage(BeachOperationKind.Commander,"停火窗口 · 击败炮击指挥官",2)},
-        new[]{BeachOperationPlan.Stage(BeachOperationKind.Medicine,"救护站 · 搬运药包并启用",1), BeachOperationPlan.Stage(BeachOperationKind.Intercept,"西巷拦截 · 截杀两名破坏者",1), BeachOperationPlan.Stage(BeachOperationKind.RescueSignal,"反向守卫 · 拦截后发出撤离信号",1)},
+        new[]{BeachOperationPlan.Stage(BeachOperationKind.BeamLesson,"击毁第一座光束炮台",1), BeachOperationPlan.Stage(BeachOperationKind.Capacitor,"击毁第二座光束炮台",2), BeachOperationPlan.Stage(BeachOperationKind.Commander,"击败炮击指挥官",2)},
+        new[]{BeachOperationPlan.Stage(BeachOperationKind.Medicine,"送药到救护站",1), BeachOperationPlan.Stage(BeachOperationKind.Intercept,"拦截两名破坏者",1), BeachOperationPlan.Stage(BeachOperationKind.RescueSignal,"守住最后一轮袭击",1)},
         new[]{Hold("灯塔接力",3,5), Route("信号接力跑",4,85), Hold("最后的光",1,10)},
-        new[]{BeachOperationPlan.Stage(BeachOperationKind.TowerChoice,"侦察炮列 · 自选先拆炮击塔或增援塔",2), BeachOperationPlan.Stage(BeachOperationKind.RemainingTower,"沿来路返回 · 关闭剩余威胁源",2), BeachOperationPlan.Stage(BeachOperationKind.InstallationCore,"突击主炮 · 指挥官解除核心护盾",1)},
+        new[]{BeachOperationPlan.Stage(BeachOperationKind.TowerChoice,"击毁炮击塔和增援塔",2), BeachOperationPlan.Stage(BeachOperationKind.RemainingTower,"突破街口守卫",1), BeachOperationPlan.Stage(BeachOperationKind.InstallationCore,"摧毁据点核心",1)},
         new[]{Ship("补给渡航"), Carry("卸船转运",2,100), Guard("守住卸货码头",26)},
         new[]{Break("船长的炮阵",2), Hold("夺取船长据点",2,6), Kill("巨蟹船长")},
         new[]{Hold("涨潮双区",3,6,Rain|Contest), Route("抢过潮汐线",3,70,Rain), Live("潮头生存",28,Rain)},
@@ -58,7 +58,7 @@ public static class BeachStageCatalog
         new[]{Route("逆流竞速",4,70,Heat), Live("逆流伏击",32,Heat|Rain), Guard("守住逆流信标",30,Rain)},
         new[]{Break("舰队拆解",5,Chain|Rain), Kill("弹药库连爆",Chain|Heat), Carry("夺取舰队情报",2,85,Rain)},
         new[]{Ship("风暴救援"), Guard("保护登船点",32,Rain), Kill("救援幼龙",Rain)},
-        new[]{BeachOperationPlan.Stage(BeachOperationKind.FinalChoice,"岛心抉择 · 切断增援或护盾供能",2), BeachOperationPlan.Stage(BeachOperationKind.DragonAnchors,"诱导幼龙 · 按次序过载两座锚点",3), BeachOperationPlan.Stage(BeachOperationKind.DragonEscape,"核心窗口 · 击败幼龙并手动启用撤离信标",3)}
+        new[]{BeachOperationPlan.Stage(BeachOperationKind.FinalChoice,"击败岛心巨龙",3), BeachOperationPlan.Stage(BeachOperationKind.DragonAnchors,"巨龙横向轰击",3), BeachOperationPlan.Stage(BeachOperationKind.DragonEscape,"巨龙最终反击",3)}
     };
     public static BeachStageDefinition Get(int chapter, int wave) => stages[Math.Max(1,Math.Min(25,chapter))-1][Math.Max(1,Math.Min(3,wave))-1];
 }

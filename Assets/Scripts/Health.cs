@@ -18,6 +18,8 @@ public class Health : MonoBehaviour, IDamageable
     private float protectedUntil;
     private Func<bool> missionDamageAllowed;
     public void SetMissionDamageGate(Func<bool> allowed) => missionDamageAllowed = allowed;
+    private Func<float> missionDamageScale;
+    public void SetMissionDamageScale(Func<float> scale) => missionDamageScale = scale;
 
     // 实现接口：向外公开当前血量（只读）
     public float CurrentHealth => currentHealth;
@@ -75,6 +77,7 @@ public class Health : MonoBehaviour, IDamageable
     {
         if (isDead || Time.time < protectedUntil || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount) || missionDamageAllowed != null && !missionDamageAllowed()) return;
 
+        if (missionDamageScale != null) amount *= Mathf.Clamp(missionDamageScale(), .1f, 1f);
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 

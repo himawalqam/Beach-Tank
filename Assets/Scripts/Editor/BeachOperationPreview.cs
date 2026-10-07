@@ -27,7 +27,7 @@ public static class BeachOperationPreview
             var hp=avatar.AddComponent<Health>();hp.ResetHealth();avatar.transform.position=Get<PlayerController>(source,"player").transform.position;
             mission.Configure(Get<EnemyDirector>(source,"director"),avatar.transform,hp,Get<PlayerWaterRefuge>(source,"waterRefuge"));
             var camera=cameraRoot.AddComponent<Camera>();camera.enabled=false;camera.fieldOfView=42f;camera.nearClipPlane=.2f;camera.farClipPlane=180f;camera.targetTexture=target;
-            Directory.CreateDirectory("Builds/Android/ChapterOperations-0.4.0/Previews");
+            Directory.CreateDirectory("Builds/Android/OperationsV2-0.5.0/Previews");
             foreach(int chapter in new[]{5,6,8,25})
             {
                 int wave=chapter==5 || chapter==25?2:1;mission.ResetOperationCampaign(chapter,null);mission.Begin(chapter,wave);
@@ -41,7 +41,7 @@ public static class BeachOperationPreview
                 }
                 foreach(var text in Get<GameObject>(mission,"missionRoot").GetComponentsInChildren<TMPro.TextMeshPro>()) {text.transform.rotation=camera.transform.rotation;text.ForceMeshUpdate();}
                 camera.Render();RenderTexture.active=target;var pixels=new Texture2D(1600,900,TextureFormat.RGB24,false);pixels.ReadPixels(new Rect(0,0,1600,900),0,0);pixels.Apply();
-                File.WriteAllBytes("Builds/Android/ChapterOperations-0.4.0/Previews/chapter-"+chapter+".png",pixels.EncodeToPNG());UnityEngine.Object.DestroyImmediate(pixels);
+                File.WriteAllBytes("Builds/Android/OperationsV2-0.5.0/Previews/chapter-"+chapter+".png",pixels.EncodeToPNG());UnityEngine.Object.DestroyImmediate(pixels);
                 if(dragon!=null){UnityEngine.Object.DestroyImmediate(dragon);dragon=null;}
             }
             return "Four static real-scene captures saved; no Play Mode.";

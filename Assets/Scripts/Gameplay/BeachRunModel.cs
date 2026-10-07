@@ -75,6 +75,13 @@ public sealed class BeachRunModel
         Phase = BeachRunPhase.Combat;
         return true;
     }
+    public int CompleteBossChapter()
+    {
+        if (Phase != BeachRunPhase.Combat || Chapter != 25) return 0;
+        int reward = 0;
+        while (Phase == BeachRunPhase.Combat) { reward += ClearWave(); if (Phase == BeachRunPhase.Upgrade) CompleteBuild(); }
+        return reward;
+    }
     public bool SkipUpgrade()
     {
         if (Phase != BeachRunPhase.Upgrade) return false;

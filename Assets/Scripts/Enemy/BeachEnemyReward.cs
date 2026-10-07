@@ -6,6 +6,8 @@ public sealed class BeachEnemyReward : MonoBehaviour
     private Health health;
     private BeachAdventure recipient;
     private bool paid, boss;
+    public bool PaidOrSuppressed => paid;
+    public void Suppress() { paid = true; if (health != null) health.OnDeath -= Defeated; recipient = null; }
     public void Configure(BeachAdventure adventure, bool isBoss)
     {
         if (health != null) health.OnDeath -= Defeated;

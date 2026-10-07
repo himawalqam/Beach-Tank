@@ -7,6 +7,7 @@ using UnityEngine;
 /// <summary>Development Build opens the roster and chapters; release preserves normal progression.</summary>
 public static class BeachAndroidBuild
 {
+    public static BuildReport LastReport { get; private set; }
     private const string DeveloperMenu = "Tools/Beach Game/Android/Developer Version";
     [MenuItem(DeveloperMenu)]
     public static void ToggleDeveloper() => EditorUserBuildSettings.development = !EditorUserBuildSettings.development;
@@ -45,6 +46,7 @@ public static class BeachAndroidBuild
         Directory.CreateDirectory(Path.GetDirectoryName(output));
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { BeachHubSetup.HubPath, "Assets/Scenes/SampleScene.unity" },
             locationPathName = output, target = BuildTarget.Android, options = developer ? BuildOptions.Development : BuildOptions.None });
+        LastReport = report;
         if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("APK build failed: " + report.summary.totalErrors + " errors");
         return output + " · " + report.summary.totalSize + " bytes · " + (developer ? "Developer, all characters and chapters" : "Release, coin characters and sequential chapters");
     }

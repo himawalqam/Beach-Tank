@@ -8,7 +8,7 @@ public static class BeachCollisionGeometry
         bounds = new Bounds(); bool found = false;
         foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
         {
-            if (renderer is ParticleSystemRenderer || renderer is LineRenderer) continue;
+            if (renderer is ParticleSystemRenderer || renderer is LineRenderer || renderer.GetComponent<TMPro.TMP_Text>() != null || renderer.GetComponent<TMPro.TMP_SubMesh>() != null) continue;
             Bounds local;
             var skin = renderer as SkinnedMeshRenderer;
             var filter = renderer.GetComponent<MeshFilter>();

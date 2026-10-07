@@ -107,6 +107,7 @@ public class EnemyAI : MonoBehaviour
     private BeachEnemyArchetype archetype;
     private BeachOperationEnemy operationEnemy;
     public void BindOperation(BeachOperationEnemy role) => operationEnemy = role;
+    public bool OperationInterrupted => !encounterActive || currentState == AIState.Dead || currentState == AIState.Hit && Time.time < stunUntil;
     public void ArchetypeMove(Vector3 point) { currentState=AIState.Pursue; Navigate(point); Play(moveHash); }
     public void ArchetypeStop() { Stop(); Play(idleHash); }
     public void ArchetypeFace(Vector3 direction)
@@ -193,7 +194,6 @@ public class EnemyAI : MonoBehaviour
     private void Update()
     {
         if (!encounterActive || currentState == AIState.Dead) return;
-        if (operationEnemy != null && operationEnemy.Tick(Time.deltaTime)) return;
         if (CanNavigate)
         {
             if (!hasHome)
@@ -213,6 +213,7 @@ public class EnemyAI : MonoBehaviour
             currentState = AIState.Search;
             nextThink = 0f;
         }
+        if (operationEnemy != null && operationEnemy.Tick(Time.deltaTime)) return;
         if(archetype!=null && archetype.Tick(Time.time,Time.deltaTime,TargetConcealedByWater))return;
         if (Time.time >= nextThink)
         {

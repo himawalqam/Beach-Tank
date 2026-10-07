@@ -22,21 +22,21 @@ public static class BeachOperationPlan
         var charge = new BeachEncounterEntry(BeachEnemyKind.Charge);
         switch (kind)
         {
-            case BeachOperationKind.BeamLesson: return new[] { shooter, shooter };
+            case BeachOperationKind.BeamLesson: return Array.Empty<BeachEncounterEntry>();
             case BeachOperationKind.Capacitor: return new[] { shooter, charge, shooter };
             case BeachOperationKind.Commander: return new[] { shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Commander, 1), charge };
             case BeachOperationKind.Medicine: return new[] { shooter, shield, shooter };
             case BeachOperationKind.Intercept: return new[] { shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 0), shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 1), new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 2), new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 0) };
             case BeachOperationKind.RescueSignal: return new[] { shield, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 2), shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 0), new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 1) };
-            case BeachOperationKind.TowerChoice:
-            case BeachOperationKind.RemainingTower: return new[] { shield, shooter, charge, shooter };
-            case BeachOperationKind.InstallationCore: return new[] { shield, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Commander, 1), shooter };
+            case BeachOperationKind.TowerChoice: return new[] { shield, shooter, charge, shooter };
+            case BeachOperationKind.RemainingTower: return new[] { charge, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Commander, 1), shooter };
+            case BeachOperationKind.InstallationCore: return new[] { shield, shooter };
             case BeachOperationKind.FinalChoice: return new[] { shield, shooter, charge, shooter, shield };
             case BeachOperationKind.DragonAnchors:
             case BeachOperationKind.DragonEscape: return new[] { shooter, shield };
             default: return Array.Empty<BeachEncounterEntry>();
         }
     }
-    public static bool HasBeam(BeachOperationKind kind) => kind == BeachOperationKind.BeamLesson || kind == BeachOperationKind.Capacitor || kind == BeachOperationKind.Commander
-        || kind == BeachOperationKind.TowerChoice || kind == BeachOperationKind.RemainingTower || kind == BeachOperationKind.FinalChoice || kind == BeachOperationKind.DragonAnchors || kind == BeachOperationKind.DragonEscape;
+    public static bool HasBeam(BeachOperationKind kind) => kind == BeachOperationKind.BeamLesson || kind == BeachOperationKind.Capacitor
+        || kind == BeachOperationKind.TowerChoice || kind == BeachOperationKind.FinalChoice || kind == BeachOperationKind.DragonAnchors || kind == BeachOperationKind.DragonEscape;
 }
