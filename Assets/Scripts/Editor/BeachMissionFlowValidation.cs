@@ -41,7 +41,9 @@ public static class BeachMissionFlowValidation
         profile.ClearCheckpoint(11); check(profile.FindCheckpoint(11) == null && profile.FindCheckpoint(12) != null, "Completion/restart clears only selected chapter");
         checkpoint.wave = 4; check(!checkpoint.Valid, "Invalid phase rejected"); checkpoint.wave = 2; checkpoint.holdSeconds = float.NaN; check(!checkpoint.Valid, "Invalid time rejected");
         profile = new BeachProfile();
+        // Actual v1 profiles carry ownership; v3 defaults no longer serialize that retired field.
         var legacy = JsonUtility.ToJson(profile).Replace(",\"checkpoints\":[]", "");
+        legacy = legacy.Substring(0,legacy.Length-1) + ",\"unlockedCharacters\":[\"default\",\"casual\"]}";
         var hash = typeof(BeachProfileRepository).GetMethod("Hash", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { legacy });
         // JsonUtility supplies JSON escaping; keep the envelope shape exact.
         string escaped = JsonUtility.ToJson(new Wrapper { value = legacy }); escaped = escaped.Substring(9, escaped.Length - 10);
@@ -84,7 +86,8 @@ public static class BeachMissionFlowValidation
         try
         {
             clone.GetComponent<Canvas>().enabled = false; EditorUserBuildSettings.development = true;
-            profile = BeachProfileStore.Load(); profile.PutCheckpoint(new BeachChapterCheckpoint { chapter = 11, objectiveDone = 1 }); BeachProfileStore.Save(profile);
+            profile = BeachProfileStore.Load(); BeachProgressStore.Load(profile, source.Characters);
+            profile.PutCheckpoint(new BeachChapterCheckpoint { chapter = 11, objectiveDone = 1 }); check(BeachProfileStore.Save(profile), "Fixture profile ownership migration completed before checkpoint save");
             var menu = clone.GetComponent<BeachMainMenu>(); typeof(BeachMainMenu).GetMethod("Start", Flags).Invoke(menu, null); Field(menu, "chapter", 11);
             typeof(BeachMainMenu).GetMethod("Launch", Flags).Invoke(menu, null);
             check(Get<GameObject>(menu, "resumePanel").activeSelf && Get<TextMeshProUGUI>(menu, "checkpointDetail").text.Contains("已完成目标 1"), "Existing save opens real continue/restart prompt");

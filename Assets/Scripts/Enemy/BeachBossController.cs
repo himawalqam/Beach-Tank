@@ -24,7 +24,10 @@ public sealed class BeachBossController : MonoBehaviour
     public bool Telegraphing { get; private set; }
     public bool Enraged { get; private set; }
     public string Title => Tier == 1 ? "巨蟹守卫" : Tier == 2 ? "潮汐海怪" : "烈焰幼龙";
-    public string Mechanic => (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / Nova 破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "天降光束 · 离开法阵区域再反击");
+    public string Mechanic => missionAirControl ? missionHint : (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / Nova 破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "天降光束 · 离开法阵区域再反击");
+    private bool missionAirControl;
+    private string missionHint;
+    public void SetMissionAirControl(bool value, string hint) { missionAirControl = value; missionHint = hint; if (value) CancelPulse(); }
     public bool GuardsCalled { get; private set; }
     private float armorBrokenUntil;
     public bool ArmorClosed => Tier==1 && Time.time>=armorBrokenUntil;
@@ -48,6 +51,7 @@ public sealed class BeachBossController : MonoBehaviour
     public void Configure(int tier, Transform target, PlayerWaterRefuge playerRefuge, EnemyDirector owner = null, int chapter = 1)
     {
         Tier = Mathf.Clamp(tier, 1, 3); player = target; refuge = playerRefuge;
+        missionAirControl = false; missionHint = null;
         armorBrokenUntil=0f;
         soundscape = BeachAudio.FindInScene(this);
         director = owner; GuardsCalled = false; active = true; CancelPulse();
@@ -78,6 +82,7 @@ public sealed class BeachBossController : MonoBehaviour
             && director.TryAddBossGuards(3)) GuardsCalled = true;
         if (Tier == 2) return;
         // Land Bosses retain the existing water concealment rule; no unavoidable attacks into the sea.
+        if (missionAirControl) return;
         if (refuge != null && refuge.IsInWater) { CancelPulse(); return; }
         if (Tier == 3) { TickAirBarrage(now, deltaTime); return; }
         if (!Telegraphing && now >= nextPulse)

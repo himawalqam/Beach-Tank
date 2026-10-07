@@ -1,5 +1,9 @@
 # Unity Project Context
 
+## 2026-10-07 首批章节机制重构
+
+当前 0.4.0 / code 8 开发者 APK 已生成。用户要求不进入 PlayMode、不提交 Git，改动留在工作区供用户检查。按外部设计提示词默认范围，只完整改造 5/6/8/25 共 12 阶段；其余 21 章保持原实现并提供后续蓝图。新增 Operation 状态接入原 Mission/Director/Health/Run/UI：第五章单束诱导与指挥官窗口，第六章药箱和标记破坏者，第八章两种设施后果与核心，第二十五章设施选择、顺序锚点、幼龙窗口与手动信号。保留即时射击/全上半身动作、广告、触控布局和资产。141 项真实场景机制/导航、20 项原机制、128 项流程/存档、172 项手机布局及既有射击/Animator/hitscan/构筑回归通过。构建 0 errors / 4 已有警告；APK CRC、双 ABI、0.4.0 元数据和同前版 v1/v2 签名通过。真机手感、基础枪实战通关和帧率未测。见 `Docs/Design/ChapterOperations-Implementation-20261007.md`、`Docs/Testing/ChapterOperations-PhoneChecklist-20261007.md`；交付目录 `Builds/Android/ChapterOperations-0.4.0/`。
+
 ## 2026-10-06 Imported sky beam effects
 
 User-imported Free3DVFXSamplerVol2 has been selectively integrated after inspecting its MeshFxPlayer, geometry and shaders on Unity 2022.3 / URP 14. Artillery and dragon barrage warnings use ground glyphs matching their original damage radii; impact explosions use a short 6m downward LaserBeam derivative. Damage, warning time and barrage schedule remain unchanged. Originals preserved. 78 new Edit Mode checks, semantic VFX validation, 51 threat checks and 20 chapter checks passed; static rendering inspected. No PlayMode. Android 0.3.2 / code 6 built successfully, ~407.7 MB, 0 errors / 4 existing warnings; APK integrity, two IL2CPP ABIs, version and matching v1/v2 signer verified. Local b03986a, no push; generated TMP atlas cache excluded. Waiting for user phone test. See SkyBeamVfx-20261006.md for artifact/hash and phone checks.

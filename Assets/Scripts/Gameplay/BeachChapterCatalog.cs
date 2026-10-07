@@ -41,6 +41,7 @@ public sealed class BeachChapterDefinition
     public string StageTitle(int wave) => BeachStageCatalog.Get(Id, wave).Title;
     public string ObjectiveTitle(int wave)
     {
+        if (BeachStageCatalog.Get(Id, wave).Operation != BeachOperationKind.None) return StageTitle(wave);
         if (wave == BeachRunModel.WaveCount && BossTier > 0) return "Boss 战";
         switch (MissionForWave(wave))
         {
@@ -67,7 +68,7 @@ public static class BeachChapterCatalog
         new BeachChapterDefinition(2, "浮标回波", "依次稳住两座潮汐浮标，离开圈外时进度会回退。", BeachMissionType.Secure, "structure-platform-dock", "tower-watch", 2, 7f, 1),
         new BeachChapterDefinition(3, "沉船拾荒", "从沉船周围取回三只补给箱，同时压住来袭敌群。", BeachMissionType.Recover, "ship-wreck", "crate", 3, 0f, 1),
         new BeachChapterDefinition(4, "火药湾", "爆破炮位、搬运炸药、引爆火药桶破开巨蟹甲壳。", BeachMissionType.Demolish, "cannon-mobile", "cannon", 2, 0f, 0, 1),
-        new BeachChapterDefinition(5, "黑雨守望", "在暴雨炮火下坚守三十秒，再清场迎战首领；躲开红色落点。", BeachMissionType.Survive, "ship-ghost", "barrel", 0, 30f, 1, 1, 9f),
+        new BeachChapterDefinition(5, "黑雨守望", "诱导光束反击炮击指挥官。", BeachMissionType.Survive, "ship-ghost", "barrel", 0, 30f, 1, 0, 9f),
         new BeachChapterDefinition(6, "海龟保育湾", "找到散落的四箱救援药品，敌人会从陆海两路包抄。", BeachMissionType.Recover, "palm-bend", "crate-bottles", 4, 0f, 2),
         new BeachChapterDefinition(7, "灯塔接力", "按顺序点亮三处岸防信标，每处都必须守满短暂时间。", BeachMissionType.Secure, "tower-complete-small", "tower-watch", 3, 6f, 1),
         new BeachChapterDefinition(8, "炮列沉默", "清除三座海盗炮台；命中炮台能直接削弱滩头火力。", BeachMissionType.Demolish, "ship-pirate-medium", "cannon", 3, 0f, 1, 0, 12f),

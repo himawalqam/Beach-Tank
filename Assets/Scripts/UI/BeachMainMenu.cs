@@ -257,6 +257,8 @@ public sealed class BeachMainMenu : MonoBehaviour
             checkpointDetail.text = "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title + "\n上次：" + checkpoint.Description
                 + "\n已完成目标 " + checkpoint.objectiveDone + " · 已停靠 " + checkpoint.escortStop + " 站"
                 + "\n继续时保留目标进度、等级与强化，未清敌人重新部署。\n生命与弹药恢复；重开将清除本章续玩档。";
+            if (checkpoint.operationVersion == 0 && BeachStageCatalog.Get(chapter, checkpoint.wave).Operation != BeachOperationKind.None)
+                checkpointDetail.text += "\n本章机制已更新：旧进度从当前阶段起点继续，钱包与已完成阶段保留。";
             BeachUITransition.Set(resumePanel, true); return;
         }
         LaunchChapter(false);

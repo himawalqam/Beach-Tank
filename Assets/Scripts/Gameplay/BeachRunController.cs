@@ -184,7 +184,7 @@ public sealed class BeachRunController : MonoBehaviour
                 director.GetNearestLivingEnemy(), player.transform, cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
             view.UpdateSupplyHint(supplies, player.transform, waterRefuge,
                 cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
-            view.UpdateInteraction(chapterMission != null ? chapterMission.NearbyProp : null, supplies, chapterMission != null ? chapterMission.Escort : null);
+            view.UpdateInteraction(chapterMission != null ? chapterMission.NearbyProp : null, supplies, chapterMission != null ? chapterMission.Escort : null, chapterMission != null ? chapterMission.OperationAction : null, chapterMission != null ? chapterMission.OperationHint : null);
             view.UpdateBoss(director.ActiveBoss);
             view.UpdateEscort(chapterMission != null ? chapterMission.Escort : null);
             view.UpdateGuidance(onboarding.Prompt, director.ActiveBoss != null && !director.ActiveBoss.Health.IsDead
@@ -200,6 +200,7 @@ public sealed class BeachRunController : MonoBehaviour
         resumeRequested = false;
         if (ads != null) ads.Cancel();
         if (chapterMission != null) chapterMission.End();
+        if (chapterMission != null) chapterMission.ResetOperationCampaign(selectedChapter, checkpoint);
         director.ClearEncounter();
         run.Begin(selectedChapter);
         Build.Reset();
@@ -247,7 +248,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (next < 0) return;
         if (next == 0) { ReturnToMenu(); return; }
         selectedChapter = next;
-        resumeRequested = false;
+        resumeRequested = next == run.Chapter && BeachStageCatalog.Get(next, 1).Operation != BeachOperationKind.None && profile.FindCheckpoint(next) != null;
         StartRun();
     }
 
@@ -258,11 +259,12 @@ public sealed class BeachRunController : MonoBehaviour
         player.SetRunMovementBonus(run.Level(BeachUpgrade.Movement));
         lastLiving = lastPending = -1;
         lastCheckpointObjective = -1;
+        director.SetStage(run.Chapter,run.Wave);
         if (chapterMission != null) chapterMission.Begin(run.Chapter, run.Wave);
         if (checkpoint != null && chapterMission != null) chapterMission.RestoreProgress(checkpoint);
         Present();
-        director.SetStage(run.Chapter,run.Wave);
         director.BeginEncounter(run.LandCount, run.WaterCount, run.BossTier);
+        if (chapterMission != null) chapterMission.ApplyOperationEncounterState();
         // Present the actual goal immediately, before the first arrival or the first periodic HUD refresh.
         view.UpdateEncounter(run, chapterMission != null ? chapterMission.ObjectiveStatus : "清除本阶段全部敌人",
             chapterMission != null ? chapterMission.ObjectivePosition : Vector3.zero,
@@ -401,6 +403,7 @@ public sealed class BeachRunController : MonoBehaviour
     }
     private void FailEscort(string reason)
     {
+        SaveCheckpoint();
         run.Fail(); combat.CancelActions();
         rewards.SealResult(run.EarnedCoins);
         chapterMission.End(); director.ClearEncounter();
@@ -552,6 +555,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (soundscape != null) soundscape.SetPhase(run.Phase);
         bool playing = run.Phase == BeachRunPhase.Combat;
         director.SetEncounterActive(playing && !onboarding.BlocksArrivals);
+        if (chapterMission != null) chapterMission.SetOperationActive(playing && !onboarding.BlocksArrivals);
         Time.timeScale = playing ? initialTimeScale : 0f;
         input.SetGameplayEnabled(playing);
         view.Show(run, progress, choices);
@@ -568,6 +572,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (run.Phase == BeachRunPhase.Upgrade) { checkpoint.buildChoices = new int[3]; for (int i = 0; i < 3; i++) checkpoint.buildChoices[i] = (int)choices[i]; }
         if (adventure != null) { checkpoint.level = adventure.Model.Level; checkpoint.experience = adventure.Model.Experience; }
         if ((!checkpoint.upgradePending || checkpoint.midWaveBuild) && chapterMission != null) chapterMission.CaptureProgress(checkpoint);
+        if (chapterMission != null) chapterMission.CaptureOperation(checkpoint);
         return checkpoint;
     }
     private void SaveCheckpoint()
@@ -583,6 +588,7 @@ public sealed class BeachRunController : MonoBehaviour
     private void OnApplicationQuit() { if (initialized) { SaveCheckpoint(); SavePending(); } }
     private void OnDisable()
     {
+        if (chapterMission != null) chapterMission.SetOperationActive(false);
         if (!initialized) return;
         SaveCheckpoint();
         run.Pause();

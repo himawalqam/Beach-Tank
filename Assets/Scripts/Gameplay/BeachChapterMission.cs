@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 /// <summary>Runtime mission props and hazards for one phase of the selected campaign chapter.</summary>
-public sealed class BeachChapterMission : MonoBehaviour
+public sealed partial class BeachChapterMission : MonoBehaviour
 {
     [SerializeField] private GameObject ammoBoxPrefab, medicalBoxPrefab;
     [SerializeField] private BeachEscortRoutes escortRoutes;
@@ -74,6 +74,7 @@ public sealed class BeachChapterMission : MonoBehaviour
     }
     public bool TryInteract()
     {
+        if (operation != null && active && TryOperationInteract()) return true;
         if (active && Escort != null && Escort.TryRepair()) return true;
         var prop = NearbyProp;
         return active && prop != null && prop.TryUse();
@@ -85,11 +86,11 @@ public sealed class BeachChapterMission : MonoBehaviour
     public bool ObjectiveComplete { get; private set; }
     public string ObjectiveStatus { get; private set; } = "";
     public Vector3 ObjectivePosition { get; private set; }
-    public bool HazardTelegraphing => barrage.Active;
+    public bool HazardTelegraphing => barrage.Active || operationStrike.Phase == BeachStrikePhase.Tracking || operationStrike.Phase == BeachStrikePhase.Locked;
     public bool IsExplosiveCargo => active && cargoCarried && chapter != null && chapter.Id==4;
     public bool IsObjectiveMission => missionType != BeachMissionType.Eliminate;
     public bool RequiresRegionVisit => townLayout != null && missionType == BeachMissionType.Eliminate;
-    public int ProgressStamp => objectiveCount + (Escort != null ? Escort.CompletedStops * 8 : 0) + (cargoCarried ? 64 : 0);
+    public int ProgressStamp => operation != null ? operation.CampaignMask * 128 + operation.NodeMask * 32 + operation.Interceptions * 4 + (operation.Carrying ? 2 : 0) + (operation.Dodged ? 1 : 0) + (operation.BossDown ? 8192 : 0) + (operation.CommanderDown ? 16384 : 0) : objectiveCount + (Escort != null ? Escort.CompletedStops * 8 : 0) + (cargoCarried ? 64 : 0);
     public bool HasObjectiveMarker => !ObjectiveComplete && (RequiresRegionVisit || townLayout != null && missionType == BeachMissionType.Survive || missionType == BeachMissionType.Recover || missionType == BeachMissionType.Demolish
         || missionType == BeachMissionType.Secure || missionType == BeachMissionType.Escort || missionType == BeachMissionType.Deliver
         || missionType == BeachMissionType.Defend || missionType == BeachMissionType.Sprint);
@@ -102,10 +103,11 @@ public sealed class BeachChapterMission : MonoBehaviour
     public void Begin(int chapterId, int wave)
     {
         Cleanup();
+        operation = null;
         current=this;
         chapter = BeachChapterCatalog.Get(chapterId);
         stage = BeachStageCatalog.Get(chapterId, wave); stageWave = wave;
-        missionType = stage.Mission; stageOrigin = townLayout != null ? townLayout.Stage(wave).center : player.position;
+        missionType = stage.Mission; stageOrigin = townLayout != null ? townLayout.Route(chapterId, wave).center : player.position;
         objectiveGoal = Mathf.Max(1, stage.Count);
         if (missionType == BeachMissionType.Survive || missionType == BeachMissionType.Defend) objectiveGoal = Mathf.CeilToInt(stage.Seconds);
         if (missionType == BeachMissionType.Eliminate) objectiveGoal = 0;
@@ -120,6 +122,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         missionRoot = new GameObject("Chapter " + chapter.Id + " · " + chapter.Title);
         active = true;
         ApplyAtmosphere();
+        if (stage.Operation != BeachOperationKind.None) { BeginOperation(); RefreshOperation(); return; }
         SpawnSetpiece(chapter.Setpiece);
         SpawnInteractiveProps(wave);
         if (missionType == BeachMissionType.Recover || missionType == BeachMissionType.Deliver) SpawnCollectibles(chapter.ObjectiveProp);
@@ -141,6 +144,7 @@ public sealed class BeachChapterMission : MonoBehaviour
     public void Tick(float deltaTime)
     {
         if (!active || deltaTime <= 0f || player == null || playerHealth == null || playerHealth.IsDead) return;
+        if (operation != null) { TickOperation(deltaTime); return; }
         if (RequiresRegionVisit && !ObjectiveComplete && townLayout.Reached(player.position, stageWave)) ObjectiveComplete = true;
         // Timed area missions advance in their combat area, rather than at the entrance.
         if (townLayout == null || missionType != BeachMissionType.Survive && missionType != BeachMissionType.Defend
@@ -238,6 +242,7 @@ public sealed class BeachChapterMission : MonoBehaviour
                     || (refuge != null && refuge.WaterZone != null && !refuge.WaterZone.IsDryGround(hit.position, 2f))
                     || !NavMesh.CalculatePath(origin.position, hit.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
                 bool crowded = false;
+                foreach (var target in objectiveObjects) if (target != null && (target.transform.position - hit.position).sqrMagnitude < 16f) { crowded = true; break; }
                 foreach (var prop in props) if ((prop.transform.position - hit.position).sqrMagnitude < 4f * 4f) { crowded = true; break; }
                 if (crowded) continue;
                 position = hit.position; placed = true; break;
@@ -458,6 +463,7 @@ public sealed class BeachChapterMission : MonoBehaviour
     }
     public void CaptureProgress(BeachChapterCheckpoint checkpoint)
     {
+        if (operation != null) { CaptureOperation(checkpoint); return; }
         checkpoint.objectiveDone = objectiveCount; checkpoint.objectiveSeconds = objectiveClock; checkpoint.holdSeconds = zoneClock;
         checkpoint.cargoCarried = cargoCarried; checkpoint.defenseHealth = defenseHealth != null ? defenseHealth.CurrentHealth : 0f;
         checkpoint.escortStop = Escort != null ? Escort.CompletedStops : 0;
@@ -466,6 +472,7 @@ public sealed class BeachChapterMission : MonoBehaviour
     }
     public void RestoreProgress(BeachChapterCheckpoint checkpoint)
     {
+        if (operation != null) { RestoreOperation(checkpoint); return; }
         if (!IsObjectiveMission || checkpoint == null) return;
         objectiveCount = Mathf.Clamp(checkpoint.objectiveDone, 0, objectiveGoal);
         objectiveClock = checkpoint.objectiveSeconds; zoneClock = Mathf.Min(checkpoint.holdSeconds,stage.Seconds);
@@ -573,6 +580,7 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     private void Cleanup()
     {
+        CleanupOperation();
         if(current==this)current=null;
         barrage.Cancel(); System.Array.Clear(barrageMarkers, 0, barrageMarkers.Length);
         foreach(var enemy in defenders) if(enemy != null && enemy.State != EnemyAI.AIState.Dead) enemy.ConfigureTarget(player,refuge);

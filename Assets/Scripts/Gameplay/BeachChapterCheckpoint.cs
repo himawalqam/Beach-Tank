@@ -15,6 +15,8 @@ public sealed class BeachChapterCheckpoint
     public float objectiveSeconds, holdSeconds;
     public bool cargoCarried;
     public float defenseHealth;
+    public int operationVersion, operationStageId, operationCampaign, operationNodes, operationInterceptions, operationFlags;
+    public float operationIntegrity, operationBossHealth;
     public bool Valid
     {
         get
@@ -26,7 +28,12 @@ public sealed class BeachChapterCheckpoint
                 || objectiveDone < 0 || objectiveDone > 5 || objectiveMask < 0 || objectiveMask > 31 || escortStop < 0 || escortStop > 5
                 || !Finite(objectiveSeconds) || objectiveSeconds < 0 || objectiveSeconds > 86400
                 || !Finite(holdSeconds) || holdSeconds < 0 || holdSeconds > 30
-                || !Finite(defenseHealth) || defenseHealth < 0 || defenseHealth > 10000) return false;
+                || !Finite(defenseHealth) || defenseHealth < 0 || defenseHealth > 10000
+                || operationVersion < 0 || operationVersion > 1 || operationCampaign < 0 || operationCampaign > 31 || operationNodes < 0 || operationNodes > 3
+                || operationInterceptions < 0 || operationInterceptions > 2 || operationFlags < 0 || operationFlags > 31
+                || !Finite(operationIntegrity) || operationIntegrity < 0 || operationIntegrity > 100
+                || !Finite(operationBossHealth) || operationBossHealth < 0 || operationBossHealth > 10000
+                || operationVersion == 1 && operationStageId != chapter * 10 + wave) return false;
             int total = 0;
             var build = new BeachBuildState(); build.Reset(buildMask); if (build.Count > BeachBuildState.MaxPicks) return false;
             if (buildChoices != null && buildChoices.Length > 0)

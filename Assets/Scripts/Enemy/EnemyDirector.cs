@@ -12,6 +12,19 @@ public class EnemyDirector : MonoBehaviour
     [SerializeField] private GameObject[] bossPrefabs; // Tier 1 / 2 / 3, independent visuals and animation rigs.
     [SerializeField] private GameObject[] tacticalEnemyPrefabs;
     private BeachEnemyKind[] threatPlan;
+    private BeachEncounterEntry[] operationPlan;
+    private BeachOperationEnemy criticalEnemy;
+    private bool missionReinforcementsStopped;
+    private BeachStageDefinition stageDefinition;
+    private int RouteRegion => stageDefinition != null && stageDefinition.Region > 0 ? stageDefinition.Region : stageWave;
+    public event System.Action<EnemyAI, BeachEncounterRole> MissionEnemySpawned;
+    public bool OperationReinforcementsStopped => missionReinforcementsStopped;
+    public bool HasPendingMissionRole => operationPlan != null && threatCursor < operationPlan.Length;
+    public void StopMissionReinforcements()
+    {
+        missionReinforcementsStopped = true; pendingLand = pendingWater = 0; arrivalAnnounced = false;
+    }
+    public void CancelMissionBossArrival() { pendingBoss = false; }
     private int threatCursor;
     private bool healerGuards;
     public int ThreatLimit => chapter == 1 ? 6 : chapter <= 5 ? 9 : 12;
@@ -52,7 +65,7 @@ public class EnemyDirector : MonoBehaviour
     private float arrivalAt, clockNow;
     public string ReinforcementStatus => arrivalAnnounced && announcedGate != null
         ? announcedGate.title + "增援 · " + Mathf.CeilToInt(Mathf.Max(0,arrivalAt-clockNow)) + "秒" : "";
-    public void SetStage(int value, int wave) { SetChapter(value); stageWave = Mathf.Clamp(wave,1,3); }
+    public void SetStage(int value, int wave) { SetChapter(value); stageWave = Mathf.Clamp(wave,1,3); stageDefinition = BeachStageCatalog.Get(chapter, stageWave); }
     public event System.Action EncounterCleared;
     public int LivingCount => currentEnemiesAlive;
     public int PendingCount => pendingLand + pendingWater + (pendingBoss ? 1 : 0);
@@ -60,7 +73,7 @@ public class EnemyDirector : MonoBehaviour
     public bool EncounterRunning => encounterRunning;
     public bool TryAddMissionPressure(int count)
     {
-        if (!encounterControlled || encounterSuspended || currentEnemiesAlive + PendingCount >= 10) return false;
+        if (!encounterControlled || encounterSuspended || missionReinforcementsStopped || currentEnemiesAlive + PendingCount >= 10) return false;
         pendingLand += Mathf.Clamp(count,1,Mathf.Min(2,10-currentEnemiesAlive-PendingCount)); encounterRunning = true; return true;
     }
     public bool TryAddBossGuards(int count)
@@ -123,12 +136,21 @@ public class EnemyDirector : MonoBehaviour
         InitializeReferences();
         pendingLand = Mathf.Max(0, landCount);
         pendingWater = Mathf.Max(0, waterCount);
-        bossTier = Mathf.Clamp(tier, 0, 3); pendingBoss = bossTier > 0;
+        bool operation = stageDefinition != null && stageDefinition.Operation != BeachOperationKind.None;
+        bossTier = operation && (stageDefinition.Operation == BeachOperationKind.DragonAnchors || stageDefinition.Operation == BeachOperationKind.DragonEscape) ? 3 : Mathf.Clamp(tier, 0, 3); pendingBoss = bossTier > 0;
+        missionReinforcementsStopped = false; criticalEnemy = null;
         threatCursor=0;healerGuards=false;threatPlan=null;
         if(tacticalEnemyPrefabs!=null && tacticalEnemyPrefabs.Length==6)
         {
             threatPlan=BeachThreatPlan.Create(chapter,stageWave);
             pendingLand=bossTier>0?0:threatPlan.Length;pendingWater=Mathf.Min(pendingWater,2);
+        }
+        operationPlan = operation ? BeachOperationPlan.Encounter(stageDefinition.Operation) : null;
+        if (operationPlan != null)
+        {
+            threatPlan = new BeachEnemyKind[operationPlan.Length];
+            for (int i = 0; i < operationPlan.Length; i++) threatPlan[i] = operationPlan[i].Kind;
+            pendingLand = operationPlan.Length; pendingWater = 0;
         }
         encounterRunning = true;
         encounterSuspended = false;
@@ -160,10 +182,10 @@ public class EnemyDirector : MonoBehaviour
                 return;
             }
             if (now < arrivalAt) return;
-            for (int i = 0; i < Mathf.Min(chapter == 1 ? 2 : 3,Mathf.Max(1,enemiesPerWave)) && currentEnemiesAlive < Mathf.Min(maxEnemiesAlive,chapter == 1 ? 4 : 6) && PendingCount > 0; i++)
+            for (int i = 0; i < Mathf.Min(operationPlan != null ? 1 : chapter == 1 ? 2 : 3,Mathf.Max(1,enemiesPerWave)) && currentEnemiesAlive < Mathf.Min(maxEnemiesAlive,chapter == 1 ? 4 : 6) && PendingCount > 0; i++)
                 SpawnSingleEnemy();
             batchIndex++; arrivalAnnounced = false;
-            nextEncounterSpawn = now + Mathf.Max(chapter == 1 ? 6f : 4.5f, spawnInterval);
+            nextEncounterSpawn = now + (operationPlan != null ? 2.5f : Mathf.Max(chapter == 1 ? 6f : 4.5f, spawnInterval));
         }
         if (PendingCount == 0 && currentEnemiesAlive == 0)
         {
@@ -177,7 +199,7 @@ public class EnemyDirector : MonoBehaviour
         encounterRunning = false;
         StopAllCoroutines();
         pendingLand = pendingWater = currentEnemiesAlive = 0;
-        pendingBoss = false; ActiveBoss = null;
+        pendingBoss = false; ActiveBoss = null; criticalEnemy = null; operationPlan = null;
         arrivalAnnounced = false; announcedGate = null;
         // Only runtime objects spawned by this director; never touch scene Geometry or manually placed enemies.
         for (int i = 0; i < ownedEnemies.Count; i++)
@@ -229,6 +251,8 @@ public class EnemyDirector : MonoBehaviour
         if (playerTransform == null || enemyPrefabs == null || enemyPrefabs.Length == 0 || ObjectPoolManager.Instance == null)
             return;
         if (spawnRoute == null) spawnRoute = new NavMeshPath();
+        BeachEncounterEntry operationEntry = operationPlan != null && threatCursor < operationPlan.Length ? operationPlan[threatCursor] : null;
+        if (!pendingBoss && operationEntry != null && operationEntry.Role != BeachEncounterRole.None && criticalEnemy != null && !criticalEnemy.Resolved) return;
 
         bool dedicatedBoss = pendingBoss && bossPrefabs != null && bossTier <= bossPrefabs.Length && bossPrefabs[bossTier - 1] != null;
         if (dedicatedBoss && refuge != null && refuge.IsInWater) return;
@@ -251,6 +275,11 @@ public class EnemyDirector : MonoBehaviour
         BeachSpawnGate gate = hasGates ? (announcedGate != null && announcedGate.water == (habitat != null && habitat.IsWater)
             ? announcedGate : SelectGate(habitat != null && habitat.IsWater)) : null;
         if (gate != null) spawnCenter = gate.transform.position;
+        if (!pendingBoss && operationEntry != null && operationEntry.Lane >= 0 && townLayout != null)
+        {
+            var lanes = townLayout.Stage(RouteRegion).gates;
+            if (lanes.Length > 0) { gate = lanes[operationEntry.Lane % lanes.Length]; spawnCenter = gate.transform.position; }
+        }
         if (gate == null && habitat != null && habitat.IsWater)
         {
             Vector3 nearestSea;
@@ -331,6 +360,12 @@ public class EnemyDirector : MonoBehaviour
                 reward.Configure(adventure, isBoss);
             }
             ownedEnemies.Add(enemy);
+            if (ai != null)
+            {
+                var role = !isBoss && operationEntry != null ? operationEntry.Role : BeachEncounterRole.None;
+                MissionEnemySpawned?.Invoke(ai, role);
+                if (role != BeachEncounterRole.None) criticalEnemy = enemy.GetComponent<BeachOperationEnemy>();
+            }
             spawnOrdinal++;
             if(plannedLand)threatCursor++;
             if (encounterControlled)
@@ -383,12 +418,17 @@ public class EnemyDirector : MonoBehaviour
     private BeachSpawnGate SelectGate(bool water)
     {
         if (entryGates == null || entryGates.Length == 0 || playerTransform == null) return null;
+        if (!water && !pendingBoss && operationPlan != null && threatCursor < operationPlan.Length && operationPlan[threatCursor].Lane >= 0 && townLayout != null)
+        {
+            var gates = townLayout.Stage(RouteRegion).gates;
+            if (gates != null && gates.Length > 0) return gates[operationPlan[threatCursor].Lane % gates.Length];
+        }
         BeachSpawnGate fallback=null;float best=-1;
         int offset=(chapter+stageWave+batchIndex)%entryGates.Length;
         for(int i=0;i<entryGates.Length;i++)
         {
             var gate=entryGates[(i+offset)%entryGates.Length];if(gate==null||gate.water!=water
-                || townLayout != null && !townLayout.AllowsGate(gate, stageWave, pendingBoss))continue;
+                || townLayout != null && !townLayout.AllowsGate(gate, RouteRegion, pendingBoss))continue;
             float d=Vector3.Distance(gate.transform.position,playerTransform.position);
             if(d>best){best=d;fallback=gate;}
             if(d>=14f && d<90f)return gate;

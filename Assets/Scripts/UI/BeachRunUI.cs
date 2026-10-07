@@ -354,21 +354,21 @@ public sealed class BeachRunUI : MonoBehaviour
         waterRecoveryIcon.sprite = refuge != null && refuge.RecoveryUnlocked ? waterUnlockedSprite : waterLockedSprite;
         waterRecoveryIcon.color = refuge != null && refuge.IsHealing ? new Color(0.65f, 1f, 0.85f) : Color.white;
     }
-    public void UpdateInteraction(BeachInteractiveProp prop, BeachSupplyDirector supplies, BeachEscortMission escort = null)
+    public void UpdateInteraction(BeachInteractiveProp prop, BeachSupplyDirector supplies, BeachEscortMission escort = null, string operationAction = null, string operationHint = null)
     {
         bool repair = escort != null && escort.CanRepair;
-        bool nearby = repair || prop != null || (supplies != null && supplies.CanCollect);
+        bool nearby = operationAction != null || repair || prop != null || (supplies != null && supplies.CanCollect);
         BeachUITransition.Set(interactionBackdrop, nearby);
         if (collectSupplyButton != null)
         {
             BeachUITransition.Set(collectSupplyButton.gameObject, nearby);
-            if (nearby) collectSupplyButton.GetComponentInChildren<TextMeshProUGUI>().text = (repair ? "维修护送船" : prop != null ? prop.ActionTitle : "领取补给")
+            if (nearby) collectSupplyButton.GetComponentInChildren<TextMeshProUGUI>().text = (operationAction ?? (repair ? "维修护送船" : prop != null ? prop.ActionTitle : "领取补给"))
                 + (BeachRuntimeCapabilities.DesktopTesting ? " [E]" : "");
         }
         if (supplyHint != null)
         {
             BeachUITransition.Set(supplyHint.gameObject, nearby);
-            supplyHint.text = repair ? escort.RepairHint : prop != null ? prop.Hint : "靠近光束打开补给 · 选择需要的物资";
+            supplyHint.text = operationAction != null ? operationHint : repair ? escort.RepairHint : prop != null ? prop.Hint : "靠近光束打开补给 · 选择需要的物资";
         }
     }
     public void UpdateRevive(float remaining, string message = null)
@@ -390,7 +390,7 @@ public sealed class BeachRunUI : MonoBehaviour
     }
     public void ShowMissionFailure(string reason)
     {
-        resultTitle.text = "护送任务失败"; resultDetail.text = reason + "\n保护船体 · 清除拦截者 · 靠近使用维修包";
+        resultTitle.text = "行动失败"; resultDetail.text = reason;
     }
     public void UpdateEscort(BeachEscortMission escort)
     {

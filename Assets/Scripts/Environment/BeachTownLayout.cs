@@ -18,6 +18,8 @@ public sealed class BeachTownLayout : MonoBehaviour
     [SerializeField] private BeachSpawnGate alternateBossGate;
     public Region[] Regions => regions;
     public Region Stage(int wave) => regions[Mathf.Clamp(wave - 1, 0, regions.Length - 1)];
+    public Region Route(int chapter, int wave) => Stage(RegionFor(chapter, wave));
+    public int RegionFor(int chapter, int wave) { int region = BeachStageCatalog.Get(chapter, wave).Region; return region > 0 ? region : wave; }
     public Vector3 ObjectivePoint(int wave, int index) => Stage(wave).objectivePoints[index % Stage(wave).objectivePoints.Length];
     public bool Reached(Vector3 position, int wave)
     {

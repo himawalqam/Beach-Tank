@@ -57,8 +57,8 @@ public static class BeachMechanicChapterValidation
             }
             check(mission.ObjectiveComplete,"Two deliveries finish cargo stage");
             mission.End();
-            for (int wave=1;wave<=3;wave++) check(BeachStageCatalog.Get(5,wave).Has(BeachStageRule.Barrage),"Chapter 5 retains locked artillery throughout");
-            check(BeachChapterCatalog.Get(4).BossTier==1 && BeachChapterCatalog.Get(5).BossTier==1,"Final stages examine shell breaking");
+            for (int wave=1;wave<=3;wave++) check(BeachOperationPlan.HasBeam(BeachStageCatalog.Get(5,wave).Operation),"Chapter 5 uses single guided artillery throughout");
+            check(BeachChapterCatalog.Get(4).BossTier==1 && BeachChapterCatalog.Get(5).BossTier==0,"Chapter 4 examines shell; chapter 5 examines artillery commander");
             var boss = shell.AddComponent<BeachBossController>();
             typeof(BeachBossController).GetField("<Tier>k__BackingField",Hidden).SetValue(boss,1);
             check(boss.ArmorClosed && boss.DirectDamageFactor==.3f,"Closed shell reduces direct bullets");

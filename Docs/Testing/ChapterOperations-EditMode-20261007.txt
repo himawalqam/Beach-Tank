@@ -1,0 +1,141 @@
+PASS Fixture uses exact authored town layout, not fallback placement
+PASS Real scene start lies on NavMesh
+PASS Required points created: 5/1
+PASS Full dry path to 5/1 躲过锁定光束后 · 启动撤离信号
+PASS Full dry path to 5/1 光束发射器 · 无敌引导源
+PASS Required points created: 5/2
+PASS Full dry path to 5/2 蓄能器 · 引导光束命中
+PASS Full dry path to 5/2 光束发射器 · 无敌引导源
+PASS Required points created: 5/3
+PASS Full dry path to 5/3 蓄能器 · 引导光束命中
+PASS Full dry path to 5/3 光束发射器 · 无敌引导源
+PASS Required points created: 6/1
+PASS Full dry path to 6/1 药箱 · 靠近拾取
+PASS Full dry path to 6/1 救护站 · 交付药箱
+PASS Required points created: 6/2
+PASS Full dry path to 6/2 救护站 · 拦截橙色破坏者
+PASS Saboteur lane reaches station 0
+PASS Saboteur lane reaches station 1
+PASS Saboteur lane reaches station 2
+PASS Saboteur lane reaches station 0
+PASS Required points created: 6/3
+PASS Full dry path to 6/3 救护站 · 拦截橙色破坏者
+PASS Full dry path to 6/3 撤离信号 · 最后一次拦截后手动启动
+PASS Saboteur lane reaches station 2
+PASS Saboteur lane reaches station 0
+PASS Saboteur lane reaches station 1
+PASS Required points created: 8/1
+PASS Full dry path to 8/1 炮击塔 · 摧毁关闭光束
+PASS Full dry path to 8/1 增援塔 · 摧毁停止新增敌人
+PASS Required points created: 8/2
+PASS Full dry path to 8/2 炮击塔 · 摧毁关闭光束
+PASS Full dry path to 8/2 增援塔 · 摧毁停止新增敌人
+PASS Required points created: 8/3
+PASS Full dry path to 8/3 核心 · 先击败橙色指挥官
+PASS Required points created: 25/1
+PASS Full dry path to 25/1 护盾供能 · 摧毁延长幼龙弱点窗口
+PASS Full dry path to 25/1 增援塔 · 摧毁停止新增敌人
+PASS Full dry path to 25/1 光束发射器 · 无敌引导源
+PASS Required points created: 25/2
+PASS Full dry path to 25/2 护盾锚点 A · 引导幼龙光束
+PASS Full dry path to 25/2 护盾锚点 B · A 失效后引导光束
+PASS Required points created: 25/3
+PASS Full dry path to 25/3 过载蓄能器 · 引导光束打开弱点
+PASS Full dry path to 25/3 撤离信号 · 击败幼龙后手动启动
+PASS Single beam has a full lock/escape phase
+PASS Locked beam stops following player
+PASS Dodge alone cannot skip manual tutorial signal
+PASS Tutorial signal completes real first stage
+PASS Bullets cannot destroy required beam capacitor
+PASS Unique beam source cannot be shot away
+PASS Real released beam hits opt-in capacitor and completes exactly once
+PASS Director owns mission spawn subscription
+PASS Commander rejects damage before ceasefire
+PASS Real commander dies only inside damage window
+PASS Medicine interaction picks up real cargo
+PASS Cargo can be dropped and recovered on dry NavMesh
+PASS Explicit station delivery completes medicine
+PASS Director owns mission spawn subscription
+PASS Ordinary enemies retain player responsibility
+PASS Director owns mission spawn subscription
+PASS First actual death advances one interception
+PASS Repeated death damage cannot double count
+PASS Director owns mission spawn subscription
+PASS Unintercepted saboteur damages station exactly once
+PASS Station offers explicit free repair
+PASS Director owns mission spawn subscription
+PASS Early second interception completes without waiting for timer
+PASS Director owns mission spawn subscription
+PASS Final interception still requires evacuation signal
+PASS Manual rescue signal completes chapter
+PASS Director owns mission spawn subscription
+PASS Director owns mission spawn subscription
+PASS Director owns mission spawn subscription
+PASS Three real successful sabotages trigger clear station failure
+PASS Failed station checkpoint retries only current short node with repaired station
+PASS Tower choice completes via actual damage: 0
+PASS Chosen threat source really stops: 0
+PASS Completed-stage operation checkpoint remains valid
+PASS Reloading upgrade panel retains facility choice before next stage
+PASS Destroyed tower stays disabled in second stage
+PASS Remaining tower completes opposite route
+PASS Core ignores damage while commander shield is active
+PASS Director owns mission spawn subscription
+PASS Existing hitscan can destroy unlocked real core
+PASS Tower choice completes via actual damage: 1
+PASS Chosen threat source really stops: 1
+PASS Completed-stage operation checkpoint remains valid
+PASS Reloading upgrade panel retains facility choice before next stage
+PASS Destroyed tower stays disabled in second stage
+PASS Remaining tower completes opposite route
+PASS Core ignores damage while commander shield is active
+PASS Director owns mission spawn subscription
+PASS Existing hitscan can destroy unlocked real core
+PASS Final facility choice resolves: 0
+PASS Director owns mission spawn subscription
+PASS Actual dragon invulnerable before two anchors
+PASS Anchors enforce order and one attack cannot advance twice
+PASS New operation survives real profile checksum/JSON round trip
+PASS Partial anchor checkpoint restores next node with cancelled transient attack
+PASS Second independent beam opens both anchors
+PASS Director owns mission spawn subscription
+PASS Final boss shield and signal both closed before window/death
+PASS Supply choice changes actual damage-window duration
+PASS Pause cancels dangerous beam and closes damage gate
+PASS Actual health damage succeeds inside opened window
+PASS Dragon native barrage suppressed while mission owns single beam
+PASS Director owns mission spawn subscription
+PASS Reload preserves dragon HP but requires a fresh beam window
+PASS Boss death unlocks signal and cannot itself win
+PASS Boss-dead reload suppresses another boss arrival
+PASS Manual final evacuation completes only once
+PASS Final facility choice resolves: 1
+PASS Director owns mission spawn subscription
+PASS Actual dragon invulnerable before two anchors
+PASS Anchors enforce order and one attack cannot advance twice
+PASS New operation survives real profile checksum/JSON round trip
+PASS Partial anchor checkpoint restores next node with cancelled transient attack
+PASS Second independent beam opens both anchors
+PASS Director owns mission spawn subscription
+PASS Final boss shield and signal both closed before window/death
+PASS Supply choice changes actual damage-window duration
+PASS Pause cancels dangerous beam and closes damage gate
+PASS Actual health damage succeeds inside opened window
+PASS Dragon native barrage suppressed while mission owns single beam
+PASS Director owns mission spawn subscription
+PASS Reload preserves dragon HP but requires a fresh beam window
+PASS Boss death unlocks signal and cannot itself win
+PASS Boss-dead reload suppresses another boss arrival
+PASS Manual final evacuation completes only once
+PASS Mission exit removes subscriptions and pending attacks
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS Exited mission roles detached
+PASS No Play Mode entered
