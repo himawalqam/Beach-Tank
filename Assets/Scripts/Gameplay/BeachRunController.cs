@@ -45,6 +45,8 @@ public sealed class BeachRunController : MonoBehaviour
     private float reviveRemaining;
     private bool ammoOnlySupply;
     private bool resumeRequested;
+    private bool tacticalPrototypeRequested;
+    public string TacticalPrototypeResult { get; private set; }
     private float nextCheckpoint;
     private int lastCheckpointObjective = -1;
     public BeachRunModel Run => run;
@@ -125,7 +127,7 @@ public sealed class BeachRunController : MonoBehaviour
         view.Bind(this);
         started = true;
         int chapter;
-        if (BeachSceneFlow.Consume(out chapter, out resumeRequested)) { selectedChapter = chapter; StartRun(); }
+        if (BeachSceneFlow.Consume(out chapter, out resumeRequested)) { selectedChapter = chapter; tacticalPrototypeRequested = BeachSceneFlow.TacticalPrototype; StartRun(); }
         else
         {
             Present();
@@ -196,14 +198,15 @@ public sealed class BeachRunController : MonoBehaviour
     {
         if (!initialized || AdPlaceholderOpen || run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Supply || run.Phase == BeachRunPhase.Revive) return;
         if (selectedChapter < 1 || selectedChapter > BeachChapterCatalog.ChapterCount) return;
-        var checkpoint = resumeRequested ? profile.FindCheckpoint(selectedChapter) : null;
+        var checkpoint = resumeRequested && !tacticalPrototypeRequested ? profile.FindCheckpoint(selectedChapter) : null;
         checkpoint = BeachChapterCheckpoint.MigrateOperation(checkpoint);
         resumeRequested = false;
         if (ads != null) ads.Cancel();
         if (chapterMission != null) chapterMission.End();
         if (chapterMission != null) chapterMission.ResetOperationCampaign(selectedChapter, checkpoint);
         director.ClearEncounter();
-        run.Begin(selectedChapter);
+        if (tacticalPrototypeRequested) run.BeginTacticalPrototype(); else run.Begin(selectedChapter);
+        TacticalPrototypeResult = "";
         Build.Reset();
         freeReviveUsed = false;
         extraReviveUsed = false;
@@ -235,7 +238,7 @@ public sealed class BeachRunController : MonoBehaviour
             }
             else StartWave(checkpoint);
         }
-        else { profile.ClearCheckpoint(selectedChapter); StartWave(); }
+        else { if (!run.IsTacticalPrototype) profile.ClearCheckpoint(selectedChapter); StartWave(); }
         SaveCheckpoint(); nextCheckpoint = Time.unscaledTime + 5f;
     }
 
@@ -245,6 +248,7 @@ public sealed class BeachRunController : MonoBehaviour
     public void ContinueFromResult()
     {
         if (!initialized || AdPlaceholderOpen) return;
+        if (run.IsTacticalPrototype && (run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)) { StartRun(); return; }
         int next = ResultChapter(run.Phase, run.Chapter);
         if (next < 0) return;
         if (next == 0) { ReturnToMenu(); return; }
@@ -263,7 +267,7 @@ public sealed class BeachRunController : MonoBehaviour
         director.SetStage(run.Chapter,run.Wave);
         bool continuingDragon = chapterMission != null && chapterMission.ContinuingDragon && checkpoint == null;
         if (continuingDragon) chapterMission.AdvanceDragonPhase(run.Wave);
-        else if (chapterMission != null) chapterMission.Begin(run.Chapter, run.Wave);
+        else if (chapterMission != null) { if (run.IsTacticalPrototype) chapterMission.BeginTacticalPrototype(); else chapterMission.Begin(run.Chapter, run.Wave); }
         if (checkpoint != null && chapterMission != null) chapterMission.RestoreProgress(checkpoint);
         Present();
         if (continuingDragon) director.ContinueOperationEncounter();
@@ -286,6 +290,15 @@ public sealed class BeachRunController : MonoBehaviour
         {
             // The director keeps reinforcing the objective until the mission is complete.
             return;
+        }
+        if (run.IsTacticalPrototype)
+        {
+            TacticalPrototypeResult = chapterMission != null ? chapterMission.TacticalSummary : "药箱已交付";
+            if (!run.CompleteTacticalPrototype()) return;
+            if (chapterMission != null) chapterMission.End();
+            combat.CancelActions(); director.ClearEncounter();
+            if (supplies != null) supplies.StopRun();
+            Present(); return;
         }
         if (adventure != null) adventure.AwardObjectiveExperience(80);
         bool continuingDragon = chapterMission != null && chapterMission.ContinuingDragon;
@@ -331,6 +344,7 @@ public sealed class BeachRunController : MonoBehaviour
     }
     public void RequestBuildReroll()
     {
+        if (run.IsTacticalPrototype) return;
         if (run.Phase != BeachRunPhase.Upgrade || AdPlaceholderOpen || ads == null || !ads.CanShow) return;
         int token = rewards.TryBegin(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay); if (token == 0) return;
         view.ShowRewardAd(ads, "视频 · 重抽三张构筑 · 每章最多一次");
@@ -370,6 +384,7 @@ public sealed class BeachRunController : MonoBehaviour
     }
     public void RequestAdRevive()
     {
+        if (run.IsTacticalPrototype) return;
         if (run.Phase != BeachRunPhase.Revive || AdPlaceholderOpen || extraReviveUsed || ads == null || !ads.CanShow) return;
         int token = rewards.TryBegin(BeachRewardPlacement.Revive, BeachRewardService.UtcDay); if (token == 0) return;
         view.ShowRewardAd(ads, "视频 · 恢复 50% 生命 · 本章最多一次");
@@ -464,6 +479,7 @@ public sealed class BeachRunController : MonoBehaviour
 
     public void BuyWeaponUpgrade()
     {
+        if (run.IsTacticalPrototype) return;
         if (AdPlaceholderOpen || (run.Phase != BeachRunPhase.Menu && run.Phase != BeachRunPhase.Victory && run.Phase != BeachRunPhase.Defeat)) return;
         if (progress.BuyMastery())
         {
@@ -517,12 +533,14 @@ public sealed class BeachRunController : MonoBehaviour
     }
     private bool TryPay(int cost)
     {
+        if (run.IsTacticalPrototype) return true;
         var next = progress.Copy();
         if (!next.TrySpendCoins(cost) || !BeachProgressStore.Save(next)) return false;
         progress.CopyFrom(next); return true;
     }
     private bool TryPayCrystals(int cost)
     {
+        if (run.IsTacticalPrototype) return true;
         var next = progress.Copy();
         if (!next.TrySpendCrystals(cost) || !BeachProgressStore.Save(next)) return false;
         progress.CopyFrom(next); return true;
@@ -543,6 +561,7 @@ public sealed class BeachRunController : MonoBehaviour
     public void SimulateRewardAd() { if (ads != null) ads.ConfirmAd(); }
     public void RequestResultBonus()
     {
+        if (run.IsTacticalPrototype) return;
         if (AdPlaceholderOpen || (run.Phase != BeachRunPhase.Victory && run.Phase != BeachRunPhase.Defeat) || ads == null || !ads.CanShow) return;
         int token = rewards.TryBegin(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay); if (token == 0) return;
         view.ShowRewardAd(ads, "视频 · 额外 +" + rewards.ResultBonus + " 金币（本局收益 +50%）");
@@ -564,7 +583,7 @@ public sealed class BeachRunController : MonoBehaviour
         Time.timeScale = playing ? initialTimeScale : 0f;
         input.SetGameplayEnabled(playing);
         view.Show(run, progress, choices);
-        if (run.Phase == BeachRunPhase.Revive) view.SetReviveOffer(!freeReviveUsed, !extraReviveUsed && ads != null && ads.CanShow, progress.Crystals);
+        if (run.Phase == BeachRunPhase.Revive) view.SetReviveOffer(!freeReviveUsed, !run.IsTacticalPrototype && !extraReviveUsed && ads != null && ads.CanShow, run.IsTacticalPrototype ? int.MaxValue : progress.Crystals);
         if (run.Phase != BeachRunPhase.Combat) SavePending();
     }
 
@@ -582,12 +601,12 @@ public sealed class BeachRunController : MonoBehaviour
     }
     private void SaveCheckpoint()
     {
-        if (!Application.isPlaying || !initialized || profile == null || run.Phase == BeachRunPhase.Menu || run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat) return;
+        if (!Application.isPlaying || !initialized || profile == null || run.IsTacticalPrototype || run.Phase == BeachRunPhase.Menu || run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat) return;
         var checkpoint = CaptureCheckpoint();
         if (!checkpoint.Valid || !BeachProgressStore.Save(progress)) return;
         profile.PutCheckpoint(checkpoint); BeachProfileStore.Save(profile);
     }
-    private void SavePending() { if (Application.isPlaying && progress != null && initialized) BeachProgressStore.Save(progress); }
+    private void SavePending() { if (Application.isPlaying && progress != null && initialized && !run.IsTacticalPrototype) BeachProgressStore.Save(progress); }
     private void OnApplicationPause(bool paused) { if (paused && initialized) { SaveCheckpoint(); Pause(); SavePending(); } }
     private void OnApplicationFocus(bool focused) { if (!focused && initialized) { SaveCheckpoint(); Pause(); SavePending(); } }
     private void OnApplicationQuit() { if (initialized) { SaveCheckpoint(); SavePending(); } }

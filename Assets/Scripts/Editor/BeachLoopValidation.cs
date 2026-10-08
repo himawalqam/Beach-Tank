@@ -186,7 +186,7 @@ public static class BeachLoopValidation
             var movement = avatar.GetComponent<PlayerController>();
             var weapon = avatar.GetComponent<PlayerCombat>();
             int baselineAmmo = weapon.MaxAmmo;
-            float baselineDamage = new SerializedObject(weapon).FindProperty("shotDamage").floatValue;
+            float baselineDamage = weapon.Definition.Damage;
             avatar.GetComponent<Animator>().Rebind(); avatar.GetComponent<Animator>().Update(0f);
             Invoke(hp, "Awake"); Invoke(animation, "Awake"); Invoke(movement, "Awake"); Invoke(weapon, "Awake"); Invoke(movement, "Start");
             hp.TakeDamage(hp.MaxHealth);
@@ -197,9 +197,13 @@ public static class BeachLoopValidation
             var stats = new BeachRunModel(); stats.Begin(); stats.ClearWave(); stats.Choose(BeachUpgrade.Magazine);
             weapon.ApplyRunStats(stats, 2);
             check(weapon.MaxAmmo == baselineAmmo + 6 && weapon.CurrentAmmo == baselineAmmo, "Magazine buff adds capacity, not ammunition");
-            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage * 1.12f) < 0.001f, "Permanent damage is derived from baseline");
+            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage) < 0.001f
+                && Mathf.Approximately((float)typeof(PlayerCombat).GetField("runRecoilMultiplier", Private).GetValue(weapon), .75f), "Rifle mastery improves recoil without unconditional damage");
+            stats.ClearWave(); stats.Choose(BeachUpgrade.Damage);
             weapon.ApplyRunStats(stats, 2);
-            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage * 1.12f) < 0.001f, "Repeated stat application does not compound");
+            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage * 1.1f) < 0.001f, "Temporary damage uses weapon baseline");
+            weapon.ApplyRunStats(stats, 2);
+            check(Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage * 1.1f) < 0.001f, "Repeated stat application does not compound");
             stats.Begin(); weapon.ApplyRunStats(stats, 0);
             check(weapon.MaxAmmo == baselineAmmo && weapon.CurrentAmmo == baselineAmmo
                 && Mathf.Abs((float)typeof(PlayerCombat).GetField("shotDamage", Private).GetValue(weapon) - baselineDamage) < 0.001f, "New run removes temporary buffs");

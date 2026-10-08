@@ -105,13 +105,15 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         if (enemies != null) enemies.BindMission(this);
     }
 
-    public void Begin(int chapterId, int wave)
+    public void Begin(int chapterId, int wave) => BeginMission(chapterId, wave, false);
+    public void BeginTacticalPrototype() => BeginMission(6, 1, true);
+    private void BeginMission(int chapterId, int wave, bool tacticalPrototype)
     {
         Cleanup();
         operation = null;
         current=this;
         chapter = BeachChapterCatalog.Get(chapterId);
-        stage = BeachStageCatalog.Get(chapterId, wave); stageWave = wave;
+        stage = tacticalPrototype ? BeachTacticalPlan.Stage : BeachStageCatalog.Get(chapterId, wave); stageWave = wave;
         missionType = stage.Mission; stageOrigin = townLayout != null ? townLayout.Route(chapterId, wave).center : player.position;
         objectiveGoal = Mathf.Max(1, stage.Count);
         if (missionType == BeachMissionType.Survive || missionType == BeachMissionType.Defend) objectiveGoal = Mathf.CeilToInt(stage.Seconds);
@@ -126,6 +128,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         ObjectivePosition = player != null ? player.position : Vector3.zero;
         missionRoot = new GameObject("Chapter " + chapter.Id + " · " + chapter.Title);
         active = true;
+        if (tacticalPrototype) enemies.SetTacticalPrototypeStage();
         ApplyAtmosphere();
         if (stage.Operation != BeachOperationKind.None) { BeginOperation(); RefreshOperation(); return; }
         SpawnSetpiece(chapter.Setpiece);

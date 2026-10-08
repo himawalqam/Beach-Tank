@@ -97,6 +97,13 @@ public class EnemyDirector : MonoBehaviour
     public string ReinforcementStatus => arrivalAnnounced && announcedGate != null
         ? announcedGate.title + "增援 · " + Mathf.CeilToInt(Mathf.Max(0,arrivalAt-clockNow)) + "秒" : "";
     public void SetStage(int value, int wave) { SetChapter(value); stageWave = Mathf.Clamp(wave,1,3); stageDefinition = BeachStageCatalog.Get(chapter, stageWave); }
+    public void SetTacticalPrototypeStage() { SetStage(6, 1); stageDefinition = BeachTacticalPlan.Stage; }
+    public void SuppressTacticalEliteArrivals()
+    {
+        if (stageDefinition != BeachTacticalPlan.Stage || operationPlan == null) return;
+        for (int i = threatCursor; i < operationPlan.Length; i++)
+            if (BeachTacticalPlan.IsElite(operationPlan[i].Kind)) { operationPlan[i] = new BeachEncounterEntry(BeachEnemyKind.Shooter); threatPlan[i] = BeachEnemyKind.Shooter; }
+    }
     public event System.Action EncounterCleared;
     public int LivingCount => currentEnemiesAlive;
     public int PendingCount => pendingLand + pendingWater + (pendingBoss ? 1 : 0);
@@ -239,7 +246,7 @@ public class EnemyDirector : MonoBehaviour
     private float MissionPressureInterval => Mathf.Max(4f, stageDefinition != null && stageDefinition.PressureInterval > 0f ? stageDefinition.PressureInterval : 8f);
     private void QueueObjectiveReinforcements(int count)
     {
-        var composition = BeachThreatPlan.Create(chapter, stageWave);
+        var composition = mission != null && mission.IsTacticalPrototype ? BeachTacticalPlan.Reinforcements(batchIndex, mission.TacticalCommandDisabled) : BeachThreatPlan.Create(chapter, stageWave);
         threatPlan = new BeachEnemyKind[count];
         if (operationPlan != null) operationPlan = new BeachEncounterEntry[count];
         for (int i = 0; i < count; i++)

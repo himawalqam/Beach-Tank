@@ -11,6 +11,9 @@ public sealed class BeachOperationState
     public float WindowRemaining { get; private set; }
     public float BossFraction { get; private set; } = 1f;
     public bool Carrying { get; private set; }
+    public bool MedicineDelivered { get; private set; }
+    public bool TacticalCommandDisabled => Kind == BeachOperationKind.TacticalMedicine && (NodeMask & 1) != 0;
+    public bool TacticalCraneDeployed => Kind == BeachOperationKind.TacticalMedicine && (NodeMask & 2) != 0;
     public bool Dodged { get; private set; }
     public bool CommanderDown { get; private set; }
     public bool BossDown { get; private set; }
@@ -33,6 +36,7 @@ public sealed class BeachOperationState
                 case BeachOperationKind.Capacitor:
                 case BeachOperationKind.Medicine:
                 case BeachOperationKind.InstallationCore: return NodeMask != 0;
+                case BeachOperationKind.TacticalMedicine: return MedicineDelivered;
                 case BeachOperationKind.Commander:
                 case BeachOperationKind.RemainingTower: return CommanderDown;
                 case BeachOperationKind.Intercept:
@@ -61,6 +65,7 @@ public sealed class BeachOperationState
     public bool DestroyFacility(int node)
     {
         if (node < 0 || node > 1 || Complete && !IsDragon || (NodeMask & 1 << node) != 0) return false;
+        if (Kind == BeachOperationKind.TacticalMedicine && node != 0) return false;
         NodeMask |= 1 << node;
         if (Kind == BeachOperationKind.TowerChoice) CampaignMask |= node == 0 ? 1 : 2;
         else if (IsDragon) CampaignMask |= node == 0 ? 4 : 2;
@@ -68,8 +73,19 @@ public sealed class BeachOperationState
     }
     public void ResolveSaboteur(bool intercepted) { if (Complete || Failed) return; if (intercepted) Interceptions = Math.Min(RequiredInterceptions, Interceptions + 1); else StationIntegrity = Math.Max(0f, StationIntegrity - 34f); }
     public bool RepairStation() { if (Failed || StationIntegrity >= 100f || Complete) return false; StationIntegrity = Math.Min(100f, StationIntegrity + 34f); return true; }
-    public bool ToggleCargo() { if (Kind != BeachOperationKind.Medicine || Complete) return false; Carrying = !Carrying; return true; }
-    public bool DeliverMedicine() { if (!Carrying || Complete || Kind != BeachOperationKind.Medicine) return false; Carrying = false; NodeMask = 1; return true; }
+    public bool ToggleCargo() { if (Kind != BeachOperationKind.Medicine && Kind != BeachOperationKind.TacticalMedicine || Complete) return false; Carrying = !Carrying; return true; }
+    public bool DeliverMedicine()
+    {
+        if (!Carrying || Complete || Kind != BeachOperationKind.Medicine && Kind != BeachOperationKind.TacticalMedicine) return false;
+        Carrying = false;
+        if (Kind == BeachOperationKind.TacticalMedicine) MedicineDelivered = true; else NodeMask = 1;
+        return true;
+    }
+    public bool DeployTacticalCrane()
+    {
+        if (Kind != BeachOperationKind.TacticalMedicine || Complete || TacticalCraneDeployed) return false;
+        NodeMask |= 2; return true;
+    }
     public void RecordCommanderDeath() => CommanderDown = true;
     public void RecordBossHealth(float fraction) { if (!float.IsNaN(fraction) && !float.IsInfinity(fraction)) BossFraction = Math.Max(0f, Math.Min(1f, fraction)); }
     public void RecordBossDeath() { BossDown = true; BossFraction = 0f; }
@@ -78,7 +94,7 @@ public sealed class BeachOperationState
     {
         checkpoint.operationVersion = 2; checkpoint.operationStageId = stageId; checkpoint.operationCampaign = CampaignMask;
         checkpoint.operationNodes = NodeMask; checkpoint.operationInterceptions = Interceptions; checkpoint.operationIntegrity = StationIntegrity;
-        checkpoint.operationFlags = (Carrying ? 1 : 0) | (CommanderDown ? 4 : 0) | (BossDown ? 8 : 0);
+        checkpoint.operationFlags = (Carrying ? 1 : 0) | (CommanderDown ? 4 : 0) | (BossDown ? 8 : 0) | (MedicineDelivered ? 16 : 0);
     }
     public bool Restore(BeachChapterCheckpoint checkpoint, int stageId)
     {
@@ -87,6 +103,7 @@ public sealed class BeachOperationState
         Interceptions = Math.Max(0, Math.Min(RequiredInterceptions, checkpoint.operationInterceptions));
         StationIntegrity = checkpoint.operationIntegrity > 0 ? Math.Min(100f, checkpoint.operationIntegrity) : 100f;
         Carrying = (checkpoint.operationFlags & 1) != 0; CommanderDown = (checkpoint.operationFlags & 4) != 0; BossDown = (checkpoint.operationFlags & 8) != 0;
+        MedicineDelivered = Kind == BeachOperationKind.TacticalMedicine && (checkpoint.operationFlags & 16) != 0;
         WindowRemaining = 0f; lastBeamEvent = 0; return true;
     }
 }

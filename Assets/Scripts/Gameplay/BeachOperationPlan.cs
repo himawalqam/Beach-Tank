@@ -1,6 +1,6 @@
 using System;
 
-public enum BeachOperationKind { None, BeamLesson, Capacitor, Commander, Medicine, Intercept, RescueSignal, TowerChoice, RemainingTower, InstallationCore, FinalChoice, DragonAnchors, DragonEscape }
+public enum BeachOperationKind { None, BeamLesson, Capacitor, Commander, Medicine, Intercept, RescueSignal, TowerChoice, RemainingTower, InstallationCore, FinalChoice, DragonAnchors, DragonEscape, TacticalMedicine }
 public enum BeachEncounterRole { None, Saboteur, Commander }
 
 public sealed class BeachEncounterEntry
@@ -26,6 +26,7 @@ public static class BeachOperationPlan
             case BeachOperationKind.Capacitor: return new[] { shooter, charge, shooter };
             case BeachOperationKind.Commander: return new[] { shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Commander, 1), charge };
             case BeachOperationKind.Medicine: return new[] { shooter, shield, shooter };
+            case BeachOperationKind.TacticalMedicine: return new[] { shooter, shield, charge, new BeachEncounterEntry(BeachEnemyKind.Artillery) };
             case BeachOperationKind.Intercept: return new[] { shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 0), shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 1), new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 2), new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 0) };
             case BeachOperationKind.RescueSignal: return new[] { shield, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 2), shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 0), new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Saboteur, 1) };
             case BeachOperationKind.TowerChoice: return new[] { shield, shooter, charge, shooter };

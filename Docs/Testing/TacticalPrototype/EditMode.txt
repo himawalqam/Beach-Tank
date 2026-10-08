@@ -1,0 +1,70 @@
+PASS Shooting cannot activate the crane
+PASS Optional actions never complete the mission without medicine: 0
+PASS Optional actions never stop ordinary reinforcement: 0
+PASS One delivery completes each optional-action combination once: 0
+PASS Sample victory is a single stage with no campaign payout
+PASS Ordinary chapter six retains its three-stage progression
+PASS Shooting cannot activate the crane
+PASS Optional actions never complete the mission without medicine: 1
+PASS Optional actions never stop ordinary reinforcement: 1
+PASS One delivery completes each optional-action combination once: 1
+PASS Sample victory is a single stage with no campaign payout
+PASS Ordinary chapter six retains its three-stage progression
+PASS Shooting cannot activate the crane
+PASS Optional actions never complete the mission without medicine: 2
+PASS Optional actions never stop ordinary reinforcement: 2
+PASS One delivery completes each optional-action combination once: 2
+PASS Sample victory is a single stage with no campaign payout
+PASS Ordinary chapter six retains its three-stage progression
+PASS Shooting cannot activate the crane
+PASS Optional actions never complete the mission without medicine: 3
+PASS Optional actions never stop ordinary reinforcement: 3
+PASS One delivery completes each optional-action combination once: 3
+PASS Sample victory is a single stage with no campaign payout
+PASS Ordinary chapter six retains its three-stage progression
+PASS Disabled command still supplies two ordinary defenders: 0
+PASS Disabled command still supplies two ordinary defenders: 1
+PASS Disabled command still supplies two ordinary defenders: 2
+PASS Disabled command still supplies two ordinary defenders: 3
+PASS Disabled command still supplies two ordinary defenders: 4
+PASS Disabled command still supplies two ordinary defenders: 5
+PASS Disabled command still supplies two ordinary defenders: 6
+PASS Disabled command still supplies two ordinary defenders: 7
+PASS Disabled command still supplies two ordinary defenders: 8
+PASS Disabled command still supplies two ordinary defenders: 9
+PASS Disabled command still supplies two ordinary defenders: 10
+PASS Disabled command still supplies two ordinary defenders: 11
+PASS Disabled command still supplies two ordinary defenders: 12
+PASS Disabled command still supplies two ordinary defenders: 13
+PASS Disabled command still supplies two ordinary defenders: 14
+PASS Disabled command still supplies two ordinary defenders: 15
+PASS Disabled command still supplies two ordinary defenders: 16
+PASS Disabled command still supplies two ordinary defenders: 17
+PASS Active command includes elite pressure
+PASS Real-town sample has no unreachable required point
+PASS Real town has a clear optional crane landing
+PASS Only the optional command station is a damage target
+PASS [navigation] complete authored route to legal command station from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(50.00, -12.13, -31.57) status=PathComplete
+PASS [controller Move] walked route to command station at (49.87, -12.19, -31.72) distance=0.1948948 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/可选 · 指挥站
+射毁限制装甲与炮兵增援
+PASS Actual muzzle reaches the command station
+PASS Command station accepts weapon damage without completing the objective
+PASS [navigation] complete authored route to legal crane console from=(49.87, -12.19, -31.72) sampled=(49.87, -12.13, -31.72) destination=(28.75, -12.13, -23.00) status=PathComplete
+PASS [controller Move] walked route to crane console at (28.86, -12.19, -23.06) distance=0.1252104 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/可选 · 起重机
+交互并停留三秒形成掩体
+PASS Real controller can operate the optional console
+PASS Damage cancels console operation
+PASS Interrupted console can be retried
+PASS Real-town box deploys a solid body and carving obstacle; landing=(25.12, -12.13, -42.34); blockers=起重机吊放货箱
+PASS Deployed box blocks a horizontal bullet ray
+PASS [navigation] complete authored route to legal medicine warehouse from=(28.86, -12.19, -23.06) sampled=(28.86, -12.13, -23.06) destination=(40.00, -12.13, -39.00) status=PathComplete
+PASS [controller Move] walked route to medicine warehouse at (39.89, -12.19, -38.90) distance=0.1501472 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Picking up medicine changes the objective to delivery
+PASS [navigation] complete authored route to legal aid station from=(39.89, -12.19, -38.90) sampled=(39.89, -12.13, -38.90) destination=(15.70, -12.13, -52.00) status=PathComplete
+PASS [controller Move] walked route to aid station at (15.79, -12.19, -51.93) distance=0.1157077 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/救护站 · 带药靠近交付
+PASS Actual controller route can finish medicine delivery after both optional actions
+PASS [navigation] complete authored route to legal direct medicine route from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(40.00, -12.13, -39.00) status=PathComplete
+PASS [controller Move] walked route to direct medicine route at (39.92, -12.19, -39.16) distance=0.1783004 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS [navigation] complete authored route to legal direct delivery route from=(39.92, -12.19, -39.16) sampled=(39.92, -12.13, -39.16) destination=(15.70, -12.13, -52.00) status=PathComplete
+PASS [controller Move] walked route to direct delivery route at (15.77, -12.19, -51.95) distance=0.084443 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/救护站 · 带药靠近交付
+PASS Actual controller can finish directly without either optional action

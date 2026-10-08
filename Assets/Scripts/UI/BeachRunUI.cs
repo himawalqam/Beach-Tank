@@ -138,25 +138,29 @@ public sealed class BeachRunUI : MonoBehaviour
             + "\n金币用于武器成长 · 海晶用于角色收藏 · 构筑仅本局生效";
         SetUpgradeButton(menuUpgradeButton, progress);
         SetUpgradeButton(resultUpgradeButton, progress);
+        resultUpgradeButton.gameObject.SetActive(!run.IsTacticalPrototype);
         if (run.Phase == BeachRunPhase.Upgrade)
         {
             if (stageHint != null) stageHint.text = "阶段 " + run.Wave + "/3 完成 · 本阶段仅选一次\n金币 " + progress.Coins + " · 可购买一张或跳过";
+            if (stageHint != null && run.IsTacticalPrototype) stageHint.text = "战术试玩 · 构筑免费\n仅本次试玩生效 · 可选一张或跳过";
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
                 BeachBuild choice = choices[i];
                 BeachUIVariant.Build(upgradeButtons[i], choice);
                 upgradeLabels[i].text = "<b>" + BeachBuildState.Title(choice) + "</b>\n<size=80%>" + BeachBuildState.Description(choice)
-                    + "\n" + BeachEconomy.BuildCost(choice) + " 金币 · 本局有效</size>";
-                upgradeButtons[i].interactable = progress.Coins >= BeachEconomy.BuildCost(choice);
+                    + "\n" + (run.IsTacticalPrototype ? "试玩免费" : BeachEconomy.BuildCost(choice) + " 金币") + " · 本局有效</size>";
+                upgradeButtons[i].interactable = run.IsTacticalPrototype || progress.Coins >= BeachEconomy.BuildCost(choice);
             }
             if (rerollButton != null)
             {
-                bool used = controller != null && controller.Rewards.RerollUsed;
+                rerollButton.gameObject.SetActive(!run.IsTacticalPrototype);
+                bool used = controller != null && controller.Rewards != null && controller.Rewards.RerollUsed;
                 rerollButton.GetComponentInChildren<TextMeshProUGUI>().text = used ? "本章重抽已用" : "重抽三张\n<size=75%>视频 · 本章 1 次</size>";
-                rerollButton.interactable = controller != null && controller.Rewards.CanOffer(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
+                rerollButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
             }
         }
         if (checkpointHint != null) checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 进度自动保存\n返回营地后可选择继续或重新开始";
+        if (checkpointHint != null && run.IsTacticalPrototype) checkpointHint.text = "战术试玩 · 正式章节进度保留\n返回营地后可重新选择解法";
         if (run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
         {
             LayoutResultActions();
@@ -168,8 +172,15 @@ public sealed class BeachRunUI : MonoBehaviour
                 + "  ·  " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示")
                 + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
             resultAdButton.gameObject.SetActive(true);
-            resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "额外金币 +50%\n<size=75%>视频 · +" + run.EarnedCoins / 2 + " 金币</size>";
-            resultAdButton.interactable = controller != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
+            resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "额外金币 +50%\n<size=75%>视频 · +" + run.EarnedCoins / 2 + " 金币</size>";
+            resultAdButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
+            if (run.IsTacticalPrototype)
+            {
+                resultTitle.text = victory ? "港口夺药完成！" : "港口行动失败";
+                restartButton.GetComponentInChildren<TextMeshProUGUI>().text = "再试一种解法";
+                resultDetail.text = victory && controller != null ? controller.TacticalPrototypeResult : "利用掩体与冲刺接近药箱\n指挥站和起重机均可跳过";
+                resultAdButton.gameObject.SetActive(false);
+            }
         }
         // Remove stale selection so holding Enter cannot activate a hidden menu button.
         if (UnityEngine.EventSystems.EventSystem.current != null)
@@ -191,6 +202,7 @@ public sealed class BeachRunUI : MonoBehaviour
         {
             headingChapter = run.Chapter; headingWave = run.Wave;
             missionHeading = BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave) + " · 阶段 " + run.Wave + "/3";
+            if (run.IsTacticalPrototype) missionHeading = "战术试玩 · 港口夺药";
             RefreshHeading();
         }
         int total = run.LandCount + run.WaterCount;
@@ -295,6 +307,12 @@ public sealed class BeachRunUI : MonoBehaviour
         {
             adReviveButton.interactable = configured;
             adReviveButton.GetComponentInChildren<TextMeshProUGUI>().text = configured ? "视频复活\n<size=75%>50% 生命 · 1 次</size>" : "视频救援不可用";
+            adReviveButton.gameObject.SetActive(controller == null || !controller.Run.IsTacticalPrototype);
+        }
+        if (controller != null && controller.Run.IsTacticalPrototype)
+        {
+            if (reviveDetail != null) reviveDetail.text = "试玩可免费复活一次 · 恢复 50% 生命\n保留任务进度 · 保护 3 秒";
+            if (reviveButton != null) reviveButton.GetComponentInChildren<TextMeshProUGUI>().text = first ? "试玩免费复活" : "试玩救援已使用";
         }
     }
 
@@ -331,10 +349,13 @@ public sealed class BeachRunUI : MonoBehaviour
         card.sizeDelta = new Vector2(Mathf.Min(ammoOnly ? 580f : 860f, available.x * 0.84f), Mathf.Min(ammoOnly ? 420f : 560f, available.y * 0.80f));
         card.Find("Title").GetComponent<TextMeshProUGUI>().text = ammoOnly ? "弹药已用尽" : "海岸补给站";
         supplyDetail.text = message;
+        bool prototype = controller != null && controller.Run.IsTacticalPrototype;
+        if (prototype) { supplyDetail.text = "试玩补给免费 · 不扣正式钱包"; coins = int.MaxValue; }
         supplyLabels[0].text = "弹药补给\n<size=80%>备弹 +60\n当前备弹 " + combat.ReserveAmmo + "\n" + BeachEconomy.AmmoCost + " 金币</size>";
         supplyLabels[1].text = "清凉急救\n<size=80%>生命 +" + Mathf.CeilToInt(Mathf.Min(30f, health.MaxHealth - health.CurrentHealth)) + "\n当前生命 " + Mathf.CeilToInt(health.CurrentHealth) + " / " + Mathf.CeilToInt(health.MaxHealth) + "\n" + BeachEconomy.HealingCost + " 金币</size>";
         bool unlocked = refuge != null && refuge.RecoveryUnlocked;
         supplyLabels[2].text = "海水疗愈\n<size=80%>水中慢速回血\n仅本局生效\n" + (unlocked ? "本局已获得" : BeachEconomy.WaterRecoveryCost + " 金币") + "</size>";
+        if (prototype) for (int i = 0; i < supplyLabels.Length; i++) supplyLabels[i].text = supplyLabels[i].text.Replace(BeachEconomy.SupplyCost(i) + " 金币", "试玩免费");
         int count = 0;
         for (int i = 0; i < supplyButtons.Length; i++)
         {

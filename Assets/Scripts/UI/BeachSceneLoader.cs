@@ -28,12 +28,12 @@ public sealed class BeachSceneLoader : MonoBehaviour
         BeachUITransition.Set(arrivalShade, true, true);
     }
     private void Start() => BeachUITransition.Set(arrivalShade, false);
-    public bool Launch(int chapter, bool resume = false)
+    public bool Launch(int chapter, bool resume = false, bool tacticalPrototype = false)
     {
         if (loading || chapter < 1 || chapter > BeachChapterCatalog.ChapterCount) return false;
-        operation = BeachSceneFlow.Launch(chapter, true, resume);
+        operation = BeachSceneFlow.Launch(chapter, true, resume, tacticalPrototype);
         if (operation == null) return false;
-        StartCoroutine(Load(chapter, false)); return true;
+        StartCoroutine(Load(chapter, false, tacticalPrototype)); return true;
     }
     public void ReturnToHub()
     {
@@ -41,12 +41,13 @@ public sealed class BeachSceneLoader : MonoBehaviour
         operation = BeachSceneFlow.ReturnToHub(true);
         if (operation != null) StartCoroutine(Load(0, true));
     }
-    private IEnumerator Load(int chapter, bool returning)
+    private IEnumerator Load(int chapter, bool returning, bool tacticalPrototype = false)
     {
         loading = true; Time.timeScale = 1f;
         if (soundscape != null) soundscape.FadeForSceneChange();
         title.text = returning ? "返回海岸营地" : "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title;
         tip.text = returning ? "金币与收藏已保存 · 回营地更换装备" : "左手移动 · 右侧拖动转向\n按住开火可同时转向 · 冲刺越过险境";
+        if (tacticalPrototype) { title.text = "战术试玩 · 港口夺药"; tip.text = "可直接夺药 · 射毁指挥站限制精英\n操作起重机形成掩体 · 两项均可跳过"; }
         fill.fillAmount = 0f; progressLabel.text = "准备航程  0%";
         BeachUITransition.Set(panel, true);
         yield return new WaitForSecondsRealtime(0.22f);

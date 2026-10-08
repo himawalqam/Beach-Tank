@@ -60,15 +60,14 @@ public sealed class BeachAdventure : MonoBehaviour
         pendingSave = false; nextSave = Time.unscaledTime + 4f;
         health.SetEncounterMaxHealth(baseHealth);
         combat.ConfigureAdventure(owner.Progress.SelectedWeapon, 1);
-        Message("击败敌人获得经验和金币 · 右下方释放冲刺与潮汐技能"); Refresh();
+        Message(owner.Run.IsTacticalPrototype ? "取药送回救护站 · 指挥站与起重机均可跳过" : "击败敌人获得经验和金币 · 右下方释放冲刺与潮汐技能"); Refresh();
     }
     public void RecordDefeat(bool boss)
     {
         if (owner == null || owner.Run.Phase != BeachRunPhase.Combat || health.IsDead) return;
         int previous = Model.Level;
         int coins = Model.Defeat(boss, characterBonus > 0 && (Model.Kills + 1) % 5 == 0 ? characterBonus : 0);
-        owner.Progress.AddCoins(coins); owner.Run.AddKillReward(coins);
-        pendingSave = true;
+        if (!owner.Run.IsTacticalPrototype) { owner.Progress.AddCoins(coins); owner.Run.AddKillReward(coins); pendingSave = true; }
         combat.AddReserveAmmo(boss ? 20 : 2);
         if (Model.Level > previous)
         {
@@ -76,7 +75,7 @@ public sealed class BeachAdventure : MonoBehaviour
             Message("经验等级 Lv." + Model.Level + " · 构筑在阶段结束时选择");
             BeachAbilityRing.Create(player.transform.position, new Color(1f, 0.8f, 0.25f), 2.8f);
         }
-        else Message((boss ? "首领击破！" : "击杀！") + "  金币 +" + coins + "  经验 +" + (boss ? 45 : 10));
+        else Message((boss ? "首领击破！" : "击杀！") + (owner.Run.IsTacticalPrototype ? "" : "  金币 +" + coins) + "  经验 +" + (boss ? 45 : 10));
         Refresh();
     }
     public void RestoreProgress(BeachChapterCheckpoint checkpoint)

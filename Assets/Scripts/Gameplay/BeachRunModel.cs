@@ -15,6 +15,7 @@ public sealed class BeachRunModel
     public int EarnedCoins { get; private set; }
     public int CompletedWaves { get; private set; }
     public int Chapter { get; private set; } = 1;
+    public bool IsTacticalPrototype { get; private set; }
     public bool MidWaveBuild { get; private set; }
     public bool OpenBuild() { if (Phase != BeachRunPhase.Combat) return false; MidWaveBuild = true; Phase = BeachRunPhase.Upgrade; return true; }
     public bool CompleteBuild()
@@ -38,6 +39,7 @@ public sealed class BeachRunModel
     public bool Restore(BeachChapterCheckpoint checkpoint)
     {
         if (checkpoint == null || !checkpoint.Valid) return false;
+        IsTacticalPrototype = false;
         Chapter = checkpoint.chapter; Wave = checkpoint.wave; EarnedCoins = checkpoint.earnedCoins;
         MidWaveBuild = checkpoint.midWaveBuild;
         CompletedWaves = Wave - 1 + (checkpoint.upgradePending && !MidWaveBuild ? 1 : 0);
@@ -47,6 +49,7 @@ public sealed class BeachRunModel
 
     public void Begin(int chapter = 1)
     {
+        IsTacticalPrototype = false;
         Chapter = Math.Max(1, Math.Min(BeachChapterCatalog.ChapterCount, chapter));
         Array.Clear(upgrades, 0, upgrades.Length);
         Wave = 1;
@@ -54,10 +57,16 @@ public sealed class BeachRunModel
         Phase = BeachRunPhase.Combat;
         MidWaveBuild = false;
     }
+    public void BeginTacticalPrototype() { Begin(6); IsTacticalPrototype = true; }
+    public bool CompleteTacticalPrototype()
+    {
+        if (!IsTacticalPrototype || Phase != BeachRunPhase.Combat) return false;
+        CompletedWaves = 1; Phase = BeachRunPhase.Victory; return true;
+    }
 
     public int ClearWave()
     {
-        if (Phase != BeachRunPhase.Combat) return 0;
+        if (IsTacticalPrototype || Phase != BeachRunPhase.Combat) return 0;
         int reward = rewards[Wave - 1];
         MidWaveBuild = false;
         EarnedCoins += reward;

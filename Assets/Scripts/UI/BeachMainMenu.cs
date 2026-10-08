@@ -13,6 +13,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button[] chapters, characterButtons;
     [SerializeField] private BeachChapterMenu chapterMenu;
     [SerializeField] private UnityEngine.UI.Button chapterSelectButton;
+    [SerializeField] private UnityEngine.UI.Button tacticalPrototypeButton;
     [SerializeField] private BeachSceneLoader sceneLoader;
     [SerializeField] private BeachAudio soundscape;
     [SerializeField] private UnityEngine.UI.Image heroPortrait;
@@ -49,6 +50,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         { profile.selectedCharacter = BeachCharacterCatalog.DefaultId; BeachProfileStore.Save(profile); }
         if (soundscape != null) soundscape.ApplySettings(profile);
         startButton.onClick.AddListener(Launch);
+        if (tacticalPrototypeButton != null) tacticalPrototypeButton.onClick.AddListener(LaunchTacticalPrototype);
         if (chapterMenu != null && chapterSelectButton != null)
         {
             chapterMenu.Close();
@@ -112,7 +114,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         {
             var entry = chapterMenu.Find(chapter);
             if (entry != null) chapterDetail.text = "第 " + entry.id + " 章 · " + entry.title + "\n" + entry.description;
-            startButton.GetComponentInChildren<TextMeshProUGUI>().text = "出击  /  第 " + chapter.ToString("00") + " 章";
+            startButton.GetComponentInChildren<TextMeshProUGUI>().text = "出击\n<size=75%>第 " + chapter.ToString("00") + " 章</size>";
         }
         for (int i = 0; i < chapters.Length; i++)
         {
@@ -270,6 +272,13 @@ public sealed class BeachMainMenu : MonoBehaviour
         if (!accepted) { status.text = "请先选择章节"; return; }
         BeachUITransition.Set(resumePanel, false);
         busy = true; Render(); status.text = "正在前往海岸…";
+    }
+    private void LaunchTacticalPrototype()
+    {
+        if (busy) return;
+        bool accepted = sceneLoader != null ? sceneLoader.Launch(6, false, true) : BeachSceneFlow.Launch(6, false, false, true) != null;
+        if (!accepted) return;
+        busy = true; Render(); status.text = "正在前往港口…";
     }
     private void OnDisable() { if (ads != null) ads.Cancel(); rewards?.Cancel(); }
 }

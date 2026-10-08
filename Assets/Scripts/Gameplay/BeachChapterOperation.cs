@@ -26,13 +26,14 @@ public sealed partial class BeachChapterMission
     public BeachOperationState Operation => operation;
     public IReadOnlyList<BeachOperationTarget> OperationTargets => operationTargets;
     public string LastOperationBeamEvent { get; private set; }
-    public bool OperationRepairing => repairActive;
+    public bool OperationRepairing => repairActive || craneActive;
     public bool ContinuingDragon => active && operation != null && operation.IsDragon && operationBoss != null && !operationBoss.Health.IsDead;
     public bool OperationBossDefeated => operation != null && operation.IsDragon && operation.BossDown;
     public string OperationUrgency
     {
         get
         {
+            if (IsTacticalPrototype) return TacticalUrgency;
             if (repairActive) return "修复 " + Mathf.FloorToInt(repairClock / 3f * 100f) + "%";
             if (operationStrike.Phase == BeachStrikePhase.Locked) return stripAttack ? "离开轰击条带！" : "离开光圈！";
             if (operationStrike.Phase == BeachStrikePhase.Tracking) return "光圈跟踪中";
@@ -54,10 +55,10 @@ public sealed partial class BeachChapterMission
             if (!hit.transform.IsChildOf(player) && !hit.transform.IsChildOf(target) && hit.distance < delta.magnitude - .1f) return false;
         return true;
     }
-    public string OperationAction => active && operation != null && !operation.Complete && !repairActive && repairCooldown <= 0f
+    public string OperationAction => IsTacticalPrototype ? TacticalAction : active && operation != null && !operation.Complete && !repairActive && repairCooldown <= 0f
         && (operation.Kind == BeachOperationKind.Intercept || operation.Kind == BeachOperationKind.RescueSignal)
         && CloseTo(operationStation) && operation.StationIntegrity < 100f && !operation.Failed ? "修复救护站" : null;
-    public string OperationHint => repairActive ? "停留三秒完成修复" : operation != null && operation.Carrying ? "靠近救护站自动交付" : "修复需停留三秒";
+    public string OperationHint => IsTacticalPrototype ? "停留三秒 · 受击或移动中断 · 两项战术行动均可跳过" : repairActive ? "停留三秒完成修复" : operation != null && operation.Carrying ? "靠近救护站自动交付" : "修复需停留三秒";
     public void ResetOperationCampaign(int chapterId, BeachChapterCheckpoint checkpoint)
     {
         operationChapter = chapterId; operationCampaign = checkpoint != null && checkpoint.operationVersion == 2 ? checkpoint.operationCampaign : 0;
@@ -80,6 +81,7 @@ public sealed partial class BeachChapterMission
                 operationCargo = OperationProp("mission-cargo", 0, "药箱", false, false);
                 operationStation = OperationProp("supply-depot", 2, "救护站", true, false);
                 CreateDeliveryRing(); CreateCarriedMedicine(); break;
+            case BeachOperationKind.TacticalMedicine: BeginTacticalMedicine(); break;
             case BeachOperationKind.Intercept:
             case BeachOperationKind.RescueSignal:
                 operationStation = OperationProp("supply-depot", 2, "救护站", true, false); break;
@@ -99,7 +101,9 @@ public sealed partial class BeachChapterMission
             var marker = new GameObject("Operation objective beacon"); marker.transform.SetParent(missionRoot.transform);
             beacon = marker.AddComponent<BeachObjectiveBeacon>(); beacon.Initialize(objectiveMarkerMaterial, objectiveFont, 2f);
         }
-        ApplyOperationNodes(); SpawnInteractiveProps(stageWave); RefreshOperation();
+        ApplyOperationNodes(); SpawnInteractiveProps(stageWave);
+        if (IsTacticalPrototype) { Physics.SyncTransforms(); CreateCraneCover(); }
+        RefreshOperation();
     }
     private Vector3 OperationPoint(int index)
     {
@@ -241,6 +245,7 @@ public sealed partial class BeachChapterMission
     {
         if (!CanDamageOperationTarget(node) || !operation.DestroyFacility(node)) return false;
         operationCampaign = operation.CampaignMask;
+        if (IsTacticalPrototype) enemies.SuppressTacticalEliteArrivals();
         if (operation.ReinforcementsStopped) enemies.StopMissionReinforcements();
         if (operation.Kind == BeachOperationKind.BeamLesson || operation.Kind == BeachOperationKind.Capacitor || operation.Kind == BeachOperationKind.TowerChoice && node == 0) CancelOperationBeam();
         RefreshOperation(); return true;
@@ -254,15 +259,17 @@ public sealed partial class BeachChapterMission
     }
     private bool TryOperationInteract()
     {
+        if (IsTacticalPrototype) return TryTacticalInteract();
         if (!operationRunning || string.IsNullOrEmpty(OperationAction)) return false;
         repairActive = true; repairClock = 0f; repairStart = player.position; RefreshOperation(); return true;
     }
-    private void OperationPlayerHit(float amount) { if (repairActive) { repairActive = false; repairClock = 0f; repairCooldown = 1f; } }
+    private void OperationPlayerHit(float amount) { if (repairActive) { repairActive = false; repairClock = 0f; repairCooldown = 1f; } if (craneActive) { craneActive = false; craneClock = 0f; } }
     private bool OperationHasBeam => BeachOperationPlan.HasBeam(operation.Kind) && !operation.BossDown && !operation.Complete
         && !(operation.ArtilleryStopped && operation.Kind == BeachOperationKind.TowerChoice);
     private void TickOperation(float delta)
     {
         if (!operationRunning) return;
+        if (IsTacticalPrototype) { TickTacticalMedicine(delta); return; }
         operation.Tick(delta); repairCooldown = Mathf.Max(0f, repairCooldown - delta);
         if (operationBoss != null) operation.RecordBossHealth(operationBoss.Health.CurrentHealth / operationBoss.Health.MaxHealth);
         if (operation.Kind == BeachOperationKind.Medicine && !operation.Complete)
@@ -352,7 +359,7 @@ public sealed partial class BeachChapterMission
         foreach (var warning in stripWarnings) if (warning != null) warning.Hide();
     }
     private void CancelOperationBeam(string reason = "Source/phase changed") { if (operationStrike.Phase != BeachStrikePhase.Idle) LastOperationBeamEvent = "Cancelled attack " + operationStrike.Identity + "; " + reason; operationStrike.Cancel(); HideOperationWarnings(); beamCooldown = Mathf.Max(beamCooldown, 1f); }
-    public void SetOperationActive(bool value) { operationRunning = value; if (!value) { repairActive = false; CancelOperationBeam(); } }
+    public void SetOperationActive(bool value) { operationRunning = value; if (!value) { repairActive = craneActive = false; craneClock = 0f; CancelOperationBeam(); } }
     public void AdvanceDragonPhase(int wave)
     {
         stageWave = wave; stage = BeachStageCatalog.Get(chapter.Id, wave);
@@ -395,6 +402,7 @@ public sealed partial class BeachChapterMission
     }
     private void RefreshOperation()
     {
+        if (IsTacticalPrototype) { RefreshTacticalMedicine(); return; }
         ObjectiveComplete = operation.Complete;
         switch (operation.Kind)
         {
@@ -417,6 +425,7 @@ public sealed partial class BeachChapterMission
     }
     private void CleanupOperation()
     {
+        CleanupTacticalMedicine();
         if (operation != null) operationCampaign = operation.CampaignMask;
         if (operationBoss != null && !operationBoss.Health.IsDead) restoredBossHealth = operationBoss.Health.CurrentHealth;
         if (enemies != null) enemies.MissionEnemySpawned -= OperationEnemySpawned;
