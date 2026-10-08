@@ -10,6 +10,59 @@ public class EnemyDirector : MonoBehaviour
     [SerializeField] private Transform playerTransform;
     [SerializeField] private GameObject[] enemyPrefabs; // 可以放多种虫子
     [SerializeField] private GameObject[] bossPrefabs; // Tier 1 / 2 / 3, independent visuals and animation rigs.
+    [SerializeField] private GameObject[] tacticalEnemyPrefabs;
+    private BeachEnemyKind[] threatPlan;
+    private BeachEncounterEntry[] operationPlan;
+    private BeachOperationEnemy criticalEnemy;
+    private bool missionReinforcementsStopped;
+    private BeachChapterMission mission;
+    private BeachSpawnGate objectiveGate;
+    private float nextMissionPressure;
+    private bool HasMissionFocus => mission != null && mission.HasEnemySpawnFocus;
+    private int EncounterLimit => Mathf.Min(maxEnemiesAlive, chapter == 1 ? 4 : 6);
+    public void BindMission(BeachChapterMission value) => mission = value;
+    private BeachStageDefinition stageDefinition;
+    private int RouteRegion => stageDefinition != null && stageDefinition.Region > 0 ? stageDefinition.Region : stageWave;
+    public event System.Action<EnemyAI, BeachEncounterRole> MissionEnemySpawned;
+    public bool OperationReinforcementsStopped => missionReinforcementsStopped;
+    public bool HasPendingMissionRole => operationPlan != null && threatCursor < operationPlan.Length;
+    public void StopMissionReinforcements(bool cancelOrdinaryQueue = true)
+    {
+        missionReinforcementsStopped = true;
+        if (!cancelOrdinaryQueue) return;
+        var required = new List<BeachEncounterEntry>();
+        if (operationPlan != null) for (int i = threatCursor; i < operationPlan.Length; i++) if (operationPlan[i].Role != BeachEncounterRole.None) required.Add(operationPlan[i]);
+        operationPlan = required.ToArray(); threatCursor = 0; threatPlan = new BeachEnemyKind[operationPlan.Length];
+        for (int i = 0; i < operationPlan.Length; i++) threatPlan[i] = operationPlan[i].Kind;
+        pendingLand = operationPlan.Length; pendingWater = 0; arrivalAnnounced = false;
+    }
+    public bool RemoveMissionEnemy(GameObject enemy, BeachEnemyExitReason reason)
+    {
+        if (enemy == null || !ownedEnemies.Remove(enemy)) return false;
+        var hp = enemy.GetComponent<Health>(); if (hp != null) { hp.OnDeath -= OnEnemyDied; if (!hp.IsDead) currentEnemiesAlive = Mathf.Max(0, currentEnemiesAlive - 1); }
+        var reward = enemy.GetComponent<BeachEnemyReward>(); if (reward != null) reward.Suppress();
+        var role = enemy.GetComponent<BeachOperationEnemy>(); if (role != null) role.Detach();
+        if (criticalEnemy == role) criticalEnemy = null;
+        enemy.SetActive(false); if (Application.isPlaying) Destroy(enemy); else DestroyImmediate(enemy); return true;
+    }
+    public void CancelMissionBossArrival() { pendingBoss = false; }
+    public void CancelPendingMissionRole(BeachEncounterRole role)
+    {
+        if (operationPlan == null) return;
+        var retained = new List<BeachEncounterEntry>(); int removed = 0;
+        for (int i = threatCursor; i < operationPlan.Length; i++) if (operationPlan[i].Role == role) removed++; else retained.Add(operationPlan[i]);
+        operationPlan = retained.ToArray(); threatCursor = 0; threatPlan = new BeachEnemyKind[operationPlan.Length];
+        for (int i = 0; i < operationPlan.Length; i++) threatPlan[i] = operationPlan[i].Kind;
+        pendingLand = Mathf.Max(0, pendingLand - removed);
+    }
+    private int threatCursor;
+    private bool healerGuards;
+    public int ThreatLimit => chapter == 1 ? 6 : chapter <= 5 ? 9 : 12;
+    public int LivingThreat
+    {
+        get { int threat=0; foreach(var enemy in ownedEnemies) { if(enemy==null || !enemy.activeInHierarchy)continue;var hp=enemy.GetComponent<Health>();if(hp==null || hp.IsDead)continue;var kind=enemy.GetComponent<BeachEnemyArchetype>();threat+=enemy.GetComponent<BeachBossController>()!=null?5:kind!=null?kind.ThreatCost:1; } return threat; }
+    }
+    [SerializeField] private BeachTownLayout townLayout;
 
     [Header("动态刷怪圈 (甜甜圈区域)")]
     [SerializeField] private float minSpawnRadius = 15f; // 视野外，不穿帮
@@ -24,23 +77,41 @@ public class EnemyDirector : MonoBehaviour
     private PlayerWaterRefuge refuge;
     private EnemyHabitat[] habitatSettings;
     private readonly List<GameObject> ownedEnemies = new List<GameObject>();
+    private NavMeshPath spawnRoute;
     private bool encounterControlled, encounterRunning, encounterSuspended;
     private int pendingLand, pendingWater;
     private int bossTier;
     private bool pendingBoss;
     private int chapter = 1;
+    private BeachAdventure adventure;
+    public void BindAdventure(BeachAdventure value) => adventure = value;
     public void SetChapter(int value) => chapter = Mathf.Clamp(value, 1, BeachChapterCatalog.ChapterCount);
     public BeachBossController ActiveBoss { get; private set; }
     private float nextEncounterSpawn;
+    private BeachSpawnGate[] entryGates;
+    private BeachSpawnGate announcedGate;
+    private bool arrivalAnnounced;
+    private int batchIndex, spawnOrdinal, stageWave = 1;
+    private float arrivalAt, clockNow;
+    public string LastMissionSpawnDecision { get; private set; }
+    public string ReinforcementStatus => arrivalAnnounced && announcedGate != null
+        ? announcedGate.title + "增援 · " + Mathf.CeilToInt(Mathf.Max(0,arrivalAt-clockNow)) + "秒" : "";
+    public void SetStage(int value, int wave) { SetChapter(value); stageWave = Mathf.Clamp(wave,1,3); stageDefinition = BeachStageCatalog.Get(chapter, stageWave); }
     public event System.Action EncounterCleared;
     public int LivingCount => currentEnemiesAlive;
     public int PendingCount => pendingLand + pendingWater + (pendingBoss ? 1 : 0);
     public int PendingLand => pendingLand + (pendingBoss ? 1 : 0);
     public bool EncounterRunning => encounterRunning;
+    public bool TryAddMissionPressure(int count)
+    {
+        if (!encounterControlled || encounterSuspended || missionReinforcementsStopped || currentEnemiesAlive + PendingCount >= 10) return false;
+        pendingLand += Mathf.Clamp(count,1,Mathf.Min(2,10-currentEnemiesAlive-PendingCount)); encounterRunning = true; return true;
+    }
     public bool TryAddBossGuards(int count)
     {
-        if (!encounterControlled || !encounterRunning || encounterSuspended || ActiveBoss == null || ActiveBoss.Health.IsDead) return false;
-        pendingLand += Mathf.Clamp(count, 0, 2);
+        if (!encounterControlled || !encounterRunning || encounterSuspended || missionReinforcementsStopped || ActiveBoss == null || ActiveBoss.Health.IsDead) return false;
+        pendingLand += Mathf.Clamp(count, 0, 3);
+        healerGuards = ActiveBoss.Tier == 2;
         return count > 0;
     }
     public void BindPlayer(Transform avatar) { playerTransform = avatar; InitializeReferences(); }
@@ -96,10 +167,30 @@ public class EnemyDirector : MonoBehaviour
         InitializeReferences();
         pendingLand = Mathf.Max(0, landCount);
         pendingWater = Mathf.Max(0, waterCount);
-        bossTier = Mathf.Clamp(tier, 0, 3); pendingBoss = bossTier > 0;
+        bool operation = stageDefinition != null && stageDefinition.Operation != BeachOperationKind.None;
+        bossTier = operation && chapter == 25 ? 3 : Mathf.Clamp(tier, 0, 3); pendingBoss = bossTier > 0;
+        missionReinforcementsStopped = false; criticalEnemy = null;
+        threatCursor=0;healerGuards=false;threatPlan=null;
+        if(tacticalEnemyPrefabs!=null && tacticalEnemyPrefabs.Length==6)
+        {
+            threatPlan=BeachThreatPlan.Create(chapter,stageWave);
+            pendingLand=bossTier>0?0:threatPlan.Length;pendingWater=Mathf.Min(pendingWater,2);
+        }
+        operationPlan = operation ? BeachOperationPlan.Encounter(stageDefinition.Operation) : null;
+        if (operationPlan != null)
+        {
+            threatPlan = new BeachEnemyKind[operationPlan.Length];
+            for (int i = 0; i < operationPlan.Length; i++) threatPlan[i] = operationPlan[i].Kind;
+            pendingLand = operationPlan.Length; pendingWater = 0;
+        }
         encounterRunning = true;
         encounterSuspended = false;
-        nextEncounterSpawn = Time.time;
+        entryGates = GetComponentsInChildren<BeachSpawnGate>();
+        if (entryGates.Length == 0) entryGates = FindObjectsOfType<BeachSpawnGate>();
+        System.Array.Sort(entryGates,(a,b)=>string.CompareOrdinal(a.title,b.title));
+        batchIndex = spawnOrdinal = 0; arrivalAnnounced = false;
+        nextEncounterSpawn = Time.time + 1f;
+        nextMissionPressure = Time.time + MissionPressureInterval;
     }
 
     private void Update()
@@ -110,17 +201,55 @@ public class EnemyDirector : MonoBehaviour
     public void TickEncounter(float now, float deltaTime)
     {
         if (!encounterControlled || !encounterRunning || encounterSuspended || deltaTime <= 0f) return;
+        clockNow = now;
+        if (mission != null && !mission.EnemySpawningAllowed) return;
+        if (HasMissionFocus && mission.ObjectiveComplete && mission.IsObjectiveMission)
+        { pendingLand = pendingWater = 0; pendingBoss = false; arrivalAnnounced = false; }
+        if (HasMissionFocus && mission.AwaitingObjective && now >= nextMissionPressure && PendingCount == 0
+            && currentEnemiesAlive < EncounterLimit && LivingThreat < ThreatLimit)
+        {
+            QueueObjectiveReinforcements(Mathf.Min(2, EncounterLimit - currentEnemiesAlive));
+            nextMissionPressure = now + MissionPressureInterval;
+        }
         if (now >= nextEncounterSpawn && PendingCount > 0)
         {
-            nextEncounterSpawn = now + Mathf.Max(0.2f, spawnInterval);
-            for (int i = 0; i < Mathf.Max(1, enemiesPerWave) && currentEnemiesAlive < maxEnemiesAlive && PendingCount > 0; i++)
+            // A stable lane is announced before every group. No arrivals inside the player's moving circle.
+            if (currentEnemiesAlive >= EncounterLimit || LivingThreat >= ThreatLimit) return;
+            if (!arrivalAnnounced)
+            {
+                announcedGate = SelectGate(!(pendingBoss || pendingLand > 0) || !HasMissionFocus && refuge != null && refuge.IsInWater && pendingWater > 0);
+                if (HasMissionFocus && announcedGate == null) { nextEncounterSpawn = now + 1f; return; }
+                arrivalAnnounced = true; arrivalAt = now + (chapter == 1 ? 2.6f : 1.8f);
+                if (announcedGate != null) announcedGate.Telegraph(arrivalAt-now);
+                return;
+            }
+            if (now < arrivalAt) return;
+            for (int i = 0; i < Mathf.Min(operationPlan != null ? 1 : chapter == 1 ? 2 : 3,Mathf.Max(1,enemiesPerWave)) && currentEnemiesAlive < EncounterLimit && PendingCount > 0; i++)
                 SpawnSingleEnemy();
+            batchIndex++; arrivalAnnounced = false;
+            nextEncounterSpawn = now + (operationPlan != null ? 2.5f : Mathf.Max(chapter == 1 ? 6f : 4.5f, spawnInterval));
         }
         if (PendingCount == 0 && currentEnemiesAlive == 0)
         {
+            if (HasMissionFocus && mission.AwaitingObjective) return;
             encounterRunning = false;
             EncounterCleared?.Invoke();
         }
+    }
+    private float MissionPressureInterval => Mathf.Max(4f, stageDefinition != null && stageDefinition.PressureInterval > 0f ? stageDefinition.PressureInterval : 8f);
+    private void QueueObjectiveReinforcements(int count)
+    {
+        var composition = BeachThreatPlan.Create(chapter, stageWave);
+        threatPlan = new BeachEnemyKind[count];
+        if (operationPlan != null) operationPlan = new BeachEncounterEntry[count];
+        for (int i = 0; i < count; i++)
+        {
+            threatPlan[i] = composition[(batchIndex + i) % composition.Length];
+            if (operationPlan != null) operationPlan[i] = new BeachEncounterEntry(threatPlan[i]);
+        }
+        // Only ordinary objective defenders repeat; scripted commanders, saboteurs and bosses do not.
+        threatCursor = 0; healerGuards = false; pendingLand = count; encounterRunning = true;
+        ownedEnemies.RemoveAll(enemy => enemy == null);
     }
 
     public void ClearEncounter()
@@ -128,7 +257,14 @@ public class EnemyDirector : MonoBehaviour
         encounterRunning = false;
         StopAllCoroutines();
         pendingLand = pendingWater = currentEnemiesAlive = 0;
-        pendingBoss = false; ActiveBoss = null;
+        pendingBoss = false; ActiveBoss = null; criticalEnemy = null; operationPlan = null;
+        arrivalAnnounced = false; announcedGate = null;
+        if (objectiveGate != null)
+        {
+            objectiveGate.gameObject.SetActive(false);
+            if (Application.isPlaying) Destroy(objectiveGate.gameObject); else DestroyImmediate(objectiveGate.gameObject);
+            objectiveGate = null;
+        }
         // Only runtime objects spawned by this director; never touch scene Geometry or manually placed enemies.
         for (int i = 0; i < ownedEnemies.Count; i++)
         {
@@ -178,18 +314,41 @@ public class EnemyDirector : MonoBehaviour
     {
         if (playerTransform == null || enemyPrefabs == null || enemyPrefabs.Length == 0 || ObjectPoolManager.Instance == null)
             return;
+        if (spawnRoute == null) spawnRoute = new NavMeshPath();
+        BeachEncounterEntry operationEntry = operationPlan != null && threatCursor < operationPlan.Length ? operationPlan[threatCursor] : null;
+        if (!pendingBoss && operationEntry != null && operationEntry.Role != BeachEncounterRole.None && criticalEnemy != null && !criticalEnemy.Resolved) return;
 
         bool dedicatedBoss = pendingBoss && bossPrefabs != null && bossTier <= bossPrefabs.Length && bossPrefabs[bossTier - 1] != null;
-        if (dedicatedBoss && refuge != null && refuge.IsInWater) return;
+        if (dedicatedBoss && !HasMissionFocus && refuge != null && refuge.IsInWater) return;
         int chosen = dedicatedBoss ? -1 : ChoosePrefab();
         if (!dedicatedBoss && chosen < 0) return;
         GameObject prefabToSpawn = dedicatedBoss ? bossPrefabs[bossTier - 1] : enemyPrefabs[chosen];
-        EnemyHabitat habitat = dedicatedBoss ? prefabToSpawn.GetComponent<EnemyHabitat>() : habitatSettings[chosen];
+        bool plannedLand = !dedicatedBoss && !pendingBoss && threatPlan!=null && tacticalEnemyPrefabs!=null && tacticalEnemyPrefabs.Length==6 && pendingLand>0 && (announcedGate==null || !announcedGate.water);
+        if(plannedLand)
+        {
+            var kind=healerGuards ? BeachEnemyKind.Healer : threatCursor<threatPlan.Length ? threatPlan[threatCursor] : BeachEnemyKind.Shooter;
+            if(tacticalEnemyPrefabs[(int)kind]!=null)prefabToSpawn=tacticalEnemyPrefabs[(int)kind];
+            if(LivingThreat+BeachThreatPlan.Cost(kind)>ThreatLimit)return;
+        }
+        EnemyHabitat habitat = prefabToSpawn.GetComponent<EnemyHabitat>();
         Vector2 distances = habitat != null ? habitat.SpawnDistance : new Vector2(minSpawnRadius, maxSpawnRadius);
         Vector3 spawnCenter = playerTransform.position;
         Vector2 samplingDistances = distances;
         float maxActualDistance = distances.y;
-        if (habitat != null && habitat.IsWater)
+        bool focused = HasMissionFocus;
+        bool hasGates = focused || entryGates != null && entryGates.Length > 0;
+        BeachSpawnGate gate = hasGates ? (announcedGate != null && announcedGate.water == (habitat != null && habitat.IsWater)
+            ? announcedGate : SelectGate(habitat != null && habitat.IsWater)) : null;
+        if (gate != null) spawnCenter = gate.transform.position;
+        bool missionLand = (focused || operationPlan != null) && (habitat == null || !habitat.IsWater);
+        Vector3 missionPoint = spawnCenter;
+        if (focused && (gate == null || !TryObjectiveSpawnPoint(gate, habitat != null && habitat.IsWater, out missionPoint, habitat))
+            || !focused && missionLand && !TryMissionGatePoint(gate, out missionPoint))
+        {
+            MissionSpawnDecision("Rejected occupied/unreachable entry: " + (gate != null ? gate.title : "none") + "; quota retained, reannounce");
+            arrivalAnnounced = false; nextEncounterSpawn = clockNow + 1f; return;
+        }
+        if (gate == null && habitat != null && habitat.IsWater)
         {
             Vector3 nearestSea;
             if (!habitat.TryProject(playerTransform.position, refuge != null ? refuge.WaterZone : null,
@@ -208,10 +367,10 @@ public class EnemyDirector : MonoBehaviour
         }
         for (int attempt = 0; attempt < 40; attempt++)
         {
-            float randomAngle = Random.Range(0f, Mathf.PI * 2f);
+            float randomAngle = gate != null ? (spawnOrdinal * 137.5f + attempt * 41f)*Mathf.Deg2Rad : Random.Range(0f, Mathf.PI * 2f);
             Vector3 direction = new Vector3(Mathf.Sin(randomAngle), 0f, Mathf.Cos(randomAngle));
-            float randomDistance = Random.Range(samplingDistances.x, samplingDistances.y);
-            Vector3 randomPos = spawnCenter + direction * randomDistance;
+            float randomDistance = gate != null ? Mathf.Min(gate.spread,1.5f+attempt*.4f) : Random.Range(samplingDistances.x, samplingDistances.y);
+            Vector3 randomPos = focused || missionLand ? missionPoint : spawnCenter + direction * randomDistance;
             if (refuge != null && refuge.Arena != null && !refuge.Arena.Contains(randomPos, 2f)) continue;
 
             if (!NavMesh.SamplePosition(randomPos, out NavMeshHit hit, 5f, NavMesh.AllAreas))
@@ -220,7 +379,7 @@ public class EnemyDirector : MonoBehaviour
                 refuge != null ? refuge.Arena : null)
                 : refuge != null && refuge.WaterZone != null && !refuge.WaterZone.IsDryGround(hit.position)) continue;
             Vector3 actualDistance = hit.position - playerTransform.position; actualDistance.y = 0f;
-            if (actualDistance.magnitude < distances.x || actualDistance.magnitude > maxActualDistance) continue;
+            if (actualDistance.magnitude < (gate != null ? 9f : distances.x) || gate == null && actualDistance.magnitude > maxActualDistance) continue;
             if (refuge != null && refuge.Arena != null && !refuge.Arena.Contains(hit.position, 2f)) continue;
             bool crowded = false;
             foreach (EnemyAI existing in EnemyAI.ActiveEnemies)
@@ -230,19 +389,27 @@ public class EnemyDirector : MonoBehaviour
                 if (delta.sqrMagnitude < 2.2f * 2.2f) { crowded = true; break; }
             }
             if (crowded) continue;
+            if (habitat == null || !habitat.IsWater)
+            {
+                NavMeshHit playerGround;
+                if (!NavMesh.SamplePosition(playerTransform.position,out playerGround,6f,NavMesh.AllAreas)
+                    || !NavMesh.CalculatePath(hit.position,playerGround.position,NavMesh.AllAreas,spawnRoute)
+                    || spawnRoute.status != NavMeshPathStatus.PathComplete) continue;
+            }
 
             GameObject enemy = ObjectPoolManager.Instance.Spawn(prefabToSpawn, hit.position, Quaternion.identity);
             if (enemy == null)
                 return;
             EnemyAI ai = enemy.GetComponent<EnemyAI>();
-            if (ai != null) ai.ConfigureTarget(playerTransform, refuge);
+            if (ai != null) { ai.ConfigureTarget(playerTransform, refuge); ai.ConfigureChapterPressure(chapter); }
+            if(enemy.GetComponent<BeachEnemyStatus>()==null)enemy.AddComponent<BeachEnemyStatus>();
             bool isBoss = pendingBoss && (habitat == null || !habitat.IsWater);
             if (isBoss)
             {
                 pendingBoss = false;
                 ActiveBoss = enemy.GetComponent<BeachBossController>();
                 if (ActiveBoss == null) ActiveBoss = enemy.AddComponent<BeachBossController>();
-                ActiveBoss.Configure(bossTier, playerTransform, refuge, this);
+                ActiveBoss.Configure(bossTier, playerTransform, refuge, this, chapter);
                 enemy.name = ActiveBoss.Title;
             }
 
@@ -254,7 +421,22 @@ public class EnemyDirector : MonoBehaviour
             }
 
             currentEnemiesAlive++;
+            if (hp != null && adventure != null)
+            {
+                var reward = enemy.GetComponent<BeachEnemyReward>();
+                if (reward == null) reward = enemy.AddComponent<BeachEnemyReward>();
+                reward.Configure(adventure, isBoss);
+            }
             ownedEnemies.Add(enemy);
+            if (ai != null)
+            {
+                var role = !isBoss && operationEntry != null ? operationEntry.Role : BeachEncounterRole.None;
+                MissionEnemySpawned?.Invoke(ai, role);
+                if (role != BeachEncounterRole.None) criticalEnemy = enemy.GetComponent<BeachOperationEnemy>();
+            }
+            spawnOrdinal++;
+            if(plannedLand)threatCursor++;
+            if (missionLand) MissionSpawnDecision("Arrived via " + gate.title + " at " + hit.position + "; role " + (operationEntry != null ? operationEntry.Role.ToString() : "guard"));
             if (encounterControlled)
             {
                 if (habitat != null && habitat.IsWater) pendingWater--;
@@ -275,7 +457,7 @@ public class EnemyDirector : MonoBehaviour
         float total = 0f;
         for (int i = 0; i < enemyPrefabs.Length; i++) if (CanSpawn(i)) total += habitatSettings[i] != null ? habitatSettings[i].SpawnWeight : 1f;
         if (total <= 0f) return -1;
-        float pick = Random.value * total;
+        float pick = Mathf.Repeat((chapter*17+stageWave*11+spawnOrdinal*7)*.61803398875f,1f) * total;
         for (int i = 0; i < enemyPrefabs.Length; i++)
         {
             if (!CanSpawn(i)) continue;
@@ -289,16 +471,156 @@ public class EnemyDirector : MonoBehaviour
     {
         if (enemyPrefabs[index] == null) return false;
         var settings = habitatSettings[index];
+        if (arrivalAnnounced && announcedGate != null && (settings != null && settings.IsWater) != announcedGate.water) return false;
         if (encounterControlled && settings != null && settings.UnlockChapter > chapter) return false;
         if (encounterControlled && (!encounterRunning || (settings != null && settings.IsWater ? pendingWater <= 0 : pendingLand <= 0 && !pendingBoss))) return false;
         // Water remains a refuge from land enemies, not an invulnerability / spawn-pause exploit.
-        if (refuge != null && refuge.IsInWater && (settings == null || !settings.IsWater)) return false;
+        if (!HasMissionFocus && refuge != null && refuge.IsInWater && (settings == null || !settings.IsWater)) return false;
         if (settings == null) return true;
         int population = 0;
         foreach (EnemyAI enemy in EnemyAI.ActiveEnemies)
             if (enemy != null && enemy.State != EnemyAI.AIState.Dead && enemy.HabitatSettings != null
                 && enemy.HabitatSettings.Habitat == settings.Habitat) population++;
         return population < settings.PopulationLimit;
+    }
+    public void ContinueOperationEncounter()
+    {
+        // Retain the same boss, health, ordinary survivors and world objects across final-battle phases.
+        operationPlan = BeachOperationPlan.Encounter(stageDefinition.Operation); threatCursor = 0;
+        threatPlan = new BeachEnemyKind[operationPlan.Length]; for (int i = 0; i < operationPlan.Length; i++) threatPlan[i] = operationPlan[i].Kind;
+        pendingLand = missionReinforcementsStopped ? 0 : operationPlan.Length; pendingWater = 0; pendingBoss = false;
+        encounterRunning = true; encounterSuspended = false; arrivalAnnounced = false; nextEncounterSpawn = Time.time + 1f;
+        nextMissionPressure = Time.time + MissionPressureInterval;
+    }
+
+    private BeachSpawnGate SelectGate(bool water)
+    {
+        if (HasMissionFocus)
+        {
+            Vector3 point;
+            if (!TryObjectiveSpawnPoint(null, water, out point))
+            {
+                if (!water) return null;
+                // Inland objectives must not leave an unspawnable sea quota blocking completion.
+                pendingLand += pendingWater; pendingWater = 0;
+                if (!TryObjectiveSpawnPoint(null, false, out point)) return null;
+                water = false;
+            }
+            if (objectiveGate == null)
+            {
+                var host = new GameObject("Current objective reinforcement entry"); host.transform.SetParent(transform, false);
+                objectiveGate = host.AddComponent<BeachSpawnGate>(); objectiveGate.title = "任务区增援"; objectiveGate.spread = 3f;
+                if (entryGates != null && entryGates.Length > 0) objectiveGate.labelFont = entryGates[0].labelFont;
+            }
+            objectiveGate.water = water; objectiveGate.transform.position = point; return objectiveGate;
+        }
+        if (entryGates == null || entryGates.Length == 0 || playerTransform == null) return null;
+        if (!water && !pendingBoss && operationPlan != null && threatCursor < operationPlan.Length && operationPlan[threatCursor].Lane >= 0 && townLayout != null)
+        {
+            var gates = townLayout.Stage(RouteRegion).gates;
+            if (gates != null && gates.Length > 0)
+            {
+                BeachSpawnGate selected; Vector3 point;
+                if (TryResolveMissionEntry(gates[operationPlan[threatCursor].Lane % gates.Length], out selected, out point)) return selected;
+                return null;
+            }
+        }
+        BeachSpawnGate fallback=null;float best=-1;
+        int offset=(chapter+stageWave+batchIndex)%entryGates.Length;
+        for(int i=0;i<entryGates.Length;i++)
+        {
+            var gate=entryGates[(i+offset)%entryGates.Length];if(gate==null||gate.water!=water
+                || townLayout != null && !townLayout.AllowsGate(gate, RouteRegion, pendingBoss))continue;
+            float d=Vector3.Distance(gate.transform.position,playerTransform.position);
+            if(d>best){best=d;fallback=gate;}
+            Vector3 point;
+            if(d>=14f && d<90f && (operationPlan == null || water || TryMissionGatePoint(gate, out point)))return gate;
+        }
+        if (operationPlan != null && !water) { BeachSpawnGate selected; Vector3 point; return TryResolveMissionEntry(fallback, out selected, out point) ? selected : null; }
+        return fallback;
+    }
+    public bool TryObjectiveSpawnPoint(BeachSpawnGate gate, bool water, out Vector3 point, EnemyHabitat habitat = null)
+    {
+        point = default(Vector3);
+        if (!HasMissionFocus || playerTransform == null) return false;
+        Vector3 focus = mission.EnemySpawnFocus;
+        NavMeshHit focusGround;
+        if (!water && !NavMesh.SamplePosition(focus, out focusGround, 8f, NavMesh.AllAreas)) return false;
+        if (spawnRoute == null) spawnRoute = new NavMeshPath();
+        int lane = operationPlan != null && threatCursor < operationPlan.Length ? Mathf.Max(0, operationPlan[threatCursor].Lane) : 0;
+        for (int attempt = 0; attempt < 40; attempt++)
+        {
+            float angle = (lane * 120f + spawnOrdinal * 137.5f + attempt * 137.5f) * Mathf.Deg2Rad;
+            float radius = gate != null ? Mathf.Min(3f, attempt * .25f) : 10f + attempt % 7 * 2f;
+            Vector3 desired = (gate != null ? gate.transform.position : focus) + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
+            NavMeshHit hit;
+            if (!NavMesh.SamplePosition(desired, out hit, 3f, NavMesh.AllAreas)) continue;
+            Vector3 toFocus = hit.position - focus; toFocus.y = 0f;
+            Vector3 toPlayer = hit.position - playerTransform.position; toPlayer.y = 0f;
+            if (toFocus.sqrMagnitude < 64f || toFocus.sqrMagnitude > 576f || toPlayer.sqrMagnitude < 81f) continue;
+            var zone = refuge != null ? refuge.WaterZone : null;
+            if (water ? zone == null || !zone.IsWaterGround(hit.position) : zone != null && !zone.IsDryGround(hit.position, 1.25f)) continue;
+            if (habitat != null && !habitat.Allows(hit.position, zone, refuge != null ? refuge.Arena : null)) continue;
+            if (refuge != null && refuge.Arena != null && !refuge.Arena.Contains(hit.position, 2f)) continue;
+            if (Physics.CheckCapsule(hit.position + Vector3.up * .6f, hit.position + Vector3.up * 1.6f, .45f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
+            bool crowded = false;
+            foreach (var enemy in ownedEnemies)
+                if (enemy != null && enemy.activeInHierarchy && !enemy.GetComponent<Health>().IsDead && (enemy.transform.position - hit.position).sqrMagnitude < 4.84f) { crowded = true; break; }
+            if (crowded) continue;
+            if (!water && (!NavMesh.SamplePosition(focus, out focusGround, 8f, NavMesh.AllAreas)
+                || !NavMesh.CalculatePath(hit.position, focusGround.position, NavMesh.AllAreas, spawnRoute) || spawnRoute.status != NavMeshPathStatus.PathComplete)) continue;
+            if (!water && habitat != null && !habitat.AllowsPath(spawnRoute, zone, refuge != null ? refuge.Arena : null)) continue;
+            point = hit.position; return true;
+        }
+        MissionSpawnDecision("No legal point near current objective; retain quota and retry"); return false;
+    }
+    private void MissionSpawnDecision(string message)
+    {
+        if (LastMissionSpawnDecision == message) return;
+        LastMissionSpawnDecision = message;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Debug.Log("[Operation arrival] " + message, this);
+#endif
+    }
+    public bool TryResolveMissionEntry(BeachSpawnGate requested, out BeachSpawnGate selected, out Vector3 point)
+    {
+        selected = requested;
+        if (TryMissionGatePoint(requested, out point)) { MissionSpawnDecision("Announce " + requested.title + "; legal entry behind gate"); return true; }
+        var gates = townLayout != null ? townLayout.Stage(RouteRegion).gates : entryGates;
+        if (gates != null) foreach (var candidate in gates)
+        {
+            if (candidate == requested || candidate == null || candidate.water) continue;
+            if (!TryMissionGatePoint(candidate, out point)) continue;
+            selected = candidate; MissionSpawnDecision("Occupied " + (requested != null ? requested.title : "entry") + "; announce alternate " + candidate.title); return true;
+        }
+        selected = null; point = default(Vector3); MissionSpawnDecision("No legal mission entry; retain quota and retry after telegraph"); return false;
+    }
+    public bool TryMissionGatePoint(BeachSpawnGate gate, out Vector3 point)
+    {
+        point = default(Vector3);
+        if (gate == null || gate.water || playerTransform == null) return false;
+        Vector3 center = townLayout != null ? townLayout.Stage(RouteRegion).center : playerTransform.position;
+        Vector3 back = gate.transform.position - center; back.y = 0f; back = back.sqrMagnitude > .01f ? back.normalized : Vector3.forward;
+        NavMeshHit playerGround;
+        if (!NavMesh.SamplePosition(playerTransform.position, out playerGround, 6f, NavMesh.AllAreas)) return false;
+        var path = new NavMeshPath();
+        for (int attempt = 0; attempt < 40; attempt++)
+        {
+            float a = attempt * 137.5f * Mathf.Deg2Rad;
+            float depth = attempt < 12 ? 0f : attempt < 24 ? 10f : attempt < 32 ? 14f : 18f;
+            Vector3 desired = gate.transform.position + back * depth + new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * Mathf.Min(gate.spread, 1f + attempt % 6 * .4f);
+            NavMeshHit ground;
+            if (!NavMesh.SamplePosition(desired, out ground, 3f, NavMesh.AllAreas)) continue;
+            Vector3 distance = ground.position - playerTransform.position; distance.y = 0f;
+            if (distance.sqrMagnitude < 81f || refuge != null && (refuge.Arena != null && !refuge.Arena.Contains(ground.position, 2f)
+                || refuge.WaterZone != null && !refuge.WaterZone.IsDryGround(ground.position))) continue;
+            if (Physics.CheckCapsule(ground.position + Vector3.up * .6f, ground.position + Vector3.up * 1.6f, .45f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
+            bool crowded = false;
+            foreach (var enemy in ownedEnemies) if (enemy != null && enemy.activeInHierarchy && !enemy.GetComponent<Health>().IsDead && (enemy.transform.position - ground.position).sqrMagnitude < 4.84f) { crowded = true; break; }
+            if (crowded || !NavMesh.CalculatePath(ground.position, playerGround.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+            point = ground.position; return true;
+        }
+        return false;
     }
 
     private void OnDisable()

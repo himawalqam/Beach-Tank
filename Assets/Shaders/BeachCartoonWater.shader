@@ -11,15 +11,15 @@ Shader "Beach/Cartoon Water"
     }
     SubShader
     {
-        Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent" "RenderType"="Transparent" }
+        Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Geometry+10" "RenderType"="Opaque" }
         Pass
         {
             Name "BeachWater"
             Tags { "LightMode"="UniversalForward" }
-            Blend SrcAlpha OneMinusSrcAlpha
-            ZWrite Off
+            ZWrite On
             Cull Back
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile_fog
@@ -37,31 +37,14 @@ Shader "Beach/Cartoon Water"
                 Varyings o;
                 float3 p = TransformObjectToWorld(input.positionOS.xyz);
                 float t = _Time.y * _WaveSpeed;
-                p.y += (sin(p.x * 0.43 + t) + sin(p.z * 0.32 - t * 0.8)) * _WaveAmplitude * 0.5;
+
                 o.positionWS = p; o.positionCS = TransformWorldToHClip(p); o.fog = ComputeFogFactor(o.positionCS.z); return o;
             }
             half4 Frag(Varyings input) : SV_Target
             {
-                float t = _Time.y * _WaveSpeed;
-                float3 n = normalize(float3(-cos(input.positionWS.x * 0.43 + t) * _WaveAmplitude * 0.215, 1,
-                    -cos(input.positionWS.z * 0.32 - t * 0.8) * _WaveAmplitude * 0.16));
-                float2 uv = GetNormalizedScreenSpaceUV(input.positionCS);
-                float scene = LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams);
-                float water = -TransformWorldToView(input.positionWS).z;
-                // Missing/stale Editor depth must never turn the entire ocean into shoreline foam.
-                half validDepth = step(water + 0.01, scene);
-                float depth = lerp(8, max(0, scene - water), validDepth);
-                half foam = saturate(1 - depth / _FoamWidth) * validDepth;
-                foam *= smoothstep(0.25,0.65, sin(input.positionWS.x * 0.85 + input.positionWS.z * 0.7 + t * 1.5) * 0.5 + 0.5);
-                half fresnel = pow(1 - saturate(dot(n, GetWorldSpaceNormalizeViewDir(input.positionWS))), 3);
-                half ripple = smoothstep(0.82, 0.95, sin(input.positionWS.x * 0.45 + sin(input.positionWS.z * 0.35 - t) + t) * 0.5 + 0.5) * 0.018;
-                half4 col = lerp(_ShallowColor, _DeepColor, saturate(depth * 0.18));
-                col.rgb += fresnel * 0.12 + ripple;
-                Light light = GetMainLight();
-                float3 h = normalize(light.direction + GetWorldSpaceNormalizeViewDir(input.positionWS));
-                col.rgb += light.color * pow(saturate(dot(n, h)), 96) * 0.18;
-                col.rgb = MixFog(lerp(col.rgb, _FoamColor.rgb, foam * 0.85), input.fog);
-                col.a = saturate(col.a + foam * 0.1); return col;
+                half blend = saturate((-12.35 - input.positionWS.y) * .65);
+                half3 col = lerp(_ShallowColor.rgb, _DeepColor.rgb, blend);
+                return half4(MixFog(col, input.fog), 1);
             }
             ENDHLSL
         }

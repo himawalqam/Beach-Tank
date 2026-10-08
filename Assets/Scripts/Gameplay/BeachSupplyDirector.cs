@@ -111,6 +111,8 @@ public sealed class BeachSupplyDirector : MonoBehaviour
         if (beacon == null)
         {
             beacon = new GameObject("BeachSupplyBeacon").transform; beacon.SetParent(transform, false);
+            var depot = Resources.Load<GameObject>("BeachOverhaul/supply-depot");
+            if(depot != null) Instantiate(depot,beacon,false);
             core = Line("GoldCore", 2, 0.16f, new Color(1f, 0.85f, 0.35f, 1f));
             halo = Line("SeaGlow", 2, 0.65f, new Color(0.2f, 0.85f, 1f, 0.24f));
             ring = Line("PickupRing", 33, 0.09f, new Color(1f, 0.9f, 0.55f));

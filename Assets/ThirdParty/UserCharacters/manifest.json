@@ -1,0 +1,664 @@
+{
+  "sources": [
+    {
+      "slug": "arisa",
+      "path": "Assets/ThirdParty/UserCharacters/arisa/arisa.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/arisa/Textures",
+      "animations": [
+        "NewFall.anim",
+        "NewIdle.anim",
+        "NewIdle02.anim",
+        "NewJump.anim",
+        "NewPose.anim",
+        "NewRun.anim",
+        "NewWalk.anim",
+        "NewWalkBack.anim"
+      ],
+      "bindings": [
+        {
+          "material": "F00_000_00_EyeExtra_01_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_00_EyeExtra_01.png"
+        },
+        {
+          "material": "F00_000_00_EyeHighlight_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_EyeHighlight_00.png"
+        },
+        {
+          "material": "F00_000_00_EyeIris_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_EyeIris_00.png"
+        },
+        {
+          "material": "F00_000_00_EyeWhite_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_EyeWhite_00.png"
+        },
+        {
+          "material": "F00_000_00_Face_00_SKIN",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_Face_00.png"
+        },
+        {
+          "material": "F00_000_00_FaceBrow_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_FaceBrow_00.png"
+        },
+        {
+          "material": "F00_000_00_FaceEyelash_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_FaceEyelash_00.png"
+        },
+        {
+          "material": "F00_000_00_FaceEyeline_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_FaceEyeline_00.png"
+        },
+        {
+          "material": "F00_000_00_FaceMouth_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_FaceMouth_00.png"
+        },
+        {
+          "material": "F00_000_Hair_00_HAIR",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_Hair_00.png"
+        },
+        {
+          "material": "F00_000_HairBack_00_HAIR",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_000_HairBack_00.png"
+        },
+        {
+          "material": "F00_001_01_Body_00_SKIN",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_001_01_Body_00.png"
+        },
+        {
+          "material": "F00_001_01_Bottoms_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_001_01_Bottoms_01.png"
+        },
+        {
+          "material": "F00_001_01_Shoes_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_001_01_Shoes_01.png"
+        },
+        {
+          "material": "F00_001_01_Tops_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/arisa/Textures/F00_001_01_Tops_01.png"
+        }
+      ],
+      "id": "default",
+      "title": "Arisa"
+    },
+    {
+      "slug": "baka",
+      "path": "Assets/ThirdParty/UserCharacters/baka/baka.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/baka/Textures",
+      "animations": [],
+      "bindings": [
+        {
+          "material": "N00_000_00_Body_00_SKIN (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_10.png"
+        },
+        {
+          "material": "N00_000_00_EyeHighlight_00_EYE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_03.png"
+        },
+        {
+          "material": "N00_000_00_EyeIris_00_EYE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_02.png"
+        },
+        {
+          "material": "N00_000_00_EyeWhite_00_EYE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_06.png"
+        },
+        {
+          "material": "N00_000_00_Face_00_SKIN (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_04.png"
+        },
+        {
+          "material": "N00_000_00_FaceBrow_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_07.png"
+        },
+        {
+          "material": "N00_000_00_FaceEyeline_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_09.png"
+        },
+        {
+          "material": "N00_000_00_FaceMouth_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_01.png"
+        },
+        {
+          "material": "N00_000_00_HairBack_00_HAIR (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_12.png"
+        },
+        {
+          "material": "N00_000_Hair_00_HAIR (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_16.png"
+        },
+        {
+          "material": "N00_001_02_Bottoms_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_13.png"
+        },
+        {
+          "material": "N00_004_01_Tops_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_14.png"
+        },
+        {
+          "material": "N00_005_01_Shoes_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/baka/Textures/_15.png"
+        }
+      ],
+      "id": "baka",
+      "title": "Baka"
+    },
+    {
+      "slug": "elle",
+      "path": "Assets/ThirdParty/UserCharacters/elle/elle.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/elle/Textures",
+      "animations": [],
+      "bindings": [
+        {
+          "material": "N00_000_00_Body_00_SKIN (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_10_003.png"
+        },
+        {
+          "material": "N00_000_00_EyeHighlight_00_EYE (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_03_005.png"
+        },
+        {
+          "material": "N00_000_00_EyeIris_00_EYE (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_02_005.png"
+        },
+        {
+          "material": "N00_000_00_EyeWhite_00_EYE (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_06_003.png"
+        },
+        {
+          "material": "N00_000_00_Face_00_SKIN (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_04_003.png"
+        },
+        {
+          "material": "N00_000_00_FaceBrow_00_FACE (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_07_005.png"
+        },
+        {
+          "material": "N00_000_00_FaceEyeline_00_FACE (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_09_005.png"
+        },
+        {
+          "material": "N00_000_00_FaceMouth_00_FACE (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_01_003.png"
+        },
+        {
+          "material": "N00_000_00_HairBack_00_HAIR (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_12_003.png"
+        },
+        {
+          "material": "N00_000_Hair_00_HAIR (Instance).006",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_24_003.png"
+        },
+        {
+          "material": "N00_002_04_Tops_01_CLOTH (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_17_003.png"
+        },
+        {
+          "material": "N00_005_01_Tops_01_CLOTH (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_15_003.png"
+        },
+        {
+          "material": "N00_007_01_Accessory_Tie_01_CLOTH_01 (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_22_003.png"
+        },
+        {
+          "material": "N00_007_01_Accessory_Tie_01_CLOTH_02 (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_23_003.png"
+        },
+        {
+          "material": "N00_007_03_Tops_01_CLOTH_01 (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_13_003.png"
+        },
+        {
+          "material": "N00_007_03_Tops_01_CLOTH_02 (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_14_003.png"
+        },
+        {
+          "material": "N00_007_03_Tops_01_CLOTH_03 (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_16_003.png"
+        },
+        {
+          "material": "N00_007_03_Tops_01_CLOTH_04 (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_20_003.png"
+        },
+        {
+          "material": "N00_008_01_Shoes_01_CLOTH (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_19_003.png"
+        },
+        {
+          "material": "N00_010_01_Onepiece_00_CLOTH_01 (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_18_003.png"
+        },
+        {
+          "material": "N00_010_01_Onepiece_00_CLOTH_02 (Instance).004",
+          "texture": "Assets/ThirdParty/UserCharacters/elle/Textures/_21_003.png"
+        }
+      ],
+      "id": "pirate",
+      "title": "Elle"
+    },
+    {
+      "slug": "futaba",
+      "path": "Assets/ThirdParty/UserCharacters/futaba/futaba.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/futaba/Textures",
+      "animations": [],
+      "bindings": [
+        {
+          "material": "N00_000_00_FaceMouth_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_01.png"
+        },
+        {
+          "material": "N00_000_00_EyeIris_00_EYE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_02.png"
+        },
+        {
+          "material": "N00_000_00_Face_00_SKIN (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_04.png"
+        },
+        {
+          "material": "N00_000_00_EyeWhite_00_EYE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_06.png"
+        },
+        {
+          "material": "N00_000_00_FaceBrow_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_07.png"
+        },
+        {
+          "material": "N00_000_00_FaceEyeline_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_09.png"
+        },
+        {
+          "material": "N00_000_00_Body_00_SKIN (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_10.png"
+        },
+        {
+          "material": "N00_001_01_Shoes_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_12.png"
+        },
+        {
+          "material": "N00_001_03_Bottoms_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_13.png"
+        },
+        {
+          "material": "N00_005_01_Tops_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_14.png"
+        },
+        {
+          "material": "N00_010_01_Onepiece_00_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_15.png"
+        },
+        {
+          "material": "N00_007_02_Accessory_Tie_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_16.png"
+        },
+        {
+          "material": "N00_000_00_HairBack_00_HAIR (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_17.png"
+        },
+        {
+          "material": "N00_000_Hair_00_HAIR_01 (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_18.png"
+        },
+        {
+          "material": "N00_000_Hair_00_HAIR_02 (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/futaba/Textures/_20.png"
+        }
+      ],
+      "id": "casual",
+      "title": "Futaba"
+    },
+    {
+      "slug": "mike",
+      "path": "Assets/ThirdParty/UserCharacters/mike/mike.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/mike/Textures",
+      "animations": [],
+      "bindings": [
+        {
+          "material": "N00_000_00_Body_00_SKIN__Instance_",
+          "texture": "Assets/ThirdParty/UserCharacters/mike/Textures/N00_000_00_Body_00_SKIN__Instance__Diffuse.png"
+        },
+        {
+          "material": "N00_000_00_FaceMouth_00_FACE__Instance_",
+          "texture": "Assets/ThirdParty/UserCharacters/mike/Textures/N00_000_00_FaceMouth_00_FACE__Instance__Diffuse.png"
+        }
+      ],
+      "id": "mike",
+      "title": "Mike"
+    },
+    {
+      "slug": "mona",
+      "path": "Assets/ThirdParty/UserCharacters/mona/mona.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/mona/Textures",
+      "animations": [],
+      "bindings": [
+        {
+          "material": "N00_000_00_Body_00_SKIN__Instance_",
+          "texture": "Assets/ThirdParty/UserCharacters/mona/Textures/N00_000_00_Body_00_SKIN__Instance__Diffuse.png"
+        },
+        {
+          "material": "N00_000_00_FaceMouth_00_FACE__Instance_",
+          "texture": "Assets/ThirdParty/UserCharacters/mona/Textures/N00_000_00_FaceMouth_00_FACE__Instance__Diffuse.png"
+        }
+      ],
+      "id": "mona",
+      "title": "Mona"
+    },
+    {
+      "slug": "ryan",
+      "path": "Assets/ThirdParty/UserCharacters/ryan/ryan.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/ryan/Textures",
+      "animations": [],
+      "bindings": [
+        {
+          "material": "Accessory_CatEar_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_17.png"
+        },
+        {
+          "material": "N00_000_00_Body_00_SKIN (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_10.png"
+        },
+        {
+          "material": "N00_000_00_EyeHighlight_00_EYE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_03.png"
+        },
+        {
+          "material": "N00_000_00_EyeIris_00_EYE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_02.png"
+        },
+        {
+          "material": "N00_000_00_EyeWhite_00_EYE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_06.png"
+        },
+        {
+          "material": "N00_000_00_Face_00_SKIN (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_04.png"
+        },
+        {
+          "material": "N00_000_00_FaceBrow_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_07.png"
+        },
+        {
+          "material": "N00_000_00_FaceEyeline_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_09.png"
+        },
+        {
+          "material": "N00_000_00_FaceMouth_00_FACE (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_01.png"
+        },
+        {
+          "material": "N00_000_00_HairBack_00_HAIR (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_16.png"
+        },
+        {
+          "material": "N00_000_Hair_00_HAIR (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_18.png"
+        },
+        {
+          "material": "N00_001_01_Bottoms_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_14.png"
+        },
+        {
+          "material": "N00_005_01_Tops_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_12.png"
+        },
+        {
+          "material": "N00_006_01_Shoes_01_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_13.png"
+        },
+        {
+          "material": "N00_010_01_Onepiece_00_CLOTH (Instance)",
+          "texture": "Assets/ThirdParty/UserCharacters/ryan/Textures/_15.png"
+        }
+      ],
+      "id": "ryan",
+      "title": "Ryan"
+    },
+    {
+      "slug": "souta",
+      "path": "Assets/ThirdParty/UserCharacters/souta/souta.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/souta/Textures",
+      "animations": [
+        "NewFall.anim",
+        "NewIdle.anim",
+        "NewIdle02.anim",
+        "NewJump.anim",
+        "NewPose.anim",
+        "NewRun.anim",
+        "NewWalk.anim",
+        "NewWalkBack.anim"
+      ],
+      "bindings": [
+        {
+          "material": "F00_000_Hair_00_HAIR_01",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/F00_000_Hair_00_01.png"
+        },
+        {
+          "material": "F00_000_Hair_00_HAIR_02",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/F00_000_Hair_00_02.png"
+        },
+        {
+          "material": "M00_000_00_EyeExtra_01_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_00_EyeExtra_01.png"
+        },
+        {
+          "material": "M00_000_00_EyeHighlight_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_EyeHighlight_00.png"
+        },
+        {
+          "material": "M00_000_00_EyeIris_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_EyeIris_00.png"
+        },
+        {
+          "material": "M00_000_00_EyeWhite_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_EyeWhite_00.png"
+        },
+        {
+          "material": "M00_000_00_Face_00_SKIN",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_Face_00.png"
+        },
+        {
+          "material": "M00_000_00_FaceBrow_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_FaceBrow_00.png"
+        },
+        {
+          "material": "M00_000_00_FaceEyelash_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_FaceEyelash_00.png"
+        },
+        {
+          "material": "M00_000_00_FaceEyeline_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_FaceEyeline_00.png"
+        },
+        {
+          "material": "M00_000_00_FaceMouth_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_FaceMouth_00.png"
+        },
+        {
+          "material": "M00_000_HairBack_00_HAIR",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_000_HairBack_00.png"
+        },
+        {
+          "material": "M00_001_01_Body_00_SKIN",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_001_Body_00.png"
+        },
+        {
+          "material": "M00_001_01_Bottoms_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_001_Bottoms_01.png"
+        },
+        {
+          "material": "M00_001_01_Shoes_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_001_Shoes_01.png"
+        },
+        {
+          "material": "M00_001_01_Tops_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/souta/Textures/M00_001_Tops_01.png"
+        }
+      ],
+      "id": "summer",
+      "title": "Souta"
+    },
+    {
+      "slug": "stylized",
+      "path": "Assets/ThirdParty/UserCharacters/stylized/stylized.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/stylized/Textures",
+      "animations": [],
+      "bindings": [
+        {
+          "material": "ImageTexture",
+          "texture": "Assets/ThirdParty/UserCharacters/stylized/Textures/ImageTexture.png"
+        },
+        {
+          "material": "Material.001",
+          "texture": "Assets/ThirdParty/UserCharacters/stylized/Textures/EyeImageTexture.png"
+        }
+      ],
+      "id": "stylized",
+      "title": "Aoi"
+    },
+    {
+      "slug": "tactical",
+      "path": "Assets/ThirdParty/UserCharacters/tactical/tactical.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/tactical/Textures",
+      "animations": [],
+      "bindings": [],
+      "id": "tactical",
+      "title": "Tactical"
+    },
+    {
+      "slug": "yong",
+      "path": "Assets/ThirdParty/UserCharacters/yong/yong.fbx",
+      "textures": "Assets/ThirdParty/UserCharacters/yong/Textures",
+      "animations": [
+        "NewFall.anim",
+        "NewIdle.anim",
+        "NewIdle02.anim",
+        "NewJump.anim",
+        "NewPose.anim",
+        "NewRun.anim",
+        "NewWalk.anim",
+        "NewWalkBack.anim"
+      ],
+      "bindings": [
+        {
+          "material": "Body_00_SKIN",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Body_00.png"
+        },
+        {
+          "material": "Bottoms_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Bottoms_01.png"
+        },
+        {
+          "material": "EyeExtra_01_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/EyeExtra_01.png"
+        },
+        {
+          "material": "EyeHighlight_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/EyeHighlight_00.png"
+        },
+        {
+          "material": "EyeIris_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/EyeIris_00.png"
+        },
+        {
+          "material": "EyeWhite_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/EyeWhite_00.png"
+        },
+        {
+          "material": "FaceBrow_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/FaceBrow_00.png"
+        },
+        {
+          "material": "FaceEyelash",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/FaceEyelash_00.png"
+        },
+        {
+          "material": "FaceEyeline",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/FaceEyeline_00.png"
+        },
+        {
+          "material": "FaceMouth",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/FaceMouth_00.png"
+        },
+        {
+          "material": "Face_00_SKIN",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Face_00.png"
+        },
+        {
+          "material": "HairBack_00_HAIR",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/HairBack_00.png"
+        },
+        {
+          "material": "Hair_00_HAIR",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Hair_00.png"
+        },
+        {
+          "material": "Shoes_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Shoes_01.png"
+        },
+        {
+          "material": "Tops_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Tops_01.png"
+        },
+        {
+          "material": "F00_000_Hair_00_HAIR",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Hair_00.png"
+        },
+        {
+          "material": "M00_000_00_FaceBrow_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/FaceBrow_00.png"
+        },
+        {
+          "material": "M00_000_00_FaceMouth_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/FaceMouth_00.png"
+        },
+        {
+          "material": "M00_000_00_EyeIris_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/EyeIris_00.png"
+        },
+        {
+          "material": "M00_000_00_EyeHighlight_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/EyeHighlight_00.png"
+        },
+        {
+          "material": "M00_000_00_EyeWhite_00_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/EyeWhite_00.png"
+        },
+        {
+          "material": "M00_000_00_Face_00_SKIN",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Face_00.png"
+        },
+        {
+          "material": "M00_000_00_FaceEyelash_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/FaceEyelash_00.png"
+        },
+        {
+          "material": "M00_000_00_FaceEyeline_00_FACE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/FaceEyeline_00.png"
+        },
+        {
+          "material": "M00_000_00_EyeExtra_01_EYE",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/EyeExtra_01.png"
+        },
+        {
+          "material": "M00_001_01_Body_00_SKIN",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Body_00.png"
+        },
+        {
+          "material": "M00_001_01_Bottoms_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Bottoms_01.png"
+        },
+        {
+          "material": "M00_001_02_Tops_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Tops_01.png"
+        },
+        {
+          "material": "M00_005_01_Shoes_01_CLOTH",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/Shoes_01.png"
+        },
+        {
+          "material": "M00_000_HairBack_00_HAIR",
+          "texture": "Assets/ThirdParty/UserCharacters/yong/Textures/HairBack_00.png"
+        }
+      ],
+      "id": "tide",
+      "title": "Yong"
+    }
+  ]
+}

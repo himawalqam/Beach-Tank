@@ -18,11 +18,15 @@ public static class BeachFreeArtValidation
     public static void Menu() => Debug.Log(Run());
     public static string Run()
     {
+        return BeachValidationStorageScope.Run(RunIsolated);
+    }
+    private static string RunIsolated()
+    {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only.");
         int count = 0;
         Action<bool, string> check = (pass, name) => { if (!pass) throw new InvalidOperationException("Free art check: " + name); count++; };
         var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);
-        check(catalog.characters.Length == 4 && catalog.characters.Select(e => e.id).Distinct().Count() == 4, "Stable unique four-character catalog");
+        check(catalog.characters.Length == 6 && catalog.characters.Select(e => e.id).Distinct().Count() == 6, "Stable unique six-character catalog");
         var source = UnityEngine.Object.FindObjectOfType<PlayerController>();
         check(source != null, "Authored battle player remains present");
         var original = SceneManager.GetActiveScene();
@@ -59,9 +63,11 @@ public static class BeachFreeArtValidation
                 var combat = avatar.GetComponent<PlayerCombat>(); var so = new SerializedObject(combat);
                 var muzzle = (Transform)so.FindProperty("firePoint").objectReferenceValue;
                 var gun = (Transform)so.FindProperty("weaponVisual").objectReferenceValue;
-                check(muzzle != null && gun != null && muzzle.IsChildOf(a.GetBoneTransform(HumanBodyBones.RightHand)), "Real hand-mounted weapon and muzzle " + entry.id);
-                check(so.FindProperty("spineBone").objectReferenceValue != null && so.FindProperty("rightArmBone").objectReferenceValue == null,
-                    "No double bending of descendant arms " + entry.id);
+                bool legacy = entry.id == "polyart";
+                check(muzzle != null && (legacy ? so.FindProperty("rightArmBone").objectReferenceValue != null && so.FindProperty("leftArmBone").objectReferenceValue != null
+                    : gun != null && muzzle.IsChildOf(a.GetBoneTransform(HumanBodyBones.RightHand))), "Authored weapon and muzzle binding " + entry.id);
+                check(so.FindProperty("spineBone").objectReferenceValue != null && (legacy || so.FindProperty("rightArmBone").objectReferenceValue == null),
+                    "Original arm rig or replacement rigid weapon " + entry.id);
                 Invoke(avatar.GetComponent<Health>(), "Awake"); Invoke(avatar.GetComponent<PlayerAnimation>(), "Awake"); Invoke(combat, "Awake");
                 Field(combat, "aimCamera", camera);
                 a.SetLayerWeight(1, 1); a.Play("Idle_Shoot_Ar", 1, 0.2f); a.Update(0.1f);
@@ -136,8 +142,11 @@ public static class BeachFreeArtValidation
                 foreach (var button in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Button>(true)))
                 {
                     if (button.image == null) continue;
-                    check(button.image.sprite != null && AssetDatabase.GetAssetPath(button.image.sprite).StartsWith("Assets/ThirdParty/KenneyUI/"), "Author PNG assigned " + button.name);
-                    check(button.transition == Selectable.Transition.SpriteSwap && button.spriteState.pressedSprite != null, "Pressed artwork assigned " + button.name); styled++;
+                    string artPath = AssetDatabase.GetAssetPath(button.image.sprite);
+                    bool mobileArt = artPath.StartsWith("Assets/UI/Beach/");
+                    check(button.image.sprite != null && (mobileArt || artPath.StartsWith("Assets/ThirdParty/KenneyUI/")), "Authored button art assigned " + button.name);
+                    check(mobileArt ? button.GetComponent<BeachButtonMotion>() != null
+                        : button.transition == Selectable.Transition.SpriteSwap && button.spriteState.pressedSprite != null, "Current press feedback assigned " + button.name); styled++;
                 }
             }
             check(styled >= 39, "Lobby and combat buttons both restyled");

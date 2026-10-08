@@ -1,0 +1,56 @@
+using System;
+
+public enum BeachRewardPlacement { CampCrystal, Revive, BuildReroll, ResultBonus }
+
+/// <summary>Owns reward rules, quotas and verified grants. SDK and UI cannot decide the payout.</summary>
+public sealed class BeachRewardService
+{
+    public const int CampDailyLimit = 3;
+    private readonly BeachProgress wallet;
+    private readonly Func<BeachProgress, bool> save;
+    private int serial, pending;
+    private BeachRewardPlacement pendingPlacement;
+    private int resultCoins;
+    private bool resultAvailable;
+    public bool ReviveUsed { get; private set; }
+    public bool RerollUsed { get; private set; }
+    public bool ResultUsed { get; private set; }
+    public string Status { get; private set; } = "";
+    public static int UtcDay => int.Parse(DateTime.UtcNow.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture));
+    public BeachRewardService(BeachProgress wallet, Func<BeachProgress, bool> save) { this.wallet = wallet; this.save = save; }
+    public void BeginRun(bool reviveUsed = false, bool rerollUsed = false)
+    { Cancel(); ReviveUsed = reviveUsed; RerollUsed = rerollUsed; ResultUsed = resultAvailable = false; resultCoins = 0; }
+    public void SealResult(int earnedCoins) { Cancel(); resultCoins = Math.Max(0, earnedCoins); resultAvailable = true; }
+    public int ResultBonus => resultCoins / 2;
+    public bool CanOffer(BeachRewardPlacement placement, int day) => pending == 0 && (placement == BeachRewardPlacement.CampCrystal
+        ? wallet.CampRewardsRemaining(day) > 0 : placement == BeachRewardPlacement.Revive ? !ReviveUsed
+        : placement == BeachRewardPlacement.BuildReroll ? !RerollUsed : resultAvailable && !ResultUsed && ResultBonus > 0);
+    public int TryBegin(BeachRewardPlacement placement, int day)
+    {
+        if (!CanOffer(placement, day)) return 0;
+        pendingPlacement = placement; pending = ++serial; Status = ""; return pending;
+    }
+    public bool Complete(int token, bool watched, int day, Func<BeachRewardPlacement, bool> applyRunReward = null)
+    {
+        if (token == 0 || token != pending) return false;
+        var placement = pendingPlacement; pending = 0;
+        if (!watched) { Status = "广告未完成 · 未领取奖励"; return false; }
+        if (!CanOffer(placement, day)) return false;
+        if (placement == BeachRewardPlacement.CampCrystal || placement == BeachRewardPlacement.ResultBonus)
+        {
+            var next = wallet.Copy();
+            if (placement == BeachRewardPlacement.CampCrystal) { if (!next.ClaimCampReward(day)) return false; }
+            else next.AddCoins(ResultBonus);
+            if (save == null || !save(next)) { Status = "奖励保存失败 · 未消耗领取次数"; return false; }
+            wallet.CopyFrom(next);
+            if (placement == BeachRewardPlacement.ResultBonus) ResultUsed = true;
+        }
+        else
+        {
+            if (applyRunReward == null || !applyRunReward(placement)) return false;
+            if (placement == BeachRewardPlacement.Revive) ReviveUsed = true; else RerollUsed = true;
+        }
+        Status = "奖励已领取"; return true;
+    }
+    public void Cancel() { pending = 0; }
+}

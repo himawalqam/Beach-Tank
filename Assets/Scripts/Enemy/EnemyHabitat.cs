@@ -24,14 +24,15 @@ public sealed class EnemyHabitat : MonoBehaviour
     public float SpawnWeight => spawnWeight;
     public int PopulationLimit => populationLimit;
     public Vector2 SpawnDistance => spawnDistance;
-    public Vector2 FlightHeightRange => groundedMovement ? new Vector2(0.05f, 0.08f) : flightHeightRange;
+    public bool GroundedMovement => groundedMovement;
+    public Vector2 FlightHeightRange => groundedMovement ? Vector2.zero : flightHeightRange;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetCache() { cachedZone = null; waterPoints = landPoints = null; }
 
     public static void Prime(WaterRefugeZone zone)
     {
-        if (waterPoints != null && cachedZone == zone) return;
+        if (waterPoints != null && cachedZone == zone && waterPoints.Length + landPoints.Length > 0) return;
         var wet = new List<Vector3>();
         var dry = new List<Vector3>();
         foreach (Vector3 point in NavMesh.CalculateTriangulation().vertices)

@@ -1,0 +1,51 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>Bounded visible hostile projectiles. Swept collisions respect cover and the locked windup aim.</summary>
+public sealed class BeachEnemyBolt : MonoBehaviour
+{
+    private static readonly List<BeachEnemyBolt> pool=new List<BeachEnemyBolt>(32);
+    private Transform owner,target;
+    private WaterRefugeZone water;
+    private bool crossedWater;
+    private Vector3 velocity;
+    private float remaining,damage;
+    private LayerMask mask;
+    private readonly HitscanWeapon weapon=new HitscanWeapon();
+    private TrailRenderer trail;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetPool(){pool.Clear();}
+    public static bool Launch(Transform owner,Transform target,Vector3 start,Vector3 lockedAim,float damage,LayerMask mask,float maxRange=60f,WaterRefugeZone zone=null)
+    {
+        BeachEnemyBolt bolt=null;
+        for(int i=pool.Count-1;i>=0;i--){if(pool[i]==null){pool.RemoveAt(i);continue;}if(!pool[i].gameObject.activeSelf)bolt=pool[i];}
+        if(bolt==null && pool.Count<32)
+        {
+            var go=GameObject.CreatePrimitive(PrimitiveType.Sphere);go.name="Hostile energy bolt";
+            if(Application.isPlaying)Destroy(go.GetComponent<Collider>());else DestroyImmediate(go.GetComponent<Collider>());
+            go.transform.localScale=Vector3.one*.23f;go.GetComponent<Renderer>().sharedMaterial=Resources.Load<Material>("BeachAnime/Warning");
+            go.GetComponent<Renderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            bolt=go.AddComponent<BeachEnemyBolt>();bolt.trail=go.AddComponent<TrailRenderer>();bolt.trail.time=.14f;bolt.trail.startWidth=.16f;bolt.trail.endWidth=0;
+            bolt.trail.sharedMaterial=go.GetComponent<Renderer>().sharedMaterial;bolt.trail.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;pool.Add(bolt);
+        }
+        if(bolt==null)return false;
+        bolt.owner=owner;bolt.target=target;bolt.damage=damage;bolt.mask=mask;bolt.remaining=Mathf.Min(3.2f,Mathf.Max(.1f,maxRange)/18f);
+        var refuge=target!=null?target.GetComponent<PlayerWaterRefuge>():null;bolt.water=zone!=null?zone:refuge!=null?refuge.WaterZone:null;bolt.crossedWater=false;
+        bolt.velocity=(lockedAim-start).normalized*18f;bolt.transform.position=start;bolt.gameObject.SetActive(true);bolt.trail.Clear();return true;
+    }
+    private void Update()=>Tick(Time.deltaTime);
+    public void Tick(float deltaTime)
+    {
+        if(deltaTime<=0 || !gameObject.activeSelf)return;
+        if(owner==null||target==null||!owner.gameObject.activeInHierarchy){gameObject.SetActive(false);return;}
+        float step=Mathf.Min(deltaTime,remaining);Vector3 move=velocity*step;RaycastHit hit;
+        var ray=new Ray(transform.position,move.normalized);
+        bool blocked=weapon.TryGetHit(ray,move.magnitude+.1f,mask,owner,out hit,c=>c.GetComponentInParent<EnemyAI>()!=null);
+        RaycastHit waterHit;
+        if(!crossedWater && water!=null && water.TryRaycastSurface(ray,blocked?Mathf.Min(move.magnitude,hit.distance):move.magnitude,out waterHit))
+        {crossedWater=true;BeachVfx.Play(BeachVfx.Cue.WaterImpact,waterHit.point+waterHit.normal*.04f,waterHit.normal);}
+        if(blocked)
+        {HitscanWeapon.ApplyDamage(hit,damage,target);BeachVfx.Play(BeachVfx.Cue.Impact,hit.point+hit.normal*.04f,hit.normal);gameObject.SetActive(false);return;}
+        transform.position+=move;remaining-=step;if(remaining<=0)gameObject.SetActive(false);
+    }
+}

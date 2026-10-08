@@ -286,46 +286,8 @@ public static class BeachGameSetup
 
     public static string CreateFontAssets()
     {
-        var existing = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
-        if (existing != null)
-        {
-            UnityEngine.TextCore.LowLevel.FontEngine.UnloadAllFontFaces();
-            existing.atlasPopulationMode = AtlasPopulationMode.Dynamic;
-            var settings = new SerializedObject(existing);
-            settings.FindProperty("m_AtlasWidth").intValue = 2048;
-            settings.FindProperty("m_AtlasHeight").intValue = 2048;
-            settings.ApplyModifiedPropertiesWithoutUndo();
-            // Subsetting changes source glyph indices. Rebuild the atlas in place, retaining its GUID.
-            existing.ClearFontAssetData();
-            AddFontCharacters(existing);
-            existing.atlasPopulationMode = AtlasPopulationMode.Static;
-            EditorUtility.SetDirty(existing);
-            foreach (var texture in existing.atlasTextures) EditorUtility.SetDirty(texture);
-            AssetDatabase.SaveAssets();
-            return "Updated BeachSans: " + existing.characterTable.Count + " glyphs.";
-        }
-        var source = AssetDatabase.LoadAssetAtPath<Font>("Assets/UI/Beach/BeachSansSubset.otf");
-        if (source == null) throw new InvalidOperationException("Import BeachSansSubset.otf first.");
-        var asset = TMP_FontAsset.CreateFontAsset(source, 40, 4, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 2048, 2048, AtlasPopulationMode.Dynamic, false);
-        asset.name = "BeachSans";
-        AddFontCharacters(asset);
-        asset.atlasPopulationMode = AtlasPopulationMode.Static;
-        AssetDatabase.CreateAsset(asset, FontPath);
-        asset.material.name = "BeachSans Material";
-        AssetDatabase.AddObjectToAsset(asset.material, asset);
-        foreach (var texture in asset.atlasTextures) { texture.name = "BeachSans Atlas"; AssetDatabase.AddObjectToAsset(texture, asset); }
-        EditorUtility.SetDirty(asset);
-        AssetDatabase.SaveAssets();
-        return "Static BeachSans: " + asset.characterTable.Count + " glyphs / one 2048 atlas.";
-    }
-
-    private static void AddFontCharacters(TMP_FontAsset asset)
-    {
-        string characters = System.IO.File.ReadAllText("Assets/UI/Beach/BeachFontCharacters.txt");
-        for (int c = 32; c <= 126; c++) characters += (char)c;
-        string missing;
-        if (!asset.TryAddCharacters(characters.Replace("\n", "").Replace("\r", ""), out missing, false))
-            throw new InvalidOperationException("Font missing glyphs or atlas full: " + missing);
+        // Every older authoring entry point must retain the repaired complete-source dynamic font chain.
+        return BeachChineseFontRepair.Apply();
     }
 
     public static string PolishHeader()

@@ -190,8 +190,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 6150097612305848891}
   m_AABB:
-    m_Center: {x: -0.7485279, y: -0.32041705, z: 0.015267372}
-    m_Extent: {x: 0.7517066, y: 0.64350116, z: 0.6666688}
+    m_Center: {x: 0.015266776, y: -0.03542137, z: 0.7385607}
+    m_Extent: {x: 0.666669, y: 0.65733504, z: 0.7691282}
   m_DirtyAABB: 0
 --- !u!1 &3460948668875222054
 GameObject:
@@ -574,10 +574,23 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967291
-  fireRate: 2
-  attackWindup: 0.45
+  fireRate: 1.5
+  attackWindup: 0.5
   shotFeedback: {fileID: 8539158314158315764}
-  hitStunDuration: 0.5
+  hitStunDuration: 0.16
+  hitReactionCooldown: 0.9
+  roleIntervalMultipliers: {x: 1, y: 0.82, z: 1.12}
+  openingIntervalMultiplier: 1.6
+  openingWindupMultiplier: 1.35
+  fullPressureChapter: 10
+  burstCount: 1
+  burstFromChapter: 4
+  burstInterval: 0.22
+  bossIntervals: {x: 1.8, y: 1.55, z: 1.35}
+  bossBurstCounts: {x: 3, y: 3, z: 4}
+  bossDamage: {x: 14, y: 16, z: 18}
+  enrageIntervalMultiplier: 0.82
+  enrageDamageMultiplier: 1.2
   flightHeight: 1.6
   heightVariation: 0.35
   hoverBobAmplitude: 0.1
@@ -606,10 +619,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1
+  m_Radius: 0.53333515
+  m_Height: 1.492109
   m_Direction: 1
-  m_Center: {x: 0, y: 0.54, z: 0}
+  m_Center: {x: 0.015267372, y: 0.73856115, z: 0.03541565}
 --- !u!114 &8539158314158315764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -649,6 +662,9 @@ MonoBehaviour:
   populationLimit: 8
   spawnDistance: {x: 15, y: 25}
   flightHeightRange: {x: 0.9, y: 2.5}
+  groundedMovement: 0
+  unlockChapter: 1
+  shoreClearance: 1.25
 --- !u!1 &8538222308022063105
 GameObject:
   m_ObjectHideFlags: 0

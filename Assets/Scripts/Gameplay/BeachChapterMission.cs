@@ -3,19 +3,55 @@ using UnityEngine;
 using UnityEngine.AI;
 
 /// <summary>Runtime mission props and hazards for one phase of the selected campaign chapter.</summary>
-public sealed class BeachChapterMission : MonoBehaviour
+public sealed partial class BeachChapterMission : MonoBehaviour
 {
     [SerializeField] private GameObject ammoBoxPrefab, medicalBoxPrefab;
     [SerializeField] private BeachEscortRoutes escortRoutes;
+    [SerializeField] private BeachTownLayout townLayout;
     [SerializeField] private Material escortMarkerMaterial;
+    [SerializeField] private Material objectiveMarkerMaterial;
+    [SerializeField] private TMPro.TMP_FontAsset objectiveFont;
+    [Header("空中连击：每次释放锁定一次区域")]
+    [SerializeField, Range(6, 12)] private int barrageStrikes = 8;
+    [SerializeField, Range(.1f, .3f)] private float barrageInterval = .22f;
+    [SerializeField, Min(.65f)] private float barrageWarning = 1.1f;
+    [SerializeField, Min(1f)] private float barrageSpread = 6f;
+    [SerializeField, Min(.5f)] private float barrageHitRadius = 1.6f;
+    [SerializeField, Min(0f)] private float barrageDamage = 10f;
+    private readonly BeachBarrageSchedule barrage = new BeachBarrageSchedule();
+    private readonly GameObject[] barrageMarkers = new GameObject[BeachBarrageSchedule.Capacity];
+    private BeachObjectiveBeacon beacon;
     private BeachChapterDefinition chapter;
     private BeachMissionType missionType;
+    private BeachStageDefinition stage;
+    private Vector3 stageOrigin, depotPosition, heatPosition;
+    private GameObject depot, heatMarker;
+    private Health defenseHealth;
+    private bool cargoCarried, contested;
+    private float defenderScan, heatClock, heatWarning;
+    private int stageWave;
+    private readonly List<EnemyAI> defenders = new List<EnemyAI>();
+    private Light sun;
+    private Color originalSun, originalAmbient, originalFog;
+    private float originalIntensity, originalFogDensity;
+    private bool originalFogEnabled, atmosphereApplied;
     private EnemyDirector enemies;
     private Transform player;
     private Health playerHealth;
     private PlayerCombat combat;
     private PlayerWaterRefuge refuge;
-    private GameObject missionRoot, hazardMarker;
+    private GameObject missionRoot;
+    private static BeachChapterMission current;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void ResetCurrent()=>current=null;
+    public static void BlastObjectives(Vector3 point,float radius,float damage)
+    {
+        if(current==null || current.missionType!=BeachMissionType.Demolish)return;
+        for(int i=current.objectiveObjects.Count-1;i>=0;i--)
+        {
+            var target=current.objectiveObjects[i];if(target==null || !target.activeSelf || (target.transform.position-point).sqrMagnitude>radius*radius)continue;
+            var hp=target.GetComponent<Health>();if(hp!=null)hp.TakeDamage(damage);
+        }
+    }
     public BeachEscortMission Escort { get; private set; }
     public string FailureReason { get; private set; }
     private readonly List<GameObject> objectiveObjects = new List<GameObject>();
@@ -38,63 +74,109 @@ public sealed class BeachChapterMission : MonoBehaviour
     }
     public bool TryInteract()
     {
+        if (operation != null && active && TryOperationInteract()) return true;
         if (active && Escort != null && Escort.TryRepair()) return true;
         var prop = NearbyProp;
         return active && prop != null && prop.TryUse();
     }
     private int objectiveGoal, objectiveCount;
-    private float objectiveClock, zoneClock, hazardClock, hazardWarning;
+    private float objectiveClock, zoneClock, hazardClock;
     private bool active;
-    private Material hazardMaterial;
 
     public bool ObjectiveComplete { get; private set; }
     public string ObjectiveStatus { get; private set; } = "";
     public Vector3 ObjectivePosition { get; private set; }
-    public bool HazardTelegraphing => hazardWarning > 0f;
-    public bool HasObjectiveMarker => missionType == BeachMissionType.Recover || missionType == BeachMissionType.Demolish
-        || missionType == BeachMissionType.Secure || missionType == BeachMissionType.Escort;
+    public bool HasEnemySpawnFocus => active;
+    public bool EnemySpawningAllowed => active && string.IsNullOrEmpty(FailureReason) && playerHealth != null && !playerHealth.IsDead;
+    public bool AwaitingObjective => EnemySpawningAllowed && !ObjectiveComplete;
+    public Vector3 EnemySpawnFocus => missionType == BeachMissionType.Eliminate ? stageOrigin : ObjectivePosition;
+    public bool HazardTelegraphing => barrage.Active || operationStrike.Phase == BeachStrikePhase.Tracking || operationStrike.Phase == BeachStrikePhase.Locked;
+    public bool IsExplosiveCargo => active && cargoCarried && chapter != null && chapter.Id==4;
+    public bool IsObjectiveMission => missionType != BeachMissionType.Eliminate;
+    public bool RequiresRegionVisit => townLayout != null && missionType == BeachMissionType.Eliminate;
+    public int ProgressStamp => operation != null ? operation.CampaignMask * 128 + operation.NodeMask * 32 + operation.Interceptions * 4 + (operation.Carrying ? 2 : 0) + (operation.Dodged ? 1 : 0) + (operation.BossDown ? 8192 : 0) + (operation.CommanderDown ? 16384 : 0) : objectiveCount + (Escort != null ? Escort.CompletedStops * 8 : 0) + (cargoCarried ? 64 : 0);
+    public bool HasObjectiveMarker => !ObjectiveComplete && (RequiresRegionVisit || townLayout != null && missionType == BeachMissionType.Survive || missionType == BeachMissionType.Recover || missionType == BeachMissionType.Demolish
+        || missionType == BeachMissionType.Secure || missionType == BeachMissionType.Escort || missionType == BeachMissionType.Deliver
+        || missionType == BeachMissionType.Defend || missionType == BeachMissionType.Sprint);
 
     public void Configure(EnemyDirector director, Transform playerTransform, Health health, PlayerWaterRefuge water, PlayerCombat weapon = null)
     {
         enemies = director; player = playerTransform; playerHealth = health; refuge = water; combat = weapon;
+        if (enemies != null) enemies.BindMission(this);
     }
 
     public void Begin(int chapterId, int wave)
     {
         Cleanup();
+        operation = null;
+        current=this;
         chapter = BeachChapterCatalog.Get(chapterId);
-        missionType = wave == BeachRunModel.WaveCount && chapter.BossTier > 0 ? BeachMissionType.Eliminate : chapter.Mission;
-        objectiveGoal = Mathf.Max(1, chapter.ObjectiveCount + wave - 1);
-        if (missionType == BeachMissionType.Survive) objectiveGoal = Mathf.CeilToInt(chapter.ObjectiveSeconds + (wave - 1) * 12f);
+        stage = BeachStageCatalog.Get(chapterId, wave); stageWave = wave;
+        missionType = stage.Mission; stageOrigin = townLayout != null ? townLayout.Route(chapterId, wave).center : player.position;
+        objectiveGoal = Mathf.Max(1, stage.Count);
+        if (missionType == BeachMissionType.Survive || missionType == BeachMissionType.Defend) objectiveGoal = Mathf.CeilToInt(stage.Seconds);
         if (missionType == BeachMissionType.Eliminate) objectiveGoal = 0;
         objectiveCount = 0;
         FailureReason = null;
-        objectiveClock = zoneClock = hazardClock = hazardWarning = 0f;
-        ObjectiveComplete = missionType == BeachMissionType.Eliminate;
+        objectiveClock = zoneClock = hazardClock = 0f;
+        defenderScan = heatClock = heatWarning = 0f;
+        cargoCarried = contested = false;
+        ObjectiveComplete = missionType == BeachMissionType.Eliminate && (townLayout == null || townLayout.Reached(player.position, wave));
         ObjectiveStatus = "";
         ObjectivePosition = player != null ? player.position : Vector3.zero;
         missionRoot = new GameObject("Chapter " + chapter.Id + " · " + chapter.Title);
         active = true;
+        ApplyAtmosphere();
+        if (stage.Operation != BeachOperationKind.None) { BeginOperation(); RefreshOperation(); return; }
         SpawnSetpiece(chapter.Setpiece);
         SpawnInteractiveProps(wave);
-        if (missionType == BeachMissionType.Recover) SpawnCollectibles(chapter.ObjectiveProp);
+        if (missionType == BeachMissionType.Recover || missionType == BeachMissionType.Deliver) SpawnCollectibles(chapter.ObjectiveProp);
         else if (missionType == BeachMissionType.Demolish) SpawnTargets(chapter.ObjectiveProp);
-        else if (missionType == BeachMissionType.Secure) SpawnControlPoints(chapter.ObjectiveProp);
+        else if (missionType == BeachMissionType.Secure) SpawnControlPoints("relay-terminal");
         else if (missionType == BeachMissionType.Escort) BeginEscort(chapter.ObjectiveProp, wave);
+        else if (missionType == BeachMissionType.Sprint) SpawnControlPoints("route-beacon");
+        else if (missionType == BeachMissionType.Defend) SpawnDefense();
+        if (missionType == BeachMissionType.Deliver) SpawnDepot();
+        SpawnCoverPocket();
+        if (HasObjectiveMarker && objectiveMarkerMaterial != null)
+        {
+            var marker = new GameObject("Current mission target · blue"); marker.transform.SetParent(missionRoot.transform, false);
+            beacon = marker.AddComponent<BeachObjectiveBeacon>(); beacon.Initialize(objectiveMarkerMaterial, objectiveFont, missionType == BeachMissionType.Secure ? stage.Radius : 2f);
+        }
         RefreshStatus();
     }
 
     public void Tick(float deltaTime)
     {
         if (!active || deltaTime <= 0f || player == null || playerHealth == null || playerHealth.IsDead) return;
-        objectiveClock += deltaTime;
+        if (operation != null) { TickOperation(deltaTime); return; }
+        if (RequiresRegionVisit && !ObjectiveComplete && townLayout.Reached(player.position, stageWave)) ObjectiveComplete = true;
+        // Timed area missions advance in their combat area, rather than at the entrance.
+        if (townLayout == null || missionType != BeachMissionType.Survive && missionType != BeachMissionType.Defend
+            || townLayout.Reached(player.position, stageWave)) objectiveClock += deltaTime;
+        if(missionType==BeachMissionType.Recover || missionType==BeachMissionType.Deliver)
+        {
+            // CharacterController overlap callbacks vary when warping/restoring. Proximity owns pickup truth.
+            foreach(var item in objectiveObjects)
+            {
+                if(item==null || !item.activeSelf)continue;
+                Vector3 delta=player.position-item.transform.position;
+                if(delta.x*delta.x+delta.z*delta.z < 3.24f && Mathf.Abs(delta.y)<2.5f) RegisterPickup(item.GetComponent<BeachMissionPickup>());
+            }
+        }
+        if (stage.Deadline > 0f && objectiveClock >= stage.Deadline && !ObjectiveComplete)
+        { FailureReason = "行动超时 · 使用冲刺赶往蓝色目标，优先完成任务"; return; }
         if (missionType == BeachMissionType.Survive && objectiveClock >= objectiveGoal)
             ObjectiveComplete = true;
         else if (missionType == BeachMissionType.Secure)
             TickControlPoint(deltaTime);
         else if (missionType == BeachMissionType.Escort)
             TickEscort(deltaTime);
-        if (chapter.HazardInterval > 0f) TickHazard(deltaTime);
+        else if (missionType == BeachMissionType.Deliver) TickDelivery();
+        else if (missionType == BeachMissionType.Sprint) TickRoute();
+        else if (missionType == BeachMissionType.Defend) TickDefense(deltaTime);
+        if (stage.Has(BeachStageRule.Barrage)) TickHazard(deltaTime);
+        if (stage.Has(BeachStageRule.HotGround)) TickHeat(deltaTime);
         RefreshStatus();
     }
 
@@ -106,23 +188,30 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     private void SpawnSetpiece(string model)
     {
-        Vector3 position = ProjectAroundPlayer(13f, 25f);
+        if (townLayout != null) return; // The authored town already owns its major landmarks.
+        Vector3 desired=stageOrigin+player.forward*18f+player.right*(chapter.Id%2==0?6f:-6f);
+        Vector3 position=ProjectGround(desired);
         GameObject visual = SpawnModel(model, position, Quaternion.Euler(0f, chapter.Id * 37f % 360f, 0f));
-        if (visual != null) visual.transform.localScale *= 1.8f;
+        if (visual != null)
+        {
+            var rs=visual.GetComponentsInChildren<Renderer>();if(rs.Length==0)return;Bounds b=rs[0].bounds;foreach(var r in rs)b.Encapsulate(r.bounds);
+            visual.transform.localScale*=9f/Mathf.Max(.1f,Mathf.Max(b.size.x,b.size.z));b=rs[0].bounds;foreach(var r in rs)b.Encapsulate(r.bounds);
+            visual.transform.position+=Vector3.up*(position.y-b.min.y);
+        }
     }
 
     private void SpawnCollectibles(string model)
     {
         for (int i = 0; i < objectiveGoal; i++)
         {
-            Vector3 position = ProjectAroundPlayer(6f + i * 1.7f, 20f + i * 2f);
-            GameObject item = SpawnModel(model, position, Quaternion.Euler(0f, i * 83f, 0f));
-            if (item == null) item = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            Vector3 position = ProjectObjective(i);
+            GameObject item = SpawnModel("mission-cargo", position, Quaternion.Euler(0f, i * 83f, 0f));
+            if (item == null) { item = GameObject.CreatePrimitive(PrimitiveType.Cube); item.transform.position = position; }
             item.name = "Recovered cargo " + (i + 1);
             item.transform.SetParent(missionRoot.transform, true);
             item.transform.localScale *= 0.8f;
             Collider collider = item.GetComponent<Collider>();
-            if (collider != null) Destroy(collider);
+            if (collider != null) RemoveObject(collider);
             var trigger = item.AddComponent<SphereCollider>();
             trigger.isTrigger = true; trigger.radius = 1.8f;
             item.AddComponent<BeachMissionPickup>().Initialize(this);
@@ -142,13 +231,17 @@ public sealed class BeachChapterMission : MonoBehaviour
             for (int attempt = 0; attempt < 12; attempt++)
             {
                 float angle = (i * 137.5f + attempt * 29f + chapter.Id * 17f + wave * 31f) * Mathf.Deg2Rad;
-                Vector3 desired = player.position + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * (5f + i * 2.8f + attempt * 0.3f);
+                float radius = 5f + i * 2.8f + attempt * .3f;
+                if(stage.Has(BeachStageRule.ChainReaction) && i<3)
+                { angle=(chapter.Id*17f+wave*31f+i*32f+attempt*29f)*Mathf.Deg2Rad;radius=8f+i*.5f+attempt*.3f; }
+                Vector3 desired = (townLayout != null ? stageOrigin : player.position) + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
                 if (refuge != null && refuge.Arena != null) desired = refuge.Arena.Clamp(desired, 3f);
                 NavMeshHit hit;
                 if (!NavMesh.SamplePosition(desired, out hit, 5f, NavMesh.AllAreas)
                     || (refuge != null && refuge.WaterZone != null && !refuge.WaterZone.IsDryGround(hit.position, 2f))
                     || !NavMesh.CalculatePath(origin.position, hit.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
                 bool crowded = false;
+                foreach (var target in objectiveObjects) if (target != null && (target.transform.position - hit.position).sqrMagnitude < 16f) { crowded = true; break; }
                 foreach (var prop in props) if ((prop.transform.position - hit.position).sqrMagnitude < 4f * 4f) { crowded = true; break; }
                 if (crowded) continue;
                 position = hit.position; placed = true; break;
@@ -156,6 +249,7 @@ public sealed class BeachChapterMission : MonoBehaviour
             if (!placed) continue;
             int kinds = chapter.Id >= 7 ? 4 : chapter.Id >= 3 ? 3 : 2;
             var kind = (BeachInteractiveProp.Kind)(i % kinds);
+            if(stage.Has(BeachStageRule.ChainReaction) && i < 3) kind=BeachInteractiveProp.Kind.PowderBarrel;
             string model = kind == BeachInteractiveProp.Kind.PowderBarrel ? "barrel" : "cannon-mobile";
             GameObject supplyPrefab = kind == BeachInteractiveProp.Kind.AmmoCrate ? ammoBoxPrefab : kind == BeachInteractiveProp.Kind.MedicineChest ? medicalBoxPrefab : null;
             var item = kind == BeachInteractiveProp.Kind.AmmoCrate || kind == BeachInteractiveProp.Kind.MedicineChest
@@ -168,7 +262,7 @@ public sealed class BeachChapterMission : MonoBehaviour
                 if (direction.sqrMagnitude > 0.01f) item.transform.rotation = Quaternion.LookRotation(direction);
             }
             var renderers = item.GetComponentsInChildren<Renderer>();
-            if (renderers.Length == 0) { Destroy(item); continue; }
+            if (renderers.Length == 0) { RemoveObject(item); continue; }
             Bounds bounds = renderers[0].bounds;
             foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
             // Supply prefabs already have deliberately authored dimensions and root colliders.
@@ -184,14 +278,13 @@ public sealed class BeachChapterMission : MonoBehaviour
             if (collider == null)
             {
                 collider = item.AddComponent<BoxCollider>();
-                collider.center = item.transform.InverseTransformPoint(bounds.center + Vector3.up * (position.y - bounds.min.y));
-                Vector3 scale = item.transform.lossyScale;
-                collider.size = new Vector3(bounds.size.x / scale.x, bounds.size.y / scale.y, bounds.size.z / scale.z);
+                BeachCollisionGeometry.FitBox(item, collider);
             }
             var obstacle = item.AddComponent<NavMeshObstacle>(); obstacle.shape = NavMeshObstacleShape.Box;
             obstacle.center = collider.center; obstacle.size = collider.size; obstacle.carving = true;
             var interaction = item.AddComponent<BeachInteractiveProp>();
             interaction.Initialize(kind, player, combat, playerHealth, enemies);
+            interaction.ChainEnabled = stage.Has(BeachStageRule.ChainReaction);
             props.Add(interaction);
         }
     }
@@ -200,20 +293,34 @@ public sealed class BeachChapterMission : MonoBehaviour
     {
         for (int i = 0; i < objectiveGoal; i++)
         {
-            Vector3 position = ProjectAroundPlayer(9f + i * 1.2f, 18f + i * 2.5f);
-            GameObject target = SpawnModel(model, position, Quaternion.Euler(0f, i * 97f, 0f));
-            if (target == null) target = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            Vector3 position = ProjectObjective(i);
+            GameObject target = SpawnModel("enemy-generator", position, Quaternion.Euler(0f, i * 97f, 0f));
+            if (target == null) { target = GameObject.CreatePrimitive(PrimitiveType.Cylinder); target.transform.position = position; }
             target.name = "Enemy installation " + (i + 1);
             target.transform.SetParent(missionRoot.transform, true);
             if (target.GetComponent<Collider>() == null)
             {
-                var collider = target.AddComponent<SphereCollider>();
-                collider.radius = 1.7f;
+                var collider = target.AddComponent<BoxCollider>();
+                BeachCollisionGeometry.FitBox(target, collider);
+                var obstacle = target.AddComponent<NavMeshObstacle>();
+                obstacle.shape = NavMeshObstacleShape.Box; obstacle.center = collider.center;
+                obstacle.size = collider.size; obstacle.carving = true;
             }
             var health = target.AddComponent<Health>();
-            health.SetEncounterMaxHealth(65f + chapter.Id * 2f + i * 12f);
-            health.OnDeath += () => RegisterObjective(target);
+            health.SetEncounterMaxHealth(45f + chapter.Id * 1.5f + i * 6f);
+            health.OnTakeDamageEvent += amount => BeachVfx.Play(BeachVfx.Cue.Impact, target.transform.position + Vector3.up);
+            health.OnDeath += () => { BeachVfx.Play(BeachVfx.Cue.Blast,target.transform.position + Vector3.up * .4f); RegisterObjective(target); };
             objectiveObjects.Add(target);
+            if(chapter.Id==4 && stageWave==1)
+            {
+                Vector3 barrelPoint=ProjectGround(target.transform.position+player.right*2.5f);
+                var barrel=SpawnModel("barrel",barrelPoint,Quaternion.identity);
+                if(barrel!=null)
+                {
+                    var box=barrel.GetComponent<BoxCollider>();if(box==null)box=barrel.AddComponent<BoxCollider>();BeachCollisionGeometry.FitBox(barrel,box);
+                    var interaction=barrel.AddComponent<BeachInteractiveProp>();interaction.Initialize(BeachInteractiveProp.Kind.PowderBarrel,player,combat,playerHealth,enemies);interaction.ChainEnabled=true;props.Add(interaction);
+                }
+            }
         }
     }
 
@@ -221,9 +328,9 @@ public sealed class BeachChapterMission : MonoBehaviour
     {
         for (int i = 0; i < objectiveGoal; i++)
         {
-            Vector3 position = ProjectAroundPlayer(8f + (i % 2) * 6f, 16f + i * 2.5f);
+            Vector3 position = ProjectObjective(i);
             GameObject point = SpawnModel(model, position, Quaternion.Euler(0f, i * 61f, 0f));
-            if (point == null) point = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            if (point == null) { point = GameObject.CreatePrimitive(PrimitiveType.Cylinder); point.transform.position = position; }
             point.name = "Shore control point " + (i + 1);
             point.transform.SetParent(missionRoot.transform, true);
             point.transform.localScale *= 0.65f;
@@ -255,7 +362,7 @@ public sealed class BeachChapterMission : MonoBehaviour
         bounds = renderers[0].bounds;
         foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
         visual.transform.position += Vector3.up * (ship.transform.position.y - bounds.min.y - 0.25f);
-        foreach (var oldCollider in visual.GetComponentsInChildren<Collider>()) Destroy(oldCollider);
+        foreach (var oldCollider in visual.GetComponentsInChildren<Collider>()) RemoveObject(oldCollider);
         var collider = ship.AddComponent<BoxCollider>(); collider.center = new Vector3(0f, 0.65f, 0f); collider.size = new Vector3(2f, 1.6f, 5f);
         ship.AddComponent<Health>();
         Escort = ship.AddComponent<BeachEscortMission>(); Escort.Initialize(path, chapter.Id, player, refuge, visual.transform, escortMarkerMaterial);
@@ -268,11 +375,17 @@ public sealed class BeachChapterMission : MonoBehaviour
         GameObject point = objectiveObjects[objectiveCount];
         ObjectivePosition = point.transform.position;
         float distance = Vector3.Distance(player.position, ObjectivePosition);
-        zoneClock = distance <= 8f ? zoneClock + deltaTime : Mathf.Max(0f, zoneClock - deltaTime * 0.65f);
-        if (zoneClock < chapter.ObjectiveSeconds) return;
+        contested = false;
+        if (stage.Has(BeachStageRule.Contested)) foreach (var enemy in EnemyAI.ActiveEnemies)
+            if (enemy != null && enemy.State != EnemyAI.AIState.Dead && (enemy.transform.position-ObjectivePosition).sqrMagnitude < stage.Radius * stage.Radius)
+            { contested = true; break; }
+        zoneClock = distance <= stage.Radius && !contested ? zoneClock + deltaTime : Mathf.Max(0f, zoneClock - deltaTime * 0.35f);
+        if (zoneClock < stage.Seconds) return;
         zoneClock = 0f;
         point.SetActive(false);
+        BeachVfx.Play(BeachVfx.Cue.Collect,point.transform.position+Vector3.up);
         objectiveCount++;
+        var adventure=GetComponent<BeachAdventure>();if(adventure!=null && Application.isPlaying)adventure.AwardObjectiveExperience(15);
         if (objectiveCount < objectiveGoal) objectiveObjects[objectiveCount].SetActive(true);
         else ObjectiveComplete = true;
     }
@@ -288,42 +401,32 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     private void TickHazard(float deltaTime)
     {
-        if (hazardWarning > 0f)
+        if (!barrage.Active)
         {
-            hazardWarning -= deltaTime;
-            if (hazardMarker != null) hazardMarker.SetActive(true);
-            if (hazardWarning <= 0f)
-            {
-                Vector3 delta = player.position - hazardMarker.transform.position;
-                delta.y = 0f;
-                if (delta.sqrMagnitude < 4f * 4f) playerHealth.TakeDamage(18f);
-                if (hazardMarker != null) hazardMarker.SetActive(false);
-                hazardClock = 0f;
-            }
-            return;
+            hazardClock += deltaTime;
+            if (hazardClock < (chapter.HazardInterval > 0 ? chapter.HazardInterval : 9f)) return;
+            hazardClock = 0f;
+            int strikes = chapter.Id <= 5 ? 6 : chapter.Id < 15 ? barrageStrikes : Mathf.Min(12, barrageStrikes + 2);
+            // Capture exactly once. All later strikes belong to this fixed footprint.
+            barrage.Begin(ProjectGround(player.position), strikes, barrageInterval, barrageWarning, barrageSpread, chapter.Id * .7f);
         }
-        hazardClock += deltaTime;
-        if (hazardClock < chapter.HazardInterval) return;
-        if (hazardMarker == null)
+        barrage.Advance(deltaTime);
+        int index; Vector3 point;
+        while (barrage.TryIssue(out index, out point))
         {
-            hazardMarker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            hazardMarker.name = "Storm impact warning · leave the ring";
-            var collider = hazardMarker.GetComponent<Collider>();
-            if (collider != null) Destroy(collider);
-            var renderer = hazardMarker.GetComponent<Renderer>();
-            if (hazardMaterial == null)
-            {
-                Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
-                if (shader == null) shader = Shader.Find("Unlit/Color");
-                if (shader != null) hazardMaterial = new Material(shader) { color = new Color(1f, 0.14f, 0.04f, 0.72f) };
-            }
-            if (hazardMaterial != null) renderer.sharedMaterial = hazardMaterial;
-            hazardMarker.transform.localScale = new Vector3(8f, 0.035f, 8f);
-            hazardMarker.transform.SetParent(missionRoot.transform, true);
+            if (barrageMarkers[index] == null) barrageMarkers[index] = SpawnModel("danger-ring", point, Quaternion.identity);
+            var marker = barrageMarkers[index]; if (marker == null) continue;
+            marker.name = "Locked storm strike " + index;
+            marker.transform.position = point + Vector3.up * .08f;
+            marker.transform.localScale = Vector3.one * (barrageHitRadius * 2f / 7f);
+            marker.SetActive(true);
         }
-        hazardMarker.transform.position = ProjectAroundPlayer(3f, 10f, chapter.Id * 79f + objectiveClock * 13f);
-        hazardMarker.SetActive(true);
-        hazardWarning = 1.8f;
+        while (barrage.TryRelease(out index, out point))
+        {
+            if (barrageMarkers[index] != null) barrageMarkers[index].SetActive(false);
+            if (BeachBossController.PulseHits(player.position, point, barrageHitRadius)) playerHealth.TakeDamage(barrageDamage);
+            BeachVfx.Play(BeachVfx.Cue.ArtilleryBurst, point);
+        }
     }
 
     private Vector3 ProjectAroundPlayer(float minRadius, float maxRadius, float angleOffset = 0f)
@@ -335,11 +438,62 @@ public sealed class BeachChapterMission : MonoBehaviour
         if (NavMesh.SamplePosition(desired, out NavMeshHit hit, 12f, NavMesh.AllAreas)) return hit.position;
         return player.position + (desired - player.position).normalized * Mathf.Min(8f, maxRadius);
     }
+    private Vector3 ProjectObjective(int index)
+    {
+        NavMeshHit origin;
+        if (!NavMesh.SamplePosition(player.position, out origin, 8f, NavMesh.AllAreas)) return player.position;
+        var path = new NavMeshPath();
+        for (int attempt = 0; attempt < 20; attempt++)
+        {
+            float angle = (chapter.Id * 47 + index * 137.5f + attempt * 31) * Mathf.Deg2Rad;
+            Vector3 desired = townLayout != null ? townLayout.ObjectivePoint(stageWave, index + attempt)
+                : stageOrigin + new Vector3(Mathf.Cos(angle + stageWave*.7f), 0, Mathf.Sin(angle + stageWave*.7f)) * (10 + index * 2 + attempt % 4);
+            if (refuge != null && refuge.Arena != null) desired = refuge.Arena.Clamp(desired, 3f);
+            NavMeshHit hit;
+            if (!NavMesh.SamplePosition(desired, out hit, 5f, NavMesh.AllAreas)
+                || refuge != null && refuge.WaterZone != null && !refuge.WaterZone.IsDryGround(hit.position, 1f)
+                || !NavMesh.CalculatePath(origin.position, hit.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+            bool overlaps = false;
+            foreach (var other in objectiveObjects) if (other != null && (other.transform.position - hit.position).sqrMagnitude < 36) { overlaps = true; break; }
+            if (townLayout != null) foreach (var prop in props) if (prop != null && (prop.transform.position - hit.position).sqrMagnitude < 9) { overlaps = true; break; }
+            if (!overlaps) return hit.position;
+        }
+        return origin.position;
+    }
+    public void CaptureProgress(BeachChapterCheckpoint checkpoint)
+    {
+        if (operation != null) { CaptureOperation(checkpoint); return; }
+        checkpoint.objectiveDone = objectiveCount; checkpoint.objectiveSeconds = objectiveClock; checkpoint.holdSeconds = zoneClock;
+        checkpoint.cargoCarried = cargoCarried; checkpoint.defenseHealth = defenseHealth != null ? defenseHealth.CurrentHealth : 0f;
+        checkpoint.escortStop = Escort != null ? Escort.CompletedStops : 0;
+        for (int i = 0; i < objectiveObjects.Count; i++)
+            if (objectiveObjects[i] != null && !objectiveObjects[i].activeSelf && (missionType != BeachMissionType.Secure || i < objectiveCount)) checkpoint.objectiveMask |= 1 << i;
+    }
+    public void RestoreProgress(BeachChapterCheckpoint checkpoint)
+    {
+        if (operation != null) { RestoreOperation(checkpoint); return; }
+        if (!IsObjectiveMission || checkpoint == null) return;
+        objectiveCount = Mathf.Clamp(checkpoint.objectiveDone, 0, objectiveGoal);
+        objectiveClock = checkpoint.objectiveSeconds; zoneClock = Mathf.Min(checkpoint.holdSeconds,stage.Seconds);
+        cargoCarried = checkpoint.cargoCarried;
+        if (defenseHealth != null && checkpoint.defenseHealth > 0f) defenseHealth.TakeDamage(Mathf.Max(0f,defenseHealth.MaxHealth-checkpoint.defenseHealth));
+        for (int i = 0; i < objectiveObjects.Count; i++)
+        {
+            bool completed = checkpoint.objectiveMask != 0 ? (checkpoint.objectiveMask & 1 << i) != 0 : i < objectiveCount;
+            objectiveObjects[i].SetActive(missionType == BeachMissionType.Secure || missionType == BeachMissionType.Sprint ? i == objectiveCount : !completed);
+        }
+        if (Escort != null) Escort.RestoreStops(checkpoint.escortStop);
+        ObjectiveComplete = missionType == BeachMissionType.Survive || missionType == BeachMissionType.Defend ? objectiveClock >= objectiveGoal
+            : missionType == BeachMissionType.Escort ? Escort != null && Escort.Complete : objectiveCount >= objectiveGoal;
+        if (RequiresRegionVisit) ObjectiveComplete = townLayout.Reached(player.position, stageWave);
+        RefreshStatus();
+    }
 
     private GameObject SpawnModel(string name, Vector3 position, Quaternion rotation)
     {
         if (string.IsNullOrEmpty(name)) return null;
-        GameObject prefab = Resources.Load<GameObject>("BeachCampaign/Models/" + name);
+        GameObject prefab = Resources.Load<GameObject>("BeachOverhaul/" + name);
+        if (prefab == null) prefab = Resources.Load<GameObject>("BeachCampaign/Models/" + name);
         if (prefab == null) return null;
         GameObject instance = Instantiate(prefab, position, rotation, missionRoot.transform);
         instance.name = name;
@@ -356,41 +510,202 @@ public sealed class BeachChapterMission : MonoBehaviour
 
     internal void RegisterPickup(BeachMissionPickup pickup)
     {
-        if (!active || ObjectiveComplete) return;
+        if (!active || ObjectiveComplete || pickup==null || !pickup.gameObject.activeSelf) return;
+        if (missionType == BeachMissionType.Deliver)
+        {
+            if (cargoCarried) return;
+            cargoCarried = true; pickup.gameObject.SetActive(false);
+            var adventure=GetComponent<BeachAdventure>();if(adventure!=null && Application.isPlaying)adventure.AwardObjectiveExperience(15);
+            BeachVfx.Play(BeachVfx.Cue.Collect,pickup.transform.position+Vector3.up); RefreshStatus(); return;
+        }
+        BeachVfx.Play(BeachVfx.Cue.Collect,pickup.transform.position+Vector3.up);
         RegisterObjective(pickup.gameObject);
     }
 
     private void RefreshStatus()
     {
-        if (ObjectiveComplete) { ObjectiveStatus = "目标完成 · 清理剩余敌人"; return; }
-        if (missionType == BeachMissionType.Eliminate) { ObjectiveStatus = "清除本阶段全部敌人"; return; }
+        if (missionType == BeachMissionType.Eliminate)
+        {
+            ObjectiveStatus = townLayout != null ? townLayout.Stage(stageWave).title + (ObjectiveComplete ? " · 清除本区全部敌人" : " · 前往蓝色路标并清敌") : "清除本阶段全部敌人";
+            if (RequiresRegionVisit && !ObjectiveComplete)
+            { ObjectivePosition = stageOrigin; if (beacon != null) beacon.Show(stageOrigin, "前往" + townLayout.Stage(stageWave).title + "\n清理这片区域"); }
+            else if (beacon != null) beacon.gameObject.SetActive(false);
+            return;
+        }
+        if (ObjectiveComplete) { ObjectiveStatus = "目标完成 · 选择强化后进入下一阶段"; if (beacon != null) beacon.gameObject.SetActive(false); return; }
         if (missionType == BeachMissionType.Recover || missionType == BeachMissionType.Demolish)
         {
             for (int i = 0; i < objectiveObjects.Count; i++)
                 if (objectiveObjects[i] != null && objectiveObjects[i].activeInHierarchy) { ObjectivePosition = objectiveObjects[i].transform.position; break; }
-            ObjectiveStatus = (missionType == BeachMissionType.Recover ? "回收物资 " : "摧毁目标 ") + objectiveCount + " / " + objectiveGoal;
+            ObjectiveStatus = (missionType == BeachMissionType.Recover ? "走近蓝箱回收补给 " : "射击摧毁敌方设施 ") + objectiveCount + " / " + objectiveGoal;
         }
         else if (missionType == BeachMissionType.Secure)
-            ObjectiveStatus = "稳住信标 " + (objectiveCount + 1) + " / " + objectiveGoal + " · " + Mathf.CeilToInt(Mathf.Max(0f, chapter.ObjectiveSeconds - zoneClock)) + " 秒";
+        {
+            if (objectiveCount < objectiveObjects.Count) ObjectivePosition = objectiveObjects[objectiveCount].transform.position;
+            ObjectiveStatus = "占领信标 " + objectiveCount + "/" + objectiveGoal + " · " + (contested ? "先清除圈内敌人" : "蓝圈内守住 " + Mathf.CeilToInt(Mathf.Max(0f, stage.Seconds - zoneClock)) + " 秒");
+        }
         else if (missionType == BeachMissionType.Escort)
-            ObjectiveStatus = Escort != null ? Escort.Status : "护送资源未就绪";
+            ObjectiveStatus = Escort != null ? "跟随蓝色岸线 · " + Escort.Status : "护送资源未就绪";
         else if (missionType == BeachMissionType.Survive)
-            ObjectiveStatus = "坚守 " + Mathf.Min(objectiveGoal, Mathf.FloorToInt(objectiveClock)) + " / " + objectiveGoal + " 秒";
-        if (HazardTelegraphing) ObjectiveStatus += " · 离开红色落点";
+        {
+            if (townLayout != null) ObjectivePosition = stageOrigin;
+            ObjectiveStatus = "在区域内生存 " + Mathf.Min(objectiveGoal, Mathf.FloorToInt(objectiveClock)) + " / " + objectiveGoal + " 秒";
+            if (townLayout != null && !townLayout.Reached(player.position, stageWave)) ObjectiveStatus = "前往" + townLayout.Stage(stageWave).title + " · " + ObjectiveStatus;
+        }
+        else if (missionType == BeachMissionType.Deliver)
+        {
+            ObjectivePosition = depotPosition;
+            if (!cargoCarried) foreach(var item in objectiveObjects) if(item != null && item.activeSelf) { ObjectivePosition = item.transform.position; break; }
+            ObjectiveStatus = (cargoCarried ? "送回蓝色仓库 " : "走近蓝箱搬运物资 ") + objectiveCount + "/" + objectiveGoal;
+            if(IsExplosiveCargo)ObjectiveStatus+=" · 携带炸药时无法 Dash";
+        }
+        else if (missionType == BeachMissionType.Sprint)
+        { if(objectiveCount < objectiveObjects.Count) ObjectivePosition = objectiveObjects[objectiveCount].transform.position; ObjectiveStatus = "前往蓝圈撤离点 " + objectiveCount + "/" + objectiveGoal; }
+        else if (missionType == BeachMissionType.Defend)
+        {
+            ObjectivePosition = depotPosition; ObjectiveStatus = "保护中继 " + Mathf.CeilToInt(Mathf.Max(0,objectiveGoal-objectiveClock)) + " 秒 · 耐久 " + Mathf.CeilToInt(defenseHealth.CurrentHealth);
+            if (townLayout != null && !townLayout.Reached(player.position, stageWave)) ObjectiveStatus = "前往" + townLayout.Stage(stageWave).title + " · " + ObjectiveStatus;
+        }
+        if (stage.Deadline > 0f) ObjectiveStatus += " · 限时 " + Mathf.CeilToInt(Mathf.Max(0f,stage.Deadline-objectiveClock)) + "s";
+        if (beacon != null) beacon.Show(ObjectivePosition, missionType == BeachMissionType.Secure ? "当前信标 " + (objectiveCount + 1) + "/" + objectiveGoal + "\n清敌后守圈 " + stage.Seconds + " 秒"
+            : missionType == BeachMissionType.Recover ? "任务补给箱\n走近自动回收" : missionType == BeachMissionType.Demolish ? "干扰发生器\n射击摧毁"
+            : missionType == BeachMissionType.Deliver ? cargoCarried ? "转运仓库\n将物资送到这里" : "任务货箱\n走近搬运一箱"
+            : missionType == BeachMissionType.Defend ? "保护中继\n别让敌人摧毁它" : missionType == BeachMissionType.Sprint ? "撤离路标\n依次穿过蓝圈"
+            : missionType == BeachMissionType.Survive && townLayout != null ? "前往" + townLayout.Stage(stageWave).title + "\n区域内开始生存计时" : "护送岸线\n在岸边跟随船只");
     }
+
+    private static void RemoveObject(UnityEngine.Object value)
+    { if (Application.isPlaying) Destroy(value); else DestroyImmediate(value); }
 
     private void Cleanup()
     {
+        CleanupOperation();
+        if(current==this)current=null;
+        barrage.Cancel(); System.Array.Clear(barrageMarkers, 0, barrageMarkers.Length);
+        foreach(var enemy in defenders) if(enemy != null && enemy.State != EnemyAI.AIState.Dead) enemy.ConfigureTarget(player,refuge);
+        defenders.Clear(); defenseHealth = null; depot = heatMarker = null;
+        if(atmosphereApplied)
+        {
+            if(sun != null){sun.color=originalSun;sun.intensity=originalIntensity;}
+            RenderSettings.ambientLight=originalAmbient;RenderSettings.fog=originalFogEnabled;RenderSettings.fogColor=originalFog;RenderSettings.fogDensity=originalFogDensity;atmosphereApplied=false;
+        }
         if (Escort != null) Escort.RestoreTargets();
         if (missionRoot != null)
         {
             if (Application.isPlaying) Destroy(missionRoot);
             else DestroyImmediate(missionRoot);
         }
-        missionRoot = hazardMarker = null; Escort = null;
+        missionRoot = null; Escort = null; beacon = null;
         objectiveObjects.Clear(); props.Clear();
         active = false;
     }
+
+    private void SpawnDepot()
+    {
+        depotPosition = stageOrigin;
+        depot = SpawnModel("supply-depot",depotPosition,Quaternion.identity);
+    }
+    private void SpawnDefense()
+    {
+        depotPosition = ProjectObjective(0);
+        depot = SpawnModel("relay-terminal",depotPosition,Quaternion.identity);
+        if (depot == null) { FailureReason = "中继资源缺失"; return; }
+        var box = depot.AddComponent<BoxCollider>(); BeachCollisionGeometry.FitBox(depot,box);
+        defenseHealth = depot.AddComponent<Health>(); defenseHealth.SetEncounterMaxHealth(240f + chapter.Id * 5f);
+        defenseHealth.OnDeath += () => FailureReason = "中继被摧毁 · 优先拦截攻击中继的敌人";
+    }
+    private void TickDelivery()
+    {
+        if (!cargoCarried || (player.position-depotPosition).sqrMagnitude > 9f) return;
+        cargoCarried = false; objectiveCount++; BeachVfx.Play(BeachVfx.Cue.Collect,depotPosition+Vector3.up);
+        if (objectiveCount >= objectiveGoal) ObjectiveComplete = true;
+    }
+    private void TickRoute()
+    {
+        if (objectiveCount >= objectiveObjects.Count) return;
+        var point = objectiveObjects[objectiveCount];
+        if ((player.position-point.transform.position).sqrMagnitude > stage.Radius * stage.Radius) return;
+        point.SetActive(false); BeachVfx.Play(BeachVfx.Cue.Collect,point.transform.position+Vector3.up); objectiveCount++;
+        if(objectiveCount < objectiveObjects.Count) objectiveObjects[objectiveCount].SetActive(true); else ObjectiveComplete = true;
+    }
+    private void TickDefense(float deltaTime)
+    {
+        if (defenseHealth == null || defenseHealth.IsDead) return;
+        if (objectiveClock >= objectiveGoal) { ObjectiveComplete = true; return; }
+        defenderScan += deltaTime;
+        if(defenderScan < .75f) return; defenderScan = 0f;
+        foreach(var enemy in EnemyAI.ActiveEnemies)
+            if(enemy != null && enemy.State != EnemyAI.AIState.Dead && !defenders.Contains(enemy))
+            { defenders.Add(enemy); if(defenders.Count % 2 == 1) enemy.ConfigureTarget(depot.transform,refuge); }
+    }
+    private void TickHeat(float deltaTime)
+    {
+        if(heatWarning > 0f)
+        {
+            heatWarning -= deltaTime;
+            if(heatWarning <= 0f)
+            {
+                if((player.position-heatPosition).sqrMagnitude < 12.25f) playerHealth.TakeDamage(14f);
+                BeachVfx.Play(BeachVfx.Cue.Blast,heatPosition); heatMarker.SetActive(false);
+            }
+            return;
+        }
+        heatClock += deltaTime;
+        if(heatClock < 5f) return; heatClock=0f; heatPosition=player.position;
+        if(heatMarker == null)
+        {
+            heatMarker=SpawnModel("danger-ring",heatPosition,Quaternion.identity);
+            if(heatMarker == null) return;
+        }
+        heatMarker.transform.position=heatPosition+Vector3.up*.08f; heatMarker.SetActive(true); heatWarning=1.9f;
+    }
+    private void ApplyAtmosphere()
+    {
+        if(!Application.isPlaying) return;
+        foreach(var root in player.gameObject.scene.GetRootGameObjects())foreach(var light in root.GetComponentsInChildren<Light>())
+            if(light.type==LightType.Directional) {sun=light;break;}
+        originalAmbient=RenderSettings.ambientLight;originalFogEnabled=RenderSettings.fog;originalFog=RenderSettings.fogColor;originalFogDensity=RenderSettings.fogDensity;
+        if(sun!=null){originalSun=sun.color;originalIntensity=sun.intensity;}
+        bool storm=stage.Has(BeachStageRule.Barrage), dusk=chapter.Id%4==0;
+        if(sun!=null){sun.color=storm?new Color(.66f,.8f,1f):dusk?new Color(1f,.72f,.48f):new Color(1f,.95f,.84f);sun.intensity=originalIntensity*(storm?.7f:dusk?.85f:1f);}
+        RenderSettings.fog=true;RenderSettings.fogColor=storm?new Color(.42f,.59f,.65f):dusk?new Color(.76f,.65f,.55f):new Color(.65f,.85f,.88f);
+        RenderSettings.fogDensity=townLayout != null ? storm ? .006f : originalFogDensity : storm ? .012f : .004f;atmosphereApplied=true;
+    }
+    private Vector3 ProjectGround(Vector3 point)
+    {
+        if(refuge!=null&&refuge.Arena!=null)point=refuge.Arena.Clamp(point,3f);
+        NavMeshHit hit;if(NavMesh.SamplePosition(point,out hit,8f,NavMesh.AllAreas))return hit.position;return stageOrigin;
+    }
+    private void SpawnCoverPocket()
+    {
+        if (townLayout != null) return; // Permanent cover is collision-tested and baked with this map.
+        // Small authored combat pockets give a route and foreground landmarks on the shared beach.
+        int layout=chapter.Id%5;
+        for(int i=0;i<5;i++)
+        {
+            float side=i%2==0?-1f:1f;
+            Vector3 offset=layout==0?new Vector3(side*4f,0,5+i*2f):layout==1?new Vector3(-6+i*3f,0,11f)
+                :layout==2?new Vector3(side*(4+i*.6f),0,5+i*2f):layout==3?new Vector3(-7+i*3.5f,0,7+i%2*4f):new Vector3(side*6f,0,4+i*2.5f);
+            Vector3 position=ProjectGround(stageOrigin+player.right*offset.x+player.forward*offset.z);
+            if(refuge!=null&&refuge.WaterZone!=null&&!refuge.WaterZone.IsDryGround(position,1f))continue;
+            bool overlaps=false;foreach(var item in objectiveObjects)if(item!=null&&(item.transform.position-position).sqrMagnitude<16f){overlaps=true;break;}
+            foreach(var prop in props)if(prop!=null&&(prop.transform.position-position).sqrMagnitude<9f){overlaps=true;break;}
+            if(overlaps)continue;
+            var cover=SpawnModel("mission-cargo",position,Quaternion.Euler(0,chapter.Id*29+i*47,0));if(cover==null)continue;
+            cover.name="Destructible cargo cover";cover.transform.localScale*=1.3f;
+            var collider=cover.AddComponent<BoxCollider>();BeachCollisionGeometry.FitBox(cover,collider);
+            var obstacle=cover.AddComponent<NavMeshObstacle>();obstacle.carving=true;obstacle.center=collider.center;obstacle.size=collider.size;
+            var hp=cover.AddComponent<Health>();hp.SetEncounterMaxHealth(40);
+            hp.OnDeath+=()=>{BeachVfx.Play(BeachVfx.Cue.Blast,cover.transform.position+Vector3.up*.3f);cover.SetActive(false);};
+        }
+        for(int i=0;i<2;i++)
+        {
+            Vector3 position=ProjectGround(stageOrigin+player.forward*(14+i*3)+player.right*(i==0?-11:11));
+            if(refuge!=null&&refuge.WaterZone!=null&&!refuge.WaterZone.IsDryGround(position,1f))continue;
+            SpawnModel("coastal-palm-"+(i+1),position,Quaternion.Euler(0,chapter.Id*57,0));
+        }
+    }
+    private void OnDestroy() { Cleanup(); }
 }
 
 public sealed class BeachMissionPickup : MonoBehaviour

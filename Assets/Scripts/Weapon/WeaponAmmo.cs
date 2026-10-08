@@ -32,9 +32,9 @@ public sealed class WeaponAmmo
         return true;
     }
 
-    public int Reload()
+    public int Reload(int maximum = int.MaxValue)
     {
-        int transferred = Math.Min(Capacity - Loaded, Reserve);
+        int transferred = Math.Min(Math.Max(0, maximum), Math.Min(Capacity - Loaded, Reserve));
         Loaded += transferred;
         Reserve -= transferred;
         return transferred;

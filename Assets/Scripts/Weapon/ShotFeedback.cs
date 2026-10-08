@@ -22,6 +22,7 @@ public sealed class ShotFeedback : MonoBehaviour
         public float startedAt = float.NegativeInfinity;
         public float travelTime;
         public bool hasImpact, impactShown;
+        public BeachVfx.Cue impactCue;
         public Vector3 impactPoint;
         public Quaternion impactRotation;
         public float impactSize;
@@ -45,7 +46,6 @@ public sealed class ShotFeedback : MonoBehaviour
     private bool charging;
     private float impactSize;
     private float impactAt = float.NegativeInfinity;
-    private bool hasImpact;
     private Vector3 impactWorldPoint;
     private Quaternion impactWorldRotation;
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -82,21 +82,23 @@ public sealed class ShotFeedback : MonoBehaviour
         HideAll();
     }
 
-    public void ShowShot(Transform firePoint, Vector3 endPoint, bool hitSurface, bool damagedTarget, Vector3 surfaceNormal = default)
+    public void ShowShot(Transform firePoint, Vector3 endPoint, bool hitSurface, bool damagedTarget, Vector3 surfaceNormal = default, bool emitMuzzle = true, bool waterSurface = false)
     {
         Initialize();
         if (effectsRoot == null || firePoint == null) return;
         effectsRoot.gameObject.SetActive(true);
         charging = false;
         muzzle = firePoint;
+        if (emitMuzzle) BeachVfx.Play(BeachVfx.Cue.Muzzle, firePoint.position, firePoint.forward);
         shotAt = Time.time;
         SetTint(muzzleFlash, shotColor);
-        muzzleFlash.enabled = true;
+        muzzleFlash.enabled = false;
         PositionMuzzle(muzzleSize);
-        // Actual impacts always show the whole muzzle-to-hit segment, never truncate at 80m.
+        // Preserve the actual hit distance while the visible tracer travels as a short segment.
         Vector3 offset = hitSurface ? endPoint - firePoint.position
             : Vector3.ClampMagnitude(endPoint - firePoint.position, maxTracerLength);
         Trace trace = traces[nextTrace];
+        if (trace.hasImpact && !trace.impactShown) PresentImpact(trace, Time.time);
         nextTrace = (nextTrace + 1) % TraceCapacity;
         trace.start = firePoint.position;
         trace.end = trace.start + offset;
@@ -104,11 +106,12 @@ public sealed class ShotFeedback : MonoBehaviour
         trace.travelTime = Mathf.Clamp(offset.magnitude / visualTravelSpeed, 0.04f, Mathf.Min(0.22f, tracerDuration * 0.7f));
         UpdateTrace(trace, 0f);
         trace.hasImpact = hitSurface;
+        trace.impactCue = waterSurface ? BeachVfx.Cue.WaterImpact : BeachVfx.Cue.Impact;
         trace.impactShown = false;
         if (hitSurface)
         {
             trace.impactSize = impactRadius * (damagedTarget ? 1.25f : 1f);
-            trace.impactPoint = endPoint + surfaceNormal * 0.015f;
+            trace.impactPoint = endPoint + surfaceNormal.normalized * 0.04f;
             if (surfaceNormal.sqrMagnitude > 0.01f)
                 trace.impactRotation = Quaternion.LookRotation(surfaceNormal) * Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
             else trace.impactRotation = viewCamera != null ? viewCamera.transform.rotation : Quaternion.identity;
@@ -124,7 +127,6 @@ public sealed class ShotFeedback : MonoBehaviour
         chargeStartedAt = Time.time;
         chargeDuration = Mathf.Max(0.01f, duration);
         charging = true;
-        hasImpact = false;
         impactFlash.enabled = false;
         muzzleFlash.enabled = true;
         tracer.enabled = true;
@@ -140,31 +142,26 @@ public sealed class ShotFeedback : MonoBehaviour
         if (!charging) return;
         charging = false;
         shotAt = float.NegativeInfinity;
-        hasImpact = false;
-        foreach (Trace trace in traces) if (trace != null) trace.startedAt = float.NegativeInfinity;
+        impactAt = float.NegativeInfinity;
+        foreach (Trace trace in traces) if (trace != null) { trace.startedAt = float.NegativeInfinity; trace.hasImpact = false; }
         HideAll();
     }
 
     private void LateUpdate()
+        => TickVisuals(Time.time);
+    public void TickVisuals(float now)
     {
         if (effectsRoot == null) return;
         for (int i = 0; i < TraceCapacity; i++)
         {
             if (charging && i == 0) continue;
             Trace trace = traces[i];
-            float age = Time.time - trace.startedAt;
+            float age = now - trace.startedAt;
             trace.renderer.enabled = age >= 0f && age < tracerDuration && (trace.end - trace.start).sqrMagnitude > 0.0001f;
             if (trace.renderer.enabled) UpdateTrace(trace, age);
-            if (trace.hasImpact && !trace.impactShown && age >= trace.travelTime)
+            if (trace.hasImpact && !trace.impactShown && !float.IsNegativeInfinity(trace.startedAt) && age >= trace.travelTime)
             {
-                trace.impactShown = true;
-                float arrivedAt = trace.startedAt + trace.travelTime;
-                if (arrivedAt >= impactAt && age < trace.travelTime + impactDuration)
-                {
-                    hasImpact = true; impactAt = arrivedAt; impactSize = trace.impactSize;
-                    impactWorldPoint = trace.impactPoint;
-                    impactWorldRotation = trace.impactRotation;
-                }
+                PresentImpact(trace, trace.startedAt + trace.travelTime);
             }
         }
         if (charging)
@@ -174,10 +171,10 @@ public sealed class ShotFeedback : MonoBehaviour
             return;
         }
         float elapsed = Time.time - shotAt;
-        muzzleFlash.enabled = elapsed < flashDuration && muzzle != null;
+        muzzleFlash.enabled = false; // Authored textured particle flash owns normal firing; mesh remains for windup only.
         if (muzzleFlash.enabled) PositionMuzzle(muzzleSize * (1f - elapsed / flashDuration));
-        float impactAge = Time.time - impactAt;
-        impactFlash.enabled = hasImpact && impactAge >= 0f && impactAge < impactDuration;
+        float impactAge = now - impactAt;
+        impactFlash.enabled = impactAge >= 0f && impactAge < impactDuration;
         if (impactFlash.enabled)
         {
             // The renderer is pooled under the moving weapon, but impacts stay on the hit surface.
@@ -188,11 +185,22 @@ public sealed class ShotFeedback : MonoBehaviour
         }
     }
 
+    private void PresentImpact(Trace trace, float arrivedAt)
+    {
+        trace.impactShown = true;
+        BeachVfx.Play(trace.impactCue, trace.impactPoint, trace.impactRotation * Vector3.forward);
+        if (trace.impactCue == BeachVfx.Cue.WaterImpact) return;
+        if (arrivedAt < impactAt) return;
+        impactAt = arrivedAt; impactSize = trace.impactSize;
+        impactWorldPoint = trace.impactPoint; impactWorldRotation = trace.impactRotation;
+    }
+
     private void UpdateTrace(Trace trace, float elapsed)
     {
         float progress = Mathf.Clamp01(elapsed / trace.travelTime);
         float alpha = 1f - Mathf.Clamp01((elapsed - trace.travelTime) / Mathf.Max(0.01f, tracerDuration - trace.travelTime));
-        trace.renderer.SetPosition(0, trace.start);
+        float tail = Mathf.Max(0f, progress - 3f / Mathf.Max(3f, (trace.end - trace.start).magnitude));
+        trace.renderer.SetPosition(0, Vector3.Lerp(trace.start, trace.end, tail));
         // A visible short leading segment avoids a zero-length flash on the first frame.
         trace.renderer.SetPosition(1, Vector3.Lerp(trace.start, trace.end, Mathf.Max(0.025f, progress)));
         trace.renderer.startWidth = tracerWidth;
@@ -297,7 +305,7 @@ public sealed class ShotFeedback : MonoBehaviour
             Vector3 radial = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
             int core = 1 + i, inner = 1 + segments + i, outer = 1 + segments * 2 + i;
             int nextCore = 1 + (i + 1) % segments, nextInner = nextCore + segments, nextOuter = nextInner + segments;
-            vertices[core] = radial * 0.32f; colors[core] = new Color(1f, 1f, 1f, 0f);
+            vertices[core] = radial * 0.18f; colors[core] = new Color(1f, 1f, 1f, .75f);
             vertices[inner] = radial * 0.44f; colors[inner] = new Color(1f, 1f, 1f, 0.3f);
             vertices[outer] = radial * 0.6f; colors[outer] = new Color(1f, 1f, 1f, 0f);
             int t = i * 9;
@@ -328,16 +336,15 @@ public sealed class ShotFeedback : MonoBehaviour
     {
         charging = false;
         shotAt = float.NegativeInfinity;
-        hasImpact = false;
         impactAt = float.NegativeInfinity;
-        foreach (Trace trace in traces) if (trace != null) trace.startedAt = float.NegativeInfinity;
+        foreach (Trace trace in traces) if (trace != null) { trace.startedAt = float.NegativeInfinity; trace.hasImpact = false; }
         HideAll();
     }
 
     private void OnDestroy()
     {
-        if (effectsRoot != null) Destroy(effectsRoot.gameObject);
-        if (sparkMesh != null) Destroy(sparkMesh);
-        if (impactMesh != null) Destroy(impactMesh);
+        Release(effectsRoot != null ? effectsRoot.gameObject : null);
+        Release(sparkMesh); Release(impactMesh);
     }
+    private static void Release(Object item) { if(item==null)return;if(Application.isPlaying)Destroy(item);else DestroyImmediate(item); }
 }

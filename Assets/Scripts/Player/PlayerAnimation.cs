@@ -6,21 +6,73 @@ public class PlayerAnimation : MonoBehaviour
     [Header("过渡设置")]
     [SerializeField] private float defaultTransitionDuration = 0.2f;
     [SerializeField] private float quickTransitionDuration = 0.1f;
-    [SerializeField] private float layerFadeSpeed = 5f; // 新增：图层权重的淡入淡出速度 (5f 代表大约 0.2 秒淡出)
+    [SerializeField, Min(0.01f)] private float layerFadeSpeed = 5f;
+    [SerializeField, Range(0f, 1f)] private float airborneUpperBodyWeight = 0.5f;
+    [SerializeField] private PlayerAnimationProfile profile;
+    public PlayerAnimationProfile Profile => profile;
 
     private Animator animator;
     private bool hasDirectionalWalk;
+    private PlayerCombat combat;
+    private PlayerController controller;
+    private Health health;
+    private const string WeaponPose = "Idle_Shoot_Ar";
     private static readonly int MoveX = Animator.StringToHash("MoveX");
     private static readonly int MoveZ = Animator.StringToHash("MoveZ");
+    private static readonly int SingleShot = Animator.StringToHash("Shoot_SingleShot_AR");
+    private static readonly int BurstShot = Animator.StringToHash("Shoot_BurstShot_AR");
+    private static readonly int AutoShot = Animator.StringToHash("Shoot_Autoshot_AR");
     private string[] currentAnimations = new string[2] { "", "" };
 
     // 记录每层目标权重的数组（Layer 0 永远是 1，Layer 1 默认是 0）
     private float[] targetLayerWeights = new float[2] { 1f, 0f };
 
+    // 单发的发弹协程会先结束；右手必须等完整射击动作和退出过渡结束后再恢复 IK。
+    public bool IsWeaponFiring
+    {
+        get
+        {
+            if (animator == null || animator.layerCount < 2 || combat != null && combat.IsReloading
+                || health != null && health.IsDead) return false;
+            if (combat != null && combat.IsShooting) return true;
+            string requested = currentAnimations[1];
+            if (requested == "Shoot_SingleShot_AR" || requested == "Shoot_BurstShot_AR" || requested == "Shoot_Autoshot_AR") return true;
+            return IsShotState(animator.GetCurrentAnimatorStateInfo(1).shortNameHash)
+                || animator.IsInTransition(1) && IsShotState(animator.GetNextAnimatorStateInfo(1).shortNameHash);
+        }
+    }
+
+    private static bool IsShotState(int hash) => hash == SingleShot || hash == BurstShot || hash == AutoShot;
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
-        hasDirectionalWalk = animator.HasState(0, Animator.StringToHash("DirectionalWalk"));
+        combat = GetComponent<PlayerCombat>();
+        controller = GetComponent<PlayerController>();
+        health = GetComponent<Health>();
+        hasDirectionalWalk = animator.HasState(0, Animator.StringToHash(profile != null ? profile.walkState : "DirectionalWalk"));
+        RestoreWeaponPose();
+    }
+
+    public string MovementStateName(PlayerMovementAnimation movement)
+    {
+        if (profile != null) return profile.State(movement);
+        switch (movement)
+        {
+            case PlayerMovementAnimation.Walk: return "DirectionalWalk";
+            case PlayerMovementAnimation.Run: return "Run_guard_AR";
+            case PlayerMovementAnimation.Jump: return "Jump";
+            case PlayerMovementAnimation.Fall: return "Fall";
+            case PlayerMovementAnimation.Crouch: return "Idle_Ducking_AR";
+            default: return "Idle_Guard_AR";
+        }
+    }
+    public void PlayMovement(PlayerMovementAnimation movement, bool force = false)
+    {
+        string state = MovementStateName(movement);
+        if (force) PlayForce(state, 0);
+        else Play(state, 0, movement == PlayerMovementAnimation.Jump || movement == PlayerMovementAnimation.Fall
+            ? quickTransitionDuration : defaultTransitionDuration);
     }
 
     public void PlayLocomotion(Vector2 direction)
@@ -29,26 +81,31 @@ public class PlayerAnimation : MonoBehaviour
         {
             animator.SetFloat(MoveX, direction.x, 0.08f, Time.deltaTime);
             animator.SetFloat(MoveZ, direction.y, 0.08f, Time.deltaTime);
-            Play("DirectionalWalk", 0);
+            Play(profile != null ? profile.walkState : "DirectionalWalk", 0);
         }
         else if (Mathf.Abs(direction.y) >= Mathf.Abs(direction.x))
             Play(direction.y >= 0f ? "WalkFront_Shoot_AR" : "WalkBack_Shoot_AR", 0);
         else Play(direction.x >= 0f ? "WalkRight_Shoot_AR" : "WalkLeft_Shoot_AR", 0);
     }
 
-    private void Update()
+    private void Update() => StepLayerWeights(Time.deltaTime);
+
+    public void StepLayerWeights(float deltaTime)
     {
-        // 核心魔法：每帧平滑过渡 Layer 1 的权重
+        if (animator == null || animator.layerCount < 2) return;
+        if (health != null && health.IsDead) targetLayerWeights[1] = 0f;
+        // Play/StopLayer 只决定武器层是否启用，不能把 Jump/Fall 的混合权重重新推回 1。
+        float targetWeight = targetLayerWeights[1] * (controller != null && controller.IsAirborne ? airborneUpperBodyWeight : 1f);
         float currentWeight = animator.GetLayerWeight(1);
-        if (!Mathf.Approximately(currentWeight, targetLayerWeights[1]))
+        if (!Mathf.Approximately(currentWeight, targetWeight))
         {
-            animator.SetLayerWeight(1, Mathf.MoveTowards(currentWeight, targetLayerWeights[1], layerFadeSpeed * Time.deltaTime));
+            animator.SetLayerWeight(1, Mathf.MoveTowards(currentWeight, targetWeight, layerFadeSpeed * Mathf.Max(0f, deltaTime)));
         }
     }
 
     public void Play(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f)
     {
-        // 如果要在上半身播放动画，立刻将目标权重设为 1
+        // 启用该层；实际权重统一在 StepLayerWeights 中结合移动状态平滑求出。
         if (layer > 0) targetLayerWeights[layer] = 1f;
 
         int targetStateHash = Animator.StringToHash(animationName);
@@ -70,14 +127,35 @@ public class PlayerAnimation : MonoBehaviour
         animator.CrossFadeInFixedTime(animationName, duration, layer, normalizedTime);
     }
 
+    public void PlayShot(FireMode mode)
+    {
+        // Sampled firing frames of the existing clips: Single .25s / .5s,
+        // Burst .20s / .5s, Auto 1/30s / (1/3)s. Skip the preparation pose.
+        string state = mode == FireMode.Single ? "Shoot_SingleShot_AR"
+            : mode == FireMode.Burst ? "Shoot_BurstShot_AR" : "Shoot_Autoshot_AR";
+        float normalizedTime = mode == FireMode.Single ? .5f : mode == FireMode.Burst ? .4f : .1f;
+        currentAnimations[1] = state;
+        targetLayerWeights[1] = 1f;
+        // The whole masked upper body owns the first firing frame, including the torso.
+        animator.SetLayerWeight(1, controller != null && controller.IsAirborne ? airborneUpperBodyWeight : 1f);
+        animator.Play(state, 1, normalizedTime);
+    }
+
     // 【全新方法】：停止某一层（通过平滑降权重的方式，将控制权还给 Base Layer）
     public void StopLayer(int layer)
     {
         if (layer > 0)
         {
-            targetLayerWeights[layer] = 0f; // 目标权重归零，Update 里会平滑淡出
-            currentAnimations[layer] = "";  // 清除状态记录，允许下次重新触发
+            if (layer == 1 && combat != null && combat.HasEquippedWeapon && (health == null || !health.IsDead))
+                RestoreWeaponPose();
+            else { targetLayerWeights[layer] = 0f; currentAnimations[layer] = ""; }
         }
+    }
+
+    private void RestoreWeaponPose()
+    {
+        if (animator != null && animator.layerCount > 1 && combat != null && combat.HasEquippedWeapon
+            && animator.HasState(1, Animator.StringToHash(WeaponPose))) Play(WeaponPose, 1);
     }
 
     public bool IsAnimationFinished(int layer = 0)
@@ -95,6 +173,7 @@ public class PlayerAnimation : MonoBehaviour
         animator.Update(0f);
         animator.SetLayerWeight(0, 1f);
         animator.SetLayerWeight(1, 0f);
-        PlayForce("Idle_Guard_AR", 0, 0f);
+        PlayForce(MovementStateName(PlayerMovementAnimation.Idle), 0, 0f);
+        RestoreWeaponPose();
     }
 }

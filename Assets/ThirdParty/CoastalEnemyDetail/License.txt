@@ -1,0 +1,35 @@
+Detailed Coastal Enemies — source and license record
+Retrieved 2026-10-08. Both new model packages are published as CC0 by Teh_Bucket.
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+Legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Bek-Minch
+Author: Teh_Bucket
+Published source: https://opengameart.org/content/bek-minch
+Download: https://opengameart.org/sites/default/files/bekminch.zip
+Archive SHA256: 82FE967A5487F71E0C9861A07C3E05876006A187009A18EAB224A21AF139C153
+Published license: CC0.
+Author's notice: includes CC0 textures by João Paulo, https://3dtextures.me/
+Imported files: FBX and PNG textures, without Unity packages or executable scripts.
+Used for Assets/Gameplay/TacticalEnemies/Shooter.prefab.
+
+Shock Bot
+Author: Teh_Bucket
+Published source: https://opengameart.org/content/shock-bot
+Download: https://opengameart.org/sites/default/files/shock_bot.zip
+Archive SHA256: 11D6FC412865221E3A1373DF0C58462EC23B9A8EB7040CB324A087F25D671D73
+Published license: CC0.
+Author lists public-domain texture sources by João Paulo and PellissierJP:
+https://www.patreon.com/join/gendo
+https://pixabay.com/photos/background-texture-grunge-metal-1006686/
+Imported files: FBX and PNG textures, without Unity packages or executable scripts.
+Used for Assets/Gameplay/TacticalEnemies/Shield.prefab.
+
+Project adaptations
+Humanoid bone mapping, URP materials, model sizing and held-weapon placement.
+Shock Bot's duplicate back gun is omitted from the gameplay prefab.
+Existing project SciFiWarriorPBRHPPolyart animations are reused for locomotion,
+firing and death. They are separate existing project assets, not part of either
+downloaded CC0 package. CoastalFlinch is derived from that project's guard pose.
+The fishman's rifle reuses QuaterniusGuns (CC0; its existing License.txt applies).
+WaterImpact uses KenneyParticles masks (CC0; its existing License.txt applies).

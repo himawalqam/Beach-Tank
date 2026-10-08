@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
-/// <summary>Targeted integration of verified CC0 art. Never touches Geometry, terrain, water or navigation assets.</summary>
+/// <summary>Targeted actor integration. Coastal humans use the canonical character installer; monster art is CC0.</summary>
 public static class BeachFreeAssetsSetup
 {
     private const string Art = "Assets/ThirdParty/Quaternius/", Ui = "Assets/ThirdParty/KenneyUI/";
@@ -69,96 +69,16 @@ public static class BeachFreeAssetsSetup
         SceneManager.SetActiveScene(temp);
         try
         {
-            string[] names = { "Casual_Female", "BlueSoldier_Male", "Pirate_Female" };
-            var prefabs = new GameObject[names.Length];
-            for (int i = 0; i < names.Length; i++) prefabs[i] = CreatePlayer(source.gameObject, names[i]);
-            var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);
-            var entries = new List<BeachCharacterCatalog.Entry>(catalog.characters);
-            string[] ids = { "summer", "tide", "pirate" }, titles = { "夏日便装", "海岸巡逻", "珊瑚海盗" };
-            for (int i = 0; i < names.Length; i++)
-            {
-                var entry = entries.Find(e => e.id == ids[i]);
-                if (entry == null) { entry = new BeachCharacterCatalog.Entry { id = ids[i] }; entries.Add(entry); }
-                entry.title = titles[i]; entry.playerPrefab = prefabs[i]; entry.isDefault = false;
-            }
-            catalog.characters = entries.ToArray(); EditorUtility.SetDirty(catalog);
-            var bosses = new GameObject[3]; names = new[] { "Crab", "Cthulhu", "YellowDragon" };
+            BeachCharacterRevisionSetup.Install();
+            var bosses = new GameObject[3]; string[] names = { "Crab", "Cthulhu", "YellowDragon" };
             for (int i = 0; i < names.Length; i++) bosses[i] = CreateBoss(names[i], i + 1);
             var director = battle.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<EnemyDirector>(true)).Single();
             var ds = new SerializedObject(director); var array = ds.FindProperty("bossPrefabs"); array.arraySize = bosses.Length;
             for (int i = 0; i < bosses.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = bosses[i]; ds.ApplyModifiedProperties();
             AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(battle); EditorSceneManager.SaveScene(battle);
-            return "Three compatible playable prefabs and three independently animated Boss prefabs wired; source Geometry preserved.";
+            return "Five coastal humans, the original robot and three independently animated Boss prefabs wired; source Geometry preserved.";
         }
         finally { SceneManager.SetActiveScene(original); EditorSceneManager.CloseScene(temp, true); }
-    }
-    private static GameObject CreatePlayer(GameObject template, string name)
-    {
-        var go = UnityEngine.Object.Instantiate(template); go.name = name + "_Player";
-        go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-        // All child objects below belong to this temporary clone, never the authored scene.
-        foreach (Transform child in go.transform.Cast<Transform>().ToArray()) UnityEngine.Object.DestroyImmediate(child.gameObject);
-        var model = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Art + "Characters/" + name + ".fbx"));
-        foreach (Transform child in model.transform.Cast<Transform>().ToArray()) { child.SetParent(go.transform, false); child.localScale *= 0.55f; }
-        UnityEngine.Object.DestroyImmediate(model);
-        var skin = go.GetComponentInChildren<SkinnedMeshRenderer>(); skin.name = "CharacterSurface";
-        var pelvis = Bone(go, "CharacterArmature").Find("Bone/Body"); pelvis.name = "CharacterPelvis";
-        foreach (string side in new[] { "L", "R" })
-        {
-            var foot = Bone(go, "Foot." + side); foot.SetParent(Bone(go, "LowerLeg." + side + "_end"), true);
-            Vector3 axis = side == "L" ? Vector3.left : Vector3.right;
-            var upper = Bone(go, "UpperArm." + side); var lower = Bone(go, "LowerArm." + side); var hand = Bone(go, "Fist." + side);
-            upper.rotation = Quaternion.FromToRotation(lower.position - upper.position, axis) * upper.rotation;
-            lower.rotation = Quaternion.FromToRotation(hand.position - lower.position, axis) * lower.rotation;
-        }
-        var pairs = new Dictionary<string, string> { { "Hips", "CharacterPelvis" }, { "Spine", "Hips" }, { "Chest", "Abdomen" }, { "UpperChest", "Torso" }, { "Neck", "Neck" }, { "Head", "Head" } };
-        foreach (string side in new[] { "Left", "Right" })
-        {
-            string suffix = side == "Left" ? ".L" : ".R";
-            foreach (var pair in new[] { new[] { "UpperLeg", "UpperLeg" }, new[] { "LowerLeg", "LowerLeg" }, new[] { "Foot", "Foot" }, new[] { "Toes", "Foot" }, new[] { "Shoulder", "Shoulder" }, new[] { "UpperArm", "UpperArm" }, new[] { "LowerArm", "LowerArm" }, new[] { "Hand", "Fist" } })
-                pairs.Add(side + pair[0], pair[1] + suffix + (pair[0] == "Toes" ? "_end" : ""));
-        }
-        var description = new HumanDescription
-        {
-            human = pairs.Select(p => new HumanBone { humanName = p.Key, boneName = p.Value, limit = new HumanLimit { useDefaultValues = true } }).ToArray(),
-            skeleton = go.GetComponentsInChildren<Transform>().Select(t => new SkeletonBone { name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale }).ToArray(),
-            upperArmTwist = 0.5f, lowerArmTwist = 0.5f, upperLegTwist = 0.5f, lowerLegTwist = 0.5f, armStretch = 0.05f, legStretch = 0.05f, feetSpacing = 0f, hasTranslationDoF = false
-        };
-        var avatar = AvatarBuilder.BuildHumanAvatar(go, description);
-        if (!avatar.isValid || !avatar.isHuman) throw new InvalidOperationException(name + " corrected Humanoid rig invalid.");
-        avatar.name = name + "_Humanoid"; avatar = Persist(avatar, Output + "/" + name + "_Humanoid.asset");
-        var anim = go.GetComponent<Animator>(); anim.avatar = avatar; anim.applyRootMotion = false; anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-        Materials(go, name, false);
-        var combat = go.GetComponent<PlayerCombat>(); Set(combat, "spineBone", Bone(go, "Abdomen"));
-        // Unlike the original rig, both arms descend from the spine. Do not bend them a second time.
-        Set(combat, "rightArmBone", null); Set(combat, "leftArmBone", null); Set(combat, "crosshairUI", null);
-        Set(go.GetComponent<PlayerWaterRefuge>(), "waterZone", null); Set(go.GetComponent<PlayerWaterRefuge>(), "arena", null);
-        anim.Rebind(); anim.Update(0f); anim.SetLayerWeight(1, 1f);
-        anim.Play("Idle_Shoot_Ar", 1, 0.2f); anim.Update(0.05f);
-        AttachWeapon(go, template, combat, anim);
-        anim.SetLayerWeight(1, 0f); anim.Play("Idle_Guard_AR", 0, 0.2f); anim.Update(0f);
-        var prefab = PrefabUtility.SaveAsPrefabAsset(go, Output + "/" + name + "_Player.prefab");
-        UnityEngine.Object.DestroyImmediate(go); return prefab;
-    }
-    private static void AttachWeapon(GameObject go, GameObject template, PlayerCombat combat, Animator anim)
-    {
-        string meshPath = Output + "/BeachRifle.asset";
-        var rifle = template.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r => r.name == "AssaultRifle");
-        var mesh = new Mesh { name = "BeachRifle" }; rifle.BakeMesh(mesh);
-        Bounds bounds = mesh.bounds; float length = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
-        var sourceMuzzle = (Transform)new SerializedObject(template.GetComponent<PlayerCombat>()).FindProperty("firePoint").objectReferenceValue;
-        Vector3 axis = Vector3.Scale(rifle.transform.InverseTransformPoint(sourceMuzzle.position), rifle.transform.lossyScale) - bounds.center;
-        Quaternion rotation = Quaternion.FromToRotation(axis, Vector3.forward);
-        mesh.vertices = mesh.vertices.Select(v => rotation * (v - bounds.center) * (0.8f / length)).ToArray();
-        mesh.RecalculateNormals(); mesh.RecalculateBounds(); mesh = Persist(mesh, meshPath);
-        var gun = new GameObject("BeachRifle", typeof(MeshFilter), typeof(MeshRenderer)); gun.GetComponent<MeshFilter>().sharedMesh = mesh;
-        gun.GetComponent<MeshRenderer>().sharedMaterials = rifle.sharedMaterials;
-        var hand = anim.GetBoneTransform(HumanBodyBones.RightHand);
-        gun.transform.position = hand.position + go.transform.forward * 0.24f;
-        gun.transform.rotation = go.transform.rotation; gun.transform.SetParent(hand, true);
-        var muzzle = new GameObject("FirePoint").transform; muzzle.SetParent(gun.transform, false); muzzle.localPosition = Vector3.forward * 0.41f;
-        Set(combat, "firePoint", muzzle);
-        Set(combat, "weaponVisual", gun.transform);
     }
     private static GameObject CreateBoss(string name, int tier)
     {
@@ -274,7 +194,7 @@ public static class BeachFreeAssetsSetup
             var button = (UnityEngine.UI.Button)array.GetArrayElementAtIndex(i).objectReferenceValue; var rect = (RectTransform)button.transform;
             rect.sizeDelta = new Vector2(230, 260); rect.anchoredPosition = new Vector2((i - (array.arraySize - 1) * 0.5f) * 252f, 25);
             button.image.color = new Color32(52, 148, 170, 255);
-            var label = button.GetComponentInChildren<TextMeshProUGUI>(); label.fontSize = 23; label.text = catalog.characters[i].title + "\n<size=65%>" + (i == 0 ? "已解锁" : "广告解锁") + "</size>";
+            var label = button.GetComponentInChildren<TextMeshProUGUI>(); label.fontSize = 23; label.text = catalog.characters[i].title + "\n<size=80%>" + (i == 0 ? "已解锁" : "广告解锁") + "</size>";
             label.rectTransform.anchorMin = new Vector2(0, 0); label.rectTransform.anchorMax = new Vector2(1, 0); label.rectTransform.pivot = new Vector2(0.5f, 0);
             label.rectTransform.sizeDelta = new Vector2(-14, 60); label.rectTransform.anchoredPosition = new Vector2(0, 12);
             var portrait = rect.Find("Portrait") as RectTransform;
@@ -315,20 +235,37 @@ public static class BeachFreeAssetsSetup
         {
             SceneManager.SetActiveScene(temp);
             var actor = UnityEngine.Object.Instantiate(prefab); actor.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            foreach (var lod in actor.GetComponentsInChildren<LODGroup>()) lod.ForceLOD(0);
+            foreach (var renderer in actor.GetComponentsInChildren<Renderer>().Where(r => r.name.EndsWith("_LOD1"))) renderer.enabled = false;
             foreach (var t in actor.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 31;
             var animator = actor.GetComponent<Animator>(); animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            animator.Rebind(); animator.Update(0f); if (human && animator.layerCount > 1) animator.SetLayerWeight(1, 0f);
-            animator.Play(human ? "Idle_Guard_AR" : "Idle", 0, 0.3f); animator.Update(0.15f);
-            if (pose != null)
+            if (animator.runtimeAnimatorController != null)
             {
-                if (human) { animator.SetLayerWeight(1, 1f); animator.Play(pose, 1, 0.3f); }
-                else animator.Play(pose, 0, 0.3f);
-                animator.Update(0.15f);
+                animator.Rebind(); animator.Update(0f); if (human && animator.layerCount > 1) animator.SetLayerWeight(1, 0f);
+                animator.Play(human ? "Idle_Guard_AR" : "Idle", 0, 0.3f); animator.Update(0.15f);
+                if (pose != null)
+                {
+                    if (human) { animator.SetLayerWeight(1, 1f); animator.Play(pose, 1, 0.3f); }
+                    else animator.Play(pose, 0, 0.3f);
+                    animator.Update(0.15f);
+                }
             }
             var camera = new GameObject("ArtCaptureCamera", typeof(Camera)).GetComponent<Camera>(); captureCamera = camera; camera.orthographic = true; camera.cullingMask = 1 << 31;
             camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(0.86f, 0.95f, 0.96f, human ? 0f : 1f);
-            Bounds bounds = actor.GetComponentsInChildren<Renderer>().First().bounds;
-            foreach (var r in actor.GetComponentsInChildren<Renderer>()) bounds.Encapsulate(r.bounds);
+            Bounds bounds = new Bounds(); bool hasBounds = false;
+            foreach (var r in actor.GetComponentsInChildren<Renderer>().Where(r => !r.name.EndsWith("_LOD1")))
+            {
+                var skinned = r as SkinnedMeshRenderer;
+                if (skinned != null && actor.GetComponent<LODGroup>() != null)
+                {
+                    var baked = new Mesh(); skinned.BakeMesh(baked);
+                    foreach (var vertex in baked.vertices)
+                    { var p = skinned.transform.TransformPoint(vertex); if (!hasBounds) { bounds = new Bounds(p, Vector3.zero); hasBounds = true; } else bounds.Encapsulate(p); }
+                    UnityEngine.Object.DestroyImmediate(baked);
+                }
+                else if (!hasBounds) { bounds = r.bounds; hasBounds = true; }
+                else bounds.Encapsulate(r.bounds);
+            }
             camera.orthographicSize = Mathf.Max(bounds.extents.y, bounds.extents.x) * 1.15f;
             camera.transform.position = bounds.center + new Vector3(2, 0.8f, 5).normalized * 10;
             camera.transform.LookAt(bounds.center); camera.nearClipPlane = 0.1f; camera.farClipPlane = 25;

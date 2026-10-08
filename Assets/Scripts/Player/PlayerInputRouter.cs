@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 /// <summary>One command snapshot shared by locomotion, camera and combat. Touch never synthesizes gun clicks.</summary>
 [DefaultExecutionOrder(-100)]
@@ -12,9 +13,12 @@ public sealed class PlayerInputRouter : MonoBehaviour
     [SerializeField] private KeyCode reloadKey = KeyCode.R;
     [SerializeField] private KeyCode switchModeKey = KeyCode.B;
     private Vector2 touchMove, touchLook;
+    private readonly HashSet<int> fireOwners = new HashSet<int>();
     private bool touchFire, touchAim, touchCrouch, touchRun, jumpQueued, reloadQueued;
     private bool waitForMouseRelease;
-    private bool previousMouseSimulation;
+    private static readonly HashSet<PlayerInputRouter> mouseSimulationOwners = new HashSet<PlayerInputRouter>();
+    private static bool previousMouseSimulation;
+    private bool ownsMouseSimulation;
     public bool GameplayEnabled { get; private set; }
     public bool TouchPreview { get; private set; }
     public bool UsesTouch => Application.isMobilePlatform || TouchPreview || Input.touchCount > 0;
@@ -29,12 +33,28 @@ public sealed class PlayerInputRouter : MonoBehaviour
     public bool JumpPressed { get; private set; }
     public bool ReloadPressed { get; private set; }
     public bool ModePressed { get; private set; }
+    public float MouseSensitivity { get; private set; } = 1f;
+    public float TouchSensitivity { get; private set; } = 1f;
+    public float AimSensitivity { get; private set; } = 0.75f;
+    public bool InvertLookY { get; private set; }
+    public void ApplySettings(BeachProfile settings)
+    {
+        MouseSensitivity = Mathf.Clamp(settings.mouseSensitivity, 0.25f, 3f);
+        TouchSensitivity = Mathf.Clamp(settings.touchSensitivity, 0.25f, 3f);
+        AimSensitivity = Mathf.Clamp(settings.aimSensitivity, 0.25f, 1.5f);
+        InvertLookY = settings.invertLookY;
+    }
 
     private void Awake()
     {
-        previousMouseSimulation = Input.simulateMouseWithTouches;
+        if (ownsMouseSimulation) return;
+        mouseSimulationOwners.RemoveWhere(owner => owner == null);
+        if (mouseSimulationOwners.Count == 0) previousMouseSimulation = Input.simulateMouseWithTouches;
+        mouseSimulationOwners.Add(this); ownsMouseSimulation = true;
         Input.simulateMouseWithTouches = false;
     }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetMouseOwners() => mouseSimulationOwners.Clear();
 
     private void Update()
     {
@@ -57,12 +77,24 @@ public sealed class PlayerInputRouter : MonoBehaviour
         ApplyCursor();
     }
 
-    public void SetMove(Vector2 value) { if (GameplayEnabled) touchMove = Vector2.ClampMagnitude(value, 1f); }
+    public void SetMove(Vector2 value)
+    {
+        if (!GameplayEnabled) return;
+        touchMove = Vector2.ClampMagnitude(value, 1f);
+        touchRun = BeachTouchMath.ShouldRun(touchMove.magnitude, touchRun);
+    }
     public void AddLook(Vector2 degrees) { if (GameplayEnabled) touchLook += degrees; }
-    public void SetFire(bool value) { touchFire = GameplayEnabled && value; }
+    public void SetFire(bool value) => SetFire(value, 0);
+    public void SetFire(bool value, int owner)
+    {
+        if (value && GameplayEnabled) fireOwners.Add(owner); else fireOwners.Remove(owner);
+        touchFire = fireOwners.Count > 0;
+    }
+    public void SetCrouch(bool value) { touchCrouch = GameplayEnabled && value; }
     public void ToggleAim() { if (GameplayEnabled) touchAim = !touchAim; }
     public void ToggleCrouch() { if (GameplayEnabled) touchCrouch = !touchCrouch; }
-    public void ToggleRun() { if (GameplayEnabled) touchRun = !touchRun; }
+    // Retained for old serialized touch controls; sprint now belongs to the movement stick.
+    public void ToggleRun() { }
     public void QueueJump() { if (GameplayEnabled) jumpQueued = true; }
     public void QueueReload() { if (GameplayEnabled) reloadQueued = true; }
 
@@ -99,6 +131,7 @@ public sealed class PlayerInputRouter : MonoBehaviour
     private void ClearTouch()
     {
         touchMove = touchLook = Vector2.zero;
+        fireOwners.Clear();
         touchFire = touchAim = touchCrouch = touchRun = jumpQueued = reloadQueued = false;
     }
 
@@ -116,5 +149,10 @@ public sealed class PlayerInputRouter : MonoBehaviour
     }
 
     private void OnDisable() { ClearTouch(); ClearSnapshot(); Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
-    private void OnDestroy() { Input.simulateMouseWithTouches = previousMouseSimulation; }
+    private void OnDestroy()
+    {
+        if (!ownsMouseSimulation) return;
+        mouseSimulationOwners.Remove(this); ownsMouseSimulation = false;
+        Input.simulateMouseWithTouches = mouseSimulationOwners.Count == 0 ? previousMouseSimulation : false;
+    }
 }

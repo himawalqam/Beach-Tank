@@ -23,7 +23,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float maintainDistance = 6f;
     [SerializeField, Min(0.5f)] private float separationRadius = 2.4f;
     [SerializeField, Range(0f, 1f)] private float retreatHealthFraction = 0.25f;
-    [Header("射击：一次蓄力只释放一次射线")]
+    [Header("射击：一次蓄力只释放一个可躲避弹道")]
     [SerializeField] private Transform firePoint;
     [SerializeField, Min(0f)] private float shotDamage = 10f;
     [SerializeField, Min(1f)] private float shotRange = 100f;
@@ -32,6 +32,21 @@ public class EnemyAI : MonoBehaviour
     [SerializeField, Min(0f)] private float attackWindup = 0.45f;
     [SerializeField] private ShotFeedback shotFeedback;
     [SerializeField] private float hitStunDuration = 0.5f;
+    [SerializeField, Min(.1f)] private float hitReactionCooldown = .9f;
+    [Header("渐进火力：fireRate 表示两轮攻击之间的秒数")]
+    [SerializeField] private Vector3 roleIntervalMultipliers = new Vector3(1f, .82f, 1.12f);
+    [SerializeField, Min(1f)] private float openingIntervalMultiplier = 1.6f;
+    [SerializeField, Min(1f)] private float openingWindupMultiplier = 1.35f;
+    [SerializeField, Min(2)] private int fullPressureChapter = 10;
+    [SerializeField, Range(1, 3)] private int burstCount = 1;
+    [SerializeField, Min(2)] private int burstFromChapter = 4;
+    [SerializeField, Range(.1f, .4f)] private float burstInterval = .22f;
+    [Header("Boss 连射配置")]
+    [SerializeField] private Vector3 bossIntervals = new Vector3(1.8f, 1.55f, 1.35f);
+    [SerializeField] private Vector3Int bossBurstCounts = new Vector3Int(3, 3, 4);
+    [SerializeField] private Vector3 bossDamage = new Vector3(14f, 16f, 18f);
+    [SerializeField, Range(.5f, 1f)] private float enrageIntervalMultiplier = .82f;
+    [SerializeField, Range(1f, 1.5f)] private float enrageDamageMultiplier = 1.2f;
     [Header("低空悬浮：每个实例有独立高度 / 速度 / 相位")]
     [SerializeField, Min(0.2f)] private float flightHeight = 1.4f;
     [SerializeField, Min(0f)] private float heightVariation = 0.4f;
@@ -68,15 +83,40 @@ public class EnemyAI : MonoBehaviour
     private readonly EnemyShotSchedule attackSchedule = new EnemyShotSchedule();
     private NavMeshPath navigationPath;
     private Vector3 home, lastSeenPoint;
+    private BeachAudio soundscape;
     private float lastSeenAt = float.NegativeInfinity;
     private float nextThink, nextPatrol, stunUntil, personalHeight, bobPhase, preferredRange, cadence, baseSpeed;
     private float waterHeightOffset;
     private bool visible, hasHome;
     private bool encounterActive = true;
+    private int encounterChapter = 1, configuredBossTier;
+    private bool bossEnraged;
+    private float nextHitReaction;
+    private float PressureProgress => Mathf.Clamp01((encounterChapter - 1f) / Mathf.Max(1f, fullPressureChapter - 1f));
+    public float EffectiveFireInterval => configuredBossTier > 0
+        ? bossIntervals[configuredBossTier - 1] * (bossEnraged ? enrageIntervalMultiplier : 1f)
+        : fireRate * cadence * Mathf.Lerp(openingIntervalMultiplier, 1f, PressureProgress);
+    public float EffectiveWindup => attackWindup * Mathf.Lerp(openingWindupMultiplier, 1f, PressureProgress);
+    public int EffectiveBurstCount => configuredBossTier > 0 ? Mathf.Clamp(bossBurstCounts[configuredBossTier - 1], 1, 4)
+        : encounterChapter >= burstFromChapter ? burstCount : 1;
+    public void ConfigureChapterPressure(int chapter) => encounterChapter = Mathf.Clamp(chapter, 1, BeachChapterCatalog.ChapterCount);
     private int idleHash, moveHash, attackHash, hitHash, deathHash, playedHash;
+    private static readonly int MoveXHash = Animator.StringToHash("MoveX"), MoveZHash = Animator.StringToHash("MoveZ");
+    private bool directionalAnimation;
     private bool CanNavigate => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
     private bool TargetConcealedByWater => refuge != null && playerTarget == refuge.transform && refuge.IsInWater
         && (habitat == null || !habitat.IsWater);
+    private BeachEnemyArchetype archetype;
+    private BeachOperationEnemy operationEnemy;
+    public void BindOperation(BeachOperationEnemy role) => operationEnemy = role;
+    public bool OperationInterrupted => !encounterActive || currentState == AIState.Dead || currentState == AIState.Hit && Time.time < stunUntil;
+    public void ArchetypeMove(Vector3 point) { currentState=AIState.Pursue; Navigate(point); UpdateMovementAnimation(); }
+    public void ArchetypeStop() { Stop(); UpdateMovementAnimation(); }
+    public void ArchetypeFace(Vector3 direction)
+    {
+        direction.y = 0f;
+        if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetRegistry() { activeEnemies.Clear(); nextIdentity = 0; }
@@ -87,6 +127,7 @@ public class EnemyAI : MonoBehaviour
         animator = GetComponent<Animator>();
         health = GetComponent<Health>();
         habitat = GetComponent<EnemyHabitat>();
+        archetype = GetComponent<BeachEnemyArchetype>();
         if (shotFeedback == null) shotFeedback = GetComponent<ShotFeedback>();
         baseSpeed = agent.speed;
         idleHash = Animator.StringToHash(idleAnimation);
@@ -94,24 +135,33 @@ public class EnemyAI : MonoBehaviour
         attackHash = Animator.StringToHash(attackAnimation);
         hitHash = Animator.StringToHash(hitAnimation);
         deathHash = Animator.StringToHash(deathAnimation);
+        bool moveX = false, moveZ = false;
+        foreach (var parameter in animator.parameters)
+        {
+            if (parameter.type != AnimatorControllerParameterType.Float) continue;
+            moveX |= parameter.nameHash == MoveXHash; moveZ |= parameter.nameHash == MoveZHash;
+        }
+        directionalAnimation = moveX && moveZ;
         animator.applyRootMotion = false;
     }
     private void OnEnable()
     {
+        if (soundscape == null) soundscape = BeachAudio.FindInScene(this);
         encounterActive = true;
         identity = nextIdentity++;
         if (!activeEnemies.Contains(this)) activeEnemies.Add(this);
         health.OnDeath += HandleDeath;
         health.OnTakeDamageEvent += HandleTakeDamage;
         role = (EnemyTactics.Role)(identity % 3);
-        agent.speed = baseSpeed * Random.Range(0.85f, 1.15f) * (role == EnemyTactics.Role.Flanker ? 1.1f : 1f);
+        agent.speed = baseSpeed * (role == EnemyTactics.Role.Flanker ? 1.1f : 1f);
         personalHeight = Mathf.Max(0.4f, flightHeight + Random.Range(-heightVariation, heightVariation));
         if (habitat != null) personalHeight = Random.Range(habitat.FlightHeightRange.x, habitat.FlightHeightRange.y);
         waterHeightOffset = 0f;
         bobPhase = Random.Range(0f, Mathf.PI * 2f);
-        preferredRange = Mathf.Clamp(maintainDistance + Random.Range(-0.8f, 0.8f)
+        preferredRange = Mathf.Clamp(maintainDistance
             + (role == EnemyTactics.Role.Sentinel ? 1.3f : 0f), 3f, attackRange - 1f);
-        cadence = Random.Range(1f, 1.2f);
+        cadence = Mathf.Max(.5f, roleIntervalMultipliers[(int)role]) * (1f + (identity % 5) * .025f);
+        encounterChapter = 1; configuredBossTier = 0; bossEnraged = false; nextHitReaction = 0f;
         agent.baseOffset = personalHeight;
         agent.avoidancePriority = 25 + identity * 7 % 50;
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
@@ -130,6 +180,12 @@ public class EnemyAI : MonoBehaviour
         if (playerTarget != null) return;
         var player = GameObject.FindGameObjectWithTag("Player");
         if (player != null) ConfigureTarget(player.transform, player.GetComponent<PlayerWaterRefuge>());
+    }
+    public void ConfigureBossCombat(int tier, bool enraged)
+    {
+        configuredBossTier = Mathf.Clamp(tier, 1, 3); bossEnraged = enraged;
+        shotDamage = bossDamage[configuredBossTier - 1] * (enraged ? enrageDamageMultiplier : 1f);
+        if (agent != null) agent.speed = baseSpeed * (enraged ? 1.18f : 1f);
     }
     public void ConfigureTarget(Transform target, PlayerWaterRefuge playerRefuge)
     {
@@ -156,8 +212,7 @@ public class EnemyAI : MonoBehaviour
                     ? homeGround.position : agent.nextPosition;
                 hasHome = true;
             }
-            float height = personalHeight + waterHeightOffset + Mathf.Sin(Time.time * hoverBobSpeed + bobPhase) * hoverBobAmplitude;
-            agent.baseOffset = Mathf.Lerp(agent.baseOffset, height, Time.deltaTime * 3f);
+            UpdateHoverHeight(Time.time, Time.deltaTime);
         }
         if (TargetConcealedByWater) { visible = false; CancelPendingShot(); }
         if (currentState == AIState.Hit)
@@ -166,6 +221,8 @@ public class EnemyAI : MonoBehaviour
             currentState = AIState.Search;
             nextThink = 0f;
         }
+        if (operationEnemy != null && operationEnemy.Tick(Time.deltaTime)) return;
+        if(archetype!=null && archetype.Tick(Time.time,Time.deltaTime,TargetConcealedByWater))return;
         if (Time.time >= nextThink)
         {
             nextThink = Time.time + decisionInterval * Random.Range(0.85f, 1.25f);
@@ -173,6 +230,7 @@ public class EnemyAI : MonoBehaviour
         }
         if (visible && playerTarget != null) Face(playerTarget.position - transform.position);
         else if (CanNavigate && agent.velocity.sqrMagnitude > 0.05f) Face(agent.velocity);
+        if (!attackSchedule.IsPending) UpdateMovementAnimation();
         if (attackSchedule.IsPending)
         {
             Vector3 lockedAim;
@@ -185,11 +243,11 @@ public class EnemyAI : MonoBehaviour
         else if (visible && currentState == AIState.Engage && CanNavigate && !agent.pathPending)
         {
             Vector3 aim = playerCollider != null ? playerCollider.bounds.center : playerTarget.position + Vector3.up;
-            if (attackSchedule.TryBegin(Time.time, fireRate * cadence, attackWindup, aim))
+            if (attackSchedule.TryBegin(Time.time, EffectiveFireInterval, EffectiveWindup, aim, EffectiveBurstCount, burstInterval))
             {
                 Stop();
                 Play(attackHash);
-                if (shotFeedback != null) shotFeedback.BeginCharge(firePoint, aim, attackWindup);
+                if (shotFeedback != null) shotFeedback.BeginCharge(firePoint, aim, EffectiveWindup);
             }
         }
     }
@@ -236,7 +294,7 @@ public class EnemyAI : MonoBehaviour
             }
             else { CancelPendingShot(); Stop(); return; }
         }
-        if (habitat != null && habitat.IsWater && waterZone != null && CanNavigate)
+        if (habitat != null && !habitat.GroundedMovement && habitat.IsWater && waterZone != null && CanNavigate)
         {
             Vector3 surface;
             NavMeshHit ground;
@@ -248,11 +306,16 @@ public class EnemyAI : MonoBehaviour
         if (!visible)
         {
             CancelPendingShot();
-            if (Time.time - lastSeenAt <= memoryDuration)
+            if (playerTarget != null && !TargetConcealedByWater && (playerHealth == null || !playerHealth.IsDead))
+            {
+                currentState = AIState.Pursue;
+                Navigate(playerTarget.position);
+            }
+            else if (Time.time - lastSeenAt <= memoryDuration)
             {
                 currentState = AIState.Search;
                 // Last known position still respects the enemy's own habitat.
-                Navigate(EnemyTactics.Slot(lastSeenPoint, identity, preferredRange, 0f));
+                Navigate(lastSeenPoint);
             }
             else
             {
@@ -263,7 +326,6 @@ public class EnemyAI : MonoBehaviour
                     Navigate(EnemyTactics.Slot(home, identity, Random.Range(2f, patrolRadius), Random.Range(-180f, 180f)));
                 }
             }
-            UpdateMovementAnimation();
             return;
         }
         lastSeenPoint = playerTarget.position;
@@ -275,20 +337,21 @@ public class EnemyAI : MonoBehaviour
         bool retreat = health.CurrentHealth < health.MaxHealth * retreatHealthFraction;
         bool allyBlocking = distance <= attackRange && AllyBlocksFire();
         if (retreat) radius = attackRange + 3f;
-        else if (role == EnemyTactics.Role.Flanker) angle = Mathf.Sin(Time.time * 0.22f + bobPhase) * 55f;
-        else if (role == EnemyTactics.Role.Skirmisher) angle = Mathf.Sin(Time.time * 0.5f + bobPhase) * 20f;
+        else if (role == EnemyTactics.Role.Flanker) angle = identity % 2 == 0 ? 32f : -32f;
         if (allyBlocking) angle += identity % 2 == 0 ? 45f : -45f;
         Vector3 separation = GetSeparation();
-        Vector3 goal = EnemyTactics.Slot(lastSeenPoint, identity, radius, angle) + separation;
+        // Approach from the current lane, with a modest fixed flank. Stable positions allow readable attacks.
+        Vector3 outward = -delta.normalized;
+        if(outward.sqrMagnitude < .1f) outward = transform.forward;
+        Vector3 goal = lastSeenPoint + Quaternion.Euler(0,angle,0)*outward*radius + separation;
         currentState = retreat ? AIState.Retreat : distance > attackRange ? AIState.Pursue
             : allyBlocking || separation.sqrMagnitude > 0.5f || distance < 3f ? AIState.Reposition : AIState.Engage;
         if (currentState != AIState.Engage) CancelPendingShot();
         if (!attackSchedule.IsPending)
         {
             Vector3 toGoal = transform.position - goal; toGoal.y = 0f;
-            if (currentState == AIState.Engage && (role == EnemyTactics.Role.Sentinel || toGoal.sqrMagnitude < 2f)) Stop();
+            if (currentState == AIState.Engage && distance >= preferredRange - 1f) Stop();
             else Navigate(goal);
-            UpdateMovementAnimation();
         }
     }
     private Vector3 GetSeparation()
@@ -330,7 +393,26 @@ public class EnemyAI : MonoBehaviour
         return false;
     }
     private void Stop() { if (CanNavigate) agent.isStopped = true; }
-    private void UpdateMovementAnimation() { Play(CanNavigate && !agent.isStopped && agent.velocity.sqrMagnitude > 0.02f ? moveHash : idleHash); }
+    private void UpdateHoverHeight(float now, float deltaTime)
+    {
+        if (!CanNavigate) return;
+        if (habitat != null && habitat.GroundedMovement) { agent.baseOffset = 0f; return; }
+        float height = personalHeight + waterHeightOffset + Mathf.Sin(now * hoverBobSpeed + bobPhase) * hoverBobAmplitude;
+        agent.baseOffset = Mathf.Lerp(agent.baseOffset, height, deltaTime * 3f);
+    }
+    private void UpdateMovementAnimation()
+    {
+        Vector3 velocity = CanNavigate && !agent.isStopped ? agent.velocity : Vector3.zero;
+        velocity.y = 0f;
+        bool moving = velocity.sqrMagnitude > .02f;
+        if (directionalAnimation)
+        {
+            Vector3 local = moving ? transform.InverseTransformDirection(velocity) / Mathf.Max(.1f, agent.speed) : Vector3.zero;
+            Vector2 direction = Vector2.ClampMagnitude(new Vector2(local.x, local.z), 1f);
+            animator.SetFloat(MoveXHash, direction.x); animator.SetFloat(MoveZHash, direction.y);
+        }
+        Play(moving ? moveHash : idleHash);
+    }
     private void Play(int hash)
     {
         if (!animator.HasState(0, hash)) return;
@@ -348,16 +430,21 @@ public class EnemyAI : MonoBehaviour
     }
     private void HandleTakeDamage(float amount)
     {
+        if (soundscape != null) soundscape.Play(BeachAudioCue.Hit, transform.position);
         if (health.IsDead || currentState == AIState.Dead) return;
+        // A held automatic weapon must not indefinitely reset every enemy's windup.
+        if (Time.time < nextHitReaction) return;
+        nextHitReaction = Time.time + hitReactionCooldown;
         currentState = AIState.Hit;
         stunUntil = Time.time + hitStunDuration;
         CancelPendingShot();
-        attackSchedule.DelayUntil(stunUntil + fireRate * 0.5f);
+        attackSchedule.DelayUntil(stunUntil + .15f);
         Stop();
         Play(hitHash);
     }
     private void HandleDeath()
     {
+        if (soundscape != null) soundscape.Play(BeachAudioCue.EnemyDeath, transform.position);
         currentState = AIState.Dead;
         CancelPendingShot();
         Stop();
@@ -386,12 +473,11 @@ public class EnemyAI : MonoBehaviour
     private void FireAtLockedPoint(Vector3 aimPoint)
     {
         if (firePoint == null || playerTarget == null || TargetConcealedByWater) return;
+        if (soundscape != null) soundscape.Play(BeachAudioCue.EnemyAttack, firePoint.position);
         Vector3 direction = (aimPoint - firePoint.position).normalized;
-        RaycastHit hit;
-        bool hasHit = hitscan.TryGetHit(new Ray(firePoint.position, direction), shotRange, hitMask, transform, out hit);
-        bool damaged = hasHit && HitscanWeapon.ApplyDamage(hit, shotDamage, playerTarget);
-        if (shotFeedback != null) shotFeedback.ShowShot(firePoint,
-            hasHit ? hit.point : firePoint.position + direction * shotRange, hasHit, damaged, hasHit ? hit.normal : Vector3.zero);
+        if (shotFeedback != null) shotFeedback.CancelCharge();
+        BeachEnemyBolt.Launch(transform,playerTarget,firePoint.position,aimPoint,shotDamage,hitMask,shotRange,waterZone);
+        BeachVfx.Play(BeachVfx.Cue.Muzzle,firePoint.position,direction);
     }
     private void CancelPendingShot()
     {
@@ -401,7 +487,7 @@ public class EnemyAI : MonoBehaviour
     public void SetEncounterActive(bool active)
     {
         encounterActive = active;
-        if (!active) CancelPendingShot();
+        if (!active) { CancelPendingShot(); if(archetype!=null)archetype.Cancel(); }
     }
     private void OnDisable()
     {

@@ -1,42 +1,48 @@
 using UnityEngine;
 
-/// <summary>Screen adaptation changes widths/heights only; Canvas and child scales remain one.</summary>
+/// <summary>Mobile cards in reference units; CanvasScaler owns the root scale.</summary>
 [ExecuteAlways, DisallowMultipleComponent]
 public sealed class BeachHUDLayout : MonoBehaviour
 {
+    [SerializeField] private Vector2 pausePosition = new Vector2(-70,-147);
+    [SerializeField] private float waterRecoveryGap = 26;
     private RectTransform safe, hud;
     private Vector2 lastSize;
-    private static readonly string[] Panels = { "StartPanel", "UpgradePanel", "PausePanel", "ResultPanel", "SupplyPanel", "AdPlaceholderPanel", "RevivePanel" };
-    private void OnEnable() { safe = transform.Find("SafeArea") as RectTransform; hud = safe != null ? safe.Find("GameplayHUD") as RectTransform : null; lastSize = Vector2.zero; }
+    private void OnEnable()
+    {
+        safe = transform.Find("SafeArea") as RectTransform;
+        hud = safe != null ? safe.Find("GameplayHUD") as RectTransform : null;
+        lastSize = Vector2.zero;
+    }
     private void LateUpdate()
     {
         if (safe == null || hud == null || safe.rect.size == lastSize || safe.rect.width <= 0f) return;
         lastSize = safe.rect.size;
-        float width = Mathf.Min(600f, lastSize.x * 0.38f);
-        Width(hud.Find("WaveBackdrop"), width); Width(hud.Find("Wave"), width - 24f); Width(hud.Find("Encounter"), width - 24f);
-        var health = (RectTransform)hud.Find("HealthPanel");
-        Width(health, Mathf.Min(250f, lastSize.x * 0.16f)); health.anchoredPosition = new Vector2(20f + health.sizeDelta.x * 0.5f, -59f);
-        float walletWidth = Mathf.Min(192f, lastSize.x * 0.15f);
-        var wallet = (RectTransform)safe.Find("WalletBackdrop"); var label = (RectTransform)safe.Find("Wallet");
-        Width(wallet, walletWidth); Width(label, walletWidth - 16f);
-        wallet.anchoredPosition = label.anchoredPosition = new Vector2(-20f - walletWidth * 0.5f, -40f);
-        float magazineWidth = Mathf.Min(300f, lastSize.x * 0.38f);
-        Width(hud.Find("CombatHUD"), magazineWidth);
-        var icon = hud.Find("WaterRecoveryIcon") as RectTransform;
-        if (icon != null) icon.anchoredPosition = new Vector2(magazineWidth * 0.5f + 28f, 66f);
-        var view = GetComponent<BeachRunUI>();
-        foreach (string panel in Panels)
-        {
-            var card = safe.Find(panel + "/Card") as RectTransform;
-            if (card == null) continue;
-            bool ammoOnly = panel == "SupplyPanel" && view != null && view.AmmoOnlySupply;
-            card.sizeDelta = new Vector2(Mathf.Min(panel == "RevivePanel" || ammoOnly ? 580f : 860f, lastSize.x * 0.84f),
-                Mathf.Min(panel == "RevivePanel" ? 380f : ammoOnly ? 420f : 560f, lastSize.y * 0.80f));
-        }
+        float missionWidth = Mathf.Min(880f, lastSize.x * .59f);
+        Box(hud.Find("WaveBackdrop"), new Vector2(.5f,1), new Vector2(0,-80), new Vector2(missionWidth,132));
+        Box(hud.Find("Wave"), new Vector2(.5f,1), new Vector2(0,-49), new Vector2(missionWidth-48,48));
+        Box(hud.Find("Encounter"), new Vector2(.5f,1), new Vector2(0,-105), new Vector2(missionWidth-48,52));
+        float dock = Mathf.Min(520f, lastSize.x * .36f);
+        float leftWidth = (dock-14f)*.46f, rightWidth=(dock-14f)*.54f;
+        Box(hud.Find("HealthPanel"), new Vector2(.5f,0), new Vector2(-dock*.5f+leftWidth*.5f,78), new Vector2(leftWidth,104));
+        Box(hud.Find("CombatHUD"), new Vector2(.5f,0), new Vector2(dock*.5f-rightWidth*.5f,78), new Vector2(rightWidth,104));
+        Box(hud.Find("AdventureHUD/ProgressPanel"), new Vector2(.5f,0), new Vector2(0,151), new Vector2(dock,28));
+        Box(hud.Find("AdventureHUD/XPTrack"), new Vector2(.5f,0), new Vector2(0,178), new Vector2(dock,7));
+        Box(hud.Find("WaterRecoveryIcon"), new Vector2(.5f,0), new Vector2(-dock*.5f-waterRecoveryGap,78),new Vector2(38,38));
+        float walletWidth=Mathf.Min(200f,lastSize.x*.14f);
+        Box(safe.Find("WalletBackdrop"),Vector2.one,new Vector2(-walletWidth*.5f-20,-49),new Vector2(walletWidth,70));
+        Box(safe.Find("Wallet"),Vector2.one,new Vector2(-walletWidth*.5f-20,-49),new Vector2(walletWidth-20,60));
+        Box(hud.Find("Pause"),Vector2.one,pausePosition,new Vector2(104,104));
+        Box(hud.Find("CollectSupply"),new Vector2(.5f,0),new Vector2(0,259),new Vector2(320,100));
+        Box(hud.Find("InteractionBackdrop"),new Vector2(.5f,0),new Vector2(0,304),new Vector2(540,202));
+        Box(hud.Find("SupplyHint"),new Vector2(.5f,0),new Vector2(0,350),new Vector2(540,64));
+        Box(hud.Find("AdventureHUD/Feedback"),new Vector2(.5f,1),new Vector2(0,-179),new Vector2(Mathf.Min(740,lastSize.x*.55f),48));
     }
-    private static void Width(Transform item, float width)
+    private static void Box(Transform item, Vector2 anchor, Vector2 position, Vector2 size)
     {
         if (item == null) return;
-        var rect = (RectTransform)item; rect.sizeDelta = new Vector2(Mathf.Max(1f, width), rect.sizeDelta.y);
+        var rect=(RectTransform)item;
+        rect.anchorMin=rect.anchorMax=anchor; rect.pivot=new Vector2(.5f,.5f);
+        rect.sizeDelta=size; rect.anchoredPosition=position;
     }
 }

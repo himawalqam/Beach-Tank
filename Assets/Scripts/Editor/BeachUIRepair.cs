@@ -33,21 +33,22 @@ public static class BeachUIRepair
             count++;
         }
         AssetDatabase.SaveAssets();
+        if (count == 2) BeachPhoneUISetup.Install();
         return "Repaired anchors, modal bounds, HUD text space and responsive rows in " + count + " scenes. Edit Mode only.";
     }
     private static void Prepare(Transform root)
     {
-        var canvas = root.GetComponent<Canvas>(); var scaler = root.GetComponent<UnityEngine.UI.CanvasScaler>();
+        var scaler = root.GetComponent<UnityEngine.UI.CanvasScaler>();
         if (scaler != null)
         {
-            Undo.RecordObject(scaler, "Keep UI scale at one");
-            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ConstantPixelSize; scaler.scaleFactor = 1f;
+            Undo.RecordObject(scaler, "Scale UI to screen height");
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1600, 900); scaler.matchWidthOrHeight = 1f;
         }
-        if (canvas != null) { Undo.RecordObject(canvas, "Keep canvas scale at one"); canvas.scaleFactor = 1f; }
         foreach (var rect in root.GetComponentsInChildren<RectTransform>(true))
         {
             Undo.RecordObject(rect, "Repair UI anchors");
-            rect.localScale = Vector3.one;
+            if (rect.transform != root) rect.localScale = Vector3.one;
         }
         foreach (var label in root.GetComponentsInChildren<TextMeshProUGUI>(true))
         {

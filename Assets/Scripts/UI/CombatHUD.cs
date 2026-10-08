@@ -11,7 +11,9 @@ public class CombatHUD : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Image spinnerImage;
     [SerializeField] private UnityEngine.UI.Image reloadFill;
     [SerializeField] private TextMeshProUGUI ammoLabel;
+    [SerializeField] private TextMeshProUGUI reserveLabel;
     [SerializeField] private TextMeshProUGUI modeLabel;
+    [SerializeField] private TextMeshProUGUI weaponLabel;
     private int lastAmmo = -1;
     private int lastMaxAmmo = -1;
     private int lastReserve = -1;
@@ -33,6 +35,7 @@ public class CombatHUD : MonoBehaviour
 
         UpdateAmmoLabel(false);
         UpdateReloadVisuals();
+        if (weaponLabel != null && weaponLabel.text != playerCombat.WeaponTitle) weaponLabel.text = playerCombat.WeaponTitle;
 
         if (playerCombat.CurrentFireMode != lastFireMode)
         {
@@ -44,7 +47,9 @@ public class CombatHUD : MonoBehaviour
     {
         if (spinnerImage == null) spinnerImage = FindChild<UnityEngine.UI.Image>("WeaponSpinner");
         if (ammoLabel == null) ammoLabel = FindChild<TextMeshProUGUI>("AmmoValue");
+        if (reserveLabel == null) reserveLabel = FindChild<TextMeshProUGUI>("ReserveValue");
         if (modeLabel == null) modeLabel = FindChild<TextMeshProUGUI>("FireMode");
+        if (weaponLabel == null) weaponLabel = FindChild<TextMeshProUGUI>("WeaponTitle");
         if (reloadFill != null)
         {
             reloadFill.type = UnityEngine.UI.Image.Type.Filled;
@@ -80,7 +85,9 @@ public class CombatHUD : MonoBehaviour
         lastAmmo = playerCombat.CurrentAmmo;
         lastMaxAmmo = playerCombat.MaxAmmo;
         lastReserve = playerCombat.ReserveAmmo;
-        ammoLabel.text = string.Format("{0:00}<size=60%> / {1:00}  ·  备弹 {2:00}</size>", lastAmmo, lastMaxAmmo, lastReserve);
+        ammoLabel.text = reserveLabel != null ? string.Format("{0:00} / {1:00}", lastAmmo, lastMaxAmmo)
+            : string.Format("{0:00}<size=60%> / {1:00}  ·  备弹 {2:00}</size>", lastAmmo, lastMaxAmmo, lastReserve);
+        if (reserveLabel != null) reserveLabel.text = "备弹 " + lastReserve.ToString("00");
         ammoLabel.color = lastAmmo <= 5 ? new Color(1f, 0.65f, 0.45f) : new Color32(255, 247, 223, 255);
     }
 

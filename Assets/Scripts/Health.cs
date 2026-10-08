@@ -16,11 +16,22 @@ public class Health : MonoBehaviour, IDamageable
     private float currentHealth;
     private bool isDead;
     private float protectedUntil;
+    private Func<bool> missionDamageAllowed;
+    public void SetMissionDamageGate(Func<bool> allowed) => missionDamageAllowed = allowed;
+    private Func<float> missionDamageScale;
+    public void SetMissionDamageScale(Func<float> scale) => missionDamageScale = scale;
 
     // 实现接口：向外公开当前血量（只读）
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
     public bool IsDead => isDead;
+    public void Protect(float seconds) => protectedUntil = Mathf.Max(protectedUntil, Time.time + Mathf.Max(0f, seconds));
+    public void IncreaseMaximum(float amount)
+    {
+        if (isDead || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+        maxHealth = Mathf.Min(10000f, maxHealth + amount);
+        Heal(amount + 12f);
+    }
     public void SetEncounterMaxHealth(float value)
     {
         if (float.IsNaN(value) || float.IsInfinity(value)) return;
@@ -64,8 +75,9 @@ public class Health : MonoBehaviour, IDamageable
 
     public void TakeDamage(float amount)
     {
-        if (isDead || Time.time < protectedUntil || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+        if (isDead || Time.time < protectedUntil || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount) || missionDamageAllowed != null && !missionDamageAllowed()) return;
 
+        if (missionDamageScale != null) amount *= Mathf.Clamp(missionDamageScale(), .1f, 1f);
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 

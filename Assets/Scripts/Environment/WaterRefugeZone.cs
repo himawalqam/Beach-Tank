@@ -8,6 +8,16 @@ public sealed class WaterRefugeZone : MonoBehaviour
     [SerializeField, Min(0f)] private float entryDepth = 0.06f;
     [SerializeField, Min(0f)] private float exitTolerance = 0.08f;
     public MeshCollider SurfaceProbe => surfaceProbe;
+    public bool TryRaycastSurface(Ray ray, float distance, out RaycastHit hit)
+    {
+        hit = default;
+        if (!isActiveAndEnabled || surfaceProbe == null || !surfaceProbe.enabled || distance <= 0f) return false;
+        if (surfaceProbe.Raycast(ray, out hit, distance)) return true;
+        // A shot leaving the water meets the back of this one-sided surface mesh.
+        if (!surfaceProbe.Raycast(new Ray(ray.GetPoint(distance), -ray.direction), out hit, distance)) return false;
+        hit.distance = distance - hit.distance;
+        return true;
+    }
 
     // Navigation must not use the player's submerged-feet hysteresis: the baked mesh can sit
     // slightly ABOVE a rendered shoreline. Keep a dry buffer for agents' radii/avoidance.

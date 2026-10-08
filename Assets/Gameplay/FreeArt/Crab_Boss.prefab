@@ -186,8 +186,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 2177009924236299232}
   m_AABB:
-    m_Center: {x: 0, y: 0.0027666853, z: 0.00022007478}
-    m_Extent: {x: 0.012834219, y: 0.007885532, z: 0.0070847785}
+    m_Center: {x: 0, y: -0.00022007432, z: 0.0075986204}
+    m_Extent: {x: 0.012834218, y: 0.0070847794, z: 0.007885534}
   m_DirtyAABB: 0
 --- !u!1 &3452601555479217747
 GameObject:
@@ -268,6 +268,7 @@ GameObject:
   - component: {fileID: 8123866598784988845}
   - component: {fileID: 2420722179177713413}
   - component: {fileID: 847328535382513435}
+  - component: {fileID: 6607892026311948651}
   m_Layer: 0
   m_Name: Crab_Boss
   m_TagString: Untagged
@@ -355,10 +356,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.95
-  m_Height: 2
+  m_Radius: 1.3860956
+  m_Height: 2.7721913
   m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 1.0258137, z: 0.029709935}
 --- !u!114 &604001618441294467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -390,6 +391,7 @@ MonoBehaviour:
   spawnDistance: {x: 15, y: 25}
   flightHeightRange: {x: 0.4, y: 0.5}
   groundedMovement: 1
+  unlockChapter: 1
   shoreClearance: 1.25
 --- !u!114 &2420722179177713413
 MonoBehaviour:
@@ -442,10 +444,23 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 243
-  fireRate: 3
-  attackWindup: 0.8
+  fireRate: 1.5
+  attackWindup: 0.6
   shotFeedback: {fileID: 2420722179177713413}
-  hitStunDuration: 0.5
+  hitStunDuration: 0.1
+  hitReactionCooldown: 1.4
+  roleIntervalMultipliers: {x: 1, y: 0.82, z: 1.12}
+  openingIntervalMultiplier: 1.6
+  openingWindupMultiplier: 1.35
+  fullPressureChapter: 10
+  burstCount: 1
+  burstFromChapter: 4
+  burstInterval: 0.22
+  bossIntervals: {x: 1.8, y: 1.55, z: 1.35}
+  bossBurstCounts: {x: 3, y: 3, z: 4}
+  bossDamage: {x: 14, y: 16, z: 18}
+  enrageIntervalMultiplier: 0.82
+  enrageDamageMultiplier: 1.2
   flightHeight: 1.6
   heightVariation: 0.35
   hoverBobAmplitude: 0.01
@@ -455,6 +470,30 @@ MonoBehaviour:
   attackAnimation: Attack
   hitAnimation: Hit
   deathAnimation: Die
+--- !u!114 &6607892026311948651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5429587101851759778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58334ee44722a344d9f9aff4e9db3227, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  firstSkillDelay: 7
+  skillCooldown: 6.5
+  enragedSkillCooldown: 4.8
+  pulseWarning: 1.35
+  pulseRadius: 3.5
+  pulseDamage: 16
+  airStrikes: 8
+  airInterval: 0.18
+  airWarning: 1.05
+  airSpread: 6
+  airHitRadius: 1.5
+  airDamage: 12
 --- !u!1 &6383391137817655156
 GameObject:
   m_ObjectHideFlags: 0

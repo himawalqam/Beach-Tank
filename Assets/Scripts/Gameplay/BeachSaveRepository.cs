@@ -7,84 +7,103 @@ public interface IBeachStorage
     bool TryWrite(string key, string value);
 }
 
-/// <summary>Small, versioned permanent snapshot; session health/ammo/advertising grants never enter it.</summary>
+/// <summary>Versioned wallet. Keep the existing key so backups and older installs remain recoverable.</summary>
 public sealed class BeachSaveRepository
 {
-    public const string Key = "BeachTank.Progress.v2";
-    public const string BackupKey = Key + ".backup";
+    public const string Key = "BeachTank.Progress.v2", BackupKey = Key + ".backup";
+    public const int Version = 6;
     [Serializable] private sealed class Snapshot
     {
-        public int version, coins, weaponLevel;
+        public int version, coins, weaponLevel, weaponMask, selectedWeapon, characterMask;
+        public int crystals, campRewardDay, campRewardCount;
+        public int[] weaponMastery;
         public string checksum;
     }
     private readonly IBeachStorage storage;
     private string lastValid;
     private bool writable;
     public string Status { get; private set; } = "";
-
     public BeachSaveRepository(IBeachStorage storage) { this.storage = storage; }
-
     public BeachProgress Load(Func<BeachProgress> legacy)
     {
         writable = false;
         string raw, backup;
         if (!storage.TryRead(Key, out raw) || !storage.TryRead(BackupKey, out backup))
         { Status = "存档暂不可读取 · 本次进度不会覆盖旧存档"; return new BeachProgress(); }
-        BeachProgress result;
-        bool future;
-        if (Decode(raw, out result, out future))
-        { writable = true; lastValid = raw; Status = ""; return result; }
-        if (future || IsFuture(backup))
+        BeachProgress result; bool future;
+        if (IsFuture(raw) || IsFuture(backup))
         { Status = "存档来自更新版本 · 旧存档已保留"; return new BeachProgress(); }
-        if (Decode(backup, out result, out future))
-        { writable = true; lastValid = backup; Status = "已恢复备份存档"; return result; }
+        if (Decode(raw, out result, out future)) return Accept(raw, result, "");
+        if (Decode(backup, out result, out future)) return Accept(backup, result, "已恢复备份存档");
         if (!string.IsNullOrEmpty(raw) || !string.IsNullOrEmpty(backup))
         { Status = "存档校验失败 · 旧存档已保留"; return new BeachProgress(); }
         try { result = legacy != null ? legacy() : new BeachProgress(); }
         catch (Exception) { Status = "旧存档暂不可读取"; return new BeachProgress(); }
-        writable = true;
-        // Keep the old v1 keys. Migration only adds v2 after a complete read.
-        Save(result);
+        writable = true; Save(result); return result;
+    }
+    private BeachProgress Accept(string raw, BeachProgress result, string status)
+    {
+        writable = true; lastValid = raw; Status = status;
+        if (JsonUtility.FromJson<Snapshot>(raw).version < Version) Save(result);
         return result;
     }
-
     public bool Save(BeachProgress progress)
     {
         if (!writable || progress == null) return false;
         string next = Encode(progress);
-        // Retain a recoverable complete snapshot before overwriting the primary key.
         if (!storage.TryWrite(BackupKey, lastValid ?? next) || !storage.TryWrite(Key, next))
         { Status = "存档暂未保存 · 请勿关闭游戏"; return false; }
-        lastValid = next;
-        Status = "";
-        return true;
+        lastValid = next; Status = ""; return true;
     }
-
     public static string Encode(BeachProgress progress)
     {
-        return JsonUtility.ToJson(new Snapshot { version = 2, coins = progress.Coins,
-            weaponLevel = progress.WeaponLevel, checksum = Checksum(progress.Coins, progress.WeaponLevel) });
+        var s = new Snapshot { version = Version, coins = progress.Coins, weaponMask = progress.WeaponMask,
+            selectedWeapon = progress.SelectedWeapon, characterMask = progress.CharacterMask, crystals = progress.Crystals,
+            weaponMastery = progress.CopyMastery(), campRewardDay = progress.CampRewardDay, campRewardCount = progress.CampRewardCount };
+        s.checksum = CurrentChecksum(s); return JsonUtility.ToJson(s);
     }
-    private static string Checksum(int coins, int level)
+    private static string CurrentChecksum(Snapshot s)
     {
-        // Detect truncated/accidentally edited data, not an anti-cheat/security mechanism.
-        unchecked { return ((uint)coins * 16777619u ^ (uint)level * 2166136261u ^ 0xBEAC0002u).ToString("X8"); }
+        string values = s.version + ":" + s.coins + ":" + s.crystals + ":" + s.weaponMask + ":" + s.selectedWeapon
+            + ":" + s.characterMask + ":" + s.campRewardDay + ":" + s.campRewardCount + ":" + s.weaponLevel;
+        if (s.weaponMastery != null) foreach (int value in s.weaponMastery) values += ":" + value;
+        uint h = 2166136261; foreach (char c in values) { h ^= c; h = unchecked(h * 16777619); }
+        return h.ToString("X8");
     }
-    private static bool IsFuture(string raw)
-    { BeachProgress ignored; bool future; Decode(raw, out ignored, out future); return future; }
+    private static string LegacyChecksum(int coins, int level)
+    { unchecked { return ((uint)coins * 16777619u ^ (uint)level * 2166136261u ^ 0xBEAC0002u).ToString("X8"); } }
+    private static bool IsFuture(string raw) { BeachProgress ignored; bool future; Decode(raw, out ignored, out future); return future; }
     public static bool Decode(string raw, out BeachProgress progress, out bool future)
     {
         progress = null; future = false;
         if (string.IsNullOrEmpty(raw) || raw.Length > 4096) return false;
         try
         {
-            var s = JsonUtility.FromJson<Snapshot>(raw);
-            if (s == null) return false;
-            future = s.version > 2;
-            if (s.version != 2 || s.coins < 0 || s.weaponLevel < 0 || s.weaponLevel > BeachProgress.MaxWeaponLevel
-                || s.checksum != Checksum(s.coins, s.weaponLevel)) return false;
-            progress = new BeachProgress(s.coins, s.weaponLevel);
-            return true;
+            var s = JsonUtility.FromJson<Snapshot>(raw); if (s == null) return false;
+            future = s.version > Version;
+            if (s.version < 2 || future || s.coins < 0 || s.weaponLevel < 0 || s.weaponLevel > 5) return false;
+            if (s.version == 2)
+            {
+                if (s.checksum != LegacyChecksum(s.coins, s.weaponLevel)) return false;
+                progress = new BeachProgress(s.coins, s.weaponLevel); return true;
+            }
+            int weaponCount = s.version < 5 ? 3 : BeachWeaponCatalog.Count;
+            int characterCount = s.version == 3 ? 4 : s.version == 4 ? 6 : BeachProgress.CharacterCount;
+            if (s.weaponMask < 1 || s.weaponMask >= 1 << weaponCount || (s.weaponMask & 1) == 0 || s.selectedWeapon < 0
+                || s.selectedWeapon >= weaponCount || (s.weaponMask & 1 << s.selectedWeapon) == 0 || s.characterMask < 1
+                || s.characterMask >= 1 << characterCount || (s.characterMask & 1) == 0) return false;
+            if (s.version < Version)
+            {
+                if (s.checksum != LegacyChecksum(s.coins, s.weaponLevel) + ":" + s.weaponMask + ":" + s.selectedWeapon + ":" + s.characterMask) return false;
+                progress = new BeachProgress(s.coins, s.weaponLevel, s.weaponMask, s.selectedWeapon, s.characterMask); return true;
+            }
+            if (s.weaponLevel != 0 || s.crystals < 0 || s.campRewardDay < 0 || s.campRewardCount < 0
+                || s.campRewardCount > BeachRewardService.CampDailyLimit || s.weaponMastery == null || s.weaponMastery.Length != BeachWeaponCatalog.Count
+                || s.checksum != CurrentChecksum(s)) return false;
+            for (int i = 0; i < s.weaponMastery.Length; i++) if (s.weaponMastery[i] < 0 || s.weaponMastery[i] > BeachProgress.MaxMastery
+                || (s.weaponMask & 1 << i) == 0 && s.weaponMastery[i] != 0) return false;
+            progress = new BeachProgress(s.coins, 0, s.weaponMask, s.selectedWeapon, s.characterMask,
+                s.crystals, s.weaponMastery, s.campRewardDay, s.campRewardCount); return true;
         }
         catch (ArgumentException) { return false; }
     }
