@@ -105,6 +105,43 @@ public static class BeachCombatExperienceSetup
             }
             child.state.motion = clip; EditorUtility.SetDirty(child.state); EditorUtility.SetDirty(clip);
         }
+        RepairShootingTorso();
+    }
+    public static string RepairShootingTorso()
+    {
+        Guard();
+        const string originals = "Assets/SciFiWarriorPBRHPPolyart/Animations/", output = "Assets/Animations/WeaponHands/";
+        int curves = 0;
+        foreach (string state in new[] { "Shoot_Autoshot_AR", "Shoot_BurstShot_AR" })
+        {
+            string sourceName = state == "Shoot_Autoshot_AR" ? "Shoot_AutoShot_AR" : state;
+            var original = AssetDatabase.LoadAllAssetsAtPath(originals + sourceName + ".fbx").OfType<AnimationClip>().First(c => !c.name.StartsWith("__"));
+            // The burst take has almost no torso recoil; reuse the existing single-shot upper body.
+            if (state == "Shoot_BurstShot_AR") original = AssetDatabase.LoadAllAssetsAtPath(originals + "Shoot_SingleShot_AR.fbx").OfType<AnimationClip>().First(c => !c.name.StartsWith("__"));
+            float gain = state == "Shoot_Autoshot_AR" ? 1.6f : 1f;
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(output + state + ".anim");
+            if (clip == null) throw new InvalidOperationException("Missing shared firing clip: " + state);
+            Undo.RecordObject(clip, "Restore visible shooting torso recoil");
+            foreach (var binding in AnimationUtility.GetCurveBindings(original).Where(b => b.type == typeof(Animator)
+                && (b.propertyName.StartsWith("Spine") || b.propertyName.StartsWith("Chest") || b.propertyName.StartsWith("UpperChest"))))
+            {
+                var source = AnimationUtility.GetEditorCurve(original, binding);
+                var keys = source.keys;
+                float center = (keys.Min(k => k.value) + keys.Max(k => k.value)) * .5f;
+                float timeScale = clip.length / original.length;
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    keys[i].time *= timeScale;
+                    keys[i].value = Mathf.Clamp(center + (keys[i].value - center) * gain, -1f, 1f);
+                    keys[i].inTangent *= gain / timeScale;
+                    keys[i].outTangent *= gain / timeScale;
+                }
+                AnimationUtility.SetEditorCurve(clip, binding, new AnimationCurve(keys) { preWrapMode = source.preWrapMode, postWrapMode = source.postWrapMode });
+                curves++;
+            }
+            EditorUtility.SetDirty(clip); AssetDatabase.SaveAssetIfDirty(clip);
+        }
+        return curves + " native shooting torso curves restored/amplified; arms, fingers, root, legs and head unchanged";
     }
     public static string RepairCombatAndGuidance()
     {

@@ -42,10 +42,10 @@ public sealed class BeachChapterDefinition
     public string ObjectiveTitle(int wave)
     {
         if (BeachStageCatalog.Get(Id, wave).Operation != BeachOperationKind.None) return StageTitle(wave);
-        if (wave == BeachRunModel.WaveCount && BossTier > 0) return "Boss 战";
+        if (wave == BeachRunModel.WaveCount && BossTier > 0) return "击败首领";
         switch (MissionForWave(wave))
         {
-            case BeachMissionType.Eliminate: return "海滩清理";
+            case BeachMissionType.Eliminate: return "清除敌人";
             case BeachMissionType.Secure: return "夺取信标";
             case BeachMissionType.Recover: return "回收补给";
             case BeachMissionType.Demolish: return "拆除敌方设施";

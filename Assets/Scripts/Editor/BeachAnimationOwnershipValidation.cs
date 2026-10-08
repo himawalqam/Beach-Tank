@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>Disposable Edit Mode fixtures: evaluate real Humanoid layers/IK without moving the player or saving assets.</summary>
 public static class BeachAnimationOwnershipValidation
@@ -272,6 +273,68 @@ public static class BeachAnimationOwnershipValidation
             return checks + " immediate-fire checks passed: all 11 Humanoids / three modes; real Animator and ammunition routine, no Play Mode.";
         }
         finally { UnityEngine.Random.state = randomState; EditorSceneManager.ClosePreviewScene(scene); }
+    }
+
+    public static string ValidateStandingFireMotion()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required.");
+        var scene = EditorSceneManager.NewPreviewScene();
+        var report = new StringBuilder();
+        int checks = 0;
+        try
+        {
+            var cameraObject = new GameObject("Standing fire probe camera", typeof(Camera));
+            SceneManager.MoveGameObjectToScene(cameraObject, scene);
+            var camera = cameraObject.GetComponent<Camera>(); camera.transform.position = new Vector3(0, 1.4f, -3);
+            foreach (var source in BeachUserCharactersSetup.Sources)
+            {
+                var actor = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(BeachUserCharactersSetup.Output + "User_" + source.slug + "_Player.prefab"), scene);
+                try
+                {
+                    var animator = actor.GetComponent<Animator>(); var animation = actor.GetComponent<PlayerAnimation>();
+                    var combat = actor.GetComponent<PlayerCombat>(); var rig = actor.GetComponent<PlayerWeaponPose>();
+                    var movement = actor.GetComponent<PlayerController>(); actor.GetComponent<Health>().ResetHealth();
+                    Call(combat, "Awake"); Call(movement, "Awake"); Call(animation, "Awake");
+                    Set(combat, "aimCamera", camera); Set(combat, "hitMask", (LayerMask)0);
+                    SetMovement(movement, PlayerMovementAnimation.Idle);
+                    foreach (var mode in new[] { FireMode.Single, FireMode.Burst, FireMode.Auto })
+                    {
+                        animator.Rebind(); animator.Update(0f);
+                        animator.Play(animation.MovementStateName(PlayerMovementAnimation.Idle), 0, .25f);
+                        rig.StepPose(1f); animation.PlayShot(mode); rig.ReleaseShotPose();
+                        Vector3 position = actor.transform.position; Quaternion rotation = actor.transform.rotation;
+                        var poses = new Quaternion[41, 3]; float gripError = 0f, torsoMotion = 0f;
+                        for (int frame = 0; frame < 41; frame++)
+                        {
+                            animation.StepLayerWeights(.02f); rig.StepPose(.02f); animator.Update(.02f);
+                            int boneIndex = 0;
+                            foreach (var bone in new[] { HumanBodyBones.Spine, HumanBodyBones.Chest, HumanBodyBones.UpperChest })
+                            {
+                                var transform = animator.GetBoneTransform(bone);
+                                poses[frame, boneIndex++] = transform != null ? transform.localRotation : Quaternion.identity;
+                            }
+                            gripError = Mathf.Max(gripError, Vector3.Distance(animator.GetBoneTransform(HumanBodyBones.LeftHand).position, rig.LeftHandGrip.position));
+                        }
+                        for (int i = 0; i < 41; i++) for (int j = i + 1; j < 41; j++) for (int bone = 0; bone < 3; bone++)
+                            torsoMotion = Mathf.Max(torsoMotion, Quaternion.Angle(poses[i, bone], poses[j, bone]));
+                        string label = source.slug + "/" + mode;
+                        if (torsoMotion < 4.5f || torsoMotion > 10f) throw new InvalidOperationException(label + " standing firing torso outside visible, bounded range: " + torsoMotion + " degrees");
+                        if (gripError > .03f) throw new InvalidOperationException(label + " left hand leaves grip: " + gripError);
+                        if (actor.transform.position != position || Quaternion.Angle(actor.transform.rotation, rotation) > .001f)
+                            throw new InvalidOperationException(label + " firing moves player root");
+                        animation.StopLayer(1);
+                        for (int frame = 0; frame < 40; frame++) { animation.StepLayerWeights(.02f); rig.StepPose(.02f); animator.Update(.02f); }
+                        if (animation.IsWeaponFiring || Mathf.Abs(rig.RightHandIKWeight - 1f) > .001f)
+                            throw new InvalidOperationException(label + " firing does not return to held Idle");
+                        checks += 4;
+                        report.AppendLine(label + ": torso=" + torsoMotion.ToString("F3") + " deg; grip=" + gripError.ToString("F5") + " m");
+                    }
+                }
+                finally { UnityEngine.Object.DestroyImmediate(actor); }
+            }
+            return checks + " standing firing motion/grip/root/release checks passed; real Animator in Edit Mode.\n" + report;
+        }
+        finally { EditorSceneManager.ClosePreviewScene(scene); }
     }
 
     private static void Set(object target, string field, object value) => target.GetType().GetField(field, Hidden).SetValue(target, value);

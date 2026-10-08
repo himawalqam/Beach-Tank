@@ -17,6 +17,36 @@ public static class BeachCombatExperienceValidation
     private static void Field(object owner, string field, object value) => owner.GetType().GetField(field, Hidden).SetValue(owner, value);
     private static T Get<T>(object owner, string field) => (T)owner.GetType().GetField(field, Hidden).GetValue(owner);
     private static void Invoke(object owner, string method) => owner.GetType().GetMethod(method, Hidden).Invoke(owner, null);
+    public static string ChapterDescriptions()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required.");
+        var original = SceneManager.GetActiveScene(); var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+        try
+        {
+            SceneManager.SetActiveScene(scene);
+            var menu = new GameObject("Old chapter copy").AddComponent<BeachChapterMenu>();
+            var old = BeachChapterCatalog.CreateMenuEntries();
+            foreach (var entry in old) entry.description = "保护旧目标";
+            Field(menu, "entries", old); Field(menu, "entriesCurrent", false);
+            int count = 0;
+            for (int chapter = 1; chapter <= BeachChapterCatalog.ChapterCount; chapter++)
+            {
+                var definition = BeachChapterCatalog.Get(chapter);
+                if (menu.Find(chapter).description != definition.Briefing) throw new InvalidOperationException("Stale chapter description: " + chapter);
+                count++;
+                for (int wave = 1; wave <= 3; wave++)
+                {
+                    var stage = BeachStageCatalog.Get(chapter, wave);
+                    if (stage.Operation != BeachOperationKind.None || stage.Mission != BeachMissionType.Eliminate) continue;
+                    string title = definition.ObjectiveTitle(wave);
+                    if (!title.Contains(wave == 3 && definition.BossTier > 0 ? "击败首领" : "清除敌人")) throw new InvalidOperationException("Wrong kill-task title: " + chapter + "/" + wave);
+                    count++;
+                }
+            }
+            return count + " stale-menu and kill/Boss-title checks passed; Edit Mode, no save writes.";
+        }
+        finally { SceneManager.SetActiveScene(original); EditorSceneManager.CloseScene(scene, true); }
+    }
     public static string Players()
     {
         Check(!EditorApplication.isPlayingOrWillChangePlaymode, "Edit Mode only"); checks = 0; maxGripError = 0f;

@@ -21,7 +21,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
     [SerializeField] private BeachChapterScroll scroll;
     private const int VisibleCards = 3;
     private int page, selectedId, unlockedId, dragPage;
-    private bool bound, dragging;
+    private bool bound, dragging, entriesCurrent;
     private Action<int> selected;
     private Action[] cardActions;
     private Tween slide;
@@ -36,7 +36,10 @@ public sealed class BeachChapterMenu : MonoBehaviour
     private void Awake() => EnsureEntries();
     private void EnsureEntries()
     {
-        if (entries == null || entries.Length != BeachChapterCatalog.ChapterCount) entries = BeachChapterCatalog.CreateMenuEntries();
+        if (entriesCurrent) return;
+        // Scene copies can retain old mission descriptions even when the chapter count still matches.
+        entries = BeachChapterCatalog.CreateMenuEntries();
+        entriesCurrent = true;
     }
     public void Open(int unlockedChapter, int currentChapter, Action<int> onSelected)
     {
