@@ -1,5 +1,45 @@
 # Unity Project Context
 
+## 2026-10-07 首批章节机制重构
+
+当前 0.4.0 / code 8 开发者 APK 已生成。用户要求不进入 PlayMode、不提交 Git，改动留在工作区供用户检查。按外部设计提示词默认范围，只完整改造 5/6/8/25 共 12 阶段；其余 21 章保持原实现并提供后续蓝图。新增 Operation 状态接入原 Mission/Director/Health/Run/UI：第五章单束诱导与指挥官窗口，第六章药箱和标记破坏者，第八章两种设施后果与核心，第二十五章设施选择、顺序锚点、幼龙窗口与手动信号。保留即时射击/全上半身动作、广告、触控布局和资产。141 项真实场景机制/导航、20 项原机制、128 项流程/存档、172 项手机布局及既有射击/Animator/hitscan/构筑回归通过。构建 0 errors / 4 已有警告；APK CRC、双 ABI、0.4.0 元数据和同前版 v1/v2 签名通过。真机手感、基础枪实战通关和帧率未测。见 `Docs/Design/ChapterOperations-Implementation-20261007.md`、`Docs/Testing/ChapterOperations-PhoneChecklist-20261007.md`；交付目录 `Builds/Android/ChapterOperations-0.4.0/`。
+
+## 2026-10-06 Imported sky beam effects
+
+User-imported Free3DVFXSamplerVol2 has been selectively integrated after inspecting its MeshFxPlayer, geometry and shaders on Unity 2022.3 / URP 14. Artillery and dragon barrage warnings use ground glyphs matching their original damage radii; impact explosions use a short 6m downward LaserBeam derivative. Damage, warning time and barrage schedule remain unchanged. Originals preserved. 78 new Edit Mode checks, semantic VFX validation, 51 threat checks and 20 chapter checks passed; static rendering inspected. No PlayMode. Android 0.3.2 / code 6 built successfully, ~407.7 MB, 0 errors / 4 existing warnings; APK integrity, two IL2CPP ABIs, version and matching v1/v2 signer verified. Local b03986a, no push; generated TMP atlas cache excluded. Waiting for user phone test. See SkyBeamVfx-20261006.md for artifact/hash and phone checks.
+
+## 2026-10-05 构筑循环重构
+
+最新手机反馈修复：0.3.1 / code 5 已生成，约 407 MB，0 errors / 4 warnings，签名/版本/完整性核验通过。结算四按钮分区；XP 不再弹构筑卡，前两阶段各一次付费三选一（10/15/20 金币），最终阶段直接结算；复活只用 2 海晶或视频。Arisa/Souta/Yong 退役，保留历史库存位，免费起始/回退角色为 Futaba（casual，slot 5）。冲锋蟹根朝向始终对齐锁定方向，模型本身 +Z 正面正确。详见 FeedbackFixes-20261005.md；本轮始终未进入 PlayMode，等待用户实机复验。
+
+最新指示：不再进入 PlayMode。完成全部修改、确认编译并打包，等待用户实机测试。第 1/4/5 章机制改动已完成；没有建立完整 PlayMode 通关或手感验收结论。后续不得把 Edit Mode 检查当成真人游玩验证。
+
+- 当前根目录 D:/unityProject/Beach-Tank，基线 cleanup-branch / 493cf6b；Unity 2022.3.62f3c1 / URP 14 / Android，现有 CoplayDev MCP 已连接。保留用户字体资产修改。
+- 最初允许短时 PlayMode，最新指示已改为禁止；后续仅 Edit Mode、编译与构建，等待用户测试。
+- 审计与阶段记录见 BuildGameplayAudit.md。钱包 v6 只有 Coins/Crystals/稳定库存槽/每枪 Mastery/营地每日奖励配额；旧统一等级按历史价格退款并立即迁移存档。Profile v3 不存角色所有权；旧角色列表先合并到钱包并保存后才移除。
+- BeachRewardService 统一 CampCrystal / Revive / BuildReroll / ResultBonus 核验后的奖励。保留现有 TapADN SDK 和核验流程。营地每日 3 海晶（UTC 日界），广告复活/重抽每章一次，结算追加基础收益 50%。金币救援与广告救援独立可选。
+- BeachEconomyValidation.Run 已在 Unity Edit Mode 通过 71 项行为检查，全部使用内存存储；Unity 编译通过。重新编译暴露既有 SDK 条件编译 CS0414 警告，未改广告 SDK；没有编译 Error。
+- 七个阶段已分别本地提交。最终 Android 开发者 APK 为 0.3.0 / code 4，IL2CPP ARM64 + ARMv7，构建成功（0 errors / 2 warnings），约 500 MB。完整性、版本及与上一版一致的 v1/v2 签名已核验。文件、哈希与用户测试步骤见 BuildReworkUserTest.md。未推送，等待用户测试。
+
+## 2026-10-03 Asian coastal town update
+
+- Baseline `cleanup-branch` HEAD `59dd214`, clean before this task. Official Stylized Asia Demo analyzed read-only before rebuilding the environment in SampleScene. See [AsianCoastalTown.md](AsianCoastalTown.md) for layout, assets, evidence, preserved systems and limitations.
+- SampleScene now has arrival / winding streets / raised shrine courtyard / open Boss terrace, two tidal bridges, authored cover and region-specific objective/spawn points. Legacy environment objects remain in a disabled group. Existing UI dimensions and core player/enemy/save systems are retained.
+- Shared PlayerGameplay weapon layer uses the new UpperBodyWeaponNoHead derivative; original mask and all character/animation assets are preserved. Edit Mode sampling isolates Head/Neck while retaining foregrip IK across all 11 supplied Humanoids.
+- Collider-based NavMesh has short bridge-lip links and a shallow-water navigation exclusion band; deep sea remains navigable for water enemies. No PlayMode, external resource or new plugin. No Graphics/Quality/URP replacement. Device/runtime performance remains unverified.
+- The earlier developer APK/WeChat handoff was interrupted and is not evidence of a successful handoff. Current task prioritizes this user's subsequent environment reconstruction and static validation.
+
+## 2026-10-02 current workspace update
+
+- Current root: `D:/unityProject/Beach-Tank`; Unity `2022.3.62f3c1`, URP 14, active Android target.
+- 2026-10-03 current repair supersedes the earlier locomotion/BGM policy: native locomotion where supplied, explicit per-avatar profiles/fallbacks, shared existing upper-body IK, cached impact fallback plus improved bounded/prewarmed particles, authored button-scale restoration and existing Lobby/Combat BGM enabled. See [CurrentCombatRepair.md](CurrentCombatRepair.md) for actual clip bindings, evidence and files. No Play Mode; authored controls and the robot are preserved. User authorized a developer Android APK and delivery to their WeChat File Transfer Assistant.
+- Current repair baseline: `cleanup-branch`, HEAD `62fdd4b`; clean at start and fetch confirmed 0/0 versus `origin/cleanup-branch`. Current edits belong to this repair. Connection recovered after earlier D3D11 device errors without restarting Editor. Final scene-geometry save audit (1385 checks), AnimeValidation (225) and AttackSchedules (26) passed. Preview callbacks are isolated when preserving scene UI; final PhoneUI repeat passed 172 checks. APK build is in progress; do not enter PlayMode.
+- Latest revision restores cartoon sand, enlarges mobile controls and cards, adds optional button visibility / held feedback, fixes victory-to-next-chapter flow, strengthens bosses and allows both landscape directions. See [MobileComfortRevision.md](MobileComfortRevision.md). User explicitly prohibits Play Mode; use isolated Edit Mode validation and static previews.
+- Follow-up UI sizing is user-authored: joystick 215, most combat buttons keep their original dimensions with 0.7 scale (left fire 0.8). `BeachControlDefaults.dimensions/scales` are authoritative for gameplay and preview. Preserve the authored Toolbar/Handle in both scenes; do not rerun old styling installers to enlarge them.
+- October overhaul: `BeachStageCatalog` defines 25 × 3 distinct stage contracts. Mission rules, new medium-detail characters, prop assets, sand materials, particle pool and bottom-centre HUD are documented in [OctoberGameplayOverhaul.md](OctoberGameplayOverhaul.md).
+- `BeachOverhaulSetup.Install()` authors the revision in Edit Mode. Real PlayerPrefs must be backed up before Play Mode QA and restored afterwards with `BeachOverhaulValidation`.
+- The older generated section below describes the previous checkout and remains historical context.
+
 <!-- unity-onboarding:generated:start -->
 
 ## Project Summary

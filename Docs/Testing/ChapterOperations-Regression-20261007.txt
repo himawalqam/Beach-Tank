@@ -1,0 +1,177 @@
+142 operation behavior/navigation checks passed in Edit Mode; device feel and FPS not measured.
+20 chapter mechanism checks passed in Edit Mode; runtime play feel awaits user testing.
+1092 immediate-fire checks passed: all 11 Humanoids / three modes; real Animator and ammunition routine, no Play Mode.
+2967 real Animator/IK checks in disposable Edit Mode fixtures; no Play Mode.
+arisa/Idle: grip=0.00000 m; forward=1.0000
+arisa/Walk: grip=0.00000 m; forward=1.0000
+arisa/Run: grip=0.00000 m; forward=1.0000
+arisa/Jump: grip=0.00000 m; forward=0.9961
+arisa/Fall: grip=0.00000 m; forward=0.9960
+arisa/Crouch: grip=0.00000 m; forward=1.0000
+arisa/Idle/Shoot_SingleShot_AR: raw recoil=0.08866; solved recoil=0.08866
+arisa/Idle/Shoot_BurstShot_AR: raw recoil=0.03561; solved recoil=0.03561
+arisa/Idle/Shoot_Autoshot_AR: raw recoil=0.05396; solved recoil=0.05396
+arisa/Crouch/Shoot_SingleShot_AR: raw recoil=0.08866; solved recoil=0.08866
+arisa/Crouch/Shoot_BurstShot_AR: raw recoil=0.03561; solved recoil=0.03561
+arisa/Crouch/Shoot_Autoshot_AR: raw recoil=0.05396; solved recoil=0.05396
+arisa/Jump/Shoot_SingleShot_AR: raw recoil=0.06053; solved recoil=0.04852
+arisa/Jump/Shoot_BurstShot_AR: raw recoil=0.02278; solved recoil=0.01660
+arisa/Jump/Shoot_Autoshot_AR: raw recoil=0.03561; solved recoil=0.02703
+baka/Idle: grip=0.00000 m; forward=1.0000
+baka/Walk: grip=0.00000 m; forward=1.0000
+baka/Run: grip=0.00000 m; forward=1.0000
+baka/Jump: grip=0.00000 m; forward=0.9963
+baka/Fall: grip=0.00000 m; forward=0.9963
+baka/Crouch: grip=0.00000 m; forward=1.0000
+baka/Idle/Shoot_SingleShot_AR: raw recoil=0.09840; solved recoil=0.09840
+baka/Idle/Shoot_BurstShot_AR: raw recoil=0.04081; solved recoil=0.04081
+baka/Idle/Shoot_Autoshot_AR: raw recoil=0.06090; solved recoil=0.06090
+baka/Crouch/Shoot_SingleShot_AR: raw recoil=0.09840; solved recoil=0.09840
+baka/Crouch/Shoot_BurstShot_AR: raw recoil=0.04081; solved recoil=0.04081
+baka/Crouch/Shoot_Autoshot_AR: raw recoil=0.06090; solved recoil=0.06090
+baka/Jump/Shoot_SingleShot_AR: raw recoil=0.05795; solved recoil=0.05629
+baka/Jump/Shoot_BurstShot_AR: raw recoil=0.02539; solved recoil=0.02461
+baka/Jump/Shoot_Autoshot_AR: raw recoil=0.03704; solved recoil=0.03523
+elle/Idle: grip=0.00000 m; forward=1.0000
+elle/Walk: grip=0.00000 m; forward=1.0000
+elle/Run: grip=0.00000 m; forward=1.0000
+elle/Jump: grip=0.00000 m; forward=0.9962
+elle/Fall: grip=0.00000 m; forward=0.9963
+elle/Crouch: grip=0.00000 m; forward=1.0000
+elle/Idle/Shoot_SingleShot_AR: raw recoil=0.09523; solved recoil=0.09523
+elle/Idle/Shoot_BurstShot_AR: raw recoil=0.04007; solved recoil=0.04007
+elle/Idle/Shoot_Autoshot_AR: raw recoil=0.05978; solved recoil=0.05978
+elle/Crouch/Shoot_SingleShot_AR: raw recoil=0.09523; solved recoil=0.09523
+elle/Crouch/Shoot_BurstShot_AR: raw recoil=0.04007; solved recoil=0.04007
+elle/Crouch/Shoot_Autoshot_AR: raw recoil=0.05978; solved recoil=0.05978
+elle/Jump/Shoot_SingleShot_AR: raw recoil=0.05663; solved recoil=0.05663
+elle/Jump/Shoot_BurstShot_AR: raw recoil=0.02443; solved recoil=0.02443
+elle/Jump/Shoot_Autoshot_AR: raw recoil=0.03567; solved recoil=0.03567
+futaba/Idle: grip=0.00000 m; forward=1.0000
+futaba/Walk: grip=0.00000 m; forward=1.0000
+futaba/Run: grip=0.00000 m; forward=1.0000
+futaba/Jump: grip=0.00000 m; forward=0.9962
+futaba/Fall: grip=0.00000 m; forward=0.9963
+futaba/Crouch: grip=0.00000 m; forward=1.0000
+futaba/Idle/Shoot_SingleShot_AR: raw recoil=0.08990; solved recoil=0.08990
+futaba/Idle/Shoot_BurstShot_AR: raw recoil=0.03703; solved recoil=0.03703
+futaba/Idle/Shoot_Autoshot_AR: raw recoil=0.05591; solved recoil=0.05591
+futaba/Crouch/Shoot_SingleShot_AR: raw recoil=0.08990; solved recoil=0.08990
+futaba/Crouch/Shoot_BurstShot_AR: raw recoil=0.03703; solved recoil=0.03703
+futaba/Crouch/Shoot_Autoshot_AR: raw recoil=0.05591; solved recoil=0.05591
+futaba/Jump/Shoot_SingleShot_AR: raw recoil=0.05222; solved recoil=0.05222
+futaba/Jump/Shoot_BurstShot_AR: raw recoil=0.02256; solved recoil=0.02256
+futaba/Jump/Shoot_Autoshot_AR: raw recoil=0.03331; solved recoil=0.03313
+mike/Idle: grip=0.00000 m; forward=1.0000
+mike/Walk: grip=0.00000 m; forward=1.0000
+mike/Run: grip=0.00000 m; forward=1.0000
+mike/Jump: grip=0.00000 m; forward=0.9962
+mike/Fall: grip=0.00000 m; forward=0.9963
+mike/Crouch: grip=0.00000 m; forward=1.0000
+mike/Idle/Shoot_SingleShot_AR: raw recoil=0.10372; solved recoil=0.09758
+mike/Idle/Shoot_BurstShot_AR: raw recoil=0.04014; solved recoil=0.03599
+mike/Idle/Shoot_Autoshot_AR: raw recoil=0.06486; solved recoil=0.05991
+mike/Crouch/Shoot_SingleShot_AR: raw recoil=0.10372; solved recoil=0.10372
+mike/Crouch/Shoot_BurstShot_AR: raw recoil=0.04014; solved recoil=0.04014
+mike/Crouch/Shoot_Autoshot_AR: raw recoil=0.06486; solved recoil=0.06486
+mike/Jump/Shoot_SingleShot_AR: raw recoil=0.05641; solved recoil=0.05190
+mike/Jump/Shoot_BurstShot_AR: raw recoil=0.02446; solved recoil=0.02174
+mike/Jump/Shoot_Autoshot_AR: raw recoil=0.03846; solved recoil=0.03462
+mona/Idle: grip=0.00000 m; forward=1.0000
+mona/Walk: grip=0.00000 m; forward=1.0000
+mona/Run: grip=0.00000 m; forward=1.0000
+mona/Jump: grip=0.00000 m; forward=0.9962
+mona/Fall: grip=0.00000 m; forward=0.9963
+mona/Crouch: grip=0.00000 m; forward=1.0000
+mona/Idle/Shoot_SingleShot_AR: raw recoil=0.08838; solved recoil=0.07979
+mona/Idle/Shoot_BurstShot_AR: raw recoil=0.03485; solved recoil=0.02952
+mona/Idle/Shoot_Autoshot_AR: raw recoil=0.05522; solved recoil=0.04894
+mona/Crouch/Shoot_SingleShot_AR: raw recoil=0.08838; solved recoil=0.08838
+mona/Crouch/Shoot_BurstShot_AR: raw recoil=0.03485; solved recoil=0.03485
+mona/Crouch/Shoot_Autoshot_AR: raw recoil=0.05522; solved recoil=0.05522
+mona/Jump/Shoot_SingleShot_AR: raw recoil=0.04813; solved recoil=0.04311
+mona/Jump/Shoot_BurstShot_AR: raw recoil=0.02091; solved recoil=0.01777
+mona/Jump/Shoot_Autoshot_AR: raw recoil=0.03246; solved recoil=0.02825
+ryan/Idle: grip=0.00000 m; forward=1.0000
+ryan/Walk: grip=0.00000 m; forward=1.0000
+ryan/Run: grip=0.00000 m; forward=1.0000
+ryan/Jump: grip=0.00000 m; forward=0.9963
+ryan/Fall: grip=0.00000 m; forward=0.9963
+ryan/Crouch: grip=0.00000 m; forward=1.0000
+ryan/Idle/Shoot_SingleShot_AR: raw recoil=0.10477; solved recoil=0.10477
+ryan/Idle/Shoot_BurstShot_AR: raw recoil=0.04273; solved recoil=0.04272
+ryan/Idle/Shoot_Autoshot_AR: raw recoil=0.06418; solved recoil=0.06417
+ryan/Crouch/Shoot_SingleShot_AR: raw recoil=0.10477; solved recoil=0.10477
+ryan/Crouch/Shoot_BurstShot_AR: raw recoil=0.04273; solved recoil=0.04273
+ryan/Crouch/Shoot_Autoshot_AR: raw recoil=0.06418; solved recoil=0.06418
+ryan/Jump/Shoot_SingleShot_AR: raw recoil=0.06056; solved recoil=0.05934
+ryan/Jump/Shoot_BurstShot_AR: raw recoil=0.02660; solved recoil=0.02587
+ryan/Jump/Shoot_Autoshot_AR: raw recoil=0.03903; solved recoil=0.03734
+souta/Idle: grip=0.00000 m; forward=1.0000
+souta/Walk: grip=0.00000 m; forward=1.0000
+souta/Run: grip=0.00000 m; forward=1.0000
+souta/Jump: grip=0.00000 m; forward=0.9961
+souta/Fall: grip=0.00000 m; forward=0.9960
+souta/Crouch: grip=0.00000 m; forward=1.0000
+souta/Idle/Shoot_SingleShot_AR: raw recoil=0.07643; solved recoil=0.07643
+souta/Idle/Shoot_BurstShot_AR: raw recoil=0.03276; solved recoil=0.03276
+souta/Idle/Shoot_Autoshot_AR: raw recoil=0.04778; solved recoil=0.04778
+souta/Crouch/Shoot_SingleShot_AR: raw recoil=0.07643; solved recoil=0.07643
+souta/Crouch/Shoot_BurstShot_AR: raw recoil=0.03276; solved recoil=0.03276
+souta/Crouch/Shoot_Autoshot_AR: raw recoil=0.04778; solved recoil=0.04778
+souta/Jump/Shoot_SingleShot_AR: raw recoil=0.05148; solved recoil=0.04045
+souta/Jump/Shoot_BurstShot_AR: raw recoil=0.02133; solved recoil=0.01518
+souta/Jump/Shoot_Autoshot_AR: raw recoil=0.03262; solved recoil=0.02417
+stylized/Idle: grip=0.00000 m; forward=1.0000
+stylized/Walk: grip=0.00000 m; forward=1.0000
+stylized/Run: grip=0.00000 m; forward=1.0000
+stylized/Jump: grip=0.00000 m; forward=0.9963
+stylized/Fall: grip=0.00000 m; forward=0.9963
+stylized/Crouch: grip=0.00000 m; forward=1.0000
+stylized/Idle/Shoot_SingleShot_AR: raw recoil=0.07531; solved recoil=0.07531
+stylized/Idle/Shoot_BurstShot_AR: raw recoil=0.03290; solved recoil=0.03290
+stylized/Idle/Shoot_Autoshot_AR: raw recoil=0.04788; solved recoil=0.04788
+stylized/Crouch/Shoot_SingleShot_AR: raw recoil=0.07531; solved recoil=0.07531
+stylized/Crouch/Shoot_BurstShot_AR: raw recoil=0.03290; solved recoil=0.03290
+stylized/Crouch/Shoot_Autoshot_AR: raw recoil=0.04788; solved recoil=0.04788
+stylized/Jump/Shoot_SingleShot_AR: raw recoil=0.04769; solved recoil=0.04769
+stylized/Jump/Shoot_BurstShot_AR: raw recoil=0.02074; solved recoil=0.02074
+stylized/Jump/Shoot_Autoshot_AR: raw recoil=0.02941; solved recoil=0.02941
+tactical/Idle: grip=0.00000 m; forward=1.0000
+tactical/Walk: grip=0.00000 m; forward=1.0000
+tactical/Run: grip=0.00000 m; forward=1.0000
+tactical/Jump: grip=0.00000 m; forward=0.9963
+tactical/Fall: grip=0.00000 m; forward=0.9963
+tactical/Crouch: grip=0.00000 m; forward=1.0000
+tactical/Idle/Shoot_SingleShot_AR: raw recoil=0.11034; solved recoil=0.11034
+tactical/Idle/Shoot_BurstShot_AR: raw recoil=0.04669; solved recoil=0.04669
+tactical/Idle/Shoot_Autoshot_AR: raw recoil=0.06874; solved recoil=0.06874
+tactical/Crouch/Shoot_SingleShot_AR: raw recoil=0.11034; solved recoil=0.11034
+tactical/Crouch/Shoot_BurstShot_AR: raw recoil=0.04669; solved recoil=0.04669
+tactical/Crouch/Shoot_Autoshot_AR: raw recoil=0.06874; solved recoil=0.06874
+tactical/Jump/Shoot_SingleShot_AR: raw recoil=0.06716; solved recoil=0.06716
+tactical/Jump/Shoot_BurstShot_AR: raw recoil=0.02859; solved recoil=0.02860
+tactical/Jump/Shoot_Autoshot_AR: raw recoil=0.04118; solved recoil=0.04118
+yong/Idle: grip=0.00000 m; forward=1.0000
+yong/Walk: grip=0.00000 m; forward=1.0000
+yong/Run: grip=0.00000 m; forward=1.0000
+yong/Jump: grip=0.00000 m; forward=0.9961
+yong/Fall: grip=0.00000 m; forward=0.9960
+yong/Crouch: grip=0.00000 m; forward=1.0000
+yong/Idle/Shoot_SingleShot_AR: raw recoil=0.07916; solved recoil=0.07916
+yong/Idle/Shoot_BurstShot_AR: raw recoil=0.03402; solved recoil=0.03402
+yong/Idle/Shoot_Autoshot_AR: raw recoil=0.04965; solved recoil=0.04965
+yong/Crouch/Shoot_SingleShot_AR: raw recoil=0.07916; solved recoil=0.07916
+yong/Crouch/Shoot_BurstShot_AR: raw recoil=0.03402; solved recoil=0.03402
+yong/Crouch/Shoot_Autoshot_AR: raw recoil=0.04965; solved recoil=0.04965
+yong/Jump/Shoot_SingleShot_AR: raw recoil=0.05351; solved recoil=0.04261
+yong/Jump/Shoot_BurstShot_AR: raw recoil=0.02221; solved recoil=0.01616
+yong/Jump/Shoot_Autoshot_AR: raw recoil=0.03394; solved recoil=0.02558
+
+Hitscan: 27 editor checks passed; no Play Mode.
+34 build checks passed: persistence, choice pacing, finite reload, wet chain, focus and range.
+
+FINAL REAL-SCENE: 141 operation behavior/navigation checks passed in Edit Mode; device feel and FPS not measured.
+Four static real-scene captures saved; no Play Mode.
+
+FINAL AFTER FIXTURE CLEANUP: 141 operation behavior/navigation checks passed in Edit Mode; device feel and FPS not measured.
