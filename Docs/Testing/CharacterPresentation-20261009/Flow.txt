@@ -1,0 +1,23 @@
+22 real controller/card/resume checks passed; Edit Mode.
+PASS Actual controller equips test rifle without granting permanent ownership
+PASS Fallback starter cannot inherit locked character health or skill buffs
+588 ability icon, energy state, safe-area and touch checks; 1607 text bounds checked; no Play Mode.
+PASS Low-health panel adds a fourth recovery card
+PASS Recovery layout card 1 does not overlap
+PASS Recovery layout card 2 does not overlap
+PASS Recovery layout card 3 does not overlap
+PASS Choosing recovery heals 20 HP, costs no currency, advances once and grants no build
+PASS Stage advance preserves both energy budgets
+PASS Repeated recovery click cannot heal again
+PASS Healthy player sees only original three cards
+PASS Normal build preserves health into final stage
+PASS Actual controller captures valid compact resource state
+PASS Actual resume restores stage, health, energy and consumed ads without refill
+PASS Actual resume preserves loaded and reserve ammunition
+PASS Developer weapon remains correct through actual stage resume
+PASS Death opens existing revive flow
+PASS Dead checkpoint cannot resurrect for free
+PASS Dead resume still requires revive and retains ad quotas
+PASS A new chapter resets health, both budgets and ad allowances
+PASS Temporary turret exists before leaving the run
+PASS Returning to camp clears owned world effects

@@ -102,7 +102,7 @@ public sealed class BeachAdventure : MonoBehaviour
                 combat.Overclock(checkpoint.overclockRemaining);
             }
         }
-        combat.ConfigureAdventure(BeachEconomy.SelectedWeapon(owner.Progress), Model.Level); Refresh();
+        combat.ConfigureAdventure(BeachEconomy.SelectedWeapon(owner.Progress), Model.Level); skills.EnsureBuffVisuals(); Refresh();
     }
     public void CaptureResources(BeachChapterCheckpoint checkpoint)
     {

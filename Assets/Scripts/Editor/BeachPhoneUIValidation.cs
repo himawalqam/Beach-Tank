@@ -217,7 +217,8 @@ public static class BeachPhoneUIValidation
                 {
                     var menu=fixture.Root.GetComponent<BeachMainMenu>();Invoke(menu,"Start");Invoke(fixture.Root.GetComponent<BeachShopUI>(),"Start");
                     if(screen=="CharacterPanel")((Button)new SerializedObject(menu).FindProperty("charactersButton").objectReferenceValue).onClick.Invoke();
-                    if(screen=="CharacterPanel" && characterIndex >= 0) { Field(menu,"selectedCharacter",characterIndex); Invoke(menu,"RenderCharacter"); }
+                    if(screen=="CharacterPanel" && characterIndex >= 0) menu.SelectCharacter(characterIndex);
+                    if(screen=="CharacterProfilePanel")fixture.Root.GetComponent<BeachCharacterProfileUI>().Open(menu.Characters.characters[characterIndex >= 0 ? characterIndex : 3]);
                     if(screen=="ChapterPanel")((Button)new SerializedObject(menu).FindProperty("chapterSelectButton").objectReferenceValue).onClick.Invoke();
                     if(screen=="ShopPanel")((Button)new SerializedObject(menu).FindProperty("weaponReward").objectReferenceValue).onClick.Invoke();
                 }
@@ -409,6 +410,46 @@ public static class BeachPhoneUIValidation
             string result = count + " rendered character/shop labels checked; overflow=" + report.Count + "\n" + string.Join("\n",report);
             System.IO.File.WriteAllText("Docs/Testing/CharacterPrices-20261009/CharacterTypography.txt",result);
             return result;
+        });
+    }
+    public static string CharacterDossiers()
+    {
+        return BeachValidationStorageScope.Run(() =>
+        {
+            int checks = 0, labels = 0; var errors = new List<string>();
+            Action<bool,string> check = (ok,text) => { if (!ok) throw new InvalidOperationException(text); checks++; };
+            using (var fixture = new Fixture(true))
+            {
+                var menu = fixture.Root.GetComponent<BeachMainMenu>(); Invoke(menu,"Start"); var dossier = fixture.Root.GetComponent<BeachCharacterProfileUI>(); Invoke(dossier,"Start");
+                var menuFields = new SerializedObject(menu); var cards = menuFields.FindProperty("characterButtons");
+                Field(menu,"progress",new BeachProgress(characters:4095));
+                ((Button)menuFields.FindProperty("charactersButton").objectReferenceValue).onClick.Invoke();
+                foreach (var size in new[] { new Vector2Int(960,540), new Vector2Int(1600,900), new Vector2Int(2400,1080), new Vector2Int(1440,1080) })
+                {
+                    fixture.Resize(size.x,size.y,new Rect(24,12,size.x-48,size.y-24));
+                    foreach (var entry in menu.Characters.characters.Where(e=>e.Available))
+                    {
+                        int i = Array.IndexOf(menu.Characters.characters,entry); ((Button)cards.GetArrayElementAtIndex(i).objectReferenceValue).onClick.Invoke(); fixture.Layout();
+                        check(menu.Profile.selectedCharacter == entry.id && BeachProfileStore.Load().selectedCharacter == entry.id,"One unlocked-card click equips " + entry.id);
+                        ((Button)menuFields.FindProperty("characterInfo").objectReferenceValue).onClick.Invoke(); BeachUITransition.Set(fixture.Safe.Find("CharacterProfilePanel").gameObject,true,true); fixture.Layout();
+                        var panel = fixture.Safe.Find("CharacterProfilePanel"); var close = panel.Find("Card/Close").GetComponent<Button>();
+                        InspectTypography(panel,size+" dossier "+entry.id,ref labels,errors);
+                        check(panel.Find("Card/Skill").GetComponent<TextMeshProUGUI>().text.Contains(BeachCharacterAbilities.Get(entry.id).Title),"Dossier skill matches actual ability " + entry.id);
+                        fixture.Camera.Render(); var hit = fixture.Raycast(fixture.Pixels((RectTransform)close.transform).center);
+                        check(hit != null && hit.GetComponentInParent<Button>() == close,"Dossier return receives touch " + size);
+                        close.onClick.Invoke(); check(!dossier.IsOpen,"Dossier closes into collection");
+                    }
+                }
+                bool developer = EditorUserBuildSettings.development;
+                try
+                {
+                    EditorUserBuildSettings.development = false; Field(menu,"progress",new BeachProgress(crystals:100)); string previous = menu.Profile.selectedCharacter; menu.SelectCharacter(4);
+                    check(menu.Profile.selectedCharacter == previous && menu.Progress.Crystals == 100,"Locked card is preview only, never an automatic purchase");
+                }
+                finally { EditorUserBuildSettings.development = developer; }
+            }
+            if (errors.Count > 0) throw new InvalidOperationException(string.Join("\n",errors));
+            return checks + " dossier/card/touch checks; " + labels + " labels fit across four aspect ratios; no Play Mode.";
         });
     }
     internal static void InspectTypography(Transform panel, string state, ref int count, List<string> report)

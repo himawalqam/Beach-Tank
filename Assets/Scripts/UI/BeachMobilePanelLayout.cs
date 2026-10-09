@@ -22,6 +22,7 @@ public sealed class BeachMobilePanelLayout : MonoBehaviour
             if(panel.name=="ResumePanel"){width=980;height=690;}
             if(panel.name=="CharacterPanel" || panel.name=="ChapterPanel"){width=1540;height=800;}
             if(panel.name=="ShopPanel"){width=1240;height=800;}
+            if(panel.name=="CharacterProfilePanel"){width=1220;height=780;}
             card.sizeDelta=new Vector2(Mathf.Min(width,lastSize.x*.92f),Mathf.Min(height,lastSize.y*.92f));
         }
     }

@@ -64,12 +64,7 @@ public sealed class BeachRunController : MonoBehaviour
         profile = BeachProfileStore.Load();
         progress = BeachProgressStore.Load(profile, characters);
         var resume = BeachSceneFlow.ResumeRequested ? profile.FindCheckpoint(BeachSceneFlow.Chapter) : null;
-        if (resume != null && resume.resourceVersion == 1 && characters != null)
-        {
-            int index = System.Array.FindIndex(characters.characters, e => e.id == resume.characterId);
-            if (index >= 0 && characters.characters[index].Available && BeachEconomy.OwnsCharacter(progress, index))
-            { profile.selectedCharacter = resume.characterId; BeachEconomy.SelectWeapon(progress,resume.weapon); }
-        }
+        if (resume != null && resume.resourceVersion == 1) BeachEconomy.SelectWeapon(progress,resume.weapon);
         rewards = new BeachRewardService(progress, BeachProgressStore.Save);
         if (characters != null)
         {
@@ -244,8 +239,9 @@ public sealed class BeachRunController : MonoBehaviour
             if (adventure != null) adventure.RestoreProgress(checkpoint);
             if (checkpoint.resourceVersion == 1)
             {
-                combat.ConfigureAdventure(checkpoint.weapon, checkpoint.level);
-                combat.ApplyRunStats(run, progress.Mastery(checkpoint.weapon)); combat.RestoreAmmo(checkpoint.loadedAmmo, checkpoint.reserveAmmo);
+                int restoredWeapon = BeachEconomy.SelectedWeapon(progress);
+                combat.ConfigureAdventure(restoredWeapon, checkpoint.level);
+                combat.ApplyRunStats(run, progress.Mastery(restoredWeapon)); combat.RestoreAmmo(checkpoint.loadedAmmo, checkpoint.reserveAmmo);
                 if (waterRefuge != null) waterRefuge.RestoreRecovery(checkpoint.recoveryUnlocked, checkpoint.recoverySpent);
             }
             if (run.Phase == BeachRunPhase.Upgrade)

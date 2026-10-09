@@ -26,6 +26,8 @@ public sealed class BeachMainMenu : MonoBehaviour
     [SerializeField] private TextMeshProUGUI checkpointDetail;
     [SerializeField] private UnityEngine.UI.Button continueChapter, restartChapter, cancelContinue;
     [SerializeField] private TextMeshProUGUI buildVersionLabel;
+    [SerializeField] private UnityEngine.UI.Button characterInfo;
+    [SerializeField] private BeachCharacterProfileUI characterProfile;
     private BeachProgress progress;
     private BeachProfile profile;
     private BeachRewardService rewards;
@@ -60,6 +62,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         charactersButton.onClick.AddListener(() => { selectedCharacter = Mathf.Max(0, System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter)); BeachUITransition.Set(characterPanel, true); RenderCharacter(); if (characterScroll != null) characterScroll.Show(selectedCharacter); });
         closeCharacters.onClick.AddListener(() => BeachUITransition.Set(characterPanel, false));
         unlockCharacter.onClick.AddListener(ClaimCharacter);
+        if (characterInfo != null) characterInfo.onClick.AddListener(() => characterProfile.Open(characters.characters[selectedCharacter]));
         shop = GetComponent<BeachShopUI>();
         weaponReward.onClick.AddListener(() => { if (shop != null) shop.Open(); else ClaimWeapon(); });
         skipAd.onClick.AddListener(CancelAd); simulateAd.onClick.AddListener(ads.ConfirmAd);
@@ -71,7 +74,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         if (restartChapter != null) restartChapter.onClick.AddListener(() => LaunchChapter(false));
         if (cancelContinue != null) cancelContinue.onClick.AddListener(() => BeachUITransition.Set(resumePanel, false));
         for (int i = 0; i < chapters.Length; i++) { int index = i + 1; chapters[i].onClick.AddListener(() => { chapter = index; Render(); }); }
-        for (int i = 0; i < characterButtons.Length; i++) { int index = i; characterButtons[i].onClick.AddListener(() => { selectedCharacter = index; RenderCharacter(); }); }
+        for (int i = 0; i < characterButtons.Length; i++) { int index = i; characterButtons[i].onClick.AddListener(() => SelectCharacter(index)); }
         BeachUITransition.Set(adPanel, false, true); BeachUITransition.Set(characterPanel, false, true);
         BeachUITransition.Set(exitPanel, false, true);
         BeachUITransition.Set(resumePanel, false, true);
@@ -87,6 +90,7 @@ public sealed class BeachMainMenu : MonoBehaviour
             if (simulateAd.gameObject.activeSelf) simulateAd.gameObject.SetActive(false);
         }
         if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (characterProfile != null && characterProfile.IsOpen) { characterProfile.Close(); return; }
         if (adPanel.activeSelf) CancelAd();
         else if (resumePanel != null && resumePanel.activeSelf) BeachUITransition.Set(resumePanel, false);
         else if (exitPanel != null && exitPanel.activeSelf) BeachUITransition.Set(exitPanel, false);
@@ -141,9 +145,11 @@ public sealed class BeachMainMenu : MonoBehaviour
     private void RenderCharacter()
     {
         var entry = characters.characters[selectedCharacter]; bool owned = OwnsCharacter(selectedCharacter);
+        var heading = characterPanel.transform.Find("Card/Title").GetComponent<TextMeshProUGUI>();
+        heading.text = "角色收藏 / " + System.Array.FindAll(characters.characters,e => !e.Retired).Length;
         characterDetail.text = entry.title + " · " + entry.specialty + "\n" + (!entry.Available ? "素材尚未就绪" : owned ? "已解锁 · 可直接出击" : "海岸商店 · " + CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "永久解锁");
-        unlockCharacter.interactable = entry.Available && (owned || BeachEconomy.CanBuyCharacter(progress, selectedCharacter));
-        unlockCharacter.GetComponentInChildren<TextMeshProUGUI>().text = !entry.Available ? "素材未就绪" : owned ? "使用此角色" : CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "解锁";
+        unlockCharacter.interactable = entry.Available && !owned && BeachEconomy.CanBuyCharacter(progress, selectedCharacter);
+        unlockCharacter.GetComponentInChildren<TextMeshProUGUI>().text = !entry.Available ? "素材未就绪" : owned ? "已选用" : CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "解锁";
         for (int i = 0; i < characterButtons.Length && i < characters.characters.Length; i++)
         {
             var item = characters.characters[i];
@@ -162,6 +168,13 @@ public sealed class BeachMainMenu : MonoBehaviour
         var entry = characters.characters[selectedCharacter];
         if (busy || !entry.Available) return;
         PurchaseCharacter(selectedCharacter); RenderCharacter(); Render();
+    }
+    public void SelectCharacter(int index)
+    {
+        if (busy || index < 0 || index >= characters.characters.Length || characters.characters[index].Retired) return;
+        selectedCharacter = index;
+        if (OwnsCharacter(index)) PurchaseCharacter(index);
+        RenderCharacter(); Render();
     }
     private void ClaimWeapon()
     {
@@ -261,10 +274,8 @@ public sealed class BeachMainMenu : MonoBehaviour
         if (checkpoint != null && resumePanel != null)
         {
             checkpointDetail.text = "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title + "\n上次：" + checkpoint.Description
-                + "\n已完成目标 " + checkpoint.objectiveDone + " · 已停靠 " + checkpoint.escortStop + " 站"
-                + "\n继续时保留目标进度、等级与强化，未清敌人重新部署。\n生命与弹药恢复；重开将清除本章续玩档。";
-            if (checkpoint.operationVersion == 0 && BeachStageCatalog.Get(chapter, checkpoint.wave).Operation != BeachOperationKind.None)
-                checkpointDetail.text += "\n本章机制已更新：旧进度从当前阶段起点继续，钱包与已完成阶段保留。";
+                + "\n当前角色：" + characters.Find(profile.selectedCharacter).title
+                + "\n保留剩余生命、弹药、能量与强化。\n当前阶段重新部署；重开本章会恢复资源。";
             BeachUITransition.Set(resumePanel, true); return;
         }
         LaunchChapter(false);

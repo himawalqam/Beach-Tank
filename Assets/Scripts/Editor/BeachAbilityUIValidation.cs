@@ -13,10 +13,10 @@ public static class BeachAbilityUIValidation
 {
     private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
     private const string Output = "Docs/Testing/AbilityEnergyUI-20261009/";
-    public static string Check(BeachRunUI view, BeachAdventure adventure)
+    public static string Check(BeachRunUI view, BeachAdventure adventure, string outputDirectory = null)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
-        Directory.CreateDirectory(Output); int checks = 0, labels = 0;
+        string output = outputDirectory ?? Output; Directory.CreateDirectory(output); int checks = 0, labels = 0;
         Action<bool,string> check = (ok,message) => { if (!ok) throw new InvalidOperationException(message); checks++; };
         var panel = view.transform.Find("SafeArea/GameplayHUD/AbilityEnergy"); var hud = panel.GetComponent<BeachAbilityHUD>();
         var fields = new SerializedObject(adventure); var dash = (Button)fields.FindProperty("dashButton").objectReferenceValue; var skill = (Button)fields.FindProperty("novaButton").objectReferenceValue;
@@ -50,13 +50,20 @@ public static class BeachAbilityUIValidation
                     check(Mathf.Abs(dashFill.fillAmount-.6f) < .001f && Mathf.Abs(skillFill.fillAmount-.35f) < .001f && !dashRefill.gameObject.activeSelf && !skillRefill.gameObject.activeSelf, "Independent bars show remaining energy " + id);
                     check(panel.GetComponentsInChildren<TextMeshProUGUI>(false).Length == 0 && !skill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("/100"), "Normal energy display has no numbers or percentages " + id);
                     Inspect(view,size,id,ref labels);
-                    if (id == "casual" && (size.x == 960 || size.x == 1600)) Capture(target,camera,"Bars-"+size.x+".png");
-                    if (size.x == 1600) Capture(target,camera,"Skill-"+definition.Skill+".png");
+                    if (id == "casual" && (size.x == 960 || size.x == 1600)) Capture(target,camera,"Bars-"+size.x+".png",output);
+                    if (size.x == 1600) Capture(target,camera,"Skill-"+definition.Skill+".png",output);
                     adventure.Energy.Restore(0,definition.Cost-1,false,false); Refresh(view,adventure);
                     check(dashRefill.gameObject.activeSelf && skillRefill.gameObject.activeSelf && !dashFill.transform.parent.gameObject.activeSelf && !skillFill.transform.parent.gameObject.activeSelf, "Exhausted or unusable remainder switches both rows " + id);
                     check(dashRefill.interactable == adventure.CanRefillEnergy(true) && skillRefill.interactable == adventure.CanRefillEnergy(false), "Reward buttons respect actual ad availability " + id);
                     Inspect(view,size,id+" refill",ref labels);
                     camera.Render();
+                    var dashBounds = Bounds((RectTransform)dash.transform,camera); var skillBounds = Bounds((RectTransform)skill.transform,camera);
+                    check(!dashBounds.Overlaps(skillBounds),"Larger ability buttons remain separate " + size);
+                    foreach (string action in new[] { "Fire", "Aim", "Jump", "Crouch", "Reload" })
+                    {
+                        var other = Bounds((RectTransform)view.transform.Find("SafeArea/GameplayHUD/"+action),camera);
+                        check(!dashBounds.Overlaps(other) && !skillBounds.Overlaps(other),"Larger abilities avoid " + action + " " + size);
+                    }
                     foreach (var button in new[] { dashRefill,skillRefill })
                     {
                         var point = RectTransformUtility.WorldToScreenPoint(camera,button.transform.position); var hits = new List<RaycastResult>();
@@ -67,7 +74,7 @@ public static class BeachAbilityUIValidation
                     var stick = Bounds((RectTransform)view.transform.Find("SafeArea/GameplayHUD/MoveArea/JoystickBase"),camera); var safeBounds = Bounds(safe,camera);
                     check(!energyBounds.Overlaps(water) && !energyBounds.Overlaps(stick) && energyBounds.xMin >= safeBounds.xMin && energyBounds.xMax <= safeBounds.xMax, "Energy rows fit safe area without joystick or water overlap " + size + " energy=" + energyBounds + " stick=" + stick + " water=" + water + " safe=" + safeBounds);
                     check(dashRefill.transform.position.y > skillRefill.transform.position.y, "Dash row remains above skill row");
-                    if (id == "casual" && (size.x == 960 || size.x == 2400)) Capture(target,camera,"Refill-"+size.x+".png");
+                    if (id == "casual" && (size.x == 960 || size.x == 2400)) Capture(target,camera,"Refill-"+size.x+".png",output);
                 }
             }
             adventure.Energy.Restore(0,0,true,true); Refresh(view,adventure);
@@ -76,7 +83,7 @@ public static class BeachAbilityUIValidation
             adventure.Energy.Restore(0,70,false,false); Refresh(view,adventure);
             check(dashRefill.gameObject.activeSelf && !skillRefill.gameObject.activeSelf && skillFill.transform.parent.gameObject.activeSelf, "Only depleted pool offers refill");
             string result = checks + " ability icon, energy state, safe-area and touch checks; " + labels + " text bounds checked; no Play Mode.";
-            File.WriteAllText(Output+"Validation.txt",result); return result;
+            File.WriteAllText(output+"Validation.txt",result); return result;
         }
         finally
         {
@@ -91,6 +98,7 @@ public static class BeachAbilityUIValidation
     {
         typeof(BeachAdventure).GetMethod("Refresh",Hidden).Invoke(adventure,null); Canvas.ForceUpdateCanvases();
         typeof(BeachHUDLayout).GetMethod("LateUpdate",Hidden).Invoke(view.GetComponent<BeachHUDLayout>(),null); Canvas.ForceUpdateCanvases();
+        view.transform.Find("SafeArea/GameplayHUD").GetComponent<BeachControlLayout>().Apply(); Canvas.ForceUpdateCanvases();
     }
     private static void Inspect(BeachRunUI view, Vector2Int size, string state, ref int count)
     {
@@ -103,10 +111,10 @@ public static class BeachAbilityUIValidation
         var corners = new Vector3[4]; item.GetWorldCorners(corners); var min = RectTransformUtility.WorldToScreenPoint(camera,corners[0]); var max = RectTransformUtility.WorldToScreenPoint(camera,corners[2]);
         return Rect.MinMaxRect(min.x,min.y,max.x,max.y);
     }
-    private static void Capture(RenderTexture target, Camera camera, string file)
+    private static void Capture(RenderTexture target, Camera camera, string file, string output)
     {
         var old = RenderTexture.active; Texture2D image = null;
-        try { camera.Render(); RenderTexture.active = target; image = new Texture2D(target.width,target.height,TextureFormat.RGB24,false); image.ReadPixels(new Rect(0,0,target.width,target.height),0,0); image.Apply(); File.WriteAllBytes(Output+file,image.EncodeToPNG()); }
+        try { camera.Render(); RenderTexture.active = target; image = new Texture2D(target.width,target.height,TextureFormat.RGB24,false); image.ReadPixels(new Rect(0,0,target.width,target.height),0,0); image.Apply(); File.WriteAllBytes(output+file,image.EncodeToPNG()); }
         finally { RenderTexture.active = old; if (image != null) UnityEngine.Object.DestroyImmediate(image); }
     }
 }

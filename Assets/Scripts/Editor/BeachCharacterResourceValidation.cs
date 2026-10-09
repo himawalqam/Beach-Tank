@@ -152,6 +152,11 @@ public static class BeachCharacterResourceValidation
             check(runtime.TryActivate(BeachCharacterSkill.Mark) && runtime.AimedEnemy(40f) == targetHealth, "Mark selects actual visible ray target");
             runtime.TryActivate(BeachCharacterSkill.Shield); hp.TakeDamage(40f); check(hp.CurrentHealth == 100f && hp.Shield == 20f, "Shield protects actual Health component"); hp.ResetHealth();
             check(runtime.TryActivate(BeachCharacterSkill.Decoy) && ai.CombatTarget != avatar.transform && ai.CombatTarget != null, "Decoy redirects ordinary enemy target");
+            var projection = ai.CombatTarget.gameObject;
+            check(projection.GetComponentsInChildren<MeshRenderer>().Length >= 3 && projection.GetComponent<PlayerController>() == null
+                && projection.GetComponent<Animator>() == null && projection.GetComponentsInChildren<Collider>().Length == 1, "Decoy copies actual character meshes without cloning player logic or extra hitboxes");
+            foreach (var renderer in projection.GetComponentsInChildren<MeshRenderer>()) foreach (var material in renderer.sharedMaterials)
+                check(material.shader.name == "Beach/Skill Hologram" && material.GetColor("_Tint").a < .6f, "Projection uses translucent hologram materials");
             runtime.ClearWorld(); check(ai.CombatTarget == avatar.transform, "Removing decoy restores original player target");
             enemy.AddComponent<BeachBossController>();
             runtime.TryActivate(BeachCharacterSkill.Decoy); check(ai.CombatTarget == avatar.transform, "Boss ignores decoy"); runtime.ClearWorld();
@@ -231,7 +236,7 @@ public static class BeachCharacterResourceValidation
                     check(hp.MaxHealth == 100 && hp.CurrentHealth == 42 && hp.Shield == 0 && weapon.OverclockRemaining == 0, "Fallback starter cannot inherit locked character health or skill buffs");
                     adventure.Begin();
                 }
-                if (checkAbilityUI) log.Add(BeachAbilityUIValidation.Check(view,adventure));
+                if (checkAbilityUI) log.Add(BeachAbilityUIValidation.Check(view,adventure,outputDirectory));
                 hp.TakeDamage(58); adventure.Energy.Spend(true,10); adventure.Energy.Spend(false,20);
                 run.Run.ClearWave(); var choices = (BeachBuild[])typeof(BeachRunController).GetField("choices",Hidden).GetValue(run); run.Build.Choices(choices,new System.Random(5)); view.Show(run.Run,run.Progress,choices);
                 var buttons = (UnityEngine.UI.Button[])typeof(BeachRunUI).GetField("upgradeButtons",Hidden).GetValue(view);
@@ -282,6 +287,66 @@ public static class BeachCharacterResourceValidation
                 UnityEngine.Random.state = randomState;
                 EditorUserBuildSettings.development = originalMode;
             }
+        }
+    }
+    public static string ResumeSelection()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
+        var original = UnityEngine.SceneManagement.SceneManager.GetActiveScene(); float oldScale = Time.timeScale;
+        bool oldMode = EditorUserBuildSettings.development, oldRefresh = BeachTouchHitArea.SuspendEditorRefresh;
+        var random = UnityEngine.Random.state; BeachTouchHitArea.SuspendEditorRefresh = true;
+        var pending = typeof(BeachSceneFlow).GetField("pendingResume",BindingFlags.Static|BindingFlags.NonPublic);
+        var chapter = typeof(BeachSceneFlow).GetField("<Chapter>k__BackingField",BindingFlags.Static|BindingFlags.NonPublic);
+        var pool = typeof(ObjectPoolManager).GetField("<Instance>k__BackingField",BindingFlags.Static|BindingFlags.NonPublic);
+        object oldPending = pending.GetValue(null), oldChapter = chapter.GetValue(null), oldPool = pool.GetValue(null);
+        int checks = 0; Action<bool,string> check = (ok,text) => { if (!ok) throw new InvalidOperationException(text); checks++; };
+        using (new BeachValidationStorageScope())
+        try
+        {
+            EditorUserBuildSettings.development = false;
+            foreach (string selected in new[] { "pirate", "polyart", "casual" })
+            {
+                var profile = new BeachProfile { tutorialCompleted = true, unlockedChapter = 3, selectedCharacter = selected };
+                var checkpoint = new BeachChapterCheckpoint { chapter = 2, wave = 2, resourceVersion = 1, characterId = selected == "polyart" ? "baka" : "polyart",
+                    playerHealth = 42, playerMaxHealth = 130, dashEnergy = 13, skillEnergy = 17, dashAdUsed = true, skillAdUsed = true,
+                    shield = 60, shieldRemaining = 6, overclockRemaining = 6, reductionRemaining = 4, weapon = 1, loadedAmmo = 7, reserveAmmo = 23 };
+                profile.PutCheckpoint(checkpoint);
+                var memory = new BeachEconomyValidation.Memory(); memory.Data[BeachProfileRepository.Key] = BeachProfileRepository.Encode(profile);
+                memory.Data[BeachSaveRepository.Key] = BeachSaveRepository.Encode(new BeachProgress(characters:4095,weapons:15)); BeachPlatformStorage.EditorValidationStorage = memory;
+                pending.SetValue(null,true); chapter.SetValue(null,2);
+                var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+                UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene); BeachRunController run = null;
+                try
+                {
+                    foreach (var root in scene.GetRootGameObjects())
+                    {
+                        var manager = root.GetComponentInChildren<ObjectPoolManager>(true); if (manager != null) pool.SetValue(null,manager);
+                        var candidate = root.GetComponentInChildren<BeachRunController>(true); if (candidate != null) run = candidate;
+                    }
+                    typeof(BeachRunController).GetField("useStandaloneHub",Hidden).SetValue(run,false); Invoke(run,"Awake");
+                    var avatar = (PlayerController)typeof(BeachRunController).GetField("player",Hidden).GetValue(run); var hp = avatar.GetComponent<Health>(); var combat = avatar.GetComponent<PlayerCombat>();
+                    avatar.GetComponent<Animator>().Rebind(); avatar.GetComponent<Animator>().Update(0); Invoke(hp,"Awake"); Invoke(avatar.GetComponent<PlayerAnimation>(),"Awake"); Invoke(avatar,"Awake"); Invoke(combat,"Awake"); Invoke(avatar,"Start"); Invoke(run,"OnEnable");
+                    var view = (BeachRunUI)typeof(BeachRunController).GetField("view",Hidden).GetValue(run); view.Bind(run);
+                    typeof(BeachRunController).GetField("selectedChapter",Hidden).SetValue(run,2); typeof(BeachRunController).GetField("resumeRequested",Hidden).SetValue(run,true); run.StartRun();
+                    var adventure = run.GetComponent<BeachAdventure>(); var entry = run.Characters.Find(selected);
+                    check(run.CharacterId == selected && avatar.name.StartsWith(entry.playerPrefab.name), "Current menu selection supplies actual avatar " + selected);
+                    check(adventure.Skill == BeachCharacterAbilities.Get(selected).Skill, "Current character supplies skill " + selected);
+                    check(run.Run.Wave == 2 && hp.CurrentHealth == 42 && adventure.Energy.Dash == 13 && adventure.Energy.Skill == 17 && adventure.Energy.DashAdUsed && adventure.Energy.SkillAdUsed, "Changed-character resume preserves chapter resources " + selected);
+                    check(hp.Shield == 0 && hp.ReductionRemaining == 0 && combat.OverclockRemaining == 0, "Changed character does not inherit old skill buffs " + selected);
+                    check(combat.EquippedWeapon == 1 && combat.CurrentAmmo == 7 && combat.ReserveAmmo == 23 && run.CaptureCheckpoint().characterId == selected, "Resumed weapon/ammo and next checkpoint stay correct " + selected);
+                }
+                finally
+                {
+                    if (run != null) { run.ReturnToMenu(); Invoke(run,"OnDisable"); }
+                    UnityEngine.SceneManagement.SceneManager.SetActiveScene(original); UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+                }
+            }
+            return checks + " actual current-character chapter resume checks passed; no Play Mode or player-save writes.";
+        }
+        finally
+        {
+            pending.SetValue(null,oldPending); chapter.SetValue(null,oldChapter); pool.SetValue(null,oldPool);
+            EditorUserBuildSettings.development = oldMode; BeachTouchHitArea.SuspendEditorRefresh = oldRefresh; Time.timeScale = oldScale; UnityEngine.Random.state = random;
         }
     }
     private static void Capture(BeachRunUI view, int width, int height, string file, string outputDirectory = null)

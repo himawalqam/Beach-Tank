@@ -70,7 +70,8 @@ public static class BeachCampaignPacingValidation
                 foreach (var entry in menu.Characters.characters.Where(e=>e.Available))
                 {
                     int i = Array.IndexOf(menu.Characters.characters,entry);
-                    check(menu.OwnsCharacter(i) && menu.PurchaseCharacter(i) && menu.Profile.selectedCharacter == entry.id,"Real developer menu selects character " + i);
+                    var cards = Read<Button[]>(menu,"characterButtons"); cards[i].onClick.Invoke();
+                    check(menu.OwnsCharacter(i) && menu.Profile.selectedCharacter == entry.id && BeachProfileStore.Load().selectedCharacter == entry.id,"One card tap selects and saves developer character " + i);
                     check(BeachSaveRepository.Encode(menu.Progress) == before,"Character test spends no currency and writes no ownership " + i);
                 }
                 check(!menu.PurchaseWeapon(-1) && !menu.PurchaseWeapon(4),"Invalid test weapon rejected");
