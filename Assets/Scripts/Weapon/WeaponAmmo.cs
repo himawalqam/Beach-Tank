@@ -24,6 +24,8 @@ public sealed class WeaponAmmo
         Reserve += Loaded - Capacity; // Existing rounds are retained, never discarded by a stat reset.
         Loaded = Capacity;
     }
+    public void Restore(int loaded, int reserve)
+    { Loaded = Math.Max(0, Math.Min(Capacity, loaded)); Reserve = Math.Max(0, Math.Min(ReserveLimit, reserve)); }
 
     public bool SpendRound()
     {

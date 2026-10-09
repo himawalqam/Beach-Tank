@@ -11,11 +11,13 @@ public interface IBeachStorage
 public sealed class BeachSaveRepository
 {
     public const string Key = "BeachTank.Progress.v2", BackupKey = Key + ".backup";
-    public const int Version = 6;
+    public const int Version = 7;
     [Serializable] private sealed class Snapshot
     {
         public int version, coins, weaponLevel, weaponMask, selectedWeapon, characterMask;
         public int crystals, campRewardDay, campRewardCount;
+        public int milestoneMask;
+        public bool milestoneMigrationPending;
         public int[] weaponMastery;
         public string checksum;
     }
@@ -59,7 +61,8 @@ public sealed class BeachSaveRepository
     {
         var s = new Snapshot { version = Version, coins = progress.Coins, weaponMask = progress.WeaponMask,
             selectedWeapon = progress.SelectedWeapon, characterMask = progress.CharacterMask, crystals = progress.Crystals,
-            weaponMastery = progress.CopyMastery(), campRewardDay = progress.CampRewardDay, campRewardCount = progress.CampRewardCount };
+            weaponMastery = progress.CopyMastery(), campRewardDay = progress.CampRewardDay, campRewardCount = progress.CampRewardCount,
+            milestoneMask = progress.MilestoneMask, milestoneMigrationPending = progress.NeedsMilestoneMigration };
         s.checksum = CurrentChecksum(s); return JsonUtility.ToJson(s);
     }
     private static string CurrentChecksum(Snapshot s)
@@ -67,6 +70,7 @@ public sealed class BeachSaveRepository
         string values = s.version + ":" + s.coins + ":" + s.crystals + ":" + s.weaponMask + ":" + s.selectedWeapon
             + ":" + s.characterMask + ":" + s.campRewardDay + ":" + s.campRewardCount + ":" + s.weaponLevel;
         if (s.weaponMastery != null) foreach (int value in s.weaponMastery) values += ":" + value;
+        if (s.version >= 7) values += ":" + s.milestoneMask + ":" + (s.milestoneMigrationPending ? 1 : 0);
         uint h = 2166136261; foreach (char c in values) { h ^= c; h = unchecked(h * 16777619); }
         return h.ToString("X8");
     }
@@ -92,18 +96,18 @@ public sealed class BeachSaveRepository
             if (s.weaponMask < 1 || s.weaponMask >= 1 << weaponCount || (s.weaponMask & 1) == 0 || s.selectedWeapon < 0
                 || s.selectedWeapon >= weaponCount || (s.weaponMask & 1 << s.selectedWeapon) == 0 || s.characterMask < 1
                 || s.characterMask >= 1 << characterCount || (s.characterMask & 1) == 0) return false;
-            if (s.version < Version)
+            if (s.version < 6)
             {
                 if (s.checksum != LegacyChecksum(s.coins, s.weaponLevel) + ":" + s.weaponMask + ":" + s.selectedWeapon + ":" + s.characterMask) return false;
-                progress = new BeachProgress(s.coins, s.weaponLevel, s.weaponMask, s.selectedWeapon, s.characterMask); return true;
+                progress = new BeachProgress(s.coins, s.weaponLevel, s.weaponMask, s.selectedWeapon, s.characterMask) { NeedsMilestoneMigration = true }; return true;
             }
             if (s.weaponLevel != 0 || s.crystals < 0 || s.campRewardDay < 0 || s.campRewardCount < 0
                 || s.campRewardCount > BeachRewardService.CampDailyLimit || s.weaponMastery == null || s.weaponMastery.Length != BeachWeaponCatalog.Count
-                || s.checksum != CurrentChecksum(s)) return false;
+                || s.milestoneMask < 0 || s.milestoneMask > 31 || s.checksum != CurrentChecksum(s)) return false;
             for (int i = 0; i < s.weaponMastery.Length; i++) if (s.weaponMastery[i] < 0 || s.weaponMastery[i] > BeachProgress.MaxMastery
                 || (s.weaponMask & 1 << i) == 0 && s.weaponMastery[i] != 0) return false;
             progress = new BeachProgress(s.coins, 0, s.weaponMask, s.selectedWeapon, s.characterMask,
-                s.crystals, s.weaponMastery, s.campRewardDay, s.campRewardCount); return true;
+                s.crystals, s.weaponMastery, s.campRewardDay, s.campRewardCount, s.milestoneMask) { NeedsMilestoneMigration = s.version < 7 || s.milestoneMigrationPending }; return true;
         }
         catch (ArgumentException) { return false; }
     }

@@ -18,7 +18,7 @@ public sealed class BeachHUDLayout : MonoBehaviour
     {
         if (safe == null || hud == null || safe.rect.size == lastSize || safe.rect.width <= 0f) return;
         lastSize = safe.rect.size;
-        float missionWidth = Mathf.Min(880f, lastSize.x * .59f);
+        float missionWidth = Mathf.Min(880f, lastSize.x * .60f);
         Box(hud.Find("WaveBackdrop"), new Vector2(.5f,1), new Vector2(0,-80), new Vector2(missionWidth,132));
         Box(hud.Find("Wave"), new Vector2(.5f,1), new Vector2(0,-49), new Vector2(missionWidth-48,48));
         Box(hud.Find("Encounter"), new Vector2(.5f,1), new Vector2(0,-105), new Vector2(missionWidth-48,52));
@@ -29,6 +29,8 @@ public sealed class BeachHUDLayout : MonoBehaviour
         Box(hud.Find("AdventureHUD/ProgressPanel"), new Vector2(.5f,0), new Vector2(0,151), new Vector2(dock,28));
         Box(hud.Find("AdventureHUD/XPTrack"), new Vector2(.5f,0), new Vector2(0,178), new Vector2(dock,7));
         Box(hud.Find("WaterRecoveryIcon"), new Vector2(.5f,0), new Vector2(-dock*.5f-waterRecoveryGap,78),new Vector2(38,38));
+        float energyWidth = Mathf.Min(320f,(lastSize.x-dock)*.5f-120f);
+        Box(hud.Find("AbilityEnergy"),Vector2.zero,new Vector2(36f+energyWidth*.5f,57),new Vector2(energyWidth,110));
         float walletWidth=Mathf.Min(200f,lastSize.x*.14f);
         Box(safe.Find("WalletBackdrop"),Vector2.one,new Vector2(-walletWidth*.5f-20,-49),new Vector2(walletWidth,70));
         Box(safe.Find("Wallet"),Vector2.one,new Vector2(-walletWidth*.5f-20,-49),new Vector2(walletWidth-20,60));

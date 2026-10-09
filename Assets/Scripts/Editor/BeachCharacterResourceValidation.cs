@@ -1,0 +1,302 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+
+/// <summary>In-memory save tests and isolated component checks. Never enters Play Mode or writes PlayerPrefs.</summary>
+public static class BeachCharacterResourceValidation
+{
+    private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+    private static void Invoke(object owner, string name) => owner.GetType().GetMethod(name, Hidden).Invoke(owner, null);
+    public static string Rules()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
+        var log = new List<string>(); Action<bool, string> check = (ok, text) => { if (!ok) throw new InvalidOperationException(text); log.Add("PASS " + text); };
+        var energy = new BeachAbilityEnergy();
+        for (int i = 0; i < 20; i++) check(energy.Spend(true, 5), "Dash budget use " + i);
+        check(energy.Dash == 0 && energy.Skill == 100 && !energy.Spend(true, 5), "Dash exhaustion does not consume skill energy");
+        for (int i = 0; i < 3; i++) check(energy.Spend(false, 30), "Shield budget use " + i);
+        check(energy.Skill == 10 && !energy.Spend(false, 30) && energy.CanRefill(false, 30), "Insufficient energy, not just zero, permits refill");
+        check(energy.Refill(true, 30) && energy.Dash == 50 && !energy.Refill(true, 30), "Dash ad adds 50 exactly once");
+        check(energy.Refill(false, 30) && energy.Skill == 60 && !energy.Refill(false, 30), "Skill ad adds 50 exactly once");
+        energy.Restore(0, 0, true, true); check(!energy.Refill(true, 20) && !energy.Refill(false, 20), "Reload retains consumed ad quotas");
+        energy.Reset(); check(energy.Dash == 100 && energy.Skill == 100 && !energy.DashAdUsed && !energy.SkillAdUsed, "New chapter resets both budgets and quotas");
+        check(!energy.Spend(false, -10) && energy.Skill == 100, "Negative cost cannot generate energy");
+        check(BeachBuildState.OffersRecovery(49,100) && !BeachBuildState.OffersRecovery(50,100) && !BeachBuildState.OffersRecovery(0,100), "Recovery offered only alive below 50 percent");
+        check(BeachEconomy.BuildCost(BeachBuild.Recovery) == 0 && !new BeachBuildState().Pick(BeachBuild.Recovery), "Recovery is a free one-shot choice, not a permanent build slot");
+        var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");
+        var kinds = new HashSet<BeachCharacterSkill>(); int available = 0;
+        foreach (var entry in catalog.characters)
+        {
+            if (!entry.Available) continue;
+            int index = Array.IndexOf(catalog.characters, entry); var definition = BeachCharacterAbilities.Get(entry.id); available++;
+            check(kinds.Add(definition.Skill), entry.title + " has a distinct skill");
+            check(BeachEconomy.OwnsCharacter(new BeachProgress(), index, true) == entry.isDefault, entry.title + " is locked even in developer builds unless gifted");
+            if (entry.isDefault) check(entry.healthMultiplier == 1f && entry.movementMultiplier == 1f && entry.reloadMultiplier == 1f && entry.recoilMultiplier == 1f, "Starter has baseline traits");
+            else
+            {
+                var bank = new BeachProgress(coins: 10000, crystals: 100);
+                int price = BeachEconomy.CharacterCost(index);
+                check(BeachEconomy.CharacterUsesCrystals(index) && bank.BuyCharacter(index, price) && bank.Coins == 10000 && bank.Crystals == 100 - price, entry.title + " charges crystals only");
+                check(!bank.BuyCharacter(index, price) && bank.Crystals == 100 - price, entry.title + " cannot be charged twice");
+            }
+        }
+        check(available == 9 && kinds.Count == 9, "Nine active characters, nine skill behaviors");
+        var wrongPrice = new BeachProgress(crystals: 100); check(!wrongPrice.BuyCharacter(3, 1) && wrongPrice.Crystals == 100, "Purchase rejects caller-supplied discount");
+        var wallet = new BeachProgress(); int awards = 0;
+        for (int chapter = 1; chapter <= 25; chapter++)
+        {
+            bool expected = chapter % 5 == 0; bool paid = wallet.ClaimMilestone(chapter); if (paid) awards++;
+            check(paid == expected && !wallet.ClaimMilestone(chapter), "Chapter " + chapter + " milestone eligibility and repeat protection");
+        }
+        check(awards == 5 && wallet.Crystals == 5 && wallet.MilestoneMask == 31, "Only five one-crystal first-clear rewards exist");
+        BeachProgress loaded; bool future;
+        check(BeachSaveRepository.Decode(BeachSaveRepository.Encode(wallet), out loaded, out future) && loaded.Crystals == 5 && !loaded.ClaimMilestone(25), "Milestone receipt survives wallet reload");
+        var memory = new BeachEconomyValidation.Memory(); var repo = new BeachSaveRepository(memory); wallet = repo.Load(null);
+        var next = wallet.Copy(); next.ClaimMilestone(5); memory.FailWrite = true;
+        check(!repo.Save(next) && wallet.Crystals == 0 && wallet.MilestoneMask == 0, "Failed milestone save leaves live wallet unchanged");
+        memory.FailWrite = false; check(repo.Save(next), "Failed milestone can be retried"); wallet.CopyFrom(next);
+        check(wallet.Crystals == 1 && !wallet.ClaimMilestone(5), "Retry commits one reward only");
+        string old = VersionSixWallet();
+        check(BeachSaveRepository.Decode(old, out loaded, out future) && loaded.Coins == 77 && loaded.Crystals == 9 && loaded.NeedsMilestoneMigration, "Independent version 6 wallet fixture preserved");
+        var pending = loaded.Copy();
+        check(BeachSaveRepository.Decode(BeachSaveRepository.Encode(pending), out loaded, out future) && loaded.NeedsMilestoneMigration, "Interrupted historic milestone migration survives version upgrade");
+        loaded.MigrateMilestones(16); check(loaded.Crystals == 9 && loaded.MilestoneMask == 7 && !loaded.ClaimMilestone(15) && loaded.ClaimMilestone(20), "Previously cleared milestones get no duplicate grants");
+        var checkpoint = new BeachChapterCheckpoint { chapter = 5, wave = 2, resourceVersion = 1, characterId = "casual", playerMaxHealth = 100, playerHealth = 42,
+            dashEnergy = 25, skillEnergy = 10, skillAdUsed = true, dashRemaining = 2f, skillRemaining = 6f, loadedAmmo = 7, reserveAmmo = 60,
+            objectiveDone = 2, objectiveSeconds = 11f, operationCampaign = 1, operationNodes = 3, operationBossHealth = 123f };
+        var profile = new BeachProfile(); profile.PutCheckpoint(checkpoint); string raw = BeachProfileRepository.Encode(profile); BeachProfile restored;
+        check(BeachProfileRepository.Decode(raw, out restored, out future), "Compact profile roundtrip");
+        var saved = restored.FindCheckpoint(5);
+        check(saved.wave == 2 && saved.playerHealth == 42 && saved.dashEnergy == 25 && saved.skillEnergy == 10 && saved.skillAdUsed && saved.loadedAmmo == 7, "Stage, health, energy, quotas and ammo retained");
+        check(!raw.Contains("objectiveSeconds") && !raw.Contains("operationBossHealth") && !raw.Contains("operationNodes") && saved.objectiveDone == 0 && saved.operationCampaign == 1, "No world simulation serialized; chapter decisions retained");
+        saved.playerHealth = float.NaN; check(!saved.Valid, "Invalid health rejected"); saved.playerHealth = 0f;
+        check(!saved.Valid, "Zero health cannot silently resume combat"); saved.revivePending = true; check(saved.Valid, "Dead save retains revive requirement");
+        var rewards = new BeachRewardService(new BeachProgress(), p => true); energy.Reset(); energy.Restore(0, 0, false, false);
+        int token = rewards.TryBegin(BeachRewardPlacement.DashEnergy, 20261009);
+        check(!rewards.Complete(token, false, 20261009, p => energy.Refill(true,20)) && energy.Dash == 0 && !energy.DashAdUsed, "Cancelled energy ad grants neither energy nor usage");
+        token = rewards.TryBegin(BeachRewardPlacement.DashEnergy, 20261009);
+        check(rewards.Complete(token, true, 20261009, p => energy.Refill(true,20)) && energy.Dash == 50 && !rewards.RerollUsed, "Verified energy reward does not spend build reroll quota");
+        check(!rewards.Complete(token, true, 20261009, p => energy.Refill(true,20)), "Duplicate energy callback rejected");
+        return log.Count + " character/resource/save checks passed.\n" + string.Join("\n", log);
+    }
+    private static string VersionSixWallet()
+    {
+        var mastery = new int[BeachWeaponCatalog.Count];
+        string values = "6:77:9:1:0:1:20261008:2:0"; foreach (int level in mastery) values += ":" + level;
+        uint hash = 2166136261; foreach (char c in values) { hash ^= c; hash = unchecked(hash * 16777619); }
+        return "{\"version\":6,\"coins\":77,\"crystals\":9,\"weaponMask\":1,\"selectedWeapon\":0,\"characterMask\":1,\"campRewardDay\":20261008,\"campRewardCount\":2,\"weaponMastery\":["
+            + string.Join(",", mastery) + "],\"checksum\":\"" + hash.ToString("X8") + "\"}";
+    }
+    public static string Components()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
+        var go = new GameObject("Isolated chapter resource check"); int checks = 0;
+        Action<bool,string> check = (ok,text) => { if (!ok) throw new InvalidOperationException(text); checks++; };
+        try
+        {
+            var hp = go.AddComponent<Health>(); hp.SetEncounterMaxHealth(100); hp.TakeDamage(58);
+            var run = new BeachRunModel(); run.Begin(); run.ClearWave(); run.CompleteBuild();
+            check(hp.CurrentHealth == 42 && run.Wave == 2, "Stage transition keeps health");
+            hp.Heal(hp.MaxHealth * BeachBuildState.RecoveryFraction); check(hp.CurrentHealth == 62, "Recovery heals 20 percent of maximum, not current");
+            hp.RestoreChapterHealth(130, 37); check(hp.MaxHealth == 130 && hp.CurrentHealth == 37 && !hp.IsDead, "Exact saved health restored without refill");
+            hp.GiveShield(60,6); hp.TakeDamage(40); check(hp.CurrentHealth == 37 && hp.Shield == 20, "Shield absorbs and depletes");
+            hp.TakeDamage(30); check(hp.CurrentHealth == 27 && hp.Shield == 0, "Shield overflow damages health");
+            hp.ResetHealth(); hp.ReduceDamage(.7f,4); hp.TakeDamage(10); check(Mathf.Approximately(hp.CurrentHealth,123), "Medic reduces actual damage by 30 percent");
+            hp.RestoreChapterHealth(100,0); check(hp.IsDead && hp.CurrentHealth == 0, "Dead resume remains dead");
+            hp.ResetHealth(); check(hp.CurrentHealth == 100 && !hp.IsDead && hp.Shield == 0, "New chapter restores baseline health and clears protection");
+            var ammo = new WeaponAmmo(); ammo.Reset(30,150); ammo.Restore(7,23); check(ammo.Loaded == 7 && ammo.Reserve == 23, "Ammo restores without free refill");
+            ammo.Reload(); check(ammo.Loaded == 30 && ammo.Reserve == 0, "Reload transfers saved reserve only");
+            return checks + " isolated component checks passed; no Play Mode.";
+        }
+        finally { UnityEngine.Object.DestroyImmediate(go); }
+    }
+    public static string Skills()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
+        var original = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        var randomState = UnityEngine.Random.state;
+        var scene = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Additive);
+        UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+        var log = new List<string>(); Action<bool,string> check = (ok,text) => { if (!ok) throw new InvalidOperationException(text); log.Add("PASS " + text); };
+        var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");
+        GameObject avatar = null, enemy = null;
+        try
+        {
+            avatar = UnityEngine.Object.Instantiate(catalog.Find("casual").playerPrefab);
+            foreach (var behaviour in avatar.GetComponentsInChildren<MonoBehaviour>()) behaviour.enabled = false;
+            avatar.GetComponent<CharacterController>().enabled = false; avatar.transform.position = new Vector3(30000,1000,30000);
+            var hp = avatar.GetComponent<Health>(); hp.ResetHealth(); var combat = avatar.GetComponent<PlayerCombat>(); Invoke(combat, "Awake");
+            var cameraRoot = new GameObject("Skill aiming fixture"); var camera = cameraRoot.AddComponent<Camera>();
+            new GameObject("Skill fixture light").AddComponent<Light>().type = LightType.Directional;
+            camera.transform.position = avatar.transform.position + Vector3.up; camera.transform.rotation = Quaternion.identity;
+            typeof(PlayerCombat).GetField("aimCamera", Hidden).SetValue(combat, camera);
+            enemy = GameObject.CreatePrimitive(PrimitiveType.Cube); enemy.name = "Skill target"; enemy.transform.position = avatar.transform.position + Vector3.up + Vector3.forward * 4f;
+            var targetHealth = enemy.AddComponent<Health>(); targetHealth.SetEncounterMaxHealth(1000f);
+            var agent = enemy.AddComponent<UnityEngine.AI.NavMeshAgent>(); agent.enabled = false;
+            var animator = enemy.AddComponent<Animator>(); animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Gameplay/TacticalEnemies/Shooter.prefab").GetComponent<Animator>().runtimeAnimatorController;
+            var ai = enemy.AddComponent<EnemyAI>(); ai.enabled = false; Invoke(ai,"Awake"); Invoke(ai,"OnEnable"); ai.ConfigureTarget(avatar.transform, avatar.GetComponent<PlayerWaterRefuge>());
+            var runtime = avatar.AddComponent<BeachCharacterSkillRuntime>(); runtime.enabled = false; runtime.Configure(combat,hp);
+            Physics.SyncTransforms(); float before = targetHealth.CurrentHealth;
+            check(runtime.TryActivate(BeachCharacterSkill.Pulse) && Mathf.Approximately(targetHealth.CurrentHealth, before - 45f), "Pulse damages nearby visible enemy"); hp.ResetHealth();
+            before = targetHealth.CurrentHealth; var cover = GameObject.CreatePrimitive(PrimitiveType.Cube); cover.name = "Skill wall";
+            cover.transform.position = avatar.transform.position + Vector3.up + Vector3.forward * 2f; cover.transform.localScale = new Vector3(4,5,.4f); Physics.SyncTransforms();
+            runtime.TryActivate(BeachCharacterSkill.Pulse); check(targetHealth.CurrentHealth == before, "Pulse cannot damage through cover");
+            check(!runtime.TryActivate(BeachCharacterSkill.Mark), "Mark rejects obscured target"); cover.SetActive(false); Physics.SyncTransforms(); hp.ResetHealth();
+            combat.RestoreAmmo(7,60); FireMode mode = combat.CurrentFireMode;
+            check(runtime.TryActivate(BeachCharacterSkill.Overclock) && combat.OverclockRemaining > 5.9f && combat.CurrentAmmo == 7 && combat.ReserveAmmo == 60 && combat.CurrentFireMode == mode
+                && Mathf.Approximately(combat.SkillIntervalFactor,1f / 1.3f), "Overclock changes cadence without free bullets or fire-mode replacement");
+            hp.TakeDamage(50f); runtime.TryActivate(BeachCharacterSkill.Medic); check(hp.CurrentHealth == 75f, "Medic restores 25 HP"); hp.TakeDamage(10f);
+            check(Mathf.Approximately(hp.CurrentHealth,68f), "Medic protection applies to incoming damage"); hp.ResetHealth();
+            check(runtime.TryActivate(BeachCharacterSkill.Mark) && runtime.AimedEnemy(40f) == targetHealth, "Mark selects actual visible ray target");
+            runtime.TryActivate(BeachCharacterSkill.Shield); hp.TakeDamage(40f); check(hp.CurrentHealth == 100f && hp.Shield == 20f, "Shield protects actual Health component"); hp.ResetHealth();
+            check(runtime.TryActivate(BeachCharacterSkill.Decoy) && ai.CombatTarget != avatar.transform && ai.CombatTarget != null, "Decoy redirects ordinary enemy target");
+            runtime.ClearWorld(); check(ai.CombatTarget == avatar.transform, "Removing decoy restores original player target");
+            enemy.AddComponent<BeachBossController>();
+            runtime.TryActivate(BeachCharacterSkill.Decoy); check(ai.CombatTarget == avatar.transform, "Boss ignores decoy"); runtime.ClearWorld();
+            UnityEngine.Object.DestroyImmediate(enemy.GetComponent<BeachBossController>());
+            before = targetHealth.CurrentHealth; check(runtime.TryActivate(BeachCharacterSkill.Grenade) && targetHealth.CurrentHealth == before, "Grenade has travel before impact");
+            runtime.Tick(Time.time + .5f); check(targetHealth.CurrentHealth < before, "Grenade impact damages actual target"); runtime.ClearWorld();
+            before = targetHealth.CurrentHealth; runtime.TryActivate(BeachCharacterSkill.Frost);
+            float frostClock = Time.time;
+            for (int i = 0; i < 6; i++)
+            {
+                runtime.Tick(frostClock + i + .001f);
+                var status = enemy.GetComponent<BeachEnemyStatus>(); if (i == 0 && status != null) Invoke(status,"Awake");
+            }
+            check(Mathf.Approximately(targetHealth.CurrentHealth, before - 60f) && agent.speed < 3.5f,
+                "Frost deals six pulses and slows target; damage=" + (before - targetHealth.CurrentHealth) + " speed=" + agent.speed); runtime.ClearWorld();
+            before = targetHealth.CurrentHealth; runtime.TryActivate(BeachCharacterSkill.Turret); runtime.Tick(Time.time);
+            check(Mathf.Approximately(targetHealth.CurrentHealth, before - 6f), "Turret fires target-directed quarter-second damage");
+            cover.transform.position = avatar.transform.position + Vector3.up + Vector3.forward * 3.5f;
+            cover.SetActive(true); Physics.SyncTransforms(); before = targetHealth.CurrentHealth; runtime.Tick(Time.time + .3f);
+            check(targetHealth.CurrentHealth == before, "Turret cannot shoot through cover"); cover.SetActive(false); runtime.ClearWorld();
+            check(scene.GetRootGameObjects().Length == 5, "All owned skill world objects cleaned up");
+            return log.Count + " real skill component/ray checks passed; Edit Mode.\n" + string.Join("\n",log);
+        }
+        finally
+        {
+            if (enemy != null) UnityEngine.Object.DestroyImmediate(enemy);
+            if (avatar != null) UnityEngine.Object.DestroyImmediate(avatar);
+            UnityEngine.SceneManagement.SceneManager.SetActiveScene(original); UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+            UnityEngine.Random.state = randomState;
+        }
+    }
+    public static string Flow(bool checkAbilityUI = false)
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
+        const string path = "Assets/Scenes/SampleScene.unity";
+        if (UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path).isLoaded) throw new InvalidOperationException("Flow fixture requires the menu scene; never mutate an already open battle scene");
+        var original = UnityEngine.SceneManagement.SceneManager.GetActiveScene(); float originalScale = Time.timeScale;
+        var randomState = UnityEngine.Random.state;
+        var poolField = typeof(ObjectPoolManager).GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic); object previousPool = poolField.GetValue(null);
+        bool previousRefresh = BeachTouchHitArea.SuspendEditorRefresh; BeachTouchHitArea.SuspendEditorRefresh = true;
+        using (new BeachValidationStorageScope())
+        {
+            var memory = new BeachEconomyValidation.Memory(); var profile = new BeachProfile { tutorialCompleted = true, unlockedChapter = 25 };
+            memory.Data[BeachProfileRepository.Key] = BeachProfileRepository.Encode(profile);
+            memory.Data[BeachSaveRepository.Key] = BeachSaveRepository.Encode(new BeachProgress(coins:1000,characters:4095));
+            BeachPlatformStorage.EditorValidationStorage = memory;
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
+            var log = new List<string>(); Action<bool,string> check = (ok,text) => { if (!ok) throw new InvalidOperationException(text); log.Add("PASS " + text); };
+            BeachRunController run = null;
+            try
+            {
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    var candidate = root.GetComponentInChildren<BeachRunController>(true); if (candidate != null) run = candidate;
+                    var pool = root.GetComponentInChildren<ObjectPoolManager>(true); if (pool != null) poolField.SetValue(null,pool);
+                }
+                if (run == null) throw new InvalidOperationException("Battle controller missing");
+                typeof(BeachRunController).GetField("useStandaloneHub",Hidden).SetValue(run,false);
+                Invoke(run,"Awake");
+                var player = (PlayerController)typeof(BeachRunController).GetField("player",Hidden).GetValue(run);
+                var hp = player.GetComponent<Health>(); var weapon = player.GetComponent<PlayerCombat>();
+                player.GetComponent<Animator>().Rebind(); player.GetComponent<Animator>().Update(0f);
+                Invoke(hp,"Awake"); Invoke(player.GetComponent<PlayerAnimation>(),"Awake"); Invoke(player,"Awake"); Invoke(weapon,"Awake"); Invoke(player,"Start");
+                Invoke(run,"OnEnable");
+                var view = (BeachRunUI)typeof(BeachRunController).GetField("view",Hidden).GetValue(run); view.Bind(run);
+                typeof(BeachRunController).GetField("selectedChapter",Hidden).SetValue(run,2); run.StartRun();
+                var adventure = run.GetComponent<BeachAdventure>();
+                if (checkAbilityUI) log.Add(BeachAbilityUIValidation.Check(view,adventure));
+                hp.TakeDamage(58); adventure.Energy.Spend(true,10); adventure.Energy.Spend(false,20);
+                run.Run.ClearWave(); var choices = (BeachBuild[])typeof(BeachRunController).GetField("choices",Hidden).GetValue(run); run.Build.Choices(choices,new System.Random(5)); view.Show(run.Run,run.Progress,choices);
+                var buttons = (UnityEngine.UI.Button[])typeof(BeachRunUI).GetField("upgradeButtons",Hidden).GetValue(view);
+                check(buttons.Length == 4 && buttons[3].gameObject.activeSelf && buttons[3].interactable, "Low-health panel adds a fourth recovery card");
+                Capture(view,960,540,"Recovery-960.png"); Capture(view,1600,900,"Recovery-1600.png");
+                for (int i = 1; i < 4; i++)
+                {
+                    var a = (RectTransform)buttons[i-1].transform; var b = (RectTransform)buttons[i].transform;
+                    check(a.anchorMax.x < b.anchorMin.x, "Recovery layout card " + i + " does not overlap");
+                }
+                int beforeCoins = run.Progress.Coins; buttons[3].onClick.Invoke();
+                check(run.Run.Wave == 2 && run.Run.Phase == BeachRunPhase.Combat && hp.CurrentHealth == 62 && run.Build.Count == 0 && run.Progress.Coins == beforeCoins,
+                    "Choosing recovery heals 20 HP, costs no currency, advances once and grants no build");
+                check(adventure.Energy.Dash == 90 && adventure.Energy.Skill == 80, "Stage advance preserves both energy budgets");
+                buttons[3].onClick.Invoke(); check(hp.CurrentHealth == 62 && run.Run.Wave == 2, "Repeated recovery click cannot heal again");
+                run.Run.ClearWave(); run.Build.Choices(choices,new System.Random(9)); view.Show(run.Run,run.Progress,choices);
+                check(!buttons[3].gameObject.activeSelf, "Healthy player sees only original three cards");
+                run.ChooseUpgrade(0); check(run.Run.Wave == 3 && hp.CurrentHealth == 62 && run.Build.Count == 1, "Normal build preserves health into final stage");
+                adventure.Energy.Restore(0,10,true,true); weapon.RestoreAmmo(7,23);
+                Invoke(adventure,"Refresh");
+                var hud = (UIManager)typeof(BeachRunController).GetField("healthHud",Hidden).GetValue(run); Invoke(hud,"Start"); Invoke(hud,"Update");
+                Capture(view,960,540,"Energy-960.png");
+                var checkpoint = run.CaptureCheckpoint(); check(checkpoint.Valid && checkpoint.playerHealth == 62 && checkpoint.wave == 3 && checkpoint.dashAdUsed && checkpoint.skillAdUsed, "Actual controller captures valid compact resource state");
+                var liveProfile = (BeachProfile)typeof(BeachRunController).GetField("profile",Hidden).GetValue(run); liveProfile.PutCheckpoint(checkpoint);
+                run.Pause(); typeof(BeachRunController).GetField("resumeRequested",Hidden).SetValue(run,true); run.StartRun();
+                check(run.Run.Wave == 3 && hp.CurrentHealth == 62 && adventure.Energy.Dash == 0 && adventure.Energy.Skill == 10 && adventure.Energy.DashAdUsed && adventure.Energy.SkillAdUsed,
+                    "Actual resume restores stage, health, energy and consumed ads without refill");
+                check(weapon.CurrentAmmo == 7 && weapon.ReserveAmmo == 23, "Actual resume preserves loaded and reserve ammunition");
+                hp.TakeDamage(1000); check(run.Run.Phase == BeachRunPhase.Revive && hp.IsDead, "Death opens existing revive flow");
+                checkpoint = run.CaptureCheckpoint(); check(checkpoint.Valid && checkpoint.revivePending && checkpoint.playerHealth == 0, "Dead checkpoint cannot resurrect for free");
+                liveProfile.PutCheckpoint(checkpoint); run.DeclineRevive(); typeof(BeachRunController).GetField("resumeRequested",Hidden).SetValue(run,true); run.StartRun();
+                check(run.Run.Phase == BeachRunPhase.Revive && hp.IsDead && adventure.Energy.DashAdUsed, "Dead resume still requires revive and retains ad quotas");
+                run.DeclineRevive(); typeof(BeachRunController).GetField("selectedChapter",Hidden).SetValue(run,3); run.StartRun();
+                check(hp.CurrentHealth == 100 && adventure.Energy.Dash == 100 && adventure.Energy.Skill == 100 && !adventure.Energy.DashAdUsed && !adventure.Energy.SkillAdUsed,
+                    "A new chapter resets health, both budgets and ad allowances");
+                var skill = player.GetComponent<BeachCharacterSkillRuntime>(); skill.TryActivate(BeachCharacterSkill.Turret);
+                var turret = (GameObject)typeof(BeachCharacterSkillRuntime).GetField("turret",Hidden).GetValue(skill);
+                check(turret != null, "Temporary turret exists before leaving the run"); run.ReturnToMenu();
+                check(turret == null && typeof(BeachCharacterSkillRuntime).GetField("turret",Hidden).GetValue(skill) == null, "Returning to camp clears owned world effects");
+                return log.Count + " real controller/card/resume checks passed; Edit Mode.\n" + string.Join("\n",log);
+            }
+            finally
+            {
+                if (run != null) { run.ReturnToMenu(); Invoke(run,"OnDisable"); }
+                UnityEngine.SceneManagement.SceneManager.SetActiveScene(original); UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+                poolField.SetValue(null,previousPool); BeachTouchHitArea.SuspendEditorRefresh = previousRefresh; Time.timeScale = originalScale;
+                UnityEngine.Random.state = randomState;
+            }
+        }
+    }
+    private static void Capture(BeachRunUI view, int width, int height, string file)
+    {
+        var canvas = view.GetComponent<Canvas>(); var camera = new GameObject("Resource UI preview camera").AddComponent<Camera>();
+        var mode = canvas.renderMode; var oldCamera = canvas.worldCamera; float distance = canvas.planeDistance;
+        var previous = RenderTexture.active; var target = new RenderTexture(width,height,24); Texture2D image = null;
+        try
+        {
+            camera.transform.position = new Vector3(0,10000,-10); camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.05f,.12f,.17f);
+            camera.targetTexture = target; canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1f;
+            canvas.renderMode = RenderMode.WorldSpace; canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera;
+            typeof(UnityEngine.UI.CanvasScaler).GetMethod("Handle",Hidden).Invoke(view.GetComponent<UnityEngine.UI.CanvasScaler>(),null);
+            Canvas.ForceUpdateCanvases();
+            typeof(BeachHUDLayout).GetMethod("LateUpdate",Hidden).Invoke(view.GetComponent<BeachHUDLayout>(),null);
+            typeof(BeachMobilePanelLayout).GetMethod("LateUpdate",Hidden).Invoke(view.GetComponent<BeachMobilePanelLayout>(),null);
+            Canvas.ForceUpdateCanvases(); foreach (var text in canvas.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true)) text.ForceMeshUpdate(true);
+            int checkedLabels = 0; var overflow = new List<string>();
+            BeachPhoneUIValidation.InspectTypography(canvas.transform,width + "x" + height + " " + file,ref checkedLabels,overflow);
+            if (overflow.Count > 0) throw new InvalidOperationException("Resource text overflow: " + string.Join("\n",overflow));
+            camera.Render(); RenderTexture.active = target; image = new Texture2D(width,height,TextureFormat.RGB24,false);
+            image.ReadPixels(new Rect(0,0,width,height),0,0); image.Apply(); System.IO.File.WriteAllBytes("Docs/Testing/CharacterResources-20261009/" + file,image.EncodeToPNG());
+        }
+        finally
+        {
+            canvas.renderMode = mode; canvas.worldCamera = oldCamera; canvas.planeDistance = distance; RenderTexture.active = previous;
+            camera.targetTexture = null; UnityEngine.Object.DestroyImmediate(camera.gameObject); if (image != null) UnityEngine.Object.DestroyImmediate(image);
+            target.Release(); UnityEngine.Object.DestroyImmediate(target);
+        }
+    }
+}

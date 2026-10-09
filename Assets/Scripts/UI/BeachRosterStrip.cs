@@ -32,10 +32,10 @@ public sealed class BeachRosterStrip : ScrollRect
     public void Show(int index)
     {
         Canvas.ForceUpdateCanvases(); Layout(); StopMovement();
+        if (content == null || viewport == null || content.childCount == 0) return;
         float max = Mathf.Max(0, content.rect.width - viewport.rect.width);
-        float width = content.childCount > 0 ? ((RectTransform)content.GetChild(0)).rect.width : 0;
-        int slot = 0;
-        for (int i = 0; i < Mathf.Min(index, content.childCount); i++) if (content.GetChild(i).gameObject.activeSelf) slot++;
-        content.anchoredPosition = new Vector2(-Mathf.Clamp(slot * (width + 12f), 0, max), 0);
+        var card = content.GetChild(Mathf.Clamp(index,0,content.childCount-1)) as RectTransform;
+        if (card == null || !card.gameObject.activeSelf) { content.anchoredPosition = Vector2.zero; return; }
+        content.anchoredPosition = new Vector2(-Mathf.Clamp(card.anchoredPosition.x, 0, max), 0);
     }
 }

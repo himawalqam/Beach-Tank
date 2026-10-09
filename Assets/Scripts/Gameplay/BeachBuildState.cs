@@ -1,6 +1,6 @@
 using System;
 
-public enum BeachBuild { TideRounds, ElectricEel, PowderRounds, ChainPowder, TacticalReload, ShoreHunter, PiercingRounds, SustainedFire, HuntingInstinct, EmergencySupply, LastStand, TidalShield }
+public enum BeachBuild { TideRounds, ElectricEel, PowderRounds, ChainPowder, TacticalReload, ShoreHunter, PiercingRounds, SustainedFire, HuntingInstinct, EmergencySupply, LastStand, TidalShield, Recovery }
 
 /// <summary>Chapter-local inventory. Choice generation has no currency or combat side effects.</summary>
 public sealed class BeachBuildState
@@ -15,6 +15,8 @@ public sealed class BeachBuildState
         if ((int)card < 0 || (int)card >= CardCount || Has(card) || Count >= MaxPicks) return false;
         Mask |= 1 << (int)card; return true;
     }
+    public const float RecoveryThreshold = .5f, RecoveryFraction = .2f;
+    public static bool OffersRecovery(float current, float maximum) => maximum > 0f && current > 0f && current < maximum * RecoveryThreshold;
     public void Choices(BeachBuild[] result, Random random, BeachBuild[] exclude = null)
     {
         int excluded = 0;
@@ -56,8 +58,8 @@ public sealed class BeachBuildState
         "连续命中同一目标叠加收益，最多 +30%；换目标或打空重置。",
         "每 3 次击杀掉落备弹箱（+18）；靠近自动拾取，场上最多 6 箱。",
         "生命低于 35%：射击间隔 -20%，Dash 冷却 -30%。",
-        "Nova 后获得 1.5 秒防护，并使范围内敌人潮湿。"
+        "专属技能后获得 1.5 秒防护，并使附近敌人潮湿。"
     };
-    public static string Title(BeachBuild card) => titles[(int)card];
-    public static string Description(BeachBuild card) => details[(int)card];
+    public static string Title(BeachBuild card) => card == BeachBuild.Recovery ? "应急恢复" : titles[(int)card];
+    public static string Description(BeachBuild card) => card == BeachBuild.Recovery ? "立即恢复最大生命的 20% · 本阶段仅选一次" : details[(int)card];
 }

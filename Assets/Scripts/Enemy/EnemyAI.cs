@@ -67,6 +67,21 @@ public class EnemyAI : MonoBehaviour
     public AIState State => currentState;
     public EnemyTactics.Role TacticalRole => role;
     public Transform CombatTarget => playerTarget;
+    private Transform decoyOriginal;
+    private PlayerWaterRefuge decoyRefuge;
+    private float decoyUntil;
+    public bool TryDecoy(Transform target, float until)
+    {
+        if (target == null || currentState == AIState.Dead || configuredBossTier > 0 || GetComponent<BeachBossController>() != null || operationEnemy != null) return false;
+        if (decoyOriginal == null) { decoyOriginal = playerTarget; decoyRefuge = refuge; }
+        decoyUntil = until; ConfigureTarget(target, null); return true;
+    }
+    public void ClearDecoy(Transform target)
+    {
+        if (decoyOriginal == null || playerTarget != target) return;
+        var original = decoyOriginal; var originalRefuge = decoyRefuge;
+        decoyOriginal = null; decoyRefuge = null; ConfigureTarget(original, originalRefuge);
+    }
     private int identity;
     private NavMeshAgent agent;
     private Animator animator;
@@ -203,6 +218,11 @@ public class EnemyAI : MonoBehaviour
     private void Update()
     {
         if (!encounterActive || currentState == AIState.Dead) return;
+        if (decoyOriginal != null && (Time.time >= decoyUntil || playerTarget == null))
+        {
+            var original = decoyOriginal; var originalRefuge = decoyRefuge;
+            decoyOriginal = null; decoyRefuge = null; ConfigureTarget(original, originalRefuge);
+        }
         if (CanNavigate)
         {
             if (!hasHome)
@@ -491,6 +511,11 @@ public class EnemyAI : MonoBehaviour
     }
     private void OnDisable()
     {
+        if (decoyOriginal != null)
+        {
+            var original = decoyOriginal; var originalRefuge = decoyRefuge;
+            decoyOriginal = null; decoyRefuge = null; ConfigureTarget(original, originalRefuge);
+        }
         activeEnemies.Remove(this);
         if (health != null) { health.OnDeath -= HandleDeath; health.OnTakeDamageEvent -= HandleTakeDamage; }
         CancelPendingShot();

@@ -44,6 +44,7 @@ public sealed class BeachRunUI : MonoBehaviour
     private BeachRewardedAds activeRewardAds;
     private UnityEngine.UI.Button adReviveButton;
     private UnityEngine.UI.Button rerollButton;
+    private Vector2[] cardMin, cardMax;
     private string missionHeading = "";
     private int headingChapter = -1, headingWave = -1;
     private string objectiveText, compactObjective, writtenObjective, writtenDirection;
@@ -67,6 +68,15 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         if (controller != null) return;
         controller = owner;
+        if (upgradeButtons.Length == 3 && upgradeLabels.Length == 3)
+        {
+            cardMin = new Vector2[3]; cardMax = new Vector2[3];
+            for (int i = 0; i < 3; i++) { var rect = (RectTransform)upgradeButtons[i].transform; cardMin[i] = rect.anchorMin; cardMax[i] = rect.anchorMax; }
+            var recovery = Instantiate(upgradeButtons[2], upgradeButtons[2].transform.parent); recovery.name = "RecoveryCard";
+            recovery.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            System.Array.Resize(ref upgradeButtons, 4); System.Array.Resize(ref upgradeLabels, 4);
+            upgradeButtons[3] = recovery; upgradeLabels[3] = recovery.GetComponentInChildren<TextMeshProUGUI>(); recovery.gameObject.SetActive(false);
+        }
         startButton.onClick.AddListener(owner.StartRun);
         pauseButton.onClick.AddListener(owner.Pause);
         if (controlsButton != null) controlsButton.onClick.AddListener(owner.OpenControls);
@@ -145,12 +155,16 @@ public sealed class BeachRunUI : MonoBehaviour
             if (stageHint != null && run.IsTacticalPrototype) stageHint.text = "战术试玩 · 构筑免费\n仅本次试玩生效 · 可选一张或跳过";
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
-                BeachBuild choice = choices[i];
+                bool recovery = i == choices.Length;
+                if (recovery && (controller == null || !controller.OffersRecovery)) { upgradeButtons[i].gameObject.SetActive(false); continue; }
+                upgradeButtons[i].gameObject.SetActive(true);
+                BeachBuild choice = recovery ? BeachBuild.Recovery : choices[i];
                 BeachUIVariant.Build(upgradeButtons[i], choice);
                 upgradeLabels[i].text = "<b>" + BeachBuildState.Title(choice) + "</b>\n<size=80%>" + BeachBuildState.Description(choice)
-                    + "\n" + (run.IsTacticalPrototype ? "试玩免费" : BeachEconomy.BuildCost(choice) + " 金币") + " · 本局有效</size>";
+                    + "\n" + (recovery ? "免费 · 立即恢复" : run.IsTacticalPrototype ? "试玩免费 · 本局有效" : BeachEconomy.BuildCost(choice) + " 金币 · 本局有效") + "</size>";
                 upgradeButtons[i].interactable = run.IsTacticalPrototype || progress.Coins >= BeachEconomy.BuildCost(choice);
             }
+            LayoutBuildCards(controller != null && controller.OffersRecovery);
             if (rerollButton != null)
             {
                 rerollButton.gameObject.SetActive(!run.IsTacticalPrototype);
@@ -171,6 +185,7 @@ public sealed class BeachRunUI : MonoBehaviour
             resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n本局金币 +" + run.EarnedCoins
                 + "  ·  " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示")
                 + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
+            if (victory && controller != null && controller.MilestoneReward > 0) resultDetail.text += "\n里程碑首通 · 海晶 +1";
             resultAdButton.gameObject.SetActive(true);
             resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "额外金币 +50%\n<size=75%>视频 · +" + run.EarnedCoins / 2 + " 金币</size>";
             resultAdButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
@@ -255,6 +270,18 @@ public sealed class BeachRunUI : MonoBehaviour
         BeachUILayout.Region((RectTransform)resultAdButton.transform, new Vector2(.53f,.27f), new Vector2(.92f,.43f));
         BeachUILayout.Region((RectTransform)resultMenuButton.transform, new Vector2(.08f,.07f), new Vector2(.47f,.21f));
         BeachUILayout.Region((RectTransform)resultUpgradeButton.transform, new Vector2(.53f,.07f), new Vector2(.92f,.21f));
+    }
+    private void LayoutBuildCards(bool recovery)
+    {
+        if (cardMin == null) return;
+        if (!recovery)
+        {
+            for (int i = 0; i < 3; i++) BeachUILayout.Region((RectTransform)upgradeButtons[i].transform, cardMin[i], cardMax[i]);
+            return;
+        }
+        float left = cardMin[0].x, right = cardMax[2].x, gap = .015f, width = (right - left - gap * 3f) / 4f;
+        for (int i = 0; i < 4; i++) BeachUILayout.Region((RectTransform)upgradeButtons[i].transform,
+            new Vector2(left + i * (width + gap), cardMin[0].y), new Vector2(left + i * (width + gap) + width, cardMax[0].y));
     }
     public void ShowBuildPaymentError()
     { if (stageHint != null) stageHint.text = "金币不足或保存失败 · 未购买卡片\n可重新选择或跳过"; }

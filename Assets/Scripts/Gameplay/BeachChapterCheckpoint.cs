@@ -11,16 +11,33 @@ public sealed class BeachChapterCheckpoint
     public bool midWaveBuild;
     public int[] buildChoices;
     public int[] upgrades = new int[6];
-    public int level = 1, experience, objectiveDone, objectiveMask, escortStop;
-    public float objectiveSeconds, holdSeconds;
-    public bool cargoCarried;
-    public float defenseHealth;
-    public int operationVersion, operationStageId, operationCampaign, operationNodes, operationInterceptions, operationFlags;
-    public float operationIntegrity, operationBossHealth;
+    public int level = 1, experience;
+    public int resourceVersion;
+    public string characterId;
+    public float playerHealth, playerMaxHealth, dashRemaining, skillRemaining, recoverySpent;
+    public int dashEnergy = 100, skillEnergy = 100, weapon, loadedAmmo, reserveAmmo;
+    public bool dashAdUsed, skillAdUsed, recoveryUnlocked, revivePending;
+    public float shield, shieldRemaining, reductionRemaining, overclockRemaining;
+    public int operationCampaign;
+    // Current stage restarts on resume. World/enemy/objective simulation is not saved.
+    [NonSerialized] public int objectiveDone, objectiveMask, escortStop;
+    [NonSerialized] public float objectiveSeconds, holdSeconds;
+    [NonSerialized] public bool cargoCarried;
+    [NonSerialized] public float defenseHealth;
+    [NonSerialized] public int operationVersion, operationStageId, operationNodes, operationInterceptions, operationFlags;
+    [NonSerialized] public float operationIntegrity, operationBossHealth;
     public bool Valid
     {
         get
         {
+            if (resourceVersion < 0 || resourceVersion > 1 || resourceVersion == 1 && (string.IsNullOrEmpty(characterId) || characterId.Length > 64
+                || !Finite(playerMaxHealth) || playerMaxHealth < 1f || playerMaxHealth > 10000f || !Finite(playerHealth) || playerHealth < 0f || playerHealth > playerMaxHealth
+                || dashEnergy < 0 || dashEnergy > 100 || skillEnergy < 0 || skillEnergy > 100 || !Finite(dashRemaining) || dashRemaining < 0f || dashRemaining > 60f
+                || !Finite(skillRemaining) || skillRemaining < 0f || skillRemaining > 60f || !Finite(recoverySpent) || recoverySpent < 0f || recoverySpent > playerMaxHealth * .4f + .01f
+                || weapon < 0 || weapon >= BeachWeaponCatalog.Count || loadedAmmo < 0 || loadedAmmo > 1000 || reserveAmmo < 0 || reserveAmmo > WeaponAmmo.ReserveLimit
+                || !Finite(shield) || shield < 0f || shield > 60f || !Finite(shieldRemaining) || shieldRemaining < 0f || shieldRemaining > 6f
+                || !Finite(reductionRemaining) || reductionRemaining < 0f || reductionRemaining > 4f || !Finite(overclockRemaining) || overclockRemaining < 0f || overclockRemaining > 6f
+                || playerHealth <= 0f && !revivePending)) return false;
             if (chapter < 1 || chapter > BeachChapterCatalog.ChapterCount || wave < 1 || wave > BeachRunModel.WaveCount
                 || upgradePending && !midWaveBuild && wave == BeachRunModel.WaveCount || earnedCoins < 0 || upgrades == null || upgrades.Length != 6
                 || midWaveBuild && !upgradePending || buildMask < 0 || buildMask > BeachBuildState.ValidMask || pendingLevelBuilds < 0 || pendingLevelBuilds > 5

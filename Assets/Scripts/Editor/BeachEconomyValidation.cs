@@ -49,8 +49,9 @@ public static class BeachEconomyValidation
         check(repo.Save(bank) && BeachSaveRepository.Decode(store.Data[BeachSaveRepository.Key], out decoded, out future)
             && decoded.Coins == bank.Coins && decoded.Crystals == 7 && decoded.Mastery(1) == 2, "New wallet roundtrip");
         check(!BeachSaveRepository.Decode(store.Data[BeachSaveRepository.Key].Replace("\"crystals\":7", "\"crystals\":8"), out decoded, out future), "Currency tampering detected");
-        store.Data[BeachSaveRepository.Key] = "{\"version\":7}"; repo = new BeachSaveRepository(store); repo.Load(null);
-        check(!repo.Save(bank) && store.Data[BeachSaveRepository.Key] == "{\"version\":7}", "Future save protected");
+        string futureWallet = "{\"version\":" + (BeachSaveRepository.Version + 1) + "}";
+        store.Data[BeachSaveRepository.Key] = futureWallet; repo = new BeachSaveRepository(store); repo.Load(null);
+        check(!repo.Save(bank) && store.Data[BeachSaveRepository.Key] == futureWallet, "Future save protected");
         store = new Memory(); repo = new BeachSaveRepository(store); bank = repo.Load(null);
         var rewards = new BeachRewardService(bank, repo.Save); int day = 20261005;
         int token = rewards.TryBegin(BeachRewardPlacement.CampCrystal, day);

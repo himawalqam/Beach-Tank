@@ -1,0 +1,112 @@
+111 character/resource/save checks passed.
+PASS Dash budget use 0
+PASS Dash budget use 1
+PASS Dash budget use 2
+PASS Dash budget use 3
+PASS Dash budget use 4
+PASS Dash budget use 5
+PASS Dash budget use 6
+PASS Dash budget use 7
+PASS Dash budget use 8
+PASS Dash budget use 9
+PASS Dash budget use 10
+PASS Dash budget use 11
+PASS Dash budget use 12
+PASS Dash budget use 13
+PASS Dash budget use 14
+PASS Dash budget use 15
+PASS Dash budget use 16
+PASS Dash budget use 17
+PASS Dash budget use 18
+PASS Dash budget use 19
+PASS Dash exhaustion does not consume skill energy
+PASS Shield budget use 0
+PASS Shield budget use 1
+PASS Shield budget use 2
+PASS Insufficient energy, not just zero, permits refill
+PASS Dash ad adds 50 exactly once
+PASS Skill ad adds 50 exactly once
+PASS Reload retains consumed ad quotas
+PASS New chapter resets both budgets and quotas
+PASS Negative cost cannot generate energy
+PASS Recovery offered only alive below 50 percent
+PASS Recovery is a free one-shot choice, not a permanent build slot
+PASS Elle has a distinct skill
+PASS Elle is locked even in developer builds unless gifted
+PASS Elle charges crystals only
+PASS Elle cannot be charged twice
+PASS 铁卫 · Polyart has a distinct skill
+PASS 铁卫 · Polyart is locked even in developer builds unless gifted
+PASS 铁卫 · Polyart charges crystals only
+PASS 铁卫 · Polyart cannot be charged twice
+PASS Futaba has a distinct skill
+PASS Futaba is locked even in developer builds unless gifted
+PASS Starter has baseline traits
+PASS Baka has a distinct skill
+PASS Baka is locked even in developer builds unless gifted
+PASS Baka charges crystals only
+PASS Baka cannot be charged twice
+PASS Mike has a distinct skill
+PASS Mike is locked even in developer builds unless gifted
+PASS Mike charges crystals only
+PASS Mike cannot be charged twice
+PASS Mona has a distinct skill
+PASS Mona is locked even in developer builds unless gifted
+PASS Mona charges crystals only
+PASS Mona cannot be charged twice
+PASS Ryan has a distinct skill
+PASS Ryan is locked even in developer builds unless gifted
+PASS Ryan charges crystals only
+PASS Ryan cannot be charged twice
+PASS Aoi has a distinct skill
+PASS Aoi is locked even in developer builds unless gifted
+PASS Aoi charges crystals only
+PASS Aoi cannot be charged twice
+PASS Tactical has a distinct skill
+PASS Tactical is locked even in developer builds unless gifted
+PASS Tactical charges crystals only
+PASS Tactical cannot be charged twice
+PASS Nine active characters, nine skill behaviors
+PASS Purchase rejects caller-supplied discount
+PASS Chapter 1 milestone eligibility and repeat protection
+PASS Chapter 2 milestone eligibility and repeat protection
+PASS Chapter 3 milestone eligibility and repeat protection
+PASS Chapter 4 milestone eligibility and repeat protection
+PASS Chapter 5 milestone eligibility and repeat protection
+PASS Chapter 6 milestone eligibility and repeat protection
+PASS Chapter 7 milestone eligibility and repeat protection
+PASS Chapter 8 milestone eligibility and repeat protection
+PASS Chapter 9 milestone eligibility and repeat protection
+PASS Chapter 10 milestone eligibility and repeat protection
+PASS Chapter 11 milestone eligibility and repeat protection
+PASS Chapter 12 milestone eligibility and repeat protection
+PASS Chapter 13 milestone eligibility and repeat protection
+PASS Chapter 14 milestone eligibility and repeat protection
+PASS Chapter 15 milestone eligibility and repeat protection
+PASS Chapter 16 milestone eligibility and repeat protection
+PASS Chapter 17 milestone eligibility and repeat protection
+PASS Chapter 18 milestone eligibility and repeat protection
+PASS Chapter 19 milestone eligibility and repeat protection
+PASS Chapter 20 milestone eligibility and repeat protection
+PASS Chapter 21 milestone eligibility and repeat protection
+PASS Chapter 22 milestone eligibility and repeat protection
+PASS Chapter 23 milestone eligibility and repeat protection
+PASS Chapter 24 milestone eligibility and repeat protection
+PASS Chapter 25 milestone eligibility and repeat protection
+PASS Only five one-crystal first-clear rewards exist
+PASS Milestone receipt survives wallet reload
+PASS Failed milestone save leaves live wallet unchanged
+PASS Failed milestone can be retried
+PASS Retry commits one reward only
+PASS Independent version 6 wallet fixture preserved
+PASS Interrupted historic milestone migration survives version upgrade
+PASS Previously cleared milestones get no duplicate grants
+PASS Compact profile roundtrip
+PASS Stage, health, energy, quotas and ammo retained
+PASS No world simulation serialized; chapter decisions retained
+PASS Invalid health rejected
+PASS Zero health cannot silently resume combat
+PASS Dead save retains revive requirement
+PASS Cancelled energy ad grants neither energy nor usage
+PASS Verified energy reward does not spend build reroll quota
+PASS Duplicate energy callback rejected

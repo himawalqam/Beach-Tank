@@ -61,7 +61,7 @@ public sealed partial class BeachChapterMission
     public string OperationHint => IsTacticalPrototype ? "停留三秒 · 受击或移动中断 · 两项战术行动均可跳过" : repairActive ? "停留三秒完成修复" : operation != null && operation.Carrying ? "靠近救护站自动交付" : "修复需停留三秒";
     public void ResetOperationCampaign(int chapterId, BeachChapterCheckpoint checkpoint)
     {
-        operationChapter = chapterId; operationCampaign = checkpoint != null && checkpoint.operationVersion == 2 ? checkpoint.operationCampaign : 0;
+        operationChapter = chapterId; operationCampaign = checkpoint != null && (checkpoint.resourceVersion == 1 || checkpoint.operationVersion == 2) ? checkpoint.operationCampaign : 0;
         restoredBossHealth = checkpoint != null && checkpoint.operationVersion == 2 && chapterId == 25 ? checkpoint.operationBossHealth : 0f;
         operation = null;
     }

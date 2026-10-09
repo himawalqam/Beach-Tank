@@ -1,6 +1,6 @@
 using System;
 
-public enum BeachRewardPlacement { CampCrystal, Revive, BuildReroll, ResultBonus }
+public enum BeachRewardPlacement { CampCrystal, Revive, BuildReroll, ResultBonus, DashEnergy, SkillEnergy }
 
 /// <summary>Owns reward rules, quotas and verified grants. SDK and UI cannot decide the payout.</summary>
 public sealed class BeachRewardService
@@ -24,7 +24,8 @@ public sealed class BeachRewardService
     public int ResultBonus => resultCoins / 2;
     public bool CanOffer(BeachRewardPlacement placement, int day) => pending == 0 && (placement == BeachRewardPlacement.CampCrystal
         ? wallet.CampRewardsRemaining(day) > 0 : placement == BeachRewardPlacement.Revive ? !ReviveUsed
-        : placement == BeachRewardPlacement.BuildReroll ? !RerollUsed : resultAvailable && !ResultUsed && ResultBonus > 0);
+        : placement == BeachRewardPlacement.BuildReroll ? !RerollUsed : placement == BeachRewardPlacement.DashEnergy || placement == BeachRewardPlacement.SkillEnergy
+        ? true : resultAvailable && !ResultUsed && ResultBonus > 0);
     public int TryBegin(BeachRewardPlacement placement, int day)
     {
         if (!CanOffer(placement, day)) return 0;
@@ -48,7 +49,7 @@ public sealed class BeachRewardService
         else
         {
             if (applyRunReward == null || !applyRunReward(placement)) return false;
-            if (placement == BeachRewardPlacement.Revive) ReviveUsed = true; else RerollUsed = true;
+            if (placement == BeachRewardPlacement.Revive) ReviveUsed = true; else if (placement == BeachRewardPlacement.BuildReroll) RerollUsed = true;
         }
         Status = "奖励已领取"; return true;
     }

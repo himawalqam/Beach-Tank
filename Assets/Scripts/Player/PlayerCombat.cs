@@ -93,6 +93,15 @@ public class PlayerCombat : MonoBehaviour
     public void BindBuild(BeachBuildCombat effects) => build = effects;
     public int TacticalReload() => ammo.Reload(Mathf.CeilToInt(maxAmmo * .3f));
     private float characterReload = 1f, characterRecoil = 1f;
+    private float overclockUntil;
+    private Health markedTarget;
+    private float markUntil;
+    public float OverclockRemaining => Mathf.Max(0f, overclockUntil - Time.time);
+    public float SkillIntervalFactor => OverclockRemaining > 0f ? 1f / 1.3f : 1f;
+    public void Overclock(float seconds) => overclockUntil = Time.time + Mathf.Clamp(seconds, 0f, 6f);
+    public void Mark(Health target, float seconds) { markedTarget = target; markUntil = Time.time + seconds; }
+    public void ClearCharacterSkills() { overclockUntil = markUntil = 0f; markedTarget = null; }
+    public void RestoreAmmo(int loaded, int reserve) => ammo.Restore(loaded, reserve);
     public void SetCharacterTraits(float reload, float recoil)
     { characterReload = Mathf.Clamp(reload, 0.6f, 1.2f); characterRecoil = Mathf.Clamp(recoil, 0.5f, 1.2f); }
     public void ConfigureAdventure(int weapon, int level)
@@ -255,7 +264,7 @@ public class PlayerCombat : MonoBehaviour
         reloadStartedAt = Time.time;
         shootActionTimer = 0f;
         playerAnimation.PlayForce("Reload", 1);
-        Invoke(nameof(FinishReload), reloadTime * (Time.time < precisionBuffUntil ? .7f : 1f));
+        Invoke(nameof(FinishReload), reloadTime * (Time.time < precisionBuffUntil ? .7f : 1f) * (OverclockRemaining > 0f ? .75f : 1f));
     }
 
     private void FinishReload()
@@ -299,13 +308,13 @@ public class PlayerCombat : MonoBehaviour
                 shootActionTimer = 0.25f;
                 shotsToFire = 1;
                 interval = 0f;
-                nextFireTime = Time.time + fireRateSingle;
+                nextFireTime = Time.time + fireRateSingle * SkillIntervalFactor;
                 break;
             case FireMode.Burst:
                 shootActionTimer = (burstCount * burstInterval) + 0.3f;
                 shotsToFire = burstCount;
                 interval = burstInterval;
-                nextFireTime = Time.time + (burstCount * burstInterval) + fireRateSingle;
+                nextFireTime = Time.time + ((burstCount * burstInterval) + fireRateSingle) * SkillIntervalFactor;
                 break;
             case FireMode.Auto:
                 shootActionTimer = 999f;
@@ -426,6 +435,7 @@ public class PlayerCombat : MonoBehaviour
         if (archetype != null) damage *= archetype.DirectDamageFactor(transform.position);
         var boss = hp != null ? hp.GetComponent<BeachBossController>() : null;
         if (boss != null) damage *= boss.DirectDamageFactor;
+        if (hp != null && hp == markedTarget && Time.time < markUntil) damage *= 1.3f;
         if (build != null)
         {
             damage = build.Damage(damage, hp, (hit.point-transform.position).magnitude);
@@ -463,14 +473,14 @@ public class PlayerCombat : MonoBehaviour
             if (!ammo.SpendRound()) break;
             ShotsFired++;
             if (currentFireMode == FireMode.Auto)
-                nextFireTime = Time.time + interval * (build != null ? build.IntervalFactor : 1f);
+                nextFireTime = Time.time + interval * (build != null ? build.IntervalFactor : 1f) * SkillIntervalFactor;
             if (soundscape != null) soundscape.Play((BeachAudioCue)((int)BeachAudioCue.Shot0 + BeachWeaponCatalog.SoundIndex(equippedWeapon)));
             bool isAiming = playerController != null && playerController.IsAiming;
             float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier;
             if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);
 
             FireHitscan(isAiming);
-            if (i < shotsToFire - 1) { float ready = Time.time + interval * (build != null ? build.IntervalFactor : 1f); while (Time.time < ready) yield return null; }
+            if (i < shotsToFire - 1) { float ready = Time.time + interval * (build != null ? build.IntervalFactor : 1f) * SkillIntervalFactor; while (Time.time < ready) yield return null; }
         }
 
         if (currentFireMode == FireMode.Auto) InterruptShooting();

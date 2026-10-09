@@ -96,7 +96,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void Render()
     {
-        if (buildVersionLabel != null) buildVersionLabel.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发者版本\n角色 / 关卡全开放" : "正式版本\n通关解锁章节";
+        if (buildVersionLabel != null) buildVersionLabel.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发者版本\n关卡测试开放 · 角色海晶解锁" : "正式版本\n通关解锁章节 · 角色海晶解锁";
         wallet.text = progress.Coins.ToString("N0") + " 金币   ·   " + progress.Crystals + " 海晶";
         if (supportButton != null)
         {
@@ -150,7 +150,7 @@ public sealed class BeachMainMenu : MonoBehaviour
             characterButtons[i].gameObject.SetActive(!item.Retired);
             if (item.Retired) continue;
             characterButtons[i].GetComponentInChildren<TextMeshProUGUI>().text = item.title + "\n<size=80%>"
-                + item.specialty + "\n" + (profile.selectedCharacter == item.id ? "当前角色" : OwnsCharacter(i) ? "已解锁" : CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i)) + "</size>";
+                + BeachCharacterAbilities.CardSummary(item.id) + "\n" + (profile.selectedCharacter == item.id ? "当前角色" : OwnsCharacter(i) ? "已解锁" : CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i)) + "</size>";
             var portrait = characterButtons[i].transform.Find("Portrait");
             if (portrait != null) portrait.GetComponent<UnityEngine.UI.Image>().sprite = item.portrait;
             BeachUIVariant.State(characterButtons[i], !OwnsCharacter(i), profile.selectedCharacter == item.id);

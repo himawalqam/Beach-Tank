@@ -12,6 +12,7 @@ public static class BeachSceneFlow
     private static bool IsTransitioning => sceneTransition != null && !sceneTransition.isDone;
     public static int Chapter { get; private set; } = 1;
     public static bool TacticalPrototype { get; private set; }
+    public static bool ResumeRequested => pendingResume;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reset() { pendingChapter = 0; pendingResume = pendingTacticalPrototype = TacticalPrototype = false; Chapter = 1; sceneTransition = null; }
     public static bool Consume(out int chapter)

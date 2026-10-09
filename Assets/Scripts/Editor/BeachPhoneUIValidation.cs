@@ -204,7 +204,7 @@ public static class BeachPhoneUIValidation
     }
     private static void InvokeFocus(PlayerInputRouter input) => typeof(PlayerInputRouter).GetMethod("OnApplicationFocus", Hidden).Invoke(input, new object[] { false });
 
-    public static string Capture(bool hub, string screen, string path, int width = 2400, int height = 1080)
+    public static string Capture(bool hub, string screen, string path, int width = 2400, int height = 1080, int characterIndex = -1)
     {
         return BeachValidationStorageScope.Run(() =>
         {
@@ -217,6 +217,7 @@ public static class BeachPhoneUIValidation
                 {
                     var menu=fixture.Root.GetComponent<BeachMainMenu>();Invoke(menu,"Start");Invoke(fixture.Root.GetComponent<BeachShopUI>(),"Start");
                     if(screen=="CharacterPanel")((Button)new SerializedObject(menu).FindProperty("charactersButton").objectReferenceValue).onClick.Invoke();
+                    if(screen=="CharacterPanel" && characterIndex >= 0) { Field(menu,"selectedCharacter",characterIndex); Invoke(menu,"RenderCharacter"); }
                     if(screen=="ChapterPanel")((Button)new SerializedObject(menu).FindProperty("chapterSelectButton").objectReferenceValue).onClick.Invoke();
                     if(screen=="ShopPanel")((Button)new SerializedObject(menu).FindProperty("weaponReward").objectReferenceValue).onClick.Invoke();
                 }
@@ -256,7 +257,7 @@ public static class BeachPhoneUIValidation
                 { var settings = fixture.Root.GetComponentInChildren<BeachLayoutEditor>(true); var profile = BeachProfileStore.Load(); profile.dualFire = true; settings.Open(profile); if(screen=="ControlPreferences") settings.ShowPreferences(true); }
                 fixture.Layout();
                 foreach(var roster in fixture.Root.GetComponentsInChildren<BeachRosterStrip>(true))roster.Layout();
-                if(hub && screen=="CharacterPanel")fixture.Root.GetComponentInChildren<BeachRosterStrip>(true).Show(0);
+                if(hub && screen=="CharacterPanel")fixture.Root.GetComponentInChildren<BeachRosterStrip>(true).Show(Mathf.Max(0,characterIndex));
                 fixture.Camera.Render();
                 var image = new Texture2D(width, height, TextureFormat.RGBA32, false); var previous = RenderTexture.active;
                 try
@@ -373,6 +374,54 @@ public static class BeachPhoneUIValidation
         });
     }
 
+    public static string CharacterTypographyReport()
+    {
+        return BeachValidationStorageScope.Run(() =>
+        {
+            int count = 0; var report = new List<string>();
+            using (var fixture = new Fixture(true))
+            {
+                var menu = fixture.Root.GetComponent<BeachMainMenu>(); var shop = fixture.Root.GetComponent<BeachShopUI>();
+                Invoke(menu,"Start"); Invoke(shop,"Start");
+                foreach (var size in new[] { new Vector2Int(960,540), new Vector2Int(1920,1080), new Vector2Int(2400,1080), new Vector2Int(3200,1440) })
+                {
+                    fixture.Resize(size.x,size.y,new Rect(32,12,size.x-48,size.y-12));
+                    foreach (bool owned in new[] { false,true })
+                    {
+                        Field(menu,"progress",new BeachProgress(1000,characters:owned ? 4095 : 1,crystals:100));
+                        foreach (var entry in menu.Characters.characters.Where(e => e.Available))
+                        {
+                            Field(menu,"selectedCharacter",Array.IndexOf(menu.Characters.characters,entry)); Invoke(menu,"RenderCharacter");
+                            foreach (Transform panel in fixture.Safe) if (panel.name.EndsWith("Panel")) BeachUITransition.Set(panel.gameObject,false,true);
+                            var collection = fixture.Safe.Find("CharacterPanel"); BeachUITransition.Set(collection.gameObject,true,true); fixture.Layout();
+                            var strip = collection.GetComponentInChildren<BeachRosterStrip>(); int index = Array.IndexOf(menu.Characters.characters,entry); strip.Show(index);
+                            Rect card = fixture.Pixels((RectTransform)strip.content.GetChild(index)), viewport = fixture.Pixels(strip.viewport);
+                            if (card.xMin < viewport.xMin-1f || card.xMax > viewport.xMax+1f) report.Add(size + " selected card clipped: " + entry.id);
+                            InspectTypography(collection,size + " collection " + entry.id + " owned=" + owned,ref count,report);
+                        }
+                        BeachUITransition.Set(fixture.Safe.Find("CharacterPanel").gameObject,false,true); shop.Open();
+                        BeachUITransition.Set(fixture.Safe.Find("ShopPanel").gameObject,true,true); fixture.Layout();
+                        InspectTypography(fixture.Safe.Find("ShopPanel"),size + " shop owned=" + owned,ref count,report);
+                    }
+                }
+            }
+            System.IO.Directory.CreateDirectory("Docs/Testing/CharacterPrices-20261009");
+            string result = count + " rendered character/shop labels checked; overflow=" + report.Count + "\n" + string.Join("\n",report);
+            System.IO.File.WriteAllText("Docs/Testing/CharacterPrices-20261009/CharacterTypography.txt",result);
+            return result;
+        });
+    }
+    internal static void InspectTypography(Transform panel, string state, ref int count, List<string> report)
+    {
+        foreach (var text in panel.GetComponentsInChildren<TextMeshProUGUI>(false))
+        {
+            text.ForceMeshUpdate(); count++; var rect = text.rectTransform.rect;
+            bool outside = text.textInfo.characterInfo.Take(text.textInfo.characterCount).Any(c => c.isVisible
+                && (c.bottomLeft.x < rect.xMin-1f || c.topRight.x > rect.xMax+1f || c.bottomLeft.y < rect.yMin-1f || c.topRight.y > rect.yMax+1f));
+            if (text.isTextOverflowing || outside) report.Add(state + " " + text.transform.parent.name + "/" + text.name + " rect=" + rect.size
+                + " font=" + text.fontSize + " content=" + text.text.Replace("\n","|"));
+        }
+    }
     public static string DynamicTypographyReport()
     {
         return BeachValidationStorageScope.Run(() =>

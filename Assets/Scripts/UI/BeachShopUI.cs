@@ -42,7 +42,7 @@ public sealed class BeachShopUI : MonoBehaviour
             if (entry.Retired) continue;
             var portrait = characters[i].transform.Find("Portrait"); if (portrait != null) portrait.GetComponent<Image>().sprite = entry.portrait;
             characters[i].GetComponentInChildren<TextMeshProUGUI>().text = entry.title + "\n<size=80%>"
-                + entry.specialty + "\n" + (menu.Profile.selectedCharacter == entry.id ? "正在使用" : owned ? "点击使用" : BeachMainMenu.CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i) + "收藏") + "</size>";
+                + BeachCharacterAbilities.CardSummary(entry.id) + "\n" + (menu.Profile.selectedCharacter == entry.id ? "正在使用" : owned ? "点击使用" : BeachMainMenu.CharacterCost(i) + " " + BeachEconomy.CharacterCurrency(i) + "收藏") + "</size>";
             characters[i].interactable = entry.Available && menu.Profile.selectedCharacter != entry.id && (owned || BeachEconomy.CanBuyCharacter(progress, i));
             BeachUIVariant.State(characters[i], !owned, menu.Profile.selectedCharacter == entry.id);
         }

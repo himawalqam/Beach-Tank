@@ -13,12 +13,14 @@ public sealed class BeachProgress
     public int SelectedWeapon { get; private set; }
     public int CampRewardDay { get; private set; }
     public int CampRewardCount { get; private set; }
+    public int MilestoneMask { get; private set; }
+    public bool NeedsMilestoneMigration { get; internal set; }
     public int UpgradeCost => BeachEconomy.MasteryCost(Mastery(SelectedWeapon));
     public bool CanUpgrade => Mastery(SelectedWeapon) < MaxMastery && Coins >= UpgradeCost;
 
     // Second argument is migration-only. No shared weapon level survives in the wallet.
     public BeachProgress(int coins = 0, int legacyWeaponLevel = 0, int weapons = 1, int selected = 0,
-        int characters = 1, int crystals = 0, int[] mastery = null, int campDay = 0, int campCount = 0)
+        int characters = 1, int crystals = 0, int[] mastery = null, int campDay = 0, int campCount = 0, int milestones = 0)
     {
         Coins = Math.Max(0, coins); AddCoins(BeachEconomy.LegacyUpgradeRefund(legacyWeaponLevel));
         Crystals = Math.Max(0, crystals);
@@ -29,14 +31,16 @@ public sealed class BeachProgress
         if (mastery != null) for (int i = 0; i < Math.Min(mastery.Length, weaponMastery.Length); i++)
             weaponMastery[i] = OwnsWeapon(i) ? Mathf.Clamp(mastery[i], 0, MaxMastery) : 0;
         CampRewardDay = Math.Max(0, campDay); CampRewardCount = Mathf.Clamp(campCount, 0, BeachRewardService.CampDailyLimit);
+        MilestoneMask = milestones & 31;
     }
     public int Mastery(int index) => index >= 0 && index < weaponMastery.Length ? weaponMastery[index] : 0;
     public int[] CopyMastery() => (int[])weaponMastery.Clone();
     public BeachProgress Copy() => new BeachProgress(Coins, 0, WeaponMask, SelectedWeapon, CharacterMask,
-        Crystals, weaponMastery, CampRewardDay, CampRewardCount);
+        Crystals, weaponMastery, CampRewardDay, CampRewardCount, MilestoneMask) { NeedsMilestoneMigration = NeedsMilestoneMigration };
     public void CopyFrom(BeachProgress value)
     {
         Coins = value.Coins; Crystals = value.Crystals; WeaponMask = value.WeaponMask; CharacterMask = value.CharacterMask;
+        MilestoneMask = value.MilestoneMask; NeedsMilestoneMigration = value.NeedsMilestoneMigration;
         SelectedWeapon = value.SelectedWeapon; CampRewardDay = value.CampRewardDay; CampRewardCount = value.CampRewardCount;
         Array.Copy(value.weaponMastery, weaponMastery, weaponMastery.Length);
     }
@@ -64,9 +68,21 @@ public sealed class BeachProgress
     }
     public bool BuyCharacter(int index, int cost)
     {
-        if (index < 3 || index >= CharacterCount || OwnsCharacter(index)) return false;
+        if (index < 3 || index >= CharacterCount || index == BeachCharacterCatalog.DefaultIndex || OwnsCharacter(index) || cost != BeachEconomy.CharacterCost(index)) return false;
         bool paid = BeachEconomy.CharacterUsesCrystals(index) ? TrySpendCrystals(cost) : TrySpendCoins(cost);
         if (!paid) return false; CharacterMask |= 1 << index; return true;
+    }
+    public bool ClaimMilestone(int chapter)
+    {
+        if (chapter < 5 || chapter > 25 || chapter % 5 != 0) return false;
+        int bit = 1 << (chapter / 5 - 1); if ((MilestoneMask & bit) != 0) return false;
+        MilestoneMask |= bit; AddCrystals(1); return true;
+    }
+    public void MigrateMilestones(int unlockedChapter)
+    {
+        if (!NeedsMilestoneMigration) return;
+        for (int chapter = 5; chapter < unlockedChapter; chapter += 5) MilestoneMask |= 1 << (chapter / 5 - 1);
+        NeedsMilestoneMigration = false;
     }
     public int CampRewardsRemaining(int day) => CampRewardDay == day ? BeachRewardService.CampDailyLimit - CampRewardCount : day > CampRewardDay ? BeachRewardService.CampDailyLimit : 0;
     internal bool ClaimCampReward(int day)
@@ -92,6 +108,11 @@ public static class BeachProgressStore
     public static BeachProgress Load(BeachProfile profile, BeachCharacterCatalog catalog)
     {
         var progress = Load();
+        if (profile != null && progress.NeedsMilestoneMigration)
+        {
+            var next = progress.Copy(); next.MigrateMilestones(profile.unlockedChapter);
+            if (Save(next)) progress.CopyFrom(next);
+        }
         if (profile == null || !profile.NeedsOwnershipMigration || catalog == null || catalog.characters == null) return progress;
         var merged = progress.Copy(); bool complete = true;
         foreach (string id in profile.LegacyCharacterIds)

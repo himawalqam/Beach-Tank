@@ -78,7 +78,7 @@ public sealed class BeachProfileRepository
     public static string Encode(BeachProfile profile)
     {
         string data = JsonUtility.ToJson(profile);
-        return JsonUtility.ToJson(new Envelope { version = 3, data = data, checksum = Hash(data) });
+        return JsonUtility.ToJson(new Envelope { version = 4, data = data, checksum = Hash(data) });
     }
     public static bool Decode(string raw, out BeachProfile profile, out bool future)
     {
@@ -87,7 +87,7 @@ public sealed class BeachProfileRepository
         {
             var env = JsonUtility.FromJson<Envelope>(raw);
             if (env == null) return false;
-            if (env.version > 3) { future = true; return false; }
+            if (env.version > 4) { future = true; return false; }
             if (env.version < 1 || string.IsNullOrEmpty(env.data) || env.checksum != Hash(env.data)) return false;
             var p = JsonUtility.FromJson<BeachProfile>(env.data);
             if (p == null || p.unlockedChapter < 1 || p.unlockedChapter > BeachChapterCatalog.ChapterCount || p.controls == null || p.controls.Count > 16

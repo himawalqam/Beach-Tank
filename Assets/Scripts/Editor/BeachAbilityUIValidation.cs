@@ -1,0 +1,112 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+/// <summary>Checks actual bound ability UI in the existing disposable controller fixture, without Play Mode or player-save writes.</summary>
+public static class BeachAbilityUIValidation
+{
+    private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+    private const string Output = "Docs/Testing/AbilityEnergyUI-20261009/";
+    public static string Check(BeachRunUI view, BeachAdventure adventure)
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
+        Directory.CreateDirectory(Output); int checks = 0, labels = 0;
+        Action<bool,string> check = (ok,message) => { if (!ok) throw new InvalidOperationException(message); checks++; };
+        var panel = view.transform.Find("SafeArea/GameplayHUD/AbilityEnergy"); var hud = panel.GetComponent<BeachAbilityHUD>();
+        var fields = new SerializedObject(adventure); var dash = (Button)fields.FindProperty("dashButton").objectReferenceValue; var skill = (Button)fields.FindProperty("novaButton").objectReferenceValue;
+        var dashFill = panel.Find("DashEnergy/Track/Fill").GetComponent<Image>(); var skillFill = panel.Find("SkillEnergy/Track/Fill").GetComponent<Image>();
+        var dashRefill = panel.Find("DashEnergy/Refill").GetComponent<Button>(); var skillRefill = panel.Find("SkillEnergy/Refill").GetComponent<Button>();
+        var original = typeof(BeachAdventure).GetField("ability",Hidden).GetValue(adventure); var title = typeof(BeachAdventure).GetField("novaTitle",Hidden).GetValue(adventure);
+        var sprites = new HashSet<Sprite>(); var canvas = view.GetComponent<Canvas>(); var oldMode = canvas.renderMode; var oldCamera = canvas.worldCamera; float oldDistance = canvas.planeDistance;
+        var camera = new GameObject("Ability UI preview camera").AddComponent<Camera>(); var events = new GameObject("Ability UI preview events").AddComponent<EventSystem>();
+        var safe = (RectTransform)view.transform.Find("SafeArea"); var min = safe.anchorMin; var max = safe.anchorMax;
+        var previous = RenderTexture.active; RenderTexture target = null;
+        try
+        {
+            check(dashFill.type == Image.Type.Filled && skillFill.type == Image.Type.Filled, "Both pools use horizontal image progress");
+            for (int i = 0; i < 9; i++) check(hud.Icon((BeachCharacterSkill)i) != null && sprites.Add(hud.Icon((BeachCharacterSkill)i)), "Every skill has its own sprite " + i);
+            camera.transform.position = new Vector3(0,10000,-10); camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.05f,.12f,.17f);
+            canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1f;
+            string[] characters = { "casual", "pirate", "baka", "mike", "mona", "ryan", "stylized", "tactical", "polyart" };
+            foreach (var size in new[] { new Vector2Int(960,540), new Vector2Int(1600,900), new Vector2Int(2400,1080), new Vector2Int(1440,1080) })
+            {
+                camera.targetTexture = null; if (target != null) { target.Release(); UnityEngine.Object.DestroyImmediate(target); }
+                target = new RenderTexture(size.x,size.y,24); camera.targetTexture = target; camera.aspect = size.x / (float)size.y;
+                canvas.renderMode = RenderMode.WorldSpace; canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera;
+                typeof(CanvasScaler).GetMethod("Handle",Hidden).Invoke(view.GetComponent<CanvasScaler>(),null); Canvas.ForceUpdateCanvases();
+                safe.anchorMin = new Vector2(24f/size.x,12f/size.y); safe.anchorMax = new Vector2(1-36f/size.x,1); safe.offsetMin = safe.offsetMax = Vector2.zero;
+                foreach (string id in characters)
+                {
+                    var definition = BeachCharacterAbilities.Get(id); typeof(BeachAdventure).GetField("ability",Hidden).SetValue(adventure,definition); typeof(BeachAdventure).GetField("novaTitle",Hidden).SetValue(adventure,definition.Title);
+                    hud.Bind(adventure,dash,skill); adventure.Energy.Restore(60,35,false,false); Refresh(view,adventure);
+                    check(skill.transform.Find("ActionIcon").GetComponent<Image>().sprite == hud.Icon(definition.Skill), "Selected skill button binds correct icon " + id);
+                    check(!sprites.Contains(dash.transform.Find("ActionIcon").GetComponent<Image>().sprite), "Dash icon differs from all skills " + id);
+                    check(Mathf.Abs(dashFill.fillAmount-.6f) < .001f && Mathf.Abs(skillFill.fillAmount-.35f) < .001f && !dashRefill.gameObject.activeSelf && !skillRefill.gameObject.activeSelf, "Independent bars show remaining energy " + id);
+                    check(panel.GetComponentsInChildren<TextMeshProUGUI>(false).Length == 0 && !skill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("/100"), "Normal energy display has no numbers or percentages " + id);
+                    Inspect(view,size,id,ref labels);
+                    if (id == "casual" && (size.x == 960 || size.x == 1600)) Capture(target,camera,"Bars-"+size.x+".png");
+                    if (size.x == 1600) Capture(target,camera,"Skill-"+definition.Skill+".png");
+                    adventure.Energy.Restore(0,definition.Cost-1,false,false); Refresh(view,adventure);
+                    check(dashRefill.gameObject.activeSelf && skillRefill.gameObject.activeSelf && !dashFill.transform.parent.gameObject.activeSelf && !skillFill.transform.parent.gameObject.activeSelf, "Exhausted or unusable remainder switches both rows " + id);
+                    check(dashRefill.interactable == adventure.CanRefillEnergy(true) && skillRefill.interactable == adventure.CanRefillEnergy(false), "Reward buttons respect actual ad availability " + id);
+                    Inspect(view,size,id+" refill",ref labels);
+                    camera.Render();
+                    foreach (var button in new[] { dashRefill,skillRefill })
+                    {
+                        var point = RectTransformUtility.WorldToScreenPoint(camera,button.transform.position); var hits = new List<RaycastResult>();
+                        view.GetComponent<GraphicRaycaster>().Raycast(new PointerEventData(events) { position = point },hits);
+                        check(hits.Count > 0 && hits[0].gameObject.GetComponentInParent<Button>() == button, "Energy refill wins over joystick/look touch " + id + " " + size + " " + button.transform.parent.name + " hits=" + string.Join(",",hits.ConvertAll(h => h.gameObject.name)));
+                    }
+                    var energyBounds = Bounds((RectTransform)panel,camera); var water = Bounds((RectTransform)view.transform.Find("SafeArea/GameplayHUD/WaterRecoveryIcon"),camera);
+                    var stick = Bounds((RectTransform)view.transform.Find("SafeArea/GameplayHUD/MoveArea/JoystickBase"),camera); var safeBounds = Bounds(safe,camera);
+                    check(!energyBounds.Overlaps(water) && !energyBounds.Overlaps(stick) && energyBounds.xMin >= safeBounds.xMin && energyBounds.xMax <= safeBounds.xMax, "Energy rows fit safe area without joystick or water overlap " + size + " energy=" + energyBounds + " stick=" + stick + " water=" + water + " safe=" + safeBounds);
+                    check(dashRefill.transform.position.y > skillRefill.transform.position.y, "Dash row remains above skill row");
+                    if (id == "casual" && (size.x == 960 || size.x == 2400)) Capture(target,camera,"Refill-"+size.x+".png");
+                }
+            }
+            adventure.Energy.Restore(0,0,true,true); Refresh(view,adventure);
+            check(!dashRefill.interactable && !skillRefill.interactable && dashRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("已补充"), "Used chapter ad quotas remain disabled");
+            Inspect(view,new Vector2Int(1440,1080),"used quota",ref labels);
+            adventure.Energy.Restore(0,70,false,false); Refresh(view,adventure);
+            check(dashRefill.gameObject.activeSelf && !skillRefill.gameObject.activeSelf && skillFill.transform.parent.gameObject.activeSelf, "Only depleted pool offers refill");
+            string result = checks + " ability icon, energy state, safe-area and touch checks; " + labels + " text bounds checked; no Play Mode.";
+            File.WriteAllText(Output+"Validation.txt",result); return result;
+        }
+        finally
+        {
+            typeof(BeachAdventure).GetField("ability",Hidden).SetValue(adventure,original); typeof(BeachAdventure).GetField("novaTitle",Hidden).SetValue(adventure,title);
+            adventure.Energy.Reset(); hud.Bind(adventure,dash,skill); Refresh(view,adventure);
+            safe.anchorMin = min; safe.anchorMax = max; canvas.renderMode = oldMode; canvas.worldCamera = oldCamera; canvas.planeDistance = oldDistance;
+            camera.targetTexture = null; RenderTexture.active = previous; UnityEngine.Object.DestroyImmediate(camera.gameObject); UnityEngine.Object.DestroyImmediate(events.gameObject);
+            if (target != null) { target.Release(); UnityEngine.Object.DestroyImmediate(target); }
+        }
+    }
+    private static void Refresh(BeachRunUI view, BeachAdventure adventure)
+    {
+        typeof(BeachAdventure).GetMethod("Refresh",Hidden).Invoke(adventure,null); Canvas.ForceUpdateCanvases();
+        typeof(BeachHUDLayout).GetMethod("LateUpdate",Hidden).Invoke(view.GetComponent<BeachHUDLayout>(),null); Canvas.ForceUpdateCanvases();
+    }
+    private static void Inspect(BeachRunUI view, Vector2Int size, string state, ref int count)
+    {
+        foreach (var text in view.GetComponentsInChildren<TextMeshProUGUI>(false)) text.ForceMeshUpdate();
+        var errors = new List<string>(); BeachPhoneUIValidation.InspectTypography(view.transform,size+" "+state,ref count,errors);
+        if (errors.Count > 0) throw new InvalidOperationException(string.Join("\n",errors));
+    }
+    private static Rect Bounds(RectTransform item, Camera camera)
+    {
+        var corners = new Vector3[4]; item.GetWorldCorners(corners); var min = RectTransformUtility.WorldToScreenPoint(camera,corners[0]); var max = RectTransformUtility.WorldToScreenPoint(camera,corners[2]);
+        return Rect.MinMaxRect(min.x,min.y,max.x,max.y);
+    }
+    private static void Capture(RenderTexture target, Camera camera, string file)
+    {
+        var old = RenderTexture.active; Texture2D image = null;
+        try { camera.Render(); RenderTexture.active = target; image = new Texture2D(target.width,target.height,TextureFormat.RGB24,false); image.ReadPixels(new Rect(0,0,target.width,target.height),0,0); image.Apply(); File.WriteAllBytes(Output+file,image.EncodeToPNG()); }
+        finally { RenderTexture.active = old; if (image != null) UnityEngine.Object.DestroyImmediate(image); }
+    }
+}

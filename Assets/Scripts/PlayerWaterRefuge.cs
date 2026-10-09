@@ -15,6 +15,9 @@ public sealed class PlayerWaterRefuge : MonoBehaviour
     private float recoveryReadyAt;
     private float lastDamageAt = float.NegativeInfinity;
     public bool RecoveryUnlocked { get; private set; }
+    public float RecoverySpent { get; private set; }
+    public float RecoveryRemaining => Mathf.Max(0f, health.MaxHealth * .4f - RecoverySpent);
+    public void RestoreRecovery(bool unlocked, float spent) { RecoveryUnlocked = unlocked; RecoverySpent = Mathf.Max(0f, spent); }
     public bool IsHidden { get; private set; }
     // IsHidden is retained for existing HUD bindings; water only conceals from land enemies.
     public bool IsInWater => IsHidden;
@@ -31,6 +34,7 @@ public sealed class PlayerWaterRefuge : MonoBehaviour
     public void ResetForRun()
     {
         RecoveryUnlocked = false;
+        RecoverySpent = 0f;
         recoveryReadyAt = 0f;
         lastDamageAt = float.NegativeInfinity;
         IsHidden = IsHealing = false;
@@ -88,8 +92,12 @@ public sealed class PlayerWaterRefuge : MonoBehaviour
         bool inside = !health.IsDead && waterZone != null && waterZone.ContainsFeet(feet, IsHidden);
         if (inside && !IsHidden) recoveryReadyAt = Mathf.Max(now + entryDelay, lastDamageAt + damageDelay);
         IsHidden = inside;
-        IsHealing = RecoveryUnlocked && inside && now >= recoveryReadyAt && deltaTime > 0f
-            && health.Heal(health.MaxHealth * healFractionPerSecond * deltaTime) > 0f;
+        IsHealing = false;
+        if (RecoveryUnlocked && inside && now >= recoveryReadyAt && deltaTime > 0f && RecoveryRemaining > 0f)
+        {
+            float gained = health.Heal(Mathf.Min(RecoveryRemaining, health.MaxHealth * healFractionPerSecond * deltaTime));
+            RecoverySpent += gained; IsHealing = gained > 0f;
+        }
     }
 
     private void OnDisable()

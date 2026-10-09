@@ -73,35 +73,36 @@ MonoBehaviour:
     playerPrefab: {fileID: 7765699824091191657, guid: 1ed593c74f45f0245bca06149c7e9097,
       type: 3}
     isDefault: 0
-    specialty: "\u5BFB\u5B9D \xB7 \u6BCF 5 \u6B21\u51FB\u6740\u989D\u5916 1 \u91D1\u5E01"
-    healthMultiplier: 1
+    specialty: "\u8BF1\u654C 4 \u79D2 \xB7 \u7ED3\u675F\u7206\u70B8\u4F24\u5BB3 40
+      \xB7 \u9996\u9886\u514D\u75AB\u8BF1\u654C \xB7 20 \u80FD\u91CF / 12 \u79D2"
+    healthMultiplier: 0.9
     movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 10
+    novaCooldown: 12
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u6D77\u5E02\u8BF1\u9975"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
-    bonusCoins: 1
+    bonusCoins: 0
   - id: polyart
     title: "\u94C1\u536B \xB7 Polyart"
     portrait: {fileID: 21300000, guid: eee2c0a5f2c3fef418431ec5b9802505, type: 3}
     playerPrefab: {fileID: 5303183392134375052, guid: a7baa44a4cbd3e94db1afbd709ad3c4b,
       type: 3}
     isDefault: 0
-    specialty: "\u91CD\u88C5 \xB7 \u751F\u547D +30% \xB7 \u7535\u78C1\u8303\u56F4
-      +25%"
+    specialty: "\u5438\u6536 60 \u4F24\u5BB3 \xB7 \u6700\u591A\u6301\u7EED 6 \u79D2
+      \xB7 30 \u80FD\u91CF / 16 \u79D2"
     healthMultiplier: 1.3
-    movementMultiplier: 0.94
+    movementMultiplier: 0.9
     reloadMultiplier: 1
-    recoilMultiplier: 0.72
-    dashCooldown: 4
-    novaCooldown: 12
-    dashTitle: "\u63A8\u8FDB"
-    novaTitle: "\u7535\u78C1"
+    recoilMultiplier: 1
+    dashCooldown: 3.5
+    novaCooldown: 16
+    dashTitle: "\u51B2\u523A"
+    novaTitle: "\u7535\u78C1\u62A4\u76FE"
     novaRadius: 10
     novaDamageMultiplier: 1.25
     novaProtection: 1.2
@@ -112,15 +113,16 @@ MonoBehaviour:
     playerPrefab: {fileID: 5444713484999439445, guid: 9c886e5fd076df64da937fcdc90a81a7,
       type: 3}
     isDefault: 1
-    specialty: "\u7075\u5DE7 \xB7 \u79FB\u901F +12% \xB7 \u751F\u547D -5%"
-    healthMultiplier: 0.95
-    movementMultiplier: 1.12
+    specialty: "6 \u7C73\u8303\u56F4\u4F24\u5BB3 45 \xB7 \u77ED\u6682\u4FDD\u62A4
+      \xB7 20 \u80FD\u91CF / 10 \u79D2"
+    healthMultiplier: 1
+    movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
     novaCooldown: 10
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u6D77\u6D6A\u8109\u51B2"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
@@ -131,15 +133,16 @@ MonoBehaviour:
     playerPrefab: {fileID: 5074808196453888955, guid: ae69d181ea05803419443ce6ef44b05b,
       type: 3}
     isDefault: 0
-    specialty: "\u6D77\u5CB8\u961F\u5458"
+    specialty: "6 \u79D2\u5C04\u901F +30% \xB7 \u6362\u5F39\u65F6\u95F4 -25% \xB7
+      \u7167\u5E38\u8017\u5F39 \xB7 20 \u80FD\u91CF / 12 \u79D2"
     healthMultiplier: 1
     movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 10
+    novaCooldown: 12
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u6B66\u5668\u8D85\u8F7D"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
@@ -150,15 +153,16 @@ MonoBehaviour:
     playerPrefab: {fileID: 5511302612574448028, guid: 482f6bf5898357d44b32a8d90c9f14d0,
       type: 3}
     isDefault: 0
-    specialty: "\u6D77\u5CB8\u961F\u5458"
-    healthMultiplier: 1
-    movementMultiplier: 1
+    specialty: "\u7784\u51C6\u6295\u63B7 12 \u7C73 \xB7 4 \u7C73\u8303\u56F4\u4F24\u5BB3\u6700\u9AD8
+      90 \xB7 25 \u80FD\u91CF / 12 \u79D2"
+    healthMultiplier: 1.15
+    movementMultiplier: 0.95
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 10
+    novaCooldown: 12
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u7206\u7834\u69B4\u5F39"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
@@ -169,15 +173,16 @@ MonoBehaviour:
     playerPrefab: {fileID: 5441023655554799796, guid: c5b602300e1b2c244a2a3eb05de8a4c6,
       type: 3}
     isDefault: 0
-    specialty: "\u6D77\u5CB8\u961F\u5458"
-    healthMultiplier: 1
+    specialty: "\u6062\u590D 25 \u751F\u547D \xB7 4 \u79D2\u51CF\u4F24 30% \xB7 25
+      \u80FD\u91CF / 15 \u79D2"
+    healthMultiplier: 0.9
     movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 10
+    novaCooldown: 15
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u5E94\u6025\u6551\u62A4"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
@@ -188,15 +193,16 @@ MonoBehaviour:
     playerPrefab: {fileID: 1219957251763272703, guid: f6ecc2afdf3f9174ba59918a217b57a7,
       type: 3}
     isDefault: 0
-    specialty: "\u6D77\u5CB8\u961F\u5458"
-    healthMultiplier: 1
+    specialty: "\u6807\u8BB0 8 \u79D2 \xB7 \u5BF9\u76EE\u6807\u67AA\u68B0\u4F24\u5BB3
+      +30% \xB7 20 \u80FD\u91CF / 12 \u79D2"
+    healthMultiplier: 0.9
     movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 10
+    novaCooldown: 12
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u730E\u6740\u6807\u8BB0"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
@@ -207,15 +213,16 @@ MonoBehaviour:
     playerPrefab: {fileID: 6395272319033498329, guid: 0222ab063e59e8b48b5b451067adbbdf,
       type: 3}
     isDefault: 0
-    specialty: "\u6D77\u5CB8\u961F\u5458"
+    specialty: "\u533A\u57DF\u6301\u7EED 6 \u79D2 \xB7 \u666E\u901A\u654C\u4EBA\u51CF\u901F
+      40% \xB7 \u7D2F\u8BA1\u4F24\u5BB3 60 \xB7 25 \u80FD\u91CF / 14 \u79D2"
     healthMultiplier: 1
     movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 10
+    novaCooldown: 14
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u5BD2\u6F6E\u9886\u57DF"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
@@ -226,15 +233,16 @@ MonoBehaviour:
     playerPrefab: {fileID: 6400558502032795472, guid: 588a6112d6db3e943b0dfc5f09087509,
       type: 3}
     isDefault: 0
-    specialty: "\u6D77\u5CB8\u961F\u5458"
+    specialty: "\u6301\u7EED 8 \u79D2 \xB7 \u6BCF\u79D2\u4F24\u5BB3 24 \xB7 \u540C\u65F6\u6700\u591A\u4E00\u4E2A
+      \xB7 25 \u80FD\u91CF / 16 \u79D2"
     healthMultiplier: 1
     movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 10
+    novaCooldown: 16
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u90E8\u7F72\u54E8\u6212\u70AE"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
