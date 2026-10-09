@@ -3928,7 +3928,7 @@ RectTransform:
   m_AnchorMin: {x: 0.83848095, y: 0.65555555}
   m_AnchorMax: {x: 0.83848095, y: 0.65555555}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 292, y: 222}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &127016505
 MonoBehaviour:
@@ -3989,7 +3989,7 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_RaycastPadding: {x: -0, y: -0, z: -0, w: -0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
@@ -35397,8 +35397,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
-  m_fontSizeBase: 28
+  m_fontSize: 20
+  m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 24
@@ -45443,7 +45443,7 @@ MonoBehaviour:
   shotRange: 1000
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 243
   currentFireMode: 2
   shotFeedback: {fileID: 1139621066}
   fireRateAuto: 0.1
@@ -74635,8 +74635,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.7331424, y: 0.5277778}
   m_AnchorMax: {x: 0.7331424, y: 0.5277778}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 248, y: 206}
+  m_AnchoredPosition: {x: 14.1, y: -58.1}
+  m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1861766946
 MonoBehaviour:
@@ -74697,7 +74697,7 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_RaycastPadding: {x: -0, y: -0, z: -0, w: -0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
