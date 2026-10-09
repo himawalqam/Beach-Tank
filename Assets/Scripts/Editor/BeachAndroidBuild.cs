@@ -48,6 +48,6 @@ public static class BeachAndroidBuild
             locationPathName = output, target = BuildTarget.Android, options = developer ? BuildOptions.Development : BuildOptions.None });
         LastReport = report;
         if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("APK build failed: " + report.summary.totalErrors + " errors");
-        return output + " · " + report.summary.totalSize + " bytes · " + (developer ? "Developer, all characters and chapters" : "Release, coin characters and sequential chapters");
+        return output + " · " + report.summary.totalSize + " bytes · " + (developer ? "Developer, all weapons, characters and chapters" : "Release, crystal unlocks and sequential chapters");
     }
 }

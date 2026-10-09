@@ -29,6 +29,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     private Health defenseHealth;
     private bool cargoCarried, contested;
     private float defenderScan, heatClock, heatWarning;
+    private int defenseBand = -1;
     private int stageWave;
     private readonly List<EnemyAI> defenders = new List<EnemyAI>();
     private Light sun;
@@ -82,6 +83,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     private int objectiveGoal, objectiveCount;
     private float objectiveClock, zoneClock, hazardClock;
     private bool active;
+    private bool TimedHold => missionType == BeachMissionType.Survive || missionType == BeachMissionType.Defend;
 
     public bool ObjectiveComplete { get; private set; }
     public string ObjectiveStatus { get; private set; } = "";
@@ -122,6 +124,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         FailureReason = null;
         objectiveClock = zoneClock = hazardClock = 0f;
         defenderScan = heatClock = heatWarning = 0f;
+        defenseBand = -1;
         cargoCarried = contested = false;
         ObjectiveComplete = missionType == BeachMissionType.Eliminate && (townLayout == null || townLayout.Reached(player.position, wave));
         ObjectiveStatus = "";
@@ -407,7 +410,9 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         if (!barrage.Active)
         {
             hazardClock += deltaTime;
-            if (hazardClock < (chapter.HazardInterval > 0 ? chapter.HazardInterval : 9f)) return;
+            float interval = chapter.HazardInterval > 0 ? chapter.HazardInterval : 9f;
+            if (TimedHold) interval = BeachMissionPacing.BarrageInterval(interval,objectiveClock,objectiveGoal);
+            if (hazardClock < interval) return;
             hazardClock = 0f;
             int strikes = chapter.Id <= 5 ? 6 : chapter.Id < 15 ? barrageStrikes : Mathf.Min(12, barrageStrikes + 2);
             // Capture exactly once. All later strikes belong to this fixed footprint.
@@ -637,9 +642,16 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         if (objectiveClock >= objectiveGoal) { ObjectiveComplete = true; return; }
         defenderScan += deltaTime;
         if(defenderScan < .75f) return; defenderScan = 0f;
+        int band = BeachMissionPacing.Band(objectiveClock,objectiveGoal);
+        if (band != defenseBand)
+        {
+            defenseBand = band;
+            for (int i = 0; i < defenders.Count; i++)
+                if (defenders[i] != null && defenders[i].State != EnemyAI.AIState.Dead) defenders[i].ConfigureTarget(BeachMissionPacing.TargetsDepot(i,band) ? depot.transform : player,refuge);
+        }
         foreach(var enemy in EnemyAI.ActiveEnemies)
             if(enemy != null && enemy.State != EnemyAI.AIState.Dead && !defenders.Contains(enemy))
-            { defenders.Add(enemy); if(defenders.Count % 2 == 1) enemy.ConfigureTarget(depot.transform,refuge); }
+            { int ordinal = defenders.Count; defenders.Add(enemy); enemy.ConfigureTarget(BeachMissionPacing.TargetsDepot(ordinal,band) ? depot.transform : player,refuge); }
     }
     private void TickHeat(float deltaTime)
     {
@@ -648,19 +660,21 @@ public sealed partial class BeachChapterMission : MonoBehaviour
             heatWarning -= deltaTime;
             if(heatWarning <= 0f)
             {
-                if((player.position-heatPosition).sqrMagnitude < 12.25f) playerHealth.TakeDamage(14f);
+                if((player.position-heatPosition).sqrMagnitude < 12.25f) playerHealth.TakeDamage(TimedHold ? BeachMissionPacing.HeatDamage(chapter.Id,objectiveClock,objectiveGoal) : 14f);
                 BeachVfx.Play(BeachVfx.Cue.Blast,heatPosition); heatMarker.SetActive(false);
             }
             return;
         }
         heatClock += deltaTime;
-        if(heatClock < 5f) return; heatClock=0f; heatPosition=player.position;
+        float interval = TimedHold ? BeachMissionPacing.HeatInterval(chapter.Id,objectiveClock,objectiveGoal) : 5f;
+        if(heatClock < interval) return; heatClock=0f; heatPosition=player.position;
         if(heatMarker == null)
         {
             heatMarker=SpawnModel("danger-ring",heatPosition,Quaternion.identity);
             if(heatMarker == null) return;
         }
-        heatMarker.transform.position=heatPosition+Vector3.up*.08f; heatMarker.SetActive(true); heatWarning=1.9f;
+        heatMarker.transform.position=heatPosition+Vector3.up*.08f; heatMarker.SetActive(true);
+        heatWarning=TimedHold ? BeachMissionPacing.Warning(chapter.Id,objectiveClock,objectiveGoal) : 1.9f;
     }
     private void ApplyAtmosphere()
     {

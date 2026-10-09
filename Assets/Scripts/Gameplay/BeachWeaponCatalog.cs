@@ -28,7 +28,7 @@ public static class BeachWeaponCatalog
         ? (level==0 ? "弹丸 +1" : level==1 ? "换弹时间 -20%" : "近距 6 弹丸命中触发冲击波") : index==3
         ? (level==0 ? "再穿透一个敌人" : level==1 ? "瞄准弱点收益" : "击杀后 4 秒换弹加速")
         : (level==0 ? "后坐反馈 -25%" : level==1 ? "瞄准收益提高" : "连续 4 发精准命中获得换弹加速");
-    public static int Cost(int index) => index==1 ? 120 : index==2 ? 220 : index==3 ? 160 : 0;
+    public static int Cost(int index) => index==1 ? 2 : index==2 ? 4 : index==3 ? 3 : 0;
     public static int SoundIndex(int index) => index==3 ? 0 : Mathf.Clamp(index,0,2);
     // Legacy setup helpers retain serialized prefab defaults; runtime uses the full definition.
     public static float Damage(int index) => Get(index).Damage/10f;

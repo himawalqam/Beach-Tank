@@ -56,14 +56,15 @@ public sealed class BeachProgress
         CharacterMask |= 1 << index; return true;
     }
     public bool SelectWeapon(int index) { if (!OwnsWeapon(index)) return false; SelectedWeapon = index; return true; }
-    public bool BuyMastery()
+    public bool BuyMastery() => BuyMastery(SelectedWeapon);
+    public bool BuyMastery(int index)
     {
-        if (!CanUpgrade || !TrySpendCoins(UpgradeCost)) return false;
-        weaponMastery[SelectedWeapon]++; return true;
+        if (!OwnsWeapon(index) || Mastery(index) >= MaxMastery || !TrySpendCoins(BeachEconomy.MasteryCost(Mastery(index)))) return false;
+        weaponMastery[index]++; return true;
     }
     public bool BuyWeapon(int index)
     {
-        if (index < 1 || index >= BeachWeaponCatalog.Count || OwnsWeapon(index) || !TrySpendCoins(BeachWeaponCatalog.Cost(index))) return false;
+        if (index < 1 || index >= BeachWeaponCatalog.Count || OwnsWeapon(index) || !TrySpendCrystals(BeachWeaponCatalog.Cost(index))) return false;
         WeaponMask |= 1 << index; SelectedWeapon = index; return true;
     }
     public bool BuyCharacter(int index, int cost)

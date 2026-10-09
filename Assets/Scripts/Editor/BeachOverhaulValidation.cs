@@ -27,7 +27,7 @@ public static class BeachOverhaulValidation
             string signature=string.Join("|",Enumerable.Range(1,3).Select(w=>{var s=BeachStageCatalog.Get(c,w);return s.Mission+","+s.Count+","+s.Seconds+","+s.Deadline+","+s.Rules+","+s.Radius;}));
             Check(signatures.Add(signature),"Distinct chapter contract "+c);
             for(int w=1;w<=3;w++)
-            {var s=BeachStageCatalog.Get(c,w);Check(s.Count<=5 && s.Deadline<=150 && s.Seconds<=40,"Stage budget "+c+"/"+w);
+            {var s=BeachStageCatalog.Get(c,w);Check(s.Count<=5 && s.Deadline<=150 && s.Seconds<=(s.Mission==BeachMissionType.Survive || s.Mission==BeachMissionType.Defend ? 210 : 40),"Stage budget "+c+"/"+w);
                 if(w==3 && BeachChapterCatalog.Get(c).BossTier>0)Check(s.Mission==BeachMissionType.Eliminate,"Boss completion waits for death "+c);}
         }
         var characters=AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);

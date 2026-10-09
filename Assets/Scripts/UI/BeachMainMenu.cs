@@ -96,7 +96,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void Render()
     {
-        if (buildVersionLabel != null) buildVersionLabel.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发者版本\n关卡测试开放 · 角色海晶解锁" : "正式版本\n通关解锁章节 · 角色海晶解锁";
+        if (buildVersionLabel != null) buildVersionLabel.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发者版本\n角色武器关卡全开放" : "正式版本\n海晶解锁 · 逐章通关";
         wallet.text = progress.Coins.ToString("N0") + " 金币   ·   " + progress.Crystals + " 海晶";
         if (supportButton != null)
         {
@@ -105,7 +105,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         }
         var hero = characters.Find(profile.selectedCharacter);
         if (heroPortrait != null && hero != null) heroPortrait.sprite = hero.portrait;
-        if (heroName != null && hero != null) heroName.text = hero.title + "\n<size=80%>" + BeachWeaponCatalog.Title(progress.SelectedWeapon) + " · 已就绪</size>";
+        if (heroName != null && hero != null) heroName.text = hero.title + "\n<size=80%>" + BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress)) + " · 已就绪</size>";
         BeachChapterDefinition definition = BeachChapterCatalog.Get(chapter);
         chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title
             + "\n独立任务 · 关卡 " + ((chapter - 1) * BeachRunModel.WaveCount + 1) + "—" + (chapter * BeachRunModel.WaveCount)
@@ -165,7 +165,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void ClaimWeapon()
     {
-        if (busy || !progress.CanUpgrade) return;
+        if (busy || !BeachEconomy.CanUpgrade(progress)) return;
         PurchaseUpgrade();
     }
     public static int CharacterCost(int index) => BeachEconomy.CharacterCost(index);
@@ -185,6 +185,10 @@ public sealed class BeachMainMenu : MonoBehaviour
     public bool PurchaseWeapon(int index)
     {
         if (busy) return false;
+        if (BeachRuntimeCapabilities.DeveloperVersion)
+        {
+            bool selected = BeachEconomy.SelectWeapon(progress,index); if (selected) Render(); return selected;
+        }
         bool result = progress.OwnsWeapon(index) ? progress.SelectWeapon(index) : progress.BuyWeapon(index);
         if (!result) return false;
         if (!BeachProgressStore.Save(progress)) { progress.CopyFrom(BeachProgressStore.Load()); Render(); return false; }
@@ -192,7 +196,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     public bool PurchaseUpgrade()
     {
-        if (busy || !progress.BuyMastery()) return false;
+        if (busy || !progress.BuyMastery(BeachEconomy.SelectedWeapon(progress))) return false;
         if (!BeachProgressStore.Save(progress)) { progress.CopyFrom(BeachProgressStore.Load()); Render(); return false; }
         if (soundscape != null) soundscape.Play(BeachAudioCue.Collect); Render(); return true;
     }

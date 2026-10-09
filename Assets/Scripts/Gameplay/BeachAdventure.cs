@@ -67,7 +67,7 @@ public sealed class BeachAdventure : MonoBehaviour
         displayedLevel = displayedExperience = -1;
         pendingSave = false; nextSave = Time.unscaledTime + 4f;
         health.SetEncounterMaxHealth(baseHealth);
-        combat.ConfigureAdventure(owner.Progress.SelectedWeapon, 1);
+        combat.ConfigureAdventure(BeachEconomy.SelectedWeapon(owner.Progress), 1);
         Message(owner.Run.IsTacticalPrototype ? "取药送回救护站 · 指挥站与起重机均可跳过" : "冲刺与" + novaTitle + " · 能量整章共用"); Refresh();
     }
     public void RecordDefeat(bool boss)
@@ -91,13 +91,18 @@ public sealed class BeachAdventure : MonoBehaviour
         Model.Restore(checkpoint.level, checkpoint.experience);
         if (checkpoint.resourceVersion == 1)
         {
-            health.RestoreChapterHealth(checkpoint.playerMaxHealth, checkpoint.playerHealth);
+            bool sameCharacter = checkpoint.characterId == owner.CharacterId;
+            float maximum = sameCharacter ? checkpoint.playerMaxHealth : baseHealth;
+            health.RestoreChapterHealth(maximum, Mathf.Min(maximum,checkpoint.playerHealth));
             Energy.Restore(checkpoint.dashEnergy, checkpoint.skillEnergy, checkpoint.dashAdUsed, checkpoint.skillAdUsed);
             dashReady = Time.time + checkpoint.dashRemaining; novaReady = Time.time + checkpoint.skillRemaining;
-            health.GiveShield(checkpoint.shield, checkpoint.shieldRemaining); health.ReduceDamage(.7f, checkpoint.reductionRemaining);
-            combat.Overclock(checkpoint.overclockRemaining);
+            if (sameCharacter)
+            {
+                health.GiveShield(checkpoint.shield, checkpoint.shieldRemaining); health.ReduceDamage(.7f, checkpoint.reductionRemaining);
+                combat.Overclock(checkpoint.overclockRemaining);
+            }
         }
-        combat.ConfigureAdventure(owner.Progress.SelectedWeapon, Model.Level); Refresh();
+        combat.ConfigureAdventure(BeachEconomy.SelectedWeapon(owner.Progress), Model.Level); Refresh();
     }
     public void CaptureResources(BeachChapterCheckpoint checkpoint)
     {

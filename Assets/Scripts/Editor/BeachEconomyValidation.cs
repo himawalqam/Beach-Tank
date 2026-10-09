@@ -44,7 +44,7 @@ public static class BeachEconomyValidation
         check(BeachSaveRepository.Decode(LegacyWallet(5, 91, 3, 15, 3, 4095), out decoded, out future)
             && decoded.SelectedWeapon == 3 && decoded.CharacterMask == 4095 && decoded.WeaponMask == 15, "All old inventory slots preserved");
         var store = new Memory(); var repo = new BeachSaveRepository(store); var bank = repo.Load(null);
-        bank.AddCoins(1000); bank.AddCrystals(7); bank.BuyMastery(); bank.BuyWeapon(1); bank.BuyMastery(); bank.BuyMastery();
+        bank.AddCoins(1000); bank.AddCrystals(7 + BeachWeaponCatalog.Cost(1)); bank.BuyMastery(); bank.BuyWeapon(1); bank.BuyMastery(); bank.BuyMastery();
         check(bank.Mastery(0) == 1 && bank.Mastery(1) == 2 && bank.Mastery(2) == 0, "Mastery independent per owned gun");
         check(repo.Save(bank) && BeachSaveRepository.Decode(store.Data[BeachSaveRepository.Key], out decoded, out future)
             && decoded.Coins == bank.Coins && decoded.Crystals == 7 && decoded.Mastery(1) == 2, "New wallet roundtrip");

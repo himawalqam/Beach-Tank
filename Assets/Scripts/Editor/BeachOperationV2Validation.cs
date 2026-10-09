@@ -197,7 +197,8 @@ public static class BeachOperationV2Validation
             check(deadState.Restore(deadMigration, 253) && deadState.BossDown && deadState.Complete && deadMigration.earnedCoins == 35, "[migration state] already-paid old boss death completes without another spawn/kill bounty");
             var checkpoint = new BeachChapterCheckpoint { chapter = 8, wave = 1 }; var savedState = new BeachOperationState(BeachOperationKind.TowerChoice); savedState.DestroyFacility(1); savedState.Capture(checkpoint, 81);
             var profile = new BeachProfile(); profile.PutCheckpoint(checkpoint); BeachProfile decoded; bool future;
-            check(BeachProfileRepository.Decode(BeachProfileRepository.Encode(profile), out decoded, out future) && decoded.FindCheckpoint(8).operationVersion == 2, "[save] version two survives real profile checksum/JSON");
+            check(BeachProfileRepository.Decode(BeachProfileRepository.Encode(profile), out decoded, out future) && decoded.FindCheckpoint(8).wave == 1
+                && decoded.FindCheckpoint(8).operationCampaign == 2 && decoded.FindCheckpoint(8).operationVersion == 0, "[save] compact checkpoint keeps campaign decisions and restarts current stage simulation");
             director.SetStage(6, 2); director.BeginEncounter(3, 0, 0); director.StopMissionReinforcements();
             check(director.PendingCount == 4 && director.HasPendingMissionRole, "[state] cutting ordinary reinforcement preserves all four required saboteurs");
             mission.End(); check(Get<Delegate>(director, "MissionEnemySpawned") == null && !mission.HazardTelegraphing, "[lifecycle] exit detaches ownership and cancels attacks");

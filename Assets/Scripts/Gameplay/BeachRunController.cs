@@ -68,7 +68,7 @@ public sealed class BeachRunController : MonoBehaviour
         {
             int index = System.Array.FindIndex(characters.characters, e => e.id == resume.characterId);
             if (index >= 0 && characters.characters[index].Available && BeachEconomy.OwnsCharacter(progress, index))
-            { profile.selectedCharacter = resume.characterId; progress.SelectWeapon(resume.weapon); }
+            { profile.selectedCharacter = resume.characterId; BeachEconomy.SelectWeapon(progress,resume.weapon); }
         }
         rewards = new BeachRewardService(progress, BeachProgressStore.Save);
         if (characters != null)
@@ -227,7 +227,7 @@ public sealed class BeachRunController : MonoBehaviour
         ammoInvitation.Reset();
         combat.CancelActions();
         combat.ResetFireMode();
-        combat.ApplyRunStats(run, progress.Mastery(progress.SelectedWeapon));
+        combat.ApplyRunStats(run, progress.Mastery(BeachEconomy.SelectedWeapon(progress)));
         combat.ResetAmmoForRun();
         playerHealth.ResetHealth();
         player.ResetForRun(startPosition, startRotation);
@@ -279,7 +279,7 @@ public sealed class BeachRunController : MonoBehaviour
     private void StartWave(BeachChapterCheckpoint checkpoint = null)
     {
         onboarding.Skip();
-        combat.ApplyRunStats(run, progress.Mastery(progress.SelectedWeapon));
+        combat.ApplyRunStats(run, progress.Mastery(BeachEconomy.SelectedWeapon(progress)));
         player.SetRunMovementBonus(run.Level(BeachUpgrade.Movement));
         lastLiving = lastPending = -1;
         lastCheckpointObjective = -1;
@@ -370,7 +370,7 @@ public sealed class BeachRunController : MonoBehaviour
     private void FinishBuild()
     {
         bool midWave = run.MidWaveBuild; if (!run.CompleteBuild()) return;
-        if (midWave) { combat.ApplyRunStats(run, progress.Mastery(progress.SelectedWeapon)); Present(); } else StartWave();
+        if (midWave) { combat.ApplyRunStats(run, progress.Mastery(BeachEconomy.SelectedWeapon(progress))); Present(); } else StartWave();
         SaveCheckpoint();
     }
     public void RequestBuildReroll()
@@ -515,7 +515,7 @@ public sealed class BeachRunController : MonoBehaviour
     {
         if (run.IsTacticalPrototype) return;
         if (AdPlaceholderOpen || (run.Phase != BeachRunPhase.Menu && run.Phase != BeachRunPhase.Victory && run.Phase != BeachRunPhase.Defeat)) return;
-        if (progress.BuyMastery())
+        if (progress.BuyMastery(BeachEconomy.SelectedWeapon(progress)))
         {
             if (!BeachProgressStore.Save(progress)) progress.CopyFrom(BeachProgressStore.Load());
             else if (soundscape != null) soundscape.Play(BeachAudioCue.Collect);

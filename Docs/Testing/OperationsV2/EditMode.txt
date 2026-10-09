@@ -827,7 +827,7 @@ PASS [state] optional parts accept reverse order
 PASS [migration state] valid v1 save restarts current short node without interpreting obsolete completion
 PASS [migration state] paid old upgrade resumes next short node without repayment or altering original snapshot
 PASS [migration state] already-paid old boss death completes without another spawn/kill bounty
-PASS [save] version two survives real profile checksum/JSON
+PASS [save] compact checkpoint keeps campaign decisions and restarts current stage simulation
 PASS [state] cutting ordinary reinforcement preserves all four required saboteurs
 PASS [lifecycle] exit detaches ownership and cancels attacks
 PASS [boundary] never entered Play Mode

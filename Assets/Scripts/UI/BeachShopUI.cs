@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Permanent coin purchases; inventory and wallet commit in one verified snapshot.</summary>
+/// <summary>Crystal unlocks and coin mastery; developer selection never grants permanent ownership.</summary>
 public sealed class BeachShopUI : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
@@ -20,20 +20,21 @@ public sealed class BeachShopUI : MonoBehaviour
         for (int i = 0; i < characters.Length; i++) { int index = i; characters[i].onClick.AddListener(() => Done(menu.PurchaseCharacter(index))); }
         BeachUITransition.Set(panel, false, true);
     }
-    public void Open() { if (menu == null) return; Layout(); BeachUITransition.Set(panel, true); message.text = "击败怪物赚金币 · 永久收藏 · 随时更换装备"; Render(); }
+    public void Open() { if (menu == null) return; Layout(); BeachUITransition.Set(panel, true); message.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发者测试 · 武器与角色免费使用" : "海晶解锁收藏 · 金币强化装备"; Render(); }
     public void Close() { BeachUITransition.Set(panel, false); menu.RefreshMenu(); }
     private void Update() { if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close(); }
-    private void Done(bool success) { message.text = success ? "已保存 · 下次出击生效" : "购买未完成 · " + BeachProgressStore.Status + " " + BeachProfileStore.Status; Render(); }
+    private void Done(bool success) { message.text = success ? BeachRuntimeCapabilities.DeveloperVersion ? "开发者测试 · 操作完成" : "已保存 · 下次出击生效" : "购买未完成 · " + BeachProgressStore.Status + " " + BeachProfileStore.Status; Render(); }
     private void Render()
     {
-        var progress = menu.Progress; wallet.text = "金币 " + progress.Coins + "  ·  海晶 " + progress.Crystals + "  ·  当前武器熟练度 " + progress.Mastery(progress.SelectedWeapon) + "/3";
+        var progress = menu.Progress; int selected = BeachEconomy.SelectedWeapon(progress);
+        wallet.text = "金币 " + progress.Coins + "  ·  海晶 " + progress.Crystals + "  ·  当前武器熟练度 " + progress.Mastery(selected) + "/3";
         for (int i = 0; i < weapons.Length; i++)
         {
-            bool owned = progress.OwnsWeapon(i);
+            bool owned = BeachEconomy.OwnsWeapon(progress,i);
             weapons[i].GetComponentInChildren<TextMeshProUGUI>().text = BeachWeaponCatalog.Title(i) + "\n<size=80%>" + BeachWeaponCatalog.Description(i)
-                + "\n" + (progress.SelectedWeapon == i ? "已装备" : owned ? "点击装备" : BeachWeaponCatalog.Cost(i) + " 金币购买") + "</size>";
-            weapons[i].interactable = progress.SelectedWeapon != i && (owned || progress.Coins >= BeachWeaponCatalog.Cost(i));
-            BeachUIVariant.State(weapons[i], !owned, progress.SelectedWeapon == i);
+                + "\n" + (selected == i ? "已装备" : owned ? "点击装备" : BeachWeaponCatalog.Cost(i) + " 海晶解锁") + "</size>";
+            weapons[i].interactable = selected != i && (owned || progress.Crystals >= BeachWeaponCatalog.Cost(i));
+            BeachUIVariant.State(weapons[i], !owned, selected == i);
         }
         for (int i = 0; i < characters.Length; i++)
         {
@@ -47,9 +48,9 @@ public sealed class BeachShopUI : MonoBehaviour
             BeachUIVariant.State(characters[i], !owned, menu.Profile.selectedCharacter == entry.id);
         }
         if (characterScroll is BeachRosterStrip strip) strip.Layout();
-        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = progress.Mastery(progress.SelectedWeapon) >= BeachProgress.MaxMastery ? "本枪熟练度已满级"
-            : BeachWeaponCatalog.MasteryDescription(progress.SelectedWeapon, progress.Mastery(progress.SelectedWeapon)) + "\n" + progress.UpgradeCost + " 金币";
-        upgrade.interactable = progress.CanUpgrade;
+        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = !progress.OwnsWeapon(selected) ? "测试武器可直接使用\n正式解锁后可强化" : progress.Mastery(selected) >= BeachProgress.MaxMastery ? "本枪熟练度已满级"
+            : BeachWeaponCatalog.MasteryDescription(selected, progress.Mastery(selected)) + "\n" + BeachEconomy.UpgradeCost(progress) + " 金币";
+        upgrade.interactable = BeachEconomy.CanUpgrade(progress);
     }
     private void Layout()
     {

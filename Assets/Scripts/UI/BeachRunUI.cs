@@ -144,8 +144,8 @@ public sealed class BeachRunUI : MonoBehaviour
         BeachUITransition.Set(revivePanel, run.Phase == BeachRunPhase.Revive);
         if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
         walletLabel.text = "金币 " + progress.Coins;
-        menuDetail.text = BeachWeaponCatalog.Title(progress.SelectedWeapon) + " · 熟练度 " + progress.Mastery(progress.SelectedWeapon) + "/3"
-            + "\n金币用于武器成长 · 海晶用于角色收藏 · 构筑仅本局生效";
+        menuDetail.text = BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress)) + " · 熟练度 " + progress.Mastery(BeachEconomy.SelectedWeapon(progress)) + "/3"
+            + "\n金币强化装备 · 海晶解锁收藏 · 构筑仅本局生效";
         SetUpgradeButton(menuUpgradeButton, progress);
         SetUpgradeButton(resultUpgradeButton, progress);
         resultUpgradeButton.gameObject.SetActive(!run.IsTacticalPrototype);
@@ -205,8 +205,9 @@ public sealed class BeachRunUI : MonoBehaviour
     private static void SetUpgradeButton(UnityEngine.UI.Button button, BeachProgress progress)
     {
         var label = button.GetComponentInChildren<TextMeshProUGUI>();
-        label.text = progress.Mastery(progress.SelectedWeapon) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + progress.UpgradeCost + " 金币";
-        button.interactable = progress.CanUpgrade;
+        int selected = BeachEconomy.SelectedWeapon(progress);
+        label.text = !progress.OwnsWeapon(selected) ? "测试武器 · 解锁后可强化" : progress.Mastery(selected) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + BeachEconomy.UpgradeCost(progress) + " 金币";
+        button.interactable = BeachEconomy.CanUpgrade(progress);
     }
 
     public void UpdateEncounter(BeachRunModel run, string objectiveStatus, Vector3 objectivePosition, bool hasObjectiveMarker,

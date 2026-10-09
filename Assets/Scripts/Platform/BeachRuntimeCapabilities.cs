@@ -2,6 +2,14 @@ using UnityEngine;
 
 public static class BeachRuntimeCapabilities
 {
+    public static int TestWeapon { get; private set; } = -1;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetSelection() => TestWeapon = -1;
+    public static bool SelectTestWeapon(int index)
+    {
+        if (!DeveloperVersion || index < 0 || index >= BeachWeaponCatalog.Count) return false;
+        TestWeapon = index; return true;
+    }
     public static bool DesktopTesting => Application.isEditor || Application.platform == RuntimePlatform.WindowsPlayer;
     public static bool DeveloperVersion
     {

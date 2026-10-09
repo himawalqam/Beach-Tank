@@ -18,7 +18,13 @@ public static class BeachEconomy
     public static bool OwnsCharacter(BeachProgress wallet, int index) => OwnsCharacter(wallet, index, BeachRuntimeCapabilities.DeveloperVersion);
     // Development access is a build capability, never a permanent wallet grant.
     public static bool OwnsCharacter(BeachProgress wallet, int index, bool developer) => index >= 3 && index < BeachProgress.CharacterCount
-        && (index == BeachCharacterCatalog.DefaultIndex || wallet != null && wallet.OwnsCharacter(index));
+        && (developer || index == BeachCharacterCatalog.DefaultIndex || wallet != null && wallet.OwnsCharacter(index));
+    public static bool OwnsWeapon(BeachProgress wallet, int index) => OwnsWeapon(wallet,index,BeachRuntimeCapabilities.DeveloperVersion);
+    public static bool OwnsWeapon(BeachProgress wallet, int index, bool developer) => index >= 0 && index < BeachWeaponCatalog.Count && (developer || wallet != null && wallet.OwnsWeapon(index));
+    public static int SelectedWeapon(BeachProgress wallet) => BeachRuntimeCapabilities.DeveloperVersion && BeachRuntimeCapabilities.TestWeapon >= 0 ? BeachRuntimeCapabilities.TestWeapon : wallet.SelectedWeapon;
+    public static int UpgradeCost(BeachProgress wallet) => MasteryCost(wallet.Mastery(SelectedWeapon(wallet)));
+    public static bool CanUpgrade(BeachProgress wallet) => wallet.OwnsWeapon(SelectedWeapon(wallet)) && wallet.Mastery(SelectedWeapon(wallet)) < BeachProgress.MaxMastery && wallet.Coins >= UpgradeCost(wallet);
+    public static bool SelectWeapon(BeachProgress wallet, int index) => BeachRuntimeCapabilities.DeveloperVersion ? BeachRuntimeCapabilities.SelectTestWeapon(index) : wallet.SelectWeapon(index);
     public static bool CanBuyCharacter(BeachProgress wallet, int index) => index >= 3 && index < BeachProgress.CharacterCount && wallet != null && (CharacterUsesCrystals(index)
         ? wallet.Crystals >= CharacterCost(index) : wallet.Coins >= CharacterCost(index));
 }

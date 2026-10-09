@@ -6,7 +6,7 @@ public static class BeachThreatPlan
 {
     public static int Cost(BeachEnemyKind kind) => kind == BeachEnemyKind.Shooter ? 1 : kind == BeachEnemyKind.Healer || kind == BeachEnemyKind.Artillery ? 3 : 2;
     public static int Budget(int chapter, int wave) => chapter == 1 ? (wave == 1 ? 3 : wave == 2 ? 6 : 8) : 8 + (chapter-1)/5*2 + (wave-1)*2;
-    public static int Unlock(BeachEnemyKind kind) => kind == BeachEnemyKind.Healer ? 6 : kind == BeachEnemyKind.Shield ? 7 : kind == BeachEnemyKind.Artillery ? 11 : kind == BeachEnemyKind.Explosive ? 16 : 1;
+    public static int Unlock(BeachEnemyKind kind) => kind == BeachEnemyKind.Healer ? 6 : kind == BeachEnemyKind.Shield ? 3 : kind == BeachEnemyKind.Artillery ? 11 : kind == BeachEnemyKind.Explosive ? 16 : 1;
     public static BeachEnemyKind[] Create(int chapter, int wave)
     {
         var allowed = new List<BeachEnemyKind> { BeachEnemyKind.Shooter };

@@ -32,7 +32,7 @@ public static class BeachCharacterResourceValidation
             if (!entry.Available) continue;
             int index = Array.IndexOf(catalog.characters, entry); var definition = BeachCharacterAbilities.Get(entry.id); available++;
             check(kinds.Add(definition.Skill), entry.title + " has a distinct skill");
-            check(BeachEconomy.OwnsCharacter(new BeachProgress(), index, true) == entry.isDefault, entry.title + " is locked even in developer builds unless gifted");
+            check(BeachEconomy.OwnsCharacter(new BeachProgress(), index, true), entry.title + " is freely available in developer builds");
             if (entry.isDefault) check(entry.healthMultiplier == 1f && entry.movementMultiplier == 1f && entry.reloadMultiplier == 1f && entry.recoilMultiplier == 1f, "Starter has baseline traits");
             else
             {
@@ -183,12 +183,13 @@ public static class BeachCharacterResourceValidation
             UnityEngine.Random.state = randomState;
         }
     }
-    public static string Flow(bool checkAbilityUI = false)
+    public static string Flow(bool checkAbilityUI = false, bool checkTestWeapon = false, string outputDirectory = null)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
         const string path = "Assets/Scenes/SampleScene.unity";
         if (UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path).isLoaded) throw new InvalidOperationException("Flow fixture requires the menu scene; never mutate an already open battle scene");
         var original = UnityEngine.SceneManagement.SceneManager.GetActiveScene(); float originalScale = Time.timeScale;
+        bool originalMode = EditorUserBuildSettings.development;
         var randomState = UnityEngine.Random.state;
         var poolField = typeof(ObjectPoolManager).GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic); object previousPool = poolField.GetValue(null);
         bool previousRefresh = BeachTouchHitArea.SuspendEditorRefresh; BeachTouchHitArea.SuspendEditorRefresh = true;
@@ -204,6 +205,7 @@ public static class BeachCharacterResourceValidation
             BeachRunController run = null;
             try
             {
+                if (checkTestWeapon) { EditorUserBuildSettings.development = true; BeachRuntimeCapabilities.SelectTestWeapon(3); }
                 foreach (var root in scene.GetRootGameObjects())
                 {
                     var candidate = root.GetComponentInChildren<BeachRunController>(true); if (candidate != null) run = candidate;
@@ -220,12 +222,21 @@ public static class BeachCharacterResourceValidation
                 var view = (BeachRunUI)typeof(BeachRunController).GetField("view",Hidden).GetValue(run); view.Bind(run);
                 typeof(BeachRunController).GetField("selectedChapter",Hidden).SetValue(run,2); run.StartRun();
                 var adventure = run.GetComponent<BeachAdventure>();
+                if (checkTestWeapon) check(weapon.EquippedWeapon == 3 && run.Progress.WeaponMask == 1 && run.Progress.SelectedWeapon == 0, "Actual controller equips test rifle without granting permanent ownership");
+                if (checkTestWeapon)
+                {
+                    var foreign = new BeachChapterCheckpoint { resourceVersion = 1, characterId = "polyart", playerMaxHealth = 130, playerHealth = 42,
+                        shield = 60, shieldRemaining = 6, overclockRemaining = 6 };
+                    adventure.RestoreProgress(foreign);
+                    check(hp.MaxHealth == 100 && hp.CurrentHealth == 42 && hp.Shield == 0 && weapon.OverclockRemaining == 0, "Fallback starter cannot inherit locked character health or skill buffs");
+                    adventure.Begin();
+                }
                 if (checkAbilityUI) log.Add(BeachAbilityUIValidation.Check(view,adventure));
                 hp.TakeDamage(58); adventure.Energy.Spend(true,10); adventure.Energy.Spend(false,20);
                 run.Run.ClearWave(); var choices = (BeachBuild[])typeof(BeachRunController).GetField("choices",Hidden).GetValue(run); run.Build.Choices(choices,new System.Random(5)); view.Show(run.Run,run.Progress,choices);
                 var buttons = (UnityEngine.UI.Button[])typeof(BeachRunUI).GetField("upgradeButtons",Hidden).GetValue(view);
                 check(buttons.Length == 4 && buttons[3].gameObject.activeSelf && buttons[3].interactable, "Low-health panel adds a fourth recovery card");
-                Capture(view,960,540,"Recovery-960.png"); Capture(view,1600,900,"Recovery-1600.png");
+                Capture(view,960,540,"Recovery-960.png",outputDirectory); Capture(view,1600,900,"Recovery-1600.png",outputDirectory);
                 for (int i = 1; i < 4; i++)
                 {
                     var a = (RectTransform)buttons[i-1].transform; var b = (RectTransform)buttons[i].transform;
@@ -242,13 +253,14 @@ public static class BeachCharacterResourceValidation
                 adventure.Energy.Restore(0,10,true,true); weapon.RestoreAmmo(7,23);
                 Invoke(adventure,"Refresh");
                 var hud = (UIManager)typeof(BeachRunController).GetField("healthHud",Hidden).GetValue(run); Invoke(hud,"Start"); Invoke(hud,"Update");
-                Capture(view,960,540,"Energy-960.png");
+                Capture(view,960,540,"Energy-960.png",outputDirectory);
                 var checkpoint = run.CaptureCheckpoint(); check(checkpoint.Valid && checkpoint.playerHealth == 62 && checkpoint.wave == 3 && checkpoint.dashAdUsed && checkpoint.skillAdUsed, "Actual controller captures valid compact resource state");
                 var liveProfile = (BeachProfile)typeof(BeachRunController).GetField("profile",Hidden).GetValue(run); liveProfile.PutCheckpoint(checkpoint);
                 run.Pause(); typeof(BeachRunController).GetField("resumeRequested",Hidden).SetValue(run,true); run.StartRun();
                 check(run.Run.Wave == 3 && hp.CurrentHealth == 62 && adventure.Energy.Dash == 0 && adventure.Energy.Skill == 10 && adventure.Energy.DashAdUsed && adventure.Energy.SkillAdUsed,
                     "Actual resume restores stage, health, energy and consumed ads without refill");
                 check(weapon.CurrentAmmo == 7 && weapon.ReserveAmmo == 23, "Actual resume preserves loaded and reserve ammunition");
+                if (checkTestWeapon) check(weapon.EquippedWeapon == 3 && checkpoint.weapon == 3 && !run.Progress.OwnsWeapon(3), "Developer weapon remains correct through actual stage resume");
                 hp.TakeDamage(1000); check(run.Run.Phase == BeachRunPhase.Revive && hp.IsDead, "Death opens existing revive flow");
                 checkpoint = run.CaptureCheckpoint(); check(checkpoint.Valid && checkpoint.revivePending && checkpoint.playerHealth == 0, "Dead checkpoint cannot resurrect for free");
                 liveProfile.PutCheckpoint(checkpoint); run.DeclineRevive(); typeof(BeachRunController).GetField("resumeRequested",Hidden).SetValue(run,true); run.StartRun();
@@ -268,10 +280,11 @@ public static class BeachCharacterResourceValidation
                 UnityEngine.SceneManagement.SceneManager.SetActiveScene(original); UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
                 poolField.SetValue(null,previousPool); BeachTouchHitArea.SuspendEditorRefresh = previousRefresh; Time.timeScale = originalScale;
                 UnityEngine.Random.state = randomState;
+                EditorUserBuildSettings.development = originalMode;
             }
         }
     }
-    private static void Capture(BeachRunUI view, int width, int height, string file)
+    private static void Capture(BeachRunUI view, int width, int height, string file, string outputDirectory = null)
     {
         var canvas = view.GetComponent<Canvas>(); var camera = new GameObject("Resource UI preview camera").AddComponent<Camera>();
         var mode = canvas.renderMode; var oldCamera = canvas.worldCamera; float distance = canvas.planeDistance;
@@ -290,7 +303,9 @@ public static class BeachCharacterResourceValidation
             BeachPhoneUIValidation.InspectTypography(canvas.transform,width + "x" + height + " " + file,ref checkedLabels,overflow);
             if (overflow.Count > 0) throw new InvalidOperationException("Resource text overflow: " + string.Join("\n",overflow));
             camera.Render(); RenderTexture.active = target; image = new Texture2D(width,height,TextureFormat.RGB24,false);
-            image.ReadPixels(new Rect(0,0,width,height),0,0); image.Apply(); System.IO.File.WriteAllBytes("Docs/Testing/CharacterResources-20261009/" + file,image.EncodeToPNG());
+            image.ReadPixels(new Rect(0,0,width,height),0,0); image.Apply();
+            string folder = outputDirectory ?? "Docs/Testing/CharacterResources-20261009"; System.IO.Directory.CreateDirectory(folder);
+            System.IO.File.WriteAllBytes(System.IO.Path.Combine(folder,file),image.EncodeToPNG());
         }
         finally
         {

@@ -14,13 +14,16 @@ public sealed class BeachValidationStorageScope : IDisposable
     }
     private static readonly FieldInfo Wallet = typeof(BeachProgressStore).GetField("repository", BindingFlags.Static | BindingFlags.NonPublic);
     private static readonly FieldInfo Profile = typeof(BeachProfileStore).GetField("repository", BindingFlags.Static | BindingFlags.NonPublic);
+    private static readonly FieldInfo TestWeapon = typeof(BeachRuntimeCapabilities).GetField("<TestWeapon>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
     private readonly object previousWallet, previousProfile;
     private readonly IBeachStorage previousStorage;
+    private readonly int previousWeapon;
     public BeachValidationStorageScope()
     {
         if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Validation requires Edit Mode.");
         previousWallet = Wallet.GetValue(null); previousProfile = Profile.GetValue(null);
         previousStorage = BeachPlatformStorage.EditorValidationStorage;
+        previousWeapon = BeachRuntimeCapabilities.TestWeapon; TestWeapon.SetValue(null,-1);
         var memory = new Memory();
         foreach (string key in new[] { BeachSaveRepository.Key, BeachSaveRepository.BackupKey, BeachProfileRepository.Key, BeachProfileRepository.BackupKey })
             if (PlayerPrefs.HasKey(key)) memory.data[key] = PlayerPrefs.GetString(key);
@@ -32,6 +35,7 @@ public sealed class BeachValidationStorageScope : IDisposable
     {
         BeachPlatformStorage.EditorValidationStorage = previousStorage;
         Wallet.SetValue(null, previousWallet); Profile.SetValue(null, previousProfile);
+        TestWeapon.SetValue(null,previousWeapon);
     }
     public static string Run(Func<string> validation) { using (new BeachValidationStorageScope()) return validation(); }
 }

@@ -21,6 +21,7 @@ public static class BeachMechanicChapterValidation
         var battle = SceneManager.GetSceneByPath("Assets/Scenes/SampleScene.unity");
         bool opened = !battle.isLoaded;
         if (opened) battle = EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity", OpenSceneMode.Additive);
+        var temporary = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive); SceneManager.SetActiveScene(temporary);
         var host = new GameObject("Chapter mechanism validation");
         var avatar = new GameObject("Validation avatar");
         var shell = new GameObject("Validation boss shell");
@@ -33,7 +34,9 @@ public static class BeachMechanicChapterValidation
             mission.Configure(null,avatar.transform,hp,Read<PlayerWaterRefuge>(source,"waterRefuge"));
             foreach (var name in new[]{"townLayout","objectiveMarkerMaterial","objectiveFont"})
                 typeof(BeachChapterMission).GetField(name,Hidden).SetValue(mission,Read<object>(source.GetComponent<BeachChapterMission>(),name));
-            for (int wave=1;wave<=3;wave++) check(BeachStageCatalog.Get(1,wave).Mission==BeachMissionType.Eliminate,"Opening teaches combat without cargo/timers");
+            check(BeachStageCatalog.Get(1,1).Mission==BeachMissionType.Secure && BeachStageCatalog.Get(1,2).Mission==BeachMissionType.Deliver && BeachStageCatalog.Get(1,3).Mission==BeachMissionType.Survive,
+                "Opening combines captures, cargo and a short survival exam");
+            BeachCampaignPacingValidation.Missions(mission,avatar,check);
             mission.Begin(4,1);
             var targets = Read<List<GameObject>>(mission,"objectiveObjects");
             check(targets.Count==2 && targets.All(t=>t.GetComponent<Health>()!=null),"Two real demolition targets");
@@ -57,7 +60,8 @@ public static class BeachMechanicChapterValidation
             }
             check(mission.ObjectiveComplete,"Two deliveries finish cargo stage");
             mission.End();
-            for (int wave=1;wave<=3;wave++) check(BeachOperationPlan.HasBeam(BeachStageCatalog.Get(5,wave).Operation),"Chapter 5 uses single guided artillery throughout");
+            for (int wave=1;wave<=2;wave++) check(BeachOperationPlan.HasBeam(BeachStageCatalog.Get(5,wave).Operation),"Chapter 5 teaches single guided artillery");
+            check(BeachStageCatalog.Get(5,3).Operation == BeachOperationKind.Commander,"Chapter 5 final objective remains defeat commander");
             check(BeachChapterCatalog.Get(4).BossTier==1 && BeachChapterCatalog.Get(5).BossTier==0,"Chapter 4 examines shell; chapter 5 examines artillery commander");
             var boss = shell.AddComponent<BeachBossController>();
             typeof(BeachBossController).GetField("<Tier>k__BackingField",Hidden).SetValue(boss,1);
@@ -70,7 +74,7 @@ public static class BeachMechanicChapterValidation
         {
             var mission=host.GetComponent<BeachChapterMission>();if(mission!=null)mission.End();
             UnityEngine.Object.DestroyImmediate(host); UnityEngine.Object.DestroyImmediate(avatar); UnityEngine.Object.DestroyImmediate(shell);
-            SceneManager.SetActiveScene(original); if (opened) EditorSceneManager.CloseScene(battle,true);
+            SceneManager.SetActiveScene(original); EditorSceneManager.CloseScene(temporary,true); if (opened) EditorSceneManager.CloseScene(battle,true);
         }
     }
 }
