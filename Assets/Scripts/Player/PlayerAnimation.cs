@@ -17,11 +17,17 @@ public class PlayerAnimation : MonoBehaviour
     private PlayerController controller;
     private Health health;
     private const string WeaponPose = "Idle_Shoot_Ar";
+    public const string StandingFireState = "StandingFire_AR";
+    public bool IsStandingFire { get; private set; }
+    private bool shotActive;
+    private FireMode shotMode;
+    private PlayerMovementAnimation movement = PlayerMovementAnimation.Idle;
     private static readonly int MoveX = Animator.StringToHash("MoveX");
     private static readonly int MoveZ = Animator.StringToHash("MoveZ");
     private static readonly int SingleShot = Animator.StringToHash("Shoot_SingleShot_AR");
     private static readonly int BurstShot = Animator.StringToHash("Shoot_BurstShot_AR");
     private static readonly int AutoShot = Animator.StringToHash("Shoot_Autoshot_AR");
+    private static readonly int StandingShot = Animator.StringToHash(StandingFireState);
     private string[] currentAnimations = new string[2] { "", "" };
 
     // 记录每层目标权重的数组（Layer 0 永远是 1，Layer 1 默认是 0）
@@ -35,6 +41,8 @@ public class PlayerAnimation : MonoBehaviour
             if (animator == null || animator.layerCount < 2 || combat != null && combat.IsReloading
                 || health != null && health.IsDead) return false;
             if (combat != null && combat.IsShooting) return true;
+            if (shotActive) return true;
+            if (targetLayerWeights[1] <= 0f && animator.GetLayerWeight(1) <= .001f) return false;
             string requested = currentAnimations[1];
             if (requested == "Shoot_SingleShot_AR" || requested == "Shoot_BurstShot_AR" || requested == "Shoot_Autoshot_AR") return true;
             return IsShotState(animator.GetCurrentAnimatorStateInfo(1).shortNameHash)
@@ -42,7 +50,7 @@ public class PlayerAnimation : MonoBehaviour
         }
     }
 
-    private static bool IsShotState(int hash) => hash == SingleShot || hash == BurstShot || hash == AutoShot;
+    private static bool IsShotState(int hash) => hash == SingleShot || hash == BurstShot || hash == AutoShot || hash == StandingShot;
 
     private void Awake()
     {
@@ -69,6 +77,13 @@ public class PlayerAnimation : MonoBehaviour
     }
     public void PlayMovement(PlayerMovementAnimation movement, bool force = false)
     {
+        this.movement = movement;
+        if (movement == PlayerMovementAnimation.Idle && shotActive && (controller == null || controller.IsStandingIdle))
+        {
+            PlayStandingShot(false);
+            return;
+        }
+        ResumeMovingShot();
         string state = MovementStateName(movement);
         if (force) PlayForce(state, 0);
         else Play(state, 0, movement == PlayerMovementAnimation.Jump || movement == PlayerMovementAnimation.Fall
@@ -77,6 +92,8 @@ public class PlayerAnimation : MonoBehaviour
 
     public void PlayLocomotion(Vector2 direction)
     {
+        movement = PlayerMovementAnimation.Walk;
+        ResumeMovingShot();
         if (hasDirectionalWalk)
         {
             animator.SetFloat(MoveX, direction.x, 0.08f, Time.deltaTime);
@@ -121,6 +138,12 @@ public class PlayerAnimation : MonoBehaviour
     public void PlayForce(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f)
     {
         if (layer > 0) targetLayerWeights[layer] = 1f;
+        if (animationName == "Reload" || animationName == "Die")
+        {
+            shotActive = false;
+            if (IsStandingFire && animationName == "Reload") Play(MovementStateName(movement), 0, quickTransitionDuration);
+            IsStandingFire = false;
+        }
 
         currentAnimations[layer] = animationName;
         float duration = transitionDuration >= 0f ? transitionDuration : quickTransitionDuration;
@@ -128,6 +151,38 @@ public class PlayerAnimation : MonoBehaviour
     }
 
     public void PlayShot(FireMode mode)
+    {
+        shotActive = true;
+        shotMode = mode;
+        if (controller != null ? controller.IsStandingIdle : movement == PlayerMovementAnimation.Idle)
+        {
+            PlayStandingShot(true);
+            return;
+        }
+        IsStandingFire = false;
+        PlayUpperBodyShot(mode);
+    }
+
+    private void PlayStandingShot(bool restart)
+    {
+        if (IsStandingFire && !restart) return;
+        IsStandingFire = true;
+        currentAnimations[0] = currentAnimations[1] = StandingFireState;
+        targetLayerWeights[1] = 1f;
+        // 全身使用原始射击片段；上层同步同一片段，仅沿用原有握枪 IK 执行方式。
+        animator.SetLayerWeight(1, 1f);
+        animator.Play(StandingFireState, 0, .1f);
+        animator.Play(StandingFireState, 1, .1f);
+    }
+
+    private void ResumeMovingShot()
+    {
+        if (!IsStandingFire) return;
+        IsStandingFire = false;
+        if (shotActive) PlayUpperBodyShot(shotMode);
+    }
+
+    private void PlayUpperBodyShot(FireMode mode)
     {
         // Sampled firing frames of the existing clips: Single .25s / .5s,
         // Burst .20s / .5s, Auto 1/30s / (1/3)s. Skip the preparation pose.
@@ -146,6 +201,12 @@ public class PlayerAnimation : MonoBehaviour
     {
         if (layer > 0)
         {
+            if (layer == 1)
+            {
+                shotActive = false;
+                if (IsStandingFire) Play(MovementStateName(movement), 0, quickTransitionDuration);
+                IsStandingFire = false;
+            }
             if (layer == 1 && combat != null && combat.HasEquippedWeapon && (health == null || !health.IsDead))
                 RestoreWeaponPose();
             else { targetLayerWeights[layer] = 0f; currentAnimations[layer] = ""; }
@@ -166,6 +227,8 @@ public class PlayerAnimation : MonoBehaviour
 
     public void ResetForRun()
     {
+        shotActive = IsStandingFire = false;
+        movement = PlayerMovementAnimation.Idle;
         currentAnimations[0] = currentAnimations[1] = "";
         targetLayerWeights[0] = 1f;
         targetLayerWeights[1] = 0f;

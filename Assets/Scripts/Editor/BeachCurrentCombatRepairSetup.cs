@@ -45,7 +45,13 @@ public static class BeachCurrentCombatRepairSetup
         }
         var fall=machine.states.FirstOrDefault(s=>s.state.name=="Fall").state;
         if(fall==null)fall=machine.AddState("Fall");fall.motion=FallFallback();EditorUtility.SetDirty(fall);
-        // Layer 1 owns OnAnimatorIK; leaving Base IK off does not disable that callback.
+        var clip=AssetDatabase.LoadAllAssetsAtPath("Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_AutoShot_AR.fbx").OfType<AnimationClip>().Single(c=>c.name=="Shoot_Autoshot_AR");
+        foreach(var layer in c.layers)
+        {
+            var shot=layer.stateMachine.states.FirstOrDefault(s=>s.state.name==PlayerAnimation.StandingFireState).state;
+            if(shot==null)shot=layer.stateMachine.AddState(PlayerAnimation.StandingFireState);
+            shot.motion=clip;EditorUtility.SetDirty(shot);
+        }
         var layers=c.layers;layers[0].iKPass=false;layers[1].iKPass=true;
         layers[1].avatarMask=AssetDatabase.LoadAssetAtPath<AvatarMask>("Assets/Animations/UpperBodyWeaponNoHead.mask") ?? AssetDatabase.LoadAssetAtPath<AvatarMask>("Assets/UpperBodyMask.mask");c.layers=layers;EditorUtility.SetDirty(c);
     }

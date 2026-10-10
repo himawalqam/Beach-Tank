@@ -62,6 +62,7 @@ public sealed class PlayerWeaponPose : MonoBehaviour
     public void ReleaseShotPose()
     {
         Initialize();
+        if (playerAnimation != null && playerAnimation.IsStandingFire && HasGrip && combat.HasEquippedWeapon) gripWeight = 1f;
         // Release before this frame's IK pass so the firing pose is not blended back to idle.
         rightHandWeight = Mathf.Min(shootingRightHandWeight,
             controller != null && controller.IsAirborne ? airborneRightHandWeight : 1f);

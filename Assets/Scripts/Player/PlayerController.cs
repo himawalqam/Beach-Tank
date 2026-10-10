@@ -59,6 +59,7 @@ public class PlayerController : MonoBehaviour
     public bool IsAiming => isAiming;
     public float PlanarSpeed => planarVelocity.magnitude;
     public bool IsAirborne => movementState != MovementState.Grounded;
+    public bool IsStandingIdle => !IsAirborne && !isDucking && planarVelocity.sqrMagnitude <= 0.01f;
     public void BindInput(PlayerInputRouter source) => inputSource = source;
     private BeachAudio soundscape;
     private float nextStep;

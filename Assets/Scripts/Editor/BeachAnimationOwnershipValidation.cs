@@ -89,6 +89,7 @@ public static class BeachAnimationOwnershipValidation
                     Action<PlayerMovementAnimation> enter = state =>
                     {
                         SetMovement(movement, state);
+                        animation.PlayMovement(state, true);
                         animator.Play(animation.MovementStateName(state), 0, .25f);
                         animation.PlayForce("Idle_Shoot_Ar", 1, 0f);
                         step(25);
@@ -149,8 +150,9 @@ public static class BeachAnimationOwnershipValidation
                         animation.StopLayer(1); step(5);
                         check(rig.RightHandIKWeight < (movement.IsAirborne ? .5f : 1f), source.slug + "/" + shot + " Exit crossfade retains release");
                         step(30);
-                        check(!animation.IsWeaponFiring && Mathf.Abs(rig.RightHandIKWeight - (movement.IsAirborne ? .5f : 1f)) < .001f,
-                            source.slug + "/" + shot + " Hold recovers");
+                        float idleWeight = movement.IsAirborne ? .5f : 1f;
+                        check(!animation.IsWeaponFiring && Mathf.Abs(rig.RightHandIKWeight - idleWeight) < .001f,
+                            source.slug + "/" + shot + " Idle/moving pose recovers");
                     }
                     check(actor.transform.position == rootPosition && Quaternion.Angle(actor.transform.rotation, rootRotation) < .001f,
                         source.slug + " Animation does not move root");
@@ -210,13 +212,11 @@ public static class BeachAnimationOwnershipValidation
                         var basis = new HumanPose(); handler.GetHumanPose(ref basis);
                         rig.StepPose(1f);
                         animation.PlayShot(mode); rig.ReleaseShotPose();
-                        check(Mathf.Abs(animator.GetLayerWeight(1) - 1f) < .001f, source.slug + "/" + mode + " Full upper body on press");
+                        check(animation.IsStandingFire && Mathf.Abs(animator.GetLayerWeight(1) - 1f) < .001f, source.slug + "/" + mode + " Full body on press");
                         check(Mathf.Abs(rig.RightHandIKWeight - .1f) < .001f, source.slug + "/" + mode + " Recoil released on press");
                         animator.Update(0f);
-                        string state = mode == FireMode.Single ? "Shoot_SingleShot_AR" : mode == FireMode.Burst ? "Shoot_BurstShot_AR" : "Shoot_Autoshot_AR";
-                        float time = mode == FireMode.Single ? .5f : mode == FireMode.Burst ? .4f : .1f;
-                        var info = animator.GetCurrentAnimatorStateInfo(1);
-                        check(info.IsName(state) && !animator.IsInTransition(1) && Mathf.Abs(info.normalizedTime - time) < .001f,
+                        var info = animator.GetCurrentAnimatorStateInfo(0);
+                        check(info.IsName(PlayerAnimation.StandingFireState) && !animator.IsInTransition(0) && Mathf.Abs(info.normalizedTime - .1f) < .001f,
                             source.slug + "/" + mode + " Already at firing frame without advancing time");
                         var firing = new HumanPose(); handler.GetHumanPose(ref firing);
                         float torsoMotion = 0f;
@@ -225,8 +225,6 @@ public static class BeachAnimationOwnershipValidation
                             string name = HumanTrait.MuscleName[muscle];
                             float change = Mathf.Abs(firing.muscles[muscle] - basis.muscles[muscle]);
                             if (name.StartsWith("Spine") || name.StartsWith("Chest")) torsoMotion = Mathf.Max(torsoMotion, change);
-                            if (name.Contains("Leg") || name.Contains("Foot") || name.Contains("Toes") || name.StartsWith("Head") || name.StartsWith("Neck"))
-                                check(change < .002f, source.slug + "/" + mode + " Base retains " + name);
                         }
                         check(torsoMotion > .015f, source.slug + "/" + mode + " Torso is already in shooting pose: " + torsoMotion);
                         var rootPosition = actor.transform.position; var rootRotation = actor.transform.rotation;
@@ -281,58 +279,133 @@ public static class BeachAnimationOwnershipValidation
         var scene = EditorSceneManager.NewPreviewScene();
         var report = new StringBuilder();
         int checks = 0;
+        Action<bool, string> check = (valid, message) =>
+        {
+            if (!valid) throw new InvalidOperationException("Standing fire: " + message);
+            checks++;
+        };
         try
         {
             var cameraObject = new GameObject("Standing fire probe camera", typeof(Camera));
             SceneManager.MoveGameObjectToScene(cameraObject, scene);
             var camera = cameraObject.GetComponent<Camera>(); camera.transform.position = new Vector3(0, 1.4f, -3);
-            foreach (var source in BeachUserCharactersSetup.Sources)
+            var shared = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Animations/PlayerGameplay.controller");
+            AnimatorState shotState = null;
+            foreach (var child in shared.layers[0].stateMachine.states)
+                if (child.state.name == PlayerAnimation.StandingFireState) shotState = child.state;
+            check(shotState != null && AssetDatabase.GetAssetPath(shotState.motion) == "Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_AutoShot_AR.fbx",
+                "Base uses the original read-only FBX clip");
+            check(shared.layers[0].avatarMask == null && !shared.layers[0].iKPass && shared.layers[1].iKPass, "Full body with original upper-layer IK routing");
+            var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(AssetDatabase.GUIDToAssetPath(AssetDatabase.FindAssets("t:BeachCharacterCatalog")[0]));
+            foreach (var entry in catalog.characters)
             {
-                var actor = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(BeachUserCharactersSetup.Output + "User_" + source.slug + "_Player.prefab"), scene);
+                if (!entry.Available) continue;
+                var actor = (GameObject)PrefabUtility.InstantiatePrefab(entry.playerPrefab, scene);
                 try
                 {
                     var animator = actor.GetComponent<Animator>(); var animation = actor.GetComponent<PlayerAnimation>();
                     var combat = actor.GetComponent<PlayerCombat>(); var rig = actor.GetComponent<PlayerWeaponPose>();
-                    var movement = actor.GetComponent<PlayerController>(); actor.GetComponent<Health>().ResetHealth();
+                    var movement = actor.GetComponent<PlayerController>(); var health = actor.GetComponent<Health>(); health.ResetHealth();
                     Call(combat, "Awake"); Call(movement, "Awake"); Call(animation, "Awake");
                     Set(combat, "aimCamera", camera); Set(combat, "hitMask", (LayerMask)0);
                     SetMovement(movement, PlayerMovementAnimation.Idle);
+                    Action<int> step = frames =>
+                    {
+                        for (int frame = 0; frame < frames; frame++)
+                        {
+                            animation.StepLayerWeights(.02f); rig?.StepPose(.02f); animator.Update(.02f);
+                        }
+                    };
+                    Vector3 position = actor.transform.position; Quaternion rotation = actor.transform.rotation;
+                    using (var handler = new HumanPoseHandler(animator.avatar, actor.transform))
                     foreach (var mode in new[] { FireMode.Single, FireMode.Burst, FireMode.Auto })
                     {
-                        animator.Rebind(); animator.Update(0f);
-                        animator.Play(animation.MovementStateName(PlayerMovementAnimation.Idle), 0, .25f);
-                        rig.StepPose(1f); animation.PlayShot(mode); rig.ReleaseShotPose();
-                        Vector3 position = actor.transform.position; Quaternion rotation = actor.transform.rotation;
-                        var poses = new Quaternion[41, 3]; float gripError = 0f, torsoMotion = 0f;
-                        for (int frame = 0; frame < 41; frame++)
+                        string label = entry.id + "/" + mode;
+                        animation.ResetForRun(); animation.PlayMovement(PlayerMovementAnimation.Idle); step(30);
+                        string idle = animation.MovementStateName(PlayerMovementAnimation.Idle);
+                        check(animator.GetLayerWeight(1) == 1f && animator.GetCurrentAnimatorStateInfo(1).IsName("Idle_Shoot_Ar")
+                            && (rig == null || rig.RightHandIKWeight == 1f && rig.LeftHandIKWeight == 1f), label + " Original idle holding restored");
+                        if (rig != null)
+                            check(Vector3.Distance(animator.GetBoneTransform(HumanBodyBones.LeftHand).position, rig.LeftHandGrip.position) < .03f
+                                && Vector3.Dot(rig.LeftHandGrip.parent.forward, actor.transform.forward) > .7f, label + " Idle gun stays in hands and faces forward");
+                        if (animation.Profile != null)
+                            check(animator.GetCurrentAnimatorClipInfo(0)[0].clip == animation.Profile.idle, label + " Configured character idle");
+                        animation.PlayShot(mode); rig?.ReleaseShotPose(); animator.Update(0f);
+                        check(animation.IsStandingFire && animation.IsWeaponFiring && animator.GetLayerWeight(1) == 1f
+                            && animator.GetCurrentAnimatorStateInfo(0).IsName(PlayerAnimation.StandingFireState), label + " Full body on first firing frame");
+                        check(animator.GetCurrentAnimatorClipInfo(0)[0].clip == shotState.motion, label + " Original clip, no per-character override");
+                        float gripError = 0f;
+                        for (int frame = 0; frame < 16; frame++)
                         {
-                            animation.StepLayerWeights(.02f); rig.StepPose(.02f); animator.Update(.02f);
-                            int boneIndex = 0;
-                            foreach (var bone in new[] { HumanBodyBones.Spine, HumanBodyBones.Chest, HumanBodyBones.UpperChest })
+                            float time = .1f + frame / 16f;
+                            if (rig != null) rig.enabled = false;
+                            animator.Play(PlayerAnimation.StandingFireState, 0, time); animator.Play(PlayerAnimation.StandingFireState, 1, time); animator.Update(0f);
+                            var raw = new HumanPose(); handler.GetHumanPose(ref raw);
+                            if (rig != null) { rig.enabled = true; rig.StepPose(1f); }
+                            animator.Play(PlayerAnimation.StandingFireState, 0, time); animator.Play(PlayerAnimation.StandingFireState, 1, time); animator.Update(0f);
+                            var actual = new HumanPose(); handler.GetHumanPose(ref actual);
+                            for (int muscle = 0; muscle < HumanTrait.MuscleCount; muscle++)
                             {
-                                var transform = animator.GetBoneTransform(bone);
-                                poses[frame, boneIndex++] = transform != null ? transform.localRotation : Quaternion.identity;
+                                string name = HumanTrait.MuscleName[muscle];
+                                if (name.StartsWith("Spine") || name.StartsWith("Chest") || name.StartsWith("Head") || name.StartsWith("Neck")
+                                    || name.Contains("Leg") || name.Contains("Foot") || name.Contains("Toes"))
+                                    check(Mathf.Abs(raw.muscles[muscle] - actual.muscles[muscle]) < .003f, label + " Full clip owns " + name);
                             }
-                            gripError = Mathf.Max(gripError, Vector3.Distance(animator.GetBoneTransform(HumanBodyBones.LeftHand).position, rig.LeftHandGrip.position));
+                            if (rig != null) gripError = Mathf.Max(gripError, Vector3.Distance(animator.GetBoneTransform(HumanBodyBones.LeftHand).position, rig.LeftHandGrip.position));
                         }
-                        for (int i = 0; i < 41; i++) for (int j = i + 1; j < 41; j++) for (int bone = 0; bone < 3; bone++)
-                            torsoMotion = Mathf.Max(torsoMotion, Quaternion.Angle(poses[i, bone], poses[j, bone]));
-                        string label = source.slug + "/" + mode;
-                        if (torsoMotion < 4.5f || torsoMotion > 10f) throw new InvalidOperationException(label + " standing firing torso outside visible, bounded range: " + torsoMotion + " degrees");
-                        if (gripError > .03f) throw new InvalidOperationException(label + " left hand leaves grip: " + gripError);
-                        if (actor.transform.position != position || Quaternion.Angle(actor.transform.rotation, rotation) > .001f)
-                            throw new InvalidOperationException(label + " firing moves player root");
-                        animation.StopLayer(1);
-                        for (int frame = 0; frame < 40; frame++) { animation.StepLayerWeights(.02f); rig.StepPose(.02f); animator.Update(.02f); }
-                        if (animation.IsWeaponFiring || Mathf.Abs(rig.RightHandIKWeight - 1f) > .001f)
-                            throw new InvalidOperationException(label + " firing does not return to held Idle");
-                        checks += 4;
-                        report.AppendLine(label + ": torso=" + torsoMotion.ToString("F3") + " deg; grip=" + gripError.ToString("F5") + " m");
+                        check(gripError < .03f, label + " Left hand stays on grip " + gripError);
+                        float before = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+                        for (int frame = 0; frame < 20; frame++) { animation.PlayMovement(PlayerMovementAnimation.Idle); step(1); }
+                        check(animator.GetCurrentAnimatorStateInfo(0).normalizedTime > before + .5f, label + " Idle request does not restart firing each frame");
+                        foreach (var state in new[] { PlayerMovementAnimation.Walk, PlayerMovementAnimation.Run, PlayerMovementAnimation.Crouch, PlayerMovementAnimation.Jump, PlayerMovementAnimation.Fall })
+                        {
+                            SetMovement(movement, state); Set(movement, "isDucking", state == PlayerMovementAnimation.Crouch);
+                            Set(movement, "planarVelocity", state == PlayerMovementAnimation.Walk || state == PlayerMovementAnimation.Run ? Vector3.forward : Vector3.zero);
+                            animation.PlayMovement(state); step(30);
+                            check(!animation.IsStandingFire && animator.GetCurrentAnimatorStateInfo(0).IsName(animation.MovementStateName(state)), label + " Exit to " + state);
+                            check(Mathf.Abs(animator.GetLayerWeight(1) - (movement.IsAirborne ? .5f : 1f)) < .001f, label + "/" + state + " Moving shooting layer");
+                            SetMovement(movement, PlayerMovementAnimation.Idle); Set(movement, "isDucking", false); Set(movement, "planarVelocity", Vector3.zero);
+                            animation.PlayMovement(PlayerMovementAnimation.Idle); step(1);
+                            check(animation.IsStandingFire && animator.GetLayerWeight(1) == 1f, label + " Return from " + state + " to full-body shooting");
+                        }
+                        animation.StopLayer(1); animation.PlayMovement(PlayerMovementAnimation.Idle); step(30);
+                        check(!animation.IsWeaponFiring && !animation.IsStandingFire && animator.GetLayerWeight(1) == 1f
+                            && (rig == null || rig.RightHandIKWeight == 1f) && animator.GetCurrentAnimatorStateInfo(0).IsName(idle)
+                            && animator.GetCurrentAnimatorStateInfo(1).IsName("Idle_Shoot_Ar"), label + " Release restores original idle holding");
+                        animation.PlayShot(mode); Set(combat, "<IsReloading>k__BackingField", true); animation.PlayForce("Reload", 1);
+                        animation.PlayMovement(PlayerMovementAnimation.Idle); step(30);
+                        check(!animation.IsStandingFire && !animation.IsWeaponFiring && animator.GetCurrentAnimatorStateInfo(1).IsName("Reload")
+                            && animator.GetLayerWeight(1) == 1f && animator.GetCurrentAnimatorStateInfo(0).IsName(idle), label + " Reload interrupts full body");
+                        Set(combat, "<IsReloading>k__BackingField", false); animation.StopLayer(1); step(30);
+                        check(animator.GetLayerWeight(1) == 1f && animator.GetCurrentAnimatorStateInfo(1).IsName("Idle_Shoot_Ar"), label + " Reload finish restores original holding");
+                        animation.PlayShot(mode); health.TakeDamage(health.MaxHealth); animation.PlayForce("Die", 0); step(30);
+                        check(!animation.IsStandingFire && !animation.IsWeaponFiring && animator.GetCurrentAnimatorStateInfo(0).IsName("Die"), label + " Death interrupts shooting");
+                        health.ResetHealth(); animation.ResetForRun(); step(30);
+                        check(!animation.IsStandingFire && animator.GetLayerWeight(1) == 1f && animator.GetCurrentAnimatorStateInfo(1).IsName("Idle_Shoot_Ar"), label + " Reset clears shooting and restores holding");
+                        foreach (float side in new[] { -1f, 1f })
+                        foreach (bool firing in new[] { false, true })
+                        foreach (bool running in new[] { false, true })
+                        {
+                            Set(movement, "planarVelocity", actor.transform.right * side * (running ? 5f : 2f));
+                            if (firing) { animation.PlayShot(mode); rig?.ReleaseShotPose(); }
+                            else animation.StopLayer(1);
+                            if (running) animation.PlayMovement(PlayerMovementAnimation.Run);
+                            else animation.PlayLocomotion(new Vector2(side, 0f));
+                            step(30);
+                            check(!animation.IsStandingFire && animator.GetLayerWeight(1) == 1f, label + " Side movement uses original weapon layer");
+                            if (rig != null)
+                                check(Vector3.Distance(animator.GetBoneTransform(HumanBodyBones.LeftHand).position, rig.LeftHandGrip.position) < .03f
+                                    && Vector3.Dot(rig.LeftHandGrip.parent.forward, actor.transform.forward) > .7f,
+                                    label + " Side=" + side + ", run=" + running + ", fire=" + firing + " gun stays in hands and in front");
+                        }
+                        animation.StopLayer(1); Set(movement, "planarVelocity", Vector3.zero); animation.PlayMovement(PlayerMovementAnimation.Idle); step(30);
+                        check(actor.transform.position == position && Quaternion.Angle(actor.transform.rotation, rotation) < .001f, label + " Animation does not move physics root");
+                        report.AppendLine(label + ": original full-body clip; idle=" + (animation.Profile != null ? animation.Profile.idle.name : "Idle_Guard_AR") + "; grip=" + gripError.ToString("F5") + " m");
                     }
                 }
                 finally { UnityEngine.Object.DestroyImmediate(actor); }
             }
-            return checks + " standing firing motion/grip/root/release checks passed; real Animator in Edit Mode.\n" + report;
+            return checks + " standing full-body/original idle holding/side running/IK/state transition checks passed; nine playable characters, three modes; real Animator in Edit Mode.\n" + report;
         }
         finally { EditorSceneManager.ClosePreviewScene(scene); }
     }
