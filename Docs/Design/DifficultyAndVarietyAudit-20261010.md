@@ -31,7 +31,7 @@
 | `Assets/Scripts/Enemy/BeachEnemyArchetype.cs` | 6 个原型的具体行为与固定伤害 |
 | `Assets/Gameplay/TacticalEnemies/*.prefab` | 6 个原型血量、`fullPressureChapter`、`populationLimit`、`unlockChapter` |
 | `Assets/Scripts/Gameplay/BeachStageCatalog.cs` | 25×3 阶段的mission/规则/时长/补员间隔/区域 |
-| `Assets/Scripts/Gameplay/BeachChapterCatalog.cs` | 章节增删 Disabled mods（ water 压力、 Boss 阶、hazard 间隔） |
+| `Assets/Scripts/Gameplay/BeachChapterCatalog.cs` | 章节级参数（水路压力 `WaterPressure`、Boss 阶、轰击间隔 `HazardInterval`） |
 | `Assets/Scripts/Gameplay/BeachMissionPacing.cs` | 压力分档、hazard 间隔/预警/伤害 |
 | `Assets/Scripts/Gameplay/BeachOperationPlan.cs` | 特殊关卡的编排小队 |
 | `Assets/Scripts/Environment/BeachTownLayout.cs` + `Assets/Scenes/SampleScene.unity` | 3 个区域：樱港街埠 / 樱庭神社 / 海望 Boss 广场，每区 8 个目标点 + 3 个增援门 |
@@ -62,7 +62,7 @@
 | 威胁上限 `ThreatLimit` | `c1:6 / c≤5:9 / 其他:12` | 1 → 6 | **第 6 章起恒为 12** |
 | 玩家强度 | 每章最多 7 张 build 卡（`BeachBuildState.MaxPicks=7`，每次 3 选 1）+ 章节等级经验 | 1 → 25 | **持续增长** |
 
-**判读：** 玩家的输出与生存能力从第 1 章一路涨到第 25 章；敌人的血量、伤害、执行 forbid 从不动，射速在第 10 章冻住，问世的编制在第 16 章冻住。**从第 16 章开始，唯一还在上升的量是"按时长"（Survive/Defend 从 60 秒拉到 200 秒）和环境规则叠加。** 这不是"难度上升"，这是"同一场战斗放更久"。
+**判读：** 玩家的输出与生存能力从第 1 章一路涨到第 25 章；敌人的血量、伤害、技能数值从不动，射速在第 10 章冻住，敌人编制在第 16 章冻住。**从第 16 章开始，唯一还在上升的量是"按时长"（Survive/Defend 从 60 秒拉到 200 秒）和环境规则叠加。** 这不是"难度上升"，这是"同一场战斗放更久"。
 
 更具体的是：**多出来的威胁预算被静默丢弃了。** 因为 `Create()` 有 8 个元素上限，而 `Budget` 还在按公式涨，两者的差额永远不会被兑现：
 
@@ -95,11 +95,11 @@
 - 第 21 章到第 25 章的 **全部 15 个小关**，敌人序列一字不差：`火药蝠, 鱼人射手, 冲锋蟹, 治疗幽灵, 装甲守卫, 炮兵蜂, 火药蝠, 鱼人射手`
 - 第 16–20 章的第二、三波（10 个小关）也是这同一条
 - 第 6–10 章内部：三个波次各自 100% 相同（`装甲守卫,射手,冲锋蟹,治疗幽灵,装甲守卫` / ＋`射手,射手` / ＋`冲锋蟹,射手`）
-- 第 3、4、5 章的三波也彼此完全相同——**也就是说第 4 章（爆破教学）和第 5 章（黑雨光束）这两个机制章，普通波次的敌人组合与第 3 章毫无区别**，新机制完全靠 Exclusive 目标撑着
+- 第 3、4、5 章的三波也彼此完全相同——**也就是说第 4 章（爆破教学）和第 5 章（黑雨光束）这两个机制章，普通波次的敌人组合与第 3 章毫无区别**，新机制完全靠专属目标撑着
 
 而这 8 个槽位的列表是**无限循环播的**：`EnemyDirector.QueueObjectiveReinforcements` 每次都用 `composition[(batchIndex + i) % composition.Length]` 从同一条列表取，叠加 `PressureInterval`（8/11/12/13/15 秒）。按 c24/2「守护登船点」200 秒、`Guard` 的补员间隔 8 秒估算，一个 200 秒的小关大约要过 **6–7 遍完全相同的 8 只循环**。玩家感受到的"重复感"就是这么来的——不是敌人变多了，是同一段旋律放了七遍。
 
-### 1.3 结论三：环境规则 moyen hver同样在第 3 章后冻结，且第二章 18 之后开始单调使用
+### 1.3 结论三：环境规则数值同样在第 3 章后冻结，且第 18 章之后开始单调使用
 
 `BeachMissionPacing.HeatInterval/Warning/HeatDamage` 只有两条分支：
 
@@ -112,7 +112,7 @@ return chapter <= 3 ? band==0?14f : band==1?10f : 7f   // 前三章：14/10/7 �
 
 规则组合层面也有两处空档：
 
-- **第 19 章「失散船团」全章三条规则都是 `None`**——没有任何 `Contested / Barrage / HotGround / ChainReaction`，且 Pd Fair mounts with no Boss（它是后期唯一一个"无环境规则 + 无 Boss + Tier=0"的章节）。而它的敌人序列又和邻章完全一样。**这是目前全战役最"空"的一章，可以当作后期问题的最小样本。**
+- **第 19 章「失散船团」全章三条规则都是 `None`**——没有任何 `Contested / Barrage / HotGround / ChainReaction`，而且它没有 Boss（`BossTier = 0`，是后期唯一一个"无环境规则 + 无 Boss"的章节）。而它的敌人序列又和邻章完全一样。**这是目前全战役最"空"的一章，可以当作后期问题的最小样本。**
 - 第 21 章三波全是 `Barrage`（`Rain|Contested` / `Rain|Chain` / `Rain`），一道菜吃三口。
 
 ### 1.4 结论四：前期偏易，但根因不是"敌人少"，而是"失败条件太软"
@@ -137,14 +137,14 @@ return chapter <= 3 ? band==0?14f : band==1?10f : 7f   // 前三章：14/10/7 �
 | 2 | 樱庭神社 | (29, 23) | 目标点 8 个、增援门 3 个 |
 | 3 | 海望 Boss 广场 | (56, 62) | 目标点 8 个、增援门 3 个 |
 
-但**目前除第 5/6/8/25 章的操作型关卡外，所有阶段都走 `region = wave` 的默认值**：第一波永远在街埠、第二波永远在神社、第三波永远在广场。**25 章走的是同一条路线。** 这是一条现成的、零成本的差异化败笔（fn hyphen) 通道，完全没被启用。
+但**目前除第 5/6/8/25 章的操作型关卡外，所有阶段都走 `region = wave` 的默认值**：第一波永远在街埠、第二波永远在神社、第三波永远在广场。**25 章走的是同一条路线。** 这是一条现成、零成本的差异化通道，完全没被启用。
 
 ### 1.6 小结：问题优先级
 
 | 序 | 问题 | 严重度 | 判断依据 |
 | --- | --- | --- | --- |
 | A | 敌人组合生成器只有 1 个自由度，21–25 章 15 关共用一个序列 | **最高** | 75 关仅 16 种序列；21–25 章仅 1 种 |
-| B | 强度 studios 第 10/16 章双冻结，预算溢出被丢弃，难度只剩"拉长时间" | **最高** | 表格 §1.1；13 个阶段浪费 2–4 点预算 |
+| B | 强度在第 10/16 章双冻结，预算溢出被丢弃，难度只剩"拉长时间" | **最高** | 表格 §1.1；13 个阶段浪费 2–4 点预算 |
 | C | 环境规则数值第 4 章后恒定；c19 全空、c21 全 Rain | 高 | `BeachMissionPacing` 两分支；规则表 |
 | D | 前期没有独立失败条件，目标压力形同虚设 | 中高 | c1/2 的 120 秒限时；前 5 章仅 1 个 Defend |
 | E | Region 路由未被使用，25 章同一条空间路线 | 中 | `region` 默认等于 wave |
@@ -175,7 +175,7 @@ private static BeachEnemyKind[] Order(int chapter) => chapter switch
 
 **涉及关卡**：先只覆盖 **第 21–25 章**（问题最集中的 15 关），验证有效后再下沉到 11–20 章。第 1–10 章不动（保留"新机制逐章引入"的教学节奏）。
 
-**预期体验**：第 21 章一进场面对的是"炮兵蜂压后排 + 治疗幽灵吊血"，玩家的最优解变成"先绕后切后排"；第 22 章反过来是"冲锋蟹贴脸"，最优解变成"拉开距离、利用untary 水面退路"。**同样的 6 个敌人、同样的数量上限，但"这一章先打谁"换了答案。**
+**预期体验**：第 21 章一进场面对的是"炮兵蜂压后排 + 治疗幽灵吊血"，玩家的最优解变成"先绕后切后排"；第 22 章反过来是"冲锋蟹贴脸"，最优解变成"拉开距离、利用水面退路"。**同样的 6 个敌人、同样的数量上限，但"这一章先打谁"换了答案。**
 
 **改动成本**：低。1 个文件、约 20–30 行纯数据 + switch 分支。不涉及预制体、不涉及场景、不涉及 UI、不涉及 Director / AI。预计 1 小时内可完成并跑完校验。
 
@@ -246,7 +246,7 @@ private static BeachEnemyKind[] Order(int chapter) => chapter switch
 
 **改动成本**：低。改几个 float 参数。
 
-**改动风险**：`MissionPressureInterval` 有 `Mathf.Max(4f, ...)` 下限保护，但**不建议低于 7 秒**——低于某个阈值会出现"持续贴脸、永远清不完"的负面体感，且:` spaced spawn 有 `nextEncounterSpawn = now + max(4.5f, spawnInterval)` 的第二层节流，改太快不会产生效果只会堆积 `pendingLand`。
+**改动风险**：`MissionPressureInterval` 有 `Mathf.Max(4f, ...)` 下限保护，但**不建议低于 7 秒**——低于某个阈值会出现"持续贴脸、永远清不完"的负面体感，且 `Director` 还有第二层节流：`nextEncounterSpawn = now + max(4.5f, spawnInterval)`。间隔改得太快不会产生效果，只会堆积 `pendingLand` |
 
 ---
 
@@ -256,7 +256,7 @@ private static BeachEnemyKind[] Order(int chapter) => chapter switch
 
 **① 第 5 章第一阶段「光束课」现在没有编排敌人。**
 `BeachOperationPlan.Encounter(BeamLesson)` 返回 `Array.Empty<BeachEncounterEntry>()`，整关完全依赖后期 `QueueObjectiveReinforcements` 从 ThreatPlan 补。结果是"第一堂光束课"没有确定的敌人节奏。
-→ 建议给一个明确的 3 槽小队，例如 `{ Shooter, Charge, Shooter }`（与 `Capacitor` 同级，符合第一章引入 Saf 的节奏；注意 c5 的 ThreatPlan 里有 Shield，第 5 章是否真出盾兵取决于 §5 待确认第 1 条，所以此处建议**不用 Shield**）。
+→ 建议给一个明确的 3 槽小队，例如 `{ Shooter, Charge, Shooter }`（与 `Capacitor` 同级，符合该阶段"刚学会躲光束"的难度节奏；注意 c5 的 ThreatPlan 里有 Shield，第 5 章是否真出盾兵取决于 §5 待确认第 1 条，所以此处建议**不用 Shield**）。
 
 **② 最终 Boss 的随从只有 2 只。**
 `DragonAnchors` 与 `DragonEscape` 都返回 `{ shooter, shield }`，总成本 3。而普通章节同期的小队是 8 槽 16 点。**最后一战的随从压力比第 21 章的普通小关还小。**
@@ -313,9 +313,9 @@ private static BeachEnemyKind[] Order(int chapter) => chapter switch
 | 章节 | 规则组合 | 建议赋予的 identity |
 | --- | --- | --- |
 | **c11 涨潮时钟** | `Rain|Contested` / `Rain` / `Rain` | "潮水会扫过岸线"——定义为**轰炸主导章**。保持密集，但要让三段有递进：抢占 → 穿越 → 生存 |
-| **c13 幽灵船队** | `None` / `Heat|Contested` / `Heat` + Escort | **水面压制章**。当务之急是——「敌人火烧购买「」？/|| 这是唯一让 `WaterPressure` 成为主角的章节（护送船 + 泊位争夺）。应该把 µP rigs 它的 wc14 拉高，让"水上 단위成为敌人"而不仅是"背景" |
+| **c13 幽灵船队** | `None` / `Heat|Contested` / `Heat` + Escort | **水面压制章**。这是全战役唯一让 `WaterPressure`（=2）成为主角的章节：护送船要走水道、泊位还会被抢。建议把它明确定义为"敌人主要从水里来"，与 c9/c24 这两章同样有 Escort 的章节拉开区别 |
 | **c15 风墙前线** | `Rain|Heat`（Survive 155 秒）/ `Rain`（Demolish）/ `Rain`（Boss） | **Barrage + HotGround 双规则轰炸章**，也是第一个 Tier-2 Boss。定位为"中期的爆发点"，不需要再加东西 |
-| **c16 黑沙撤离** | `None` / `Heat` / `Heat` + Escort | 船体 360 血、只有 2 包维修、船速 2.9（比 c24 的 2.1 快）——已经是塬上有 speed/巧克力 差异。**与 c13 区分的关键：c13 是"等潮汐窗口"，c16 是"维修包不够用"** |
+| **c16 黑沙撤离** | `None` / `Heat` / `Heat` + Escort | 船体 360 血、只有 2 包维修、船速 2.9（比 c24 的 2.1 快）——已经在船体数值和船速上做出了差异化。**与 c13 区分的关键：c13 是"等潮汐窗口"，c16 是"维修包不够用"** |
 | **c18 深压闸门** | `Rain|Chain` / `Rain` / `Rain|Contested` | 爆破目标数 5（全战役第二高）+ Rain 压制。定义为**"拆得快、还是活得久"的两难章** |
 | **c19 失散船团** | 全 `None`、无 Boss、Tier 0 | ★ 全战役最空的一章。建议赋予 identity：**"纯 Navigation 章"**——前三段全在 Water=2 的水面争夺中回收 5 箱漂流补给。若实跑后压力仍不足，退一步给 c19/2 的 `Sprint` 挂 `Contested`（让回收点可被争抢），这是最省力的补强 |
 
@@ -331,9 +331,9 @@ private static BeachEnemyKind[] Order(int chapter) => chapter switch
 
 | 章节 | 建议主威胁排序 | 玩家的最优解变成 |
 | --- | --- | --- |
-| **c21 漩涡锚链** | `炮兵蜂 → 火药蝠 → 治疗幽灵 → 装甲守卫 → 冲锋蟹 → 射手` | 开场必须绕到掩体后掐掉后排远程；被冰 turbo 治疗的 target 必须第一时间断掉 |
+| **c21 漩涡锚链** | `炮兵蜂 → 火药蝠 → 治疗幽灵 → 装甲守卫 → 冲锋蟹 → 射手` | 开场必须绕到掩体后掐掉后排远程；被治疗幽灵续命的目标必须第一时间断掉 |
 | **c22 逆流伏击** | `冲锋蟹 → 装甲守卫 → 火药蝠 → 治疗幽灵 → 炮兵蜂 → 射手` | 贴脸压迫：必须保持移动、利用 Dash 与水面退路；站桩输出会死 |
-| **c23 舰队拆解** | `火药蝠 → 炮兵蜂 → 装甲守卫 → 治疗幽灵 → 冲锋蟹 → 射手` | Stanley Standoff：优先清理自爆单位再拆炮台，"拆"的动作被反复打断 |
+| **c23 舰队拆解** | `火药蝠 → 炮兵蜂 → 装甲守卫 → 治疗幽灵 → 冲锋蟹 → 射手` | 清场优先章：所有清除顺序都必须让位于自爆单位的接近，"拆炮台"的动作会被反复打断 |
 | **c24 风暴救援** | `治疗幽灵 → 装甲守卫 → 炮兵蜂 → 火药蝠 → 冲锋蟹 → 射手` | 治疗最大化：如果不先切治疗，船体修不过来。与船体破损减速机制强烈耦合 |
 | **c25 岛屿之心** | `火药蝠 → 治疗幽灵 → 冲锋蟹 → 炮兵蜂 → 装甲守卫 → 射手` | 终章应有最低的容错度；注意仍需满足 ≥5 种不同敌人 |
 
@@ -376,20 +376,20 @@ c21 走 `神社 → 广场 → 街埠`，c22 走 `广场 → 街埠 → 神社`�
 | S5 预算不超支 | 对全部 75 个阶段，`Sum(Cost) ≤ Budget(c,w)` 且 `Length ≤ 8`——这一条如果被打脚本自动覆盖最好（可在 `BeachThreatValidation` 里把抽查章节扩到全 25 章，但**这属于新增断言，列为可选**） |
 | S6 operation 小队不撑爆威胁池 | c25/2、c5/1 的新小队总 cost：Boss 计 5 之后 c25 的随从 cost ≤ 7，使 `LivingThreat ≤ 12` 仍成立 |
 
-**实跑验收（约 20–30 分钟，产量也是存在 criticized 的短板）**
+**实跑验收（约 20–30 分钟）**
 
 > 建议**用已有的日志通道**，不写新代码：`EnemyDirector.MissionSpawnDecision` 在 `UNITY_EDITOR || DEVELOPMENT_BUILD` 下会 `[Operation arrival] Arrived via <门> ... role <角色>` 打一条。开着 Development Build 打两关，把日志抽出来就能还原真实的出场序列。
 
 | 标准 | 通过条件 |
 | --- | --- |
 | S7 上限不被触碰 | c21 与 c24 各打 90 秒：`LivingCount` 峰值 ≤ 6、`LivingThreat` 峰值 ≤ 12（可用 `EnemyDirector.LivingCount / LivingThreat` 实时读） |
-| S8 序列真的变了 | 从日志里还原 c21 与 c24 前 60 秒的敌人出场顺序，**两者不应是同一组短语的循环列表**；且各自内部不应在 60 秒内完整重复同一 8 槽序列超过一次以上严重先决条件 |
+| S8 序列真的变了 | 从日志里还原 c21 与 c24 前 60 秒的敌人出场顺序，**两者不应是同一组短语的循环列表**；且各自内部在 60 秒内不应把同一条 8 槽序列完整走过一遍以上（当前约 45–50 秒走完一轮，这正是"重复感"的来源） |
 | S9 c25 最终战手感 | c25/2 与 c25/3：随从补充后，Boss 与随从 **不会出现互相阻塞**（表现为场上长期 `PendingCount > 0` 但迟迟不出怪）。若出现，把随从降回 3 槽 |
 | S10 c19 可感知差异 | c19/2 打一遍：回收点在敌人进入争抢范围时**进度确实暂停**，且**仍能正常完成**（不能出现永远差最后一点的情况）。若不可完成，退回原样 |
 | S11 前期不动区 | 顺带跑一遍第 1–2 章，确认序列与手感**完全没变**（最小组不应影响前期） |
 
 **主观验收（你自己或试玩者，10 分钟）**
-盲测第 21 章和第 24 章，不看章节名。**通过条件：能说出"这两关最烦我的敌人不一样"。** 如果说不出来，说明 P1 的排序表力度不够，需要把差异从"排列顺序"升级到"占比"（例如某章ban掉 `Healer` 、某章 `Artillery` 翻番）——仍在同一张表里调，不需要新系统。
+盲测第 21 章和第 24 章，不看章节名。**通过条件：能说出"这两关最烦我的敌人不一样"。** 如果说不出来，说明 P1 的排序表力度不够，需要把差异从"排列顺序"升级到"占比"（例如某一章去掉 `Healer`、某一章 `Artillery` 数量翻倍）——仍在同一张表里调，不需要新系统。
 
 **回滚方式**：M1/M2/M3 各自独立成文件改动，`git revert` 单个文件即可，互不牵连。建议在改之前先确认工作区干净。
 
@@ -406,7 +406,7 @@ c21 走 `神社 → 广场 → 街埠`，c22 走 `广场 → 街埠 → 神社`�
 | **3** | **玩家侧的成长幅度未量化** | 只确认了 `BeachBuildState.MaxPicks=7`、每次 3 选 1、 §1 的角色 `healthMultiplier` 等。但"常规节奏下每章实际到手几张卡、等级成长曲线如何"没有拿到 | 需要跑一轮完整章节或读 `BeachRunModel` 的等级曲线。§1.1 里"玩家持续变强"的判断方向可靠，但幅度是估的 |
 | **4** | 补给投放密度（`BeachSupplyDirector` / `BeachSupplyRules`）未纳入分析 | 本次没读。补给量直接决定"消耗型难度"，可能会削弱或放大本报告的全部数值建议 | 第二轮再补；**在没读之前，P4（补员间隔）的建议不要单独落到实装** |
 | **5** | 各波小关的**实际时长分布**未知 | 只有 `Survive/Defend` 有明确 Seconds。`Eliminate / Demolish / Recover` 的时长由玩家表现决定，无法静态推算 | 实跑计时。这会直接影响"200 秒到底重复了 7 遍"这个估算 |
-| **6** | §1.1 里"同屏 6 的场景值" | `EnemyDirector` 字段默认值是 `maxEnemiesAlive: 20`，场景里改成了 `10`，实际 `EncounterLimit = min(10, 6) = 6`。**但 SampleScene 之外可能还有别的 scene 覆写**，以及这个问题ً的 Values 可能被多个位置引用（0.5 | 需要核对 `BeachMainMenu.unity` 及 Pregab 变体。本报告只核了 `SampleScene.unity` |
+| **6** | §1.1 里"同屏 6 的场景值" | `EnemyDirector` 字段默认值是 `maxEnemiesAlive: 20`，场景里改成了 `10`，实际 `EncounterLimit = min(10, 6) = 6`。**但 SampleScene 之外可能还有别的场景或预制体变体覆写了这个值**，需要核对 `BeachMainMenu.unity`。本报告只核了 `SampleScene.unity` |
 | **7** | 所有触感/体感结论 | 没有实跑，没有真人试玩数据，也没有留存/通关率等 telemetry | 只能作为待验证假设 |
 | **8** | Boss 章节覆盖稀疏 | 确认只有 c4/c10/c15/c20/c24/c25 六章有 Boss（其它均为 Tier 0）。但**不清楚这是不是有意为之** | 需与制作意图对齐。若希望后期每 2–3 章一个 Boss，那是更大的改动，不在本次范围 |
 
