@@ -1,0 +1,7 @@
+System.InvalidOperationException: task heading and action fit narrow HUD 14/2 追击通信官 · 橙色菱形目标正在转移 narrow task action 14/2 GameplayHUD/Encounter rect=(642.00, 52.00) font=30 content=当前目标 · 追击通信官 · 橙色菱形目标正在转移 · 前方64m
+  at BeachReconstructionValidation.Check (System.Boolean value, System.String label, System.Collections.Generic.List`1[T] log) [0x0001b] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachReconstructionValidation.cs:19 
+  at BeachReconstructionValidation.CheckTaskHud (BeachChapterMission mission, BeachRunUI view, UnityEngine.GameObject avatar, System.Collections.Generic.List`1[T] log) [0x000f4] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachReconstructionValidation.cs:185 
+  at BeachReconstructionValidation.ValidateCampaign () [0x00577] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachReconstructionValidation.cs:135 
+  at BeachValidationStorageScope.Run (System.Func`1[TResult] validation) [0x00006] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachValidationStorageScope.cs:40 
+  at BeachReconstructionValidation.Campaign () [0x00000] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachReconstructionValidation.cs:93 
+  at MCPDynamicCode.Execute () [0x00000] in <e8db286da6a8446bb7d49cb20539f36e>:0 

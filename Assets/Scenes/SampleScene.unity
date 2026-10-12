@@ -31526,7 +31526,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3821874343746500646, guid: 03f3911c5c4974e4c92c4bd18d2abd2e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 811221801}
   m_SourcePrefab: {fileID: 100100000, guid: 03f3911c5c4974e4c92c4bd18d2abd2e, type: 3}
 --- !u!4 &811221799 stripped
 Transform:
@@ -31534,6 +31538,24 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 811221798}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &811221800 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3821874343746500646, guid: 03f3911c5c4974e4c92c4bd18d2abd2e,
+    type: 3}
+  m_PrefabInstance: {fileID: 811221798}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &811221801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811221800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a906ba7344f604da8e2f7cb0e84729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &813990711 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4658826950609538, guid: 3a50b5ba620f64243bff2afbcbf463d8,
@@ -32534,6 +32556,8 @@ MonoBehaviour:
   - {fileID: 7041622103866154973, guid: a6e94fdae051f714f9e5906432917acb, type: 3}
   - {fileID: 5581639216033782, guid: 9e472a0194e3172428096f7b6eeabb72, type: 3}
   - {fileID: 4269823506179224347, guid: f79bd3daad649ac4bbbb44df29b1a1b4, type: 3}
+  - {fileID: 6244322081823190356, guid: 18fcfd476db87b2498f4c4978cd70ba2, type: 3}
+  - {fileID: 9203743267641835953, guid: e36355cd7cb8b814788d285afeccdb50, type: 3}
   townLayout: {fileID: 853160615}
   minSpawnRadius: 15
   maxSpawnRadius: 25
@@ -50970,7 +50994,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3821874343746500646, guid: 03f3911c5c4974e4c92c4bd18d2abd2e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1247201547}
   m_SourcePrefab: {fileID: 100100000, guid: 03f3911c5c4974e4c92c4bd18d2abd2e, type: 3}
 --- !u!4 &1247201545 stripped
 Transform:
@@ -50978,6 +51006,24 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1247201544}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1247201546 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3821874343746500646, guid: 03f3911c5c4974e4c92c4bd18d2abd2e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1247201544}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1247201547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247201546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a906ba7344f604da8e2f7cb0e84729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1249512090
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -69079,6 +69125,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1727318644}
   - component: {fileID: 1727318645}
+  - component: {fileID: 1727318646}
   m_Layer: 0
   m_Name: Continuous stair ramp
   m_TagString: Untagged
@@ -69123,6 +69170,18 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 700f02383d96da243b7605a2ae066eca, type: 2}
+--- !u!114 &1727318646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727318643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a906ba7344f604da8e2f7cb0e84729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1728064991
 GameObject:
   m_ObjectHideFlags: 0
@@ -74526,7 +74585,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3302951439594414765, guid: d7557befcb289c747a3d7b6a57125d4e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1858908368}
   m_SourcePrefab: {fileID: 100100000, guid: d7557befcb289c747a3d7b6a57125d4e, type: 3}
 --- !u!4 &1858908366 stripped
 Transform:
@@ -74534,6 +74597,24 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1858908365}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1858908367 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3302951439594414765, guid: d7557befcb289c747a3d7b6a57125d4e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1858908365}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1858908368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858908367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a906ba7344f604da8e2f7cb0e84729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1860337880 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4225442491207092, guid: 2e409439414f6ec499fdcffa836ff00d,

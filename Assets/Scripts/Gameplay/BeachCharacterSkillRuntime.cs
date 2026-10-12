@@ -7,8 +7,11 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
     private PlayerCombat combat;
     private Health health;
     private readonly HitscanWeapon query = new HitscanWeapon();
+    private readonly BeachSkillGround ground = new BeachSkillGround();
+    public string FailureMessage { get; private set; }
     private GameObject decoy, turret, frost, grenade;
     private float decoyUntil, turretUntil, frostUntil, nextTurret, nextFrost;
+    private float nextDecoyScan;
     private Vector3 frostPoint;
     private Vector3 grenadeOrigin, grenadePoint;
     private float grenadeStarted;
@@ -17,30 +20,37 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
     public bool TryActivate(BeachCharacterSkill skill)
     {
         if (combat == null || health == null || health.IsDead) return false;
+        FailureMessage = "请瞄准可见敌人后释放技能";
+        Vector3 placement = default(Vector3);
+        if (skill == BeachCharacterSkill.Decoy || skill == BeachCharacterSkill.Frost || skill == BeachCharacterSkill.Turret)
+        {
+            if (!ground.TryPlace(transform, combat.WeaponAimTarget, skill == BeachCharacterSkill.Frost ? 10f : 3f, out placement))
+            { FailureMessage = "前方没有可达地面 · 调整位置后重试"; return false; }
+        }
         switch (skill)
         {
             case BeachCharacterSkill.Pulse:
-                AreaDamage(transform.position, 6f, 45f, false, true); health.Protect(.4f);
-                BeachAbilityRing.Create(transform.position, new Color(.1f,.8f,1f), 6f);
+                AreaDamage(transform.position, 4.5f, 35f, false, false); health.Protect(.4f);
+                BeachAbilityRing.Create(transform.position, new Color(.1f,.8f,1f), 4.5f);
                 var pulse = Effect("Skill_Pulse",null,transform.position,new Color(.1f,.8f,1f,.7f),.7f);
                 pulse.Expanding = true;
-                pulse.Ring("Wave front",6f,.12f,new Color(.1f,.8f,1f,.8f)); pulse.Ring("Inner wave",3.5f,.2f,new Color(.4f,.95f,1f,.6f)); pulse.Advance(Time.time); break;
+                pulse.Ring("Wave front",4.5f,.12f,new Color(.1f,.8f,1f,.8f)); pulse.Ring("Inner wave",2.5f,.2f,new Color(.4f,.95f,1f,.6f)); pulse.Advance(Time.time); break;
             case BeachCharacterSkill.Decoy:
                 ClearDecoy();
-                var projection = BeachSkillVisual.Create("海市诱饵",null,GroundPlacement(3f),new Color(.1f,.85f,1f,.4f),4f);
+                var projection = BeachSkillVisual.Create("海市诱饵",null,placement,new Color(.1f,.85f,1f,.4f),6f);
                 UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(projection.gameObject,gameObject.scene);
                 projection.Projection(transform); projection.Ring("Projection base",.8f,.08f,new Color(.1f,.9f,1f,.8f));
                 decoy = projection.gameObject;
                 var capsule = decoy.AddComponent<CapsuleCollider>(); capsule.height = 2f; capsule.radius = .4f; capsule.center = Vector3.up;
                 var decoyHealth = decoy.AddComponent<Health>(); decoyHealth.SetEncounterMaxHealth(10000f); decoyHealth.Protect(5f);
-                decoyUntil = Time.time + 4f;
+                decoyUntil = Time.time + 6f; nextDecoyScan = Time.time+.5f;
                 for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0; i--)
                 {
                     var enemy = EnemyAI.ActiveEnemies[i];
                     if (enemy != null && (enemy.transform.position - decoy.transform.position).sqrMagnitude <= 144f) enemy.TryDecoy(decoy.transform, decoyUntil);
                 }
                 break;
-            case BeachCharacterSkill.Overclock: combat.Overclock(6f); EnsureBuffVisuals(); break;
+            case BeachCharacterSkill.Overclock: combat.Overclock(8f); EnsureBuffVisuals(); break;
             case BeachCharacterSkill.Grenade:
                 ClearObject(ref grenade); grenadeOrigin = transform.position + Vector3.up; grenadePoint = GroundPoint(12f); grenadeStarted = Time.time;
                 var shell = BeachSkillVisual.Create("爆破榴弹",null,grenadeOrigin,new Color(1f,.45f,.08f,.9f),1f);
@@ -49,31 +59,27 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
                 trail.time = .3f; trail.startWidth = .18f; trail.endWidth = .02f; trail.startColor = new Color(1f,.6f,.1f); trail.endColor = new Color(1f,.15f,.05f,0);
                 grenade = shell.gameObject; break;
             case BeachCharacterSkill.Medic:
-                health.Heal(25f); health.ReduceDamage(.7f, 4f);
+                health.Heal(40f); health.ReduceDamage(.65f, 5f); BeachChapterMission.SupportNearby(transform.position,6f,45f,0f,0f);
                 BeachAbilityRing.Create(transform.position, new Color(.3f,1f,.5f), 2f); EnsureBuffVisuals(); break;
             case BeachCharacterSkill.Mark:
                 Health target = AimedEnemy(40f); if (target == null) return false;
                 combat.Mark(target, 8f); BeachAbilityRing.Create(target.transform.position, new Color(1f,.35f,.25f), 1.3f);
+                var markedAI = target.GetComponent<EnemyAI>(); if (markedAI != null) markedAI.InterruptAttack(1.25f);
+                var markedBoss = target.GetComponent<BeachBossController>(); if (markedBoss != null) { markedBoss.InterruptSkill(1.25f); BeachChapterMission.InterruptBossAttack(markedBoss); }
                 var mark = Effect("Skill_Mark",target.transform,target.transform.position,new Color(1f,.22f,.08f,.8f),8f); mark.Follow(target);
                 mark.Ring("Target bracket",.85f,1.2f,new Color(1f,.2f,.1f,.9f),true);
                 mark.Ring("Target ground",1.1f,.1f,new Color(1f,.3f,.1f,.8f));
                 var pointer = mark.Shape("Priority diamond",PrimitiveType.Cube,new Vector3(0,2.5f,0),Vector3.one*.3f); pointer.transform.localRotation = Quaternion.Euler(0,0,45);
                 break;
             case BeachCharacterSkill.Frost:
-                ClearObject(ref frost); frostPoint = GroundPlacement(10f);
-                var field = BeachSkillVisual.Create("寒潮领域",null,frostPoint,new Color(.4f,.85f,1f,.6f),6f);
-                field.Ring("Cold boundary",6f,.12f,new Color(.3f,.8f,1f,.85f)); field.Ring("Cold inner flow",3.8f,.15f,new Color(.6f,.95f,1f,.65f),false,true);
-                for (int i = 0; i < 12; i++)
-                {
-                    float angle = i*Mathf.PI/6; var p = new Vector3(Mathf.Cos(angle)*5.7f,.45f,Mathf.Sin(angle)*5.7f);
-                    var crystal = field.Shape("Ice crystal",PrimitiveType.Cube,p,new Vector3(.18f,.9f,.18f)); crystal.transform.localRotation = Quaternion.Euler(0,i*30,20);
-                    field.Mote("Cold mist",PrimitiveType.Sphere,p*.6f,Vector3.one*.12f);
-                }
+                ClearObject(ref frost); frostPoint = placement;
+                var field = BeachSkillVisual.Create("寒潮领域",null,frostPoint,new Color(.4f,.85f,1f,.6f),8f);
+                field.GroundField(ground,transform,6f);
                 frost = field.gameObject;
-                frostUntil = Time.time + 6f; nextFrost = Time.time; break;
+                frostUntil = Time.time + 8f; nextFrost = Time.time; break;
             case BeachCharacterSkill.Turret:
                 ClearObject(ref turret);
-                var sentry = BeachSkillVisual.Create("哨戒炮",null,GroundPlacement(3f),new Color(.2f,.8f,1f,.8f),8f);
+                var sentry = BeachSkillVisual.Create("哨戒炮",null,placement,new Color(.2f,.8f,1f,.8f),12f);
                 sentry.Shape("Armored receiver",PrimitiveType.Cube,Vector3.up*.85f,new Vector3(.7f,.4f,.55f));
                 sentry.Shape("Twin barrel left",PrimitiveType.Cylinder,new Vector3(-.2f,.9f,.55f),new Vector3(.12f,.45f,.12f)).transform.localRotation = Quaternion.Euler(90,0,0);
                 sentry.Shape("Twin barrel right",PrimitiveType.Cylinder,new Vector3(.2f,.9f,.55f),new Vector3(.12f,.45f,.12f)).transform.localRotation = Quaternion.Euler(90,0,0);
@@ -84,9 +90,10 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
                     leg.transform.localRotation = Quaternion.Euler(20,i*120,20);
                 }
                 sentry.Ring("Deployment perimeter",1.3f,.1f,new Color(.3f,.9f,1f,.7f)); turret = sentry.gameObject;
-                turretUntil = Time.time + 8f; nextTurret = Time.time; break;
+                turretUntil = Time.time + 12f; nextTurret = Time.time; break;
             case BeachCharacterSkill.Shield:
-                health.GiveShield(60f, 6f); BeachAbilityRing.Create(transform.position, new Color(.6f,.8f,1f), 2f); EnsureBuffVisuals(); break;
+                health.GiveShield(90f, 8f); BeachChapterMission.SupportNearby(transform.position,6f,0f,60f,6f);
+                BeachAbilityRing.Create(transform.position, new Color(.6f,.8f,1f), 2f); EnsureBuffVisuals(); break;
         }
         return true;
     }
@@ -100,6 +107,12 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
             if (effects[i] != null) { var go = effects[i].gameObject; ClearObject(ref go); } effects.RemoveAt(i);
         }
         if (decoy != null) decoy.GetComponent<BeachSkillVisual>().Advance(now);
+        if (decoy != null && now < decoyUntil && now >= nextDecoyScan)
+        {
+            nextDecoyScan = now+.5f;
+            foreach (var enemy in EnemyAI.ActiveEnemies)
+                if (enemy != null && enemy.gameObject.scene == gameObject.scene && (enemy.transform.position-decoy.transform.position).sqrMagnitude <= 196f && Visible(decoy.transform.position+Vector3.up,enemy)) enemy.TryDecoy(decoy.transform,decoyUntil);
+        }
         if (frost != null) frost.GetComponent<BeachSkillVisual>().Advance(now);
         if (turret != null) turret.GetComponent<BeachSkillVisual>().Advance(now);
         if (grenade != null)
@@ -129,9 +142,11 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
                 {
                     if (i >= EnemyAI.ActiveEnemies.Count) continue;
                     var enemy = EnemyAI.ActiveEnemies[i];
-                    if (enemy == null || enemy.State == EnemyAI.AIState.Dead || (enemy.transform.position - frostPoint).sqrMagnitude > 36f || !Visible(frostPoint + Vector3.up, enemy)) continue;
+                    if (enemy == null || enemy.State == EnemyAI.AIState.Dead || !ground.Contains(transform, frostPoint, enemy.transform.position, 6f)) continue;
                     var status = enemy.GetComponent<BeachEnemyStatus>(); if (status == null) status = enemy.gameObject.AddComponent<BeachEnemyStatus>();
-                    status.Freeze(1.1f, enemy.GetComponent<BeachBossController>() != null); Damage(enemy, 10f, false);
+                    status.Freeze(1.1f, enemy.GetComponent<BeachBossController>() != null);
+                    var type = enemy.GetComponent<BeachEnemyArchetype>(); if (type != null && (type.Kind == BeachEnemyKind.Charge || type.Kind == BeachEnemyKind.Leaper)) enemy.InterruptAttack(.3f);
+                    Damage(enemy, 12f, false);
                 }
             }
         }
@@ -140,20 +155,23 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
             if (now >= turretUntil) ClearObject(ref turret);
             else if (now >= nextTurret)
             {
-                nextTurret = now + .25f; EnemyAI nearest = null; float distance = 144f;
+                nextTurret = now + .25f; EnemyAI nearest = null; float priority = float.NegativeInfinity;
                 Vector3 origin = turret.transform.position + Vector3.up;
                 for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0; i--)
                 {
                     var enemy = EnemyAI.ActiveEnemies[i]; if (enemy == null || enemy.State == EnemyAI.AIState.Dead) continue;
                     float square = (enemy.transform.position - origin).sqrMagnitude;
-                    if (square >= distance || !Visible(origin, enemy)) continue;
-                    nearest = enemy; distance = square;
+                    if (square > 225f || !Visible(origin, enemy)) continue;
+                    var type = enemy.GetComponent<BeachEnemyArchetype>();
+                    float score = (type == null ? 0f : type.Kind == BeachEnemyKind.Healer || type.Kind == BeachEnemyKind.Artillery ? 70f : type.Kind == BeachEnemyKind.Scout || type.Kind == BeachEnemyKind.Leaper ? 50f : 15f) - Mathf.Sqrt(square);
+                    if (enemy.TargetVisible && enemy.CombatTarget != null && enemy.CombatTarget != transform) score += 30f;
+                    if (score <= priority) continue; nearest = enemy; priority = score;
                 }
                 if (nearest != null)
                 {
                     Vector3 bearing = nearest.transform.position - turret.transform.position; bearing.y = 0;
                     if (bearing.sqrMagnitude > .01f) turret.transform.rotation = Quaternion.LookRotation(bearing);
-                    BeachCombatBeam.Pulse(origin, nearest.transform.position + Vector3.up, new Color(.3f,.9f,1f)); Damage(nearest, 6f, false);
+                    BeachCombatBeam.Pulse(origin, nearest.transform.position + Vector3.up, new Color(.3f,.9f,1f)); Damage(nearest, 8f, false);
                 }
             }
         }
@@ -227,19 +245,6 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
         }
         return point;
     }
-    private Vector3 GroundPlacement(float range)
-    {
-        Vector3 point = GroundPoint(range); RaycastHit floor;
-        if (query.TryGetHit(new Ray(point + Vector3.up*3f,Vector3.down),6f,Physics.DefaultRaycastLayers,transform,out floor,
-            c => c.GetComponentInParent<EnemyAI>() != null || c.GetComponentInParent<PlayerController>() != null)) point = floor.point;
-        else
-        {
-            NavMeshHit ground;
-            if (NavMesh.SamplePosition(point,out ground,2f,NavMesh.AllAreas)) point = ground.position;
-            else point.y = transform.position.y;
-        }
-        return point;
-    }
     public Health AimedEnemy(float range)
     {
         Vector3 origin = transform.position + Vector3.up; RaycastHit hit;
@@ -268,7 +273,7 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
     {
         var boss = enemy.GetComponent<BeachBossController>();
         if (boss != null) { if (breakArmor) boss.BreakArmor(); amount *= boss.DirectDamageFactor; }
-        var archetype = enemy.GetComponent<BeachEnemyArchetype>(); if (archetype != null) amount *= archetype.DirectDamageFactor(transform.position);
+        var archetype = enemy.GetComponent<BeachEnemyArchetype>(); if (archetype != null) { if (breakArmor) archetype.BreakShield(6f); amount *= archetype.DirectDamageFactor(transform.position); }
         enemy.GetComponent<Health>().TakeDamage(amount);
     }
     private void OnDisable() { ClearWorld(); if (combat != null) combat.ClearCharacterSkills(); }

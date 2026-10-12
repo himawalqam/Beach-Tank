@@ -15,6 +15,8 @@ public class Health : MonoBehaviour, IDamageable
 
     private float currentHealth;
     private bool isDead;
+    private bool stageSafe;
+    public void SetStageSafe(bool value) => stageSafe = value;
     private float protectedUntil;
     private float shield, shieldUntil, reductionUntil, reduction = 1f;
     public float Shield => Time.time < shieldUntil ? shield : 0f;
@@ -53,6 +55,7 @@ public class Health : MonoBehaviour, IDamageable
 
     public void ResetHealth()
     {
+        stageSafe = false;
         isDead = false;
         protectedUntil = 0f;
         shield = shieldUntil = reductionUntil = 0f;
@@ -89,7 +92,7 @@ public class Health : MonoBehaviour, IDamageable
 
     public void TakeDamage(float amount)
     {
-        if (isDead || Time.time < protectedUntil || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount) || missionDamageAllowed != null && !missionDamageAllowed()) return;
+        if (stageSafe || isDead || Time.time < protectedUntil || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount) || missionDamageAllowed != null && !missionDamageAllowed()) return;
 
         if (missionDamageScale != null) amount *= Mathf.Clamp(missionDamageScale(), .1f, 1f);
         if (Time.time < reductionUntil) amount *= reduction;

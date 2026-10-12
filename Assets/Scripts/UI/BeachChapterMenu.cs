@@ -26,6 +26,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
     private Action[] cardActions;
     private Tween slide;
     private float step, dragStart;
+    private int swipeEndedFrame = -1;
     private Vector2 lastViewport;
     public bool IsOpen => gameObject.activeSelf;
     public int ChapterCount { get { EnsureEntries(); return entries.Length; } }
@@ -46,6 +47,8 @@ public sealed class BeachChapterMenu : MonoBehaviour
         EnsureEntries(); Bind();
         unlockedId = BeachRuntimeCapabilities.SelectableChapter(unlockedChapter);
         selectedId = Mathf.Clamp(currentChapter, 1, unlockedId); selected = onSelected;
+        dragging = false; swipeEndedFrame = -1;
+        if (confirmButton != null) confirmButton.gameObject.SetActive(false);
         BeachUITransition.Set(gameObject, true);
         Canvas.ForceUpdateCanvases(); Layout(); Render();
         MoveTo((selectedId - 1) / VisibleCards * VisibleCards, false);
@@ -60,7 +63,8 @@ public sealed class BeachChapterMenu : MonoBehaviour
             cards[i].onClick.AddListener(cardActions[i].Invoke);
         }
         previousButton.onClick.AddListener(Previous); nextButton.onClick.AddListener(Next);
-        confirmButton.onClick.AddListener(Confirm); closeButton.onClick.AddListener(Close);
+        if (confirmButton != null) confirmButton.onClick.AddListener(Confirm);
+        closeButton.onClick.AddListener(Close);
         if (scroll != null) { scroll.Owner = this; scroll.onValueChanged.AddListener(OnScrollChanged); }
         bound = true;
     }
@@ -70,15 +74,16 @@ public sealed class BeachChapterMenu : MonoBehaviour
     }
     private void SelectCard(int index)
     {
-        if (dragging || index < 0 || index >= ChapterCount || entries[index].id > unlockedId) return;
-        selectedId = entries[index].id; Render();
+        if (!IsOpen || selected == null || dragging || swipeEndedFrame == Time.frameCount || index < 0 || index >= ChapterCount) return;
+        if (entries[index].id > unlockedId) { detailLabel.text = "第 " + entries[index].id + " 章尚未开启 · 请先通关上一章"; return; }
+        selectedId = entries[index].id; Confirm();
     }
     public void Previous() => MoveTo((page - 1) * VisibleCards, true);
     public void Next() => MoveTo((page + 1) * VisibleCards, true);
     public void Close() { selected = null; slide?.Kill(); BeachUITransition.Set(gameObject, false); }
     public void Confirm()
     {
-        if (Find(selectedId) == null || selectedId > unlockedId) return;
+        if (!IsOpen || dragging || Find(selectedId) == null || selectedId > unlockedId) return;
         var callback = selected; Close(); callback?.Invoke(selectedId);
     }
     public void BeginSwipe()
@@ -89,8 +94,9 @@ public sealed class BeachChapterMenu : MonoBehaviour
     }
     public void EndSwipe(float lastDelta)
     {
+        dragging = false; swipeEndedFrame = Time.frameCount;
         if (scroll == null || step <= 0f) return;
-        dragging = false; scroll.StopMovement();
+        scroll.StopMovement();
         float travelled = scroll.content.anchoredPosition.x - dragStart;
         int destination = Mathf.RoundToInt(-scroll.content.anchoredPosition.x / (step * VisibleCards));
         if (Mathf.Abs(travelled) > step * 0.18f && destination == dragPage)
@@ -158,7 +164,8 @@ public sealed class BeachChapterMenu : MonoBehaviour
         }
         var chosen = Find(selectedId);
         detailLabel.text = chosen == null ? "选择章节查看目标" : "第 " + chosen.id + " 章 · " + chosen.title + "\n<size=75%>" + chosen.description + "</size>";
-        confirmButton.interactable = chosen != null && chosen.id <= unlockedId; UpdateNavigation();
+        if (confirmButton != null) confirmButton.interactable = chosen != null && chosen.id <= unlockedId;
+        UpdateNavigation();
     }
     private void OnDisable() { selected = null; slide?.Kill(); dragging = false; }
     private void OnDestroy()
@@ -171,7 +178,8 @@ public sealed class BeachChapterMenu : MonoBehaviour
         for (int i = 0; cardActions != null && i < cards.Length && i < cardActions.Length; i++)
             if (cards[i] != null && cardActions[i] != null) cards[i].onClick.RemoveListener(cardActions[i].Invoke);
         previousButton.onClick.RemoveListener(Previous); nextButton.onClick.RemoveListener(Next);
-        confirmButton.onClick.RemoveListener(Confirm); closeButton.onClick.RemoveListener(Close);
+        if (confirmButton != null) confirmButton.onClick.RemoveListener(Confirm);
+        closeButton.onClick.RemoveListener(Close);
         if (scroll != null) scroll.onValueChanged.RemoveListener(OnScrollChanged);
         bound = false;
     }

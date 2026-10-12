@@ -1,0 +1,6 @@
+System.InvalidOperationException: Mission/checkpoint check: Stage 2 switches to a three-point tidal route
+  at BeachMissionFlowValidation+<>c__DisplayClass4_0.<Isolated>b__0 (System.Boolean pass, System.String label) [0x00024] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachMissionFlowValidation.cs:28 
+  at BeachMissionFlowValidation.Isolated () [0x00746] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachMissionFlowValidation.cs:78 
+  at BeachValidationStorageScope.Run (System.Func`1[TResult] validation) [0x00006] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachValidationStorageScope.cs:40 
+  at BeachMissionFlowValidation.Run () [0x00026] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachMissionFlowValidation.cs:21 
+  at MCPDynamicCode.Execute () [0x000f3] in <b21ad59b60f04fbc9b8a886d2ca213b8>:0 

@@ -14,11 +14,16 @@ public sealed class BeachOperationEnemy : MonoBehaviour
     private LineRenderer marker;
     private EnemyDirector director;
     private GameObject equipment;
+    private bool courier;
+    private Vector3 courierA, courierB;
+    private float courierClock;
+    public void ConfigureCourier(Vector3 first,Vector3 second) { courier = true; courierA = first; courierB = second; courierClock = 0f; }
     public BeachEncounterRole Role { get; private set; }
     public bool Resolved => finished;
     public void Initialize(EnemyAI owner, BeachEncounterRole role, Transform target, Action<BeachOperationEnemy, bool> callback, EnemyDirector ownerDirector = null)
     {
         Detach(); director = ownerDirector;
+        courier = false;
         ai = owner; health = GetComponent<Health>(); Role = role; station = target; resolved = callback; finished = false; attackClock = 0f;
         health.OnDeath += Died;
         ai.BindOperation(this);
@@ -39,6 +44,13 @@ public sealed class BeachOperationEnemy : MonoBehaviour
     }
     public bool Tick(float delta)
     {
+        if (courier && Role == BeachEncounterRole.Commander && !finished)
+        {
+            if (delta <= 0f || ai.OperationInterrupted || health.IsDead) return true;
+            courierClock += delta; float phase = Mathf.Repeat(courierClock,10f);
+            if (phase < 4f) ai.ArchetypeMove(courierA); else if (phase < 5f) ai.ArchetypeStop(); else if (phase < 9f) ai.ArchetypeMove(courierB); else ai.ArchetypeStop();
+            return true;
+        }
         if (finished || Role != BeachEncounterRole.Saboteur || station == null) return false;
         if (delta <= 0f || ai.OperationInterrupted || health.IsDead) { attackClock = 0f; return true; }
         var body = station.GetComponent<Collider>();

@@ -1145,7 +1145,7 @@ MonoBehaviour:
   spawnDistance: {x: 15, y: 25}
   flightHeightRange: {x: 0.9, y: 1.7}
   groundedMovement: 1
-  unlockChapter: 7
+  unlockChapter: 3
   shoreClearance: 1.25
 --- !u!114 &8538157943597928813
 MonoBehaviour:

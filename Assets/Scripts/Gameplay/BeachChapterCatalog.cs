@@ -41,7 +41,7 @@ public sealed class BeachChapterDefinition
     public string StageTitle(int wave) => BeachStageCatalog.Get(Id, wave).Title;
     public string ObjectiveTitle(int wave)
     {
-        if (BeachStageCatalog.Get(Id, wave).Operation != BeachOperationKind.None) return StageTitle(wave);
+        if (BeachStageCatalog.Get(Id, wave).Operation != BeachOperationKind.None || BeachStageCatalog.Get(Id,wave).Task != BeachTaskKind.None) return StageTitle(wave);
         if (wave == BeachRunModel.WaveCount && BossTier > 0) return "击败首领";
         switch (MissionForWave(wave))
         {

@@ -19,6 +19,8 @@ public sealed class BeachChapterCheckpoint
     public bool dashAdUsed, skillAdUsed, recoveryUnlocked, revivePending;
     public float shield, shieldRemaining, reductionRemaining, overclockRemaining;
     public int operationCampaign;
+    public float finalBossHealth; // Additive field: old checkpoints default to zero and retain their existing restart behavior.
+    public int taskRewardStage, taskRewardChoice; // Preserve one-time support choices while the world stage restarts.
     // Current stage restarts on resume. World/enemy/objective simulation is not saved.
     [NonSerialized] public int objectiveDone, objectiveMask, escortStop;
     [NonSerialized] public float objectiveSeconds, holdSeconds;
@@ -35,8 +37,8 @@ public sealed class BeachChapterCheckpoint
                 || dashEnergy < 0 || dashEnergy > 100 || skillEnergy < 0 || skillEnergy > 100 || !Finite(dashRemaining) || dashRemaining < 0f || dashRemaining > 60f
                 || !Finite(skillRemaining) || skillRemaining < 0f || skillRemaining > 60f || !Finite(recoverySpent) || recoverySpent < 0f || recoverySpent > playerMaxHealth * .4f + .01f
                 || weapon < 0 || weapon >= BeachWeaponCatalog.Count || loadedAmmo < 0 || loadedAmmo > 1000 || reserveAmmo < 0 || reserveAmmo > WeaponAmmo.ReserveLimit
-                || !Finite(shield) || shield < 0f || shield > 60f || !Finite(shieldRemaining) || shieldRemaining < 0f || shieldRemaining > 6f
-                || !Finite(reductionRemaining) || reductionRemaining < 0f || reductionRemaining > 4f || !Finite(overclockRemaining) || overclockRemaining < 0f || overclockRemaining > 6f
+                || !Finite(shield) || shield < 0f || shield > 90f || !Finite(shieldRemaining) || shieldRemaining < 0f || shieldRemaining > 8f
+                || !Finite(reductionRemaining) || reductionRemaining < 0f || reductionRemaining > 5f || !Finite(overclockRemaining) || overclockRemaining < 0f || overclockRemaining > 8f
                 || playerHealth <= 0f && !revivePending)) return false;
             if (chapter < 1 || chapter > BeachChapterCatalog.ChapterCount || wave < 1 || wave > BeachRunModel.WaveCount
                 || upgradePending && !midWaveBuild && wave == BeachRunModel.WaveCount || earnedCoins < 0 || upgrades == null || upgrades.Length != 6
@@ -49,8 +51,10 @@ public sealed class BeachChapterCheckpoint
                 || operationVersion < 0 || operationVersion > 2 || operationCampaign < 0 || operationCampaign > 31 || operationNodes < 0 || operationNodes > 3
                 || operationInterceptions < 0 || operationInterceptions > 2 || operationFlags < 0 || operationFlags > 31
                 || !Finite(operationIntegrity) || operationIntegrity < 0 || operationIntegrity > 100
-                || !Finite(operationBossHealth) || operationBossHealth < 0 || operationBossHealth > 10000
+                || !Finite(operationBossHealth) || operationBossHealth < 0 || operationBossHealth > 10000 || !Finite(finalBossHealth) || finalBossHealth < 0 || finalBossHealth > 10000
                 || operationVersion > 0 && operationStageId != chapter * 10 + wave) return false;
+            if (taskRewardChoice < 0 || taskRewardChoice > 2 || taskRewardChoice == 0 && taskRewardStage != 0
+                || taskRewardChoice > 0 && (taskRewardStage != chapter*10+wave || BeachStageCatalog.Get(chapter,wave).Task != BeachTaskKind.SupportChoice)) return false;
             int total = 0;
             var build = new BeachBuildState(); build.Reset(buildMask); if (build.Count > BeachBuildState.MaxPicks) return false;
             if (buildChoices != null && buildChoices.Length > 0)

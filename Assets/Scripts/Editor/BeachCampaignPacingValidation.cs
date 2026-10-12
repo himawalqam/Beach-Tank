@@ -16,18 +16,17 @@ public static class BeachCampaignPacingValidation
     public static string Rules()
     {
         int checks = 0; Action<bool,string> check = (ok,text) => { if (!ok) throw new InvalidOperationException(text); checks++; };
-        float previous = 0f;
         for (int c = 1; c <= 25; c++) for (int wave = 1; wave <= 3; wave++)
         {
             var stage = BeachStageCatalog.Get(c,wave);
             if (stage.Mission == BeachMissionType.Survive || stage.Mission == BeachMissionType.Defend)
             {
-                check(stage.Seconds >= previous && stage.Seconds <= 210f,"Timed holds grow gradually " + c + "/" + wave); previous = stage.Seconds;
+                check(stage.Seconds > 0f && stage.Seconds <= 65f,"Timed holds remain short and do not grow by chapter " + c + "/" + wave);
             }
             check(BeachThreatPlan.Budget(c,wave) == (c == 1 ? wave == 1 ? 3 : wave == 2 ? 6 : 8 : 8 + (c-1)/5*2 + (wave-1)*2),"Original enemy budget preserved " + c + "/" + wave);
             check(BeachThreatPlan.Create(c,wave).Length <= 8,"Squad remains bounded " + c + "/" + wave);
         }
-        check(BeachStageCatalog.Get(1,3).Seconds == 60 && BeachStageCatalog.Get(9,3).Seconds == 125 && BeachStageCatalog.Get(24,2).Seconds == 200,"Opening, middle and late survival targets");
+        check(BeachStageCatalog.Get(1,3).Seconds == 60 && BeachStageCatalog.Get(9,3).Seconds == 60 && BeachStageCatalog.Get(24,2).Task == BeachTaskKind.Evacuation,"Opening exam, bounded defense and action-driven rescue");
         check(BeachStageCatalog.Get(1,1).Count == 2 && BeachStageCatalog.Get(1,2).Count == 2 && BeachStageCatalog.Get(3,1).Count == 4 && BeachStageCatalog.Get(3,2).Count == 3,"Early chapters require multiple objective actions");
         check(!BeachThreatPlan.Create(2,3).Contains(BeachEnemyKind.Shield) && BeachThreatPlan.Create(3,1).Contains(BeachEnemyKind.Shield),"Shield flanking introduced after basic controls");
         foreach (float duration in new[] {60f,100f,135f,200f})
@@ -141,10 +140,11 @@ public static class BeachCampaignPacingValidation
             mission.Begin(2,2); avatar.transform.position = Read<Vector3>(mission,"stageOrigin"); var depot = Read<GameObject>(mission,"depot");
             for (int i = 0; i < 6; i++) { var enemy = new GameObject("Validation defender "+i).AddComponent<EnemyAI>(); registry.Add(enemy); enemies.Add(enemy); }
             mission.Tick(1f); check(enemies.Count(e=>e.CombatTarget == depot.transform) == 2,"Early defense directs two of same six enemies to depot");
-            mission.Tick(29f); check(enemies.Count(e=>e.CombatTarget == depot.transform) == 3,"Middle defense changes existing target priorities");
-            mission.Tick(27f); check(enemies.Count(e=>e.CombatTarget == depot.transform) == 4 && enemies.Count == 6,"Late defense redirects four attackers without adding enemies");
-            mission.Tick(0f); check(Read<float>(mission,"objectiveClock") == 57f,"Paused time cannot advance defense");
-            mission.Tick(17f); check(!mission.ObjectiveComplete,"Long defense cannot finish one second early"); mission.Tick(1f); check(mission.ObjectiveComplete,"Chapter two defense finishes at 75 seconds");
+            float duration = BeachStageCatalog.Get(2,2).Seconds;
+            mission.Tick(duration*.45f-1f); check(enemies.Count(e=>e.CombatTarget == depot.transform) == 3,"Middle defense changes existing target priorities");
+            mission.Tick(duration*.45f); check(enemies.Count(e=>e.CombatTarget == depot.transform) == 4 && enemies.Count == 6,"Late defense redirects four attackers without adding enemies");
+            mission.Tick(0f); check(Mathf.Approximately(Read<float>(mission,"objectiveClock"),duration*.9f),"Paused time cannot advance defense");
+            mission.Tick(duration*.1f-.1f); check(!mission.ObjectiveComplete,"Defense cannot finish early"); mission.Tick(.2f); check(mission.ObjectiveComplete,"Chapter two defense finishes its authored duration");
             mission.End(); check(enemies.All(e=>e.CombatTarget == avatar.transform),"Leaving defense restores original player targets");
         }
         finally

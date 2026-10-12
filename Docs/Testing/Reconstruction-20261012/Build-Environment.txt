@@ -1,0 +1,7 @@
+Latest source: not packaged by user instruction.
+No PlayMode or background build.
+Historical build failure (before latest instruction):
+UnityException: SDK Build Tools version 32.0.0 < 34.0.0.
+Note: Android Gradle Plugin can update SDK Build Tools automaticaly to a higher version than specified in build.gradle file.
+Error building Player: UnityException: SDK Build Tools version 32.0.0 < 34.0.0.
+Note: Android Gradle Plugin can update SDK Build Tools automaticaly to a higher version than specified in build.gradle file.

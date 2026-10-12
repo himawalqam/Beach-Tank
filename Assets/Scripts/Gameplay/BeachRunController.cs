@@ -164,7 +164,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (run.Phase == BeachRunPhase.Combat && chapterMission != null && !string.IsNullOrEmpty(chapterMission.FailureReason))
         { FailEscort(chapterMission.FailureReason); return; }
         if (run.Phase == BeachRunPhase.Combat && chapterMission != null && chapterMission.ObjectiveComplete
-            && (chapterMission.IsObjectiveMission || chapterMission.RequiresRegionVisit && director.LivingCount == 0 && director.PendingCount == 0))
+            && (chapterMission.IsObjectiveMission || director.ActiveBoss != null && director.ActiveBoss.Health.IsDead || chapterMission.RequiresRegionVisit && director.LivingCount == 0 && director.PendingCount == 0))
         { OnEncounterCleared(); return; }
         if (run.Phase == BeachRunPhase.Combat && (Time.unscaledTime >= nextCheckpoint || chapterMission != null && chapterMission.ProgressStamp != lastCheckpointObjective))
         { SaveCheckpoint(); lastCheckpointObjective = chapterMission != null ? chapterMission.ProgressStamp : 0; nextCheckpoint = Time.unscaledTime + 5f; }
@@ -185,7 +185,7 @@ public sealed class BeachRunController : MonoBehaviour
         {
             nextHudRefresh = Time.unscaledTime + 0.3f;
             lastLiving = director.LivingCount; lastPending = director.PendingCount; lastWet = wet;
-            view.UpdateEncounter(run, chapterMission != null ? chapterMission.ObjectiveStatus : "清除敌人",
+            view.UpdateEncounter(run, chapterMission != null ? chapterMission.CompactStatus : "清除敌人",
                 chapterMission != null ? chapterMission.ObjectivePosition : Vector3.zero,
                 chapterMission != null && chapterMission.HasObjectiveMarker,
                 lastLiving, lastPending, wet && director.PendingLand > 0,
@@ -274,6 +274,7 @@ public sealed class BeachRunController : MonoBehaviour
 
     private void StartWave(BeachChapterCheckpoint checkpoint = null)
     {
+        playerHealth.SetStageSafe(false);
         onboarding.Skip();
         combat.ApplyRunStats(run, progress.Mastery(BeachEconomy.SelectedWeapon(progress)));
         player.SetRunMovementBonus(run.Level(BeachUpgrade.Movement));
@@ -289,7 +290,7 @@ public sealed class BeachRunController : MonoBehaviour
         else director.BeginEncounter(run.LandCount, run.WaterCount, run.BossTier);
         if (chapterMission != null) chapterMission.ApplyOperationEncounterState();
         // Present the actual goal immediately, before the first arrival or the first periodic HUD refresh.
-        view.UpdateEncounter(run, chapterMission != null ? chapterMission.ObjectiveStatus : "清除本阶段全部敌人",
+        view.UpdateEncounter(run, chapterMission != null ? chapterMission.CompactStatus : "清除本阶段全部敌人",
             chapterMission != null ? chapterMission.ObjectivePosition : Vector3.zero,
             chapterMission != null && chapterMission.HasObjectiveMarker, director.LivingCount, director.PendingCount,
             false, null, player.transform, cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
@@ -306,6 +307,8 @@ public sealed class BeachRunController : MonoBehaviour
             // The director keeps reinforcing the objective until the mission is complete.
             return;
         }
+        playerHealth.SetStageSafe(true);
+        director.SetEncounterActive(false);
         if (run.IsTacticalPrototype)
         {
             TacticalPrototypeResult = chapterMission != null ? chapterMission.TacticalSummary : "药箱已交付";

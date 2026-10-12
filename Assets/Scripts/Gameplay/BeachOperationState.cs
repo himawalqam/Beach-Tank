@@ -37,6 +37,7 @@ public sealed class BeachOperationState
                 case BeachOperationKind.Medicine:
                 case BeachOperationKind.InstallationCore: return NodeMask != 0;
                 case BeachOperationKind.TacticalMedicine: return MedicineDelivered;
+                case BeachOperationKind.Courier: return CommanderDown && MedicineDelivered;
                 case BeachOperationKind.Commander:
                 case BeachOperationKind.RemainingTower: return CommanderDown;
                 case BeachOperationKind.Intercept:
@@ -87,6 +88,7 @@ public sealed class BeachOperationState
         NodeMask |= 2; return true;
     }
     public void RecordCommanderDeath() => CommanderDown = true;
+    public bool CollectCourierIntel() { if (Kind != BeachOperationKind.Courier || !CommanderDown || MedicineDelivered) return false; MedicineDelivered = true; return true; }
     public void RecordBossHealth(float fraction) { if (!float.IsNaN(fraction) && !float.IsInfinity(fraction)) BossFraction = Math.Max(0f, Math.Min(1f, fraction)); }
     public void RecordBossDeath() { BossDown = true; BossFraction = 0f; }
     public bool SendSignal() => false;
@@ -103,7 +105,7 @@ public sealed class BeachOperationState
         Interceptions = Math.Max(0, Math.Min(RequiredInterceptions, checkpoint.operationInterceptions));
         StationIntegrity = checkpoint.operationIntegrity > 0 ? Math.Min(100f, checkpoint.operationIntegrity) : 100f;
         Carrying = (checkpoint.operationFlags & 1) != 0; CommanderDown = (checkpoint.operationFlags & 4) != 0; BossDown = (checkpoint.operationFlags & 8) != 0;
-        MedicineDelivered = Kind == BeachOperationKind.TacticalMedicine && (checkpoint.operationFlags & 16) != 0;
+        MedicineDelivered = (Kind == BeachOperationKind.TacticalMedicine || Kind == BeachOperationKind.Courier) && (checkpoint.operationFlags & 16) != 0;
         WindowRemaining = 0f; lastBeamEvent = 0; return true;
     }
 }

@@ -122,11 +122,15 @@ public static class BeachCharacterResourceValidation
         var log = new List<string>(); Action<bool,string> check = (ok,text) => { if (!ok) throw new InvalidOperationException(text); log.Add("PASS " + text); };
         var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");
         GameObject avatar = null, enemy = null;
+        UnityEngine.AI.NavMeshData fixtureNav = null; UnityEngine.AI.NavMeshDataInstance fixtureNavInstance = default;
         try
         {
             avatar = UnityEngine.Object.Instantiate(catalog.Find("casual").playerPrefab);
             foreach (var behaviour in avatar.GetComponentsInChildren<MonoBehaviour>()) behaviour.enabled = false;
             avatar.GetComponent<CharacterController>().enabled = false; avatar.transform.position = new Vector3(30000,1000,30000);
+            var floor = GameObject.CreatePrimitive(PrimitiveType.Cube); floor.name = "Skill walkable floor"; floor.transform.position = avatar.transform.position+Vector3.down*.3f; floor.transform.localScale = new Vector3(40,.6f,40); floor.AddComponent<BeachSkillSurface>();
+            fixtureNav = UnityEngine.AI.NavMeshBuilder.BuildNavMeshData(UnityEngine.AI.NavMesh.GetSettingsByID(0),new List<UnityEngine.AI.NavMeshBuildSource>{new UnityEngine.AI.NavMeshBuildSource{shape=UnityEngine.AI.NavMeshBuildSourceShape.Box,transform=floor.transform.localToWorldMatrix,size=Vector3.one}},new Bounds(avatar.transform.position,new Vector3(45,10,45)),Vector3.zero,Quaternion.identity);
+            fixtureNavInstance = UnityEngine.AI.NavMesh.AddNavMeshData(fixtureNav);
             var hp = avatar.GetComponent<Health>(); hp.ResetHealth(); var combat = avatar.GetComponent<PlayerCombat>(); Invoke(combat, "Awake");
             var cameraRoot = new GameObject("Skill aiming fixture"); var camera = cameraRoot.AddComponent<Camera>();
             new GameObject("Skill fixture light").AddComponent<Light>().type = LightType.Directional;
@@ -139,18 +143,18 @@ public static class BeachCharacterResourceValidation
             var ai = enemy.AddComponent<EnemyAI>(); ai.enabled = false; Invoke(ai,"Awake"); Invoke(ai,"OnEnable"); ai.ConfigureTarget(avatar.transform, avatar.GetComponent<PlayerWaterRefuge>());
             var runtime = avatar.AddComponent<BeachCharacterSkillRuntime>(); runtime.enabled = false; runtime.Configure(combat,hp);
             Physics.SyncTransforms(); float before = targetHealth.CurrentHealth;
-            check(runtime.TryActivate(BeachCharacterSkill.Pulse) && Mathf.Approximately(targetHealth.CurrentHealth, before - 45f), "Pulse damages nearby visible enemy"); hp.ResetHealth();
+            check(runtime.TryActivate(BeachCharacterSkill.Pulse) && Mathf.Approximately(targetHealth.CurrentHealth, before - 35f), "Pulse damages nearby visible enemy"); hp.ResetHealth();
             before = targetHealth.CurrentHealth; var cover = GameObject.CreatePrimitive(PrimitiveType.Cube); cover.name = "Skill wall";
             cover.transform.position = avatar.transform.position + Vector3.up + Vector3.forward * 2f; cover.transform.localScale = new Vector3(4,5,.4f); Physics.SyncTransforms();
             runtime.TryActivate(BeachCharacterSkill.Pulse); check(targetHealth.CurrentHealth == before, "Pulse cannot damage through cover");
             check(!runtime.TryActivate(BeachCharacterSkill.Mark), "Mark rejects obscured target"); cover.SetActive(false); Physics.SyncTransforms(); hp.ResetHealth();
             combat.RestoreAmmo(7,60); FireMode mode = combat.CurrentFireMode;
             check(runtime.TryActivate(BeachCharacterSkill.Overclock) && combat.OverclockRemaining > 5.9f && combat.CurrentAmmo == 7 && combat.ReserveAmmo == 60 && combat.CurrentFireMode == mode
-                && Mathf.Approximately(combat.SkillIntervalFactor,1f / 1.3f), "Overclock changes cadence without free bullets or fire-mode replacement");
-            hp.TakeDamage(50f); runtime.TryActivate(BeachCharacterSkill.Medic); check(hp.CurrentHealth == 75f, "Medic restores 25 HP"); hp.TakeDamage(10f);
-            check(Mathf.Approximately(hp.CurrentHealth,68f), "Medic protection applies to incoming damage"); hp.ResetHealth();
+                && Mathf.Approximately(combat.SkillIntervalFactor,1f / 1.35f), "Overclock changes cadence without free bullets or fire-mode replacement");
+            hp.TakeDamage(50f); runtime.TryActivate(BeachCharacterSkill.Medic); check(hp.CurrentHealth == 90f, "Medic restores 40 HP"); hp.TakeDamage(10f);
+            check(Mathf.Approximately(hp.CurrentHealth,83.5f), "Medic protection applies to incoming damage"); hp.ResetHealth();
             check(runtime.TryActivate(BeachCharacterSkill.Mark) && runtime.AimedEnemy(40f) == targetHealth, "Mark selects actual visible ray target");
-            runtime.TryActivate(BeachCharacterSkill.Shield); hp.TakeDamage(40f); check(hp.CurrentHealth == 100f && hp.Shield == 20f, "Shield protects actual Health component"); hp.ResetHealth();
+            runtime.TryActivate(BeachCharacterSkill.Shield); hp.TakeDamage(40f); check(hp.CurrentHealth == 100f && hp.Shield == 50f, "Shield protects actual Health component"); hp.ResetHealth();
             check(runtime.TryActivate(BeachCharacterSkill.Decoy) && ai.CombatTarget != avatar.transform && ai.CombatTarget != null, "Decoy redirects ordinary enemy target");
             var projection = ai.CombatTarget.gameObject;
             check(projection.GetComponentsInChildren<MeshRenderer>().Length >= 3 && projection.GetComponent<PlayerController>() == null
@@ -165,25 +169,26 @@ public static class BeachCharacterResourceValidation
             runtime.Tick(Time.time + .5f); check(targetHealth.CurrentHealth < before, "Grenade impact damages actual target"); runtime.ClearWorld();
             before = targetHealth.CurrentHealth; runtime.TryActivate(BeachCharacterSkill.Frost);
             float frostClock = Time.time;
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < 8; i++)
             {
                 runtime.Tick(frostClock + i + .001f);
                 var status = enemy.GetComponent<BeachEnemyStatus>(); if (i == 0 && status != null) Invoke(status,"Awake");
             }
-            check(Mathf.Approximately(targetHealth.CurrentHealth, before - 60f) && agent.speed < 3.5f,
-                "Frost deals six pulses and slows target; damage=" + (before - targetHealth.CurrentHealth) + " speed=" + agent.speed); runtime.ClearWorld();
+            check(Mathf.Approximately(targetHealth.CurrentHealth, before - 96f) && agent.speed < 3.5f,
+                "Frost deals eight pulses and slows target; damage=" + (before - targetHealth.CurrentHealth) + " speed=" + agent.speed); runtime.ClearWorld();
             before = targetHealth.CurrentHealth; runtime.TryActivate(BeachCharacterSkill.Turret); runtime.Tick(Time.time);
-            check(Mathf.Approximately(targetHealth.CurrentHealth, before - 6f), "Turret fires target-directed quarter-second damage");
+            check(Mathf.Approximately(targetHealth.CurrentHealth, before - 8f), "Turret fires target-directed quarter-second damage");
             cover.transform.position = avatar.transform.position + Vector3.up + Vector3.forward * 3.5f;
             cover.SetActive(true); Physics.SyncTransforms(); before = targetHealth.CurrentHealth; runtime.Tick(Time.time + .3f);
             check(targetHealth.CurrentHealth == before, "Turret cannot shoot through cover"); cover.SetActive(false); runtime.ClearWorld();
-            check(scene.GetRootGameObjects().Length == 5, "All owned skill world objects cleaned up");
+            check(scene.GetRootGameObjects().Length == 6, "All owned skill world objects cleaned up");
             return log.Count + " real skill component/ray checks passed; Edit Mode.\n" + string.Join("\n",log);
         }
         finally
         {
             if (enemy != null) UnityEngine.Object.DestroyImmediate(enemy);
             if (avatar != null) UnityEngine.Object.DestroyImmediate(avatar);
+            if (fixtureNavInstance.valid) fixtureNavInstance.Remove(); if (fixtureNav != null) UnityEngine.Object.DestroyImmediate(fixtureNav);
             UnityEngine.SceneManagement.SceneManager.SetActiveScene(original); UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
             UnityEngine.Random.state = randomState;
         }

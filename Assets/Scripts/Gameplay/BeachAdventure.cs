@@ -53,6 +53,8 @@ public sealed class BeachAdventure : MonoBehaviour
             combat.SetCharacterTraits(entry.reloadMultiplier, entry.recoilMultiplier);
         }
         ability = BeachCharacterAbilities.Get(run.CharacterId); novaTitle = ability.Title; novaDuration = ability.Cooldown;
+        foreach (var label in new[]{dashLabel,novaLabel}) if (label != null)
+        { label.fontSizeMax = label.fontSize; label.fontSizeMin = Mathf.Min(22f,label.fontSize); label.enableAutoSizing = true; label.enableWordWrapping = false; }
         skills = avatar.GetComponent<BeachCharacterSkillRuntime>(); if (skills == null) skills = avatar.gameObject.AddComponent<BeachCharacterSkillRuntime>();
         skills.Configure(weapon, hp);
         if (abilityHud != null) abilityHud.Bind(this,dashButton,novaButton);
@@ -98,7 +100,7 @@ public sealed class BeachAdventure : MonoBehaviour
             dashReady = Time.time + checkpoint.dashRemaining; novaReady = Time.time + checkpoint.skillRemaining;
             if (sameCharacter)
             {
-                health.GiveShield(checkpoint.shield, checkpoint.shieldRemaining); health.ReduceDamage(.7f, checkpoint.reductionRemaining);
+                health.GiveShield(checkpoint.shield, checkpoint.shieldRemaining); health.ReduceDamage(.65f, checkpoint.reductionRemaining);
                 combat.Overclock(checkpoint.overclockRemaining);
             }
         }
@@ -126,7 +128,7 @@ public sealed class BeachAdventure : MonoBehaviour
     public void Nova()
     {
         if (!CanAct() || NovaRemaining > 0f || !Energy.CanSpend(false, SkillCost)) return;
-        if (!skills.TryActivate(ability.Skill)) { Message("请瞄准可见敌人后释放" + novaTitle); return; }
+        if (!skills.TryActivate(ability.Skill)) { Message(skills.FailureMessage); return; }
         Energy.Spend(false, SkillCost);
         novaReady = Time.time + novaDuration;
         if (soundscape != null) soundscape.Play(BeachAudioCue.Nova);

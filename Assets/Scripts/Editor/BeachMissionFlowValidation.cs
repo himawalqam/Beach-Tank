@@ -14,7 +14,13 @@ public static class BeachMissionFlowValidation
     private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
     private static T Get<T>(object owner, string name) => (T)owner.GetType().GetField(name, Flags).GetValue(owner);
     private static void Field(object owner, string name, object value) => owner.GetType().GetField(name, Flags).SetValue(owner, value);
-    public static string Run() => BeachValidationStorageScope.Run(Isolated);
+    public static string Run()
+    {
+        var battle = SceneManager.GetSceneByPath("Assets/Scenes/SampleScene.unity"); bool opened = !battle.isLoaded;
+        if (opened) battle = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+        try { return BeachValidationStorageScope.Run(Isolated); }
+        finally { if (opened) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(battle,true); }
+    }
     private static string Isolated()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("No Play Mode");
@@ -69,7 +75,11 @@ public static class BeachMissionFlowValidation
             check(Get<int>(mission, "objectiveCount") == 1 && Get<List<GameObject>>(mission, "objectiveObjects")[1].activeSelf, "Resume highlights next beacon and preserves completed first beacon");
             for (int i = 0; i < 2; i++) { avatar.transform.position = mission.ObjectivePosition; mission.Tick(6.1f); }
             check(mission.ObjectiveComplete, "Three beacon captures finish core mission");
-            mission.Begin(11, 2); check(mission.IsObjectiveMission && mission.HasObjectiveMarker && Get<int>(mission, "objectiveGoal") == 3, "Stage 2 switches to a three-point tidal route");
+            mission.Begin(11, 2); var tidalPoints = Get<List<Transform>>(mission,"taskPoints");
+            check(mission.IsObjectiveMission && mission.HasObjectiveMarker && tidalPoints.Count == 3 && tidalPoints[0].gameObject.activeSelf && tidalPoints[1].gameObject.activeSelf && !tidalPoints[2].gameObject.activeSelf,"Stage 2 offers two tidal bridges before a shared exit");
+            avatar.transform.position = tidalPoints[0].position; mission.Tick(.1f);
+            check(!mission.ObjectiveComplete && tidalPoints[2].gameObject.activeSelf && !tidalPoints[1].gameObject.activeSelf,"Choosing one bridge opens the exit without requiring both routes");
+            avatar.transform.position = tidalPoints[2].position; mission.Tick(.1f); check(mission.ObjectiveComplete,"Reaching the shared exit completes tidal fork");
             avatar.transform.position = origin; mission.Begin(12, 1); objectives = Get<List<GameObject>>(mission, "objectiveObjects");
             typeof(BeachChapterMission).GetMethod("RegisterPickup", Flags).Invoke(mission, new object[] { objectives[2].GetComponent<BeachMissionPickup>() });
             checkpoint = new BeachChapterCheckpoint { chapter = 12 }; mission.CaptureProgress(checkpoint);
@@ -90,7 +100,7 @@ public static class BeachMissionFlowValidation
             profile.PutCheckpoint(new BeachChapterCheckpoint { chapter = 11, objectiveDone = 1 }); check(BeachProfileStore.Save(profile), "Fixture profile ownership migration completed before checkpoint save");
             var menu = clone.GetComponent<BeachMainMenu>(); typeof(BeachMainMenu).GetMethod("Start", Flags).Invoke(menu, null); Field(menu, "chapter", 11);
             typeof(BeachMainMenu).GetMethod("Launch", Flags).Invoke(menu, null);
-            check(Get<GameObject>(menu, "resumePanel").activeSelf && Get<TextMeshProUGUI>(menu, "checkpointDetail").text.Contains("已完成目标 1"), "Existing save opens real continue/restart prompt");
+            check(Get<GameObject>(menu, "resumePanel").activeSelf && Get<TextMeshProUGUI>(menu, "checkpointDetail").text.Contains("阶段 1/3"), "Compact stage checkpoint opens real continue/restart prompt");
             Get<Button>(menu, "cancelContinue").onClick.Invoke(); check(!Get<GameObject>(menu, "resumePanel").activeSelf && menu.Profile.FindCheckpoint(11) != null, "Cancel keeps saved chapter");
             EditorUserBuildSettings.development = false; typeof(BeachMainMenu).GetMethod("Launch", Flags).Invoke(menu, null);
             check(!Get<GameObject>(menu, "resumePanel").activeSelf && Get<TextMeshProUGUI>(menu, "status").text.Contains("解锁"), "Release denies locked developer chapter");

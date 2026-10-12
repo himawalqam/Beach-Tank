@@ -1,0 +1,12 @@
+Final verification: Unity 2022.3.62f3c1, Android active target, Edit Mode only.
+Compilation: 0 errors; 2 pre-existing CS0414 warnings.
+Warnings: BeachRewardedAds.nativeLoadTimeout; PlayerCombat.aimDamageBonus.
+475 campaign/task/navigation/HUD/explosive/support-resume checks passed.
+20 enemy/boss/save checks passed.
+34 skill checks passed; 834 operation V2 evidence entries passed.
+130 mission/checkpoint checks; 71 economy checks; 111 resource/save checks passed.
+18 controller/card/resume checks plus 588 ability UI checks and 1607 text bounds passed.
+Scene and new enemy prefabs: 0 missing scripts; 8 tactical references valid.
+Build settings and Packages unchanged. Font test cache restored to HEAD.
+No PlayMode, no active build, no commit or push. Final source was not packaged per latest user instruction.
+Runtime feel, balance, device performance and final Android packaging remain unverified.

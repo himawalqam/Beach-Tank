@@ -17,20 +17,20 @@ public sealed class BeachTownLayout : MonoBehaviour
     [SerializeField] private BeachSpawnGate bossGate;
     [SerializeField] private BeachSpawnGate alternateBossGate;
     public Region[] Regions => regions;
-    public Region Stage(int wave) => regions[Mathf.Clamp(wave - 1, 0, regions.Length - 1)];
+    public Region Stage(int regionId) => regions[Mathf.Clamp(regionId - 1, 0, regions.Length - 1)];
     public Region Route(int chapter, int wave) => Stage(RegionFor(chapter, wave));
     public int RegionFor(int chapter, int wave) { int region = BeachStageCatalog.Get(chapter, wave).Region; return region > 0 ? region : wave; }
-    public Vector3 ObjectivePoint(int wave, int index) => Stage(wave).objectivePoints[index % Stage(wave).objectivePoints.Length];
-    public bool Reached(Vector3 position, int wave)
+    public Vector3 ObjectivePoint(int regionId, int index) => Stage(regionId).objectivePoints[index % Stage(regionId).objectivePoints.Length];
+    public bool Reached(Vector3 position, int regionId)
     {
-        var region = Stage(wave); Vector3 delta = position - region.center; delta.y = 0;
+        var region = Stage(regionId); Vector3 delta = position - region.center; delta.y = 0;
         return delta.sqrMagnitude <= region.arrivalRadius * region.arrivalRadius && Mathf.Abs(position.y - region.center.y) < 5f;
     }
-    public bool AllowsGate(BeachSpawnGate gate, int wave, bool boss)
+    public bool AllowsGate(BeachSpawnGate gate, int regionId, bool boss)
     {
         if (gate.water) return true;
         if (boss) return gate == bossGate || gate == alternateBossGate;
-        foreach (var candidate in Stage(wave).gates) if (candidate == gate) return true;
+        foreach (var candidate in Stage(regionId).gates) if (candidate == gate) return true;
         return false;
     }
 #if UNITY_EDITOR

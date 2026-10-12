@@ -1,0 +1,21 @@
+20 enemy / boss / save checks passed.
+PASS types assign cover and flank responsibilities
+PASS explosives open a genuine armored-guard damage window
+PASS shared observation expires without precise hidden tracking
+PASS squad high-threat attacks are serialized
+PASS signal leader death disrupts coordination temporarily
+PASS final prefab unlock is enforced
+PASS final prefab population cap cannot be bypassed
+PASS charge interruption preserves slow and original movement speed
+PASS wind warning strip and safe gap match damage geometry
+PASS unique boss behavior 4 ShellLesson
+PASS unique boss behavior 10 ObstacleRush
+PASS unique boss behavior 15 WindGap
+PASS unique boss behavior 20 HealingCrossfire
+PASS unique boss behavior 24 RescueLock
+PASS unique boss behavior 25 FacilityDragon
+PASS boss cannot lock a hidden player's precise position through a wall
+PASS visible target starts telegraphed wind attack
+PASS wind attack retains original lock after target moves
+PASS final-boss exact health and facility decisions survive real profile encoding
+PASS decoded final-boss checkpoint feeds actual spawn restoration

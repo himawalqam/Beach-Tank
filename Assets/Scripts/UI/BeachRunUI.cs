@@ -217,7 +217,9 @@ public sealed class BeachRunUI : MonoBehaviour
         if (headingChapter != run.Chapter || headingWave != run.Wave)
         {
             headingChapter = run.Chapter; headingWave = run.Wave;
-            missionHeading = BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave) + " · 阶段 " + run.Wave + "/3";
+            string title = BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave); int divider = title.IndexOf('·');
+            if (divider >= 0) title = title.Substring(0,divider).Trim();
+            missionHeading = title + " · 阶段 " + run.Wave + "/3";
             if (run.IsTacticalPrototype) missionHeading = "战术试玩 · 港口夺药";
             RefreshHeading();
         }

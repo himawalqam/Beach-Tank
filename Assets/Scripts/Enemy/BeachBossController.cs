@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>Boss-only durability, half-health escalation and dodgeable ground attacks.</summary>
-public sealed class BeachBossController : MonoBehaviour
+public sealed partial class BeachBossController : MonoBehaviour
 {
     [Header("技能节奏")]
     [SerializeField, Min(1f)] private float firstSkillDelay = 7f;
@@ -23,15 +23,15 @@ public sealed class BeachBossController : MonoBehaviour
     public int Tier { get; private set; }
     public bool Telegraphing { get; private set; }
     public bool Enraged { get; private set; }
-    public string Title => Tier == 1 ? "巨蟹守卫" : Tier == 2 ? "潮汐海怪" : "烈焰幼龙";
-    public string Mechanic => missionAirControl ? missionHint : (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / Nova 破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "天降光束 · 离开法阵区域再反击");
+    public string Title => EncounterChapter == 10 ? "巨蟹船长" : EncounterChapter == 15 ? "风墙海怪" : EncounterChapter == 20 ? "深渊巨兽" : EncounterChapter == 24 ? "救援幼龙" : EncounterChapter == 25 ? "岛心巨龙" : Tier == 1 ? "巨蟹守卫" : Tier == 2 ? "潮汐海怪" : "烈焰幼龙";
+    public string Mechanic => missionAirControl ? missionHint : VariantHint ?? (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / 榴弹破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "天降光束 · 离开法阵区域再反击");
     private bool missionAirControl;
     private string missionHint;
     public void SetMissionAirControl(bool value, string hint) { missionAirControl = value; missionHint = hint; if (value) CancelPulse(); }
     public bool GuardsCalled { get; private set; }
     private float armorBrokenUntil;
     public bool ArmorClosed => Tier==1 && Time.time>=armorBrokenUntil;
-    public float DirectDamageFactor => ArmorClosed ? .3f : 1f;
+    public float DirectDamageFactor => ArmorClosed ? .3f : EncounterChapter == 20 && HasHealingChain ? .75f : 1f;
     public void BreakArmor() { if(Tier==1) { armorBrokenUntil=Time.time+6f;BeachVfx.Play(BeachVfx.Cue.GroundSlam,transform.position); } }
     private EnemyDirector director;
     private BeachAudio soundscape;
@@ -51,6 +51,7 @@ public sealed class BeachBossController : MonoBehaviour
     public void Configure(int tier, Transform target, PlayerWaterRefuge playerRefuge, EnemyDirector owner = null, int chapter = 1)
     {
         Tier = Mathf.Clamp(tier, 1, 3); player = target; refuge = playerRefuge;
+        EncounterChapter = chapter; ResetVariant();
         missionAirControl = false; missionHint = null;
         armorBrokenUntil=0f;
         soundscape = BeachAudio.FindInScene(this);
@@ -80,6 +81,8 @@ public sealed class BeachBossController : MonoBehaviour
         { Enraged = true; if (combat != null) combat.ConfigureBossCombat(Tier, true); }
         if (ShouldCallGuards(Tier, GuardsCalled, Health.CurrentHealth / Health.MaxHealth) && director != null
             && director.TryAddBossGuards(3)) GuardsCalled = true;
+        if (!GuardsCalled && (EncounterChapter == 10 || EncounterChapter == 20) && Health.CurrentHealth < Health.MaxHealth*.7f && director != null && director.TryAddBossGuards(3)) GuardsCalled = true;
+        if (TickVariant(now,deltaTime)) return;
         if (Tier == 2) return;
         // Land Bosses retain the existing water concealment rule; no unavoidable attacks into the sea.
         if (missionAirControl) return;
@@ -89,6 +92,7 @@ public sealed class BeachBossController : MonoBehaviour
         {
             if ((player.position - transform.position).sqrMagnitude > 25f * 25f) { nextPulse = now + 1f; return; }
             if (Tier == 1 && (player.position - transform.position).sqrMagnitude > 8f * 8f) { nextPulse = now + 1f; return; }
+            if (combat != null && !combat.TrySpecialAttack(now,2f)) return;
             lockedCenter = (Tier == 1 ? transform.position : player.position) + Vector3.up * 0.12f;
             Telegraphing = true; releaseAt = now + pulseWarning;
             for (int i = 0; i < ring.positionCount; i++)
@@ -112,7 +116,8 @@ public sealed class BeachBossController : MonoBehaviour
     {
         if (!airBarrage.Active)
         {
-            if (now < nextPulse || (player.position - transform.position).sqrMagnitude > 25f * 25f) return;
+            if (now < nextPulse || (player.position - transform.position).sqrMagnitude > 25f * 25f || !CanObserveAttackTarget()) return;
+            if (combat != null && !combat.TrySpecialAttack(now,4f)) return;
             lockedCenter = player.position; // Read the player once for the whole skill.
             UnityEngine.AI.NavMeshHit ground;
             if (UnityEngine.AI.NavMesh.SamplePosition(lockedCenter, out ground, 6f, UnityEngine.AI.NavMesh.AllAreas)) lockedCenter = ground.position;
@@ -129,6 +134,12 @@ public sealed class BeachBossController : MonoBehaviour
         {
             if (airRings[index] != null) airRings[index].Hide();
             if (PulseHits(player.position, point, airHitRadius)) playerHealth.TakeDamage(airDamage);
+            if (EncounterChapter == 24 && director != null && director.ProtectedFacility != null)
+            {
+                var facility = director.ProtectedFacility; var body = facility.GetComponent<Collider>();
+                Vector3 nearest = body != null ? body.ClosestPoint(point+Vector3.up*.5f) : facility.transform.position;
+                if (Vector3.ProjectOnPlane(nearest-point,Vector3.up).sqrMagnitude < airHitRadius*airHitRadius && Mathf.Abs(nearest.y-point.y)<3f) facility.TakeDamage(airDamage);
+            }
             BeachVfx.Play(BeachVfx.Cue.ArtilleryBurst, point, Vector3.up);
             if (soundscape != null && index == 0) soundscape.Play(BeachAudioCue.Nova, point);
         }
@@ -139,9 +150,11 @@ public sealed class BeachBossController : MonoBehaviour
     { Vector3 delta = feet - center; return Mathf.Abs(delta.y) < 1f && new Vector2(delta.x, delta.z).sqrMagnitude <= radius * radius; }
     public static bool ShouldCallGuards(int tier, bool called, float healthFraction) => tier == 2 && !called && healthFraction > 0f && healthFraction <= 0.5f;
     public void SetEncounterActive(bool value) { active = value; if (!value) CancelPulse(); }
+    public void InterruptSkill(float seconds) { CancelPulse(); nextPulse = Mathf.Max(nextPulse,Time.time+seconds); }
     private void CancelPulse()
     {
         Telegraphing = false; airBarrage.Cancel(); if (ring != null) ring.enabled = false;
+        CancelVariant();
         foreach (var warning in airRings) if (warning != null) warning.Hide();
     }
     private void DrawArmor()

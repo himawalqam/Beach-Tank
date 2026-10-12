@@ -39,6 +39,52 @@ public sealed class BeachSkillVisual : MonoBehaviour
         }
         if (spin) rotating.Add(go.transform);
     }
+    public void GroundField(BeachSkillGround ground, Transform owner, float radius)
+    {
+        GroundRing("Cold boundary", radius, ground, owner, new Color(.3f,.8f,1f,.85f));
+        GroundRing("Cold inner flow", radius*.63f, ground, owner, new Color(.6f,.95f,1f,.65f));
+        const int side = 17;
+        var vertices = new Vector3[side*side]; var valid = new bool[vertices.Length]; var triangles = new List<int>();
+        for (int z = 0; z < side; z++) for (int x = 0; x < side; x++)
+        {
+            int i = z*side+x; Vector3 offset = new Vector3((x/(float)(side-1)*2f-1f)*radius,0,(z/(float)(side-1)*2f-1f)*radius), point;
+            point = Vector3.zero; valid[i] = offset.sqrMagnitude <= radius*radius && ground.TrySurface(owner, transform.position, transform.position+offset, out point);
+            if (valid[i]) vertices[i] = transform.InverseTransformPoint(point+Vector3.up*.08f);
+        }
+        for (int z = 0; z < side-1; z++) for (int x = 0; x < side-1; x++)
+        {
+            int a = z*side+x, b = a+1, c = a+side, d = c+1;
+            if (valid[a] && valid[c] && valid[b]) { triangles.Add(a); triangles.Add(c); triangles.Add(b); }
+            if (valid[b] && valid[c] && valid[d]) { triangles.Add(b); triangles.Add(c); triangles.Add(d); }
+        }
+        var mesh = new Mesh { name = "Sampled cold ground" }; mesh.vertices = vertices; mesh.triangles = triangles.ToArray(); mesh.RecalculateNormals(); mesh.RecalculateBounds(); owned.Add(mesh);
+        var surface = new GameObject("Cold ground", typeof(MeshFilter), typeof(MeshRenderer)); surface.transform.SetParent(transform,false);
+        surface.GetComponent<MeshFilter>().sharedMesh = mesh; surface.GetComponent<MeshRenderer>().sharedMaterial = NewMaterial(new Color(.25f,.75f,1f,.16f));
+        for (int i = 0; i < 12; i++)
+        {
+            float angle = i*Mathf.PI/6; Vector3 point, desired = transform.position+new Vector3(Mathf.Cos(angle)*radius*.9f,0,Mathf.Sin(angle)*radius*.9f);
+            if (!ground.TrySurface(owner, transform.position, desired, out point)) continue;
+            var crystal = Shape("Ice crystal", PrimitiveType.Cube, transform.InverseTransformPoint(point)+Vector3.up*.45f, new Vector3(.18f,.9f,.18f));
+            crystal.transform.localRotation = Quaternion.Euler(0,i*30,20);
+            Mote("Cold mist", PrimitiveType.Sphere, transform.InverseTransformPoint(point)+Vector3.up*.15f, Vector3.one*.12f);
+        }
+    }
+    private void GroundRing(string title, float radius, BeachSkillGround ground, Transform owner, Color tint)
+    {
+        // Separate valid arcs; never connect across walls, water or missing bridge decks.
+        LineRenderer line = null; int count = 0;
+        for (int i = 0; i <= 72; i++)
+        {
+            float angle = i*Mathf.PI*2/72; Vector3 point;
+            if (!ground.TrySurface(owner, transform.position, transform.position+new Vector3(Mathf.Cos(angle)*radius,0,Mathf.Sin(angle)*radius), out point)) { line = null; count = 0; continue; }
+            if (line == null)
+            {
+                var go = new GameObject(title); go.transform.SetParent(transform,false); line = go.AddComponent<LineRenderer>();
+                line.useWorldSpace = false; line.sharedMaterial = NewMaterial(tint); line.widthMultiplier = .09f; line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            line.positionCount = ++count; line.SetPosition(count-1, transform.InverseTransformPoint(point+Vector3.up*.09f));
+        }
+    }
     public GameObject Shape(string title, PrimitiveType shape, Vector3 point, Vector3 size, bool spin = false)
     {
         var go = GameObject.CreatePrimitive(shape); go.name = title; go.transform.SetParent(transform,false); go.transform.localPosition = point; go.transform.localScale = size;

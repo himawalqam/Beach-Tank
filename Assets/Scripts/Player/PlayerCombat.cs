@@ -97,8 +97,8 @@ public class PlayerCombat : MonoBehaviour
     private Health markedTarget;
     private float markUntil;
     public float OverclockRemaining => Mathf.Max(0f, overclockUntil - Time.time);
-    public float SkillIntervalFactor => OverclockRemaining > 0f ? 1f / 1.3f : 1f;
-    public void Overclock(float seconds) => overclockUntil = Time.time + Mathf.Clamp(seconds, 0f, 6f);
+    public float SkillIntervalFactor => OverclockRemaining > 0f ? 1f / 1.35f : 1f;
+    public void Overclock(float seconds) => overclockUntil = Time.time + Mathf.Clamp(seconds, 0f, 8f);
     public void Mark(Health target, float seconds) { markedTarget = target; markUntil = Time.time + seconds; }
     public void ClearCharacterSkills() { overclockUntil = markUntil = 0f; markedTarget = null; }
     public void RestoreAmmo(int loaded, int reserve) => ammo.Restore(loaded, reserve);
@@ -435,7 +435,7 @@ public class PlayerCombat : MonoBehaviour
         if (archetype != null) damage *= archetype.DirectDamageFactor(transform.position);
         var boss = hp != null ? hp.GetComponent<BeachBossController>() : null;
         if (boss != null) damage *= boss.DirectDamageFactor;
-        if (hp != null && hp == markedTarget && Time.time < markUntil) damage *= 1.3f;
+        if (hp != null && hp == markedTarget && Time.time < markUntil) damage *= 1.45f;
         if (build != null)
         {
             damage = build.Damage(damage, hp, (hit.point-transform.position).magnitude);
@@ -476,7 +476,7 @@ public class PlayerCombat : MonoBehaviour
                 nextFireTime = Time.time + interval * (build != null ? build.IntervalFactor : 1f) * SkillIntervalFactor;
             if (soundscape != null) soundscape.Play((BeachAudioCue)((int)BeachAudioCue.Shot0 + BeachWeaponCatalog.SoundIndex(equippedWeapon)));
             bool isAiming = playerController != null && playerController.IsAiming;
-            float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier;
+            float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier * (OverclockRemaining > 0f ? .6f : 1f);
             if (cameraFollow != null) cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);
 
             FireHitscan(isAiming);

@@ -11,6 +11,7 @@ public sealed class BeachSpawnGate : MonoBehaviour
     private LineRenderer pillar;
     private TMPro.TextMeshPro label;
     private float until;
+    public void CancelTelegraph() { until = 0f; if (warning != null) warning.gameObject.SetActive(false); }
     public void Telegraph(float duration)
     {
         until=Time.time+duration;

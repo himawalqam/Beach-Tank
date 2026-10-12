@@ -55,14 +55,14 @@ public sealed partial class BeachChapterMission
             if (!hit.transform.IsChildOf(player) && !hit.transform.IsChildOf(target) && hit.distance < delta.magnitude - .1f) return false;
         return true;
     }
-    public string OperationAction => IsTacticalPrototype ? TacticalAction : active && operation != null && !operation.Complete && !repairActive && repairCooldown <= 0f
+    public string OperationAction => TaskActive ? TaskAction : IsTacticalPrototype ? TacticalAction : active && operation != null && !operation.Complete && !repairActive && repairCooldown <= 0f
         && (operation.Kind == BeachOperationKind.Intercept || operation.Kind == BeachOperationKind.RescueSignal)
         && CloseTo(operationStation) && operation.StationIntegrity < 100f && !operation.Failed ? "修复救护站" : null;
-    public string OperationHint => IsTacticalPrototype ? "停留三秒 · 受击或移动中断 · 两项战术行动均可跳过" : repairActive ? "停留三秒完成修复" : operation != null && operation.Carrying ? "靠近救护站自动交付" : "修复需停留三秒";
+    public string OperationHint => TaskActive ? "靠近目标并互动 · 完成后沿路标前进" : IsTacticalPrototype ? "停留三秒 · 受击或移动中断 · 两项战术行动均可跳过" : repairActive ? "停留三秒完成修复" : operation != null && operation.Carrying ? "靠近救护站自动交付" : "修复需停留三秒";
     public void ResetOperationCampaign(int chapterId, BeachChapterCheckpoint checkpoint)
     {
         operationChapter = chapterId; operationCampaign = checkpoint != null && (checkpoint.resourceVersion == 1 || checkpoint.operationVersion == 2) ? checkpoint.operationCampaign : 0;
-        restoredBossHealth = checkpoint != null && checkpoint.operationVersion == 2 && chapterId == 25 ? checkpoint.operationBossHealth : 0f;
+        restoredBossHealth = checkpoint != null && chapterId == 25 ? checkpoint.finalBossHealth > 0f ? checkpoint.finalBossHealth : checkpoint.operationVersion == 2 ? checkpoint.operationBossHealth : 0f : 0f;
         operation = null;
     }
     private void BeginOperation()
@@ -230,13 +230,22 @@ public sealed partial class BeachChapterMission
         if (role == BeachEncounterRole.Commander)
         {
             var hp = ai.GetComponent<Health>(); hp.SetEncounterMaxHealth(180f);
+            if (operation.Kind == BeachOperationKind.Courier) mark.ConfigureCourier(OperationPoint(6),OperationPoint(3));
         }
     }
     private void OperationBossDied() { operation.RecordBossDeath(); CancelOperationBeam(); RefreshOperation(); }
     private void OperationEnemyResolved(BeachOperationEnemy enemy, bool intercepted)
     {
         if (!active || operation == null) return;
-        if (enemy.Role == BeachEncounterRole.Commander && intercepted) operation.RecordCommanderDeath();
+        if (enemy.Role == BeachEncounterRole.Commander && intercepted)
+        {
+            operation.RecordCommanderDeath();
+            if (operation.Kind == BeachOperationKind.Courier)
+            {
+                operationCargo = OperationProp("mission-cargo",0,"通信情报 · 走近回收",false,false);
+                NavMeshHit ground; operationCargo.position = NavMesh.SamplePosition(enemy.transform.position,out ground,4f,NavMesh.AllAreas) ? ground.position : OperationPoint(0);
+            }
+        }
         else if (enemy.Role == BeachEncounterRole.Saboteur) operation.ResolveSaboteur(intercepted);
         operationCampaign = operation.CampaignMask; RefreshOperation();
     }
@@ -271,6 +280,8 @@ public sealed partial class BeachChapterMission
         if (!operationRunning) return;
         if (IsTacticalPrototype) { TickTacticalMedicine(delta); return; }
         operation.Tick(delta); repairCooldown = Mathf.Max(0f, repairCooldown - delta);
+        if (operation.Kind == BeachOperationKind.Courier && operation.CommanderDown && CloseTo(operationCargo))
+        { operation.CollectCourierIntel(); operationCargo.gameObject.SetActive(false); RefreshOperation(); }
         if (operationBoss != null) operation.RecordBossHealth(operationBoss.Health.CurrentHealth / operationBoss.Health.MaxHealth);
         if (operation.Kind == BeachOperationKind.Medicine && !operation.Complete)
         {
@@ -364,6 +375,7 @@ public sealed partial class BeachChapterMission
     {
         stageWave = wave; stage = BeachStageCatalog.Get(chapter.Id, wave);
         operation = new BeachOperationState(stage.Operation, operation.CampaignMask); operation.RecordBossHealth(operationBoss.Health.CurrentHealth / operationBoss.Health.MaxHealth);
+        pressureRelieved = false; playerHealth.SetStageSafe(false);
         CancelOperationBeam(); FailureReason = null; operationRunning = true; RefreshOperation();
     }
     private void UpdateDragonLinks()
@@ -394,22 +406,25 @@ public sealed partial class BeachChapterMission
         }
         operation.Capture(checkpoint, chapter.Id * 10 + stageWave);
         checkpoint.operationBossHealth = operationBoss != null && !operationBoss.Health.IsDead ? operationBoss.Health.CurrentHealth : restoredBossHealth;
+        if (chapter.Id == 25) checkpoint.finalBossHealth = checkpoint.operationBossHealth;
     }
     private void RestoreOperation(BeachChapterCheckpoint checkpoint)
     {
-        if (operation.Restore(checkpoint, chapter.Id * 10 + stageWave)) { operationCampaign = operation.CampaignMask; restoredBossHealth = checkpoint.operationBossHealth; }
+        if (operation.Restore(checkpoint, chapter.Id * 10 + stageWave)) { operationCampaign = operation.CampaignMask; restoredBossHealth = checkpoint.finalBossHealth > 0f ? checkpoint.finalBossHealth : checkpoint.operationBossHealth; }
         ApplyOperationNodes(); RefreshOperation();
     }
     private void RefreshOperation()
     {
         if (IsTacticalPrototype) { RefreshTacticalMedicine(); return; }
         ObjectiveComplete = operation.Complete;
+        if (ObjectiveComplete) RelievePressure();
         switch (operation.Kind)
         {
             case BeachOperationKind.BeamLesson: ObjectiveStatus = "击毁光束炮台 " + (operation.Complete ? 1 : 0) + "/2"; break;
             case BeachOperationKind.Capacitor: ObjectiveStatus = "击毁光束炮台 " + (operation.Complete ? 2 : 1) + "/2"; break;
             case BeachOperationKind.Commander:
             case BeachOperationKind.RemainingTower: ObjectiveStatus = "击败据点指挥官"; break;
+            case BeachOperationKind.Courier: ObjectiveStatus = operation.CommanderDown ? "走近掉落情报回收 · 无需清空护卫" : "追击通信官 · 橙色菱形目标正在转移"; break;
             case BeachOperationKind.Medicine: ObjectiveStatus = operation.Carrying ? "把药箱送到救护站" : "靠近药箱自动拾取"; break;
             case BeachOperationKind.Intercept:
             case BeachOperationKind.RescueSignal: ObjectiveStatus = "守住救护站 " + operation.Interceptions + "/" + operation.RequiredInterceptions + " · " + Mathf.CeilToInt(operation.StationIntegrity) + "%"; break;
@@ -418,6 +433,7 @@ public sealed partial class BeachChapterMission
             default: ObjectiveStatus = "击败岛心巨龙"; break;
         }
         ObjectivePosition = operation.Kind == BeachOperationKind.Medicine ? operation.Carrying ? operationStation.position : operationCargo.position : operationStation != null ? operationStation.position : stageOrigin;
+        if (operation.Kind == BeachOperationKind.Courier && operation.CommanderDown && operationCargo != null) ObjectivePosition = operationCargo.position;
         foreach (var target in operationTargets) if (target.gameObject.activeSelf) { ObjectivePosition = target.transform.position; break; }
         if (operation.IsDragon && operationBoss != null) ObjectivePosition = operationBoss.transform.position;
         foreach (var enemy in operationEnemies) if (enemy != null && !enemy.Resolved) { ObjectivePosition = enemy.transform.position; break; }

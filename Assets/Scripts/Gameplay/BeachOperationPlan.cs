@@ -1,6 +1,6 @@
 using System;
 
-public enum BeachOperationKind { None, BeamLesson, Capacitor, Commander, Medicine, Intercept, RescueSignal, TowerChoice, RemainingTower, InstallationCore, FinalChoice, DragonAnchors, DragonEscape, TacticalMedicine }
+public enum BeachOperationKind { None, BeamLesson, Capacitor, Commander, Medicine, Intercept, RescueSignal, TowerChoice, RemainingTower, InstallationCore, FinalChoice, DragonAnchors, DragonEscape, TacticalMedicine, Courier }
 public enum BeachEncounterRole { None, Saboteur, Commander }
 
 public sealed class BeachEncounterEntry
@@ -22,6 +22,7 @@ public static class BeachOperationPlan
         var charge = new BeachEncounterEntry(BeachEnemyKind.Charge);
         switch (kind)
         {
+            case BeachOperationKind.Courier: return new[]{shield,new BeachEncounterEntry(BeachEnemyKind.Scout,BeachEncounterRole.Commander,1),shooter,charge};
             case BeachOperationKind.BeamLesson: return Array.Empty<BeachEncounterEntry>();
             case BeachOperationKind.Capacitor: return new[] { shooter, charge, shooter };
             case BeachOperationKind.Commander: return new[] { shooter, new BeachEncounterEntry(BeachEnemyKind.Shooter, BeachEncounterRole.Commander, 1), charge };

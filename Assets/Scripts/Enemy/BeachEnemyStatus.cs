@@ -9,6 +9,14 @@ public sealed class BeachEnemyStatus : MonoBehaviour
     private int hits;
     private bool slowed;
     private float frostUntil, frostFactor = 1f;
+    public float MovementFactor => Mathf.Min(Time.time < wetUntil ? .8f : 1f,Time.time < frostUntil ? frostFactor : 1f);
+    public float BaseMovementSpeed => slowed ? originalSpeed : agent != null ? agent.speed : 0f;
+    public void SetBaseMovementSpeed(float value)
+    {
+        if (agent == null) agent = GetComponent<NavMeshAgent>();
+        if (slowed) originalSpeed = value;
+        if (agent != null) agent.speed = value*MovementFactor;
+    }
     public bool Wet => Time.time < wetUntil || GetComponent<EnemyHabitat>() != null && GetComponent<EnemyHabitat>().IsWater;
     private void Awake() => agent = GetComponent<NavMeshAgent>();
     public void TideHit() { if (++hits >= 3) { hits = 0; Drench(4f); } }
@@ -19,7 +27,7 @@ public sealed class BeachEnemyStatus : MonoBehaviour
         BeachVfx.Play(BeachVfx.Cue.Water, transform.position + Vector3.up);
     }
     public void Freeze(float seconds, bool boss)
-    { frostUntil = Mathf.Max(frostUntil, Time.time + seconds); frostFactor = boss ? .8f : .6f; ApplySlow(); }
+    { frostUntil = Mathf.Max(frostUntil, Time.time + seconds); frostFactor = boss ? .8f : .5f; ApplySlow(); }
     private void ApplySlow()
     {
         if (agent == null) return;

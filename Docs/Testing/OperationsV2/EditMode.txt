@@ -64,7 +64,7 @@ PASS [geometry] visible body 支援供能
 PASS [geometry] fitted body matches rendered bounds 支援供能
 PASS [navigation config] matching carving obstacle 支援供能
 PASS [navigation] complete authored route to legal 光束炮台 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(37.00, -12.13, -40.46) status=PathComplete
-PASS [controller Move] walked route to 光束炮台 at (36.93, -12.19, -40.64) distance=0.1894009 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 5 · 黑雨守望/光束炮台
+PASS [controller Move] walked route to 光束炮台 at (36.93, -12.19, -40.64) distance=0.1894009 nearby=Chapter 5 · 黑雨守望/光束炮台,Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [ray] actual muzzle reaches visible 光束炮台 shot 1
 PASS [damage] ordinary base-gun shot reduces 光束炮台
 PASS [ray] actual muzzle reaches visible 光束炮台 shot 2
@@ -88,7 +88,7 @@ PASS [damage] ordinary base-gun shot reduces 光束炮台
 PASS [damage] ordinary shots destroy 光束炮台
 PASS [flow] first cannon clears by shooting and stops source immediately
 PASS [navigation] complete authored route to legal 光束炮台 from=(36.93, -12.19, -40.64) sampled=(36.93, -12.13, -40.64) destination=(38.00, -9.73, 24.54) status=PathComplete
-PASS [controller Move] walked route to 光束炮台 at (37.96, -9.79, 24.40) distance=0.1465416 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 5 · 黑雨守望/光束炮台
+PASS [controller Move] walked route to 光束炮台 at (37.96, -9.79, 24.40) distance=0.1465416 nearby=Chapter 5 · 黑雨守望/光束炮台,Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [ray] actual muzzle reaches visible 光束炮台 shot 1
 PASS [damage] ordinary base-gun shot reduces 光束炮台
 PASS [ray] actual muzzle reaches visible 光束炮台 shot 2
@@ -114,7 +114,7 @@ PASS [flow] second cannon needs no overload
 PASS [state] commander accepts ordinary damage before any beam
 PASS [state] commander death completes short finale
 PASS [navigation] complete authored route to legal optional overload stand from=(37.96, -9.79, 24.40) sampled=(37.96, -9.73, 24.40) destination=(36.89, -12.13, -35.78) status=PathComplete
-PASS [controller Move] walked route to optional overload stand at (36.78, -12.19, -35.73) distance=0.1136989 nearby=Buildings, routes and cover/B · East market frontage,Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 5 · 黑雨守望/光束炮台
+PASS [controller Move] walked route to optional overload stand at (36.78, -12.19, -35.73) distance=0.1136989 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 5 · 黑雨守望/光束炮台,Buildings, routes and cover/B · East market frontage
 PASS [beam] locked circle intersects visible acceptance footprint
 PASS [controller/beam] locked aim remains fixed while controller exits
 PASS [beam] optional overload deals bonus damage without a progression key
@@ -186,11 +186,11 @@ PASS [navigation] complete authored route to legal medicine pickup from=(36.82, 
 PASS [controller Move] walked route to medicine pickup at (26.78, -12.19, -42.93) distance=0.193153 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [flow] proximity auto-pickup with carried model and no extra button
 PASS [navigation] complete authored route to legal medicine delivery from=(26.78, -12.19, -42.93) sampled=(26.78, -12.13, -42.93) destination=(27.00, -12.13, -25.09) status=PathComplete
-PASS [controller Move] walked route to medicine delivery at (27.00, -12.19, -25.17) distance=0.08340433 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/救护站
+PASS [controller Move] walked route to medicine delivery at (27.00, -12.19, -25.17) distance=0.08340433 nearby=Chapter 6 · 海龟保育湾/救护站,Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [interaction] wall blocks automatic delivery
 PASS [flow] visible delivery zone completes without signal
 PASS [navigation] complete authored route to legal repair stand from=(27.00, -12.19, -25.17) sampled=(27.00, -12.13, -25.17) destination=(27.00, -12.13, -25.09) status=PathComplete
-PASS [controller Move] walked route to repair stand at (27.00, -12.19, -25.17) distance=0.08340433 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/救护站
+PASS [controller Move] walked route to repair stand at (27.00, -12.19, -25.17) distance=0.08340433 nearby=Chapter 6 · 海龟保育湾/救护站,Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [repair] familiar interaction starts timed repair without instant interaction XP
 PASS [repair] incoming damage cancels unfinished read bar
 PASS [repair] repair can restart
@@ -264,7 +264,7 @@ PASS [damage] ordinary shots destroy 增援塔
 PASS [flow] both orders clear same-zone towers 0
 PASS [flow] street return creates no resurrected towers
 PASS [navigation] complete authored route to legal 据点核心 from=(35.16, -9.79, 13.05) sampled=(35.16, -9.71, 13.05) destination=(13.00, -12.13, -50.43) status=PathComplete
-PASS [controller Move] walked route to 据点核心 at (13.13, -12.19, -50.38) distance=0.1437569 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/据点核心
+PASS [controller Move] walked route to 据点核心 at (13.13, -12.19, -50.38) distance=0.1437569 nearby=Chapter 8 · 炮列沉默/据点核心,Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [ray] actual muzzle reaches visible 据点核心 shot 1
 PASS [damage] ordinary base-gun shot reduces 据点核心
 PASS [ray] actual muzzle reaches visible 据点核心 shot 2
@@ -304,7 +304,7 @@ PASS [damage] ordinary base-gun shot reduces 据点核心
 PASS [damage] ordinary shots destroy 据点核心
 PASS [flow] core accepts base gun with no hidden commander gate
 PASS [navigation] complete authored route to legal 增援塔 from=(13.13, -12.19, -50.38) sampled=(13.13, -12.13, -50.38) destination=(37.00, -9.67, 11.43) status=PathComplete
-PASS [controller Move] walked route to 增援塔 at (36.94, -9.81, 11.38) distance=0.08342542 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/增援塔
+PASS [controller Move] walked route to 增援塔 at (36.94, -9.81, 11.38) distance=0.08342542 nearby=Chapter 8 · 炮列沉默/增援塔,Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [ray] actual muzzle reaches visible 增援塔 shot 1
 PASS [damage] ordinary base-gun shot reduces 增援塔
 PASS [ray] actual muzzle reaches visible 增援塔 shot 2
@@ -329,7 +329,7 @@ PASS [damage] ordinary shots destroy 增援塔
 PASS [flow] first tower leaves same second tower 1
 PASS [flow] selected threat source stops immediately 1
 PASS [navigation] complete authored route to legal 炮击塔 from=(36.94, -9.81, 11.38) sampled=(36.94, -9.66, 11.38) destination=(29.32, -9.73, 20.04) status=PathComplete
-PASS [controller Move] walked route to 炮击塔 at (29.41, -9.79, 19.93) distance=0.1411712 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/炮击塔
+PASS [controller Move] walked route to 炮击塔 at (29.41, -9.79, 19.93) distance=0.1411712 nearby=Chapter 8 · 炮列沉默/炮击塔,Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [ray] actual muzzle reaches visible 炮击塔 shot 1
 PASS [damage] ordinary base-gun shot reduces 炮击塔
 PASS [ray] actual muzzle reaches visible 炮击塔 shot 2
@@ -395,7 +395,7 @@ PASS [damage] ordinary shots destroy 据点核心
 PASS [flow] core accepts base gun with no hidden commander gate
 PASS [dragon] actual boss collider exists
 PASS [navigation] complete authored route to legal dragon body firing position from=(13.14, -12.19, -50.37) sampled=(13.14, -12.13, -50.37) destination=(56.00, -8.83, 64.38) status=PathComplete
-PASS [controller Move] walked route to dragon body firing position at (55.91, -8.89, 64.26) distance=0.1513367 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,YellowDragon_Boss(Clone)
+PASS [controller Move] walked route to dragon body firing position at (55.91, -8.89, 64.26) distance=0.1513367 nearby=YellowDragon_Boss(Clone),Asian Coastal Town/Coastal terraces and tidal inlet
 PASS [dragon warning state] phase 1 owns cancellable single/strip telegraph
 PASS [dragon pause state] cancels pending attack and suspends damage
 PASS [dragon ray] base muzzle hits body 1

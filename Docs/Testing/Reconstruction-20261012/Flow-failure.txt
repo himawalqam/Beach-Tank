@@ -1,0 +1,5 @@
+System.InvalidOperationException: Resource text overflow: 960x540 Energy-960.png Dash/Label rect=(120.00, 33.00) font=28 content=冲刺
+  at BeachCharacterResourceValidation.Capture (BeachRunUI view, System.Int32 width, System.Int32 height, System.String file, System.String outputDirectory) [0x001a9] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCharacterResourceValidation.cs:374 
+  at BeachCharacterResourceValidation.Flow (System.Boolean checkAbilityUI, System.Boolean checkTestWeapon, System.String outputDirectory) [0x00710] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCharacterResourceValidation.cs:266 
+  at MCPDynamicCode.<Execute>m__0 () [0x00000] in <cdc1358850e7405cb48cdc139f5b29ff>:0 
+  at MCPDynamicCode.Execute () [0x000ef] in <cdc1358850e7405cb48cdc139f5b29ff>:0 
