@@ -1,0 +1,56 @@
+PASS Required authored pilot points are reachable 1/1
+PASS Route preparation begins with a real closed passage body
+PASS [navigation] complete authored route to legal route signal from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(25.00, -12.13, -43.00) status=PathComplete
+PASS [controller Move] walked route to route signal at (25.01, -12.19, -43.10) distance=0.09877275 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Occupying the clear signal opens the actual gate and immediately ends danger
+PASS Required authored pilot points are reachable 1/2
+PASS Prepared route requires one cargo journey
+PASS Following stage reconstructs solid side cover beside the opened route
+PASS [navigation] complete authored route to legal single prepared cargo from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(27.00, -12.13, -23.00) status=PathComplete
+PASS [controller Move] walked route to single prepared cargo at (27.00, -12.19, -23.12) distance=0.1223189 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Prepared cargo proximity pickup remains automatic
+PASS [navigation] complete authored route to legal prepared return route from=(27.00, -12.19, -23.12) sampled=(27.00, -12.13, -23.12) destination=(27.00, -12.07, -40.00) status=PathComplete
+PASS [controller Move] walked route to prepared return route at (27.00, -12.19, -39.80) distance=0.1976929 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS One prepared cargo return completes the second stage
+PASS Required authored pilot points are reachable 1/3
+PASS [navigation] complete authored route to legal automatic exit from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(25.00, -12.13, -43.00) status=PathComplete
+PASS [controller Move] walked route to automatic exit at (25.01, -12.19, -43.10) distance=0.09877275 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Exit starts automatically without a vulnerable facility or extra action button
+PASS Automatic exit needs completion and actual arrival, then clears danger
+PASS Required authored pilot points are reachable 3/1
+PASS First shield lesson uses one facility and one initial shield guardian
+PASS [navigation] complete authored route to legal shield facility gun approach from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(50.00, -12.13, -31.55) status=PathComplete
+PASS [controller Move] walked route to shield facility gun approach at (49.94, -12.19, -31.62) distance=0.0873242 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 3 · 沉船拾荒/Enemy installation 1
+PASS Initial-gun ray reaches shield facility 1
+PASS Initial-gun ray reaches shield facility 2
+PASS Initial-gun ray reaches shield facility 3
+PASS Initial-gun ray reaches shield facility 4
+PASS Initial-gun ray reaches shield facility 5
+PASS Initial-gun ray reaches shield facility 6
+PASS Initial-gun ray reaches shield facility 7
+PASS Initial-gun ray reaches shield facility 8
+PASS Initial-gun ray reaches shield facility 9
+PASS Initial-gun ray reaches shield facility 10
+PASS Ordinary gun damage clears shield lesson and stops danger
+PASS Required authored pilot points are reachable 3/1
+PASS Authored nearby barrel and chain damage visibly change the defended facility without requiring a skill
+PASS Required authored pilot points are reachable 3/2
+PASS [navigation] complete authored route to legal cargo window pickup from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(27.00, -12.13, -23.00) status=PathComplete
+PASS [controller Move] walked route to cargo window pickup at (27.00, -12.19, -23.12) distance=0.1223189 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Cargo window picks up its free mainline item
+PASS Carried cargo may be placed down for combat
+PASS Placed cargo stays available and does not auto-pick while clearing nearby threats
+PASS Placed mainline cargo can be freely retrieved
+PASS A drop outside legal ground returns cargo to its last reachable dry-ground position
+PASS Recovered fallback cargo remains free to retrieve
+PASS [navigation] complete authored route to legal cargo window delivery from=(27.00, -12.19, -23.12) sampled=(27.00, -12.13, -23.12) destination=(25.00, -12.13, -43.00) status=PathComplete
+PASS [controller Move] walked route to cargo window delivery at (25.02, -12.19, -42.81) distance=0.1874479 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Recoverable cargo delivery completes without any skill activation
+PASS Required authored pilot points are reachable 3/3
+PASS [navigation] complete authored route to legal side exit 0 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(46.00, -9.66, 32.00) status=PathComplete
+PASS [controller Move] walked route to side exit 0 at (45.96, -9.79, 31.92) distance=0.09129056 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS [navigation] complete authored route to legal side exit 1 from=(45.96, -9.79, 31.92) sampled=(45.96, -9.66, 31.92) destination=(25.00, -9.83, 10.00) status=PathComplete
+PASS [controller Move] walked route to side exit 1 at (25.10, -9.92, 9.99) distance=0.1002553 nearby=Buildings, routes and cover/C · Courtyard entry gate,Asian Coastal Town/Continuous stair ramp,Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Side withdrawal progresses by movement instead of repeating an alarm-return task
+PASS Pilot validation stayed out of Play Mode
+NOT MEASURED: live combat success, mobile reaction, runtime NavMesh carving, visual composition or fun. These are isolated Edit Mode controller, ray and task checks.

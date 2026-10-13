@@ -1,0 +1,6 @@
+PASS HealthRules: 113 low-health rule/reward/checkpoint checks passed.
+PASS AbilityRules: 111 character/resource/save checks passed.
+PASS SkillComponents: 10 isolated component checks passed; no Play Mode.
+PASS EnemyAgility: 32 Edit Mode enemy rules / real NavMesh query / charge restoration checks passed. Native agent Warp/SetPath, movement and live balance were not tested; no Play Mode.
+PASS ThreatPlan: 53 threat/rig checks passed. Runtime balance remains unverified.
+PlayMode=False

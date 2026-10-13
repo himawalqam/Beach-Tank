@@ -26,8 +26,8 @@ public static class BeachCampaignPacingValidation
             check(BeachThreatPlan.Budget(c,wave) == (c == 1 ? wave == 1 ? 3 : wave == 2 ? 6 : 8 : 8 + (c-1)/5*2 + (wave-1)*2),"Original enemy budget preserved " + c + "/" + wave);
             check(BeachThreatPlan.Create(c,wave).Length <= 8,"Squad remains bounded " + c + "/" + wave);
         }
-        check(BeachStageCatalog.Get(1,3).Seconds == 60 && BeachStageCatalog.Get(9,3).Seconds == 60 && BeachStageCatalog.Get(24,2).Task == BeachTaskKind.Evacuation,"Opening exam, bounded defense and action-driven rescue");
-        check(BeachStageCatalog.Get(1,1).Count == 2 && BeachStageCatalog.Get(1,2).Count == 2 && BeachStageCatalog.Get(3,1).Count == 4 && BeachStageCatalog.Get(3,2).Count == 3,"Early chapters require multiple objective actions");
+        check(BeachStageCatalog.Get(1,3).Task == BeachTaskKind.AutomaticExit && BeachStageCatalog.Get(1,3).Seconds == 36 && BeachStageCatalog.Get(9,3).Seconds == 60 && BeachStageCatalog.Get(24,2).Task == BeachTaskKind.Evacuation,"Automatic opening exit, bounded defense and action-driven rescue");
+        check(BeachStageCatalog.Get(1,1).Task == BeachTaskKind.PreparedRoute && BeachStageCatalog.Get(1,2).Count == 1 && BeachStageCatalog.Get(3,1).Count == 1 && BeachStageCatalog.Get(3,2).Task == BeachTaskKind.CargoWindow,"Early chapters use preparation and recoverable cargo instead of repeated chores");
         check(!BeachThreatPlan.Create(2,3).Contains(BeachEnemyKind.Shield) && BeachThreatPlan.Create(3,1).Contains(BeachEnemyKind.Shield),"Shield flanking introduced after basic controls");
         foreach (float duration in new[] {60f,100f,135f,200f})
         {
@@ -109,34 +109,28 @@ public static class BeachCampaignPacingValidation
         var enemies = new List<EnemyAI>();
         try
         {
-            mission.Begin(1,1); var points = Read<List<GameObject>>(mission,"objectiveObjects");
-            check(points.Count == 2,"Opening places two real reachable control points");
-            avatar.transform.position = points[0].transform.position;
+            mission.Begin(1,1); var points = Read<List<Transform>>(mission,"taskPoints");
+            check(points.Count == 1 && Read<Transform>(mission,"pilotRouteGate").gameObject.activeSelf,"Opening places a signal controlling the return passage");
+            avatar.transform.position = points[0].position;
             var blocker = new GameObject("Validation contested defender").AddComponent<EnemyAI>(); blocker.transform.position = avatar.transform.position; registry.Add(blocker); enemies.Add(blocker);
-            mission.Tick(2f); check(Read<float>(mission,"zoneClock") == 0f,"Living enemy prevents capture progress");
-            blocker.transform.position += Vector3.right*12f; mission.Tick(5f); check(!mission.ObjectiveComplete,"First capture cannot skip hold duration"); mission.Tick(1f);
-            check(Read<int>(mission,"objectiveCount") == 1 && !mission.ObjectiveComplete,"First capture activates next objective");
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(blocker.gameObject,mission.gameObject.scene);
+            mission.Tick(2f); check(Read<float>(mission,"taskHold") == 0f,"Living enemy prevents route preparation progress");
+            blocker.transform.position += Vector3.right*12f; mission.Tick(3.9f); check(!mission.ObjectiveComplete,"Route preparation cannot skip hold duration"); mission.Tick(.2f);
+            check(mission.ObjectiveComplete && !Read<Transform>(mission,"pilotRouteGate").gameObject.activeSelf,"Signal opens the actual return passage");
             registry.Remove(blocker); UnityEngine.Object.DestroyImmediate(blocker.gameObject); enemies.Clear();
-            avatar.transform.position = points[1].transform.position; mission.Tick(6f); check(mission.ObjectiveComplete,"Both captures finish opening stage");
             mission.Begin(1,2); var cargo = Read<List<GameObject>>(mission,"objectiveObjects").ToArray();
             foreach (var item in cargo)
             {
                 typeof(BeachChapterMission).GetMethod("RegisterPickup",Hidden).Invoke(mission,new object[] {item.GetComponent<BeachMissionPickup>()});
                 avatar.transform.position = Read<Vector3>(mission,"depotPosition"); mission.Tick(.01f);
             }
-            check(mission.ObjectiveComplete && Read<int>(mission,"objectiveCount") == 2,"Two actual deliveries finish patrol supply stage");
+            check(mission.ObjectiveComplete && Read<int>(mission,"objectiveCount") == 1,"One prepared return journey completes the cargo stage");
             mission.Begin(1,3); avatar.transform.position = Read<Vector3>(mission,"stageOrigin") + Vector3.right*500f; mission.Tick(1f);
-            check(Read<float>(mission,"objectiveClock") == 0f && !mission.ObjectiveComplete,"Leaving combat region does not farm survival time");
+            check(Read<float>(mission,"taskLaunch") == 0f && !mission.ObjectiveComplete,"Leaving the area does not farm automatic exit time");
             avatar.transform.position = Read<Vector3>(mission,"stageOrigin");
-            for (int i = 0; i < 59; i++)
-            {
-                if (Read<float>(mission,"heatWarning") > 0f)
-                {
-                    var origin = Read<Vector3>(mission,"stageOrigin"); var locked = Read<Vector3>(mission,"heatPosition"); avatar.transform.position = origin + Vector3.right*(locked.x > origin.x ? -5f : 5f);
-                }
-                mission.Tick(1f);
-            }
-            check(!mission.ObjectiveComplete,"First survival remains active at 59 seconds"); mission.Tick(1f); check(mission.ObjectiveComplete,"First survival ends at 60 seconds");
+            mission.Tick(35f); check(!mission.ObjectiveComplete,"Exit remains unavailable before its short startup finishes");
+            avatar.transform.position = Read<List<Transform>>(mission,"taskPoints")[0].position; mission.Tick(1.1f);
+            check(mission.ObjectiveComplete && mission.ProtectedFacility == null,"Arriving after startup completes without teaching a second defendable object");
             mission.Begin(2,2); avatar.transform.position = Read<Vector3>(mission,"stageOrigin"); var depot = Read<GameObject>(mission,"depot");
             for (int i = 0; i < 6; i++) { var enemy = new GameObject("Validation defender "+i).AddComponent<EnemyAI>(); registry.Add(enemy); enemies.Add(enemy); }
             mission.Tick(1f); check(enemies.Count(e=>e.CombatTarget == depot.transform) == 2,"Early defense directs two of same six enemies to depot");

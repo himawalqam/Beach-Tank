@@ -1,0 +1,974 @@
+PASS [controller/ray] real player prefab supplies capsule and muzzle
+Actual capsule: height=1.8 radius=0.3 center=(0.00, 0.97, 0.00) skin=0.03 scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character pirate h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character polyart h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character casual h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character baka h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character mike h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character mona h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character ryan h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character stylized h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [controller] actual character tactical h=1.8 r=0.3 center=(0.00, 0.97, 0.00) scale=(1.00, 1.00, 1.00)
+PASS [route] authored operation points 5/1
+PASS [geometry] visible body 光束炮台
+PASS [geometry] fitted body matches rendered bounds 光束炮台
+PASS [navigation config] matching carving obstacle 光束炮台
+PASS [route] authored operation points 5/2
+PASS [geometry] visible body 光束炮台
+PASS [geometry] fitted body matches rendered bounds 光束炮台
+PASS [navigation config] matching carving obstacle 光束炮台
+PASS [route] authored operation points 5/3
+PASS [route] authored operation points 6/1
+PASS [geometry] visible body 救护站 · 带药靠近交付
+PASS [geometry] fitted body matches rendered bounds 救护站 · 带药靠近交付
+PASS [navigation config] matching carving obstacle 救护站 · 带药靠近交付
+PASS [geometry] visible body 可选 · 指挥站
+射毁限制装甲与炮兵增援
+PASS [geometry] fitted body matches rendered bounds 可选 · 指挥站
+射毁限制装甲与炮兵增援
+PASS [navigation config] matching carving obstacle 可选 · 指挥站
+射毁限制装甲与炮兵增援
+PASS [geometry] visible body 可选 · 起重机
+交互并停留三秒形成掩体
+PASS [geometry] fitted body matches rendered bounds 可选 · 起重机
+交互并停留三秒形成掩体
+PASS [navigation config] matching carving obstacle 可选 · 起重机
+交互并停留三秒形成掩体
+PASS [route] authored operation points 6/2
+PASS [geometry] visible body 救护站
+PASS [geometry] fitted body matches rendered bounds 救护站
+PASS [navigation config] matching carving obstacle 救护站
+PASS [route] authored operation points 6/3
+PASS [geometry] visible body 救护站
+PASS [geometry] fitted body matches rendered bounds 救护站
+PASS [navigation config] matching carving obstacle 救护站
+PASS [route] authored operation points 8/1
+PASS [geometry] visible body 本区炮台
+射毁解除当前区域炮击
+PASS [geometry] fitted body matches rendered bounds 本区炮台
+射毁解除当前区域炮击
+PASS [navigation config] matching carving obstacle 本区炮台
+射毁解除当前区域炮击
+PASS [geometry] visible body 本区信号塔
+射毁限制本区域补充
+PASS [geometry] fitted body matches rendered bounds 本区信号塔
+射毁限制本区域补充
+PASS [navigation config] matching carving obstacle 本区信号塔
+射毁限制本区域补充
+PASS [route] authored operation points 8/2
+PASS [geometry] visible body 本区炮台
+射毁解除当前区域炮击
+PASS [geometry] fitted body matches rendered bounds 本区炮台
+射毁解除当前区域炮击
+PASS [navigation config] matching carving obstacle 本区炮台
+射毁解除当前区域炮击
+PASS [geometry] visible body 本区信号塔
+射毁限制本区域补充
+PASS [geometry] fitted body matches rendered bounds 本区信号塔
+射毁限制本区域补充
+PASS [navigation config] matching carving obstacle 本区信号塔
+射毁限制本区域补充
+PASS [route] authored operation points 8/3
+PASS [geometry] visible body 据点核心
+PASS [geometry] fitted body matches rendered bounds 据点核心
+PASS [navigation config] matching carving obstacle 据点核心
+PASS [geometry] visible body 本区炮台
+射毁解除当前区域炮击
+PASS [geometry] fitted body matches rendered bounds 本区炮台
+射毁解除当前区域炮击
+PASS [navigation config] matching carving obstacle 本区炮台
+射毁解除当前区域炮击
+PASS [route] authored operation points 25/1
+PASS [geometry] visible body 护甲供能
+PASS [geometry] fitted body matches rendered bounds 护甲供能
+PASS [navigation config] matching carving obstacle 护甲供能
+PASS [geometry] visible body 支援供能
+PASS [geometry] fitted body matches rendered bounds 支援供能
+PASS [navigation config] matching carving obstacle 支援供能
+PASS [route] authored operation points 25/2
+PASS [geometry] visible body 护甲供能
+PASS [geometry] fitted body matches rendered bounds 护甲供能
+PASS [navigation config] matching carving obstacle 护甲供能
+PASS [geometry] visible body 支援供能
+PASS [geometry] fitted body matches rendered bounds 支援供能
+PASS [navigation config] matching carving obstacle 支援供能
+PASS [route] authored operation points 25/3
+PASS [geometry] visible body 护甲供能
+PASS [geometry] fitted body matches rendered bounds 护甲供能
+PASS [navigation config] matching carving obstacle 护甲供能
+PASS [geometry] visible body 支援供能
+PASS [geometry] fitted body matches rendered bounds 支援供能
+PASS [navigation config] matching carving obstacle 支援供能
+PASS [navigation] complete authored route to legal 光束炮台 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(37.00, -12.13, -40.46) status=PathComplete
+PASS [controller Move] walked route to 光束炮台 at (36.93, -12.19, -40.64) distance=0.1894009 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 5 · 黑雨守望/光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 1
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 2
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 3
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 4
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 5
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 6
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 7
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 8
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 9
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 10
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [damage] ordinary shots destroy 光束炮台
+PASS [flow] first cannon clears by shooting and stops source immediately
+PASS [navigation] complete authored route to legal 光束炮台 from=(36.93, -12.19, -40.64) sampled=(36.93, -12.13, -40.64) destination=(38.00, -9.73, 24.54) status=PathComplete
+PASS [controller Move] walked route to 光束炮台 at (37.96, -9.79, 24.40) distance=0.1465416 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 5 · 黑雨守望/光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 1
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 2
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 3
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 4
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 5
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 6
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 7
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 8
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 9
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [ray] actual muzzle reaches visible 光束炮台 shot 10
+PASS [damage] ordinary base-gun shot reduces 光束炮台
+PASS [damage] ordinary shots destroy 光束炮台
+PASS [flow] second cannon needs no overload
+PASS [state] commander accepts ordinary damage before any beam
+PASS [state] commander death completes short finale
+PASS [navigation] complete authored route to legal optional overload stand from=(37.96, -9.79, 24.40) sampled=(37.96, -9.73, 24.40) destination=(36.89, -12.13, -35.78) status=PathComplete
+PASS [controller Move] walked route to optional overload stand at (36.78, -12.19, -35.73) distance=0.1136989 nearby=Buildings, routes and cover/B · East market frontage,Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 5 · 黑雨守望/光束炮台
+PASS [beam] locked circle intersects visible acceptance footprint
+PASS [controller/beam] locked aim remains fixed while controller exits
+PASS [beam] optional overload deals bonus damage without a progression key
+Beam event: Released attack 1; ground=(36.78, -12.13, -35.74); 光束炮台: overlap=True, groundDelta=9.536743E-07, accepted=True; ; legal controller stand=(36.89, -12.13, -35.78); escaped=(35.45, -12.19, -32.99)
+PASS [beam] legal escape avoids actual ground-circle damage
+PASS [perimeter] legal approach (1.00, 0.00, 0.00)
+PASS [perimeter route] at least one visible outside route around nearby buildings
+PASS [perimeter route] outside corner 3
+PASS [perimeter physical Move] outside body corner 3 distance=0.1522239
+PASS [perimeter route] outside corner 4
+PASS [perimeter physical Move] outside body corner 4 distance=0.1945095
+PASS [perimeter route] outside corner 5
+PASS [perimeter physical Move] outside body corner 5 distance=0.1444818
+PASS [perimeter route] outside corner 6
+PASS [perimeter physical Move] outside body corner 6 distance=0.1751215
+PASS [perimeter route] outside corner 7
+PASS [perimeter physical Move] outside body corner 7 distance=0.1457303
+PASS [perimeter route] outside corner 0
+PASS [perimeter physical Move] outside body corner 0 distance=0.1535553
+PASS [perimeter physical Move] perimeter approach distance=0.1587553
+PASS [perimeter] body stops walking / Dash-sized Move (1.00, 0.00, 0.00)
+PASS [perimeter] jump/landing Move remains outside solid (1.00, 0.00, 0.00)
+PASS [camera query] spherecast hits matching cannon body (1.00, 0.00, 0.00)
+PASS [perimeter] legal approach (-1.00, 0.00, 0.00)
+PASS [perimeter route] at least one visible outside route around nearby buildings
+PASS [perimeter route] outside corner 0
+PASS [perimeter physical Move] outside body corner 0 distance=0.1546047
+PASS [perimeter route] outside corner 7
+PASS [perimeter physical Move] outside body corner 7 distance=0.1967804
+PASS [perimeter route] outside corner 6
+PASS [perimeter physical Move] outside body corner 6 distance=0.1774239
+PASS [perimeter route] outside corner 5
+PASS [perimeter physical Move] outside body corner 5 distance=0.1477686
+PASS [perimeter route] outside corner 4
+PASS [perimeter physical Move] outside body corner 4 distance=0.1534288
+PASS [perimeter physical Move] perimeter approach distance=0.1585956
+PASS [perimeter] body stops walking / Dash-sized Move (-1.00, 0.00, 0.00)
+PASS [perimeter] jump/landing Move remains outside solid (-1.00, 0.00, 0.00)
+PASS [camera query] spherecast hits matching cannon body (-1.00, 0.00, 0.00)
+PASS [perimeter] legal approach (0.00, 0.00, 1.00)
+PASS [perimeter route] at least one visible outside route around nearby buildings
+PASS [perimeter route] outside corner 4
+PASS [perimeter physical Move] outside body corner 4 distance=0.1544718
+PASS [perimeter route] outside corner 3
+PASS [perimeter physical Move] outside body corner 3 distance=0.1032514
+PASS [perimeter route] outside corner 2
+PASS [perimeter physical Move] outside body corner 2 distance=0.1556149
+PASS [perimeter physical Move] perimeter approach distance=0.1720408
+PASS [perimeter] body stops walking / Dash-sized Move (0.00, 0.00, 1.00)
+PASS [perimeter] jump/landing Move remains outside solid (0.00, 0.00, 1.00)
+PASS [camera query] spherecast hits matching cannon body (0.00, 0.00, 1.00)
+PASS [perimeter] legal approach (0.00, 0.00, -1.00)
+PASS [perimeter route] at least one visible outside route around nearby buildings
+PASS [perimeter route] outside corner 2
+PASS [perimeter physical Move] outside body corner 2 distance=0.1758316
+PASS [perimeter route] outside corner 3
+PASS [perimeter physical Move] outside body corner 3 distance=0.1785135
+PASS [perimeter route] outside corner 4
+PASS [perimeter physical Move] outside body corner 4 distance=0.1396513
+PASS [perimeter route] outside corner 5
+PASS [perimeter physical Move] outside body corner 5 distance=0.1893323
+PASS [perimeter route] outside corner 6
+PASS [perimeter physical Move] outside body corner 6 distance=0.1777725
+PASS [perimeter physical Move] perimeter approach distance=0.1807972
+PASS [perimeter] body stops walking / Dash-sized Move (0.00, 0.00, -1.00)
+PASS [perimeter] jump/landing Move remains outside solid (0.00, 0.00, -1.00)
+PASS [camera query] spherecast hits matching cannon body (0.00, 0.00, -1.00)
+PASS [navigation] complete authored route to legal medicine pickup from=(36.82, -12.19, -40.49) sampled=(36.82, -12.13, -40.49) destination=(38.40, -12.13, -38.00) status=PathComplete
+PASS [controller Move] walked route to medicine pickup at (38.30, -12.19, -38.16) distance=0.1866847 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS [flow] proximity auto-pickup with carried model and no extra button
+PASS [navigation] complete authored route to legal medicine delivery from=(38.30, -12.19, -38.16) sampled=(38.30, -12.13, -38.16) destination=(15.70, -12.13, -52.00) status=PathComplete
+PASS [controller Move] walked route to medicine delivery at (15.84, -12.19, -51.90) distance=0.1765352 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/救护站 · 带药靠近交付
+PASS [interaction] wall blocks automatic delivery
+PASS [flow] visible delivery zone completes without signal
+PASS [navigation] complete authored route to legal repair stand from=(15.84, -12.19, -51.90) sampled=(15.84, -12.13, -51.90) destination=(15.70, -12.13, -52.00) status=PathComplete
+PASS [controller Move] walked route to repair stand at (15.84, -12.19, -51.90) distance=0.1765352 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/救护站
+PASS [repair] familiar interaction starts timed repair without instant interaction XP
+PASS [repair] incoming damage cancels unfinished read bar
+PASS [repair] repair can restart
+PASS [repair] timed free repair completes with cooldown
+PASS [arrival setup] gate legal start
+PASS [arrival] normal/edge/inside 12 selects announced legal entry
+PASS [arrival] real director materializes required saboteur while camping 12
+PASS [stun] real hit reaction interrupts sabotage
+PASS [pause] suspended role cannot sabotage
+PASS [retreat] successful sabotage updates station/live count without death, kill, XP or coins
+PASS [arrival setup] gate legal start
+PASS [arrival] normal/edge/inside 3 selects announced legal entry
+PASS [arrival] real director materializes required saboteur while camping 3
+PASS [stun] real hit reaction interrupts sabotage
+PASS [pause] suspended role cannot sabotage
+PASS [retreat] successful sabotage updates station/live count without death, kill, XP or coins
+PASS [arrival setup] gate legal start
+PASS [arrival] normal/edge/inside 0 selects announced legal entry
+PASS [arrival] real director materializes required saboteur while camping 0
+PASS [stun] real hit reaction interrupts sabotage
+PASS [pause] suspended role cannot sabotage
+PASS [retreat] successful sabotage updates station/live count without death, kill, XP or coins
+PASS [navigation] complete authored route to legal 本区炮台
+射毁解除当前区域炮击 from=(-8.00, -11.76, -42.00) sampled=(-8.00, -11.76, -42.00) destination=(27.00, -9.73, 17.54) status=PathComplete
+PASS [controller Move] walked route to 本区炮台
+射毁解除当前区域炮击 at (26.99, -9.79, 17.35) distance=0.1864507 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 1
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 2
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 3
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 4
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 5
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 6
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 7
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 8
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 9
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 10
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [damage] ordinary shots destroy 本区炮台
+射毁解除当前区域炮击
+PASS [flow] first tower leaves same second tower 0
+PASS [flow] gun destruction suppresses the corresponding local source 0
+PASS [navigation] complete authored route to legal 本区信号塔
+射毁限制本区域补充 from=(26.99, -9.79, 17.35) sampled=(26.99, -9.73, 17.35) destination=(35.25, -9.71, 13.00) status=PathComplete
+PASS [controller Move] walked route to 本区信号塔
+射毁限制本区域补充 at (35.16, -9.79, 13.05) distance=0.1006206 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 1
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 2
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 3
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 4
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 5
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 6
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 7
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 8
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 9
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 10
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [damage] ordinary shots destroy 本区信号塔
+射毁限制本区域补充
+PASS [flow] both local towers cannot grant two permanent advantages 0
+PASS [navigation] complete authored route to legal main-grid interface from=(35.16, -9.79, 13.05) sampled=(35.16, -9.71, 13.05) destination=(38.00, -9.73, 25.40) status=PathComplete
+PASS [controller Move] walked route to main-grid interface at (37.96, -9.79, 25.21) distance=0.1945696 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS [flow] one scene charge starts permanent grid intervention 0
+PASS [flow] verified intervention consumes exactly one permanent choice 0
+PASS [flow] street combat retains the unchosen grid risk
+PASS [navigation] complete authored route to legal 据点核心 from=(37.96, -9.79, 25.21) sampled=(37.96, -9.73, 25.21) destination=(13.00, -12.13, -50.43) status=PathComplete
+PASS [controller Move] walked route to 据点核心 at (13.14, -12.19, -50.38) distance=0.1504848 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 1
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 2
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 3
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 4
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 5
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 6
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 7
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 8
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 9
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 10
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 11
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 12
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 13
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 14
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 15
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 16
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 17
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 18
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [damage] ordinary shots destroy 据点核心
+PASS [flow] core accepts base gun with no hidden commander gate
+PASS [navigation] complete authored route to legal 本区信号塔
+射毁限制本区域补充 from=(13.14, -12.19, -50.38) sampled=(13.14, -12.13, -50.38) destination=(37.00, -9.67, 11.43) status=PathComplete
+PASS [controller Move] walked route to 本区信号塔
+射毁限制本区域补充 at (36.94, -9.81, 11.38) distance=0.08382741 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 1
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 2
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 3
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 4
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 5
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 6
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 7
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 8
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 9
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [ray] actual muzzle reaches visible 本区信号塔
+射毁限制本区域补充 shot 10
+PASS [damage] ordinary base-gun shot reduces 本区信号塔
+射毁限制本区域补充
+PASS [damage] ordinary shots destroy 本区信号塔
+射毁限制本区域补充
+PASS [flow] first tower leaves same second tower 1
+PASS [flow] gun destruction suppresses the corresponding local source 1
+PASS [navigation] complete authored route to legal 本区炮台
+射毁解除当前区域炮击 from=(36.94, -9.81, 11.38) sampled=(36.94, -9.66, 11.38) destination=(29.32, -9.73, 20.04) status=PathComplete
+PASS [controller Move] walked route to 本区炮台
+射毁解除当前区域炮击 at (29.41, -9.79, 19.93) distance=0.1410546 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 1
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 2
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 3
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 4
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 5
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 6
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 7
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 8
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 9
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [ray] actual muzzle reaches visible 本区炮台
+射毁解除当前区域炮击 shot 10
+PASS [damage] ordinary base-gun shot reduces 本区炮台
+射毁解除当前区域炮击
+PASS [damage] ordinary shots destroy 本区炮台
+射毁解除当前区域炮击
+PASS [flow] both local towers cannot grant two permanent advantages 1
+PASS [navigation] complete authored route to legal main-grid interface from=(29.41, -9.79, 19.93) sampled=(29.41, -9.73, 19.93) destination=(18.60, -9.73, 15.00) status=PathComplete
+PASS [controller Move] walked route to main-grid interface at (18.75, -9.79, 15.07) distance=0.1642415 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS [flow] one scene charge starts permanent grid intervention 1
+PASS [flow] verified intervention consumes exactly one permanent choice 1
+PASS [flow] street combat retains the unchosen grid risk
+PASS [navigation] complete authored route to legal 据点核心 from=(18.75, -9.79, 15.07) sampled=(18.75, -9.73, 15.07) destination=(13.00, -12.13, -50.43) status=PathComplete
+PASS [controller Move] walked route to 据点核心 at (13.10, -12.19, -50.39) distance=0.1036038 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 1
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 2
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 3
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 4
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 5
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 6
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 7
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 8
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 9
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 10
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 11
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 12
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 13
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 14
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 15
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 16
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 17
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [ray] actual muzzle reaches visible 据点核心 shot 18
+PASS [damage] ordinary base-gun shot reduces 据点核心
+PASS [damage] ordinary shots destroy 据点核心
+PASS [flow] core accepts base gun with no hidden commander gate
+PASS [dragon] actual boss collider exists
+PASS [navigation] complete authored route to legal dragon body firing position from=(13.10, -12.19, -50.39) sampled=(13.10, -12.13, -50.39) destination=(56.00, -8.83, 64.38) status=PathComplete
+PASS [controller Move] walked route to dragon body firing position at (55.91, -8.89, 64.26) distance=0.1490852 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,YellowDragon_Boss(Clone)
+PASS [dragon warning state] phase 1 owns cancellable single/strip telegraph
+PASS [dragon pause state] cancels pending attack and suspends damage
+PASS [dragon ray] base muzzle hits body 1
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 2
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 3
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 4
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 5
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 6
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 7
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 8
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 9
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 10
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 11
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 12
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 13
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 14
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 15
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 16
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 17
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 18
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 19
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 20
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 21
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 22
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 23
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 24
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 25
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 26
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 27
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 28
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 29
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 30
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 31
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 32
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 33
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 34
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 35
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 36
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 37
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 38
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 39
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 40
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 41
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 42
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 43
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 44
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 45
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 46
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 47
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 48
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 49
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 50
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 51
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 52
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 53
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 54
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 55
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 56
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 57
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 58
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 59
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 60
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 61
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 62
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 63
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon flow] phase 1 completes with same boss/parts and no overload
+PASS [dragon warning state] phase 2 owns cancellable single/strip telegraph
+PASS [dragon pause state] cancels pending attack and suspends damage
+PASS [dragon ray] base muzzle hits body 64
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 65
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 66
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 67
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 68
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 69
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 70
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 71
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 72
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 73
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 74
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 75
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 76
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 77
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 78
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 79
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 80
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 81
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 82
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 83
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 84
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 85
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 86
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 87
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 88
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 89
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 90
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 91
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 92
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 93
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 94
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 95
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 96
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 97
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 98
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 99
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 100
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 101
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 102
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 103
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 104
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 105
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 106
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 107
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 108
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 109
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 110
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 111
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 112
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 113
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 114
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 115
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 116
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 117
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 118
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 119
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 120
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 121
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 122
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 123
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 124
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 125
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 126
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 127
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 128
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 129
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 130
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 131
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 132
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 133
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 134
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 135
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 136
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon flow] phase 2 completes with same boss/parts and no overload
+PASS [dragon warning state] phase 3 owns cancellable single/strip telegraph
+PASS [dragon pause state] cancels pending attack and suspends damage
+PASS [dragon ray] base muzzle hits body 137
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 138
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 139
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 140
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 141
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 142
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 143
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 144
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 145
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 146
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 147
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 148
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 149
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 150
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 151
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 152
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 153
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 154
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 155
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 156
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 157
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 158
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 159
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 160
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 161
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 162
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 163
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 164
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 165
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 166
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 167
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 168
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 169
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 170
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 171
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 172
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 173
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 174
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 175
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 176
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 177
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 178
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 179
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 180
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 181
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 182
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 183
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 184
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 185
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 186
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 187
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 188
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 189
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 190
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 191
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 192
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 193
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 194
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 195
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 196
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 197
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 198
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 199
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 200
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 201
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 202
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 203
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 204
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 205
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 206
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 207
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon ray] base muzzle hits body 208
+PASS [dragon damage] effective ordinary shot with armor intact
+PASS [dragon flow] phase 3 completes with same boss/parts and no overload
+PASS [dragon flow] death wins directly
+PASS [settlement state] early boss death pays remaining chapter rewards exactly once
+PASS [state] optional parts accept reverse order
+PASS [migration state] valid v1 save restarts current short node without interpreting obsolete completion
+PASS [migration state] paid old upgrade resumes next short node without repayment or altering original snapshot
+PASS [migration state] already-paid old boss death completes without another spawn/kill bounty
+PASS [save] compact checkpoint keeps campaign decisions and restarts current stage simulation
+PASS [state] cutting ordinary reinforcement preserves all four required saboteurs
+PASS [lifecycle] exit detaches ownership and cancels attacks
+PASS [boundary] never entered Play Mode
+NOT MEASURED: real touch input/phone comprehension, runtime NavMesh carving update, frame rate and camera motion. Collider/ray/Move checks above run synchronously in Edit Mode.

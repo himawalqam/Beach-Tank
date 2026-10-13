@@ -1,0 +1,14 @@
+Chapter retry: System.InvalidOperationException: Free result retry starts stage one with full new-run HP/ammo for chapter 2 (wave=3, phase=Combat, hp=50/100, ammo=2/36, reserve=11 expected=150)
+  at BeachChapterRetryValidation.Check (System.Boolean condition, System.String label, System.Collections.Generic.List`1[T] log) [0x0001b] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachChapterRetryValidation.cs:19 
+  at BeachChapterRetryValidation.Run () [0x0089b] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachChapterRetryValidation.cs:118 
+  at PipelineEvaluation.PipelineEval_b3cd881a+<>c.<Execute>b__0_3 () [0x00000] in <5dd6b5f9c0014c009f76239ab235f322>:0 
+  at PipelineEvaluation.PipelineEval_b3cd881a+<>c__DisplayClass0_0.<Execute>b__0 (System.String name, System.Func`1[TResult] test) [0x00002] in <5dd6b5f9c0014c009f76239ab235f322>:0 
+Rescue/grid operation flow: System.InvalidOperationException: Street combat recreates only the remaining local risk 1
+  at BeachCampaignOperationsValidation.Check (System.Boolean valid, System.String label, System.Collections.Generic.List`1[T] log) [0x0001b] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCampaignOperationsValidation.cs:25 
+  at BeachCampaignOperationsValidation+<>c__DisplayClass7_0.<ValidateFlow>b__0 (System.Boolean valid, System.String label) [0x00000] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCampaignOperationsValidation.cs:81 
+  at BeachCampaignOperationsValidation.ValidateFlow (System.String outputDirectory) [0x01063] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCampaignOperationsValidation.cs:180 
+  at BeachCampaignOperationsValidation+<>c__DisplayClass6_0.<Flow>b__0 () [0x00000] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCampaignOperationsValidation.cs:77 
+  at BeachValidationStorageScope.Run (System.Func`1[TResult] validation) [0x00006] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachValidationStorageScope.cs:40 
+  at BeachCampaignOperationsValidation.Flow (System.String outputDirectory) [0x0000c] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCampaignOperationsValidation.cs:77 
+  at PipelineEvaluation.PipelineEval_b3cd881a+<>c.<Execute>b__0_5 () [0x00000] in <5dd6b5f9c0014c009f76239ab235f322>:0 
+  at PipelineEvaluation.PipelineEval_b3cd881a+<>c__DisplayClass0_0.<Execute>b__0 (System.String name, System.Func`1[TResult] test) [0x00002] in <5dd6b5f9c0014c009f76239ab235f322>:0 

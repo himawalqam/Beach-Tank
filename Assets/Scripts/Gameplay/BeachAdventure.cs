@@ -70,7 +70,7 @@ public sealed class BeachAdventure : MonoBehaviour
         pendingSave = false; nextSave = Time.unscaledTime + 4f;
         health.SetEncounterMaxHealth(baseHealth);
         combat.ConfigureAdventure(BeachEconomy.SelectedWeapon(owner.Progress), 1);
-        Message(owner.Run.IsTacticalPrototype ? "取药送回救护站 · 指挥站与起重机均可跳过" : "冲刺与" + novaTitle + " · 能量整章共用"); Refresh();
+        Message(owner.Run.IsTacticalPrototype ? "取药送回救护站 · 指挥站与起重机均可跳过" : "冲刺与" + novaTitle + "已就绪 · 三阶段共用次数"); Refresh();
     }
     public void RecordDefeat(bool boss)
     {
@@ -91,12 +91,14 @@ public sealed class BeachAdventure : MonoBehaviour
     public void RestoreProgress(BeachChapterCheckpoint checkpoint)
     {
         Model.Restore(checkpoint.level, checkpoint.experience);
+        checkpoint.MigrateAbilityUsage();
+        Energy.Restore(Energy.Dash, Energy.Skill, Energy.DashAdUsed, Energy.SkillAdUsed, checkpoint.dashUses, checkpoint.skillUses);
         if (checkpoint.resourceVersion == 1)
         {
             bool sameCharacter = checkpoint.characterId == owner.CharacterId;
             float maximum = sameCharacter ? checkpoint.playerMaxHealth : baseHealth;
             health.RestoreChapterHealth(maximum, Mathf.Min(maximum,checkpoint.playerHealth));
-            Energy.Restore(checkpoint.dashEnergy, checkpoint.skillEnergy, checkpoint.dashAdUsed, checkpoint.skillAdUsed);
+            Energy.Restore(checkpoint.dashEnergy, checkpoint.skillEnergy, checkpoint.dashAdUsed, checkpoint.skillAdUsed, checkpoint.dashUses, checkpoint.skillUses);
             dashReady = Time.time + checkpoint.dashRemaining; novaReady = Time.time + checkpoint.skillRemaining;
             if (sameCharacter)
             {
@@ -108,6 +110,7 @@ public sealed class BeachAdventure : MonoBehaviour
     }
     public void CaptureResources(BeachChapterCheckpoint checkpoint)
     {
+        checkpoint.abilityUsageVersion = 1; checkpoint.dashUses = Energy.DashUses; checkpoint.skillUses = Energy.SkillUses;
         checkpoint.dashEnergy = Energy.Dash; checkpoint.skillEnergy = Energy.Skill;
         checkpoint.dashAdUsed = Energy.DashAdUsed; checkpoint.skillAdUsed = Energy.SkillAdUsed;
         checkpoint.dashRemaining = DashRemaining; checkpoint.skillRemaining = NovaRemaining;
@@ -115,8 +118,13 @@ public sealed class BeachAdventure : MonoBehaviour
         checkpoint.shieldRemaining = health.ShieldRemaining; checkpoint.reductionRemaining = health.ReductionRemaining;
     }
     public void EndStage() => skills.ClearWorld();
+    public void RestartAbilities()
+    {
+        Energy.Reset(); dashReady = novaReady = 0f; Refresh();
+    }
     public void Dash()
     {
+        if (CanAct() && Energy.DashUsesRemaining == 0) { Message("本章冲刺次数已用尽"); return; }
         if (!CanAct() || !owner.CanDash || DashRemaining > 0f || !Energy.CanSpend(true, BeachAbilityEnergy.DashCost) || !player.BeginDash()) return;
         Energy.Spend(true, BeachAbilityEnergy.DashCost);
         dashReady = Time.time + dashDuration * (buildCombat.LowHealth ? .7f : 1f);
@@ -127,6 +135,7 @@ public sealed class BeachAdventure : MonoBehaviour
     }
     public void Nova()
     {
+        if (CanAct() && Energy.SkillUsesRemaining == 0) { Message("本章角色技能次数已用尽"); return; }
         if (!CanAct() || NovaRemaining > 0f || !Energy.CanSpend(false, SkillCost)) return;
         if (!skills.TryActivate(ability.Skill)) { Message(skills.FailureMessage); return; }
         Energy.Spend(false, SkillCost);
@@ -141,9 +150,9 @@ public sealed class BeachAdventure : MonoBehaviour
                 if (enemy != null && enemy.State != EnemyAI.AIState.Dead && (enemy.transform.position - player.transform.position).sqrMagnitude <= 36f) buildCombat.NovaHit(enemy.GetComponent<Health>());
             }
         }
-        Message(novaTitle + " · 消耗 " + SkillCost + " 能量"); owner.SaveResourceCheckpoint();
+        Message(novaTitle); owner.SaveResourceCheckpoint();
     }
-    private bool CanAct() => owner != null && owner.Run.Phase == BeachRunPhase.Combat && input.GameplayEnabled && !health.IsDead && Time.timeScale > 0f;
+    private bool CanAct() => owner != null && owner.Run.Phase == BeachRunPhase.Combat && input.GameplayEnabled && !health.IsDead && !player.IsStaggered && Time.timeScale > 0f;
     public void AwardObjectiveExperience(int amount)
     {
         Model.AddExperience(amount);

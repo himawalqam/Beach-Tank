@@ -1,0 +1,328 @@
+PASS Actual-town required points are reachable 6/1
+PASS Formal chapter six uses preparation without becoming the no-reward sample
+PASS [navigation] complete authored route to legal direct medicine pickup from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(40.00, -12.13, -39.60) status=PathComplete
+PASS [controller Move] walked route to direct medicine pickup at (39.95, -12.19, -39.71) distance=0.1172432 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Formal direct route picks up medicine without a skill or extra button
+PASS [navigation] complete authored route to legal direct medicine delivery from=(39.95, -12.19, -39.71) sampled=(39.95, -12.13, -39.71) destination=(15.70, -12.13, -52.00) status=PathComplete
+PASS [controller Move] walked route to direct medicine delivery at (15.83, -12.19, -51.91) distance=0.1569849 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/救护站 · 带药靠近交付
+PASS Strong direct delivery completes and relieves pressure without preparation
+PASS Actual-town required points are reachable 6/1
+PASS [navigation] complete authored route to legal 可选 · 指挥站
+射毁限制装甲与炮兵增援 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(50.00, -12.13, -31.57) status=PathComplete
+PASS [controller Move] walked route to 可选 · 指挥站
+射毁限制装甲与炮兵增援 at (49.87, -12.19, -31.72) distance=0.1948948 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/可选 · 指挥站
+射毁限制装甲与炮兵增援
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 可选 · 指挥站
+射毁限制装甲与炮兵增援 shot 10
+PASS Ordinary gun damage destroys the visible target 可选 · 指挥站
+射毁限制装甲与炮兵增援
+PASS Command suppression is optional and ordinary reinforcements remain allowed
+PASS Actual town supplies a legal optional crane landing
+PASS [navigation] complete authored route to legal optional crane console from=(49.87, -12.19, -31.72) sampled=(49.87, -12.13, -31.72) destination=(28.75, -12.13, -23.00) status=PathComplete
+PASS [controller Move] walked route to optional crane console at (28.86, -12.19, -23.06) distance=0.1252104 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 6 · 海龟保育湾/可选 · 起重机
+交互并停留三秒形成掩体
+PASS Optional crane starts through the existing interact action
+PASS Real incoming damage interrupts crane preparation without consuming it
+PASS Interrupted crane remains free to retry
+PASS Prepared crate supplies a real collider and carving configuration
+PASS Prepared crate blocks an actual horizontal bullet ray
+PASS Campaign capture retains both optional rescue choices
+PASS Actual-town required points are reachable 6/2
+PASS Preparation changes the following rescue stage with visible cover
+PASS One escaped saboteur leaves recoverable damage rather than instant failure
+PASS Actual-town required points are reachable 6/3
+PASS Station damage and preparation carry into the final rescue stage
+PASS Actual-town required points are reachable 6/3
+PASS Resuming recreates known rescue integrity and the prepared cover
+PASS Actual-town required points are reachable 8/1
+PASS [navigation] complete authored route to legal 本区炮台
+射毁解除当前区域炮击 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(27.00, -9.73, 17.54) status=PathComplete
+PASS [controller Move] walked route to 本区炮台
+射毁解除当前区域炮击 at (26.99, -9.79, 17.38) distance=0.1650693 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区炮台
+射毁解除当前区域炮击
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 10
+PASS Ordinary gun damage destroys the visible target 本区炮台
+射毁解除当前区域炮击
+PASS [navigation] complete authored route to legal 本区信号塔
+射毁限制本区域补充 from=(26.99, -9.79, 17.38) sampled=(26.99, -9.73, 17.38) destination=(35.25, -9.71, 13.00) status=PathComplete
+PASS [controller Move] walked route to 本区信号塔
+射毁限制本区域补充 at (35.16, -9.79, 13.05) distance=0.1095509 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区信号塔
+射毁限制本区域补充
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 10
+PASS Ordinary gun damage destroys the visible target 本区信号塔
+射毁限制本区域补充
+PASS Shooting both local towers leaves the unique remote choice available 0
+PASS [navigation] complete authored route to legal main-grid interface 0 from=(35.16, -9.79, 13.05) sampled=(35.16, -9.71, 13.05) destination=(38.00, -9.73, 25.40) status=PathComplete
+PASS [controller Move] walked route to main-grid interface 0 at (37.96, -9.79, 25.21) distance=0.1920631 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Main-grid intervention begins through visible interface 0
+PASS Incoming damage cancels unfinished intervention without consuming its charge 0
+PASS Main-grid intervention can restart 0
+PASS Pause cancels unfinished intervention and freezes its effect 0
+PASS Unspent intervention resumes after pause 0
+PASS One verified operation chooses exactly one main grid and stops the stage 0
+PASS Actual-town required points are reachable 8/2
+PASS [navigation] complete authored route to legal street combat area 0 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(50.00, -12.13, -31.57) status=PathComplete
+PASS [controller Move] walked route to street combat area 0 at (49.87, -12.19, -31.72) distance=0.1948948 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区信号塔
+射毁限制本区域补充
+PASS Street combat recreates only the remaining local risk 0
+PASS [navigation] complete authored route to legal 本区信号塔
+射毁限制本区域补充 from=(49.87, -12.19, -31.72) sampled=(49.87, -12.13, -31.72) destination=(50.00, -12.13, -31.57) status=PathComplete
+PASS [controller Move] walked route to 本区信号塔
+射毁限制本区域补充 at (49.87, -12.19, -31.72) distance=0.1948948 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区信号塔
+射毁限制本区域补充
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 10
+PASS Ordinary gun damage destroys the visible target 本区信号塔
+射毁限制本区域补充
+PASS Shooting the surviving local device gives a stage-only advantage 0
+PASS Actual-town required points are reachable 8/3
+PASS Core combat retains the unchosen offshore source 0
+PASS [navigation] complete authored route to legal 据点核心 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(13.00, -12.13, -53.57) status=PathComplete
+PASS [controller Move] walked route to 据点核心 at (13.09, -12.19, -53.72) distance=0.1809482 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/据点核心
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 10
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 11
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 12
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 13
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 14
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 15
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 16
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 17
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 18
+PASS Ordinary gun damage destroys the visible target 据点核心
+PASS Core destruction immediately stops remaining danger 0
+PASS Actual-town required points are reachable 8/1
+PASS [navigation] complete authored route to legal 本区炮台
+射毁解除当前区域炮击 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(27.00, -9.73, 17.54) status=PathComplete
+PASS [controller Move] walked route to 本区炮台
+射毁解除当前区域炮击 at (26.99, -9.79, 17.38) distance=0.1650693 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区炮台
+射毁解除当前区域炮击
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 10
+PASS Ordinary gun damage destroys the visible target 本区炮台
+射毁解除当前区域炮击
+PASS [navigation] complete authored route to legal 本区信号塔
+射毁限制本区域补充 from=(26.99, -9.79, 17.38) sampled=(26.99, -9.73, 17.38) destination=(35.25, -9.71, 13.00) status=PathComplete
+PASS [controller Move] walked route to 本区信号塔
+射毁限制本区域补充 at (35.16, -9.79, 13.05) distance=0.1095509 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区信号塔
+射毁限制本区域补充
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 本区信号塔
+射毁限制本区域补充 shot 10
+PASS Ordinary gun damage destroys the visible target 本区信号塔
+射毁限制本区域补充
+PASS Shooting both local towers leaves the unique remote choice available 1
+PASS [navigation] complete authored route to legal main-grid interface 1 from=(35.16, -9.79, 13.05) sampled=(35.16, -9.71, 13.05) destination=(18.60, -9.73, 15.00) status=PathComplete
+PASS [controller Move] walked route to main-grid interface 1 at (18.75, -9.79, 14.99) distance=0.1488612 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS Main-grid intervention begins through visible interface 1
+PASS Incoming damage cancels unfinished intervention without consuming its charge 1
+PASS Main-grid intervention can restart 1
+PASS Pause cancels unfinished intervention and freezes its effect 1
+PASS Unspent intervention resumes after pause 1
+PASS One verified operation chooses exactly one main grid and stops the stage 1
+PASS Actual-town required points are reachable 8/2
+PASS [navigation] complete authored route to legal street combat area 1 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(25.00, -12.13, -45.46) status=PathComplete
+PASS [controller Move] walked route to street combat area 1 at (25.01, -12.19, -45.62) distance=0.1643002 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区炮台
+射毁解除当前区域炮击
+PASS Street combat recreates only the remaining local risk 1
+PASS [navigation] complete authored route to legal 本区炮台
+射毁解除当前区域炮击 from=(25.01, -12.19, -45.62) sampled=(25.01, -12.13, -45.62) destination=(25.00, -12.13, -45.46) status=PathComplete
+PASS [controller Move] walked route to 本区炮台
+射毁解除当前区域炮击 at (25.01, -12.19, -45.62) distance=0.1643002 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区炮台
+射毁解除当前区域炮击
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 10
+PASS Ordinary gun damage destroys the visible target 本区炮台
+射毁解除当前区域炮击
+PASS Shooting the surviving local device gives a stage-only advantage 1
+PASS Actual-town required points are reachable 8/3
+PASS Core combat retains the unchosen offshore source 1
+PASS [navigation] complete authored route to legal 本区炮台
+射毁解除当前区域炮击 from=(27.00, -12.07, -77.00) sampled=(27.00, -12.13, -77.00) destination=(25.00, -12.13, -45.46) status=PathComplete
+PASS [controller Move] walked route to 本区炮台
+射毁解除当前区域炮击 at (25.01, -12.19, -45.62) distance=0.1643002 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/本区炮台
+射毁解除当前区域炮击
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 本区炮台
+射毁解除当前区域炮击 shot 10
+PASS Ordinary gun damage destroys the visible target 本区炮台
+射毁解除当前区域炮击
+PASS Destroying the local core-area cannon does not finish the objective
+PASS [navigation] complete authored route to legal 据点核心 from=(25.01, -12.19, -45.62) sampled=(25.01, -12.13, -45.62) destination=(14.75, -12.13, -52.00) status=PathComplete
+PASS [controller Move] walked route to 据点核心 at (14.82, -12.19, -51.96) distance=0.08273619 nearby=Asian Coastal Town/Coastal terraces and tidal inlet,Chapter 8 · 炮列沉默/据点核心
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 1
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 2
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 3
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 4
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 5
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 6
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 7
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 8
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 9
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 10
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 11
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 12
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 13
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 14
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 15
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 16
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 17
+PASS Actual base-gun muzzle reaches visible operation target 据点核心 shot 18
+PASS Ordinary gun damage destroys the visible target 据点核心
+PASS Core destruction immediately stops remaining danger 1
+PASS Actual-town required points are reachable 8/2
+PASS Legacy double-grid shutdown preserves both advantages without granting another charge
+PASS Validation never entered Play Mode
+NOT MEASURED: touch input, combat difficulty, runtime carving, actual enemy decision loops and frame rate. Controller movement and rays were synchronous Edit Mode checks.

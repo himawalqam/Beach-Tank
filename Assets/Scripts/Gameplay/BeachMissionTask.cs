@@ -53,12 +53,13 @@ public sealed partial class BeachChapterMission
     }
     public bool UsesAuthoredEntries => TaskActive;
     public int ClosedEntryLane => TaskActive && stage.Task == BeachTaskKind.RepairRoute && taskIndex > 0 ? 0 : -1;
-    private string TaskAction => !active || !TaskActive || ObjectiveComplete ? null : HasTaskVariant ? TaskVariantAction : stage.Task == BeachTaskKind.RepairRoute && taskIndex < taskPoints.Count && CloseTo(taskPoints[taskIndex])
+    private string TaskAction => !active || !TaskActive || ObjectiveComplete ? null : PilotTask ? PilotTaskAction : HasTaskVariant ? TaskVariantAction : stage.Task == BeachTaskKind.RepairRoute && taskIndex < taskPoints.Count && CloseTo(taskPoints[taskIndex])
         ? taskWorking ? "抢修中" : "启动控制装置" : stage.Task == BeachTaskKind.Evacuation && CloseTo(taskPoints[0])
         ? !taskStarted ? "启动撤离装置" : taskFacility != null && taskFacility.CurrentHealth < taskFacility.MaxHealth && taskRepairCooldown <= 0f ? "维修撤离装置" : null : null;
     private void BeginTask()
     {
         taskIndex = 0; taskHold = taskLaunch = taskRepairCooldown = 0f; taskWorking = taskStarted = false;
+        if (PilotTask) { BeginPilotTask(); CreateTaskBeacon(); SpawnInteractiveProps(stageWave); RefreshTask(); return; }
         if (BeginTaskVariant()) { CreateTaskBeacon(); SpawnInteractiveProps(stageWave); RefreshTask(); return; }
         if (stage.Task == BeachTaskKind.RepairRoute)
         {
@@ -92,6 +93,7 @@ public sealed partial class BeachChapterMission
     }
     private bool TryTaskInteract()
     {
+        if (PilotTask) return TryPilotTaskInteract();
         if (HasTaskVariant) return TryTaskVariantInteract();
         if (TaskAction == null || taskWorking) return false;
         if (stage.Task == BeachTaskKind.RepairRoute) { taskWorking = true; taskHold = 0f; }
@@ -101,6 +103,7 @@ public sealed partial class BeachChapterMission
     }
     private void TickTask(float delta)
     {
+        if (PilotTask) { TickPilotTask(delta); if (ObjectiveComplete) RelievePressure(); RefreshTask(); return; }
         if (HasTaskVariant) { TickTaskVariant(delta); if (ObjectiveComplete) RelievePressure(); RefreshTask(); return; }
         taskRepairCooldown = Mathf.Max(0f,taskRepairCooldown-delta);
         if (stage.Task == BeachTaskKind.RepairRoute && taskWorking)
@@ -127,6 +130,7 @@ public sealed partial class BeachChapterMission
     private void RefreshTask()
     {
         if (ObjectiveComplete) { ObjectiveStatus = "任务完成 · 增援停止 · 危险解除"; if (beacon != null) beacon.gameObject.SetActive(false); return; }
+        if (PilotTask) { RefreshPilotTask(); return; }
         if (HasTaskVariant) { RefreshTaskVariant(); return; }
         int index = stage.Task == BeachTaskKind.Evacuation ? taskLaunch >= stage.Seconds ? 1 : 0 : Mathf.Min(taskIndex,taskPoints.Count-1);
         ObjectivePosition = taskPoints[index].position;

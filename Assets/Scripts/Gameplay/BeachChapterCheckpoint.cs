@@ -13,12 +13,16 @@ public sealed class BeachChapterCheckpoint
     public int[] upgrades = new int[6];
     public int level = 1, experience;
     public int resourceVersion;
+    public int abilityUsageVersion, dashUses, skillUses;
     public string characterId;
     public float playerHealth, playerMaxHealth, dashRemaining, skillRemaining, recoverySpent;
     public int dashEnergy = 100, skillEnergy = 100, weapon, loadedAmmo, reserveAmmo;
     public bool dashAdUsed, skillAdUsed, recoveryUnlocked, revivePending;
+    public int healthRecoveryOfferedMask, healthRecoveryUsedMask;
     public float shield, shieldRemaining, reductionRemaining, overclockRemaining;
     public int operationCampaign;
+    public bool rescueIntegrityKnown;
+    public float rescueIntegrity;
     public float finalBossHealth; // Additive field: old checkpoints default to zero and retain their existing restart behavior.
     public int taskRewardStage, taskRewardChoice; // Preserve one-time support choices while the world stage restarts.
     // Current stage restarts on resume. World/enemy/objective simulation is not saved.
@@ -32,6 +36,11 @@ public sealed class BeachChapterCheckpoint
     {
         get
         {
+            if (healthRecoveryOfferedMask < 0 || healthRecoveryOfferedMask > 7 || healthRecoveryUsedMask < 0 || healthRecoveryUsedMask > 7
+                || (healthRecoveryUsedMask & ~healthRecoveryOfferedMask) != 0) return false;
+            if (!Finite(rescueIntegrity) || rescueIntegrity < 0f || rescueIntegrity > 100f) return false;
+            if (abilityUsageVersion < 0 || abilityUsageVersion > 1 || dashUses < 0 || dashUses > BeachAbilityEnergy.DashUseLimit
+                || skillUses < 0 || skillUses > BeachAbilityEnergy.SkillUseLimit) return false;
             if (resourceVersion < 0 || resourceVersion > 1 || resourceVersion == 1 && (string.IsNullOrEmpty(characterId) || characterId.Length > 64
                 || !Finite(playerMaxHealth) || playerMaxHealth < 1f || playerMaxHealth > 10000f || !Finite(playerHealth) || playerHealth < 0f || playerHealth > playerMaxHealth
                 || dashEnergy < 0 || dashEnergy > 100 || skillEnergy < 0 || skillEnergy > 100 || !Finite(dashRemaining) || dashRemaining < 0f || dashRemaining > 60f
@@ -68,6 +77,20 @@ public sealed class BeachChapterCheckpoint
         }
     }
     private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+    public void MigrateAbilityUsage()
+    {
+        if (abilityUsageVersion != 0 || !Valid) return;
+        // Legacy energy is the only usage history. Include verified ad energy so a resume cannot replenish consumed activations.
+        if (resourceVersion == 1)
+        {
+            int dashSpent = Math.Max(0, BeachAbilityEnergy.Capacity + (dashAdUsed ? BeachAbilityEnergy.AdAmount : 0) - dashEnergy);
+            int skillSpent = Math.Max(0, BeachAbilityEnergy.Capacity + (skillAdUsed ? BeachAbilityEnergy.AdAmount : 0) - skillEnergy);
+            int cost = BeachCharacterAbilities.Get(characterId).Cost;
+            dashUses = Math.Min(BeachAbilityEnergy.DashUseLimit, (dashSpent + BeachAbilityEnergy.DashCost - 1) / BeachAbilityEnergy.DashCost);
+            skillUses = Math.Min(BeachAbilityEnergy.SkillUseLimit, (skillSpent + cost - 1) / cost);
+        }
+        abilityUsageVersion = 1;
+    }
     public static BeachChapterCheckpoint MigrateOperation(BeachChapterCheckpoint previous)
     {
         if (previous == null || previous.operationVersion != 1 || BeachStageCatalog.Get(previous.chapter, previous.wave).Operation == BeachOperationKind.None) return previous;

@@ -64,6 +64,10 @@ public class CameraFollow : MonoBehaviour
     private float recoilYawVelocity;   // 动态左右跳速度
     private float kickOffset;          // 镜头向后砸的位移
     private float kickVelocity;        // 镜头向后砸的速度引用
+    private float impactRemaining;
+    private Quaternion impactRotation = Quaternion.identity;
+    public void ApplyImpact() => impactRemaining = .18f;
+    public void CancelImpact() => impactRemaining = 0f;
 
     private void Start()
     {
@@ -169,10 +173,13 @@ public class CameraFollow : MonoBehaviour
         Vector3 kickPositionOffset = cameraRotation * Vector3.back * kickOffset;
 
         // 将后撞位移叠加到摄像机最终位置上
-        transform.position = currentCameraPosition + kickPositionOffset;
+        float impact = impactRemaining > 0f ? Mathf.Sin((.18f - impactRemaining) * 95f) * (impactRemaining / .18f) : 0f;
+        impactRemaining = Mathf.Max(0f, impactRemaining - Time.deltaTime);
+        transform.position = currentCameraPosition + kickPositionOffset + cameraRotation * new Vector3(impact * .045f, impact * .025f, 0f);
 
-        transform.rotation = Quaternion.Slerp(transform.rotation, cameraRotation,
+        Quaternion baseRotation = Quaternion.Slerp(transform.rotation * Quaternion.Inverse(impactRotation), cameraRotation,
             1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.001f, rotationSmoothTime)));
+        impactRotation = Quaternion.Euler(0f, 0f, impact * 1.2f); transform.rotation = baseRotation * impactRotation;
     }
 
     private Vector3 CheckCameraCollision(Vector3 targetPosition, Vector3 desiredPosition)
@@ -215,6 +222,7 @@ public class CameraFollow : MonoBehaviour
         yaw = target.eulerAngles.y;
         pitch = 15f;
         recoilPitchVelocity = recoilYawVelocity = kickOffset = kickVelocity = 0f;
+        impactRemaining = 0f; impactRotation = Quaternion.identity;
         positionVelocity = Vector3.zero;
         currentDistance = distance;
         currentSideOffset = sideOffset;

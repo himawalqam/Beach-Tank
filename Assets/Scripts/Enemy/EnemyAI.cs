@@ -67,10 +67,12 @@ public class EnemyAI : MonoBehaviour
     public AIState State => currentState;
     public EnemyTactics.Role TacticalRole => role;
     public Transform CombatTarget => playerTarget;
+    public bool SharesSquad(EnemyAI other) => other != null && (squad == null ? other.squad == null : squad == other.squad);
     private EnemySquadCoordinator squad;
     private int flankSide = 1;
     public bool TargetVisible => visible;
     public bool IsDecoyed => decoyOriginal != null;
+    public bool IsBossCombat => configuredBossTier > 0 || bossController != null;
     public void InterruptAttack(float seconds)
     {
         if (currentState == AIState.Dead) return;
@@ -83,8 +85,10 @@ public class EnemyAI : MonoBehaviour
     public bool TrySpecialAttack(float now,float duration) => squad == null || squad.TrySpecial(this,now,duration);
     public void BindSquad(EnemySquadCoordinator value,EnemyTactics.Role assignment,int side)
     {
+        if (squad != null && squad != value) squad.Unregister(this);
         squad = value; role = assignment; flankSide = side;
         cadence = Mathf.Max(.65f,roleIntervalMultipliers[(int)role]); preferredRange = Mathf.Clamp(maintainDistance+(role == EnemyTactics.Role.Sentinel ? 1.3f : 0f),3f,attackRange-1f);
+        UpdateMovementProfile();
     }
     private Transform decoyOriginal;
     private PlayerWaterRefuge decoyRefuge;
@@ -123,21 +127,42 @@ public class EnemyAI : MonoBehaviour
     private float waterHeightOffset;
     private bool visible, hasHome;
     private bool encounterActive = true;
-    private int encounterChapter = 1, configuredBossTier;
+    private int encounterChapter = 1, encounterWave = 1, configuredBossTier;
     private bool bossEnraged;
     private float nextHitReaction;
     private float baseDecisionInterval;
+    private Vector3 lastNavigationGoal;
+    private float nextPathRefresh;
+    private float shieldFacingUntil;
+    private Quaternion shieldAttackFacing;
+    private bool ShieldFacingLocked => archetype != null && archetype.Kind == BeachEnemyKind.Shield && !IsBossCombat && Time.time < shieldFacingUntil;
     private float PressureProgress => encounterChapter <= 3 ? 0f : encounterChapter <= 7 ? .4f : encounterChapter <= Mathf.Max(12,fullPressureChapter+2) ? .65f : encounterChapter <= 18 ? .75f : .85f;
+    private float FireIntervalMultiplier => encounterChapter <= 3 ? Mathf.Max(1f,openingIntervalMultiplier-.15f*(encounterWave-1)) : Mathf.Lerp(openingIntervalMultiplier,1f,PressureProgress);
     public float EffectiveFireInterval => configuredBossTier > 0
         ? bossIntervals[configuredBossTier - 1] * (bossEnraged ? enrageIntervalMultiplier : 1f)
-        : fireRate * cadence * Mathf.Lerp(openingIntervalMultiplier, 1f, PressureProgress);
+        : fireRate * cadence * FireIntervalMultiplier;
     public float EffectiveWindup => Mathf.Max(.55f,attackWindup * Mathf.Lerp(openingWindupMultiplier, 1f, PressureProgress));
     public int EffectiveBurstCount => configuredBossTier > 0 ? Mathf.Clamp(bossBurstCounts[configuredBossTier - 1], 1, 4)
         : encounterChapter >= burstFromChapter ? burstCount : 1;
     public void ConfigureChapterPressure(int chapter)
     {
         encounterChapter = Mathf.Clamp(chapter,1,BeachChapterCatalog.ChapterCount);
-        decisionInterval = baseDecisionInterval*(chapter >= 19 ? .75f : chapter >= 8 ? .8f : chapter >= 4 ? .9f : 1f);
+        encounterWave = 1;
+        decisionInterval = EnemyTactics.DecisionInterval(baseDecisionInterval, encounterChapter);
+        UpdateMovementProfile();
+    }
+    public void ConfigureStagePressure(int chapter,int wave)
+    {
+        ConfigureChapterPressure(chapter); encounterWave = Mathf.Clamp(wave,1,3);
+    }
+    private void UpdateMovementProfile()
+    {
+        if (agent == null || baseSpeed <= 0f || configuredBossTier > 0) return;
+        float speed = baseSpeed * EnemyTactics.MovementMultiplier(role, encounterChapter);
+        var status = GetComponent<BeachEnemyStatus>();
+        if (status != null) status.SetBaseMovementSpeed(speed); else agent.speed = speed;
+        agent.acceleration = Mathf.Max(agent.acceleration, 24f);
+        agent.angularSpeed = Mathf.Max(agent.angularSpeed, 540f);
     }
     private int idleHash, moveHash, attackHash, hitHash, deathHash, playedHash;
     private static readonly int MoveXHash = Animator.StringToHash("MoveX"), MoveZHash = Animator.StringToHash("MoveZ");
@@ -146,11 +171,86 @@ public class EnemyAI : MonoBehaviour
     private bool TargetConcealedByWater => refuge != null && playerTarget == refuge.transform && refuge.IsInWater
         && (habitat == null || !habitat.IsWater);
     private BeachEnemyArchetype archetype;
+    private BeachBossController bossController;
     private BeachOperationEnemy operationEnemy;
+    private readonly Vector3[] chargeCorners = new Vector3[32];
+    private Vector3 chargeRepositionGoal;
+    private float nextChargeReposition;
+    private bool chargeRepositionValid;
     public void BindOperation(BeachOperationEnemy role) => operationEnemy = role;
     public bool OperationInterrupted => !encounterActive || currentState == AIState.Dead || currentState == AIState.Hit && Time.time < stunUntil;
-    public void ArchetypeMove(Vector3 point) { currentState=AIState.Pursue; Navigate(point); UpdateMovementAnimation(); }
+    public bool ArchetypeMove(Vector3 point) { currentState=AIState.Pursue; bool moved=Navigate(point); UpdateMovementAnimation(); return moved; }
     public void ArchetypeStop() { Stop(); UpdateMovementAnimation(); }
+    public void ArchetypeRecover() { CancelPendingShot(); Stop(); Play(hitHash); }
+    public void EndSpecialAttack() { if (squad != null) squad.ReleaseSpecial(this); }
+    public Vector3 PredictTargetPosition(float seconds)
+    {
+        Vector3 known;
+        return squad != null && squad.TryKnown(playerTarget, Time.time, out known) ? squad.Predict(playerTarget, Time.time, seconds) : lastSeenPoint;
+    }
+    public Vector3 PursuitDestination(float range)
+    {
+        Vector3 observed = PredictTargetPosition(.2f);
+        if (role == EnemyTactics.Role.Flanker && squad != null && squad.Coordinated(Time.time))
+            return EnemyTactics.FlankPoint(observed, playerTarget != null ? playerTarget.forward : Vector3.forward, flankSide, range);
+        Vector3 outward = transform.position - observed; outward.y = 0f;
+        return observed + outward.normalized * range;
+    }
+    public bool TryChargeDestination(Vector3 direction, float distance, out Vector3 destination)
+    {
+        destination = transform.position;
+        if (!CanNavigate) return false;
+        return EnemyTactics.TryChargeDestination(agent.nextPosition, direction, distance, NavigationFilter, habitat, waterZone, arena, navigationPath, out destination);
+    }
+    public bool HasChargeEscape(Vector3 direction, float distance)
+    {
+        if (playerTarget == null || agent == null) return false;
+        direction.y = 0f;
+        if (direction.sqrMagnitude < .01f) return false;
+        NavMeshHit start, end, edge;
+        if (!NavMesh.SamplePosition(playerTarget.position, out start, 1.5f, NavigationFilter) || Mathf.Abs(start.position.y - playerTarget.position.y) > 1.5f) return false;
+        Vector3 side = Vector3.Cross(Vector3.up, direction.normalized);
+        for (int sign = -1; sign <= 1; sign += 2)
+        {
+            Vector3 desired = start.position + side * distance * sign;
+            if (!NavMesh.SamplePosition(desired, out end, .2f, NavigationFilter) || (end.position - desired).sqrMagnitude > .04f) continue;
+            if (!NavMesh.Raycast(start.position, end.position, out edge, NavigationFilter)) return true;
+        }
+        return false;
+    }
+    public bool TryChargeRepositionDestination(float preferredRange, float minimumRange, out Vector3 destination)
+    {
+        destination = transform.position;
+        if (agent == null || navigationPath == null || playerTarget == null) return false;
+        Vector3 observed = PredictTargetPosition(.2f), outward = transform.position - observed; outward.y = 0f;
+        if (outward.sqrMagnitude < .01f) outward = transform.forward;
+        outward.Normalize();
+        for (int i = 0; i < 9; i++)
+        {
+            float angle = i == 0 ? 0f : (i + 1) / 2 * 45f * (i % 2 == 0 ? -1f : 1f) * flankSide;
+            Vector3 desired = observed + Quaternion.Euler(0f, angle, 0f) * outward * preferredRange;
+            if (!EnemyTactics.TryNavigationPath(transform.position, desired, identity, NavigationFilter, habitat, waterZone, arena, navigationPath)) continue;
+            int count = navigationPath.GetCornersNonAlloc(chargeCorners);
+            if (count == 0 || count == chargeCorners.Length) continue;
+            Vector3 ground = chargeCorners[count - 1], offset = ground - observed; offset.y = 0f;
+            NavMeshHit edge;
+            if (offset.magnitude < minimumRange || offset.magnitude > preferredRange + 1f || NavMesh.Raycast(ground, observed, out edge, NavigationFilter)) continue;
+            destination = ground; return true;
+        }
+        return false;
+    }
+    public bool ArchetypeChargeReposition(float preferredRange, float minimumRange)
+    {
+        if (!CanNavigate) return false;
+        Vector3 known = PredictTargetPosition(.2f), offset = chargeRepositionGoal - known; offset.y = 0f;
+        if (Time.time >= nextChargeReposition || chargeRepositionValid && offset.magnitude < minimumRange)
+        {
+            nextChargeReposition = Time.time + .35f;
+            chargeRepositionValid = TryChargeRepositionDestination(preferredRange, minimumRange, out chargeRepositionGoal);
+        }
+        return ArchetypeMove(chargeRepositionValid ? chargeRepositionGoal : PursuitDestination(preferredRange));
+    }
+    private NavMeshQueryFilter NavigationFilter => new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
     public void BeginSkillTell() { if (currentState == AIState.Dead) return; CancelPendingShot(); Stop(); Play(attackHash); }
     public void ArchetypeFace(Vector3 direction)
     {
@@ -169,8 +269,9 @@ public class EnemyAI : MonoBehaviour
         health = GetComponent<Health>();
         habitat = GetComponent<EnemyHabitat>();
         archetype = GetComponent<BeachEnemyArchetype>();
+        bossController = GetComponent<BeachBossController>();
         if (shotFeedback == null) shotFeedback = GetComponent<ShotFeedback>();
-        baseSpeed = agent.speed;
+        baseSpeed = agent.speed > .1f ? agent.speed : 3.6f;
         idleHash = Animator.StringToHash(idleAnimation);
         moveHash = Animator.StringToHash(moveAnimation);
         attackHash = Animator.StringToHash(attackAnimation);
@@ -194,7 +295,6 @@ public class EnemyAI : MonoBehaviour
         health.OnDeath += HandleDeath;
         health.OnTakeDamageEvent += HandleTakeDamage;
         squad = null; role = EnemyTactics.Role.Skirmisher;
-        agent.speed = baseSpeed * (role == EnemyTactics.Role.Flanker ? 1.1f : 1f);
         personalHeight = Mathf.Max(0.4f, flightHeight + Random.Range(-heightVariation, heightVariation));
         if (habitat != null) personalHeight = Random.Range(habitat.FlightHeightRange.x, habitat.FlightHeightRange.y);
         waterHeightOffset = 0f;
@@ -202,7 +302,9 @@ public class EnemyAI : MonoBehaviour
         preferredRange = Mathf.Clamp(maintainDistance
             + (role == EnemyTactics.Role.Sentinel ? 1.3f : 0f), 3f, attackRange - 1f);
         cadence = Mathf.Max(.5f, roleIntervalMultipliers[(int)role]) * (1f + (identity % 5) * .025f);
-        encounterChapter = 1; configuredBossTier = 0; bossEnraged = false; nextHitReaction = 0f;
+        encounterChapter = encounterWave = 1; configuredBossTier = 0; bossEnraged = false; nextHitReaction = shieldFacingUntil = 0f;
+        decisionInterval = EnemyTactics.DecisionInterval(baseDecisionInterval, encounterChapter);
+        UpdateMovementProfile(); nextPathRefresh = nextChargeReposition = 0f; chargeRepositionValid = false;
         agent.baseOffset = personalHeight;
         agent.avoidancePriority = 25 + identity * 7 % 50;
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
@@ -236,7 +338,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (playerTarget != target)
         {
-            CancelPendingShot(); visible = false; lastSeenAt = float.NegativeInfinity; nextThink = 0f;
+            CancelPendingShot(); visible = false; lastSeenAt = float.NegativeInfinity; nextThink = nextChargeReposition = 0f; chargeRepositionValid = false;
         }
         playerTarget = target;
         playerCollider = target != null ? target.GetComponent<Collider>() : null;
@@ -291,17 +393,19 @@ public class EnemyAI : MonoBehaviour
             Vector3 lockedAim;
             if (attackSchedule.TryRelease(Time.time, out lockedAim))
             {
-                if (CanSeePlayer(false)) FireAtLockedPoint(lockedAim);
+                if (CanSeePlayer(false) && !AllyBlocksFire()) FireAtLockedPoint(lockedAim);
                 else CancelPendingShot();
             }
         }
         else if (visible && currentState == AIState.Engage && CanNavigate && !agent.pathPending)
         {
             Vector3 aim = playerCollider != null ? playerCollider.bounds.center : playerTarget.position + Vector3.up;
-            if (attackSchedule.TryBegin(Time.time, EffectiveFireInterval, EffectiveWindup, aim, EffectiveBurstCount, burstInterval))
+            if (Time.time >= attackSchedule.NextAttackTime && (squad == null || squad.TryFire(this, Time.time))
+                && attackSchedule.TryBegin(Time.time, EffectiveFireInterval, EffectiveWindup, aim, EffectiveBurstCount, burstInterval))
             {
                 Stop();
                 Play(attackHash);
+                LockShieldFacing(aim);
                 if (shotFeedback != null) shotFeedback.BeginCharge(firePoint, aim, EffectiveWindup);
             }
         }
@@ -332,6 +436,7 @@ public class EnemyAI : MonoBehaviour
     }
     private void Think()
     {
+        if (ShieldFacingLocked) { currentState = AIState.Engage; Stop(); return; }
         // Agent avoidance can nudge even a valid path beyond the shore. Repair only this
         // agent's runtime position, never terrain or the baked mesh.
         NavMeshHit habitatGround;
@@ -396,21 +501,24 @@ public class EnemyAI : MonoBehaviour
         bool retreat = health.CurrentHealth < health.MaxHealth * retreatHealthFraction;
         bool allyBlocking = distance <= attackRange && AllyBlocksFire();
         if (retreat) radius = attackRange + 3f;
-        else if (encounterChapter >= 4 && role == EnemyTactics.Role.Flanker && (encounterChapter < 8 || squad == null || squad.Coordinated(Time.time))) angle = flankSide*(encounterChapter >= 8 ? 60f : 32f);
         if (allyBlocking) angle += identity % 2 == 0 ? 45f : -45f;
         Vector3 separation = GetSeparation();
-        // Approach from the current lane, with a modest fixed flank. Stable positions allow readable attacks.
         Vector3 outward = -delta.normalized;
         if(outward.sqrMagnitude < .1f) outward = transform.forward;
-        Vector3 goal = lastSeenPoint + Quaternion.Euler(0,angle,0)*outward*radius + separation;
+        Vector3 goal = PredictTargetPosition(.2f) + Quaternion.Euler(0,angle,0)*outward*radius + separation;
+        if (!retreat && !allyBlocking && role == EnemyTactics.Role.Flanker && squad != null && squad.Coordinated(Time.time) && distance < attackRange + 5f)
+            goal = PursuitDestination(radius) + separation;
+        Vector3 ordinaryGoal = goal;
         if (squad != null) goal = squad.Formation(this,lastSeenPoint,goal,retreat,Time.time);
+        Vector3 toGoal = transform.position - goal; toGoal.y = 0f;
+        bool formationMove = (goal - ordinaryGoal).sqrMagnitude > 1f && toGoal.sqrMagnitude > 2.25f;
+        bool flankMove = role == EnemyTactics.Role.Flanker && toGoal.sqrMagnitude > 4f && !attackSchedule.IsPending;
         currentState = retreat ? AIState.Retreat : distance > attackRange ? AIState.Pursue
-            : allyBlocking || separation.sqrMagnitude > 0.5f || distance < 3f ? AIState.Reposition : AIState.Engage;
+            : allyBlocking || formationMove || separation.sqrMagnitude > 0.5f || distance < 3f || flankMove ? AIState.Reposition : AIState.Engage;
         if (archetype != null && archetype.Kind == BeachEnemyKind.Shield && squad != null && (goal-transform.position).sqrMagnitude > 9f) currentState = AIState.Reposition;
         if (currentState != AIState.Engage) CancelPendingShot();
         if (!attackSchedule.IsPending)
         {
-            Vector3 toGoal = transform.position - goal; toGoal.y = 0f;
             if (currentState == AIState.Engage && distance >= preferredRange - 1f) Stop();
             else Navigate(goal);
         }
@@ -430,28 +538,13 @@ public class EnemyAI : MonoBehaviour
     {
         if (!CanNavigate) return false;
         if (arena != null) desired = arena.Clamp(desired, 2f);
-        NavMeshHit hit;
-        for (int i = 0; i < 5; i++)
-        {
-            Vector3 candidate = i == 0 ? desired : EnemyTactics.Slot(desired, identity + i, 1f + i * 0.7f, 0f);
-            if (arena != null) candidate = arena.Clamp(candidate, 2f);
-            if (habitat != null)
-            {
-                Vector3 projected;
-                if (!habitat.TryProject(candidate, waterZone, arena, agent.areaMask, out projected)) continue;
-                candidate = projected;
-            }
-            if (!NavMesh.SamplePosition(candidate, out hit, 3f, agent.areaMask)) continue;
-            if (arena != null && !arena.Contains(hit.position, 1.5f)) continue;
-            if (habitat != null ? !habitat.Allows(hit.position, waterZone, arena)
-                : waterZone != null && !waterZone.IsDryGround(hit.position)) continue;
-            if (!agent.CalculatePath(hit.position, navigationPath) || navigationPath.status != NavMeshPathStatus.PathComplete) continue;
-            if (habitat != null && !habitat.AllowsPath(navigationPath, waterZone, arena)) continue;
-            agent.isStopped = false;
-            return agent.SetPath(navigationPath);
-        }
-        Stop();
-        return false;
+        if (agent.hasPath && !agent.pathPending && !agent.isPathStale && agent.pathStatus == NavMeshPathStatus.PathComplete
+            && (desired - lastNavigationGoal).sqrMagnitude < .64f && Time.time < nextPathRefresh)
+        { agent.isStopped = false; return true; }
+        if (!EnemyTactics.TryNavigationPath(agent.nextPosition, desired, identity, NavigationFilter, habitat, waterZone, arena, navigationPath)) { Stop(); return false; }
+        agent.isStopped = false;
+        if (!agent.SetPath(navigationPath)) { Stop(); return false; }
+        lastNavigationGoal = desired; nextPathRefresh = Time.time + .25f; return true;
     }
     private void Stop() { if (CanNavigate) agent.isStopped = true; }
     private void UpdateHoverHeight(float now, float deltaTime)
@@ -485,9 +578,18 @@ public class EnemyAI : MonoBehaviour
     }
     private void Face(Vector3 direction)
     {
+        if (ShieldFacingLocked) { transform.rotation = shieldAttackFacing; archetype.RefreshShieldVisual(); return; }
         direction.y = 0f;
         if (direction.sqrMagnitude > 0.01f)
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * 6f);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * 10f);
+    }
+    private void LockShieldFacing(Vector3 aim)
+    {
+        if(archetype==null || archetype.Kind!=BeachEnemyKind.Shield || IsBossCombat)return;
+        Vector3 direction=aim-transform.position;direction.y=0f;if(direction.sqrMagnitude<.01f)return;
+        shieldAttackFacing=Quaternion.LookRotation(direction);
+        shieldFacingUntil=Time.time+Mathf.Max(.6f,EffectiveWindup+(EffectiveBurstCount-1)*burstInterval+.1f);
+        transform.rotation=shieldAttackFacing;archetype.RefreshShieldVisual();
     }
     private void HandleTakeDamage(float amount)
     {
@@ -497,8 +599,9 @@ public class EnemyAI : MonoBehaviour
         if (Time.time < nextHitReaction) return;
         nextHitReaction = Time.time + hitReactionCooldown;
         currentState = AIState.Hit;
-        stunUntil = Time.time + hitStunDuration;
+        stunUntil = Time.time + Mathf.Min(hitStunDuration, .3f);
         CancelPendingShot();
+        if (archetype != null) archetype.Cancel();
         attackSchedule.DelayUntil(stunUntil + .15f);
         Stop();
         Play(hitHash);
@@ -544,6 +647,7 @@ public class EnemyAI : MonoBehaviour
     private void CancelPendingShot()
     {
         attackSchedule.CancelPending();
+        shieldFacingUntil = 0f;
         if (shotFeedback != null) shotFeedback.CancelCharge();
     }
     public void SetEncounterActive(bool active)
@@ -559,6 +663,7 @@ public class EnemyAI : MonoBehaviour
             decoyOriginal = null; decoyRefuge = null; ConfigureTarget(original, originalRefuge);
         }
         activeEnemies.Remove(this);
+        if (squad != null) squad.Unregister(this);
         if (health != null) { health.OnDeath -= HandleDeath; health.OnTakeDamageEvent -= HandleTakeDamage; }
         CancelPendingShot();
     }

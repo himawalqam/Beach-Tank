@@ -135,7 +135,7 @@ public class EnemyDirector : MonoBehaviour
     public void SetTacticalPrototypeStage() { SetStage(6, 1); stageDefinition = BeachTacticalPlan.Stage; }
     public void SuppressTacticalEliteArrivals()
     {
-        if (stageDefinition != BeachTacticalPlan.Stage || operationPlan == null) return;
+        if (mission == null || !mission.UsesTacticalMedicine || operationPlan == null) return;
         for (int i = threatCursor; i < operationPlan.Length; i++)
             if (BeachTacticalPlan.IsElite(operationPlan[i].Kind)) { operationPlan[i] = new BeachEncounterEntry(BeachEnemyKind.Shooter); threatPlan[i] = BeachEnemyKind.Shooter; }
     }
@@ -219,7 +219,7 @@ public class EnemyDirector : MonoBehaviour
             threatPlan=BeachThreatPlan.Create(chapter,stageWave);
             pendingLand=bossTier>0?0:threatPlan.Length;pendingWater=Mathf.Min(pendingWater,2);
         }
-        operationPlan = operation ? BeachOperationPlan.Encounter(stageDefinition.Operation) : null;
+        operationPlan = operation ? BeachOperationPlan.Encounter(stageDefinition.Operation, mission != null && mission.IsTacticalPrototype, mission != null && mission.Operation != null ? mission.Operation.CampaignMask : 0) : null;
         if (operationPlan != null)
         {
             threatPlan = new BeachEnemyKind[operationPlan.Length];
@@ -288,17 +288,39 @@ public class EnemyDirector : MonoBehaviour
     private float MissionPressureInterval => Mathf.Max(4f, stageDefinition != null && stageDefinition.PressureInterval > 0f ? stageDefinition.PressureInterval : 8f);
     private void QueueObjectiveReinforcements(int count)
     {
-        var composition = mission != null && mission.IsTacticalPrototype ? BeachTacticalPlan.Reinforcements(batchIndex, mission.TacticalCommandDisabled) : BeachThreatPlan.Create(chapter, stageWave);
+        var composition = mission != null && mission.UsesTacticalMedicine ? BeachTacticalPlan.Reinforcements(batchIndex, mission.TacticalCommandDisabled) : BeachThreatPlan.Create(chapter, stageWave);
         threatPlan = new BeachEnemyKind[count];
         if (operationPlan != null) operationPlan = new BeachEncounterEntry[count];
+        bool chargeQueued = HasLivingCharge();
         for (int i = 0; i < count; i++)
         {
-            threatPlan[i] = composition[(batchIndex + i) % composition.Length];
+            var kind = composition[(batchIndex + i) % composition.Length];
+            bool prototype = mission != null && mission.IsTacticalPrototype;
+            if (!prototype)
+            {
+                // Special support appears in finite authored encounters; objective pressure repeats ordinary defenders.
+                if (kind == BeachEnemyKind.Leaper || kind == BeachEnemyKind.Explosive) kind = BeachEnemyKind.Charge;
+                else if (kind != BeachEnemyKind.Charge && kind != BeachEnemyKind.Shield) kind = BeachEnemyKind.Shooter;
+                if (kind == BeachEnemyKind.Shield && mission != null && (mission.TacticalCommandDisabled || mission.MainGridReinforcementsStopped || mission.LocalGridReinforcementsStopped)) kind = BeachEnemyKind.Shooter;
+                if (chapter <= 3 && kind == BeachEnemyKind.Charge && chargeQueued) kind = BeachEnemyKind.Shooter;
+            }
+            if (kind == BeachEnemyKind.Charge) chargeQueued = true;
+            threatPlan[i] = kind;
             if (operationPlan != null) operationPlan[i] = new BeachEncounterEntry(threatPlan[i]);
         }
         // Only ordinary objective defenders repeat; scripted commanders, saboteurs and bosses do not.
         threatCursor = 0; healerGuards = false; pendingLand = count; encounterRunning = true;
         ownedEnemies.RemoveAll(enemy => enemy == null);
+    }
+    private bool HasLivingCharge()
+    {
+        foreach (var enemy in ownedEnemies)
+        {
+            if (enemy == null || !enemy.activeInHierarchy) continue;
+            var hp = enemy.GetComponent<Health>(); var kind = enemy.GetComponent<BeachEnemyArchetype>();
+            if (hp != null && !hp.IsDead && kind != null && kind.Kind == BeachEnemyKind.Charge) return true;
+        }
+        return false;
     }
 
     public void ClearEncounter()
@@ -457,7 +479,7 @@ public class EnemyDirector : MonoBehaviour
             if (enemy == null)
                 return;
             EnemyAI ai = enemy.GetComponent<EnemyAI>();
-            if (ai != null) { ai.ConfigureTarget(playerTransform, refuge); ai.ConfigureChapterPressure(chapter); }
+            if (ai != null) { ai.ConfigureTarget(playerTransform, refuge); ai.ConfigureStagePressure(chapter,stageWave); }
             if(enemy.GetComponent<BeachEnemyStatus>()==null)enemy.AddComponent<BeachEnemyStatus>();
             bool isBoss = pendingBoss && (habitat == null || !habitat.IsWater);
             if (isBoss)
@@ -544,7 +566,7 @@ public class EnemyDirector : MonoBehaviour
     public void ContinueOperationEncounter()
     {
         // Retain the same boss, health, ordinary survivors and world objects across final-battle phases.
-        operationPlan = BeachOperationPlan.Encounter(stageDefinition.Operation); threatCursor = 0;
+        operationPlan = BeachOperationPlan.Encounter(stageDefinition.Operation, mission != null && mission.IsTacticalPrototype, mission != null && mission.Operation != null ? mission.Operation.CampaignMask : 0); threatCursor = 0;
         threatPlan = new BeachEnemyKind[operationPlan.Length]; for (int i = 0; i < operationPlan.Length; i++) threatPlan[i] = operationPlan[i].Kind;
         pendingLand = missionReinforcementsStopped ? 0 : operationPlan.Length; pendingWater = 0; pendingBoss = false;
         encounterRunning = true; encounterSuspended = false; arrivalAnnounced = false; nextEncounterSpawn = Time.time + 1f;

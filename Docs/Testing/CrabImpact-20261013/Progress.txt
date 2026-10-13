@@ -1,0 +1,9 @@
+PASS ChargeImpact: 186 charge damage / nine Humanoid poses / priority / impulse / lifecycle checks passed; Edit Mode. Native CharacterController collision movement and live hit feel were not simulated.
+PASS StandingFire: 13256 standing full-body/original idle holding/side running/IK/state transition checks passed; nine playable characters, three modes; real Animator in Edit Mode.
+PASS WeaponIK: 2967 real Animator/IK checks in disposable Edit Mode fixtures; no Play Mode.
+PASS ImmediateFire: 366 immediate-fire checks passed: all 11 Humanoids / three modes; real Animator and ammunition routine, no Play Mode.
+PASS EnemyAgility: 32 Edit Mode enemy rules / real NavMesh query / charge restoration checks passed. Native agent Warp/SetPath, movement and live balance were not tested; no Play Mode.
+PASS EnemyBoss: 20 enemy / boss / save checks passed.
+PASS AbilityRules: 111 character/resource/save checks passed.
+PASS AbilityFlow: 36 real controller/card/resume checks passed; Edit Mode.
+PASS HealthRecoveryFlow: 101 isolated low-health controller/UI checks passed.

@@ -14,15 +14,20 @@ public static class BeachCharacterResourceValidation
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
         var log = new List<string>(); Action<bool, string> check = (ok, text) => { if (!ok) throw new InvalidOperationException(text); log.Add("PASS " + text); };
         var energy = new BeachAbilityEnergy();
-        for (int i = 0; i < 20; i++) check(energy.Spend(true, 5), "Dash budget use " + i);
-        check(energy.Dash == 0 && energy.Skill == 100 && !energy.Spend(true, 5), "Dash exhaustion does not consume skill energy");
+        for (int i = 0; i < 5; i++) check(energy.Spend(true, 5), "Chapter dash use " + (i + 1));
+        check(energy.Dash == 75 && energy.DashUsesRemaining == 0 && energy.Skill == 100 && !energy.Spend(true, 5), "Five-dash hard limit applies with energy still available");
         for (int i = 0; i < 3; i++) check(energy.Spend(false, 30), "Shield budget use " + i);
-        check(energy.Skill == 10 && !energy.Spend(false, 30) && energy.CanRefill(false, 30), "Insufficient energy, not just zero, permits refill");
+        check(energy.Skill == 10 && energy.SkillUsesRemaining == 0 && !energy.Spend(false, 5), "Three-skill hard limit applies regardless of affordable cost");
+        energy.Restore(0,0,false,false,5,3);
+        check(!energy.CanRefill(true,30) && !energy.CanRefill(false,30) && !energy.Refill(true,30) && !energy.Refill(false,30), "Ads cannot bypass exhausted chapter use limits");
+        energy.Restore(0,10,false,false,2,1);
+        check(energy.CanRefill(false,30) && !energy.Spend(false,30) && energy.SkillUses == 1, "Insufficient energy permits refill without consuming a failed activation");
         check(energy.Refill(true, 30) && energy.Dash == 50 && !energy.Refill(true, 30), "Dash ad adds 50 exactly once");
         check(energy.Refill(false, 30) && energy.Skill == 60 && !energy.Refill(false, 30), "Skill ad adds 50 exactly once");
-        energy.Restore(0, 0, true, true); check(!energy.Refill(true, 20) && !energy.Refill(false, 20), "Reload retains consumed ad quotas");
-        energy.Reset(); check(energy.Dash == 100 && energy.Skill == 100 && !energy.DashAdUsed && !energy.SkillAdUsed, "New chapter resets both budgets and quotas");
-        check(!energy.Spend(false, -10) && energy.Skill == 100, "Negative cost cannot generate energy");
+        check(energy.DashUses == 2 && energy.SkillUses == 1, "Verified energy replenishment never restores activation counts");
+        energy.Restore(0,0,true,true,4,2); check(!energy.Refill(true,20) && !energy.Refill(false,20) && energy.DashUsesRemaining == 1 && energy.SkillUsesRemaining == 1, "Reload retains ad quotas and chapter use counts");
+        energy.Reset(); check(energy.Dash == 100 && energy.Skill == 100 && energy.DashUsesRemaining == 5 && energy.SkillUsesRemaining == 3 && !energy.DashAdUsed && !energy.SkillAdUsed, "New chapter resets energy, use counts and ad quotas");
+        check(!energy.Spend(false,-10) && !energy.Spend(true,0) && energy.Skill == 100 && energy.DashUses == 0 && energy.SkillUses == 0, "Invalid cost cannot generate energy or consume uses");
         check(BeachBuildState.OffersRecovery(49,100) && !BeachBuildState.OffersRecovery(50,100) && !BeachBuildState.OffersRecovery(0,100), "Recovery offered only alive below 50 percent");
         check(BeachEconomy.BuildCost(BeachBuild.Recovery) == 0 && !new BeachBuildState().Pick(BeachBuild.Recovery), "Recovery is a free one-shot choice, not a permanent build slot");
         var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");
@@ -65,20 +70,37 @@ public static class BeachCharacterResourceValidation
         loaded.MigrateMilestones(16); check(loaded.Crystals == 9 && loaded.MilestoneMask == 7 && !loaded.ClaimMilestone(15) && loaded.ClaimMilestone(20), "Previously cleared milestones get no duplicate grants");
         var checkpoint = new BeachChapterCheckpoint { chapter = 5, wave = 2, resourceVersion = 1, characterId = "casual", playerMaxHealth = 100, playerHealth = 42,
             dashEnergy = 25, skillEnergy = 10, skillAdUsed = true, dashRemaining = 2f, skillRemaining = 6f, loadedAmmo = 7, reserveAmmo = 60,
+            abilityUsageVersion = 1, dashUses = 2, skillUses = 1,
             objectiveDone = 2, objectiveSeconds = 11f, operationCampaign = 1, operationNodes = 3, operationBossHealth = 123f };
         var profile = new BeachProfile(); profile.PutCheckpoint(checkpoint); string raw = BeachProfileRepository.Encode(profile); BeachProfile restored;
         check(BeachProfileRepository.Decode(raw, out restored, out future), "Compact profile roundtrip");
         var saved = restored.FindCheckpoint(5);
         check(saved.wave == 2 && saved.playerHealth == 42 && saved.dashEnergy == 25 && saved.skillEnergy == 10 && saved.skillAdUsed && saved.loadedAmmo == 7, "Stage, health, energy, quotas and ammo retained");
+        check(saved.abilityUsageVersion == 1 && saved.dashUses == 2 && saved.skillUses == 1, "Explicit activation counts survive compact profile reload independently of energy");
+        saved.dashUses = 6; check(!saved.Valid, "Corrupt dash use count rejected"); saved.dashUses = 2;
+        saved.skillUses = -1; check(!saved.Valid, "Negative skill use count rejected"); saved.skillUses = 1;
+        saved.abilityUsageVersion = 2; check(!saved.Valid, "Unknown activation schema rejected"); saved.abilityUsageVersion = 1;
         check(!raw.Contains("objectiveSeconds") && !raw.Contains("operationBossHealth") && !raw.Contains("operationNodes") && saved.objectiveDone == 0 && saved.operationCampaign == 1, "No world simulation serialized; chapter decisions retained");
         saved.playerHealth = float.NaN; check(!saved.Valid, "Invalid health rejected"); saved.playerHealth = 0f;
         check(!saved.Valid, "Zero health cannot silently resume combat"); saved.revivePending = true; check(saved.Valid, "Dead save retains revive requirement");
+        var legacy = JsonUtility.FromJson<BeachChapterCheckpoint>("{\"chapter\":2,\"wave\":2,\"upgrades\":[0,0,0,0,0,0],\"level\":1,\"resourceVersion\":1,\"characterId\":\"pirate\",\"playerHealth\":42,\"playerMaxHealth\":100,\"dashEnergy\":90,\"skillEnergy\":70}");
+        check(legacy.Valid && legacy.abilityUsageVersion == 0, "Independent old JSON checkpoint omits additive usage fields");
+        legacy.MigrateAbilityUsage(); check(legacy.dashUses == 2 && legacy.skillUses == 2 && legacy.abilityUsageVersion == 1, "Old checkpoint derives activations from saved character cost");
+        legacy.MigrateAbilityUsage(); check(legacy.dashUses == 2 && legacy.skillUses == 2, "Migration is idempotent");
+        legacy.abilityUsageVersion = 0; legacy.dashEnergy = 149; check(!legacy.Valid, "Invalid legacy energy rejected before migration");
+        legacy.MigrateAbilityUsage(); check(legacy.abilityUsageVersion == 0, "Invalid history never becomes a valid usage schema");
+        legacy.dashEnergy = 99; legacy.skillEnergy = 99; legacy.dashAdUsed = legacy.skillAdUsed = true;
+        legacy.MigrateAbilityUsage(); check(legacy.dashUses == 5 && legacy.skillUses == 3, "Legacy verified ad energy is included and partial costs round upward");
+        var oldest = new BeachChapterCheckpoint { chapter = 2, wave = 2 }; oldest.MigrateAbilityUsage();
+        check(oldest.Valid && oldest.abilityUsageVersion == 1 && oldest.dashUses == 0 && oldest.skillUses == 0, "Checkpoints predating resource history receive initial chapter use limits");
         var rewards = new BeachRewardService(new BeachProgress(), p => true); energy.Reset(); energy.Restore(0, 0, false, false);
         int token = rewards.TryBegin(BeachRewardPlacement.DashEnergy, 20261009);
         check(!rewards.Complete(token, false, 20261009, p => energy.Refill(true,20)) && energy.Dash == 0 && !energy.DashAdUsed, "Cancelled energy ad grants neither energy nor usage");
         token = rewards.TryBegin(BeachRewardPlacement.DashEnergy, 20261009);
         check(rewards.Complete(token, true, 20261009, p => energy.Refill(true,20)) && energy.Dash == 50 && !rewards.RerollUsed, "Verified energy reward does not spend build reroll quota");
         check(!rewards.Complete(token, true, 20261009, p => energy.Refill(true,20)), "Duplicate energy callback rejected");
+        energy.Restore(0,0,false,false,5,3); rewards.BeginRun(); token = rewards.TryBegin(BeachRewardPlacement.SkillEnergy,20261009);
+        check(!rewards.Complete(token,true,20261009,p => energy.Refill(false,20)) && energy.Skill == 0 && !energy.SkillAdUsed && energy.SkillUses == 3, "Late verified ad callback cannot override the chapter use limit");
         return log.Count + " character/resource/save checks passed.\n" + string.Join("\n", log);
     }
     private static string VersionSixWallet()
@@ -207,7 +229,7 @@ public static class BeachCharacterResourceValidation
         {
             var memory = new BeachEconomyValidation.Memory(); var profile = new BeachProfile { tutorialCompleted = true, unlockedChapter = 25 };
             memory.Data[BeachProfileRepository.Key] = BeachProfileRepository.Encode(profile);
-            memory.Data[BeachSaveRepository.Key] = BeachSaveRepository.Encode(new BeachProgress(coins:1000,characters:4095));
+            memory.Data[BeachSaveRepository.Key] = BeachSaveRepository.Encode(new BeachProgress(coins:1000,crystals:10,characters:4095));
             BeachPlatformStorage.EditorValidationStorage = memory;
             var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
             UnityEngine.SceneManagement.SceneManager.SetActiveScene(scene);
@@ -242,6 +264,7 @@ public static class BeachCharacterResourceValidation
                     adventure.Begin();
                 }
                 if (checkAbilityUI) log.Add(BeachAbilityUIValidation.Check(view,adventure,outputDirectory));
+                ActivationChecks(run,adventure,player,weapon,hp,check);
                 hp.TakeDamage(58); adventure.Energy.Spend(true,10); adventure.Energy.Spend(false,20);
                 run.Run.ClearWave(); var choices = (BeachBuild[])typeof(BeachRunController).GetField("choices",Hidden).GetValue(run); run.Build.Choices(choices,new System.Random(5)); view.Show(run.Run,run.Progress,choices);
                 var buttons = (UnityEngine.UI.Button[])typeof(BeachRunUI).GetField("upgradeButtons",Hidden).GetValue(view);
@@ -256,28 +279,50 @@ public static class BeachCharacterResourceValidation
                 check(run.Run.Wave == 2 && run.Run.Phase == BeachRunPhase.Combat && hp.CurrentHealth == 62 && run.Build.Count == 0 && run.Progress.Coins == beforeCoins,
                     "Choosing recovery heals 20 HP, costs no currency, advances once and grants no build");
                 check(adventure.Energy.Dash == 90 && adventure.Energy.Skill == 80, "Stage advance preserves both energy budgets");
+                check(adventure.Energy.DashUses == 1 && adventure.Energy.SkillUses == 1, "First stage advance preserves shared chapter activation counts");
                 buttons[3].onClick.Invoke(); check(hp.CurrentHealth == 62 && run.Run.Wave == 2, "Repeated recovery click cannot heal again");
                 run.Run.ClearWave(); run.Build.Choices(choices,new System.Random(9)); view.Show(run.Run,run.Progress,choices);
                 check(!buttons[3].gameObject.activeSelf, "Healthy player sees only original three cards");
                 run.ChooseUpgrade(0); check(run.Run.Wave == 3 && hp.CurrentHealth == 62 && run.Build.Count == 1, "Normal build preserves health into final stage");
-                adventure.Energy.Restore(0,10,true,true); weapon.RestoreAmmo(7,23);
+                check(adventure.Energy.DashUses == 1 && adventure.Energy.SkillUses == 1, "Final stage does not reset either skill quota");
+                adventure.Energy.Restore(0,10,true,true,4,2); weapon.RestoreAmmo(7,23);
                 Invoke(adventure,"Refresh");
                 var hud = (UIManager)typeof(BeachRunController).GetField("healthHud",Hidden).GetValue(run); Invoke(hud,"Start"); Invoke(hud,"Update");
                 Capture(view,960,540,"Energy-960.png",outputDirectory);
                 var checkpoint = run.CaptureCheckpoint(); check(checkpoint.Valid && checkpoint.playerHealth == 62 && checkpoint.wave == 3 && checkpoint.dashAdUsed && checkpoint.skillAdUsed, "Actual controller captures valid compact resource state");
+                check(checkpoint.abilityUsageVersion == 1 && checkpoint.dashUses == 4 && checkpoint.skillUses == 2, "Actual capture retains exact chapter activation counts");
                 var liveProfile = (BeachProfile)typeof(BeachRunController).GetField("profile",Hidden).GetValue(run); liveProfile.PutCheckpoint(checkpoint);
                 run.Pause(); typeof(BeachRunController).GetField("resumeRequested",Hidden).SetValue(run,true); run.StartRun();
                 check(run.Run.Wave == 3 && hp.CurrentHealth == 62 && adventure.Energy.Dash == 0 && adventure.Energy.Skill == 10 && adventure.Energy.DashAdUsed && adventure.Energy.SkillAdUsed,
                     "Actual resume restores stage, health, energy and consumed ads without refill");
                 check(weapon.CurrentAmmo == 7 && weapon.ReserveAmmo == 23, "Actual resume preserves loaded and reserve ammunition");
+                check(adventure.Energy.DashUsesRemaining == 1 && adventure.Energy.SkillUsesRemaining == 1, "Actual resume restores exact counts without re-inferring energy usage");
                 if (checkTestWeapon) check(weapon.EquippedWeapon == 3 && checkpoint.weapon == 3 && !run.Progress.OwnsWeapon(3), "Developer weapon remains correct through actual stage resume");
                 hp.TakeDamage(1000); check(run.Run.Phase == BeachRunPhase.Revive && hp.IsDead, "Death opens existing revive flow");
                 checkpoint = run.CaptureCheckpoint(); check(checkpoint.Valid && checkpoint.revivePending && checkpoint.playerHealth == 0, "Dead checkpoint cannot resurrect for free");
                 liveProfile.PutCheckpoint(checkpoint); run.DeclineRevive(); typeof(BeachRunController).GetField("resumeRequested",Hidden).SetValue(run,true); run.StartRun();
                 check(run.Run.Phase == BeachRunPhase.Revive && hp.IsDead && adventure.Energy.DashAdUsed, "Dead resume still requires revive and retains ad quotas");
-                run.DeclineRevive(); typeof(BeachRunController).GetField("selectedChapter",Hidden).SetValue(run,3); run.StartRun();
+                check(adventure.Energy.DashUses == 4 && adventure.Energy.SkillUses == 2, "Death and resumed revive flow preserve activation usage");
+                run.RequestRevive(); check(!hp.IsDead && adventure.Energy.DashUses == 4 && adventure.Energy.SkillUses == 2, "Paid revive grants no extra ability uses");
+                run.Run.Fail(); run.ContinueFromResult();
+                check(run.Run.Wave == 1 && adventure.Energy.DashUsesRemaining == 5 && adventure.Energy.SkillUsesRemaining == 3, "Failure result retry renews both chapter activation limits");
+                run.Pause();
+                typeof(BeachRunController).GetField("selectedChapter",Hidden).SetValue(run,3); run.StartRun();
                 check(hp.CurrentHealth == 100 && adventure.Energy.Dash == 100 && adventure.Energy.Skill == 100 && !adventure.Energy.DashAdUsed && !adventure.Energy.SkillAdUsed,
                     "A new chapter resets health, both budgets and ad allowances");
+                check(adventure.Energy.DashUsesRemaining == 5 && adventure.Energy.SkillUsesRemaining == 3, "A new chapter starts with five dashes and three character skills");
+                run.Pause(); typeof(BeachRunController).GetField("selectedChapter",Hidden).SetValue(run,5); run.StartRun();
+                adventure.Energy.Restore(0,0,true,true,5,3);
+                typeof(BeachAdventure).GetField("dashReady",Hidden).SetValue(adventure,Time.time+3f);
+                typeof(BeachAdventure).GetField("novaReady",Hidden).SetValue(adventure,Time.time+5f);
+                checkpoint = run.CaptureCheckpoint(); liveProfile.PutCheckpoint(checkpoint);
+                typeof(BeachRunController).GetMethod("FailEscort",Hidden).Invoke(run,new object[] { "Isolated retry validation" });
+                run.ContinueFromResult();
+                check(run.Run.Chapter == 5 && run.Run.Wave == 1 && run.Run.Phase == BeachRunPhase.Combat && !hp.IsDead
+                    && hp.CurrentHealth == hp.MaxHealth && weapon.CurrentAmmo == weapon.MaxAmmo && liveProfile.FindCheckpoint(5) == null
+                    && adventure.Energy.DashUsesRemaining == 5 && adventure.Energy.SkillUsesRemaining == 3
+                    && adventure.Energy.Dash == 100 && adventure.Energy.Skill == 100 && !adventure.Energy.DashAdUsed && !adventure.Energy.SkillAdUsed
+                    && adventure.DashRemaining == 0f && adventure.NovaRemaining == 0f, "Operation failure retry starts a free new chapter from stage one with full HP/ammo and renewed abilities");
                 var skill = player.GetComponent<BeachCharacterSkillRuntime>(); skill.TryActivate(BeachCharacterSkill.Turret);
                 var turret = (GameObject)typeof(BeachCharacterSkillRuntime).GetField("turret",Hidden).GetValue(skill);
                 check(turret != null, "Temporary turret exists before leaving the run"); run.ReturnToMenu();
@@ -293,6 +338,22 @@ public static class BeachCharacterResourceValidation
                 EditorUserBuildSettings.development = originalMode;
             }
         }
+    }
+    private static void ActivationChecks(BeachRunController run, BeachAdventure adventure, PlayerController player, PlayerCombat weapon, Health hp, Action<bool,string> check)
+    {
+        var runtime = player.GetComponent<BeachCharacterSkillRuntime>();
+        var dashReady = typeof(BeachAdventure).GetField("dashReady",Hidden); var skillReady = typeof(BeachAdventure).GetField("novaReady",Hidden);
+        adventure.Dash(); check(adventure.Energy.DashUses == 1 && adventure.Energy.Dash == 95, "Successful actual dash consumes one activation and its original energy cost");
+        adventure.Dash(); check(adventure.Energy.DashUses == 1, "Dash cooldown rejection consumes no activation");
+        dashReady.SetValue(adventure,0f); adventure.Dash(); check(adventure.Energy.DashUses == 1, "Failed BeginDash while already dashing consumes no activation");
+        player.ResetForRun(player.transform.position,player.transform.rotation); check(adventure.Energy.DashUses == 1, "Avatar reset does not refill chapter use counts");
+        runtime.Configure(null,hp); adventure.Nova(); check(adventure.Energy.SkillUses == 0 && adventure.Energy.Skill == 100, "Rejected actual skill effect consumes neither uses nor energy");
+        runtime.Configure(weapon,hp); adventure.Nova(); check(adventure.Energy.SkillUses == 1 && adventure.Energy.Skill == 100-adventure.SkillCost, "Successful actual character skill consumes one activation");
+        adventure.Nova(); check(adventure.Energy.SkillUses == 1, "Skill cooldown rejection consumes no activation");
+        run.Pause(); adventure.Dash(); adventure.Nova(); check(adventure.Energy.DashUses == 1 && adventure.Energy.SkillUses == 1, "Paused inputs consume no activation"); run.Resume();
+        adventure.Energy.Restore(100,100,false,false,5,3); dashReady.SetValue(adventure,0f); skillReady.SetValue(adventure,0f);
+        adventure.Dash(); adventure.Nova(); check(adventure.Energy.Dash == 100 && adventure.Energy.Skill == 100 && !adventure.CanRefillEnergy(true) && !adventure.CanRefillEnergy(false), "Actual ability entry points reject exhausted use limits even with full energy");
+        adventure.Begin(); player.ResetForRun(player.transform.position,player.transform.rotation);
     }
     public static string ResumeSelection()
     {
@@ -314,6 +375,7 @@ public static class BeachCharacterResourceValidation
                 var profile = new BeachProfile { tutorialCompleted = true, unlockedChapter = 3, selectedCharacter = selected };
                 var checkpoint = new BeachChapterCheckpoint { chapter = 2, wave = 2, resourceVersion = 1, characterId = selected == "polyart" ? "baka" : "polyart",
                     playerHealth = 42, playerMaxHealth = 130, dashEnergy = 13, skillEnergy = 17, dashAdUsed = true, skillAdUsed = true,
+                    abilityUsageVersion = 1, dashUses = 4, skillUses = 2,
                     shield = 60, shieldRemaining = 6, overclockRemaining = 6, reductionRemaining = 4, weapon = 1, loadedAmmo = 7, reserveAmmo = 23 };
                 profile.PutCheckpoint(checkpoint);
                 var memory = new BeachEconomyValidation.Memory(); memory.Data[BeachProfileRepository.Key] = BeachProfileRepository.Encode(profile);
@@ -337,8 +399,14 @@ public static class BeachCharacterResourceValidation
                     check(run.CharacterId == selected && avatar.name.StartsWith(entry.playerPrefab.name), "Current menu selection supplies actual avatar " + selected);
                     check(adventure.Skill == BeachCharacterAbilities.Get(selected).Skill, "Current character supplies skill " + selected);
                     check(run.Run.Wave == 2 && hp.CurrentHealth == 42 && adventure.Energy.Dash == 13 && adventure.Energy.Skill == 17 && adventure.Energy.DashAdUsed && adventure.Energy.SkillAdUsed, "Changed-character resume preserves chapter resources " + selected);
+                    check(adventure.Energy.DashUses == 4 && adventure.Energy.SkillUses == 2 && adventure.Energy.SkillUsesRemaining == 1, "Changed character cannot reset shared chapter skill quota " + selected);
                     check(hp.Shield == 0 && hp.ReductionRemaining == 0 && combat.OverclockRemaining == 0, "Changed character does not inherit old skill buffs " + selected);
                     check(combat.EquippedWeapon == 1 && combat.CurrentAmmo == 7 && combat.ReserveAmmo == 23 && run.CaptureCheckpoint().characterId == selected, "Resumed weapon/ammo and next checkpoint stay correct " + selected);
+                    var legacy = JsonUtility.FromJson<BeachChapterCheckpoint>(JsonUtility.ToJson(checkpoint));
+                    legacy.abilityUsageVersion = legacy.dashUses = legacy.skillUses = 0; legacy.dashEnergy = 90;
+                    legacy.skillEnergy = 100-BeachCharacterAbilities.Get(legacy.characterId).Cost*2; legacy.dashAdUsed = legacy.skillAdUsed = false;
+                    adventure.RestoreProgress(legacy);
+                    check(adventure.Energy.DashUses == 2 && adventure.Energy.SkillUses == 2, "Changed-character legacy resume derives usage from the saved character " + selected);
                 }
                 finally
                 {

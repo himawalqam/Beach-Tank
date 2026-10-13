@@ -8,7 +8,7 @@ public sealed partial class BeachChapterMission
     private GameObject taskCargoView;
     private float tideClock, tideWarning;
     private int tideLane;
-    private bool HasTaskVariant => stage != null && stage.Task >= BeachTaskKind.RelayTransfer;
+    private bool HasTaskVariant => stage != null && stage.Task >= BeachTaskKind.RelayTransfer && stage.Task <= BeachTaskKind.TidalFork;
     private int TaskNearPoint
     {
         get { for (int i=0;i<taskPoints.Count;i++) if (taskPoints[i].gameObject.activeSelf && CloseTo(taskPoints[i])) return i; return -1; }

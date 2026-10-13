@@ -159,6 +159,7 @@ public class PlayerCombat : MonoBehaviour
     private void Update()
     {
         if (Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled)) return;
+        if (playerAnimation != null && playerAnimation.IsGettingHit) return;
         if (health != null && health.CurrentHealth <= 0)
         {
             if (IsReloading)
@@ -185,7 +186,7 @@ public class PlayerCombat : MonoBehaviour
     private void LateUpdate()
     {
         LockCrosshairToScreenCenter();
-        if (Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled)) return;
+        if (Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled) || playerAnimation != null && playerAnimation.IsGettingHit) return;
         HandleSpineBending();
     }
 

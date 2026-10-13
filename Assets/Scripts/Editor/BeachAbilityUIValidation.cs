@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using TMPro;
 using UnityEditor;
@@ -48,7 +49,9 @@ public static class BeachAbilityUIValidation
                     check(skill.transform.Find("ActionIcon").GetComponent<Image>().sprite == hud.Icon(definition.Skill), "Selected skill button binds correct icon " + id);
                     check(!sprites.Contains(dash.transform.Find("ActionIcon").GetComponent<Image>().sprite), "Dash icon differs from all skills " + id);
                     check(Mathf.Abs(dashFill.fillAmount-.6f) < .001f && Mathf.Abs(skillFill.fillAmount-.35f) < .001f && !dashRefill.gameObject.activeSelf && !skillRefill.gameObject.activeSelf, "Independent bars show remaining energy " + id);
-                    check(panel.GetComponentsInChildren<TextMeshProUGUI>(false).Length == 0 && !skill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("/100"), "Normal energy display has no numbers or percentages " + id);
+                    check(panel.GetComponentsInChildren<TextMeshProUGUI>(false).Length == 2 && !panel.GetComponentsInChildren<TextMeshProUGUI>(false).Any(label => label.text.Contains("/100")), "Only use counts appear beside the energy bars " + id);
+                    check(!dash.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次") && !skill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次"), "Ability buttons retain names or cooldowns without use counts " + id);
+                    check(panel.Find("DashEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "5/5次" && panel.Find("SkillEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "3/3次", "Lower-left panel exposes remaining chapter uses " + id);
                     Inspect(view,size,id,ref labels);
                     if (id == "casual" && (size.x == 960 || size.x == 1600)) Capture(target,camera,"Bars-"+size.x+".png",output);
                     if (size.x == 1600) Capture(target,camera,"Skill-"+definition.Skill+".png",output);
@@ -82,6 +85,24 @@ public static class BeachAbilityUIValidation
             Inspect(view,new Vector2Int(1440,1080),"used quota",ref labels);
             adventure.Energy.Restore(0,70,false,false); Refresh(view,adventure);
             check(dashRefill.gameObject.activeSelf && !skillRefill.gameObject.activeSelf && skillFill.transform.parent.gameObject.activeSelf, "Only depleted pool offers refill");
+            foreach (var size in new[] { new Vector2Int(960,540), new Vector2Int(1600,900), new Vector2Int(2400,1080), new Vector2Int(1440,1080) })
+            {
+                camera.targetTexture = null; target.Release(); UnityEngine.Object.DestroyImmediate(target);
+                target = new RenderTexture(size.x,size.y,24); camera.targetTexture = target; camera.aspect = size.x/(float)size.y;
+                canvas.renderMode = RenderMode.WorldSpace; canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera;
+                typeof(CanvasScaler).GetMethod("Handle",Hidden).Invoke(view.GetComponent<CanvasScaler>(),null); Canvas.ForceUpdateCanvases();
+                safe.anchorMin = new Vector2(24f/size.x,12f/size.y); safe.anchorMax = new Vector2(1-36f/size.x,1); safe.offsetMin = safe.offsetMax = Vector2.zero;
+                adventure.Energy.Restore(100,100,false,false,5,3); Refresh(view,adventure);
+                check(!dash.interactable && !skill.interactable && !dashRefill.interactable && !skillRefill.interactable, "Exhausted chapter quota disables both actions and refill ads " + size);
+                check(dashRefill.gameObject.activeSelf && skillRefill.gameObject.activeSelf && !dash.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次") && !skill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次"), "Exhausted action buttons stay disabled without numeric labels " + size);
+                check(panel.Find("DashEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "0/5次" && panel.Find("SkillEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "0/3次", "Lower-left panel displays exhausted chapter counts " + size);
+                check(dashRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次数已用尽") && skillRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次数已用尽"), "Energy rows explain why ads cannot grant more uses " + size);
+                Inspect(view,size,"chapter uses exhausted",ref labels);
+                if (size.x == 960 || size.x == 1600) Capture(target,camera,"UsesExhausted-"+size.x+".png",output);
+                adventure.Energy.Restore(80,70,false,false,4,2); Refresh(view,adventure);
+                check(panel.Find("DashEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "1/5次" && panel.Find("SkillEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "1/3次", "Last remaining shared chapter uses are readable in the panel " + size);
+                Inspect(view,size,"one chapter use left",ref labels);
+            }
             string result = checks + " ability icon, energy state, safe-area and touch checks; " + labels + " text bounds checked; no Play Mode.";
             File.WriteAllText(output+"Validation.txt",result); return result;
         }

@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return new { playing = UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode, compiling = UnityEditor.EditorApplication.isCompiling, activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path, dirty = UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty, sceneCount = UnityEngine.SceneManagement.SceneManager.sceneCount, pendingTaskValidation = UnityEditor.EditorApplication.delayCall != null && System.Linq.Enumerable.Any(UnityEditor.EditorApplication.delayCall.GetInvocationList(), item => item.Method.DeclaringType.FullName == \"PipelineEvaluation.PipelineEval_4d97abbd+<>c\") };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "playing": false,
+        "compiling": false,
+        "activeScene": "Assets/Scenes/BeachMainMenu.unity",
+        "dirty": false,
+        "sceneCount": 1,
+        "pendingTaskValidation": false
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\PrivateFile\\UnityProject\\Beach Tank"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

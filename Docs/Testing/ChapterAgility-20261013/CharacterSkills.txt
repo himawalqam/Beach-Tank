@@ -1,0 +1,35 @@
+34 real skill component/ray checks passed; Edit Mode.
+PASS Pulse damages nearby visible enemy
+PASS Pulse cannot damage through cover
+PASS Mark rejects obscured target
+PASS Overclock changes cadence without free bullets or fire-mode replacement
+PASS Medic restores 40 HP
+PASS Medic protection applies to incoming damage
+PASS Mark selects actual visible ray target
+PASS Shield protects actual Health component
+PASS Decoy redirects ordinary enemy target
+PASS Decoy copies actual character meshes without cloning player logic or extra hitboxes
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Projection uses translucent hologram materials
+PASS Removing decoy restores original player target
+PASS Boss ignores decoy
+PASS Grenade has travel before impact
+PASS Grenade impact damages actual target
+PASS Frost deals eight pulses and slows target; damage=96 speed=1.89
+PASS Turret fires target-directed quarter-second damage
+PASS Turret cannot shoot through cover
+PASS All owned skill world objects cleaned up

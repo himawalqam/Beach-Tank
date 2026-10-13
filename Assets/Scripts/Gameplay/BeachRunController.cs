@@ -50,6 +50,13 @@ public sealed class BeachRunController : MonoBehaviour
     private float nextCheckpoint;
     private int lastCheckpointObjective = -1;
     private bool energyAdOpen;
+    private readonly BeachHealthRecovery healthRecovery = new BeachHealthRecovery();
+    private bool healthRecoveryOpen, healthRecoveryAdOpen;
+    private string healthRecoveryStatus = "";
+    public bool HealthRecoveryOpen => healthRecoveryOpen;
+    public bool CanRequestHealthRecovery => healthRecoveryOpen && !healthRecoveryAdOpen && !AdPlaceholderOpen && run.Phase == BeachRunPhase.Paused
+        && playerHealth != null && !playerHealth.IsDead && healthRecovery.CanHeal(run.Wave, playerHealth.CurrentHealth, playerHealth.MaxHealth)
+        && ads != null && ads.CanShow;
     public int MilestoneReward { get; private set; }
     public bool OffersRecovery => playerHealth != null && BeachBuildState.OffersRecovery(playerHealth.CurrentHealth, playerHealth.MaxHealth);
     public BeachRunModel Run => run;
@@ -172,11 +179,13 @@ public sealed class BeachRunController : MonoBehaviour
         {
             if (view.ControlsEditor != null && view.ControlsEditor.IsOpen) view.ControlsEditor.Close();
             else if (AdPlaceholderOpen) CloseAd();
+            else if (healthRecoveryOpen) DismissHealthRecovery();
             else if (run.Phase == BeachRunPhase.Combat) Pause();
             else if (run.Phase == BeachRunPhase.Paused) Resume();
             else if (run.Phase == BeachRunPhase.Supply) SkipSupply();
         }
         if (run.Phase != BeachRunPhase.Combat) return;
+        if (TryOfferHealthRecovery()) return;
         if (Input.GetKeyDown(KeyCode.E)) CollectNearbySupply();
         if (run.Phase != BeachRunPhase.Combat) return;
         if (ammoInvitation.TryInvite(true, combat.TotalAmmo)) { OpenSupply(); return; }
@@ -213,7 +222,8 @@ public sealed class BeachRunController : MonoBehaviour
         director.ClearEncounter();
         if (tacticalPrototypeRequested) run.BeginTacticalPrototype(); else run.Begin(selectedChapter);
         TacticalPrototypeResult = "";
-        MilestoneReward = 0; energyAdOpen = false;
+        MilestoneReward = 0; energyAdOpen = healthRecoveryOpen = healthRecoveryAdOpen = false;
+        healthRecovery.Reset(); healthRecoveryStatus = "";
         Build.Reset();
         freeReviveUsed = false;
         extraReviveUsed = false;
@@ -231,6 +241,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (supplies != null) supplies.BeginRun();
         if (checkpoint != null && run.Restore(checkpoint))
         {
+            healthRecovery.Restore(checkpoint.healthRecoveryOfferedMask, checkpoint.healthRecoveryUsedMask);
             freeReviveUsed = checkpoint.freeReviveUsed; extraReviveUsed = checkpoint.extraReviveUsed;
             rewards.BeginRun(extraReviveUsed, checkpoint.buildRerollUsed);
             Build.Reset(checkpoint.buildMask);
@@ -268,7 +279,8 @@ public sealed class BeachRunController : MonoBehaviour
         if (next < 0) return;
         if (next == 0) { ReturnToMenu(); return; }
         selectedChapter = next;
-        resumeRequested = next == run.Chapter && BeachStageCatalog.Get(next, 1).Operation != BeachOperationKind.None && profile.FindCheckpoint(next) != null;
+        // A result-page retry is a fresh chapter; only an explicit Continue request may restore resources or boss progress.
+        resumeRequested = false;
         StartRun();
     }
 
@@ -393,6 +405,7 @@ public sealed class BeachRunController : MonoBehaviour
     private void OnPlayerDied()
     {
         if (!run.OpenRevive()) return;
+        healthRecoveryOpen = healthRecoveryAdOpen = false; rewards.Cancel();
         SaveCheckpoint();
         combat.CancelActions();
         if (ads != null) ads.Cancel();
@@ -486,7 +499,7 @@ public sealed class BeachRunController : MonoBehaviour
     }
     public void Resume()
     {
-        if (AdPlaceholderOpen || view.ControlsEditor != null && view.ControlsEditor.IsOpen || !run.Resume()) return;
+        if (healthRecoveryOpen || AdPlaceholderOpen || view.ControlsEditor != null && view.ControlsEditor.IsOpen || !run.Resume()) return;
         Present();
     }
 
@@ -500,6 +513,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (supplies != null) supplies.StopRun();
         if (chapterMission != null) chapterMission.End();
         if (ads != null) ads.Cancel();
+        healthRecoveryOpen = healthRecoveryAdOpen = false; rewards.Cancel();
         SavePending();
         run.Menu();
         if (useStandaloneHub)
@@ -588,11 +602,53 @@ public sealed class BeachRunController : MonoBehaviour
         if (ads != null) ads.Cancel();
         rewards.Cancel();
         view.HideAdPlaceholder();
+        if (healthRecoveryAdOpen)
+        {
+            healthRecoveryAdOpen = false; healthRecoveryStatus = "视频未完成 · 未恢复生命 · 可重试或关闭";
+            Present(); SaveCheckpoint(); return;
+        }
         if (energyAdOpen) { energyAdOpen = false; if (run.Phase == BeachRunPhase.Paused) run.Resume(); Present(); SaveCheckpoint(); }
         if (run.Phase == BeachRunPhase.Supply)
             view.ShowSupply(combat, playerHealth, waterRefuge, "可重新选择或暂不购买", ammoOnlySupply, progress.Coins);
     }
     public void SimulateRewardAd() { if (ads != null) ads.ConfirmAd(); }
+    private bool TryOfferHealthRecovery()
+    {
+        if (!initialized || run.IsTacticalPrototype || healthRecoveryOpen || AdPlaceholderOpen || playerHealth == null || playerHealth.IsDead
+            || !healthRecovery.TryOffer(run.Phase == BeachRunPhase.Combat, run.Wave, playerHealth.CurrentHealth)) return false;
+        healthRecoveryOpen = true; healthRecoveryAdOpen = false; healthRecoveryStatus = "";
+        Pause(); SaveCheckpoint(); return true;
+    }
+    public void DismissHealthRecovery()
+    {
+        if (!healthRecoveryOpen || AdPlaceholderOpen || healthRecoveryAdOpen) return;
+        healthRecoveryOpen = false; healthRecoveryStatus = "";
+        if (run.Phase == BeachRunPhase.Paused) run.Resume();
+        Present(); SaveCheckpoint();
+    }
+    public void RequestHealthRecovery()
+    {
+        if (!isActiveAndEnabled || !CanRequestHealthRecovery) return;
+        int chapter = run.Chapter, wave = run.Wave;
+        int token = rewards.TryBegin(BeachRewardPlacement.HealthRecovery, BeachRewardService.UtcDay); if (token == 0) return;
+        healthRecoveryAdOpen = true;
+        view.ShowRewardAd(ads, "完整观看视频 · 恢复至满血 · 每阶段一次");
+        ads.Request(watched =>
+        {
+            if (this == null || !isActiveAndEnabled || !healthRecoveryOpen || !healthRecoveryAdOpen || run.Phase != BeachRunPhase.Paused
+                || run.Chapter != chapter || run.Wave != wave || playerHealth == null || playerHealth.IsDead || playerHealth.CurrentHealth <= 0f) return;
+            bool granted = rewards.Complete(token, watched, BeachRewardService.UtcDay, p => healthRecovery.TryHeal(wave, playerHealth));
+            if (!watched && !string.IsNullOrEmpty(ads.LastError)) { healthRecoveryStatus = "广告失败 · 未恢复生命 · 可重试或关闭"; view.ShowAdError(ads.LastError); return; }
+            healthRecoveryAdOpen = false; view.HideAdPlaceholder();
+            if (granted || playerHealth.CurrentHealth >= playerHealth.MaxHealth)
+            {
+                healthRecoveryOpen = false; healthRecoveryStatus = ""; run.Resume();
+                if (granted && soundscape != null) soundscape.Play(BeachAudioCue.Collect);
+            }
+            else healthRecoveryStatus = "视频未完整观看 · 未恢复生命 · 可重试或关闭";
+            Present(); SaveCheckpoint();
+        });
+    }
     public bool CanRefillEnergy(bool dash) => !run.IsTacticalPrototype && adventure != null && adventure.Energy.CanRefill(dash, adventure.SkillCost)
         && ads != null && ads.CanShow && !AdPlaceholderOpen;
     public void RequestEnergyRefill(bool dash)
@@ -636,6 +692,7 @@ public sealed class BeachRunController : MonoBehaviour
         Time.timeScale = playing ? initialTimeScale : 0f;
         input.SetGameplayEnabled(playing);
         view.Show(run, progress, choices);
+        if (healthRecoveryOpen && run.Phase == BeachRunPhase.Paused) view.ShowHealthRecovery(CanRequestHealthRecovery, healthRecoveryStatus);
         if (run.Phase == BeachRunPhase.Revive) view.SetReviveOffer(!freeReviveUsed, !run.IsTacticalPrototype && !extraReviveUsed && ads != null && ads.CanShow, run.IsTacticalPrototype ? int.MaxValue : progress.Crystals);
         if (run.Phase != BeachRunPhase.Combat) SavePending();
     }
@@ -645,6 +702,7 @@ public sealed class BeachRunController : MonoBehaviour
         var checkpoint = run.CaptureCheckpoint();
         checkpoint.freeReviveUsed = freeReviveUsed; checkpoint.extraReviveUsed = extraReviveUsed;
         checkpoint.buildRerollUsed = rewards.RerollUsed;
+        checkpoint.healthRecoveryOfferedMask = healthRecovery.OfferedMask; checkpoint.healthRecoveryUsedMask = healthRecovery.UsedMask;
         checkpoint.buildMask = Build.Mask; checkpoint.pendingLevelBuilds = 0;
         if (run.Phase == BeachRunPhase.Upgrade) { checkpoint.buildChoices = new int[3]; for (int i = 0; i < 3; i++) checkpoint.buildChoices[i] = (int)choices[i]; }
         if (adventure != null) { checkpoint.level = adventure.Model.Level; checkpoint.experience = adventure.Model.Experience; }
@@ -682,6 +740,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (input != null) input.SetGameplayEnabled(false);
         if (ads != null) ads.Cancel();
         rewards.Cancel();
+        healthRecoveryOpen = healthRecoveryAdOpen = false;
         if (chapterMission != null) chapterMission.End();
         Time.timeScale = 0f;
     }

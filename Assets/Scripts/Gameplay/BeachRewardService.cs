@@ -1,6 +1,6 @@
 using System;
 
-public enum BeachRewardPlacement { CampCrystal, Revive, BuildReroll, ResultBonus, DashEnergy, SkillEnergy }
+public enum BeachRewardPlacement { CampCrystal, Revive, BuildReroll, ResultBonus, DashEnergy, SkillEnergy, HealthRecovery }
 
 /// <summary>Owns reward rules, quotas and verified grants. SDK and UI cannot decide the payout.</summary>
 public sealed class BeachRewardService
@@ -24,7 +24,7 @@ public sealed class BeachRewardService
     public int ResultBonus => resultCoins / 2;
     public bool CanOffer(BeachRewardPlacement placement, int day) => pending == 0 && (placement == BeachRewardPlacement.CampCrystal
         ? wallet.CampRewardsRemaining(day) > 0 : placement == BeachRewardPlacement.Revive ? !ReviveUsed
-        : placement == BeachRewardPlacement.BuildReroll ? !RerollUsed : placement == BeachRewardPlacement.DashEnergy || placement == BeachRewardPlacement.SkillEnergy
+        : placement == BeachRewardPlacement.BuildReroll ? !RerollUsed : placement == BeachRewardPlacement.DashEnergy || placement == BeachRewardPlacement.SkillEnergy || placement == BeachRewardPlacement.HealthRecovery
         ? true : resultAvailable && !ResultUsed && ResultBonus > 0);
     public int TryBegin(BeachRewardPlacement placement, int day)
     {

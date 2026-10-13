@@ -49,9 +49,25 @@ public class PlayerController : MonoBehaviour
     public void SetCharacterMovement(float multiplier) => characterMovement = Mathf.Clamp(multiplier, 0.75f, 1.3f);
     private float dashRemaining;
     private Vector3 dashDirection;
+    private Vector3 chargeImpulse;
+    private float chargeImpulseRemaining;
+    private const float ChargeImpulseDuration = .22f;
+    public bool IsStaggered => playerAnimation != null && playerAnimation.IsGettingHit;
+    public bool ApplyChargeImpact(Vector3 direction)
+    {
+        direction.y = 0f;
+        if (isDead || health == null || health.IsDead || health.CurrentHealth <= 0f || controller == null || !controller.enabled || direction.sqrMagnitude < .001f
+            || float.IsNaN(direction.sqrMagnitude) || float.IsInfinity(direction.sqrMagnitude)) return false;
+        chargeImpulse = direction.normalized * 9f; chargeImpulseRemaining = ChargeImpulseDuration;
+        dashRemaining = 0f; planarVelocity = Vector3.zero;
+        playerCombat.CancelActions();
+        if (playerAnimation != null) playerAnimation.PlayGetHit();
+        if (cameraFollow != null) cameraFollow.ApplyImpact();
+        return true;
+    }
     public bool BeginDash(float duration = 0.25f)
     {
-        if (isDead || !controller.enabled || inputSource == null || !inputSource.GameplayEnabled || dashRemaining > 0f) return false;
+        if (isDead || IsStaggered || !controller.enabled || inputSource == null || !inputSource.GameplayEnabled || dashRemaining > 0f) return false;
         dashDirection = moveDirection.sqrMagnitude > 0.01f ? moveDirection.normalized : transform.forward;
         dashRemaining = Mathf.Max(0f, duration); health.Protect(duration + 0.15f); return dashRemaining > 0f;
     }
@@ -104,6 +120,8 @@ public class PlayerController : MonoBehaviour
     private void HandleDeath()
     {
         isDead = true;
+        chargeImpulseRemaining = 0f;
+        if (cameraFollow != null) cameraFollow.CancelImpact();
         playerAnimation.PlayForce("Die", 0);
         controller.enabled = false;
     }
@@ -115,7 +133,7 @@ public class PlayerController : MonoBehaviour
         CalculateMovement();
         HandleRotation();
         ProbeGround();
-        CalculateGravityAndJump(inputSource != null ? inputSource.JumpPressed : Input.GetKeyDown(jumpKey));
+        CalculateGravityAndJump(!IsStaggered && (inputSource != null ? inputSource.JumpPressed : Input.GetKeyDown(jumpKey)));
         controller.stepOffset = movementState == MovementState.Grounded ? groundedStepOffset : 0f;
 
         float currentSpeed = (isRunning ? runSpeed : walkSpeed) * runSpeedMultiplier * characterMovement;
@@ -145,12 +163,21 @@ public class PlayerController : MonoBehaviour
     private void MoveCharacter(Vector3 horizontalMovement)
     {
         horizontalMovement.y += verticalVelocity;
-        CollisionFlags collisionFlags = controller.Move(horizontalMovement * Time.deltaTime);
+        CollisionFlags collisionFlags = controller.Move(horizontalMovement * Time.deltaTime + ConsumeChargeImpulse(Time.deltaTime));
         UpdateMovementState(collisionFlags);
     }
+    private Vector3 ConsumeChargeImpulse(float deltaTime)
+    {
+        if (deltaTime <= 0f || chargeImpulseRemaining <= 0f) return Vector3.zero;
+        float step = Mathf.Min(deltaTime, chargeImpulseRemaining), next = chargeImpulseRemaining - step;
+        Vector3 displacement = chargeImpulse * ((chargeImpulseRemaining + next) * .5f / ChargeImpulseDuration) * step;
+        chargeImpulseRemaining = next; return displacement;
+    }
+    private void OnDisable() { chargeImpulse = Vector3.zero; chargeImpulseRemaining = 0f; if (cameraFollow != null) cameraFollow.CancelImpact(); }
 
     private void CalculateMovement()
     {
+        if (IsStaggered) { moveDirection = Vector3.zero; isAiming = isDucking = isRunning = false; return; }
         isDucking = inputSource != null ? inputSource.Crouch : Input.GetKey(duckKey);
         isAiming = inputSource != null ? inputSource.Aim : Input.GetKey(aimKey);
 
@@ -333,6 +360,7 @@ public class PlayerController : MonoBehaviour
         movementState = MovementState.Falling;
         runSpeedMultiplier = 1f;
         dashRemaining = 0f;
+        chargeImpulse = Vector3.zero; chargeImpulseRemaining = 0f;
         if (playerAnimation != null) playerAnimation.ResetForRun();
     }
 }

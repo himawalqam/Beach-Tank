@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "command": "command console_status",
+  "data": {
+    "command": "console_status",
+    "parameters": {},
+    "result": {
+      "entries": [],
+      "cursor": 33,
+      "session": "7b054959042541cdabc8ad2494f4e7af",
+      "returned": 0,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 0,
+        "warn": 6,
+        "log": 27
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-10-13T03:29:17.4141292Z",
+        "ageMs": 17,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 2,
+        "consoleLogs": 0,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\PrivateFile\\UnityProject\\Beach Tank"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

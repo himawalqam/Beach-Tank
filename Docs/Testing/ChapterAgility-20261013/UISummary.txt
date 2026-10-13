@@ -1,0 +1,4 @@
+PASS HealthFlow: 101 isolated low-health controller/UI checks passed.
+PASS AbilityFlow: 37 real controller/card/resume checks passed; Edit Mode.
+PASS ResumeSelection: 21 actual current-character chapter resume checks passed; no Play Mode or player-save writes.
+PlayMode=False

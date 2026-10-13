@@ -122,7 +122,10 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     }
 
     public void Begin(int chapterId, int wave) => BeginMission(chapterId, wave, false);
-    public void BeginTacticalPrototype() => BeginMission(6, 1, true);
+    public void BeginTacticalPrototype()
+    {
+        End(); ResetOperationCampaign(6,null); BeginMission(6,1,true);
+    }
     private void BeginMission(int chapterId, int wave, bool tacticalPrototype)
     {
         Cleanup();
@@ -161,6 +164,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         else if (missionType == BeachMissionType.Defend) SpawnDefense();
         if (missionType == BeachMissionType.Deliver) SpawnDepot();
         SpawnCoverPocket();
+        SpawnPreparedRouteCover();
         if (HasObjectiveMarker && objectiveMarkerMaterial != null)
         {
             var marker = new GameObject("Current mission target · blue"); marker.transform.SetParent(missionRoot.transform, false);
@@ -190,7 +194,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
             }
         }
         if (stage.Deadline > 0f && objectiveClock >= stage.Deadline && !ObjectiveComplete)
-        { FailureReason = "行动超时 · 使用冲刺赶往蓝色目标，优先完成任务"; return; }
+        { FailureReason = "行动超时 · 停火跑向蓝标，先处理挡路的关键敌人"; return; }
         if (missionType == BeachMissionType.Survive && objectiveClock >= objectiveGoal)
             ObjectiveComplete = true;
         else if (missionType == BeachMissionType.Secure)
@@ -230,7 +234,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     {
         for (int i = 0; i < objectiveGoal; i++)
         {
-            Vector3 position = ProjectObjective(i);
+            Vector3 position = chapter.Id == 1 && stageWave == 2 ? PreparedCargoPoint : ProjectObjective(i);
             GameObject item = SpawnModel("mission-cargo", position, Quaternion.Euler(0f, i * 83f, 0f));
             if (item == null) { item = GameObject.CreatePrimitive(PrimitiveType.Cube); item.transform.position = position; }
             item.name = "Recovered cargo " + (i + 1);
@@ -333,11 +337,11 @@ public sealed partial class BeachChapterMission : MonoBehaviour
                 obstacle.size = collider.size; obstacle.carving = true;
             }
             var health = target.AddComponent<Health>();
-            health.SetEncounterMaxHealth(45f + chapter.Id * 1.5f + i * 6f);
+            health.SetEncounterMaxHealth(chapter.Id == 3 && stageWave == 1 ? 100f : 45f + chapter.Id * 1.5f + i * 6f);
             health.OnTakeDamageEvent += amount => BeachVfx.Play(BeachVfx.Cue.Impact, target.transform.position + Vector3.up);
             health.OnDeath += () => { BeachVfx.Play(BeachVfx.Cue.Blast,target.transform.position + Vector3.up * .4f); RegisterObjective(target); };
             objectiveObjects.Add(target);
-            if(chapter.Id==4 && stageWave==1)
+            if((chapter.Id==3 || chapter.Id==4) && stageWave==1)
             {
                 Vector3 barrelPoint=ProjectGround(target.transform.position+player.right*2.5f);
                 var barrel=SpawnModel("barrel",barrelPoint,Quaternion.identity);
@@ -629,6 +633,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     private void Cleanup()
     {
         CleanupTask();
+        pilotRouteGate = null; pilotCargoDropped = false;
         CleanupOperation();
         if(current==this)current=null;
         barrage.Cancel(); System.Array.Clear(barrageMarkers, 0, barrageMarkers.Length);

@@ -1,0 +1,142 @@
+{
+  "success": true,
+  "command": "command console",
+  "data": {
+    "command": "console",
+    "parameters": {
+      "level": "warn",
+      "tail": 12
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 3,
+          "timestampUtc": "2026-10-13T02:36:50.6384632Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 4,
+          "timestampUtc": "2026-10-13T02:36:50.6394714Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 30,
+          "timestampUtc": "2026-10-13T03:20:56.2815192Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 31,
+          "timestampUtc": "2026-10-13T03:20:56.2815192Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 32,
+          "timestampUtc": "2026-10-13T03:25:52.1745667Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 33,
+          "timestampUtc": "2026-10-13T03:25:52.1745667Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 34,
+          "timestampUtc": "2026-10-13T03:34:17.6325002Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Failed to handle /api/exec request: Main thread operation timed out after 5000ms",
+          "stackTrace": "UnityEngine.Debug:LogError (object)\nUnity.Pipeline.BasePipelineServer/<HandleExecRequest>d__119:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2257)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nUnity.Pipeline.BasePipelineServer/<ExecuteGated>d__109:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:1589)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nUnity.Pipeline.BasePipelineServer/<>c__DisplayClass119_0/<<HandleExecRequest>b__0>d:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2218)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<object>:SetException (System.Exception)\nUnity.Pipeline.BasePipelineServer/<ExecuteCommandByName>d__137:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2664)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<object>:SetException (System.Exception)\nUnity.Pipeline.BasePipelineServer/<ExecuteCommand>d__138:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2703)\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 35,
+          "timestampUtc": "2026-10-13T03:40:18.9469103Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 36,
+          "timestampUtc": "2026-10-13T03:40:18.9469103Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 37,
+          "timestampUtc": "2026-10-13T03:45:12.2502343Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 38,
+          "timestampUtc": "2026-10-13T03:45:12.2507367Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        }
+      ],
+      "cursor": 38,
+      "session": "7b054959042541cdabc8ad2494f4e7af",
+      "returned": 11,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 1,
+        "warn": 10,
+        "log": 27
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-10-13T03:52:51.7783371Z",
+        "ageMs": 16,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "consoleLogs": 0,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\PrivateFile\\UnityProject\\Beach Tank"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

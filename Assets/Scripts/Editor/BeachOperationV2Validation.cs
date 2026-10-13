@@ -17,8 +17,8 @@ public static class BeachOperationV2Validation
     private static void Set(object owner, string name, object value) => owner.GetType().GetField(name, Hidden).SetValue(owner, value);
     private static void Invoke(object owner, string name, params object[] args) => owner.GetType().GetMethod(name, Hidden).Invoke(owner, args);
     private static void Copy(object source, object target) { foreach (var field in source.GetType().GetFields(Hidden)) if (field.IsDefined(typeof(SerializeField), false)) field.SetValue(target, field.GetValue(source)); }
-    public static string Run() => BeachValidationStorageScope.Run(Validate);
-    private static string Validate()
+    public static string Run(string outputDirectory = "Docs/Testing/OperationsV2") => BeachValidationStorageScope.Run(()=>Validate(outputDirectory));
+    private static string Validate(string outputDirectory)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
         var log = new List<string>(); var audit = new List<string> { "Chapter/Wave\tPath\tRole\tBounds\tNavigation" };
@@ -136,6 +136,7 @@ public static class BeachOperationV2Validation
             // Actual director scheduling at normal position, gate edge and gate centre. Pending quota is never consumed by rejection.
             foreach (float offset in new[] { 12f, 3f, 0f })
             {
+                mission.End(); mission.ResetOperationCampaign(6,null);
                 begin(6, 2); var gate = layout.Stage(1).gates[0]; NavMeshHit ground; check(NavMesh.SamplePosition(gate.transform.position + Vector3.right * offset, out ground, 4f, NavMesh.AllAreas), "[arrival setup] gate legal start");
                 cc.enabled = false; avatar.transform.position = ground.position; cc.enabled = true; Physics.SyncTransforms();
                 BeachSpawnGate selected; Vector3 point; check(director.TryResolveMissionEntry(gate, out selected, out point) && Vector3.Distance(point, avatar.transform.position) >= 9f, "[arrival] normal/edge/inside " + offset + " selects announced legal entry");
@@ -150,14 +151,18 @@ public static class BeachOperationV2Validation
                 ai.SetEncounterActive(true); Set(ai, "currentState", EnemyAI.AIState.ChaseAndAttack); role.Tick(2f);
                 check(mission.Operation.StationIntegrity == 66f && director.LivingCount == alive - 1 && deaths == 0 && adventure.Model.Kills == kills && adventure.Model.Coins == coins && adventure.Model.Experience == xp, "[retreat] successful sabotage updates station/live count without death, kill, XP or coins");
             }
-            // Both tower orders share a single world and core no longer depends on a commander.
+            // Gun destruction stays local; one scene charge grants exactly one chapter-wide grid advantage.
             foreach (int first in new[] { 0, 1 })
             {
                 mission.ResetOperationCampaign(8, null); begin(8, 1); var remaining = mission.OperationTargets[1 - first]; int identity = remaining.GetInstanceID();
                 shoot(mission.OperationTargets[first]); check(!mission.ObjectiveComplete && remaining.GetInstanceID() == identity && remaining.gameObject.activeSelf, "[flow] first tower leaves same second tower " + first);
-                check(first == 0 ? !mission.HazardTelegraphing : director.OperationReinforcementsStopped, "[flow] selected threat source stops immediately " + first);
-                shoot(remaining); check(mission.ObjectiveComplete, "[flow] both orders clear same-zone towers " + first);
-                begin(8, 2); check(mission.OperationTargets.Count == 0 && mission.Operation.CampaignMask == 3, "[flow] street return creates no resurrected towers");
+                check(first == 0 ? !mission.HazardTelegraphing : mission.LocalGridReinforcementsStopped && !director.OperationReinforcementsStopped, "[flow] gun destruction suppresses the corresponding local source " + first);
+                shoot(remaining); check(!mission.ObjectiveComplete && mission.Operation.CampaignMask == 0, "[flow] both local towers cannot grant two permanent advantages " + first);
+                var terminal = Get<Transform[]>(mission,"gridInterfaces")[first];
+                Walk(cc,LegalStand(new Bounds(terminal.position+Vector3.up*.3f,Vector3.one),avatar.transform.position,cc.radius),check,"main-grid interface");
+                check(mission.TryInteract(),"[flow] one scene charge starts permanent grid intervention "+first); mission.Tick(2.1f);
+                check(mission.ObjectiveComplete && mission.Operation.CampaignMask == 1 << first,"[flow] verified intervention consumes exactly one permanent choice "+first);
+                begin(8, 2); check(mission.OperationTargets.Count == 1 && mission.Operation.CampaignMask == 1 << first, "[flow] street combat retains the unchosen grid risk");
                 begin(8, 3); shoot(mission.OperationTargets[0]); check(mission.ObjectiveComplete && !mission.Operation.CommanderDown, "[flow] core accepts base gun with no hidden commander gate");
             }
             // Normal body-ray damage with optional sources left intact; actual same dragon across HP phases.
@@ -195,7 +200,7 @@ public static class BeachOperationV2Validation
             var oldBossDead = new BeachChapterCheckpoint { chapter = 25, wave = 3, operationVersion = 1, operationStageId = 253, operationFlags = 8, earnedCoins = 35 };
             var deadMigration = BeachChapterCheckpoint.MigrateOperation(oldBossDead); var deadState = new BeachOperationState(BeachOperationKind.DragonEscape);
             check(deadState.Restore(deadMigration, 253) && deadState.BossDown && deadState.Complete && deadMigration.earnedCoins == 35, "[migration state] already-paid old boss death completes without another spawn/kill bounty");
-            var checkpoint = new BeachChapterCheckpoint { chapter = 8, wave = 1 }; var savedState = new BeachOperationState(BeachOperationKind.TowerChoice); savedState.DestroyFacility(1); savedState.Capture(checkpoint, 81);
+            var checkpoint = new BeachChapterCheckpoint { chapter = 8, wave = 1 }; var savedState = new BeachOperationState(BeachOperationKind.TowerChoice); savedState.DisableMainGrid(1); savedState.Capture(checkpoint, 81);
             var profile = new BeachProfile(); profile.PutCheckpoint(checkpoint); BeachProfile decoded; bool future;
             check(BeachProfileRepository.Decode(BeachProfileRepository.Encode(profile), out decoded, out future) && decoded.FindCheckpoint(8).wave == 1
                 && decoded.FindCheckpoint(8).operationCampaign == 2 && decoded.FindCheckpoint(8).operationVersion == 0, "[save] compact checkpoint keeps campaign decisions and restarts current stage simulation");
@@ -204,10 +209,10 @@ public static class BeachOperationV2Validation
             mission.End(); check(Get<Delegate>(director, "MissionEnemySpawned") == null && !mission.HazardTelegraphing, "[lifecycle] exit detaches ownership and cancels attacks");
             check(!EditorApplication.isPlaying, "[boundary] never entered Play Mode");
             log.Add("NOT MEASURED: real touch input/phone comprehension, runtime NavMesh carving update, frame rate and camera motion. Collider/ray/Move checks above run synchronously in Edit Mode.");
-            Directory.CreateDirectory("Docs/Testing/OperationsV2"); File.WriteAllLines("Docs/Testing/OperationsV2/EditMode.txt", log); File.WriteAllLines("Docs/Testing/OperationsV2/Collision-After.tsv", audit);
+            Directory.CreateDirectory(outputDirectory); File.WriteAllLines(Path.Combine(outputDirectory,"EditMode.txt"), log); File.WriteAllLines(Path.Combine(outputDirectory,"Collision-After.tsv"), audit);
             return log.Count + " evidence entries; real CC.Move/muzzle rays + separately labelled state checks; no Play Mode.";
         }
-        catch (Exception error) { Directory.CreateDirectory("Docs/Testing/OperationsV2"); log.Add("FAIL " + error); File.WriteAllLines("Docs/Testing/OperationsV2/EditMode.txt", log); throw; }
+        catch (Exception error) { Directory.CreateDirectory(outputDirectory); log.Add("FAIL " + error); File.WriteAllLines(Path.Combine(outputDirectory,"EditMode.txt"), log); throw; }
         finally
         {
             var mission = host.GetComponent<BeachChapterMission>(); if (mission != null) mission.End();

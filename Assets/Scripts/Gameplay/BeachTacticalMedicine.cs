@@ -10,10 +10,12 @@ public sealed partial class BeachChapterMission
     private Vector3 craneLanding, craneStart;
     private bool craneActive, craneLowering;
     private float craneClock, tacticalElapsed;
-    public bool IsTacticalPrototype => operation != null && operation.Kind == BeachOperationKind.TacticalMedicine;
-    public bool TacticalCommandDisabled => IsTacticalPrototype && operation.TacticalCommandDisabled;
+    public bool UsesTacticalMedicine => operation != null && operation.Kind == BeachOperationKind.TacticalMedicine;
+    public bool IsTacticalPrototype => UsesTacticalMedicine && stage == BeachTacticalPlan.Stage;
+    public bool TacticalCommandDisabled => UsesTacticalMedicine ? operation.TacticalCommandDisabled : chapter != null && chapter.Id == 6 && (operationCampaign & 8) != 0;
+    public bool TacticalCraneDeployed => UsesTacticalMedicine ? operation.TacticalCraneDeployed : chapter != null && chapter.Id == 6 && (operationCampaign & 16) != 0;
     public string TacticalSummary => "用时 " + Mathf.CeilToInt(tacticalElapsed) + " 秒\n指挥站：" + (TacticalCommandDisabled ? "已压制" : "未处理")
-        + " · 起重机：" + (IsTacticalPrototype && operation.TacticalCraneDeployed ? "已部署掩体" : "未使用");
+        + " · 起重机：" + (TacticalCraneDeployed ? "已部署掩体" : "未使用");
     private string TacticalAction => active && operationRunning && !operation.Complete && !operation.TacticalCraneDeployed && !craneActive && !craneLowering
         && craneConsole != null && CloseTo(craneConsole) ? "操作起重机" : null;
     private string TacticalUrgency => craneActive ? "起重机操作 " + Mathf.FloorToInt(craneClock / 3f * 100f) + "% · 移动或受击中断"
@@ -54,7 +56,7 @@ public sealed partial class BeachChapterMission
         }
         if (!found)
         {
-            craneConsole.gameObject.SetActive(false);
+            if (craneConsole != null) craneConsole.gameObject.SetActive(false);
             Debug.LogWarning("Tactical sample: no clear crane landing; direct medicine delivery remains available.", this); return;
         }
         var root = new GameObject("起重机吊放货箱"); root.transform.SetParent(missionRoot.transform); root.transform.SetPositionAndRotation(craneLanding + Vector3.up * 5f, rotation);
@@ -78,8 +80,22 @@ public sealed partial class BeachChapterMission
         var cable = OperationLine("吊索", root.transform, new Color(.85f, .85f, .85f), .06f); cable.positionCount = 2;
         cable.SetPosition(0, craneLanding + Vector3.up * 8f); cable.SetPosition(1, craneLanding + Vector3.up * 7.2f);
         craneCable = cable;
+        if (TacticalCraneDeployed) RestoreCraneCover();
     }
     private LineRenderer craneCable;
+    private void RestoreCraneCover()
+    {
+        if (craneCargo == null) return;
+        craneCargo.position = craneLanding; craneBody.enabled = craneObstacle.enabled = true;
+        if (craneCable != null) craneCable.SetPosition(1, craneLanding + Vector3.up * 2.2f);
+        Physics.SyncTransforms();
+    }
+    private void RestoreRescuePreparation()
+    {
+        if (chapter.Id != 6 || !TacticalCraneDeployed || operationStation == null) return;
+        operationCargo = OperationProp("mission-cargo", 1, "药箱运输路线", false, false);
+        Physics.SyncTransforms(); CreateCraneCover(); operationCargo.gameObject.SetActive(false);
+    }
     private bool TryTacticalInteract()
     {
         if (string.IsNullOrEmpty(TacticalAction)) return false;
@@ -107,7 +123,7 @@ public sealed partial class BeachChapterMission
                 if (craneCable != null) craneCable.SetPosition(1, craneCargo.position + Vector3.up * 2.2f);
                 if (landing)
                 {
-                    craneBody.enabled = craneObstacle.enabled = true; craneLowering = false; operation.DeployTacticalCrane();
+                    craneBody.enabled = craneObstacle.enabled = true; craneLowering = false; operation.DeployTacticalCrane(); operationCampaign = operation.CampaignMask;
                     Physics.SyncTransforms(); BeachVfx.Play(BeachVfx.Cue.Collect, craneLanding + Vector3.up, Vector3.up);
                 }
             }
@@ -117,6 +133,7 @@ public sealed partial class BeachChapterMission
     private void RefreshTacticalMedicine()
     {
         ObjectiveComplete = operation.Complete;
+        if (ObjectiveComplete) { RelievePressure(); return; }
         ObjectiveStatus = (operation.Carrying ? "送药回救护站" : "前往仓库取药") + " · 指挥站" + (operation.TacticalCommandDisabled ? "已压制" : "未处理")
             + " · 掩体" + (operation.TacticalCraneDeployed ? "已部署" : "未部署");
         ObjectivePosition = operation.Carrying ? operationStation.position : operationCargo.position;

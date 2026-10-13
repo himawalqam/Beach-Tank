@@ -1,0 +1,373 @@
+Ability rules: 111 character/resource/save checks passed.
+PASS Chapter dash use 1
+PASS Chapter dash use 2
+PASS Chapter dash use 3
+PASS Chapter dash use 4
+PASS Chapter dash use 5
+PASS Five-dash hard limit applies with energy still available
+PASS Shield budget use 0
+PASS Shield budget use 1
+PASS Shield budget use 2
+PASS Three-skill hard limit applies regardless of affordable cost
+PASS Ads cannot bypass exhausted chapter use limits
+PASS Insufficient energy permits refill without consuming a failed activation
+PASS Dash ad adds 50 exactly once
+PASS Skill ad adds 50 exactly once
+PASS Verified energy replenishment never restores activation counts
+PASS Reload retains ad quotas and chapter use counts
+PASS New chapter resets energy, use counts and ad quotas
+PASS Invalid cost cannot generate energy or consume uses
+PASS Recovery offered only alive below 50 percent
+PASS Recovery is a free one-shot choice, not a permanent build slot
+PASS Elle has a distinct skill
+PASS Elle is freely available in developer builds
+PASS Elle charges crystals only
+PASS Elle cannot be charged twice
+PASS 铁卫 · Polyart has a distinct skill
+PASS 铁卫 · Polyart is freely available in developer builds
+PASS 铁卫 · Polyart charges crystals only
+PASS 铁卫 · Polyart cannot be charged twice
+PASS Futaba has a distinct skill
+PASS Futaba is freely available in developer builds
+PASS Starter has baseline traits
+PASS Baka has a distinct skill
+PASS Baka is freely available in developer builds
+PASS Baka charges crystals only
+PASS Baka cannot be charged twice
+PASS Mike has a distinct skill
+PASS Mike is freely available in developer builds
+PASS Mike charges crystals only
+PASS Mike cannot be charged twice
+PASS Mona has a distinct skill
+PASS Mona is freely available in developer builds
+PASS Mona charges crystals only
+PASS Mona cannot be charged twice
+PASS Ryan has a distinct skill
+PASS Ryan is freely available in developer builds
+PASS Ryan charges crystals only
+PASS Ryan cannot be charged twice
+PASS Aoi has a distinct skill
+PASS Aoi is freely available in developer builds
+PASS Aoi charges crystals only
+PASS Aoi cannot be charged twice
+PASS Tactical has a distinct skill
+PASS Tactical is freely available in developer builds
+PASS Tactical charges crystals only
+PASS Tactical cannot be charged twice
+PASS Nine active characters, nine skill behaviors
+PASS Purchase rejects caller-supplied discount
+PASS Chapter 1 milestone eligibility and repeat protection
+PASS Chapter 2 milestone eligibility and repeat protection
+PASS Chapter 3 milestone eligibility and repeat protection
+PASS Chapter 4 milestone eligibility and repeat protection
+PASS Chapter 5 milestone eligibility and repeat protection
+PASS Chapter 6 milestone eligibility and repeat protection
+PASS Chapter 7 milestone eligibility and repeat protection
+PASS Chapter 8 milestone eligibility and repeat protection
+PASS Chapter 9 milestone eligibility and repeat protection
+PASS Chapter 10 milestone eligibility and repeat protection
+PASS Chapter 11 milestone eligibility and repeat protection
+PASS Chapter 12 milestone eligibility and repeat protection
+PASS Chapter 13 milestone eligibility and repeat protection
+PASS Chapter 14 milestone eligibility and repeat protection
+PASS Chapter 15 milestone eligibility and repeat protection
+PASS Chapter 16 milestone eligibility and repeat protection
+PASS Chapter 17 milestone eligibility and repeat protection
+PASS Chapter 18 milestone eligibility and repeat protection
+PASS Chapter 19 milestone eligibility and repeat protection
+PASS Chapter 20 milestone eligibility and repeat protection
+PASS Chapter 21 milestone eligibility and repeat protection
+PASS Chapter 22 milestone eligibility and repeat protection
+PASS Chapter 23 milestone eligibility and repeat protection
+PASS Chapter 24 milestone eligibility and repeat protection
+PASS Chapter 25 milestone eligibility and repeat protection
+PASS Only five one-crystal first-clear rewards exist
+PASS Milestone receipt survives wallet reload
+PASS Failed milestone save leaves live wallet unchanged
+PASS Failed milestone can be retried
+PASS Retry commits one reward only
+PASS Independent version 6 wallet fixture preserved
+PASS Interrupted historic milestone migration survives version upgrade
+PASS Previously cleared milestones get no duplicate grants
+PASS Compact profile roundtrip
+PASS Stage, health, energy, quotas and ammo retained
+PASS Explicit activation counts survive compact profile reload independently of energy
+PASS Corrupt dash use count rejected
+PASS Negative skill use count rejected
+PASS Unknown activation schema rejected
+PASS No world simulation serialized; chapter decisions retained
+PASS Invalid health rejected
+PASS Zero health cannot silently resume combat
+PASS Dead save retains revive requirement
+PASS Independent old JSON checkpoint omits additive usage fields
+PASS Old checkpoint derives activations from saved character cost
+PASS Migration is idempotent
+PASS Invalid legacy energy rejected before migration
+PASS Invalid history never becomes a valid usage schema
+PASS Legacy verified ad energy is included and partial costs round upward
+PASS Checkpoints predating resource history receive initial chapter use limits
+PASS Cancelled energy ad grants neither energy nor usage
+PASS Verified energy reward does not spend build reroll quota
+PASS Duplicate energy callback rejected
+PASS Late verified ad callback cannot override the chapter use limit
+Resources and ability UI: 37 real controller/card/resume checks passed; Edit Mode.
+680 ability icon, energy state, safe-area and touch checks; 1945 text bounds checked; no Play Mode.
+PASS Successful actual dash consumes one activation and its original energy cost
+PASS Dash cooldown rejection consumes no activation
+PASS Failed BeginDash while already dashing consumes no activation
+PASS Avatar reset does not refill chapter use counts
+PASS Rejected actual skill effect consumes neither uses nor energy
+PASS Successful actual character skill consumes one activation
+PASS Skill cooldown rejection consumes no activation
+PASS Paused inputs consume no activation
+PASS Actual ability entry points reject exhausted use limits even with full energy
+PASS Low-health panel adds a fourth recovery card
+PASS Recovery layout card 1 does not overlap
+PASS Recovery layout card 2 does not overlap
+PASS Recovery layout card 3 does not overlap
+PASS Choosing recovery heals 20 HP, costs no currency, advances once and grants no build
+PASS Stage advance preserves both energy budgets
+PASS First stage advance preserves shared chapter activation counts
+PASS Repeated recovery click cannot heal again
+PASS Healthy player sees only original three cards
+PASS Normal build preserves health into final stage
+PASS Final stage does not reset either skill quota
+PASS Actual controller captures valid compact resource state
+PASS Actual capture retains exact chapter activation counts
+PASS Actual resume restores stage, health, energy and consumed ads without refill
+PASS Actual resume preserves loaded and reserve ammunition
+PASS Actual resume restores exact counts without re-inferring energy usage
+PASS Death opens existing revive flow
+PASS Dead checkpoint cannot resurrect for free
+PASS Dead resume still requires revive and retains ad quotas
+PASS Death and resumed revive flow preserve activation usage
+PASS Paid revive grants no extra ability uses
+PASS Failure result retry renews both chapter activation limits
+PASS A new chapter resets health, both budgets and ad allowances
+PASS A new chapter starts with five dashes and three character skills
+PASS Operation failure retry starts a free new chapter from stage one with full HP/ammo and renewed abilities
+PASS Temporary turret exists before leaving the run
+PASS Returning to camp clears owned world effects
+HP recovery: 113 low-health rule/reward/checkpoint checks passed.
+PASS Recovery threshold uses absolute 20 HP
+PASS No invitation at invalid or non-low health 20
+PASS No invitation at invalid or non-low health 21
+PASS No invitation at invalid or non-low health 0
+PASS No invitation at invalid or non-low health -1
+PASS No invitation at invalid or non-low health NaN
+PASS No invitation at invalid or non-low health Infinity
+PASS No invitation at invalid or non-low health -Infinity
+PASS Non-combat and invalid stages do not spend invitation
+PASS Recovery cannot grant before an invitation
+PASS First stage invites below 20 HP
+PASS Repeated low health cannot reopen the same stage invitation
+PASS Only the offered stage can receive recovery
+PASS Recovery rejects dead, full or invalid HP 0
+PASS Recovery rejects dead, full or invalid HP -1
+PASS Recovery rejects dead, full or invalid HP 130
+PASS Recovery rejects dead, full or invalid HP NaN
+PASS Recovery rejects dead, full or invalid HP Infinity
+PASS Recovery rejects invalid maximum 0
+PASS Recovery rejects invalid maximum -1
+PASS Recovery rejects invalid maximum 10
+PASS Recovery rejects invalid maximum NaN
+PASS Recovery rejects invalid maximum Infinity
+PASS Missing health cannot consume recovery
+PASS Health reward shares the one-pending-request gate
+PASS Incomplete video grants no health and consumes no recovery
+PASS Cancelled reward callback cannot heal
+PASS Verified reward restores the character's actual maximum HP
+PASS Duplicate callback applies health exactly once
+PASS Health recovery consumes no revival, reroll, result or wallet quota
+PASS Already used stage cannot recover twice after damage
+PASS Second stage has its own invitation
+PASS Previous chapter token cannot apply recovery
+PASS Rejected application does not consume stage recovery
+PASS Failed application permits a fresh verified attempt
+PASS Recovery cannot revive a dead character
+PASS All three stages have independent single recovery
+PASS Resume retains offered and used stages without spending an unoffered stage
+PASS New chapter renews recovery invitations
+PASS Recovery checkpoint remains valid alongside existing resources
+PASS Existing profile envelope accepts additive recovery fields
+PASS Profile roundtrip preserves recovery stages, HP and ammo
+PASS Resume does not renew offered or completed recovery
+PASS Independent legacy checkpoint defaults recovery masks to zero
+PASS Checkpoint rejects invalid offered mask -1
+PASS Checkpoint rejects invalid offered mask 8
+PASS Checkpoint rejects invalid used mask -1
+PASS Checkpoint rejects invalid used mask 8
+PASS Used recovery must be a subset of offered stages 0/0
+PASS Used recovery must be a subset of offered stages 0/1
+PASS Used recovery must be a subset of offered stages 0/2
+PASS Used recovery must be a subset of offered stages 0/3
+PASS Used recovery must be a subset of offered stages 0/4
+PASS Used recovery must be a subset of offered stages 0/5
+PASS Used recovery must be a subset of offered stages 0/6
+PASS Used recovery must be a subset of offered stages 0/7
+PASS Used recovery must be a subset of offered stages 1/0
+PASS Used recovery must be a subset of offered stages 1/1
+PASS Used recovery must be a subset of offered stages 1/2
+PASS Used recovery must be a subset of offered stages 1/3
+PASS Used recovery must be a subset of offered stages 1/4
+PASS Used recovery must be a subset of offered stages 1/5
+PASS Used recovery must be a subset of offered stages 1/6
+PASS Used recovery must be a subset of offered stages 1/7
+PASS Used recovery must be a subset of offered stages 2/0
+PASS Used recovery must be a subset of offered stages 2/1
+PASS Used recovery must be a subset of offered stages 2/2
+PASS Used recovery must be a subset of offered stages 2/3
+PASS Used recovery must be a subset of offered stages 2/4
+PASS Used recovery must be a subset of offered stages 2/5
+PASS Used recovery must be a subset of offered stages 2/6
+PASS Used recovery must be a subset of offered stages 2/7
+PASS Used recovery must be a subset of offered stages 3/0
+PASS Used recovery must be a subset of offered stages 3/1
+PASS Used recovery must be a subset of offered stages 3/2
+PASS Used recovery must be a subset of offered stages 3/3
+PASS Used recovery must be a subset of offered stages 3/4
+PASS Used recovery must be a subset of offered stages 3/5
+PASS Used recovery must be a subset of offered stages 3/6
+PASS Used recovery must be a subset of offered stages 3/7
+PASS Used recovery must be a subset of offered stages 4/0
+PASS Used recovery must be a subset of offered stages 4/1
+PASS Used recovery must be a subset of offered stages 4/2
+PASS Used recovery must be a subset of offered stages 4/3
+PASS Used recovery must be a subset of offered stages 4/4
+PASS Used recovery must be a subset of offered stages 4/5
+PASS Used recovery must be a subset of offered stages 4/6
+PASS Used recovery must be a subset of offered stages 4/7
+PASS Used recovery must be a subset of offered stages 5/0
+PASS Used recovery must be a subset of offered stages 5/1
+PASS Used recovery must be a subset of offered stages 5/2
+PASS Used recovery must be a subset of offered stages 5/3
+PASS Used recovery must be a subset of offered stages 5/4
+PASS Used recovery must be a subset of offered stages 5/5
+PASS Used recovery must be a subset of offered stages 5/6
+PASS Used recovery must be a subset of offered stages 5/7
+PASS Used recovery must be a subset of offered stages 6/0
+PASS Used recovery must be a subset of offered stages 6/1
+PASS Used recovery must be a subset of offered stages 6/2
+PASS Used recovery must be a subset of offered stages 6/3
+PASS Used recovery must be a subset of offered stages 6/4
+PASS Used recovery must be a subset of offered stages 6/5
+PASS Used recovery must be a subset of offered stages 6/6
+PASS Used recovery must be a subset of offered stages 6/7
+PASS Used recovery must be a subset of offered stages 7/0
+PASS Used recovery must be a subset of offered stages 7/1
+PASS Used recovery must be a subset of offered stages 7/2
+PASS Used recovery must be a subset of offered stages 7/3
+PASS Used recovery must be a subset of offered stages 7/4
+PASS Used recovery must be a subset of offered stages 7/5
+PASS Used recovery must be a subset of offered stages 7/6
+PASS Used recovery must be a subset of offered stages 7/7
+PASS Rules remained in Edit Mode; real player saves unchanged
+101 isolated low-health controller/UI checks passed.
+PASS Actual controller does not pause at exactly 20 HP
+PASS Low-health invitation pauses gameplay, input and encounter
+PASS Recovery owns a separate modal with exactly two active buttons
+PASS Unconfigured advertising leaves recovery optional and disabled
+PASS Disabled watch click grants no health and opens no ad
+PASS Normal resume cannot bypass recovery modal
+PASS Recovery shade covers screen and cutout edges (960, 540)
+PASS Recovery card fits usable safe area (960, 540)
+PASS Recovery actions remain separate with usable touch dimensions (960, 540)
+PASS Recovery action wins actual raycast (960, 540) WatchHealthRecovery
+PASS Recovery action wins actual raycast (960, 540) SkipHealthRecovery
+PASS Recovery text fits in available card (960, 540) 
+PASS Recovery shade covers screen and cutout edges (960, 540)
+PASS Recovery card fits usable safe area (960, 540)
+PASS Recovery actions remain separate with usable touch dimensions (960, 540)
+PASS Recovery action wins actual raycast (960, 540) WatchHealthRecovery
+PASS Recovery action wins actual raycast (960, 540) SkipHealthRecovery
+PASS Recovery text fits in available card (960, 540) 
+PASS Recovery shade covers screen and cutout edges (960, 540)
+PASS Recovery card fits usable safe area (960, 540)
+PASS Recovery actions remain separate with usable touch dimensions (960, 540)
+PASS Recovery action wins actual raycast (960, 540) WatchHealthRecovery
+PASS Recovery action wins actual raycast (960, 540) SkipHealthRecovery
+PASS Recovery text fits in available card (960, 540) 
+PASS Unavailable advertisement retains a usable dismiss action (960, 540)
+PASS Recovery shade covers screen and cutout edges (1600, 900)
+PASS Recovery card fits usable safe area (1600, 900)
+PASS Recovery actions remain separate with usable touch dimensions (1600, 900)
+PASS Recovery action wins actual raycast (1600, 900) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1600, 900) SkipHealthRecovery
+PASS Recovery text fits in available card (1600, 900) 
+PASS Recovery shade covers screen and cutout edges (1600, 900)
+PASS Recovery card fits usable safe area (1600, 900)
+PASS Recovery actions remain separate with usable touch dimensions (1600, 900)
+PASS Recovery action wins actual raycast (1600, 900) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1600, 900) SkipHealthRecovery
+PASS Recovery text fits in available card (1600, 900) 
+PASS Recovery shade covers screen and cutout edges (1600, 900)
+PASS Recovery card fits usable safe area (1600, 900)
+PASS Recovery actions remain separate with usable touch dimensions (1600, 900)
+PASS Recovery action wins actual raycast (1600, 900) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1600, 900) SkipHealthRecovery
+PASS Recovery text fits in available card (1600, 900) 
+PASS Unavailable advertisement retains a usable dismiss action (1600, 900)
+PASS Recovery shade covers screen and cutout edges (2400, 1080)
+PASS Recovery card fits usable safe area (2400, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (2400, 1080)
+PASS Recovery action wins actual raycast (2400, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (2400, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (2400, 1080) 
+PASS Recovery shade covers screen and cutout edges (2400, 1080)
+PASS Recovery card fits usable safe area (2400, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (2400, 1080)
+PASS Recovery action wins actual raycast (2400, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (2400, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (2400, 1080) 
+PASS Recovery shade covers screen and cutout edges (2400, 1080)
+PASS Recovery card fits usable safe area (2400, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (2400, 1080)
+PASS Recovery action wins actual raycast (2400, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (2400, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (2400, 1080) 
+PASS Unavailable advertisement retains a usable dismiss action (2400, 1080)
+PASS Recovery shade covers screen and cutout edges (1440, 1080)
+PASS Recovery card fits usable safe area (1440, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (1440, 1080)
+PASS Recovery action wins actual raycast (1440, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1440, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (1440, 1080) 
+PASS Recovery shade covers screen and cutout edges (1440, 1080)
+PASS Recovery card fits usable safe area (1440, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (1440, 1080)
+PASS Recovery action wins actual raycast (1440, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1440, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (1440, 1080) 
+PASS Recovery shade covers screen and cutout edges (1440, 1080)
+PASS Recovery card fits usable safe area (1440, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (1440, 1080)
+PASS Recovery action wins actual raycast (1440, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1440, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (1440, 1080) 
+PASS Unavailable advertisement retains a usable dismiss action (1440, 1080)
+PASS Recovery decline receives its own pointer
+PASS Declining resumes combat without healing or spending recovery
+PASS Repeated decline and low HP do not reopen first-stage offer
+PASS Next stage offers recovery without resetting prior invitation
+PASS Reward ad covers the recovery modal
+PASS Recovery cannot be declined through an open ad
+PASS Ad cancellation receives its own pointer
+PASS Closing ad returns to confirmation while battle stays paused
+PASS Cancelled ad and reward tokens cannot apply late recovery
+PASS Ad failure details remain above confirmation
+PASS Error close receives its own pointer
+PASS Closing failed verification returns to an unspent confirmation
+PASS Actual controller captures dismissed and pending invitation masks through profile storage
+PASS Confirmation remains clickable after failed ad
+PASS Final stage also offers one recovery
+PASS Lethal damage wins over pending low-health recovery and opens original revival
+PASS Late callbacks after death cannot resurrect or spend recovery
+PASS Death preserves original revival quota and valid dead checkpoint
+PASS Controller and UI checks remained in Edit Mode; real player saves unchanged
+Economy: 71 economy/migration/reward behavior checks passed; in-memory stores only.
+Threat budgets: 53 threat/rig checks passed. Runtime balance remains unverified.
+Enemy agility: 32 Edit Mode enemy rules / real NavMesh query / charge restoration checks passed. Native agent Warp/SetPath, movement and live balance were not tested; no Play Mode.
+Charge GetHit: 186 charge damage / nine Humanoid poses / priority / impulse / lifecycle checks passed; Edit Mode. Native CharacterController collision movement and live hit feel were not simulated.
+Immediate firing: 366 immediate-fire checks passed: all 11 Humanoids / three modes; real Animator and ammunition routine, no Play Mode.
+Campaign pacing: 182 campaign pacing, enemy budgets, pressure bands and weapon currency checks passed.
+Mission transitions: 130 mission/checkpoint/developer checks passed in Edit Mode

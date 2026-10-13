@@ -70,6 +70,7 @@ public sealed class PlayerWeaponPose : MonoBehaviour
     public void StepPose(float deltaTime)
     {
         Initialize();
+        if (playerAnimation != null && playerAnimation.IsGettingHit) { gripWeight = aimWeight = 0f; return; }
         bool equipped = HasGrip && combat.HasEquippedWeapon && (health == null || !health.IsDead);
         bool holding = equipped && !combat.IsReloading;
         bool firing = holding && (playerAnimation != null ? playerAnimation.IsWeaponFiring : combat.IsShooting);
@@ -90,6 +91,12 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         Initialize();
         // Only the final, masked upper-body pass owns hand IK. Base locomotion stays untouched.
         if (layerIndex != 1 || !animator.isHuman || rightHand == null || !HasGrip) return;
+        if (playerAnimation != null && playerAnimation.IsGettingHit)
+        {
+            animator.SetIKPositionWeight(AvatarIKGoal.RightHand, 0f); animator.SetIKRotationWeight(AvatarIKGoal.RightHand, 0f);
+            animator.SetIKPositionWeight(AvatarIKGoal.LeftHand, 0f); animator.SetIKRotationWeight(AvatarIKGoal.LeftHand, 0f);
+            return;
+        }
         if (calibratingGoalAxes)
         {
             animator.SetIKPositionWeight(AvatarIKGoal.RightHand, 0f);

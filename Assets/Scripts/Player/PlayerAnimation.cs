@@ -18,6 +18,10 @@ public class PlayerAnimation : MonoBehaviour
     private Health health;
     private const string WeaponPose = "Idle_Shoot_Ar";
     public const string StandingFireState = "StandingFire_AR";
+    public const string GetHitState = "GetHit";
+    public const float GetHitDuration = .65f;
+    private float hitRemaining;
+    public bool IsGettingHit => hitRemaining > 0f;
     public bool IsStandingFire { get; private set; }
     private bool shotActive;
     private FireMode shotMode;
@@ -38,7 +42,7 @@ public class PlayerAnimation : MonoBehaviour
     {
         get
         {
-            if (animator == null || animator.layerCount < 2 || combat != null && combat.IsReloading
+            if (IsGettingHit || animator == null || animator.layerCount < 2 || combat != null && combat.IsReloading
                 || health != null && health.IsDead) return false;
             if (combat != null && combat.IsShooting) return true;
             if (shotActive) return true;
@@ -78,6 +82,7 @@ public class PlayerAnimation : MonoBehaviour
     public void PlayMovement(PlayerMovementAnimation movement, bool force = false)
     {
         this.movement = movement;
+        if (IsGettingHit) return;
         if (movement == PlayerMovementAnimation.Idle && shotActive && (controller == null || controller.IsStandingIdle))
         {
             PlayStandingShot(false);
@@ -93,6 +98,7 @@ public class PlayerAnimation : MonoBehaviour
     public void PlayLocomotion(Vector2 direction)
     {
         movement = PlayerMovementAnimation.Walk;
+        if (IsGettingHit) return;
         ResumeMovingShot();
         if (hasDirectionalWalk)
         {
@@ -110,6 +116,14 @@ public class PlayerAnimation : MonoBehaviour
     public void StepLayerWeights(float deltaTime)
     {
         if (animator == null || animator.layerCount < 2) return;
+        if (health != null && health.IsDead) hitRemaining = 0f;
+        if (IsGettingHit)
+        {
+            hitRemaining = Mathf.Max(0f, hitRemaining - Mathf.Max(0f, deltaTime));
+            animator.SetLayerWeight(1, 0f);
+            if (IsGettingHit) return;
+            PlayMovement(movement, true); RestoreWeaponPose();
+        }
         if (health != null && health.IsDead) targetLayerWeights[1] = 0f;
         // Play/StopLayer 只决定武器层是否启用，不能把 Jump/Fall 的混合权重重新推回 1。
         float targetWeight = targetLayerWeights[1] * (controller != null && controller.IsAirborne ? airborneUpperBodyWeight : 1f);
@@ -122,6 +136,7 @@ public class PlayerAnimation : MonoBehaviour
 
     public void Play(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f)
     {
+        if (IsGettingHit && animationName != "Die") return;
         // 启用该层；实际权重统一在 StepLayerWeights 中结合移动状态平滑求出。
         if (layer > 0) targetLayerWeights[layer] = 1f;
 
@@ -137,6 +152,8 @@ public class PlayerAnimation : MonoBehaviour
 
     public void PlayForce(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f)
     {
+        if (animationName == "Die") hitRemaining = 0f;
+        else if (IsGettingHit) return;
         if (layer > 0) targetLayerWeights[layer] = 1f;
         if (animationName == "Reload" || animationName == "Die")
         {
@@ -152,6 +169,7 @@ public class PlayerAnimation : MonoBehaviour
 
     public void PlayShot(FireMode mode)
     {
+        if (IsGettingHit) return;
         shotActive = true;
         shotMode = mode;
         if (controller != null ? controller.IsStandingIdle : movement == PlayerMovementAnimation.Idle)
@@ -162,6 +180,16 @@ public class PlayerAnimation : MonoBehaviour
         IsStandingFire = false;
         PlayUpperBodyShot(mode);
     }
+    public bool PlayGetHit()
+    {
+        if (animator == null || health != null && (health.IsDead || health.CurrentHealth <= 0f) || !animator.HasState(0, Animator.StringToHash(GetHitState))) return false;
+        hitRemaining = GetHitDuration; shotActive = IsStandingFire = false;
+        currentAnimations[0] = GetHitState; currentAnimations[1] = "";
+        animator.SetLayerWeight(1, 0f);
+        animator.CrossFadeInFixedTime(GetHitState, .045f, 0, 0f);
+        return true;
+    }
+    private void OnDisable() => hitRemaining = 0f;
 
     private void PlayStandingShot(bool restart)
     {
@@ -227,6 +255,7 @@ public class PlayerAnimation : MonoBehaviour
 
     public void ResetForRun()
     {
+        hitRemaining = 0f;
         shotActive = IsStandingFire = false;
         movement = PlayerMovementAnimation.Idle;
         currentAnimations[0] = currentAnimations[1] = "";

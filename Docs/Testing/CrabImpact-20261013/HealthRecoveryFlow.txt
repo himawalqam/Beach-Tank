@@ -1,0 +1,102 @@
+101 isolated low-health controller/UI checks passed.
+PASS Actual controller does not pause at exactly 20 HP
+PASS Low-health invitation pauses gameplay, input and encounter
+PASS Recovery owns a separate modal with exactly two active buttons
+PASS Unconfigured advertising leaves recovery optional and disabled
+PASS Disabled watch click grants no health and opens no ad
+PASS Normal resume cannot bypass recovery modal
+PASS Recovery shade covers screen and cutout edges (960, 540)
+PASS Recovery card fits usable safe area (960, 540)
+PASS Recovery actions remain separate with usable touch dimensions (960, 540)
+PASS Recovery action wins actual raycast (960, 540) WatchHealthRecovery
+PASS Recovery action wins actual raycast (960, 540) SkipHealthRecovery
+PASS Recovery text fits in available card (960, 540) 
+PASS Recovery shade covers screen and cutout edges (960, 540)
+PASS Recovery card fits usable safe area (960, 540)
+PASS Recovery actions remain separate with usable touch dimensions (960, 540)
+PASS Recovery action wins actual raycast (960, 540) WatchHealthRecovery
+PASS Recovery action wins actual raycast (960, 540) SkipHealthRecovery
+PASS Recovery text fits in available card (960, 540) 
+PASS Recovery shade covers screen and cutout edges (960, 540)
+PASS Recovery card fits usable safe area (960, 540)
+PASS Recovery actions remain separate with usable touch dimensions (960, 540)
+PASS Recovery action wins actual raycast (960, 540) WatchHealthRecovery
+PASS Recovery action wins actual raycast (960, 540) SkipHealthRecovery
+PASS Recovery text fits in available card (960, 540) 
+PASS Unavailable advertisement retains a usable dismiss action (960, 540)
+PASS Recovery shade covers screen and cutout edges (1600, 900)
+PASS Recovery card fits usable safe area (1600, 900)
+PASS Recovery actions remain separate with usable touch dimensions (1600, 900)
+PASS Recovery action wins actual raycast (1600, 900) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1600, 900) SkipHealthRecovery
+PASS Recovery text fits in available card (1600, 900) 
+PASS Recovery shade covers screen and cutout edges (1600, 900)
+PASS Recovery card fits usable safe area (1600, 900)
+PASS Recovery actions remain separate with usable touch dimensions (1600, 900)
+PASS Recovery action wins actual raycast (1600, 900) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1600, 900) SkipHealthRecovery
+PASS Recovery text fits in available card (1600, 900) 
+PASS Recovery shade covers screen and cutout edges (1600, 900)
+PASS Recovery card fits usable safe area (1600, 900)
+PASS Recovery actions remain separate with usable touch dimensions (1600, 900)
+PASS Recovery action wins actual raycast (1600, 900) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1600, 900) SkipHealthRecovery
+PASS Recovery text fits in available card (1600, 900) 
+PASS Unavailable advertisement retains a usable dismiss action (1600, 900)
+PASS Recovery shade covers screen and cutout edges (2400, 1080)
+PASS Recovery card fits usable safe area (2400, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (2400, 1080)
+PASS Recovery action wins actual raycast (2400, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (2400, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (2400, 1080) 
+PASS Recovery shade covers screen and cutout edges (2400, 1080)
+PASS Recovery card fits usable safe area (2400, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (2400, 1080)
+PASS Recovery action wins actual raycast (2400, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (2400, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (2400, 1080) 
+PASS Recovery shade covers screen and cutout edges (2400, 1080)
+PASS Recovery card fits usable safe area (2400, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (2400, 1080)
+PASS Recovery action wins actual raycast (2400, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (2400, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (2400, 1080) 
+PASS Unavailable advertisement retains a usable dismiss action (2400, 1080)
+PASS Recovery shade covers screen and cutout edges (1440, 1080)
+PASS Recovery card fits usable safe area (1440, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (1440, 1080)
+PASS Recovery action wins actual raycast (1440, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1440, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (1440, 1080) 
+PASS Recovery shade covers screen and cutout edges (1440, 1080)
+PASS Recovery card fits usable safe area (1440, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (1440, 1080)
+PASS Recovery action wins actual raycast (1440, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1440, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (1440, 1080) 
+PASS Recovery shade covers screen and cutout edges (1440, 1080)
+PASS Recovery card fits usable safe area (1440, 1080)
+PASS Recovery actions remain separate with usable touch dimensions (1440, 1080)
+PASS Recovery action wins actual raycast (1440, 1080) WatchHealthRecovery
+PASS Recovery action wins actual raycast (1440, 1080) SkipHealthRecovery
+PASS Recovery text fits in available card (1440, 1080) 
+PASS Unavailable advertisement retains a usable dismiss action (1440, 1080)
+PASS Recovery decline receives its own pointer
+PASS Declining resumes combat without healing or spending recovery
+PASS Repeated decline and low HP do not reopen first-stage offer
+PASS Next stage offers recovery without resetting prior invitation
+PASS Reward ad covers the recovery modal
+PASS Recovery cannot be declined through an open ad
+PASS Ad cancellation receives its own pointer
+PASS Closing ad returns to confirmation while battle stays paused
+PASS Cancelled ad and reward tokens cannot apply late recovery
+PASS Ad failure details remain above confirmation
+PASS Error close receives its own pointer
+PASS Closing failed verification returns to an unspent confirmation
+PASS Actual controller captures dismissed and pending invitation masks through profile storage
+PASS Confirmation remains clickable after failed ad
+PASS Final stage also offers one recovery
+PASS Lethal damage wins over pending low-health recovery and opens original revival
+PASS Late callbacks after death cannot resurrect or spend recovery
+PASS Death preserves original revival quota and valid dead checkpoint
+PASS Controller and UI checks remained in Edit Mode; real player saves unchanged

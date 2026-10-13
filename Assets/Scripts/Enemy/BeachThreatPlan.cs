@@ -21,6 +21,12 @@ public static class BeachThreatPlan
             if (Cost(kind)>remaining) kind=BeachEnemyKind.Shooter;
             result.Add(kind); remaining-=Cost(kind);
         }
+        bool chargeSeen = false, shieldSeen = false;
+        for (int i=0;i<result.Count;i++)
+        {
+            if (result[i] == BeachEnemyKind.Charge) { if (chargeSeen) result[i] = BeachEnemyKind.Shooter; chargeSeen = true; }
+            if (chapter == 3 && wave == 1 && result[i] == BeachEnemyKind.Shield) { if (shieldSeen) result[i] = BeachEnemyKind.Shooter; shieldSeen = true; }
+        }
         return result.ToArray();
     }
     private static BeachEnemyKind[] TaskSquad(int chapter,int wave)

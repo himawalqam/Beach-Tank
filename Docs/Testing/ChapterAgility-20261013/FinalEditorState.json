@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return new { version = UnityEngine.Application.unityVersion, playing = UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode, compiling = UnityEditor.EditorApplication.isCompiling, activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path, sceneDirty = UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty, loadedScenes = UnityEngine.SceneManagement.SceneManager.sceneCount, target = UnityEditor.EditorUserBuildSettings.activeBuildTarget.ToString() };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "version": "2022.3.62f3c1",
+        "playing": false,
+        "compiling": false,
+        "activeScene": "Assets/Scenes/BeachMainMenu.unity",
+        "sceneDirty": false,
+        "loadedScenes": 1,
+        "target": "Android"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\PrivateFile\\UnityProject\\Beach Tank"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -44,6 +44,9 @@ public sealed class BeachRunUI : MonoBehaviour
     private BeachRewardedAds activeRewardAds;
     private UnityEngine.UI.Button adReviveButton;
     private UnityEngine.UI.Button rerollButton;
+    private GameObject healthRecoveryPanel;
+    private TextMeshProUGUI healthRecoveryDetail, healthRecoveryTitle;
+    private UnityEngine.UI.Button watchHealthRecoveryButton, skipHealthRecoveryButton;
     private Vector2[] cardMin, cardMax;
     private string missionHeading = "";
     private int headingChapter = -1, headingWave = -1;
@@ -119,6 +122,7 @@ public sealed class BeachRunUI : MonoBehaviour
             BeachUIRewardDecoration.Apply(adReviveButton);
         }
         if (declineReviveButton != null) declineReviveButton.onClick.AddListener(owner.DeclineRevive);
+        BindHealthRecovery(owner);
         if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
         { int index = i; supplyButtons[i].onClick.AddListener(() => owner.ChooseSupply(index)); }
         for (int i = 0; i < upgradeButtons.Length; i++)
@@ -142,6 +146,7 @@ public sealed class BeachRunUI : MonoBehaviour
         BeachUITransition.Set(escortHud, false);
         BeachUITransition.Set(supplyPanel, run.Phase == BeachRunPhase.Supply);
         BeachUITransition.Set(revivePanel, run.Phase == BeachRunPhase.Revive);
+        BeachUITransition.Set(healthRecoveryPanel, false);
         if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
         walletLabel.text = "金币 " + progress.Coins;
         menuDetail.text = BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress)) + " · 熟练度 " + progress.Mastery(BeachEconomy.SelectedWeapon(progress)) + "/3"
@@ -181,7 +186,7 @@ public sealed class BeachRunUI : MonoBehaviour
             bool victory = run.Phase == BeachRunPhase.Victory;
             bool final = run.Chapter == BeachChapterCatalog.ChapterCount;
             resultTitle.text = victory ? (final ? "海岸远征全部完成！" : "本章挑战完成！") : "下次再来，海岸等你！";
-            restartButton.GetComponentInChildren<TextMeshProUGUI>().text = victory ? (final ? "返回营地" : "下一章 · " + (run.Chapter + 1)) : "重新挑战";
+            restartButton.GetComponentInChildren<TextMeshProUGUI>().text = victory ? (final ? "返回营地" : "下一章 · " + (run.Chapter + 1)) : "重新挑战本章 · 免费";
             resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n本局金币 +" + run.EarnedCoins
                 + "  ·  " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示")
                 + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
@@ -289,6 +294,45 @@ public sealed class BeachRunUI : MonoBehaviour
     public void ShowBuildPaymentError()
     { if (stageHint != null) stageHint.text = "金币不足或保存失败 · 未购买卡片\n可重新选择或跳过"; }
 
+    private void BindHealthRecovery(BeachRunController owner)
+    {
+        if (revivePanel == null || adReviveButton == null || declineReviveButton == null) return;
+        healthRecoveryPanel = Instantiate(revivePanel, revivePanel.transform.parent); healthRecoveryPanel.name = "HealthRecoveryPanel";
+        healthRecoveryPanel.SetActive(false);
+        var heading = healthRecoveryPanel.transform.Find("Card/Title");
+        if (heading != null) heading.GetComponent<TextMeshProUGUI>().text = "生命恢复";
+        healthRecoveryTitle = CloneReference(healthRecoveryPanel, reviveCountdown);
+        healthRecoveryDetail = CloneReference(healthRecoveryPanel, reviveDetail);
+        watchHealthRecoveryButton = CloneReference(healthRecoveryPanel, adReviveButton);
+        skipHealthRecoveryButton = CloneReference(healthRecoveryPanel, declineReviveButton);
+        foreach (var button in healthRecoveryPanel.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+        {
+            button.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            button.gameObject.SetActive(button == watchHealthRecoveryButton || button == skipHealthRecoveryButton);
+        }
+        watchHealthRecoveryButton.name = "WatchHealthRecovery"; skipHealthRecoveryButton.name = "SkipHealthRecovery";
+        watchHealthRecoveryButton.onClick.AddListener(owner.RequestHealthRecovery); skipHealthRecoveryButton.onClick.AddListener(owner.DismissHealthRecovery);
+        BeachUILayout.Region((RectTransform)watchHealthRecoveryButton.transform, new Vector2(.08f,.08f), new Vector2(.48f,.27f));
+        BeachUILayout.Region((RectTransform)skipHealthRecoveryButton.transform, new Vector2(.52f,.08f), new Vector2(.92f,.27f));
+        watchHealthRecoveryButton.GetComponentInChildren<TextMeshProUGUI>().text = "观看广告\n<size=75%>恢复至满血</size>";
+        skipHealthRecoveryButton.GetComponentInChildren<TextMeshProUGUI>().text = "暂不恢复";
+    }
+    private static T CloneReference<T>(GameObject clone, T original) where T : Component
+    {
+        if (original == null) return null;
+        foreach (var component in clone.GetComponentsInChildren<T>(true)) if (component.name == original.name) return component;
+        return null;
+    }
+    public void ShowHealthRecovery(bool canWatch, string message = null)
+    {
+        if (healthRecoveryPanel == null) return;
+        BeachUITransition.Set(pausePanel, false);
+        healthRecoveryPanel.transform.SetAsLastSibling(); BeachUITransition.Set(healthRecoveryPanel, true);
+        if (healthRecoveryTitle != null) healthRecoveryTitle.text = "生命危急";
+        if (healthRecoveryDetail != null) healthRecoveryDetail.text = "生命低于 20 · 每阶段提示一次\n完整观看广告后恢复至满血\n" + (string.IsNullOrEmpty(message) ? canWatch ? "可关闭继续战斗" : "视频暂不可用 · 可关闭继续战斗" : message);
+        watchHealthRecoveryButton.interactable = canWatch;
+    }
+
     private void Update()
     {
         if (!AdPlaceholderOpen || activeRewardAds == null || !activeRewardAds.Pending || BeachRuntimeCapabilities.DesktopTesting || activeRewardAds.NeedsConsent) return;
@@ -350,6 +394,7 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         BeachAdErrorText.Restore(adDetail);
         activeRewardAds = ads;
+        if (adPanel != null) adPanel.transform.SetAsLastSibling();
         BeachUITransition.Set(adPanel, true);
         if (adDetail != null) adDetail.text = BeachRuntimeCapabilities.DesktopTesting
             ? "编辑器广告测试\n模拟完整观看才发奖 · 取消不发奖"
@@ -365,6 +410,7 @@ public sealed class BeachRunUI : MonoBehaviour
     public void ShowAdError(string message)
     {
         activeRewardAds = null;
+        if (adPanel != null) adPanel.transform.SetAsLastSibling();
         BeachUITransition.Set(adPanel, true);
         if (simulateAdButton != null) simulateAdButton.gameObject.SetActive(false);
         BeachAdErrorText.Show(adDetail, message);

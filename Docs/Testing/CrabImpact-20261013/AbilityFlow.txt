@@ -1,0 +1,37 @@
+36 real controller/card/resume checks passed; Edit Mode.
+PASS Successful actual dash consumes one activation and its original energy cost
+PASS Dash cooldown rejection consumes no activation
+PASS Failed BeginDash while already dashing consumes no activation
+PASS Avatar reset does not refill chapter use counts
+PASS Rejected actual skill effect consumes neither uses nor energy
+PASS Successful actual character skill consumes one activation
+PASS Skill cooldown rejection consumes no activation
+PASS Paused inputs consume no activation
+PASS Actual ability entry points reject exhausted use limits even with full energy
+PASS Low-health panel adds a fourth recovery card
+PASS Recovery layout card 1 does not overlap
+PASS Recovery layout card 2 does not overlap
+PASS Recovery layout card 3 does not overlap
+PASS Choosing recovery heals 20 HP, costs no currency, advances once and grants no build
+PASS Stage advance preserves both energy budgets
+PASS First stage advance preserves shared chapter activation counts
+PASS Repeated recovery click cannot heal again
+PASS Healthy player sees only original three cards
+PASS Normal build preserves health into final stage
+PASS Final stage does not reset either skill quota
+PASS Actual controller captures valid compact resource state
+PASS Actual capture retains exact chapter activation counts
+PASS Actual resume restores stage, health, energy and consumed ads without refill
+PASS Actual resume preserves loaded and reserve ammunition
+PASS Actual resume restores exact counts without re-inferring energy usage
+PASS Death opens existing revive flow
+PASS Dead checkpoint cannot resurrect for free
+PASS Dead resume still requires revive and retains ad quotas
+PASS Death and resumed revive flow preserve activation usage
+PASS Paid revive grants no extra ability uses
+PASS Failure result retry renews both chapter activation limits
+PASS A new chapter resets health, both budgets and ad allowances
+PASS A new chapter starts with five dashes and three character skills
+PASS Operation failure retry retains its stage checkpoint but renews abilities, energy and cooldowns
+PASS Temporary turret exists before leaving the run
+PASS Returning to camp clears owned world effects

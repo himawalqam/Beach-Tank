@@ -1,0 +1,14 @@
+Original tactical sample: System.InvalidOperationException: Actual controller can finish directly without either optional action
+  at BeachTacticalPrototypeValidation+<>c__DisplayClass7_0.<Validate>b__0 (System.Boolean ok, System.String label) [0x00020] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachTacticalPrototypeValidation.cs:30 
+  at BeachTacticalPrototypeValidation.Validate () [0x008d3] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachTacticalPrototypeValidation.cs:97 
+  at BeachValidationStorageScope.Run (System.Func`1[TResult] validation) [0x00006] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachValidationStorageScope.cs:40 
+  at BeachTacticalPrototypeValidation.Run () [0x00000] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachTacticalPrototypeValidation.cs:25 
+  at PipelineEvaluation.PipelineEval_b16001be+<>c.<Execute>b__0_11 () [0x00000] in <1910c979dc2a49619db1aed91067c0b9>:0 
+  at PipelineEvaluation.PipelineEval_b16001be+<>c__DisplayClass0_0.<Execute>b__0 (System.String name, System.Func`1[TResult] test) [0x00002] in <1910c979dc2a49619db1aed91067c0b9>:0 
+Operations and boss: System.InvalidOperationException: [stun] real hit reaction interrupts sabotage
+  at BeachOperationV2Validation+<>c__DisplayClass6_0.<Validate>b__0 (System.Boolean ok, System.String label) [0x00020] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachOperationV2Validation.cs:25 
+  at BeachOperationV2Validation.Validate () [0x0233a] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachOperationV2Validation.cs:214 
+  at BeachValidationStorageScope.Run (System.Func`1[TResult] validation) [0x00006] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachValidationStorageScope.cs:40 
+  at BeachOperationV2Validation.Run () [0x00000] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachOperationV2Validation.cs:20 
+  at PipelineEvaluation.PipelineEval_b16001be+<>c.<Execute>b__0_12 () [0x00000] in <1910c979dc2a49619db1aed91067c0b9>:0 
+  at PipelineEvaluation.PipelineEval_b16001be+<>c__DisplayClass0_0.<Execute>b__0 (System.String name, System.Func`1[TResult] test) [0x00002] in <1910c979dc2a49619db1aed91067c0b9>:0 

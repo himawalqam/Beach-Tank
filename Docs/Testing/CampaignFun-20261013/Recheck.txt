@@ -1,0 +1,88 @@
+Chapter retry: 86 chapter retry/continue/revival checks passed; Edit Mode.
+PASS Valid exhausted stage-three checkpoint for chapter 2
+PASS Explicit continue preserves stage, actual HP/ammo and exhausted 5/3 counts for chapter 2
+PASS Continue preserves energy, cooldown and ad quotas for chapter 2
+PASS Death enters revival instead of silently refilling chapter 2
+PASS Dead checkpoint is valid for chapter 2
+PASS Explicit dead continue requires revival and retains counts for chapter 2
+PASS Paid in-place revival spends existing cost and retains counts for chapter 2
+PASS Second death occurs after protection expires for chapter 2
+PASS Free result retry starts stage one with full new-run HP/ammo for chapter 2 (wave=1, phase=Combat, hp=100/100, ammo=30/30, reserve=150 expected=150)
+PASS Free retry renews 5/3 counts, energy and cooldowns for chapter 2
+PASS New attempt clears run-only progress, choices, recovery and boss damage for chapter 2
+PASS New attempt discards only its chapter checkpoint and renews rescue quotas for chapter 2
+PASS Free retry preserves wallet, earned currency, ownership, mastery and completion history for chapter 2
+PASS Retry cannot pay an already claimed first-completion reward for chapter 2
+PASS Previous result callback cannot pay into a new attempt for chapter 2
+PASS Repeated result click cannot restart or pay again during combat for chapter 2
+PASS Valid exhausted stage-three checkpoint for chapter 5
+PASS Explicit continue preserves stage, actual HP/ammo and exhausted 5/3 counts for chapter 5
+PASS Continue preserves energy, cooldown and ad quotas for chapter 5
+PASS Death enters revival instead of silently refilling chapter 5
+PASS Dead checkpoint is valid for chapter 5
+PASS Explicit dead continue requires revival and retains counts for chapter 5
+PASS Paid in-place revival spends existing cost and retains counts for chapter 5
+PASS Second death occurs after protection expires for chapter 5
+PASS Free result retry starts stage one with full new-run HP/ammo for chapter 5 (wave=1, phase=Combat, hp=100/100, ammo=30/30, reserve=150 expected=150)
+PASS Free retry renews 5/3 counts, energy and cooldowns for chapter 5
+PASS New attempt clears run-only progress, choices, recovery and boss damage for chapter 5
+PASS New attempt discards only its chapter checkpoint and renews rescue quotas for chapter 5
+PASS Free retry preserves wallet, earned currency, ownership, mastery and completion history for chapter 5
+PASS Retry cannot pay an already claimed first-completion reward for chapter 5
+PASS Previous result callback cannot pay into a new attempt for chapter 5
+PASS Repeated result click cannot restart or pay again during combat for chapter 5
+PASS Valid exhausted stage-three checkpoint for chapter 6
+PASS Explicit continue preserves stage, actual HP/ammo and exhausted 5/3 counts for chapter 6
+PASS Continue preserves energy, cooldown and ad quotas for chapter 6
+PASS Death enters revival instead of silently refilling chapter 6
+PASS Dead checkpoint is valid for chapter 6
+PASS Explicit dead continue requires revival and retains counts for chapter 6
+PASS Paid in-place revival spends existing cost and retains counts for chapter 6
+PASS Second death occurs after protection expires for chapter 6
+PASS Free result retry starts stage one with full new-run HP/ammo for chapter 6 (wave=1, phase=Combat, hp=100/100, ammo=30/30, reserve=150 expected=150)
+PASS Free retry renews 5/3 counts, energy and cooldowns for chapter 6
+PASS New attempt clears run-only progress, choices, recovery and boss damage for chapter 6
+PASS New attempt discards only its chapter checkpoint and renews rescue quotas for chapter 6
+PASS Free retry preserves wallet, earned currency, ownership, mastery and completion history for chapter 6
+PASS Retry cannot pay an already claimed first-completion reward for chapter 6
+PASS Previous result callback cannot pay into a new attempt for chapter 6
+PASS Repeated result click cannot restart or pay again during combat for chapter 6
+PASS Valid exhausted stage-three checkpoint for chapter 8
+PASS Explicit continue preserves stage, actual HP/ammo and exhausted 5/3 counts for chapter 8
+PASS Continue preserves energy, cooldown and ad quotas for chapter 8
+PASS Death enters revival instead of silently refilling chapter 8
+PASS Dead checkpoint is valid for chapter 8
+PASS Explicit dead continue requires revival and retains counts for chapter 8
+PASS Paid in-place revival spends existing cost and retains counts for chapter 8
+PASS Second death occurs after protection expires for chapter 8
+PASS Free result retry starts stage one with full new-run HP/ammo for chapter 8 (wave=1, phase=Combat, hp=100/100, ammo=30/30, reserve=150 expected=150)
+PASS Free retry renews 5/3 counts, energy and cooldowns for chapter 8
+PASS New attempt clears run-only progress, choices, recovery and boss damage for chapter 8
+PASS New attempt discards only its chapter checkpoint and renews rescue quotas for chapter 8
+PASS Free retry preserves wallet, earned currency, ownership, mastery and completion history for chapter 8
+PASS Retry cannot pay an already claimed first-completion reward for chapter 8
+PASS Previous result callback cannot pay into a new attempt for chapter 8
+PASS Repeated result click cannot restart or pay again during combat for chapter 8
+PASS Valid exhausted stage-three checkpoint for chapter 25
+PASS Explicit continue preserves stage, actual HP/ammo and exhausted 5/3 counts for chapter 25
+PASS Continue preserves energy, cooldown and ad quotas for chapter 25
+PASS Continue restores actual spawned final boss exact HP and facility decisions
+PASS Death enters revival instead of silently refilling chapter 25
+PASS Dead checkpoint is valid for chapter 25
+PASS Explicit dead continue requires revival and retains counts for chapter 25
+PASS Paid in-place revival spends existing cost and retains counts for chapter 25
+PASS Revival retains exact boss restoration target
+PASS Second death occurs after protection expires for chapter 25
+PASS Free result retry starts stage one with full new-run HP/ammo for chapter 25 (wave=1, phase=Combat, hp=100/100, ammo=30/30, reserve=150 expected=150)
+PASS Free retry renews 5/3 counts, energy and cooldowns for chapter 25
+PASS New attempt clears run-only progress, choices, recovery and boss damage for chapter 25
+PASS New attempt discards only its chapter checkpoint and renews rescue quotas for chapter 25
+PASS Free retry preserves wallet, earned currency, ownership, mastery and completion history for chapter 25
+PASS Retry cannot pay an already claimed first-completion reward for chapter 25
+PASS Previous result callback cannot pay into a new attempt for chapter 25
+PASS Repeated result click cannot restart or pay again during combat for chapter 25
+PASS Validation remained in Edit Mode
+PASS Previous pool and current mission restored
+PASS Previous active scene and user input/editor preferences restored
+PASS Real PlayerPrefs unchanged
+Rescue/grid operation flow: 213 actual-town campaign operation checks passed; no Play Mode.

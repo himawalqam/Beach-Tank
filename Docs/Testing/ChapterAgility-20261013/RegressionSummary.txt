@@ -1,0 +1,4 @@
+PASS CharacterSkills: 34 real skill component/ray checks passed; Edit Mode.
+PASS EnemyBoss: 20 enemy / boss / save checks passed.
+PASS EconomyRewards: 71 economy/migration/reward behavior checks passed; in-memory stores only.
+PlayMode=False
