@@ -58,6 +58,8 @@ public sealed class BeachRunUI : MonoBehaviour
     private bool objectiveNeedsShore;
     private string headingHint = "", writtenHeading, writtenHint;
     private int escortCurrent = -1, escortMaximum = -1;
+    private BeachProgress shownProgress;
+    private int shownCoins = -1, shownEarnedCoins = -1;
     public bool AdPlaceholderOpen => adPanel != null && adPanel.activeSelf;
     public bool AmmoOnlySupply { get; private set; }
     private static readonly string[] Titles = { "威力强化", "扩容弹匣", "快速换弹", "高速射击", "轻快步伐", "稳定握持" };
@@ -168,7 +170,7 @@ public sealed class BeachRunUI : MonoBehaviour
         BeachUITransition.Set(revivePanel, run.Phase == BeachRunPhase.Revive);
         BeachUITransition.Set(healthRecoveryPanel, false);
         if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
-        walletLabel.text = "金币 " + progress.Coins;
+        shownProgress = progress; UpdateWallet(run);
         menuDetail.text = BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress)) + " · 熟练度 " + progress.Mastery(BeachEconomy.SelectedWeapon(progress)) + "/3"
             + "\n金币强化装备 · 海晶解锁收藏 · 构筑仅本局生效";
         SetUpgradeButton(menuUpgradeButton, progress);
@@ -176,7 +178,7 @@ public sealed class BeachRunUI : MonoBehaviour
         resultUpgradeButton.gameObject.SetActive(!run.IsTacticalPrototype);
         if (run.Phase == BeachRunPhase.Upgrade)
         {
-            if (stageHint != null) stageHint.text = "阶段 " + run.Wave + "/3 完成 · 本阶段仅选一次\n金币 " + progress.Coins + " · 可购买一张或跳过";
+            if (stageHint != null) stageHint.text = "阶段 " + run.Wave + "/3 完成 · 本阶段仅选一次\n可用金币 " + progress.Coins + " · 可购买一张或跳过";
             if (stageHint != null && run.IsTacticalPrototype) stageHint.text = "战术试玩 · 构筑免费\n仅本次试玩生效 · 可选一张或跳过";
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
@@ -205,10 +207,10 @@ public sealed class BeachRunUI : MonoBehaviour
             LayoutResultActions();
             bool victory = run.Phase == BeachRunPhase.Victory;
             bool final = run.Chapter == BeachChapterCatalog.ChapterCount;
-            resultTitle.text = victory ? (final ? "海岸远征全部完成！" : "本章挑战完成！") : "下次再来，海岸等你！";
-            restartButton.GetComponentInChildren<TextMeshProUGUI>().text = victory ? (final ? "返回营地" : "下一章 · " + (run.Chapter + 1)) : "重新挑战本章 · 免费";
+            resultTitle.text = victory ? (final ? "海岸远征全部完成！" : "本章挑战完成！") : "任务失败";
+            restartButton.GetComponentInChildren<TextMeshProUGUI>().text = victory ? (final ? "返回营地" : "下一章 · " + (run.Chapter + 1)) : "重新挑战本章";
             resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n"
-                + (victory ? "本章金币 +" + run.EarnedCoins + " · " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示") : "任务未完成 · 本章金币不入账")
+                + (victory ? "本章金币 +" + run.EarnedCoins + " · " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示") : "本局获得的金币不予结算\n金币余额已恢复为 " + progress.Coins)
                 + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
             if (victory && controller != null && controller.MilestoneReward > 0) resultDetail.text += "\n里程碑首通 · 海晶 +1";
             resultAdButton.gameObject.SetActive(victory);
@@ -235,10 +237,21 @@ public sealed class BeachRunUI : MonoBehaviour
         button.interactable = BeachEconomy.CanUpgrade(progress);
     }
 
+    private void UpdateWallet(BeachRunModel run)
+    {
+        if (shownProgress == null || walletLabel == null) return;
+        bool pending = run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Paused || run.Phase == BeachRunPhase.Supply;
+        int earned = pending && !run.IsTacticalPrototype ? run.EarnedCoins : 0, coins = shownProgress.Coins + earned;
+        if (shownCoins == coins && shownEarnedCoins == earned) return;
+        shownCoins = coins; shownEarnedCoins = earned;
+        walletLabel.enableAutoSizing = true;
+        walletLabel.text = "金币 " + coins + (earned > 0 ? "\n本局 +" + earned : "");
+    }
     public void UpdateEncounter(BeachRunModel run, string objectiveStatus, Vector3 objectivePosition, bool hasObjectiveMarker,
         int living, int pending, bool needsShore,
         Transform nearest = null, Transform player = null, Quaternion facing = default(Quaternion))
     {
+        UpdateWallet(run);
         if (headingChapter != run.Chapter || headingWave != run.Wave)
         {
             headingChapter = run.Chapter; headingWave = run.Wave;
@@ -391,7 +404,7 @@ public sealed class BeachRunUI : MonoBehaviour
     public void SetReviveOffer(bool first, bool configured, int crystals = int.MaxValue)
     {
         bool affordable = crystals >= BeachEconomy.ReviveCrystalCost;
-        if (reviveDetail != null) reviveDetail.text = "2 海晶或观看视频 · 分别限本章一次\n恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒\n当前 " + crystals + " 海晶 · 放弃则本章金币不入账";
+        if (reviveDetail != null) reviveDetail.text = "2 海晶或观看视频 · 分别限本章一次\n恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒\n当前 " + crystals + " 海晶\n任务失败时，本局获得的金币不予结算";
         if (reviveButton != null)
         {
             reviveButton.interactable = first && affordable;
@@ -512,7 +525,7 @@ public sealed class BeachRunUI : MonoBehaviour
     }
     public void ShowMissionFailure(string reason)
     {
-        resultTitle.text = "行动失败"; resultDetail.text = reason;
+        resultTitle.text = "任务失败"; resultDetail.text = reason + "\n本局获得的金币不予结算\n金币余额已恢复为 " + (shownProgress != null ? shownProgress.Coins : 0);
     }
     public void UpdateEscort(BeachEscortMission escort)
     {

@@ -23,6 +23,55 @@ public static class BeachChapterRetryValidation
     private static void Menu() => Debug.Log(Run());
     public static string Run()
     { return ValidateFreshChapters(); }
+    public static string CoinPresentation()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only");
+        return BeachValidationStorageScope.Run(() =>
+        {
+            var log = new List<string>();
+            using (var fixture = new BeachPhoneUIValidation.Fixture(false))
+            {
+                var view = fixture.Root.GetComponent<BeachRunUI>();
+                var fields = new SerializedObject(view);
+                var wallet = (TMPro.TextMeshProUGUI)fields.FindProperty("walletLabel").objectReferenceValue;
+                var detail = (TMPro.TextMeshProUGUI)fields.FindProperty("resultDetail").objectReferenceValue;
+                var revive = (TMPro.TextMeshProUGUI)fields.FindProperty("reviveDetail").objectReferenceValue;
+                var restart = (UnityEngine.UI.Button)fields.FindProperty("restartButton").objectReferenceValue;
+                foreach (var size in new[] { new Vector2Int(960,540),new Vector2Int(1600,900),new Vector2Int(2400,1080),new Vector2Int(1440,1080) })
+                {
+                    fixture.Resize(size.x,size.y,new Rect(24,12,size.x-60,size.y-12));
+                    var bank = new BeachProgress(317,crystals:2); var run = new BeachRunModel(); var cards = new BeachBuild[3]; run.Begin(2);
+                    view.Show(run,bank,cards); Check(wallet.text == "金币 317","Initial balance " + size,log);
+                    run.AddKillReward(10); view.UpdateEncounter(run,0,0,false);
+                    Check(wallet.text == "金币 327\n本局 +10" && bank.Coins == 317,"Kill income updates the live HUD without saving it " + size,log);
+                    run.AddKillReward(7); view.UpdateEncounter(run,0,0,false);
+                    Check(wallet.text == "金币 334\n本局 +17","Repeated income updates without reopening the UI " + size,log);
+                    run.Pause(); view.Show(run,bank,cards); Check(wallet.text.Contains("金币 334"),"Pause keeps pending income visible " + size,log); run.Resume();
+                    run.OpenRevive(); view.Show(run,bank,cards); view.SetReviveOffer(true,true,2); fixture.Layout();
+                    Check(wallet.text == "金币 317" && run.EarnedCoins == 17,"Death restores the displayed balance while revival can preserve the run " + size,log);
+                    Check(revive.text.Contains("任务失败") && revive.text.Contains("本局获得的金币不予结算"),"Death panel explains lost income " + size,log);
+                    revive.ForceMeshUpdate(); Check(!revive.isTextOverflowing,"Death message fits " + size,log);
+                    run.Revive(); view.Show(run,bank,cards); Check(wallet.text == "金币 334\n本局 +17","Reviving returns the pending income display " + size,log);
+                    run.Fail(); view.Show(run,bank,cards); fixture.Layout();
+                    Check(wallet.text == "金币 317" && bank.Coins == 317 && run.EarnedCoins == 0,"Failure discards income and restores balance " + size,log);
+                    Check(detail.text.Contains("本局获得的金币不予结算") && detail.text.Contains("金币余额已恢复为 317"),"Result panel explains failure and restored balance " + size,log);
+                    Check(restart.GetComponentInChildren<TMPro.TextMeshProUGUI>().text == "重新挑战本章","Retry button has no free wording " + size,log);
+                    detail.ForceMeshUpdate(); Check(!detail.isTextOverflowing,"Failure detail fits " + size,log);
+                    view.ShowMissionFailure("船只被摧毁"); fixture.Layout(); detail.ForceMeshUpdate();
+                    Check(detail.text.Contains("船只被摧毁") && detail.text.Contains("本局获得的金币不予结算") && !detail.isTextOverflowing,"Mission failure retains the income explanation " + size,log);
+                    run.Begin(2); run.AddKillReward(23); view.Show(run,bank,cards); wallet.ForceMeshUpdate(); Check(!wallet.isTextOverflowing,"Two-line wallet fits " + size,log);
+                    run.Menu(); view.Show(run,bank,cards); Check(wallet.text == "金币 317" && bank.Coins == 317,"Incomplete exit restores the original balance " + size,log);
+                    run.Begin(2); run.AddKillReward(23); run.ClearWave(); view.Show(run,bank,cards);
+                    Check(wallet.text.Contains("金币 " + (317 + run.EarnedCoins)),"Stage income remains visible " + size,log);
+                    run.CompleteBuild(); run.ClearWave(); run.CompleteBuild(); run.ClearWave(); int earned = run.EarnedCoins;
+                    var rewards = new BeachRewardService(bank,p => true); Check(rewards.SettleVictory(run),"Successful chapter settles income " + size,log);
+                    view.Show(run,bank,cards); Check(wallet.text == "金币 " + (317 + earned),"Success keeps income without displaying it twice " + size,log);
+                    rewards.SettleVictory(run); view.Show(run,bank,cards); Check(bank.Coins == 317 + earned,"Repeated result display does not duplicate coins " + size,log);
+                }
+            }
+            return log.Count + " live coin HUD/failure/retry text checks passed; Edit Mode.\n" + string.Join("\n",log);
+        });
+    }
     public static string HubTransactions()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only");
