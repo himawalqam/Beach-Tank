@@ -55,20 +55,20 @@ public static class BeachEconomyValidation
         store = new Memory(); repo = new BeachSaveRepository(store); bank = repo.Load(null);
         var rewards = new BeachRewardService(bank, repo.Save); int day = 20261005;
         int token = rewards.TryBegin(BeachRewardPlacement.CampCrystal, day);
-        check(!rewards.Complete(token, false, day) && bank.Crystals == 0 && bank.CampRewardsRemaining(day) == 3, "Unwatched ad never pays");
+        check(!rewards.Complete(token, false, day) && bank.Crystals == 0 && bank.CampRewardsRemaining(day) == 5, "Unwatched ad never pays");
         token = rewards.TryBegin(BeachRewardPlacement.CampCrystal, day); rewards.Cancel();
         check(!rewards.Complete(token, true, day), "Cancelled callback ignored");
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 5; i++)
         {
             token = rewards.TryBegin(BeachRewardPlacement.CampCrystal, day);
             check(rewards.Complete(token, true, day) && !rewards.Complete(token, true, day), "Verified reward exactly once");
         }
-        check(bank.Crystals == 3 && rewards.TryBegin(BeachRewardPlacement.CampCrystal, day) == 0, "Three daily grants maximum");
+        check(bank.Crystals == 5 && rewards.TryBegin(BeachRewardPlacement.CampCrystal, day) == 0, "Five daily grants maximum");
         bank = new BeachSaveRepository(store).Load(null); rewards = new BeachRewardService(bank, repo.Save);
         check(bank.CampRewardsRemaining(day) == 0 && bank.CampRewardsRemaining(day - 1) == 0, "Restart and clock rollback do not reset quota");
-        check(bank.CampRewardsRemaining(day + 1) == 3, "New day renews quota");
+        check(bank.CampRewardsRemaining(day + 1) == 5, "New day renews quota");
         token = rewards.TryBegin(BeachRewardPlacement.CampCrystal, day + 1); store.FailWrite = true;
-        check(!rewards.Complete(token, true, day + 1) && bank.Crystals == 3 && bank.CampRewardsRemaining(day + 1) == 3, "Failed save grants neither currency nor quota");
+        check(!rewards.Complete(token, true, day + 1) && bank.Crystals == 5 && bank.CampRewardsRemaining(day + 1) == 5, "Failed save grants neither currency nor quota");
         store.FailWrite = false; rewards.BeginRun();
         token = rewards.TryBegin(BeachRewardPlacement.Revive, day);
         check(rewards.Complete(token, true, day, p => true) && rewards.TryBegin(BeachRewardPlacement.Revive, day) == 0, "One ad revive per run");
@@ -78,10 +78,30 @@ public static class BeachEconomyValidation
         check(rewards.Complete(token, true, day) && bank.Coins == 50 && rewards.TryBegin(BeachRewardPlacement.ResultBonus, day) == 0, "Result pays 50 percent of sealed base once");
         token = rewards.TryBegin(BeachRewardPlacement.CampCrystal, day + 1); rewards.BeginRun();
         check(!rewards.Complete(token, true, day + 1), "Previous session callback rejected");
+        var settlementMemory = new Memory(); var settlementRepo = new BeachSaveRepository(settlementMemory); var settlementWallet = settlementRepo.Load(null);
+        settlementWallet.AddCoins(37); settlementRepo.Save(settlementWallet); var settlement = new BeachRewardService(settlementWallet,settlementRepo.Save);
+        var run = new BeachRunModel(); run.Begin(2); run.AddKillReward(9); run.ClearWave();
+        check(!settlement.SettleVictory(run) && settlementWallet.Coins == 37, "Stage completion never pays an incomplete chapter");
+        run.CompleteBuild(); run.ClearWave(); run.CompleteBuild(); run.ClearWave(); settlementMemory.FailWrite = true;
+        check(!settlement.SettleVictory(run) && settlementWallet.Coins == 37 && !settlement.CanOffer(BeachRewardPlacement.ResultBonus,day), "Failed victory save grants no coins or bonus offer");
+        settlementMemory.FailWrite = false;
+        check(settlement.SettleVictory(run) && settlementWallet.Coins == 86 && settlement.ResultBonus == 24, "Successful chapter pays all pending kill and stage coins once");
+        check(settlement.SettleVictory(run) && settlementWallet.Coins == 86, "Repeated result rendering cannot duplicate base coins");
+        token = settlement.TryBegin(BeachRewardPlacement.ResultBonus,day);
+        check(settlement.Complete(token,true,day) && settlementWallet.Coins == 110 && settlement.SettleVictory(run) && settlementWallet.Coins == 110, "Verified victory bonus and repeated settlement remain independent");
+        settlement.BeginRun(); run.Begin(2); run.AddKillReward(9); run.Fail();
+        check(run.EarnedCoins == 0 && !settlement.SettleVictory(run) && settlementWallet.Coins == 110 && settlement.TryBegin(BeachRewardPlacement.ResultBonus,day) == 0, "Failure discards earned coins and cannot offer a bonus");
+        run.Begin(2); run.AddKillReward(9); run.Menu();
+        check(!settlement.SettleVictory(run) && settlementWallet.Coins == 110, "Exiting a chapter cannot settle unfinished income");
         var profileStore = new Memory(); var profileRepo = new BeachProfileRepository(profileStore);
         string oldData = "{\"unlockedChapter\":4,\"selectedCharacter\":\"summer\",\"unlockedCharacters\":[\"default\",\"summer\",\"tide\"],\"controls\":[],\"mouseSensitivity\":1,\"touchSensitivity\":1,\"aimSensitivity\":0.75,\"musicVolume\":0.55,\"effectsVolume\":0.8,\"checkpoints\":[]}";
         profileStore.Data[BeachProfileRepository.Key] = LegacyProfile(oldData);
         var profile = profileRepo.Load();
+        var historic = new BeachProfile { unlockedChapter=7,tutorialCompleted=true,touchSensitivity=1.4f };
+        string historicData = JsonUtility.ToJson(historic); historicData = historicData.Substring(0,historicData.Length-1)+",\"checkpoints\":[{\"chapter\":7,\"wave\":3,\"earnedCoins\":21}]}";
+        BeachProfile freshProfile;
+        check(BeachProfileRepository.Decode(LegacyProfile(historicData,4),out freshProfile,out future) && freshProfile.FindCheckpoint(7) == null
+            && freshProfile.unlockedChapter == 7 && freshProfile.tutorialCompleted && freshProfile.touchSensitivity == 1.4f, "Old chapter saves are discarded while permanent chapter unlocks and settings survive");
         check(profile.NeedsOwnershipMigration && profile.selectedCharacter == "summer" && !profileRepo.Save(profile), "Profile blocked until wallet ownership migration");
         var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");
         using (new BeachValidationStorageScope())

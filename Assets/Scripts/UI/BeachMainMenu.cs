@@ -36,6 +36,8 @@ public sealed class BeachMainMenu : MonoBehaviour
     private string notice = "";
     private CanvasGroup homeInteraction;
     private BeachShopUI shop;
+    private BeachCrystalConfirmation crystalConfirmation;
+    public bool CrystalConfirmationOpen => crystalConfirmation != null && crystalConfirmation.IsOpen;
     public BeachProfile Profile => profile;
     public BeachProgress Progress => progress;
     public BeachCharacterCatalog Characters => characters;
@@ -47,6 +49,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         if (homeInteraction == null) homeInteraction = home.AddComponent<CanvasGroup>();
         profile = BeachProfileStore.Load(); progress = BeachProgressStore.Load(profile, characters); chapter = profile.unlockedChapter;
         rewards = new BeachRewardService(progress, BeachProgressStore.Save);
+        crystalConfirmation = new BeachCrystalConfirmation(exitPanel, exitDetail, confirmExit, cancelExit);
         int equipped = System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter);
         if (equipped < 0 || !characters.characters[equipped].Available || !OwnsCharacter(equipped))
         { profile.selectedCharacter = BeachCharacterCatalog.DefaultId; BeachProfileStore.Save(profile); }
@@ -83,6 +86,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void Update()
     {
+        if (CrystalConfirmationOpen) { if (Input.GetKeyDown(KeyCode.Escape)) crystalConfirmation.Close(); return; }
         if (homeInteraction != null) homeInteraction.interactable = !busy && !characterPanel.activeSelf && !layoutEditor.gameObject.activeSelf && (exitPanel == null || !exitPanel.activeSelf) && (resumePanel == null || !resumePanel.activeSelf) && (chapterMenu == null || !chapterMenu.IsOpen) && (shop == null || !shop.IsOpen);
         if (busy && adPanel.activeSelf && ads != null && ads.Pending && !BeachRuntimeCapabilities.DesktopTesting && !ads.NeedsConsent)
         {
@@ -100,24 +104,22 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void Render()
     {
-        if (buildVersionLabel != null) buildVersionLabel.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发者版本\n角色武器关卡全开放" : "正式版本\n海晶解锁 · 逐章通关";
+        if (buildVersionLabel != null) buildVersionLabel.text = "V" + Application.version + (BeachRuntimeCapabilities.DeveloperVersion ? " · 开发者版本\n角色武器关卡全开放" : " · 正式版本\n海晶解锁 · 逐章通关");
         wallet.text = progress.Coins.ToString("N0") + " 金币   ·   " + progress.Crystals + " 海晶";
         if (supportButton != null)
         {
-            supportButton.GetComponentInChildren<TextMeshProUGUI>().text = "视频 · 海晶 +1\n<size=75%>今日剩余 " + progress.CampRewardsRemaining(BeachRewardService.UtcDay) + "/3</size>";
+            supportButton.GetComponentInChildren<TextMeshProUGUI>().text = "视频 · 海晶 +1\n<size=75%>今日剩余 " + progress.CampRewardsRemaining(BeachRewardService.UtcDay) + "/" + BeachRewardService.CampDailyLimit + "</size>";
             supportButton.interactable = !busy && rewards.CanOffer(BeachRewardPlacement.CampCrystal, BeachRewardService.UtcDay);
         }
         var hero = characters.Find(profile.selectedCharacter);
         if (heroPortrait != null && hero != null) heroPortrait.sprite = hero.portrait;
         if (heroName != null && hero != null) heroName.text = hero.title + "\n<size=80%>" + BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress)) + " · 已就绪</size>";
         BeachChapterDefinition definition = BeachChapterCatalog.Get(chapter);
-        chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title
-            + "\n独立任务 · 关卡 " + ((chapter - 1) * BeachRunModel.WaveCount + 1) + "—" + (chapter * BeachRunModel.WaveCount)
-            + " / " + (BeachChapterCatalog.ChapterCount * BeachRunModel.WaveCount) + "\n" + definition.Briefing;
+        chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title + "\n三阶段任务 · 通关后结算金币";
         if (chapterMenu != null)
         {
             var entry = chapterMenu.Find(chapter);
-            if (entry != null) chapterDetail.text = "第 " + entry.id + " 章 · " + entry.title + "\n" + entry.description;
+            if (entry != null) chapterDetail.text = "第 " + entry.id + " 章 · " + entry.title + "\n三阶段任务 · 通关后结算金币";
             startButton.GetComponentInChildren<TextMeshProUGUI>().text = "出击\n<size=75%>第 " + chapter.ToString("00") + " 章</size>";
         }
         for (int i = 0; i < chapters.Length; i++)
@@ -126,11 +128,6 @@ public sealed class BeachMainMenu : MonoBehaviour
             chapters[i].interactable = !busy && i + 1 <= selectable;
             chapters[i].GetComponentInChildren<TextMeshProUGUI>().text = "第 " + (i + 1) + " 章\n<size=80%>" + (i + 1 > selectable ? "通关上一章开启" : i + 1 == chapter ? "当前出击" : "点击选择") + "</size>";
         }
-        if (chapter == 1 || chapter == 4 || chapter == 5)
-            chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title + "\n" + BeachStageCatalog.Get(chapter,1).Title
-                + "\n<size=85%>" + BeachStageCatalog.Get(chapter,2).Title + " → " + BeachStageCatalog.Get(chapter,3).Title + "</size>";
-        var checkpoint = profile.FindCheckpoint(chapter);
-        if (checkpoint != null) chapterDetail.text += "\n<size=80%>续玩档：" + checkpoint.Description + "</size>";
         weaponReward.interactable = !busy;
         weaponReward.GetComponentInChildren<TextMeshProUGUI>().text = "海岸商店";
         startButton.interactable = !busy;
@@ -167,7 +164,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     {
         var entry = characters.characters[selectedCharacter];
         if (busy || !entry.Available) return;
-        PurchaseCharacter(selectedCharacter); RenderCharacter(); Render();
+        RequestPurchaseCharacter(selectedCharacter, success => { RenderCharacter(); Render(); });
     }
     public void SelectCharacter(int index)
     {
@@ -184,6 +181,20 @@ public sealed class BeachMainMenu : MonoBehaviour
     public static int CharacterCost(int index) => BeachEconomy.CharacterCost(index);
     public bool OwnsCharacter(int index) => index >= 0 && index < characters.characters.Length && characters.characters[index].Available
         && BeachEconomy.OwnsCharacter(progress, index);
+    public void RequestPurchaseCharacter(int index, System.Action<bool> completed)
+    {
+        if (busy || CrystalConfirmationOpen || index < 0 || index >= characters.characters.Length || !characters.characters[index].Available) return;
+        if (OwnsCharacter(index) || !BeachEconomy.CharacterUsesCrystals(index)) { completed?.Invoke(PurchaseCharacter(index)); return; }
+        crystalConfirmation.Open("永久解锁 " + characters.characters[index].title, CharacterCost(index), progress.Crystals,
+            () => completed?.Invoke(PurchaseCharacter(index)));
+    }
+    public void RequestPurchaseWeapon(int index, System.Action<bool> completed)
+    {
+        if (busy || CrystalConfirmationOpen || index < 0 || index >= BeachWeaponCatalog.Count) return;
+        if (BeachEconomy.OwnsWeapon(progress,index)) { completed?.Invoke(PurchaseWeapon(index)); return; }
+        crystalConfirmation.Open("永久解锁 " + BeachWeaponCatalog.Title(index), BeachWeaponCatalog.Cost(index), progress.Crystals,
+            () => completed?.Invoke(PurchaseWeapon(index)));
+    }
     public bool PurchaseCharacter(int index)
     {
         if (busy || index < 0 || index >= characters.characters.Length || !characters.characters[index].Available) return false;
@@ -251,9 +262,9 @@ public sealed class BeachMainMenu : MonoBehaviour
         if (ads == null || !ads.CanShow)
         {
             busy = true; BeachUITransition.Set(adPanel, true); simulateAd.gameObject.SetActive(false);
-            adDetail.text = "海晶 +1 · 每日最多 3 次\n激励视频暂不可用，请稍后再来。\n不影响出击、金币和章节进度。"; Render(); return;
+            adDetail.text = "海晶 +1 · 每日最多 " + BeachRewardService.CampDailyLimit + " 次\n激励视频暂不可用，请稍后再来。\n不影响出击、金币和章节进度。"; Render(); return;
         }
-        RequestAd(BeachRewardPlacement.CampCrystal, "海晶 +1 · 今日剩余 " + progress.CampRewardsRemaining(BeachRewardService.UtcDay) + "/3");
+        RequestAd(BeachRewardPlacement.CampCrystal, "海晶 +1 · 今日剩余 " + progress.CampRewardsRemaining(BeachRewardService.UtcDay) + "/" + BeachRewardService.CampDailyLimit);
     }
     private void QuitGame()
     {
@@ -270,20 +281,12 @@ public sealed class BeachMainMenu : MonoBehaviour
     {
         if (busy) return;
         if (chapter > BeachRuntimeCapabilities.SelectableChapter(profile.unlockedChapter)) { status.text = "通关上一章后解锁"; return; }
-        var checkpoint = profile.FindCheckpoint(chapter);
-        if (checkpoint != null && resumePanel != null)
-        {
-            checkpointDetail.text = "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title + "\n上次：" + checkpoint.Description
-                + "\n当前角色：" + characters.Find(profile.selectedCharacter).title
-                + "\n保留剩余生命、弹药、能量与强化。\n当前阶段重新部署；重开本章会恢复资源。";
-            BeachUITransition.Set(resumePanel, true); return;
-        }
         LaunchChapter(false);
     }
     private void LaunchChapter(bool resume)
     {
         if (busy || chapter > BeachRuntimeCapabilities.SelectableChapter(profile.unlockedChapter)) return;
-        bool accepted = sceneLoader != null ? sceneLoader.Launch(chapter, resume) : BeachSceneFlow.Launch(chapter, false, resume) != null;
+        bool accepted = sceneLoader != null ? sceneLoader.Launch(chapter, false) : BeachSceneFlow.Launch(chapter, false, false) != null;
         if (!accepted) { status.text = "请先选择章节"; return; }
         BeachUITransition.Set(resumePanel, false);
         busy = true; Render(); status.text = "正在前往海岸…";

@@ -1,0 +1,124 @@
+123 dragon model/animation/attack/chapter checks passed; Edit Mode.
+PASS Battle director references four dragon families
+PASS Nine boss chapters; added 12, 18 and 23
+PASS Chapter selects a real dragon prefab 4
+PASS Increased boss health 4 = 1290
+PASS Boss completion is not blocked by a retired task 4
+PASS Chapter selects a real dragon prefab 10
+PASS Increased boss health 10 = 1470
+PASS Boss completion is not blocked by a retired task 10
+PASS Chapter selects a real dragon prefab 12
+PASS Increased boss health 12 = 2295
+PASS Boss completion is not blocked by a retired task 12
+PASS Chapter selects a real dragon prefab 15
+PASS Increased boss health 15 = 2430
+PASS Boss completion is not blocked by a retired task 15
+PASS Chapter selects a real dragon prefab 18
+PASS Increased boss health 18 = 2565
+PASS Boss completion is not blocked by a retired task 18
+PASS Chapter selects a real dragon prefab 20
+PASS Increased boss health 20 = 2655
+PASS Boss completion is not blocked by a retired task 20
+PASS Chapter selects a real dragon prefab 23
+PASS Increased boss health 23 = 3875
+PASS Boss completion is not blocked by a retired task 23
+PASS Chapter selects a real dragon prefab 24
+PASS Increased boss health 24 = 3938
+PASS Boss completion is not blocked by a retired task 24
+PASS Chapter selects a real dragon prefab 25
+PASS Increased boss health 25 = 4800
+PASS Boss completion is not blocked by a retired task 25
+PASS Valid imported generic rig 0
+PASS Enemy AI controls the actual child rig 0
+PASS Display-only automatic transitions are absent 0
+PASS Gameplay animation present 0 Idle
+PASS Gameplay animation present 0 Walk
+PASS Gameplay animation present 0 Get Hit
+PASS Gameplay animation present 0 Die
+PASS Death animation does not loop 0
+PASS At least four matching dragon skills 0
+PASS Supported materials 0 NightMareDragon
+PASS Real native idle bones move 0
+PASS Animated dragon rests on the gameplay ground 0 offset=0.003194571
+PASS Visible dragon has a boss-sized body 0
+PASS Telegraph precedes claw damage 0
+PASS Locked claw releases one real damage application 0
+PASS Claw does not hit again on the next frame 0
+PASS Pause cancels pending skill 0
+PASS Player can dodge the locked cone 0
+PASS Death cancels pending attacks 0
+PASS Valid imported generic rig 1
+PASS Enemy AI controls the actual child rig 1
+PASS Display-only automatic transitions are absent 1
+PASS Gameplay animation present 1 Idle
+PASS Gameplay animation present 1 Walk
+PASS Gameplay animation present 1 Get Hit
+PASS Gameplay animation present 1 Die
+PASS Death animation does not loop 1
+PASS At least four matching dragon skills 1
+PASS Supported materials 1 DragonSoulEater
+PASS Real native idle bones move 1
+PASS Animated dragon rests on the gameplay ground 1 offset=0.001567841
+PASS Visible dragon has a boss-sized body 1
+PASS Telegraph precedes claw damage 1
+PASS Locked claw releases one real damage application 1
+PASS Claw does not hit again on the next frame 1
+PASS Pause cancels pending skill 1
+PASS Player can dodge the locked cone 1
+PASS Enrage cannot add untelegraphed air-strike points 1
+PASS Air attack lifts only the visual rig 1
+PASS Interrupted flight restores ground pose and cancels damage 1
+PASS Death cancels pending attacks 1
+PASS Valid imported generic rig 2
+PASS Enemy AI controls the actual child rig 2
+PASS Display-only automatic transitions are absent 2
+PASS Gameplay animation present 2 Idle01
+PASS Gameplay animation present 2 Walk
+PASS Gameplay animation present 2 Get Hit
+PASS Gameplay animation present 2 Die
+PASS Death animation does not loop 2
+PASS At least four matching dragon skills 2
+PASS Supported materials 2 DragonMesh
+PASS Real native idle bones move 2
+PASS Animated dragon rests on the gameplay ground 2 offset=0.0007048845
+PASS Visible dragon has a boss-sized body 2
+PASS Telegraph precedes claw damage 2
+PASS Locked claw releases one real damage application 2
+PASS Claw does not hit again on the next frame 2
+PASS Pause cancels pending skill 2
+PASS Player can dodge the locked cone 2
+PASS Enrage cannot add untelegraphed air-strike points 2
+PASS Air attack lifts only the visual rig 2
+PASS Interrupted flight restores ground pose and cancels damage 2
+PASS Death cancels pending attacks 2
+PASS Valid imported generic rig 3
+PASS Enemy AI controls the actual child rig 3
+PASS Display-only automatic transitions are absent 3
+PASS Gameplay animation present 3 Idle01
+PASS Gameplay animation present 3 Walk
+PASS Gameplay animation present 3 Get Hit
+PASS Gameplay animation present 3 Die
+PASS Death animation does not loop 3
+PASS At least four matching dragon skills 3
+PASS Supported materials 3 Dragon
+PASS Real native idle bones move 3
+PASS Animated dragon rests on the gameplay ground 3 offset=0.002009392
+PASS Visible dragon has a boss-sized body 3
+PASS Telegraph precedes claw damage 3
+PASS Locked claw releases one real damage application 3
+PASS Claw does not hit again on the next frame 3
+PASS Pause cancels pending skill 3
+PASS Player can dodge the locked cone 3
+PASS Enrage cannot add untelegraphed air-strike points 3
+PASS Air attack lifts only the visual rig 3
+PASS Interrupted flight restores ground pose and cancels damage 3
+PASS Death cancels pending attacks 3
+PASS Cone warning and damage directions agree
+PASS Wing gust safe gap and outer edge 0
+PASS Wing gust safe gap and outer edge 2.4
+PASS Wing gust safe gap and outer edge 2.5
+PASS Wing gust safe gap and outer edge 2.6
+PASS Wing gust safe gap and outer edge 11.9
+PASS Wing gust safe gap and outer edge 12.1
+PASS Imported source Animator controllers unchanged
+PASS All dragon checks stayed in Edit Mode

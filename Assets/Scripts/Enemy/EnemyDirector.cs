@@ -9,7 +9,7 @@ public class EnemyDirector : MonoBehaviour
     [Header("核心引用")]
     [SerializeField] private Transform playerTransform;
     [SerializeField] private GameObject[] enemyPrefabs; // 可以放多种虫子
-    [SerializeField] private GameObject[] bossPrefabs; // Tier 1 / 2 / 3, independent visuals and animation rigs.
+    [SerializeField] private GameObject[] bossPrefabs; // Nightmare / SoulEater / TerrorBringer / Usurper; older three-tier configurations still work.
     [SerializeField] private GameObject[] tacticalEnemyPrefabs;
     private BeachEnemyKind[] threatPlan;
     private BeachEncounterEntry[] operationPlan;
@@ -122,6 +122,8 @@ public class EnemyDirector : MonoBehaviour
     public void BindAdventure(BeachAdventure value) => adventure = value;
     public void SetChapter(int value) => chapter = Mathf.Clamp(value, 1, BeachChapterCatalog.ChapterCount);
     public BeachBossController ActiveBoss { get; private set; }
+    public bool BossMissionTelegraphing => mission != null && mission.HazardTelegraphing;
+    public static int DragonModelIndex(int chapter, int tier) => chapter == 25 ? 3 : chapter == 4 || chapter == 10 || chapter == 18 ? 0 : chapter == 12 || chapter == 20 ? 1 : chapter == 15 || chapter == 23 || chapter == 24 ? 2 : Mathf.Clamp(tier-1,0,2);
     private float nextEncounterSpawn;
     private BeachSpawnGate[] entryGates;
     private BeachSpawnGate announcedGate;
@@ -153,7 +155,7 @@ public class EnemyDirector : MonoBehaviour
     {
         if (!encounterControlled || !encounterRunning || encounterSuspended || missionReinforcementsStopped || ActiveBoss == null || ActiveBoss.Health.IsDead) return false;
         pendingLand += Mathf.Clamp(count, 0, 3);
-        healerGuards = ActiveBoss.Tier == 2 && (mission == null || !mission.HealingSupplyDisabled);
+        healerGuards = (ActiveBoss.UsesDragonRig ? ActiveBoss.DragonKind == BeachDragonKind.SoulEater : ActiveBoss.Tier == 2) && (mission == null || !mission.HealingSupplyDisabled);
         return count > 0;
     }
     public void BindPlayer(Transform avatar) { playerTransform = avatar; InitializeReferences(); }
@@ -392,12 +394,13 @@ public class EnemyDirector : MonoBehaviour
         BeachEncounterEntry operationEntry = operationPlan != null && threatCursor < operationPlan.Length ? operationPlan[threatCursor] : null;
         if (!pendingBoss && operationEntry != null && operationEntry.Role != BeachEncounterRole.None && criticalEnemy != null && !criticalEnemy.Resolved) return;
 
-        bool dedicatedBoss = pendingBoss && bossPrefabs != null && bossTier <= bossPrefabs.Length && bossPrefabs[bossTier - 1] != null;
+        int bossIndex = bossPrefabs != null && bossPrefabs.Length >= 4 ? DragonModelIndex(chapter,bossTier) : bossTier-1;
+        bool dedicatedBoss = pendingBoss && bossPrefabs != null && bossIndex >= 0 && bossIndex < bossPrefabs.Length && bossPrefabs[bossIndex] != null;
         if (dedicatedBoss && !HasMissionFocus && refuge != null && refuge.IsInWater) return;
         bool plannedLand = !dedicatedBoss && !pendingBoss && threatPlan!=null && HasTacticalPrefabs && pendingLand>0 && (announcedGate==null || !announcedGate.water);
         int chosen = dedicatedBoss || plannedLand ? -1 : ChoosePrefab();
         if (!dedicatedBoss && !plannedLand && chosen < 0) return;
-        GameObject prefabToSpawn = dedicatedBoss ? bossPrefabs[bossTier - 1] : chosen >= 0 ? enemyPrefabs[chosen] : null;
+        GameObject prefabToSpawn = dedicatedBoss ? bossPrefabs[bossIndex] : chosen >= 0 ? enemyPrefabs[chosen] : null;
         if(plannedLand)
         {
             var kind=healerGuards ? BeachEnemyKind.Healer : threatCursor<threatPlan.Length ? threatPlan[threatCursor] : BeachEnemyKind.Shooter;

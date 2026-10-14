@@ -77,7 +77,7 @@ public sealed class BeachAdventure : MonoBehaviour
         if (owner == null || owner.Run.Phase != BeachRunPhase.Combat || health.IsDead) return;
         int previous = Model.Level;
         int coins = Model.Defeat(boss, characterBonus > 0 && (Model.Kills + 1) % 5 == 0 ? characterBonus : 0);
-        if (!owner.Run.IsTacticalPrototype) { owner.Progress.AddCoins(coins); owner.Run.AddKillReward(coins); pendingSave = true; }
+        if (!owner.Run.IsTacticalPrototype) owner.Run.AddKillReward(coins);
         combat.AddReserveAmmo(boss ? 20 : 2);
         if (Model.Level > previous)
         {

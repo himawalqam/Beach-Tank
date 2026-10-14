@@ -1343,7 +1343,6 @@ MonoBehaviour:
   maxAmmo: 30
   initialReserveAmmo: 150
   reloadTime: 2
-  firstShotDelay: 0.2
   aimDamageBonus: 1
   aimRecoilMultiplier: 0.45
   burstCount: 3
@@ -1356,7 +1355,6 @@ MonoBehaviour:
   inputSource: {fileID: 3056151246266961604}
   fireKey: 323
   reloadKey: 114
-  switchModeKey: 98
 --- !u!114 &7036160045381437422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1538,9 +1536,9 @@ MonoBehaviour:
   originalRenderer: {fileID: 630407878614070982}
   models:
   - {fileID: 0}
-  - {fileID: 8232876086462650362, guid: 1edfbb9c96ee0dd4fbd13b0b96c5f052, type: 3}
-  - {fileID: 627139736020473661, guid: f4be28fe907d67749873b068b755fa06, type: 3}
-  - {fileID: 1884499703605658534, guid: c42e969095248684aa3e454f1754ff6e, type: 3}
+  - {fileID: 4789292115953376506, guid: bc1e0de90d27aa241872a831be670e54, type: 3}
+  - {fileID: 7029215721926385246, guid: cd15818eba557064e8787e967a528ffa, type: 3}
+  - {fileID: 4198705084344855113, guid: 50e16f59426d2b14fb1165f882a4db9c, type: 3}
 --- !u!1 &6612810305160858215
 GameObject:
   m_ObjectHideFlags: 0

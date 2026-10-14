@@ -44,6 +44,9 @@ public sealed class BeachRunUI : MonoBehaviour
     private BeachRewardedAds activeRewardAds;
     private UnityEngine.UI.Button adReviveButton;
     private UnityEngine.UI.Button rerollButton;
+    private UnityEngine.UI.Button ammoRefillButton;
+    private BeachCrystalConfirmation crystalConfirmation;
+    public bool CrystalConfirmationOpen => crystalConfirmation != null && crystalConfirmation.IsOpen;
     private GameObject healthRecoveryPanel;
     private TextMeshProUGUI healthRecoveryDetail, healthRecoveryTitle;
     private UnityEngine.UI.Button watchHealthRecoveryButton, skipHealthRecoveryButton;
@@ -123,6 +126,23 @@ public sealed class BeachRunUI : MonoBehaviour
         }
         if (declineReviveButton != null) declineReviveButton.onClick.AddListener(owner.DeclineRevive);
         BindHealthRecovery(owner);
+        crystalConfirmation = new BeachCrystalConfirmation(revivePanel, reviveDetail, reviveButton, declineReviveButton);
+        if (collectSupplyButton != null)
+        {
+            ammoRefillButton = Instantiate(collectSupplyButton, collectSupplyButton.transform.parent); ammoRefillButton.name = "RefillAmmo";
+            ammoRefillButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent(); ammoRefillButton.onClick.AddListener(owner.ReopenAmmoRefill);
+            var rect = (RectTransform)ammoRefillButton.transform;
+            rect.anchorMin = rect.anchorMax = Vector2.zero; rect.pivot = new Vector2(.5f,.5f);
+            rect.anchoredPosition = new Vector2(146f,159f); rect.sizeDelta = new Vector2(220f,66f);
+            var label = ammoRefillButton.GetComponentInChildren<TextMeshProUGUI>();
+            label.text = "补充弹药 · 1 海晶"; label.enableAutoSizing = true; label.fontSizeMin = 20f; label.fontSizeMax = 26f;
+            ammoRefillButton.gameObject.SetActive(false);
+        }
+        foreach (var label in new[] { waveLabel, encounterLabel })
+        {
+            label.enableAutoSizing = true; label.fontSizeMax = label.fontSize; label.fontSizeMin = 20f;
+            label.enableWordWrapping = true; label.overflowMode = TextOverflowModes.Ellipsis;
+        }
         if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
         { int index = i; supplyButtons[i].onClick.AddListener(() => owner.ChooseSupply(index)); }
         for (int i = 0; i < upgradeButtons.Length; i++)
@@ -178,8 +198,8 @@ public sealed class BeachRunUI : MonoBehaviour
                 rerollButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
             }
         }
-        if (checkpointHint != null) checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 进度自动保存\n返回营地后可选择继续或重新开始";
-        if (checkpointHint != null && run.IsTacticalPrototype) checkpointHint.text = "战术试玩 · 正式章节进度保留\n返回营地后可重新选择解法";
+        if (checkpointHint != null) checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 退出后从本章开始\n未完成本章，获取的金币不会入账";
+        if (checkpointHint != null && run.IsTacticalPrototype) checkpointHint.text = "战术试玩 · 返回营地后重新开始";
         if (run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
         {
             LayoutResultActions();
@@ -187,11 +207,11 @@ public sealed class BeachRunUI : MonoBehaviour
             bool final = run.Chapter == BeachChapterCatalog.ChapterCount;
             resultTitle.text = victory ? (final ? "海岸远征全部完成！" : "本章挑战完成！") : "下次再来，海岸等你！";
             restartButton.GetComponentInChildren<TextMeshProUGUI>().text = victory ? (final ? "返回营地" : "下一章 · " + (run.Chapter + 1)) : "重新挑战本章 · 免费";
-            resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n本局金币 +" + run.EarnedCoins
-                + "  ·  " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示")
+            resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n"
+                + (victory ? "本章金币 +" + run.EarnedCoins + " · " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示") : "任务未完成 · 本章金币不入账")
                 + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
             if (victory && controller != null && controller.MilestoneReward > 0) resultDetail.text += "\n里程碑首通 · 海晶 +1";
-            resultAdButton.gameObject.SetActive(true);
+            resultAdButton.gameObject.SetActive(victory);
             resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "额外金币 +50%\n<size=75%>视频 · +" + run.EarnedCoins / 2 + " 金币</size>";
             resultAdButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
             if (run.IsTacticalPrototype)
@@ -371,7 +391,7 @@ public sealed class BeachRunUI : MonoBehaviour
     public void SetReviveOffer(bool first, bool configured, int crystals = int.MaxValue)
     {
         bool affordable = crystals >= BeachEconomy.ReviveCrystalCost;
-        if (reviveDetail != null) reviveDetail.text = "2 海晶或观看视频 · 分别限本章一次\n恢复 50% 生命 · 保留任务进度 · 保护 3 秒\n钱包 " + crystals + " 海晶 · 放弃可直接结算";
+        if (reviveDetail != null) reviveDetail.text = "2 海晶或观看视频 · 分别限本章一次\n恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒\n当前 " + crystals + " 海晶 · 放弃则本章金币不入账";
         if (reviveButton != null)
         {
             reviveButton.interactable = first && affordable;
@@ -415,7 +435,7 @@ public sealed class BeachRunUI : MonoBehaviour
         if (simulateAdButton != null) simulateAdButton.gameObject.SetActive(false);
         BeachAdErrorText.Show(adDetail, message);
     }
-    public void ShowSupply(PlayerCombat combat, Health health, PlayerWaterRefuge refuge, string message, bool ammoOnly = false, int coins = int.MaxValue)
+    public void ShowSupply(PlayerCombat combat, Health health, PlayerWaterRefuge refuge, string message, bool ammoOnly = false, int coins = int.MaxValue, int crystals = int.MaxValue)
     {
         if (supplyPanel == null) return;
         AmmoOnlySupply = ammoOnly;
@@ -426,8 +446,8 @@ public sealed class BeachRunUI : MonoBehaviour
         card.Find("Title").GetComponent<TextMeshProUGUI>().text = ammoOnly ? "弹药已用尽" : "海岸补给站";
         supplyDetail.text = message;
         bool prototype = controller != null && controller.Run.IsTacticalPrototype;
-        if (prototype) { supplyDetail.text = "试玩补给免费 · 不扣正式钱包"; coins = int.MaxValue; }
-        supplyLabels[0].text = "弹药补给\n<size=80%>备弹 +60\n当前备弹 " + combat.ReserveAmmo + "\n" + BeachEconomy.AmmoCost + " 金币</size>";
+        if (prototype) { supplyDetail.text = "试玩补给免费 · 不扣正式钱包"; coins = crystals = int.MaxValue; }
+        supplyLabels[0].text = "弹药补给\n<size=80%>备弹 +60\n当前备弹 " + combat.ReserveAmmo + "\n" + (prototype ? "试玩免费" : BeachEconomy.AmmoCrystalCost + " 海晶") + "</size>";
         supplyLabels[1].text = "清凉急救\n<size=80%>生命 +" + Mathf.CeilToInt(Mathf.Min(30f, health.MaxHealth - health.CurrentHealth)) + "\n当前生命 " + Mathf.CeilToInt(health.CurrentHealth) + " / " + Mathf.CeilToInt(health.MaxHealth) + "\n" + BeachEconomy.HealingCost + " 金币</size>";
         bool unlocked = refuge != null && refuge.RecoveryUnlocked;
         supplyLabels[2].text = "海水疗愈\n<size=80%>水中慢速回血\n仅本局生效\n" + (unlocked ? "本局已获得" : BeachEconomy.WaterRecoveryCost + " 金币") + "</size>";
@@ -437,7 +457,7 @@ public sealed class BeachRunUI : MonoBehaviour
         {
             bool needed = (!ammoOnly || i == 0) && BeachSupplyRules.CanOffer(i, combat, health, refuge);
             supplyButtons[i].gameObject.SetActive(needed);
-            supplyButtons[i].interactable = needed && coins >= BeachEconomy.SupplyCost(i);
+            supplyButtons[i].interactable = needed && (i == 0 ? crystals >= BeachEconomy.AmmoCrystalCost : coins >= BeachEconomy.SupplyCost(i));
             if (needed) count++;
         }
         BeachUILayout.Row(supplyButtons, new Rect(0.07f, 0.22f, 0.86f, 0.35f));
@@ -445,6 +465,11 @@ public sealed class BeachRunUI : MonoBehaviour
             BeachUILayout.Region((RectTransform)supplyButtons[0].transform, new Vector2(0.26f, 0.22f), new Vector2(0.74f, 0.57f));
         if (count == 0) supplyDetail.text = "状态良好 · 暂时不需要补给 · 可以继续战斗";
     }
+    public void ConfirmCrystalPurchase(string title, int cost, int crystals, System.Action confirmed, System.Action cancelled = null)
+    { crystalConfirmation.Open(title, cost, crystals, confirmed, cancelled); }
+    public void CloseCrystalConfirmation() => crystalConfirmation.Close();
+    public void UpdateAmmoRefill(bool available)
+    { if (ammoRefillButton != null) BeachUITransition.Set(ammoRefillButton.gameObject, available); }
     public void UpdateSupplyHint(BeachSupplyDirector supplies, Transform player, PlayerWaterRefuge refuge, Quaternion facing)
     {
         if (waterRecoveryIcon == null) return;

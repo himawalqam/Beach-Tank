@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using TMPro;
@@ -13,6 +14,96 @@ using UnityEngine.UI;
 /// <summary>Real imported art / animation and Boss integration checks in isolated Edit Mode fixtures.</summary>
 public static class BeachFreeArtValidation
 {
+    public static string Dragons()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only");
+        const BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic;
+        var original=SceneManager.GetActiveScene(); var battle=SceneManager.GetSceneByPath("Assets/Scenes/SampleScene.unity"); bool opened=!battle.isLoaded;
+        if(opened)battle=EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity",OpenSceneMode.Additive);
+        var fixture=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive); var report=new List<string>();
+        var boltField=typeof(BeachEnemyBolt).GetField("pool",BindingFlags.Static|BindingFlags.NonPublic); var bolts=(List<BeachEnemyBolt>)boltField.GetValue(null); var priorBolts=bolts.ToArray();
+        Action<bool,string> check=(ok,text)=>{if(!ok)throw new InvalidOperationException(text);report.Add("PASS "+text);};
+        var sourceControllers=AssetDatabase.FindAssets("t:AnimatorController",new[]{"Assets/FourEvilDragonsHP/Animators"}).Select(AssetDatabase.GUIDToAssetPath).ToArray();
+        var snapshots=sourceControllers.Select(System.IO.File.ReadAllText).ToArray();
+        try
+        {
+            var director=battle.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<EnemyDirector>(true)).Single(); var configuration=new SerializedObject(director).FindProperty("bossPrefabs");
+            check(configuration.arraySize==4,"Battle director references four dragon families");
+            int[] chapters={4,10,12,15,18,20,23,24,25};
+            check(Enumerable.Range(1,25).Where(c=>BeachChapterCatalog.Get(c).BossTier>0).SequenceEqual(chapters),"Nine boss chapters; added 12, 18 and 23");
+            foreach(int chapter in chapters)
+            {
+                int tier=BeachChapterCatalog.Get(chapter).BossTier,index=EnemyDirector.DragonModelIndex(chapter,tier);
+                check(index>=0 && index<4 && configuration.GetArrayElementAtIndex(index).objectReferenceValue!=null,"Chapter selects a real dragon prefab "+chapter);
+                check(BeachBossController.MaxHealthFor(tier,chapter)>=1200,"Increased boss health "+chapter+" = "+BeachBossController.MaxHealthFor(tier,chapter));
+                check(chapter==25 || BeachStageCatalog.Get(chapter,3).Mission==BeachMissionType.Eliminate,"Boss completion is not blocked by a retired task "+chapter);
+            }
+            var target=new GameObject("Dragon skill target",typeof(CapsuleCollider),typeof(Health)); target.transform.position=new Vector3(10000,0,10005);
+            var targetCollider=target.GetComponent<CapsuleCollider>(); targetCollider.center=Vector3.up; targetCollider.height=2f; targetCollider.radius=.4f;
+            var hp=target.GetComponent<Health>(); hp.SetEncounterMaxHealth(100f);
+            for(int i=0;i<4;i++)
+            {
+                var prefab=(GameObject)configuration.GetArrayElementAtIndex(i).objectReferenceValue; var actor=UnityEngine.Object.Instantiate(prefab); actor.transform.position=new Vector3(10000,0,10000);
+                try
+                {
+                    var ai=actor.GetComponent<EnemyAI>(); var boss=actor.GetComponent<BeachBossController>(); var agent=actor.GetComponent<NavMeshAgent>(); agent.enabled=false;
+                    typeof(EnemyAI).GetMethod("Awake",flags).Invoke(ai,null); actor.GetComponent<Health>().SetEncounterMaxHealth(100f);
+                    int chapter=i==0?10:i==1?20:i==2?24:25; boss.Configure(BeachChapterCatalog.Get(chapter).BossTier,target.transform,null,null,chapter);
+                    var bs=new SerializedObject(boss); var rig=(Animator)bs.FindProperty("dragonAnimator").objectReferenceValue;
+                    var visual=(Transform)bs.FindProperty("dragonVisual").objectReferenceValue;
+                    check(boss.UsesDragonRig && (int)boss.DragonKind==i && rig!=null && rig.avatar.isValid && rig.enabled,"Valid imported generic rig "+i);
+                    check(!actor.GetComponent<Animator>().enabled && new SerializedObject(ai).FindProperty("animatedRig").objectReferenceValue==rig,"Enemy AI controls the actual child rig "+i);
+                    var controller=(UnityEditor.Animations.AnimatorController)rig.runtimeAnimatorController;
+                    check(controller.layers.All(l=>l.stateMachine.states.All(s=>s.state.transitions.Length==0)),"Display-only automatic transitions are absent "+i);
+                    foreach(string name in new[]{i<2?"Idle":"Idle01","Walk","Get Hit","Die"})check(rig.HasState(0,Animator.StringToHash(name)),"Gameplay animation present "+i+" "+name);
+                    check(controller.animationClips.First(c=>c.name.ToLowerInvariant()=="die").isLooping==false,"Death animation does not loop "+i);
+                    check(BeachBossController.DragonSkillCount((BeachDragonKind)i)>=4,"At least four matching dragon skills "+i);
+                    foreach(var renderer in actor.GetComponentsInChildren<Renderer>())check(renderer.sharedMaterials.All(m=>m!=null && m.shader.isSupported),"Supported materials "+i+" "+renderer.name);
+                    rig.Rebind(); rig.Play(i<2?"Idle":"Idle01"); rig.Update(0f);
+                    var bones=actor.GetComponentsInChildren<SkinnedMeshRenderer>().SelectMany(r=>r.bones).Where(t=>t!=null).Distinct().ToArray(); var pose=bones.Select(t=>t.localRotation).ToArray(); rig.Update(.25f);
+                    check(bones.Where((b,n)=>Quaternion.Angle(b.localRotation,pose[n])>.1f).Any(),"Real native idle bones move "+i);
+                    var skin=actor.GetComponentsInChildren<SkinnedMeshRenderer>().First(); var sampled=new Mesh(); Bounds body;
+                    try
+                    {
+                        skin.BakeMesh(sampled,true); var vertices=sampled.vertices.Select(skin.transform.TransformPoint).ToArray(); body=new Bounds(vertices[0],Vector3.zero);
+                        foreach(var vertex in vertices)body.Encapsulate(vertex);
+                    }
+                    finally{UnityEngine.Object.DestroyImmediate(sampled);}
+                    check(Mathf.Abs(visual.localPosition.y)<5f && body.min.y>=actor.transform.position.y-.2f && body.min.y<=actor.transform.position.y+.3f,"Animated dragon rests on the gameplay ground "+i+" offset="+(body.min.y-actor.transform.position.y));
+                    check(body.size.y>2f && body.size.y<10f,"Visible dragon has a boss-sized body "+i);
+                    var begin=typeof(BeachBossController).GetMethod("BeginDragonSkill",flags); hp.RestoreChapterHealth(100f,100f); Physics.SyncTransforms();
+                    begin.Invoke(boss,new object[]{BeachDragonSkill.Claw}); check(boss.Telegraphing && boss.DragonActionActive && hp.CurrentHealth==100f,"Telegraph precedes claw damage "+i);
+                    boss.TickEncounter(Time.time+2f,1.4f); check(hp.CurrentHealth==76f,"Locked claw releases one real damage application "+i);
+                    boss.TickEncounter(Time.time+2.1f,.1f); check(hp.CurrentHealth==76f,"Claw does not hit again on the next frame "+i);
+                    boss.SetEncounterActive(false); check(!boss.DragonActionActive && !boss.Telegraphing,"Pause cancels pending skill "+i); boss.SetEncounterActive(true);
+                    hp.RestoreChapterHealth(100f,100f); begin.Invoke(boss,new object[]{BeachDragonSkill.Claw}); target.transform.position+=Vector3.right*10f; Physics.SyncTransforms();
+                    boss.TickEncounter(Time.time+4f,1.4f); check(hp.CurrentHealth==100f,"Player can dodge the locked cone "+i);
+                    boss.SetEncounterActive(false); boss.SetEncounterActive(true); target.transform.position=new Vector3(10000,0,10005); hp.RestoreChapterHealth(100f,100f); Physics.SyncTransforms();
+                    if(i>0)
+                    {
+                        Vector3 rest=visual.localPosition; begin.Invoke(boss,new object[]{BeachDragonSkill.AirRain});
+                        actor.GetComponent<Health>().TakeDamage(boss.Health.MaxHealth*.51f); boss.TickEncounter(Time.time+4.1f,.2f);
+                        check(boss.Enraged && (int)typeof(BeachBossController).GetField("dragonAttackCount",flags).GetValue(boss)==3,"Enrage cannot add untelegraphed air-strike points "+i);
+                        check(visual.localPosition.y>rest.y,"Air attack lifts only the visual rig "+i);
+                        boss.InterruptSkill(2f); check(visual.localPosition==rest && !boss.DragonActionActive,"Interrupted flight restores ground pose and cancels damage "+i);
+                    }
+                    begin.Invoke(boss,new object[]{BeachDragonSkill.Claw}); boss.Health.RestoreChapterHealth(boss.Health.MaxHealth,0f); boss.TickEncounter(Time.time+8f,.1f);
+                    check(!boss.DragonActionActive && !boss.Telegraphing,"Death cancels pending attacks "+i);
+                }
+                finally{UnityEngine.Object.DestroyImmediate(actor);}
+            }
+            check(!BeachBossController.DragonConeHits(Vector3.right*6f,Vector3.zero,Vector3.forward,7f,65f) && BeachBossController.DragonConeHits(Vector3.forward*6f,Vector3.zero,Vector3.forward,7f,65f),"Cone warning and damage directions agree");
+            foreach(float side in new[]{0f,2.4f,2.5f,2.6f,11.9f,12.1f})check(BeachBossController.DragonWingHits(Vector3.right*side,Vector3.zero,Vector3.right)==(side>2.5f && side<=12f),"Wing gust safe gap and outer edge "+side);
+            check(sourceControllers.Select(System.IO.File.ReadAllText).SequenceEqual(snapshots),"Imported source Animator controllers unchanged");
+            check(!EditorApplication.isPlayingOrWillChangePlaymode,"All dragon checks stayed in Edit Mode");
+            return report.Count+" dragon model/animation/attack/chapter checks passed; Edit Mode.\n"+string.Join("\n",report);
+        }
+        finally
+        {
+            SceneManager.SetActiveScene(original); EditorSceneManager.CloseScene(fixture,true); if(opened)EditorSceneManager.CloseScene(battle,true);
+            bolts.Clear(); bolts.AddRange(priorBolts);
+        }
+    }
     private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
     [MenuItem("Tools/Beach Game/Validate Free Art and Boss Mechanics (No Play Mode)")]
     public static void Menu() => Debug.Log(Run());

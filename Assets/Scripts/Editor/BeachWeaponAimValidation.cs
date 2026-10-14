@@ -19,7 +19,7 @@ public static class BeachWeaponAimValidation
         try
         {
             // Check actual geometry too: reaching an arbitrarily placed marker must not count as gripping the gun.
-            foreach (string slug in new[] { "SubmachineGun_2", "Shotgun_2", "AssaultRifle2_1" })
+            foreach (string slug in new[] { "Styloo/mac10", "Styloo/shotgun", "Styloo/awp" })
             {
                 var gun = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(BeachWeaponModelSetup.Output + slug + ".prefab"));
                 try
@@ -79,13 +79,13 @@ public static class BeachWeaponAimValidation
                 }
                 finally { UnityEngine.Object.DestroyImmediate(actor); }
             }
-            var bank = new BeachProgress(500);
-            if (!bank.BuyWeapon(3) || bank.SelectedWeapon != 3 || bank.Coins != 340 || bank.BuyWeapon(3)) throw new InvalidOperationException("Fourth gun purchase");
+            var bank = new BeachProgress(500,crystals:10);
+            if (!bank.BuyWeapon(3) || bank.SelectedWeapon != 3 || bank.Coins != 500 || bank.Crystals != 10-BeachWeaponCatalog.Cost(3) || bank.BuyWeapon(3)) throw new InvalidOperationException("Fourth gun purchase");
             var restored = new BeachProgress(bank.Coins, bank.Mastery(0), bank.WeaponMask, bank.SelectedWeapon);
             if (!restored.OwnsWeapon(3) || restored.SelectedWeapon != 3) throw new InvalidOperationException("Gun mask persistence");
             BeachProgress decoded; bool future;
             if (!BeachSaveRepository.Decode(BeachSaveRepository.Encode(bank), out decoded, out future)
-                || decoded.SelectedWeapon != 3 || !decoded.OwnsWeapon(3) || decoded.Coins != 340)
+                || decoded.SelectedWeapon != 3 || !decoded.OwnsWeapon(3) || decoded.Coins != 500 || decoded.Crystals != bank.Crystals)
                 throw new InvalidOperationException("Fourth gun save roundtrip");
             var legacy = new BeachProgress(100, 0, 7, 2);
             if (!legacy.OwnsWeapon(2) || legacy.OwnsWeapon(3) || legacy.SelectedWeapon != 2) throw new InvalidOperationException("Legacy inventory unchanged");

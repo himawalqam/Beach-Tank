@@ -15,7 +15,7 @@ public sealed class BeachEnemyBolt : MonoBehaviour
     private TrailRenderer trail;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetPool(){pool.Clear();}
-    public static bool Launch(Transform owner,Transform target,Vector3 start,Vector3 lockedAim,float damage,LayerMask mask,float maxRange=60f,WaterRefugeZone zone=null)
+    public static bool Launch(Transform owner,Transform target,Vector3 start,Vector3 lockedAim,float damage,LayerMask mask,float maxRange=60f,WaterRefugeZone zone=null,float size=.23f,float speed=18f)
     {
         BeachEnemyBolt bolt=null;
         for(int i=pool.Count-1;i>=0;i--){if(pool[i]==null){pool.RemoveAt(i);continue;}if(!pool[i].gameObject.activeSelf)bolt=pool[i];}
@@ -29,9 +29,10 @@ public sealed class BeachEnemyBolt : MonoBehaviour
             bolt.trail.sharedMaterial=go.GetComponent<Renderer>().sharedMaterial;bolt.trail.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;pool.Add(bolt);
         }
         if(bolt==null)return false;
-        bolt.owner=owner;bolt.target=target;bolt.damage=damage;bolt.mask=mask;bolt.remaining=Mathf.Min(3.2f,Mathf.Max(.1f,maxRange)/18f);
+        bolt.owner=owner;bolt.target=target;bolt.damage=damage;bolt.mask=mask;speed=Mathf.Max(1f,speed);bolt.remaining=Mathf.Min(3.2f,Mathf.Max(.1f,maxRange)/speed);
         var refuge=target!=null?target.GetComponent<PlayerWaterRefuge>():null;bolt.water=zone!=null?zone:refuge!=null?refuge.WaterZone:null;bolt.crossedWater=false;
-        bolt.velocity=(lockedAim-start).normalized*18f;bolt.transform.position=start;bolt.gameObject.SetActive(true);bolt.trail.Clear();return true;
+        bolt.transform.localScale=Vector3.one*size;bolt.trail.startWidth=size*.7f;
+        bolt.velocity=(lockedAim-start).normalized*speed;bolt.transform.position=start;bolt.gameObject.SetActive(true);bolt.trail.Clear();return true;
     }
     private void Update()=>Tick(Time.deltaTime);
     public void Tick(float deltaTime)

@@ -5,6 +5,8 @@ Shader "Beach/Anime Cel"
         _BaseMap("Painted albedo",2D)="white"{}
         _BaseColor("Tint",Color)=(1,1,1,1)
         _ShadowTint("Shadow tint",Color)=(.71,.70,.84,1)
+        _AccentColor("Painted accent",Color)=(1,1,1,1)
+        _AccentStrength("Accent recolor",Range(0,1))=0
         _Cutoff("Alpha cutoff",Range(0,1))=.2
         _Cull("Cull",Float)=2
     }
@@ -17,7 +19,7 @@ Shader "Beach/Anime Cel"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         // Every pass shares this layout. Lit UsePass has a different UnityPerMaterial layout.
         CBUFFER_START(UnityPerMaterial)
-        float4 _BaseMap_ST; half4 _BaseColor,_ShadowTint; float _Cutoff,_Cull;
+        float4 _BaseMap_ST; half4 _BaseColor,_ShadowTint,_AccentColor; float _Cutoff,_Cull,_AccentStrength;
         CBUFFER_END
         float3 _LightDirection;
         struct A {float4 p:POSITION;float3 n:NORMAL;float2 uv:TEXCOORD0;};
@@ -37,7 +39,15 @@ Shader "Beach/Anime Cel"
             #endif
             return o;
         }
-        half4 albedo(V i) {half4 c=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv)*_BaseColor;clip(c.a-_Cutoff);return c;}
+        half4 albedo(V i)
+        {
+            half4 c=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv);
+            half peak=max(c.r,max(c.g,c.b));
+            half saturation=(peak-min(c.r,min(c.g,c.b)))/max(peak,.001);
+            half lightness=dot(c.rgb,half3(.2126,.7152,.0722));
+            c.rgb=lerp(c.rgb,lightness*_AccentColor.rgb*1.4,smoothstep(.14,.35,saturation)*_AccentStrength);
+            c*=_BaseColor;clip(c.a-_Cutoff);return c;
+        }
         half4 frag(V i):SV_Target
         {
             half4 c=albedo(i);

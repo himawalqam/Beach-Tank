@@ -1,0 +1,247 @@
+using UnityEngine;
+
+public enum BeachDragonKind { Nightmare, SoulEater, TerrorBringer, Usurper }
+public enum BeachDragonSkill { Claw, HornRush, LeapSlam, TailSweep, Fireballs, Breath, WingGust, AirRain, Roar, Guard }
+
+/// <summary>Imported dragon rigs own their attacks; animation is presentation and locked shapes own damage.</summary>
+public sealed partial class BeachBossController
+{
+    [Header("Four Evil Dragons")]
+    [SerializeField] private bool usesDragonRig;
+    [SerializeField] private BeachDragonKind dragonKind;
+    [SerializeField] private Animator dragonAnimator;
+    [SerializeField] private Transform dragonVisual, dragonMouth;
+    private static readonly BeachDragonSkill[][] DragonSkills = {
+        new[]{BeachDragonSkill.Claw,BeachDragonSkill.HornRush,BeachDragonSkill.LeapSlam,BeachDragonSkill.Roar},
+        new[]{BeachDragonSkill.Fireballs,BeachDragonSkill.TailSweep,BeachDragonSkill.AirRain,BeachDragonSkill.Roar,BeachDragonSkill.Guard},
+        new[]{BeachDragonSkill.Breath,BeachDragonSkill.Claw,BeachDragonSkill.WingGust,BeachDragonSkill.AirRain,BeachDragonSkill.Roar},
+        new[]{BeachDragonSkill.Claw,BeachDragonSkill.Breath,BeachDragonSkill.WingGust,BeachDragonSkill.Guard,BeachDragonSkill.AirRain,BeachDragonSkill.Roar}
+    };
+    private readonly BeachAttackWarning[] dragonWarnings = new BeachAttackWarning[5];
+    private readonly Vector3[] dragonPoints = new Vector3[5];
+    private readonly Vector3[] dragonCone = new Vector3[18];
+    private BeachDragonSkill dragonSkill;
+    private int dragonPhase, dragonSequence, dragonReleases, dragonAttackCount;
+    private float dragonClock, dragonWarning, dragonRecovery, dragonGuardUntil, dragonLandDuration = 2.5f;
+    private Vector3 dragonFrom, dragonTo, dragonForward, dragonVisualRest, dragonPrevious;
+    private bool dragonHit, dragonFlying, dragonVisualCached;
+    private LineRenderer dragonShape;
+    private ParticleSystem dragonFlame;
+    public bool UsesDragonRig => usesDragonRig;
+    public BeachDragonKind DragonKind => dragonKind;
+    public bool DragonActionActive => usesDragonRig && dragonPhase != 0;
+    private bool DragonGuarding => usesDragonRig && Time.time < dragonGuardUntil;
+    private string DragonTitle => EncounterChapter == 25 ? "岛心暴君龙" : EncounterChapter == 24 ? "救援灾厄龙"
+        : EncounterChapter == 23 ? "舰队灾厄龙" : EncounterChapter == 20 ? "深渊噬魂龙" : EncounterChapter == 18 ? "闸门梦魇龙"
+        : EncounterChapter == 15 ? "风暴灾厄龙" : EncounterChapter == 12 ? "密舱噬魂龙" : EncounterChapter == 10 ? "海盗梦魇龙" : "破湾梦魇龙";
+    private string DragonHint => DragonActionActive ? SkillHint(dragonSkill) : (Enraged ? "狂怒 · " : "")
+        + (missionAirControl ? missionHint : dragonKind == BeachDragonKind.Nightmare ? ArmorClosed ? "鳞甲闭合 · 用爆破破甲，躲开角撞" : "鳞甲破裂 · 侧面集火"
+        : dragonKind == BeachDragonKind.SoulEater ? "侧移躲火球 · 绕开扫尾与落点" : dragonKind == BeachDragonKind.TerrorBringer ? "绕到侧面避吐息 · 穿过风墙缺口" : "留意吐息、翼风和空袭 · 收招时集火");
+    public static int DragonSkillCount(BeachDragonKind kind) => DragonSkills[(int)kind].Length;
+    public static BeachDragonSkill DragonSkillAt(BeachDragonKind kind, int sequence) => DragonSkills[(int)kind][Mathf.Abs(sequence % DragonSkillCount(kind))];
+    public static string SkillHint(BeachDragonSkill skill) => skill == BeachDragonSkill.HornRush ? "角撞蓄力 · 离开红色通道" : skill == BeachDragonSkill.LeapSlam ? "扑击落点 · 离开红圈"
+        : skill == BeachDragonSkill.TailSweep ? "巨尾横扫 · 退到红圈外" : skill == BeachDragonSkill.Fireballs ? "龙息火球 · 侧移躲开弹道"
+        : skill == BeachDragonSkill.Breath ? "扇形吐息 · 绕到龙的侧后方" : skill == BeachDragonSkill.WingGust ? "双翼风墙 · 穿过中央安全缺口"
+        : skill == BeachDragonSkill.AirRain ? "腾空轰击 · 离开锁定落点" : skill == BeachDragonSkill.Roar ? "龙吼震荡 · 退到红圈外"
+        : skill == BeachDragonSkill.Guard ? "收翼防御 · 等待防御结束再集火" : "前爪横扫 · 绕到侧后方";
+    public static bool DragonConeHits(Vector3 feet, Vector3 origin, Vector3 forward, float range, float halfAngle)
+    {
+        Vector3 delta = feet-origin; if (Mathf.Abs(delta.y) > 2.5f) return false; delta.y = 0f;
+        return delta.sqrMagnitude <= range*range && (delta.sqrMagnitude < .01f || Vector3.Angle(forward,delta) <= halfAngle);
+    }
+    public static bool DragonWingHits(Vector3 feet, Vector3 center, Vector3 across)
+    {
+        Vector3 delta=feet-center; float side=Vector3.Dot(delta,across), depth=Vector3.Dot(delta,Vector3.Cross(across,Vector3.up));
+        return Mathf.Abs(delta.y)<2f && Mathf.Abs(depth)<=2f && Mathf.Abs(side)<=12f && Mathf.Abs(side)>2.5f;
+    }
+    private void ResetDragon()
+    {
+        dragonPhase = dragonSequence = dragonReleases = 0; dragonClock = dragonGuardUntil = 0f; dragonFlying = false;
+        if (dragonVisual != null) dragonVisualRest = dragonVisual.localPosition;
+        if (dragonAnimator != null && dragonAnimator.runtimeAnimatorController != null)
+            foreach (var clip in dragonAnimator.runtimeAnimatorController.animationClips) if (clip.name == "Land") dragonLandDuration = clip.length;
+        DragonPose("Idle");
+    }
+    private void DragonPose(string state)
+    {
+        if (dragonAnimator == null || Health != null && Health.IsDead) return;
+        if (!dragonAnimator.HasState(0,Animator.StringToHash(state))) { if (state == "Idle") state = "Idle01"; else return; }
+        dragonAnimator.CrossFadeInFixedTime(state,.12f,0);
+    }
+    private void TickDragon(float now, float delta)
+    {
+        if (refuge != null && refuge.IsInWater) { CancelDragon(); nextPulse = now+1f; return; }
+        if (dragonPhase == 0)
+        {
+            if (now < nextPulse || (player.position-transform.position).sqrMagnitude > 32f*32f || !CanObserveAttackTarget()
+                || director != null && director.BossMissionTelegraphing) return;
+            if (combat != null && !combat.TrySpecialAttack(now,6f)) return;
+            BeginDragonSkill(DragonSkillAt(dragonKind,dragonSequence++));
+        }
+        dragonClock += delta;
+        if (dragonPhase == 1 && dragonSkill == BeachDragonSkill.LeapSlam)
+        {
+            var agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+            if (agent != null && agent.enabled && agent.isOnNavMesh)
+                agent.Move(Vector3.MoveTowards(transform.position,dragonTo,delta*10f)-transform.position);
+        }
+        if (dragonFlying && dragonVisual != null)
+        {
+            float rise = Mathf.Clamp01(dragonClock/Mathf.Max(.1f,dragonWarning));
+            dragonVisual.localPosition = dragonVisualRest+Vector3.up*(2.5f*rise);
+        }
+        if (dragonPhase == 1 && dragonClock >= dragonWarning)
+        { dragonPhase = 2; Telegraphing = false; HideDragonWarnings(); ReleaseDragonSkill(now); }
+        if (dragonPhase == 2)
+        {
+            if (dragonSkill == BeachDragonSkill.HornRush)
+            {
+                if (!dragonHit && BeachEnemyArchetype.SegmentDistance(player.position,dragonPrevious,transform.position) <= 2f && Mathf.Abs(player.position.y-transform.position.y) < 2f)
+                { HitDragonPlayer(26f); dragonHit = true; }
+                dragonPrevious = transform.position;
+            }
+            if (dragonSkill == BeachDragonSkill.AirRain)
+            {
+                int count = dragonAttackCount;
+                while (dragonReleases < count && dragonClock >= dragonWarning+dragonReleases*.4f)
+                {
+                    int index = dragonReleases++; if (dragonWarnings[index] != null) dragonWarnings[index].Hide();
+                    if (PulseHits(player.position,dragonPoints[index],2.2f)) HitDragonPlayer(18f);
+                    if (EncounterChapter == 24 && director != null && director.ProtectedFacility != null && PulseHits(director.ProtectedFacility.transform.position,dragonPoints[index],2.2f)) director.ProtectedFacility.TakeDamage(14f);
+                    BeachVfx.Play(BeachVfx.Cue.PowderBlast,dragonPoints[index],Vector3.up);
+                }
+            }
+            if (dragonClock >= dragonWarning+dragonRecovery)
+            {
+                if (dragonFlame != null) dragonFlame.Stop(true,ParticleSystemStopBehavior.StopEmitting);
+                if (dragonFlying) { DragonPose("Land"); dragonPhase = 3; dragonClock = 0f; return; }
+                FinishDragon(now);
+            }
+        }
+        else if (dragonPhase == 3)
+        {
+            if (dragonVisual != null) dragonVisual.localPosition = dragonVisualRest+Vector3.up*(2.5f*(1f-Mathf.Clamp01(dragonClock/dragonLandDuration)));
+            if (dragonClock >= dragonLandDuration) FinishDragon(now);
+        }
+    }
+    private void BeginDragonSkill(BeachDragonSkill skill)
+    {
+        dragonSkill = skill; dragonPhase = 1; dragonClock = 0f; dragonHit = false; dragonReleases = 0; Telegraphing = true;
+        dragonAttackCount = Enraged ? 5 : 3;
+        if (combat != null) combat.ArchetypeStop();
+        dragonFrom = GroundVariant(transform.position); Vector3 direction = player.position-transform.position; direction.y = 0f;
+        dragonForward = direction.sqrMagnitude > .01f ? direction.normalized : transform.forward; transform.rotation = Quaternion.LookRotation(dragonForward);
+        dragonTo = GroundVariant(player.position); dragonWarning = skill == BeachDragonSkill.AirRain ? 2.9f : skill == BeachDragonSkill.WingGust ? 1.8f : 1.3f;
+        dragonRecovery = skill == BeachDragonSkill.HornRush ? 1.4f : skill == BeachDragonSkill.AirRain ? 2.2f : skill == BeachDragonSkill.Guard ? 3f : 1.8f;
+        dragonFlying = skill == BeachDragonSkill.AirRain && dragonKind != BeachDragonKind.Nightmare;
+        if (skill == BeachDragonSkill.Claw || skill == BeachDragonSkill.Breath)
+        { DragonSector(skill == BeachDragonSkill.Claw ? 7f : 18f,skill == BeachDragonSkill.Claw ? 65f : 30f); DragonPose(skill == BeachDragonSkill.Claw ? "Claw Attack" : "Flame Attack"); }
+        else if (skill == BeachDragonSkill.HornRush)
+        {
+            Vector3 destination; if (combat != null && combat.TryChargeDestination(dragonForward,10f,out destination)) dragonTo = destination;
+            else dragonTo = dragonFrom+dragonForward*Mathf.Min(10f,Vector3.Distance(dragonFrom,dragonTo));
+            RectWarning(0,dragonFrom,dragonTo,2f,new Color(1f,.3f,.12f)); DragonPose("Horn Attack");
+        }
+        else if (skill == BeachDragonSkill.WingGust)
+        {
+            Vector3 across = Vector3.Cross(Vector3.up,dragonForward), center = dragonTo;
+            RectWarning(0,center-across*12f,center-across*2.5f,2f,new Color(1f,.3f,.12f));
+            RectWarning(1,center+across*2.5f,center+across*12f,2f,new Color(1f,.3f,.12f)); DragonPose("Take Off");
+            BeachAbilityRing.Create(center,new Color(.2f,1f,.5f),2.5f);
+        }
+        else if (skill == BeachDragonSkill.AirRain)
+        {
+            int count = dragonAttackCount; var across = Vector3.Cross(Vector3.up,dragonForward);
+            for (int i=0;i<count;i++) { dragonPoints[i]=GroundVariant(dragonTo+across*(i-count/2)*3.5f); BeachAttackWarning.Show(ref dragonWarnings[i],transform,dragonPoints[i],2.2f,true); }
+            DragonPose("Take Off");
+        }
+        else if (skill == BeachDragonSkill.Fireballs) { DragonPose("Fireball Shoot"); BeachAttackWarning.Show(ref dragonWarnings[0],transform,dragonTo,2f,true); }
+        else if (skill == BeachDragonSkill.Guard) DragonPose("Defend");
+        else
+        {
+            if (skill == BeachDragonSkill.LeapSlam)
+            {
+                Vector3 destination;
+                dragonTo = combat != null && combat.TryChargeDestination(dragonForward,Mathf.Min(8f,Vector3.Distance(dragonFrom,dragonTo)),out destination) ? destination : dragonFrom;
+            }
+            float radius = skill == BeachDragonSkill.TailSweep ? 7f : skill == BeachDragonSkill.Roar ? 8f : 4f;
+            var center = skill == BeachDragonSkill.LeapSlam ? dragonTo : dragonFrom;
+            BeachAttackWarning.Show(ref dragonWarnings[0],transform,center,radius,true);
+            DragonPose(skill == BeachDragonSkill.TailSweep ? "Tail Attack" : skill == BeachDragonSkill.LeapSlam ? "Jump" : "Scream");
+        }
+        if (soundscape != null) soundscape.Play(BeachAudioCue.EnemyAttack,transform.position);
+    }
+    private void ReleaseDragonSkill(float now)
+    {
+        if (dragonSkill == BeachDragonSkill.AirRain)
+        { DragonPose(dragonKind == BeachDragonKind.SoulEater ? "Fly Fireball Shoot" : "Fly Flame Attack"); for(int i=0;i<dragonAttackCount;i++)BeachAttackWarning.Show(ref dragonWarnings[i],transform,dragonPoints[i],2.2f,true); return; }
+        if (dragonSkill == BeachDragonSkill.Guard) { dragonGuardUntil=now+3f; BeachAbilityRing.Create(dragonFrom,new Color(.3f,.8f,1f),3f); return; }
+        if (dragonSkill == BeachDragonSkill.Fireballs)
+        {
+            Vector3 start = dragonMouth != null ? dragonMouth.position : transform.position+Vector3.up*2f;
+            var across = Vector3.Cross(Vector3.up,dragonForward); int count = Enraged ? 5 : 3;
+            for(int i=0;i<count;i++)BeachEnemyBolt.Launch(transform,player,start,dragonTo+Vector3.up+across*(i-count/2)*1.5f,18f,Physics.DefaultRaycastLayers,40f,refuge!=null?refuge.WaterZone:null,.55f,13f);
+            BeachVfx.Play(BeachVfx.Cue.PowderBlast,start); return;
+        }
+        if (dragonSkill == BeachDragonSkill.HornRush)
+        {
+            dragonPrevious=transform.position;
+            if(combat!=null)combat.ArchetypeMove(dragonTo);
+            var agent=GetComponent<UnityEngine.AI.NavMeshAgent>(); if(agent!=null){originalRushSpeed=agent.speed; rushAgent=agent; agent.speed=9f;}
+            return;
+        }
+        bool hit = dragonSkill == BeachDragonSkill.Claw ? DragonConeHits(player.position,dragonFrom,dragonForward,7f,65f)
+            : dragonSkill == BeachDragonSkill.Breath ? DragonConeHits(player.position,dragonFrom,dragonForward,18f,30f)
+            : dragonSkill == BeachDragonSkill.WingGust ? DragonWingHits(player.position,dragonTo,Vector3.Cross(Vector3.up,dragonForward))
+            : dragonSkill == BeachDragonSkill.TailSweep ? PulseHits(player.position,dragonFrom,7f)
+            : dragonSkill == BeachDragonSkill.Roar ? PulseHits(player.position,dragonFrom,8f) : PulseHits(player.position,dragonTo,4f);
+        if(hit)HitDragonPlayer(dragonSkill==BeachDragonSkill.Roar?14f:dragonSkill==BeachDragonSkill.Breath?28f:24f);
+        if(dragonSkill==BeachDragonSkill.Breath)PlayDragonFlame();
+        else BeachVfx.Play(BeachVfx.Cue.GroundSlam,dragonSkill==BeachDragonSkill.LeapSlam?dragonTo:dragonFrom,Vector3.up);
+    }
+    private void HitDragonPlayer(float damage)
+    {
+        if (playerHealth == null || playerHealth.IsDead || !CanObserveAttackTarget()) return;
+        playerHealth.TakeDamage(damage*(Enraged?1.15f:1f));
+    }
+    private void DragonSector(float radius, float angle)
+    {
+        if (dragonShape == null)
+        {
+            var shape=new GameObject("Locked dragon attack sector"); shape.transform.SetParent(transform,false); dragonShape=shape.AddComponent<LineRenderer>();
+            dragonShape.useWorldSpace=true; dragonShape.loop=true; dragonShape.sharedMaterial=Resources.Load<Material>("BeachAdventure/AbilityGlow"); dragonShape.widthMultiplier=.14f;
+            dragonShape.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off; dragonShape.receiveShadows=false;
+        }
+        dragonCone[0]=dragonFrom+Vector3.up*.15f;
+        for(int i=1;i<dragonCone.Length;i++)dragonCone[i]=GroundVariant(dragonFrom+Quaternion.AngleAxis(Mathf.Lerp(-angle,angle,(i-1)/(float)(dragonCone.Length-2)),Vector3.up)*dragonForward*radius)+Vector3.up*.15f;
+        dragonShape.positionCount=dragonCone.Length; dragonShape.SetPositions(dragonCone); dragonShape.startColor=dragonShape.endColor=new Color(1f,.28f,.12f); dragonShape.enabled=true;
+    }
+    private void PlayDragonFlame()
+    {
+        if (!Application.isPlaying) return;
+        if (dragonFlame == null)
+        {
+            var effect=new GameObject("Dragon fire breath"); effect.transform.SetParent(dragonMouth!=null?dragonMouth:transform,false); dragonFlame=effect.AddComponent<ParticleSystem>(); dragonFlame.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main=dragonFlame.main; main.loop=false; main.playOnAwake=false; main.duration=.65f; main.startLifetime=.7f; main.startSpeed=24f; main.startSize=.55f; main.maxParticles=128; main.simulationSpace=ParticleSystemSimulationSpace.World;
+            main.startColor=new ParticleSystem.MinMaxGradient(new Color(1f,.3f,.04f,.85f),new Color(1f,.8f,.18f,.7f)); var emission=dragonFlame.emission; emission.rateOverTime=160f;
+            var shape=dragonFlame.shape; shape.shapeType=ParticleSystemShapeType.Cone; shape.angle=27f; shape.radius=.25f;
+            var renderer=dragonFlame.GetComponent<ParticleSystemRenderer>(); renderer.sharedMaterial=Resources.Load<Material>("BeachAdventure/AbilityGlow"); renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+        dragonFlame.transform.rotation=Quaternion.LookRotation(dragonForward); dragonFlame.Play();
+    }
+    private void HideDragonWarnings()
+    { if(dragonShape!=null)dragonShape.enabled=false; foreach(var warning in dragonWarnings)if(warning!=null)warning.Hide(); HideVariantWarnings(); }
+    private void FinishDragon(float now)
+    {
+        CancelDragon(); nextPulse=now+(Enraged?4.8f:6.5f); DragonPose("Idle");
+    }
+    private void CancelDragon()
+    {
+        if(!usesDragonRig)return;
+        if (dragonVisual != null && !dragonVisualCached) { dragonVisualRest = dragonVisual.localPosition; dragonVisualCached = true; }
+        dragonPhase=0; dragonClock=0f; dragonGuardUntil=0f; dragonFlying=false; Telegraphing=false; HideDragonWarnings(); RestoreRushSpeed();
+        if(dragonVisual!=null)dragonVisual.localPosition=dragonVisualRest;
+        if(dragonFlame!=null)dragonFlame.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+        if(combat!=null){combat.ArchetypeStop();combat.EndSpecialAttack();}
+    }
+}

@@ -112,9 +112,8 @@ public static class BeachHealthRecoveryValidation
         Check(checkpoint.Valid, "Recovery checkpoint remains valid alongside existing resources", log);
         var profile = new BeachProfile(); profile.PutCheckpoint(checkpoint); string raw = BeachProfileRepository.Encode(profile); BeachProfile restored; bool future;
         Check(BeachProfileRepository.Decode(raw, out restored, out future) && !future, "Existing profile envelope accepts additive recovery fields", log);
-        var saved = restored.FindCheckpoint(4);
-        Check(saved.healthRecoveryOfferedMask == 3 && saved.healthRecoveryUsedMask == 1 && saved.playerHealth == 19f && saved.loadedAmmo == 7 && saved.reserveAmmo == 23,
-            "Profile roundtrip preserves recovery stages, HP and ammo", log);
+        Check(restored.FindCheckpoint(4) == null && !raw.Contains("checkpoints"), "Profile roundtrip discards chapter resources", log);
+        var saved = checkpoint;
         var model = new BeachHealthRecovery(); model.Restore(saved.healthRecoveryOfferedMask, saved.healthRecoveryUsedMask);
         Check(!model.TryOffer(true, 2, 19f) && !model.CanHeal(1, 19f, 100f) && model.CanHeal(2, 19f, 100f), "Resume does not renew offered or completed recovery", log);
         var old = JsonUtility.FromJson<BeachChapterCheckpoint>("{\"chapter\":4,\"wave\":2,\"level\":1,\"upgrades\":[0,0,0,0,0,0],\"resourceVersion\":1,\"characterId\":\"casual\",\"playerMaxHealth\":100,\"playerHealth\":19,\"dashEnergy\":100,\"skillEnergy\":100}");

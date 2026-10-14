@@ -14,6 +14,108 @@ public static class BeachFreeAssetsSetup
 {
     private const string Art = "Assets/ThirdParty/Quaternius/", Ui = "Assets/ThirdParty/KenneyUI/";
     private const string Output = "Assets/Gameplay/FreeArt";
+    public static string InstallEvilDragons()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only");
+        const string folder = "Assets/Gameplay/BossDragons/";
+        System.IO.Directory.CreateDirectory(folder); AssetDatabase.Refresh();
+        string[] families = { "DragonNightmare", "DragonSoulEater", "DragonTerrorBringer", "DragonUsurper" };
+        string[] colors = { "Blue", "Grey", "Red", "Purple" };
+        float[] scales = { .75f,.75f,.55f,.65f };
+        var template = AssetDatabase.LoadAssetAtPath<GameObject>(Output+"/YellowDragon_Boss.prefab");
+        var prefabs = new GameObject[4];
+        for (int i=0;i<families.Length;i++)
+        {
+            var actor = new GameObject(families[i]+"_Boss"); actor.layer=template.layer; actor.tag=template.tag;
+            try
+            {
+                var visual = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/FourEvilDragonsHP/Prefab/"+families[i]+"/"+colors[i]+".prefab"));
+                visual.name="DragonVisual"; visual.transform.SetParent(actor.transform,false); visual.transform.localScale=Vector3.one*scales[i];
+                var rig=visual.GetComponent<Animator>(); rig.applyRootMotion=false; rig.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+                rig.runtimeAnimatorController=DragonController((AnimatorController)rig.runtimeAnimatorController,folder,families[i]);
+                rig.Rebind(); rig.Play(rig.HasState(0,Animator.StringToHash("Idle"))?"Idle":"Idle01"); rig.Update(.01f);
+                Bounds bounds=default; bool hasBounds=false;
+                foreach(var renderer in visual.GetComponentsInChildren<SkinnedMeshRenderer>())
+                {
+                    renderer.updateWhenOffscreen=true; var mesh=new Mesh(); renderer.BakeMesh(mesh,true);
+                    foreach(var vertex in mesh.vertices)
+                    {
+                        Vector3 point=actor.transform.InverseTransformPoint(renderer.transform.TransformPoint(vertex));
+                        if(!hasBounds){bounds=new Bounds(point,Vector3.zero);hasBounds=true;}else bounds.Encapsulate(point);
+                    }
+                    UnityEngine.Object.DestroyImmediate(mesh);
+                }
+                visual.transform.localPosition-=Vector3.up*bounds.min.y;
+                var agent=actor.AddComponent<NavMeshAgent>(); agent.radius=1.35f; agent.height=3.2f; agent.speed=i==0?3.5f:3f; agent.acceleration=12f; agent.angularSpeed=120f;
+                var body=actor.AddComponent<CapsuleCollider>(); body.radius=1.25f; body.height=3.2f; body.center=Vector3.up*1.6f;
+                var hp=actor.AddComponent<Health>(); EditorUtility.CopySerialized(template.GetComponent<Health>(),hp);
+                var habitat=actor.AddComponent<EnemyHabitat>(); EditorUtility.CopySerialized(template.GetComponent<EnemyHabitat>(),habitat);
+                var hs=new SerializedObject(habitat); hs.FindProperty("groundedMovement").boolValue=true; hs.FindProperty("flightHeightRange").vector2Value=Vector2.zero;
+                hs.FindProperty("populationLimit").intValue=1; hs.FindProperty("region").enumValueIndex=0; hs.ApplyModifiedPropertiesWithoutUndo();
+                var feedback=actor.AddComponent<ShotFeedback>(); EditorUtility.CopySerialized(template.GetComponent<ShotFeedback>(),feedback);
+                var ai=actor.AddComponent<EnemyAI>(); EditorUtility.CopySerialized(template.GetComponent<EnemyAI>(),ai);
+                actor.GetComponent<Animator>().enabled=false; actor.GetComponent<Animator>().runtimeAnimatorController=null;
+                Transform mouth=visual.GetComponentsInChildren<Transform>().First(t=>t.name=="Head");
+                var head=mouth; var headBody=head.gameObject.AddComponent<SphereCollider>(); headBody.radius=.65f/Mathf.Max(.01f,head.lossyScale.x);
+                string tipName=i==0?"Jaw03":i==1?"JawTip":i==2?"Jaw3":"UpperMouth02";
+                mouth=visual.GetComponentsInChildren<Transform>().First(t=>t.name==tipName);
+                var muzzle=new GameObject("DragonMouth").transform; muzzle.SetParent(mouth,false); muzzle.localPosition=Vector3.zero;
+                var settings=new SerializedObject(ai); settings.FindProperty("animatedRig").objectReferenceValue=rig;
+                settings.FindProperty("firePoint").objectReferenceValue=muzzle; settings.FindProperty("shotFeedback").objectReferenceValue=feedback;
+                settings.FindProperty("detectionRange").floatValue=38f; settings.FindProperty("attackRange").floatValue=28f;
+                settings.FindProperty("maintainDistance").floatValue=i==0?5.5f:9f; settings.FindProperty("hoverBobAmplitude").floatValue=0f;
+                settings.FindProperty("idleAnimation").stringValue=i<2?"Idle":"Idle01"; settings.FindProperty("moveAnimation").stringValue="Walk";
+                settings.FindProperty("attackAnimation").stringValue="Basic Attack"; settings.FindProperty("hitAnimation").stringValue="Get Hit";
+                settings.FindProperty("deathAnimation").stringValue="Die"; settings.ApplyModifiedPropertiesWithoutUndo();
+                var boss=actor.AddComponent<BeachBossController>(); var bs=new SerializedObject(boss);
+                bs.FindProperty("usesDragonRig").boolValue=true; bs.FindProperty("dragonKind").enumValueIndex=i;
+                bs.FindProperty("dragonAnimator").objectReferenceValue=rig; bs.FindProperty("dragonVisual").objectReferenceValue=visual.transform;
+                bs.FindProperty("dragonMouth").objectReferenceValue=muzzle; bs.ApplyModifiedPropertiesWithoutUndo();
+                foreach(var item in actor.GetComponentsInChildren<Transform>(true))item.gameObject.layer=actor.layer;
+                prefabs[i]=PrefabUtility.SaveAsPrefabAsset(actor,folder+families[i]+"_Boss.prefab");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(actor); }
+        }
+        var original=SceneManager.GetActiveScene(); var scene=SceneManager.GetSceneByPath("Assets/Scenes/SampleScene.unity"); bool opened=!scene.isLoaded;
+        if(opened)scene=EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity",OpenSceneMode.Additive);
+        try
+        {
+            var director=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<EnemyDirector>(true)).Single();
+            var so=new SerializedObject(director); var bosses=so.FindProperty("bossPrefabs"); bosses.arraySize=4;
+            for(int i=0;i<4;i++)bosses.GetArrayElementAtIndex(i).objectReferenceValue=prefabs[i]; so.ApplyModifiedPropertiesWithoutUndo();
+            EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
+        }
+        finally { if(opened)EditorSceneManager.CloseScene(scene,true); SceneManager.SetActiveScene(original); }
+        return "Four imported dragon rigs and derived controllers wired to the battle director; source assets preserved.";
+    }
+    private static AnimatorController DragonController(AnimatorController source,string folder,string family)
+    {
+        string path=folder+family+".controller"; var controller=AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+        if(controller==null){if(!AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(source),path))throw new InvalidOperationException("Cannot copy dragon controller");controller=AssetDatabase.LoadAssetAtPath<AnimatorController>(path);}
+        foreach(var layer in controller.layers)
+        {
+            foreach(var item in layer.stateMachine.states)
+            {
+                foreach(var transition in item.state.transitions)item.state.RemoveTransition(transition);
+                if(!(item.state.motion is AnimationClip clip))continue;
+                bool loop=item.state.name.StartsWith("Idle")||item.state.name.StartsWith("Walk")||item.state.name=="Run"||item.state.name.StartsWith("Fly")&&!item.state.name.Contains("Attack")&&!item.state.name.Contains("Shoot");
+                if(clip.isLooping!=loop)
+                {
+                    string clipPath=folder+family+"_"+item.state.name.Replace(" ","")+".anim"; var copy=AssetDatabase.LoadAssetAtPath<AnimationClip>(clipPath);
+                    if(copy==null){copy=UnityEngine.Object.Instantiate(clip);copy.name=clip.name;var cfg=AnimationUtility.GetAnimationClipSettings(copy);cfg.loopTime=loop;AnimationUtility.SetAnimationClipSettings(copy,cfg);AssetDatabase.CreateAsset(copy,clipPath);}
+                    item.state.motion=copy;
+                }
+            }
+            foreach(var transition in layer.stateMachine.anyStateTransitions)layer.stateMachine.RemoveAnyStateTransition(transition);
+            layer.stateMachine.defaultState=layer.stateMachine.states.First(s=>s.state.name=="Idle"||s.state.name=="Idle01").state;
+        }
+        if(family=="DragonUsurper"&&!controller.layers[0].stateMachine.states.Any(s=>s.state.name=="Take Off"))
+        {
+            var clip=AssetDatabase.LoadAllAssetsAtPath("Assets/FourEvilDragonsHP/Animations/DragonUsurper/takeOff.fbx").OfType<AnimationClip>().First(c=>!c.name.StartsWith("__preview"));
+            controller.layers[0].stateMachine.AddState("Take Off").motion=clip;
+        }
+        EditorUtility.SetDirty(controller); AssetDatabase.SaveAssetIfDirty(controller); return controller;
+    }
     private static void Folder(string path)
     {
         if (AssetDatabase.IsValidFolder(path)) return;

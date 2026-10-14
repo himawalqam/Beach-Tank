@@ -26,12 +26,13 @@ public sealed class BeachAbilityEnergy
         if (dash) { Dash -= cost; DashUses++; } else { Skill -= cost; SkillUses++; }
         return true;
     }
-    public bool CanRefill(bool dash, int skillCost) => dash ? DashUsesRemaining > 0 && !DashAdUsed && Dash < DashCost : SkillUsesRemaining > 0 && !SkillAdUsed && Skill < skillCost;
+    public static int RefillUses(bool dash) => ((dash ? DashUseLimit : SkillUseLimit) + 1) / 2;
+    public bool CanRefill(bool dash, int skillCost) => dash ? DashUsesRemaining == 0 || Dash < DashCost : SkillUsesRemaining == 0 || Skill < skillCost;
     public bool Refill(bool dash, int skillCost)
     {
         if (!CanRefill(dash, skillCost)) return false;
-        if (dash) { Dash = Math.Min(Capacity, Dash + AdAmount); DashAdUsed = true; }
-        else { Skill = Math.Min(Capacity, Skill + AdAmount); SkillAdUsed = true; }
+        if (dash) { Dash = Math.Min(Capacity, Dash + AdAmount); DashUses = Math.Max(0, DashUses - RefillUses(true)); DashAdUsed = true; }
+        else { Skill = Math.Min(Capacity, Skill + AdAmount); SkillUses = Math.Max(0, SkillUses - RefillUses(false)); SkillAdUsed = true; }
         return true;
     }
 }

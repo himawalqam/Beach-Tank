@@ -1,0 +1,4 @@
+System.InvalidOperationException: Fourth gun purchase
+  at BeachWeaponAimValidation.Validate (System.Boolean enforce) [0x0064a] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachWeaponAimValidation.cs:83 
+  at PipelineEvaluation.PipelineEval_c415cf2c+<>c.<Execute>b__0_4 () [0x00000] in <7757cd345a7b4b809dd91712261e8d87>:0 
+  at PipelineEvaluation.PipelineEval_c415cf2c.Execute () [0x0010b] in <7757cd345a7b4b809dd91712261e8d87>:0 

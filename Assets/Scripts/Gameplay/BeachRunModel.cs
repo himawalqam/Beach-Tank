@@ -113,7 +113,8 @@ public sealed class BeachRunModel
 
     public void Fail()
     {
-        if (Phase == BeachRunPhase.Combat || Phase == BeachRunPhase.Paused || Phase == BeachRunPhase.Supply || Phase == BeachRunPhase.Revive) Phase = BeachRunPhase.Defeat;
+        if (Phase == BeachRunPhase.Combat || Phase == BeachRunPhase.Paused || Phase == BeachRunPhase.Supply || Phase == BeachRunPhase.Revive)
+        { EarnedCoins = 0; Phase = BeachRunPhase.Defeat; }
     }
     public bool OpenRevive()
     {

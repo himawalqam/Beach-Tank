@@ -1,0 +1,36 @@
+35 shop/character confirmation and four-size UI checks passed; Edit Mode.
+PASS Weapon unlock waits for confirmation
+PASS Cancelled weapon unlock spends nothing
+PASS Confirmed weapon unlock charges exactly once
+PASS Character unlock waits for confirmation
+PASS Cancelled character unlock spends nothing
+PASS Confirmed character unlock charges its actual cost
+PASS Chapter selection shows only key information (960, 540)
+PASS Crystal dialog fits the screen (960, 540)
+PASS Confirmation text fits (960, 540) Title
+PASS Confirmation text fits (960, 540) Detail
+PASS Confirmation text fits (960, 540) Label
+PASS Confirmation text fits (960, 540) Label
+PASS Crystal dialog blocks background touches (960, 540) hit=CrystalConfirmation panel=(x:0.00, y:0.00, width:960.00, height:540.00)
+PASS Chapter selection shows only key information (1600, 900)
+PASS Crystal dialog fits the screen (1600, 900)
+PASS Confirmation text fits (1600, 900) Title
+PASS Confirmation text fits (1600, 900) Detail
+PASS Confirmation text fits (1600, 900) Label
+PASS Confirmation text fits (1600, 900) Label
+PASS Crystal dialog blocks background touches (1600, 900) hit=CrystalConfirmation panel=(x:0.00, y:0.00, width:1600.00, height:900.00)
+PASS Chapter selection shows only key information (2400, 1080)
+PASS Crystal dialog fits the screen (2400, 1080)
+PASS Confirmation text fits (2400, 1080) Title
+PASS Confirmation text fits (2400, 1080) Detail
+PASS Confirmation text fits (2400, 1080) Label
+PASS Confirmation text fits (2400, 1080) Label
+PASS Crystal dialog blocks background touches (2400, 1080) hit=CrystalConfirmation panel=(x:0.00, y:0.00, width:2400.00, height:1080.00)
+PASS Chapter selection shows only key information (1440, 1080)
+PASS Crystal dialog fits the screen (1440, 1080)
+PASS Confirmation text fits (1440, 1080) Title
+PASS Confirmation text fits (1440, 1080) Detail
+PASS Confirmation text fits (1440, 1080) Label
+PASS Confirmation text fits (1440, 1080) Label
+PASS Crystal dialog blocks background touches (1440, 1080) hit=CrystalConfirmation panel=(x:0.00, y:0.00, width:1440.00, height:1080.00)
+PASS Real saves untouched by hub purchase tests

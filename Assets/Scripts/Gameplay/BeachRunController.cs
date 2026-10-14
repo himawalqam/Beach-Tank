@@ -47,8 +47,6 @@ public sealed class BeachRunController : MonoBehaviour
     private bool resumeRequested;
     private bool tacticalPrototypeRequested;
     public string TacticalPrototypeResult { get; private set; }
-    private float nextCheckpoint;
-    private int lastCheckpointObjective = -1;
     private bool energyAdOpen;
     private readonly BeachHealthRecovery healthRecovery = new BeachHealthRecovery();
     private bool healthRecoveryOpen, healthRecoveryAdOpen;
@@ -65,13 +63,13 @@ public sealed class BeachRunController : MonoBehaviour
     public BeachCharacterCatalog Characters => characters;
     public string CharacterId => profile != null ? profile.selectedCharacter : "default";
     public bool AdPlaceholderOpen => view != null && view.AdPlaceholderOpen;
+    public bool CrystalConfirmationOpen => view != null && view.CrystalConfirmationOpen;
+    public bool AmmoRefillAvailable => initialized && combat != null && combat.TotalAmmo == 0 && run.Phase == BeachRunPhase.Combat;
 
     private void Awake()
     {
         profile = BeachProfileStore.Load();
         progress = BeachProgressStore.Load(profile, characters);
-        var resume = BeachSceneFlow.ResumeRequested ? profile.FindCheckpoint(BeachSceneFlow.Chapter) : null;
-        if (resume != null && resume.resourceVersion == 1) BeachEconomy.SelectWeapon(progress,resume.weapon);
         rewards = new BeachRewardService(progress, BeachProgressStore.Save);
         if (characters != null)
         {
@@ -155,7 +153,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (run.Phase == BeachRunPhase.Revive)
         {
             // The 15 seconds are a decision window; an explicitly started ad pauses it.
-            if (!AdPlaceholderOpen) reviveRemaining = Mathf.Max(0f, reviveRemaining - Time.unscaledDeltaTime);
+            if (!AdPlaceholderOpen && !CrystalConfirmationOpen) reviveRemaining = Mathf.Max(0f, reviveRemaining - Time.unscaledDeltaTime);
             if (reviveRemaining <= 0f) { DeclineRevive(); return; }
             view.UpdateRevive(reviveRemaining);
         }
@@ -173,11 +171,10 @@ public sealed class BeachRunController : MonoBehaviour
         if (run.Phase == BeachRunPhase.Combat && chapterMission != null && chapterMission.ObjectiveComplete
             && (chapterMission.IsObjectiveMission || director.ActiveBoss != null && director.ActiveBoss.Health.IsDead || chapterMission.RequiresRegionVisit && director.LivingCount == 0 && director.PendingCount == 0))
         { OnEncounterCleared(); return; }
-        if (run.Phase == BeachRunPhase.Combat && (Time.unscaledTime >= nextCheckpoint || chapterMission != null && chapterMission.ProgressStamp != lastCheckpointObjective))
-        { SaveCheckpoint(); lastCheckpointObjective = chapterMission != null ? chapterMission.ProgressStamp : 0; nextCheckpoint = Time.unscaledTime + 5f; }
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (view.ControlsEditor != null && view.ControlsEditor.IsOpen) view.ControlsEditor.Close();
+            if (CrystalConfirmationOpen) view.CloseCrystalConfirmation();
+            else if (view.ControlsEditor != null && view.ControlsEditor.IsOpen) view.ControlsEditor.Close();
             else if (AdPlaceholderOpen) CloseAd();
             else if (healthRecoveryOpen) DismissHealthRecovery();
             else if (run.Phase == BeachRunPhase.Combat) Pause();
@@ -185,6 +182,7 @@ public sealed class BeachRunController : MonoBehaviour
             else if (run.Phase == BeachRunPhase.Supply) SkipSupply();
         }
         if (run.Phase != BeachRunPhase.Combat) return;
+        view.UpdateAmmoRefill(AmmoRefillAvailable);
         if (TryOfferHealthRecovery()) return;
         if (Input.GetKeyDown(KeyCode.E)) CollectNearbySupply();
         if (run.Phase != BeachRunPhase.Combat) return;
@@ -211,10 +209,9 @@ public sealed class BeachRunController : MonoBehaviour
 
     public void StartRun()
     {
-        if (!initialized || AdPlaceholderOpen || run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Supply || run.Phase == BeachRunPhase.Revive) return;
+        if (!initialized || AdPlaceholderOpen || CrystalConfirmationOpen || run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Supply || run.Phase == BeachRunPhase.Revive) return;
         if (selectedChapter < 1 || selectedChapter > BeachChapterCatalog.ChapterCount) return;
-        var checkpoint = resumeRequested && !tacticalPrototypeRequested ? profile.FindCheckpoint(selectedChapter) : null;
-        checkpoint = BeachChapterCheckpoint.MigrateOperation(checkpoint);
+        BeachChapterCheckpoint checkpoint = null;
         resumeRequested = false;
         if (ads != null) ads.Cancel();
         if (chapterMission != null) chapterMission.End();
@@ -239,33 +236,9 @@ public sealed class BeachRunController : MonoBehaviour
         if (waterRefuge != null) waterRefuge.ResetForRun();
         if (cameraFollow != null) cameraFollow.ResetForRun();
         if (supplies != null) supplies.BeginRun();
-        if (checkpoint != null && run.Restore(checkpoint))
-        {
-            healthRecovery.Restore(checkpoint.healthRecoveryOfferedMask, checkpoint.healthRecoveryUsedMask);
-            freeReviveUsed = checkpoint.freeReviveUsed; extraReviveUsed = checkpoint.extraReviveUsed;
-            rewards.BeginRun(extraReviveUsed, checkpoint.buildRerollUsed);
-            Build.Reset(checkpoint.buildMask);
-            // Old XP-popup checkpoints resume their encounter without another offer.
-            if (run.Phase == BeachRunPhase.Upgrade && run.MidWaveBuild) run.CompleteBuild();
-            if (adventure != null) adventure.RestoreProgress(checkpoint);
-            if (checkpoint.resourceVersion == 1)
-            {
-                int restoredWeapon = BeachEconomy.SelectedWeapon(progress);
-                combat.ConfigureAdventure(restoredWeapon, checkpoint.level);
-                combat.ApplyRunStats(run, progress.Mastery(restoredWeapon)); combat.RestoreAmmo(checkpoint.loadedAmmo, checkpoint.reserveAmmo);
-                if (waterRefuge != null) waterRefuge.RestoreRecovery(checkpoint.recoveryUnlocked, checkpoint.recoverySpent);
-            }
-            if (run.Phase == BeachRunPhase.Upgrade)
-            {
-                if (checkpoint.buildChoices != null && checkpoint.buildChoices.Length == 3) for (int i = 0; i < 3; i++) choices[i] = (BeachBuild)checkpoint.buildChoices[i];
-                else Build.Choices(choices, random);
-                if (run.MidWaveBuild) StartWave(checkpoint); else Present();
-            }
-            else StartWave(checkpoint);
-            if (playerHealth.IsDead) { run.OpenRevive(); reviveRemaining = 15f; Present(); }
-        }
-        else { if (!run.IsTacticalPrototype) profile.ClearCheckpoint(selectedChapter); StartWave(); }
-        SaveCheckpoint(); nextCheckpoint = Time.unscaledTime + 5f;
+        if (!run.IsTacticalPrototype) profile.ClearCheckpoint(selectedChapter);
+        StartWave();
+        SaveCheckpoint();
     }
 
     public static int ResultChapter(BeachRunPhase phase, int chapter) => phase == BeachRunPhase.Victory
@@ -279,7 +252,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (next < 0) return;
         if (next == 0) { ReturnToMenu(); return; }
         selectedChapter = next;
-        // A result-page retry is a fresh chapter; only an explicit Continue request may restore resources or boss progress.
+        // Result actions always begin a fresh chapter.
         resumeRequested = false;
         StartRun();
     }
@@ -291,7 +264,6 @@ public sealed class BeachRunController : MonoBehaviour
         combat.ApplyRunStats(run, progress.Mastery(BeachEconomy.SelectedWeapon(progress)));
         player.SetRunMovementBonus(run.Level(BeachUpgrade.Movement));
         lastLiving = lastPending = -1;
-        lastCheckpointObjective = -1;
         director.SetStage(run.Chapter,run.Wave);
         bool continuingDragon = chapterMission != null && chapterMission.ContinuingDragon && checkpoint == null;
         if (continuingDragon) chapterMission.AdvanceDragonPhase(run.Wave);
@@ -336,11 +308,9 @@ public sealed class BeachRunController : MonoBehaviour
         int reward = chapterMission != null && chapterMission.OperationBossDefeated ? run.CompleteBossChapter() : run.ClearWave();
         if (reward == 0) return;
         if (chapterMission != null && !continuingDragon) chapterMission.End();
-        progress.AddCoins(reward);
-        BeachProgressStore.Save(progress);
         if (run.Phase == BeachRunPhase.Victory)
         {
-            rewards.SealResult(run.EarnedCoins);
+            rewards.SettleVictory(run);
             profile.ClearCheckpoint(run.Chapter);
             if (BeachRuntimeCapabilities.CanRecordCompletion(BeachRuntimeCapabilities.DeveloperVersion, run.Chapter, profile.unlockedChapter))
             {
@@ -415,6 +385,12 @@ public sealed class BeachRunController : MonoBehaviour
     }
     public void RequestRevive()
     {
+        if (run.Phase != BeachRunPhase.Revive || AdPlaceholderOpen || CrystalConfirmationOpen || reviveRemaining <= 0f || freeReviveUsed) return;
+        if (run.IsTacticalPrototype) { ConfirmRevive(); return; }
+        view.ConfirmCrystalPurchase("复活并恢复 50% 生命", BeachEconomy.ReviveCrystalCost, progress.Crystals, ConfirmRevive);
+    }
+    private void ConfirmRevive()
+    {
         if (run.Phase != BeachRunPhase.Revive || AdPlaceholderOpen || reviveRemaining <= 0f) return;
         if (!freeReviveUsed)
         {
@@ -428,7 +404,7 @@ public sealed class BeachRunController : MonoBehaviour
     public void RequestAdRevive()
     {
         if (run.IsTacticalPrototype) return;
-        if (run.Phase != BeachRunPhase.Revive || AdPlaceholderOpen || extraReviveUsed || ads == null || !ads.CanShow) return;
+        if (run.Phase != BeachRunPhase.Revive || AdPlaceholderOpen || CrystalConfirmationOpen || extraReviveUsed || ads == null || !ads.CanShow) return;
         int token = rewards.TryBegin(BeachRewardPlacement.Revive, BeachRewardService.UtcDay); if (token == 0) return;
         view.ShowRewardAd(ads, "视频 · 恢复 50% 生命 · 本章最多一次");
         ads.Request(watched =>
@@ -455,9 +431,9 @@ public sealed class BeachRunController : MonoBehaviour
     }
     public void DeclineRevive()
     {
-        if (run.Phase != BeachRunPhase.Revive || AdPlaceholderOpen) return;
+        if (run.Phase != BeachRunPhase.Revive || AdPlaceholderOpen || CrystalConfirmationOpen) return;
         run.Fail();
-        rewards.SealResult(run.EarnedCoins);
+        rewards.BeginRun();
         if (adventure != null) adventure.EndStage();
         director.ClearEncounter();
         if (supplies != null) supplies.StopRun();
@@ -469,7 +445,7 @@ public sealed class BeachRunController : MonoBehaviour
     {
         SaveCheckpoint();
         run.Fail(); combat.CancelActions();
-        rewards.SealResult(run.EarnedCoins);
+        rewards.BeginRun();
         if (adventure != null) adventure.EndStage();
         chapterMission.End(); director.ClearEncounter();
         if (supplies != null) supplies.StopRun();
@@ -499,13 +475,13 @@ public sealed class BeachRunController : MonoBehaviour
     }
     public void Resume()
     {
-        if (healthRecoveryOpen || AdPlaceholderOpen || view.ControlsEditor != null && view.ControlsEditor.IsOpen || !run.Resume()) return;
+        if (healthRecoveryOpen || AdPlaceholderOpen || CrystalConfirmationOpen || view.ControlsEditor != null && view.ControlsEditor.IsOpen || !run.Resume()) return;
         Present();
     }
 
     public void ReturnToMenu()
     {
-        if (!initialized || AdPlaceholderOpen) return;
+        if (!initialized || AdPlaceholderOpen || CrystalConfirmationOpen) return;
         SaveCheckpoint();
         combat.CancelActions();
         if (adventure != null) adventure.EndStage();
@@ -544,13 +520,13 @@ public sealed class BeachRunController : MonoBehaviour
 
     public bool OpenSupply()
     {
-        if (playerHealth.IsDead || !run.OpenSupply()) return false;
+        if (CrystalConfirmationOpen || playerHealth.IsDead || !run.OpenSupply()) return false;
         ammoOnlySupply = combat.TotalAmmo == 0;
         combat.SuspendShooting();
         Present();
         view.ShowSupply(combat, playerHealth, waterRefuge, combat.TotalAmmo == 0
-            ? "备弹 +60 · " + BeachEconomy.AmmoCost + " 金币 · 钱包 " + progress.Coins
-            : "每次购买一项 · 钱包 " + progress.Coins + " 金币", ammoOnlySupply, progress.Coins);
+            ? "备弹 +60 · " + BeachEconomy.AmmoCrystalCost + " 海晶 · 当前 " + progress.Crystals + " 海晶"
+            : "每次购买一项 · 当前 " + progress.Coins + " 金币 / " + progress.Crystals + " 海晶", ammoOnlySupply, progress.Coins, progress.Crystals);
         return true;
     }
     public void CollectNearbySupply()
@@ -561,16 +537,33 @@ public sealed class BeachRunController : MonoBehaviour
     }
     public void ChooseSupply(int index)
     {
-        if (run.Phase != BeachRunPhase.Supply || AdPlaceholderOpen || index < 0 || index > 2) return;
+        if (run.Phase != BeachRunPhase.Supply || AdPlaceholderOpen || CrystalConfirmationOpen || index < 0 || index > 2) return;
         if (ammoOnlySupply && index != 0) return;
         if (!BeachSupplyRules.CanOffer(index, combat, playerHealth, waterRefuge)) return;
+        if (index == 0 && !run.IsTacticalPrototype)
+        { view.ConfirmCrystalPurchase("补充 60 发备用弹药", BeachEconomy.AmmoCrystalCost, progress.Crystals, ConfirmAmmoRefill); return; }
         if (!TryPay(BeachEconomy.SupplyCost(index)))
-        { view.ShowSupply(combat, playerHealth, waterRefuge, "金币不足或保存失败 · 未扣款、未领取", ammoOnlySupply, progress.Coins); return; }
+        { view.ShowSupply(combat, playerHealth, waterRefuge, "金币不足或保存失败 · 未扣款、未领取", ammoOnlySupply, progress.Coins, progress.Crystals); return; }
         if (index == 0) combat.AddReserveAmmo(60);
         else if (index == 1) playerHealth.Heal(30f);
         else waterRefuge.UnlockRecoveryForRun();
         if (soundscape != null) soundscape.Play(BeachAudioCue.Collect);
         FinishSupply();
+    }
+    private void ConfirmAmmoRefill()
+    {
+        if (run.Phase != BeachRunPhase.Supply || !BeachSupplyRules.CanOffer(0, combat, playerHealth, waterRefuge)) return;
+        if (!TryPayCrystals(BeachEconomy.AmmoCrystalCost))
+        { view.ShowSupply(combat, playerHealth, waterRefuge, "海晶不足或保存失败 · 未补充弹药", ammoOnlySupply, progress.Coins, progress.Crystals); return; }
+        combat.AddReserveAmmo(60);
+        if (soundscape != null) soundscape.Play(BeachAudioCue.Collect);
+        FinishSupply();
+    }
+    public void ReopenAmmoRefill() { if (AmmoRefillAvailable) OpenSupply(); }
+    public bool TryRepairBoat(BeachEscortMission escort)
+    {
+        if (run.Phase != BeachRunPhase.Combat || escort == null || !escort.CanRepair || !TryPay(BeachEconomy.BoatRepairCost)) return false;
+        return escort.TryRepair();
     }
     private void FinishSupply()
     {
@@ -595,7 +588,7 @@ public sealed class BeachRunController : MonoBehaviour
     public void SkipSupply()
     {
         // All three choices can be unavailable (full HP/reserve, ability already owned).
-        if (!AdPlaceholderOpen && run.Phase == BeachRunPhase.Supply) FinishSupply();
+        if (!AdPlaceholderOpen && !CrystalConfirmationOpen && run.Phase == BeachRunPhase.Supply) FinishSupply();
     }
     public void CloseAd()
     {
@@ -609,7 +602,7 @@ public sealed class BeachRunController : MonoBehaviour
         }
         if (energyAdOpen) { energyAdOpen = false; if (run.Phase == BeachRunPhase.Paused) run.Resume(); Present(); SaveCheckpoint(); }
         if (run.Phase == BeachRunPhase.Supply)
-            view.ShowSupply(combat, playerHealth, waterRefuge, "可重新选择或暂不购买", ammoOnlySupply, progress.Coins);
+            view.ShowSupply(combat, playerHealth, waterRefuge, "可重新选择或暂不购买", ammoOnlySupply, progress.Coins, progress.Crystals);
     }
     public void SimulateRewardAd() { if (ads != null) ads.ConfirmAd(); }
     private bool TryOfferHealthRecovery()
@@ -650,28 +643,26 @@ public sealed class BeachRunController : MonoBehaviour
         });
     }
     public bool CanRefillEnergy(bool dash) => !run.IsTacticalPrototype && adventure != null && adventure.Energy.CanRefill(dash, adventure.SkillCost)
-        && ads != null && ads.CanShow && !AdPlaceholderOpen;
+        && progress != null && progress.Crystals >= BeachEconomy.EnergyCrystalCost && !AdPlaceholderOpen && !CrystalConfirmationOpen;
     public void RequestEnergyRefill(bool dash)
     {
         if (run.Phase != BeachRunPhase.Combat || !CanRefillEnergy(dash)) return;
-        int token = rewards.TryBegin(dash ? BeachRewardPlacement.DashEnergy : BeachRewardPlacement.SkillEnergy, BeachRewardService.UtcDay);
-        if (token == 0) return;
         Pause(); energyAdOpen = true;
-        view.ShowRewardAd(ads, (dash ? BeachAbilityHUD.DashEnergyName : BeachAbilityHUD.SkillEnergyName) + " +50 · 本章最多一次");
-        ads.Request(watched =>
+        view.ConfirmCrystalPurchase((dash ? "冲刺" : "角色技能") + "恢复 " + BeachAbilityEnergy.RefillUses(dash) + " 次 · 能量 +50",
+            BeachEconomy.EnergyCrystalCost, progress.Crystals, () =>
         {
-            if (!energyAdOpen) return;
-            bool granted = rewards.Complete(token, watched, BeachRewardService.UtcDay, p => run.Phase == BeachRunPhase.Paused
-                && !playerHealth.IsDead && adventure.Energy.Refill(dash, adventure.SkillCost));
-            if (!watched && !string.IsNullOrEmpty(ads.LastError)) { view.ShowAdError(ads.LastError); return; }
-            energyAdOpen = false; view.HideAdPlaceholder(); run.Resume(); Present(); SaveCheckpoint();
+            bool granted = energyAdOpen && run.Phase == BeachRunPhase.Paused && !playerHealth.IsDead
+                && adventure.Energy.CanRefill(dash, adventure.SkillCost) && TryPayCrystals(BeachEconomy.EnergyCrystalCost)
+                && adventure.Energy.Refill(dash, adventure.SkillCost);
+            CloseEnergyPurchase();
             if (granted && soundscape != null) soundscape.Play(BeachAudioCue.Collect);
-        });
+        }, CloseEnergyPurchase);
     }
+    private void CloseEnergyPurchase() { energyAdOpen = false; if (run.Phase == BeachRunPhase.Paused) run.Resume(); Present(); }
     public void RequestResultBonus()
     {
         if (run.IsTacticalPrototype) return;
-        if (AdPlaceholderOpen || (run.Phase != BeachRunPhase.Victory && run.Phase != BeachRunPhase.Defeat) || ads == null || !ads.CanShow) return;
+        if (AdPlaceholderOpen || CrystalConfirmationOpen || run.Phase != BeachRunPhase.Victory || ads == null || !ads.CanShow) return;
         int token = rewards.TryBegin(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay); if (token == 0) return;
         view.ShowRewardAd(ads, "视频 · 额外 +" + rewards.ResultBonus + " 金币（本局收益 +50%）");
         ads.Request(watched =>
@@ -692,6 +683,7 @@ public sealed class BeachRunController : MonoBehaviour
         Time.timeScale = playing ? initialTimeScale : 0f;
         input.SetGameplayEnabled(playing);
         view.Show(run, progress, choices);
+        view.UpdateAmmoRefill(AmmoRefillAvailable);
         if (healthRecoveryOpen && run.Phase == BeachRunPhase.Paused) view.ShowHealthRecovery(CanRequestHealthRecovery, healthRecoveryStatus);
         if (run.Phase == BeachRunPhase.Revive) view.SetReviveOffer(!freeReviveUsed, !run.IsTacticalPrototype && !extraReviveUsed && ads != null && ads.CanShow, run.IsTacticalPrototype ? int.MaxValue : progress.Crystals);
         if (run.Phase != BeachRunPhase.Combat) SavePending();
@@ -718,12 +710,14 @@ public sealed class BeachRunController : MonoBehaviour
     public void SaveResourceCheckpoint() => SaveCheckpoint();
     private void SaveCheckpoint()
     {
-        if (!Application.isPlaying || !initialized || profile == null || run.IsTacticalPrototype || run.Phase == BeachRunPhase.Menu || run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat) return;
-        var checkpoint = CaptureCheckpoint();
-        if (!checkpoint.Valid || !BeachProgressStore.Save(progress)) return;
-        profile.PutCheckpoint(checkpoint); BeachProfileStore.Save(profile);
+        // Chapter resources are session-only. Permanent unlocks and wallet transactions have their own saves.
     }
-    private void SavePending() { if (Application.isPlaying && progress != null && initialized && !run.IsTacticalPrototype) BeachProgressStore.Save(progress); }
+    private void SavePending()
+    {
+        if (!Application.isPlaying || progress == null || !initialized || run.IsTacticalPrototype) return;
+        if (run.Phase == BeachRunPhase.Victory) rewards.SettleVictory(run);
+        BeachProgressStore.Save(progress);
+    }
     private void OnApplicationPause(bool paused) { if (paused && initialized) { SaveCheckpoint(); Pause(); SavePending(); } }
     private void OnApplicationFocus(bool focused) { if (!focused && initialized) { SaveCheckpoint(); Pause(); SavePending(); } }
     private void OnApplicationQuit() { if (initialized) { SaveCheckpoint(); SavePending(); } }

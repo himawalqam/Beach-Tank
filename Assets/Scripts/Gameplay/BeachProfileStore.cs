@@ -27,7 +27,7 @@ public sealed class BeachProfile
     public bool dualFire; // Missing in older saves: one fire button remains the default.
     public bool tutorialCompleted;
     public float musicVolume = .55f, effectsVolume = .8f;
-    public List<BeachChapterCheckpoint> checkpoints = new List<BeachChapterCheckpoint>();
+    [NonSerialized] public List<BeachChapterCheckpoint> checkpoints = new List<BeachChapterCheckpoint>();
     public BeachChapterCheckpoint FindCheckpoint(int chapter) => checkpoints.Find(c => c.chapter == chapter);
     public void PutCheckpoint(BeachChapterCheckpoint checkpoint)
     {
@@ -39,7 +39,7 @@ public sealed class BeachProfile
     public BeachControlPose FindControl(string id) => controls.Find(p => p.id == id);
 }
 
-/// <summary>Versioned profile, input settings and resumable chapter checkpoints; wallet remains independent.</summary>
+/// <summary>Versioned permanent profile and input settings; chapter checkpoints are not persisted.</summary>
 public sealed class BeachProfileRepository
 {
     public const string Key = "BeachTank.Profile.v1", BackupKey = Key + ".backup";
@@ -78,7 +78,7 @@ public sealed class BeachProfileRepository
     public static string Encode(BeachProfile profile)
     {
         string data = JsonUtility.ToJson(profile);
-        return JsonUtility.ToJson(new Envelope { version = 4, data = data, checksum = Hash(data) });
+        return JsonUtility.ToJson(new Envelope { version = 5, data = data, checksum = Hash(data) });
     }
     public static bool Decode(string raw, out BeachProfile profile, out bool future)
     {
@@ -87,7 +87,7 @@ public sealed class BeachProfileRepository
         {
             var env = JsonUtility.FromJson<Envelope>(raw);
             if (env == null) return false;
-            if (env.version > 4) { future = true; return false; }
+            if (env.version > 5) { future = true; return false; }
             if (env.version < 1 || string.IsNullOrEmpty(env.data) || env.checksum != Hash(env.data)) return false;
             var p = JsonUtility.FromJson<BeachProfile>(env.data);
             if (p == null || p.unlockedChapter < 1 || p.unlockedChapter > BeachChapterCatalog.ChapterCount || p.controls == null || p.controls.Count > 16

@@ -163,7 +163,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
             if (art != null) art.GetComponent<Image>().color = unlocked ? Color.white : new Color(0.55f, 0.65f, 0.68f, 1f);
         }
         var chosen = Find(selectedId);
-        detailLabel.text = chosen == null ? "选择章节查看目标" : "第 " + chosen.id + " 章 · " + chosen.title + "\n<size=75%>" + chosen.description + "</size>";
+        detailLabel.text = chosen == null ? "选择出击章节" : "第 " + chosen.id + " 章 · " + chosen.title + "\n三阶段任务 · 通关后结算金币";
         if (confirmButton != null) confirmButton.interactable = chosen != null && chosen.id <= unlockedId;
         UpdateNavigation();
     }

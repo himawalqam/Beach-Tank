@@ -45,17 +45,17 @@ public sealed class BeachAbilityHUD : MonoBehaviour
     {
         if (adventure == null) return;
         var energy = adventure.Energy;
-        Row(dashFill,dashRefill,dashRefillLabel,energy.Dash,BeachAbilityEnergy.DashCost,energy.DashUsesRemaining,energy.DashAdUsed,adventure.CanRefillEnergy(true),DashEnergyName);
-        Row(skillFill,skillRefill,skillRefillLabel,energy.Skill,adventure.SkillCost,energy.SkillUsesRemaining,energy.SkillAdUsed,adventure.CanRefillEnergy(false),SkillEnergyName);
+        Row(dashFill,dashRefill,dashRefillLabel,energy.Dash,BeachAbilityEnergy.DashCost,energy.DashUsesRemaining,adventure.CanRefillEnergy(true),"冲刺");
+        Row(skillFill,skillRefill,skillRefillLabel,energy.Skill,adventure.SkillCost,energy.SkillUsesRemaining,adventure.CanRefillEnergy(false),"技能");
         if (dashUsesLabel != null) dashUsesLabel.text = energy.DashUsesRemaining + "/" + BeachAbilityEnergy.DashUseLimit + "次";
         if (skillUsesLabel != null) skillUsesLabel.text = energy.SkillUsesRemaining + "/" + BeachAbilityEnergy.SkillUseLimit + "次";
     }
-    private static void Row(Image fill, Button refill, TextMeshProUGUI label, int energy, int cost, int uses, bool used, bool available, string title)
+    private static void Row(Image fill, Button refill, TextMeshProUGUI label, int energy, int cost, int uses, bool available, string title)
     {
         fill.fillAmount = energy / (float)BeachAbilityEnergy.Capacity;
         bool depleted = energy < cost || uses == 0;
-        fill.transform.parent.gameObject.SetActive(!depleted); refill.gameObject.SetActive(depleted); refill.interactable = depleted && uses > 0 && available;
-        string text = uses == 0 ? "次数已用尽" : used ? title + "已补充" : "获取" + title;
+        fill.transform.parent.gameObject.SetActive(!depleted); refill.gameObject.SetActive(depleted); refill.interactable = depleted && available;
+        string text = "1 海晶\n恢复50%";
         if (label.text != text) label.text = text;
     }
     private void RefillDash() { if (adventure != null) adventure.RequestEnergyRefill(true); }

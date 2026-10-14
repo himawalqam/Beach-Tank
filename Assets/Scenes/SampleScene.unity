@@ -32546,9 +32546,10 @@ MonoBehaviour:
   - {fileID: 4314302890754016613, guid: c11a5b13a9de5bf40b7ab6b461a42b0d, type: 3}
   - {fileID: 7150597573447141261, guid: 65a37a5d183ba6e4b9e92b040706ba20, type: 3}
   bossPrefabs:
-  - {fileID: 5429587101851759778, guid: b249092c47f93254c9e2e7cf6c1b3054, type: 3}
-  - {fileID: 1359796847101508095, guid: 077d235be106a9e4bb68c35871efd96f, type: 3}
-  - {fileID: 2454566183027930050, guid: 16219ed7cfb3aef4783d6b385bf88847, type: 3}
+  - {fileID: 5972739699782104557, guid: 41e68fe9e2e831640a52fb504aceafc8, type: 3}
+  - {fileID: 8376288141990040860, guid: ad7c8043ed9227e4cb1e615be63ca8ad, type: 3}
+  - {fileID: 5455025406475293817, guid: 75040ee9d80c6414b8b5eefd102665f7, type: 3}
+  - {fileID: 7380649260414507719, guid: 77d837ddce8899741bb6552588a6bfb8, type: 3}
   tacticalEnemyPrefabs:
   - {fileID: 3859199220065672935, guid: e65feb5e512cfe843b0981b26bc5e358, type: 3}
   - {fileID: 1932744571376275323, guid: f3a089191ad4d124a89e924ae3eedbe5, type: 3}
@@ -45487,7 +45488,6 @@ MonoBehaviour:
   inputSource: {fileID: 1139621070}
   fireKey: 323
   reloadKey: 114
-  switchModeKey: 98
 --- !u!114 &1139621066
 MonoBehaviour:
   m_ObjectHideFlags: 0

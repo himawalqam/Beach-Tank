@@ -1,0 +1,56 @@
+55 chapter/economy/confirmation integration checks passed; Edit Mode.
+PASS Launch ignores old chapter progress 2
+PASS Kills and completed stages do not credit permanent coins 2
+PASS Failed chapter awards no base or bonus coins 2
+PASS Free retry starts a fresh chapter 2
+PASS Revive waits for explicit crystal confirmation 2
+PASS Cancelled revival does not spend crystals 2
+PASS Confirmed revival spends two crystals once 2
+PASS Launch ignores old chapter progress 5
+PASS Kills and completed stages do not credit permanent coins 5
+PASS Failed chapter awards no base or bonus coins 5
+PASS Free retry starts a fresh chapter 5
+PASS Revive waits for explicit crystal confirmation 5
+PASS Cancelled revival does not spend crystals 5
+PASS Confirmed revival spends two crystals once 5
+PASS Launch ignores old chapter progress 6
+PASS Kills and completed stages do not credit permanent coins 6
+PASS Failed chapter awards no base or bonus coins 6
+PASS Free retry starts a fresh chapter 6
+PASS Revive waits for explicit crystal confirmation 6
+PASS Cancelled revival does not spend crystals 6
+PASS Confirmed revival spends two crystals once 6
+PASS Launch ignores old chapter progress 8
+PASS Kills and completed stages do not credit permanent coins 8
+PASS Failed chapter awards no base or bonus coins 8
+PASS Free retry starts a fresh chapter 8
+PASS Revive waits for explicit crystal confirmation 8
+PASS Cancelled revival does not spend crystals 8
+PASS Confirmed revival spends two crystals once 8
+PASS Launch ignores old chapter progress 25
+PASS Kills and completed stages do not credit permanent coins 25
+PASS Failed chapter awards no base or bonus coins 25
+PASS Free retry starts a fresh chapter 25
+PASS Revive waits for explicit crystal confirmation 25
+PASS Cancelled revival does not spend crystals 25
+PASS Confirmed revival spends two crystals once 25
+PASS Skill refill opens confirmation without advertising or payment
+PASS Cancelled skill refill resumes and preserves resources
+PASS One crystal restores two skill uses and 50 energy
+PASS One crystal restores three dash uses with capacity cap
+PASS Closing empty-ammo popup exposes lower-left refill button
+PASS Ammo purchase waits for crystal confirmation
+PASS Cancelling ammo purchase changes neither wallet nor ammunition
+PASS Confirmed ammo purchase grants 60 reserve rounds for one crystal and hides button
+PASS Weapon has its required firing mode 0
+PASS Weapon has its required firing mode 1
+PASS Weapon has its required firing mode 2
+PASS Weapon has its required firing mode 3
+PASS Real escort chapter creates a repairable boat
+PASS Failed repair save spends no coins and grants no health
+PASS Repairing the actual boat costs 30 coins and restores 60 hull
+PASS Repair cooldown prevents duplicate charges
+680 ability icon, energy state, safe-area and touch checks; 1945 text bounds checked; no Play Mode.
+PASS Exiting an incomplete chapter discards earned coins
+PASS Validation remained in Edit Mode
+PASS Real PlayerPrefs unchanged

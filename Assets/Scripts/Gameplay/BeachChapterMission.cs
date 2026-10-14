@@ -88,7 +88,11 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     {
         if (active && TaskActive && TryTaskInteract()) return true;
         if (operation != null && active && TryOperationInteract()) return true;
-        if (active && Escort != null && Escort.TryRepair()) return true;
+        if (active && Escort != null && Escort.CanRepair)
+        {
+            var owner = GetComponent<BeachRunController>();
+            return owner != null && owner.TryRepairBoat(Escort);
+        }
         var prop = NearbyProp;
         return active && prop != null && prop.TryUse();
     }
@@ -251,6 +255,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     private void SpawnInteractiveProps(int wave)
     {
         int count = Mathf.Min(9, 4 + chapter.Id / 4);
+        int ammoCount = 0, medicineCount = 0;
         var path = new NavMeshPath();
         NavMeshHit origin;
         if (!NavMesh.SamplePosition(player.position, out origin, 8f, NavMesh.AllAreas)) return;
@@ -280,6 +285,8 @@ public sealed partial class BeachChapterMission : MonoBehaviour
             int kinds = chapter.Id >= 7 ? 4 : chapter.Id >= 3 ? 3 : 2;
             var kind = (BeachInteractiveProp.Kind)(i % kinds);
             if(stage.Has(BeachStageRule.ChainReaction) && i < 3) kind=BeachInteractiveProp.Kind.PowderBarrel;
+            if (kind == BeachInteractiveProp.Kind.AmmoCrate && (ammoCount >= 1 || Random.value >= .35f)) continue;
+            if (kind == BeachInteractiveProp.Kind.MedicineChest && (medicineCount >= 1 || Random.value >= .25f)) continue;
             string model = kind == BeachInteractiveProp.Kind.PowderBarrel ? "barrel" : "cannon-mobile";
             GameObject supplyPrefab = kind == BeachInteractiveProp.Kind.AmmoCrate ? ammoBoxPrefab : kind == BeachInteractiveProp.Kind.MedicineChest ? medicalBoxPrefab : null;
             var item = kind == BeachInteractiveProp.Kind.AmmoCrate || kind == BeachInteractiveProp.Kind.MedicineChest
@@ -316,6 +323,8 @@ public sealed partial class BeachChapterMission : MonoBehaviour
             interaction.Initialize(kind, player, combat, playerHealth, enemies);
             interaction.ChainEnabled = stage.Has(BeachStageRule.ChainReaction);
             props.Add(interaction);
+            if (kind == BeachInteractiveProp.Kind.AmmoCrate) ammoCount++;
+            else if (kind == BeachInteractiveProp.Kind.MedicineChest) medicineCount++;
         }
     }
 

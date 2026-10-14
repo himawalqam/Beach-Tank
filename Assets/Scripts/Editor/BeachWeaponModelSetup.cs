@@ -9,6 +9,66 @@ using UnityEngine;
 public static class BeachWeaponModelSetup
 {
     public const string Output = "Assets/Gameplay/Weapons/";
+    public static string InstallCoastal()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only");
+        Directory.CreateDirectory(Output + "Styloo"); AssetDatabase.Refresh();
+        var rapid = CoastalModel("mac10", .55f, new Vector3(.02f,-.07f,0), new Vector3(-.04f,-.01f,.008f), new Color(.65f,.94f,1f));
+        var heavy = CoastalModel("shotgun", .86f, new Vector3(.1f,-.01f,0), new Vector3(-.15f,.03f,.014f), new Color(1f,.76f,.65f));
+        var precision = CoastalModel("awp", 1.1f, new Vector3(.05f,-.02f,0), new Vector3(-.19f,.015f,.016f), new Color(.68f,.92f,.94f));
+        int count = 0;
+        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { BeachUserCharactersSetup.Output }))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (source.GetComponent<BeachWeaponVisuals>() == null) continue;
+            var actor = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var visuals = new SerializedObject(actor.GetComponent<BeachWeaponVisuals>()); var models = visuals.FindProperty("models");
+                if (models.arraySize != 4 || models.GetArrayElementAtIndex(0).objectReferenceValue != null) throw new InvalidOperationException("Original rifle must remain unchanged: " + path);
+                models.GetArrayElementAtIndex(1).objectReferenceValue = rapid; models.GetArrayElementAtIndex(2).objectReferenceValue = heavy;
+                models.GetArrayElementAtIndex(3).objectReferenceValue = precision; visuals.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(actor,path); count++;
+            }
+            finally { PrefabUtility.UnloadPrefabContents(actor); }
+        }
+        AssetDatabase.SaveAssets(); return "Approved Styloo coastal guns installed on " + count + " character prefabs; original rifle retained.";
+    }
+    private static GameObject CoastalModel(string slug, float length, Vector3 rightContact, Vector3 frontContact, Color tint)
+    {
+        string source = "Assets/ThirdParty/StylooGuns/" + slug + ".fbx";
+        var visual = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(source));
+        var root = new GameObject("Coastal_" + slug); visual.name = "Model";
+        try
+        {
+            var points = visual.GetComponentsInChildren<MeshFilter>().SelectMany(m => m.sharedMesh.vertices.Select(v => m.transform.TransformPoint(v))).ToArray();
+            float minimum = points.Min(p => p.x), maximum = points.Max(p => p.x), scale = length / (maximum - minimum);
+            var rotation = Quaternion.Euler(0,90,0); var offset = new Vector3(0,-.035f,-.14f) - rotation * rightContact * scale;
+            Vector3 muzzlePosition = points.Where(p => p.x < minimum + (maximum-minimum)*.004f).Aggregate(Vector3.zero,(sum,p) => sum+p)
+                / points.Count(p => p.x < minimum + (maximum-minimum)*.004f);
+            Vector3 gripPosition = points.OrderBy(p => (p-frontContact).sqrMagnitude).First();
+            visual.transform.SetParent(root.transform,false); visual.transform.localPosition = offset;
+            visual.transform.localRotation = rotation * visual.transform.localRotation; visual.transform.localScale *= scale;
+            string texture = slug == "mac10" ? "mac10mat" : slug == "shotgun" ? "shotgunfinal" : "snipermat";
+            string normalPath = "Assets/ThirdParty/StylooGuns/Textures/" + texture + "_normal.png";
+            var normalImporter = (TextureImporter)AssetImporter.GetAtPath(normalPath);
+            normalImporter.textureType = TextureImporterType.NormalMap; normalImporter.maxTextureSize = 512; normalImporter.SaveAndReimport();
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(Output + "Styloo/" + slug + ".mat");
+            if (mat == null) { mat = new Material(Shader.Find("Beach/Anime Cel")); AssetDatabase.CreateAsset(mat,Output+"Styloo/"+slug+".mat"); }
+            mat.shader = Shader.Find("Beach/Anime Cel");
+            mat.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/ThirdParty/StylooGuns/Textures/"+texture+"_color.png"));
+            mat.SetColor("_BaseColor",tint); mat.DisableKeyword("_NORMALMAP");
+            mat.SetColor("_AccentColor",slug == "shotgun" ? new Color(1f,.62f,.42f) : new Color(.24f,.78f,.86f)); mat.SetFloat("_AccentStrength",1f);
+            EditorUtility.SetDirty(mat);
+            foreach (var renderer in visual.GetComponentsInChildren<Renderer>()) { renderer.sharedMaterials = renderer.sharedMaterials.Select(m => mat).ToArray(); renderer.receiveShadows = false; }
+            var muzzle = new GameObject("Muzzle").transform; muzzle.SetParent(root.transform,false); muzzle.localPosition = rotation*muzzlePosition*scale+offset+Vector3.forward*.004f;
+            var grip = new GameObject("LeftHandGrip").transform; grip.SetParent(root.transform,false); grip.localPosition = rotation*gripPosition*scale+offset;
+            var hand = new GameObject("RightHandContact").transform; hand.SetParent(root.transform,false); hand.localPosition = new Vector3(0,-.035f,-.14f);
+            return PrefabUtility.SaveAsPrefabAsset(root,Output+"Styloo/"+slug+".prefab");
+        }
+        finally { UnityEngine.Object.DestroyImmediate(root); }
+    }
     public static string Install()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only");

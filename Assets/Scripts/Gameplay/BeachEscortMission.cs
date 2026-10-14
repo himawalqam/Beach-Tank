@@ -34,7 +34,7 @@ public sealed class BeachEscortMission : MonoBehaviour
     public Vector3 BarPosition => transform.position + Vector3.up * barHeight;
     public bool CanRepair => !Failed && !Complete && repairs > 0 && health.CurrentHealth < health.MaxHealth
         && Nearby(9f) && clock - lastDamageAt >= 2f && repairClock <= 0f;
-    public string RepairHint => "船体 +60 · 维修包 " + repairs + " · 受击后等待 2 秒";
+    public string RepairHint => "船体 +60 · " + BeachEconomy.BoatRepairCost + " 金币 · 剩余 " + repairs + " 次";
 
     public void Initialize(BeachEscortRoutes.Route path, int chapterId, Transform avatar, PlayerWaterRefuge environment, Transform model, Material markerMaterial)
     {

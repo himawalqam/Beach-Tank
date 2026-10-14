@@ -5,7 +5,7 @@ public enum BeachRewardPlacement { CampCrystal, Revive, BuildReroll, ResultBonus
 /// <summary>Owns reward rules, quotas and verified grants. SDK and UI cannot decide the payout.</summary>
 public sealed class BeachRewardService
 {
-    public const int CampDailyLimit = 3;
+    public const int CampDailyLimit = 5;
     private readonly BeachProgress wallet;
     private readonly Func<BeachProgress, bool> save;
     private int serial, pending;
@@ -21,11 +21,19 @@ public sealed class BeachRewardService
     public void BeginRun(bool reviveUsed = false, bool rerollUsed = false)
     { Cancel(); ReviveUsed = reviveUsed; RerollUsed = rerollUsed; ResultUsed = resultAvailable = false; resultCoins = 0; }
     public void SealResult(int earnedCoins) { Cancel(); resultCoins = Math.Max(0, earnedCoins); resultAvailable = true; }
+    public bool SettleVictory(BeachRunModel run)
+    {
+        if (run == null || run.IsTacticalPrototype || run.Phase != BeachRunPhase.Victory) return false;
+        if (resultAvailable) return true;
+        var next = wallet.Copy(); next.AddCoins(run.EarnedCoins);
+        if (save == null || !save(next)) { Status = "通关金币保存失败 · 可重试"; return false; }
+        wallet.CopyFrom(next); SealResult(run.EarnedCoins); Status = "通关金币已保存"; return true;
+    }
     public int ResultBonus => resultCoins / 2;
     public bool CanOffer(BeachRewardPlacement placement, int day) => pending == 0 && (placement == BeachRewardPlacement.CampCrystal
         ? wallet.CampRewardsRemaining(day) > 0 : placement == BeachRewardPlacement.Revive ? !ReviveUsed
-        : placement == BeachRewardPlacement.BuildReroll ? !RerollUsed : placement == BeachRewardPlacement.DashEnergy || placement == BeachRewardPlacement.SkillEnergy || placement == BeachRewardPlacement.HealthRecovery
-        ? true : resultAvailable && !ResultUsed && ResultBonus > 0);
+        : placement == BeachRewardPlacement.BuildReroll ? !RerollUsed : placement == BeachRewardPlacement.DashEnergy || placement == BeachRewardPlacement.SkillEnergy
+        ? false : placement == BeachRewardPlacement.HealthRecovery ? true : resultAvailable && !ResultUsed && ResultBonus > 0);
     public int TryBegin(BeachRewardPlacement placement, int day)
     {
         if (!CanOffer(placement, day)) return 0;

@@ -19,13 +19,14 @@ public static class BeachCharacterResourceValidation
         for (int i = 0; i < 3; i++) check(energy.Spend(false, 30), "Shield budget use " + i);
         check(energy.Skill == 10 && energy.SkillUsesRemaining == 0 && !energy.Spend(false, 5), "Three-skill hard limit applies regardless of affordable cost");
         energy.Restore(0,0,false,false,5,3);
-        check(!energy.CanRefill(true,30) && !energy.CanRefill(false,30) && !energy.Refill(true,30) && !energy.Refill(false,30), "Ads cannot bypass exhausted chapter use limits");
+        check(energy.CanRefill(true,30) && energy.CanRefill(false,30) && energy.Refill(true,30) && energy.Refill(false,30)
+            && energy.DashUsesRemaining == 3 && energy.SkillUsesRemaining == 2, "Crystal refill restores half of exhausted counts rounded upward");
         energy.Restore(0,10,false,false,2,1);
         check(energy.CanRefill(false,30) && !energy.Spend(false,30) && energy.SkillUses == 1, "Insufficient energy permits refill without consuming a failed activation");
-        check(energy.Refill(true, 30) && energy.Dash == 50 && !energy.Refill(true, 30), "Dash ad adds 50 exactly once");
-        check(energy.Refill(false, 30) && energy.Skill == 60 && !energy.Refill(false, 30), "Skill ad adds 50 exactly once");
-        check(energy.DashUses == 2 && energy.SkillUses == 1, "Verified energy replenishment never restores activation counts");
-        energy.Restore(0,0,true,true,4,2); check(!energy.Refill(true,20) && !energy.Refill(false,20) && energy.DashUsesRemaining == 1 && energy.SkillUsesRemaining == 1, "Reload retains ad quotas and chapter use counts");
+        check(energy.Refill(true, 30) && energy.Dash == 50 && !energy.Refill(true, 30), "Dash refill adds 50 and rejects an unnecessary second purchase");
+        check(energy.Refill(false, 30) && energy.Skill == 60 && !energy.Refill(false, 30), "Skill refill adds 50 and rejects an unnecessary second purchase");
+        check(energy.DashUses == 0 && energy.SkillUses == 0, "Restored counts never exceed their chapter capacity");
+        energy.Restore(0,0,true,true,4,2); check(energy.Refill(true,20) && energy.Refill(false,20) && energy.DashUsesRemaining == 4 && energy.SkillUsesRemaining == 3, "Previously used ads do not block a paid crystal refill");
         energy.Reset(); check(energy.Dash == 100 && energy.Skill == 100 && energy.DashUsesRemaining == 5 && energy.SkillUsesRemaining == 3 && !energy.DashAdUsed && !energy.SkillAdUsed, "New chapter resets energy, use counts and ad quotas");
         check(!energy.Spend(false,-10) && !energy.Spend(true,0) && energy.Skill == 100 && energy.DashUses == 0 && energy.SkillUses == 0, "Invalid cost cannot generate energy or consume uses");
         check(BeachBuildState.OffersRecovery(49,100) && !BeachBuildState.OffersRecovery(50,100) && !BeachBuildState.OffersRecovery(0,100), "Recovery offered only alive below 50 percent");
@@ -74,13 +75,13 @@ public static class BeachCharacterResourceValidation
             objectiveDone = 2, objectiveSeconds = 11f, operationCampaign = 1, operationNodes = 3, operationBossHealth = 123f };
         var profile = new BeachProfile(); profile.PutCheckpoint(checkpoint); string raw = BeachProfileRepository.Encode(profile); BeachProfile restored;
         check(BeachProfileRepository.Decode(raw, out restored, out future), "Compact profile roundtrip");
-        var saved = restored.FindCheckpoint(5);
-        check(saved.wave == 2 && saved.playerHealth == 42 && saved.dashEnergy == 25 && saved.skillEnergy == 10 && saved.skillAdUsed && saved.loadedAmmo == 7, "Stage, health, energy, quotas and ammo retained");
-        check(saved.abilityUsageVersion == 1 && saved.dashUses == 2 && saved.skillUses == 1, "Explicit activation counts survive compact profile reload independently of energy");
+        check(restored.FindCheckpoint(5) == null && !raw.Contains("checkpoints"), "Chapter resources are not persisted in the profile");
+        var saved = checkpoint;
+        check(saved.wave == 2 && saved.playerHealth == 42 && saved.dashEnergy == 25 && saved.skillEnergy == 10, "In-session resource capture remains available");
         saved.dashUses = 6; check(!saved.Valid, "Corrupt dash use count rejected"); saved.dashUses = 2;
         saved.skillUses = -1; check(!saved.Valid, "Negative skill use count rejected"); saved.skillUses = 1;
         saved.abilityUsageVersion = 2; check(!saved.Valid, "Unknown activation schema rejected"); saved.abilityUsageVersion = 1;
-        check(!raw.Contains("objectiveSeconds") && !raw.Contains("operationBossHealth") && !raw.Contains("operationNodes") && saved.objectiveDone == 0 && saved.operationCampaign == 1, "No world simulation serialized; chapter decisions retained");
+        check(!raw.Contains("objectiveSeconds") && !raw.Contains("operationBossHealth") && !raw.Contains("operationNodes") && !raw.Contains("operationCampaign"), "No chapter world state is serialized");
         saved.playerHealth = float.NaN; check(!saved.Valid, "Invalid health rejected"); saved.playerHealth = 0f;
         check(!saved.Valid, "Zero health cannot silently resume combat"); saved.revivePending = true; check(saved.Valid, "Dead save retains revive requirement");
         var legacy = JsonUtility.FromJson<BeachChapterCheckpoint>("{\"chapter\":2,\"wave\":2,\"upgrades\":[0,0,0,0,0,0],\"level\":1,\"resourceVersion\":1,\"characterId\":\"pirate\",\"playerHealth\":42,\"playerMaxHealth\":100,\"dashEnergy\":90,\"skillEnergy\":70}");
@@ -97,7 +98,7 @@ public static class BeachCharacterResourceValidation
         int token = rewards.TryBegin(BeachRewardPlacement.DashEnergy, 20261009);
         check(!rewards.Complete(token, false, 20261009, p => energy.Refill(true,20)) && energy.Dash == 0 && !energy.DashAdUsed, "Cancelled energy ad grants neither energy nor usage");
         token = rewards.TryBegin(BeachRewardPlacement.DashEnergy, 20261009);
-        check(rewards.Complete(token, true, 20261009, p => energy.Refill(true,20)) && energy.Dash == 50 && !rewards.RerollUsed, "Verified energy reward does not spend build reroll quota");
+        check(token == 0 && !rewards.Complete(token, true, 20261009, p => energy.Refill(true,20)) && energy.Dash == 0 && !rewards.RerollUsed, "Energy ads are unavailable after crystal refill replaces them");
         check(!rewards.Complete(token, true, 20261009, p => energy.Refill(true,20)), "Duplicate energy callback rejected");
         energy.Restore(0,0,false,false,5,3); rewards.BeginRun(); token = rewards.TryBegin(BeachRewardPlacement.SkillEnergy,20261009);
         check(!rewards.Complete(token,true,20261009,p => energy.Refill(false,20)) && energy.Skill == 0 && !energy.SkillAdUsed && energy.SkillUses == 3, "Late verified ad callback cannot override the chapter use limit");

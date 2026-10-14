@@ -108,6 +108,7 @@ public class EnemyAI : MonoBehaviour
     private int identity;
     private NavMeshAgent agent;
     private Animator animator;
+    [SerializeField] private Animator animatedRig;
     private Health health;
     private Transform playerTarget;
     private Collider playerCollider;
@@ -265,7 +266,7 @@ public class EnemyAI : MonoBehaviour
         baseDecisionInterval = decisionInterval;
         agent = GetComponent<NavMeshAgent>();
         navigationPath = new NavMeshPath();
-        animator = GetComponent<Animator>();
+        animator = animatedRig != null ? animatedRig : GetComponent<Animator>();
         health = GetComponent<Health>();
         habitat = GetComponent<EnemyHabitat>();
         archetype = GetComponent<BeachEnemyArchetype>();
@@ -350,6 +351,7 @@ public class EnemyAI : MonoBehaviour
     private void Update()
     {
         if (!encounterActive || currentState == AIState.Dead) return;
+        if (bossController != null && bossController.DragonActionActive) return;
         if (decoyOriginal != null && (Time.time >= decoyUntil || playerTarget == null))
         {
             var original = decoyOriginal; var originalRefuge = decoyRefuge;
@@ -388,6 +390,7 @@ public class EnemyAI : MonoBehaviour
         if (visible && playerTarget != null) Face(playerTarget.position - transform.position);
         else if (CanNavigate && agent.velocity.sqrMagnitude > 0.05f) Face(agent.velocity);
         if (!attackSchedule.IsPending) UpdateMovementAnimation();
+        if (bossController != null && bossController.UsesDragonRig) return;
         if (attackSchedule.IsPending)
         {
             Vector3 lockedAim;
@@ -569,6 +572,7 @@ public class EnemyAI : MonoBehaviour
     }
     private void Play(int hash)
     {
+        if (currentState == AIState.Dead && hash != deathHash) return;
         if (!animator.HasState(0, hash)) return;
         bool currentMatches = animator.GetCurrentAnimatorStateInfo(0).shortNameHash == hash;
         bool nextMatches = animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).shortNameHash == hash;
@@ -595,6 +599,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (soundscape != null) soundscape.Play(BeachAudioCue.Hit, transform.position);
         if (health.IsDead || currentState == AIState.Dead) return;
+        if (bossController != null && bossController.DragonActionActive) return;
         // A held automatic weapon must not indefinitely reset every enemy's windup.
         if (Time.time < nextHitReaction) return;
         nextHitReaction = Time.time + hitReactionCooldown;

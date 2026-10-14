@@ -29,7 +29,7 @@ public static class BeachSceneFlow
     {
         if (IsTransitioning || chapter < 1 || chapter > BeachChapterCatalog.ChapterCount) return null;
         Chapter = pendingChapter = chapter;
-        pendingResume = resume;
+        pendingResume = false;
         pendingTacticalPrototype = tacticalPrototype;
         Time.timeScale = 1f;
         sceneTransition = SceneManager.LoadSceneAsync(BattleScene, LoadSceneMode.Single);

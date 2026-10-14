@@ -1,0 +1,8 @@
+System.InvalidOperationException: (960, 540) casual refill Refill/Label rect=(161.28, 45.54) font=18 content=1 海晶 · 冲刺恢复50%
+(960, 540) casual refill Refill/Label rect=(161.28, 45.54) font=18 content=1 海晶 · 技能恢复50%
+  at BeachAbilityUIValidation.Inspect (BeachRunUI view, UnityEngine.Vector2Int size, System.String state, System.Int32& count) [0x00067] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachAbilityUIValidation.cs:130 
+  at BeachAbilityUIValidation.Check (BeachRunUI view, BeachAdventure adventure, System.String outputDirectory) [0x007c0] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachAbilityUIValidation.cs:61 
+  at BeachChapterRetryValidation.ValidateFreshChapters () [0x008e0] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachChapterRetryValidation.cs:93 
+  at BeachChapterRetryValidation.Run () [0x00000] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachChapterRetryValidation.cs:25 
+  at PipelineEvaluation.PipelineEval_c415cf2c+<>c.<Execute>b__0_2 () [0x00000] in <7757cd345a7b4b809dd91712261e8d87>:0 
+  at PipelineEvaluation.PipelineEval_c415cf2c.Execute () [0x0010b] in <7757cd345a7b4b809dd91712261e8d87>:0 

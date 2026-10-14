@@ -21,6 +21,7 @@ public static class BeachWeaponCatalog
         new BeachWeaponDefinition(27,.55f,10,2.3f,1,.7f,1,75,3f,.45f,.45f,BeachWeaponTrait.Piercing)
     };
     public static BeachWeaponDefinition Get(int index) => weapons[Mathf.Clamp(index,0,Count-1)];
+    public static FireMode Mode(int index) => index == 3 ? FireMode.Single : index == 2 ? FireMode.Burst : FireMode.Auto;
     public static string Title(int index) => index==1 ? "浪花冲锋枪" : index==2 ? "珊瑚霰弹枪" : index==3 ? "海岸精确步枪" : "海风步枪";
     public static string Description(int index) => index==1 ? "近战 · 移动射击 · 高射速\n有效距离 22m" : index==2 ? "7 弹丸 · 近战击退\n瞄准收束 · 有效距离 16m" : index==3 ? "低射速 · 穿透一个敌人\n瞄准增益 · 有效距离 75m" : "稳定中距 · 瞄准更精准\n有效距离 45m";
     public static string MasteryDescription(int index, int level) => level>=3 ? "熟练度已满级" : index==1

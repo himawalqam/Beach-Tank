@@ -369,7 +369,7 @@ public sealed partial class BeachChapterMission
         { CancelOperationBeam(refuge != null && refuge.IsInWater ? "Water refuge" : "Source/phase/overload changed"); RefreshOperation(); return; }
         if (townLayout != null && !townLayout.Reached(player.position, stage.Region)) { CancelOperationBeam("Outside operation region"); RefreshOperation(); return; }
         beamCooldown -= delta;
-        if (operationStrike.Phase == BeachStrikePhase.Idle && beamCooldown <= 0f)
+        if (operationStrike.Phase == BeachStrikePhase.Idle && beamCooldown <= 0f && (operationBoss == null || !operationBoss.DragonActionActive))
         {
             stripAttack = operation.IsDragon && (stageWave == 2 || stageWave == 3 && operationStrike.Identity % 2 == 0);
             operationStrike.Begin(GroundOperationPoint(player.position), stripAttack ? 1.8f : 1.4f); lastLocked = false;

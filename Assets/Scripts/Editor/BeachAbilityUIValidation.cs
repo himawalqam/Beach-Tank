@@ -81,7 +81,8 @@ public static class BeachAbilityUIValidation
                 }
             }
             adventure.Energy.Restore(0,0,true,true); Refresh(view,adventure);
-            check(!dashRefill.interactable && !skillRefill.interactable && dashRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("已补充"), "Used chapter ad quotas remain disabled");
+            check(dashRefill.interactable == adventure.CanRefillEnergy(true) && skillRefill.interactable == adventure.CanRefillEnergy(false)
+                && dashRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("海晶"), "Paid refill remains available after previous ads");
             Inspect(view,new Vector2Int(1440,1080),"used quota",ref labels);
             adventure.Energy.Restore(0,70,false,false); Refresh(view,adventure);
             check(dashRefill.gameObject.activeSelf && !skillRefill.gameObject.activeSelf && skillFill.transform.parent.gameObject.activeSelf, "Only depleted pool offers refill");
@@ -93,10 +94,10 @@ public static class BeachAbilityUIValidation
                 typeof(CanvasScaler).GetMethod("Handle",Hidden).Invoke(view.GetComponent<CanvasScaler>(),null); Canvas.ForceUpdateCanvases();
                 safe.anchorMin = new Vector2(24f/size.x,12f/size.y); safe.anchorMax = new Vector2(1-36f/size.x,1); safe.offsetMin = safe.offsetMax = Vector2.zero;
                 adventure.Energy.Restore(100,100,false,false,5,3); Refresh(view,adventure);
-                check(!dash.interactable && !skill.interactable && !dashRefill.interactable && !skillRefill.interactable, "Exhausted chapter quota disables both actions and refill ads " + size);
+                check(!dash.interactable && !skill.interactable && dashRefill.interactable == adventure.CanRefillEnergy(true) && skillRefill.interactable == adventure.CanRefillEnergy(false), "Exhausted chapter quota disables actions and offers crystal refill " + size);
                 check(dashRefill.gameObject.activeSelf && skillRefill.gameObject.activeSelf && !dash.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次") && !skill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次"), "Exhausted action buttons stay disabled without numeric labels " + size);
                 check(panel.Find("DashEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "0/5次" && panel.Find("SkillEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "0/3次", "Lower-left panel displays exhausted chapter counts " + size);
-                check(dashRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次数已用尽") && skillRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次数已用尽"), "Energy rows explain why ads cannot grant more uses " + size);
+                check(dashRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("恢复50%") && skillRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("恢复50%"), "Energy rows show the paid half refill " + size);
                 Inspect(view,size,"chapter uses exhausted",ref labels);
                 if (size.x == 960 || size.x == 1600) Capture(target,camera,"UsesExhausted-"+size.x+".png",output);
                 adventure.Energy.Restore(80,70,false,false,4,2); Refresh(view,adventure);

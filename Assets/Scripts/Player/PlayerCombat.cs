@@ -60,7 +60,6 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private PlayerInputRouter inputSource;
     [SerializeField] private KeyCode fireKey = KeyCode.Mouse0;
     [SerializeField] private KeyCode reloadKey = KeyCode.R;
-    [SerializeField] private KeyCode switchModeKey = KeyCode.B;
 
     private PlayerAnimation playerAnimation;
     private PlayerController playerController;
@@ -107,12 +106,12 @@ public class PlayerCombat : MonoBehaviour
     public void ConfigureAdventure(int weapon, int level)
     {
         equippedWeapon = Mathf.Clamp(weapon, 0, BeachWeaponCatalog.Count - 1);
+        currentFireMode = BeachWeaponCatalog.Mode(equippedWeapon);
         var visuals = GetComponent<BeachWeaponVisuals>();
         if (visuals != null) visuals.Select(equippedWeapon);
         experienceDamage = 1f;
         shotDamage = runDamage * experienceDamage;
     }
-    private FireMode originalFireMode;
     private Coroutine buffCoroutine;
     private float spineBendWeight = 0f;
     private Health health;
@@ -145,7 +144,6 @@ public class PlayerCombat : MonoBehaviour
         originalBurstInterval = burstInterval;
         runDamage = shotDamage;
         runFireRate = fireRateAuto;
-        originalFireMode = currentFireMode;
         resolveHit = ResolveWeaponHit;
     }
 
@@ -243,11 +241,8 @@ public class PlayerCombat : MonoBehaviour
 
     private void HandleFireModeSwitch()
     {
-        if (inputSource != null ? inputSource.ModePressed : Input.GetKeyDown(switchModeKey))
-        {
-            InterruptShooting();
-            currentFireMode = (FireMode)(((int)currentFireMode + 1) % 3);
-        }
+        if (currentFireMode == BeachWeaponCatalog.Mode(equippedWeapon)) return;
+        InterruptShooting(); currentFireMode = BeachWeaponCatalog.Mode(equippedWeapon);
     }
 
     private void HandleReloading()
@@ -501,7 +496,7 @@ public class PlayerCombat : MonoBehaviour
     {
         shotDamage = Mathf.Max(0f, newDamage);
         fireRateAuto = Mathf.Max(0.01f, newFireRate);
-        currentFireMode = FireMode.Auto; // 强制切成全自动爽快模式
+        currentFireMode = BeachWeaponCatalog.Mode(equippedWeapon);
 
         // 重置倒计时
         if (buffCoroutine != null) StopCoroutine(buffCoroutine);
@@ -543,7 +538,7 @@ public class PlayerCombat : MonoBehaviour
         InterruptShooting();
     }
 
-    public void ResetFireMode() => currentFireMode = originalFireMode;
+    public void ResetFireMode() => currentFireMode = BeachWeaponCatalog.Mode(equippedWeapon);
 
     public void ApplyRunStats(BeachRunModel run, int permanentLevel)
     {
@@ -552,6 +547,7 @@ public class PlayerCombat : MonoBehaviour
         buffCoroutine = null;
         mastery = Mathf.Clamp(permanentLevel,0,BeachProgress.MaxMastery);
         var weapon = Definition;
+        currentFireMode = BeachWeaponCatalog.Mode(equippedWeapon);
         runDamage = weapon.Damage * (1f + run.Level(BeachUpgrade.Damage) * 0.10f);
         runFireRate = weapon.FireInterval / (1f + run.Level(BeachUpgrade.FireRate) * 0.15f);
         shotDamage = runDamage * experienceDamage;

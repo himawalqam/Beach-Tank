@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
-/// <summary>Actual controller retries, explicit continues and paid revivals in a disposable scene with in-memory saves.</summary>
+/// <summary>Actual fresh chapter retries, crystal confirmations and paid revivals with isolated in-memory saves.</summary>
 public static class BeachChapterRetryValidation
 {
     private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
@@ -22,161 +22,148 @@ public static class BeachChapterRetryValidation
     [MenuItem("Tools/Beach Game/Validate Free Chapter Retry")]
     private static void Menu() => Debug.Log(Run());
     public static string Run()
+    { return ValidateFreshChapters(); }
+    public static string HubTransactions()
     {
-        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Chapter retry validation requires Edit Mode");
-        const string path = "Assets/Scenes/SampleScene.unity";
-        if (SceneManager.GetSceneByPath(path).isLoaded) throw new InvalidOperationException("Retry fixture requires the menu scene; never mutate an open battle scene");
-        var saves = SaveSnapshots(); var original = SceneManager.GetActiveScene(); var random = UnityEngine.Random.state;
-        float scale = Time.timeScale; bool development = EditorUserBuildSettings.development;
-        var cursor = Cursor.lockState; bool cursorVisible = Cursor.visible;
-        bool mouseSimulation = Input.simulateMouseWithTouches;
-        var poolField = typeof(ObjectPoolManager).GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
-        object previousPool = poolField.GetValue(null);
-        var currentField = typeof(BeachChapterMission).GetField("current", BindingFlags.Static | BindingFlags.NonPublic);
-        object previousCurrent = currentField.GetValue(null);
-        bool previousRefresh = BeachTouchHitArea.SuspendEditorRefresh;
-        var log = new List<string>();
-        using (new BeachValidationStorageScope())
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode only");
+        var snapshots=SaveSnapshots(); bool development=EditorUserBuildSettings.development; var log=new List<string>();
+        using(new BeachValidationStorageScope())
         {
-            Scene scene = default;
-            BeachRunController owner = null;
+            var memory=new BeachEconomyValidation.Memory();
+            memory.Data[BeachProfileRepository.Key]=BeachProfileRepository.Encode(new BeachProfile{unlockedChapter=25,tutorialCompleted=true});
+            memory.Data[BeachSaveRepository.Key]=BeachSaveRepository.Encode(new BeachProgress(coins:100,crystals:30));
+            BeachPlatformStorage.EditorValidationStorage=memory; EditorUserBuildSettings.development=false;
             try
             {
-                BeachTouchHitArea.SuspendEditorRefresh = true;
+                using(var fixture=new BeachPhoneUIValidation.Fixture(true))
+                {
+                    var menu=fixture.Root.GetComponent<BeachMainMenu>(); Invoke(menu,"Start"); Invoke(fixture.Root.GetComponent<BeachShopUI>(),"Start");
+                    var confirmation=Get<BeachCrystalConfirmation>(menu,"crystalConfirmation"); int crystals=menu.Progress.Crystals; bool completed=false;
+                    menu.RequestPurchaseWeapon(1,success=>completed=success);
+                    Check(menu.CrystalConfirmationOpen && !completed && menu.Progress.Crystals==crystals,"Weapon unlock waits for confirmation",log);
+                    confirmation.Close(); Check(!menu.Progress.OwnsWeapon(1) && menu.Progress.Crystals==crystals,"Cancelled weapon unlock spends nothing",log);
+                    menu.RequestPurchaseWeapon(1,success=>completed=success); confirmation.Confirm(); confirmation.Confirm();
+                    Check(completed && menu.Progress.OwnsWeapon(1) && menu.Progress.Crystals==crystals-BeachWeaponCatalog.Cost(1),"Confirmed weapon unlock charges exactly once",log);
+                    crystals=menu.Progress.Crystals; menu.RequestPurchaseCharacter(3,success=>completed=success);
+                    Check(menu.CrystalConfirmationOpen && menu.Progress.Crystals==crystals,"Character unlock waits for confirmation",log);
+                    confirmation.Close(); Check(!menu.Progress.OwnsCharacter(3) && menu.Progress.Crystals==crystals,"Cancelled character unlock spends nothing",log);
+                    menu.RequestPurchaseCharacter(3,success=>completed=success); confirmation.Confirm();
+                    Check(menu.Progress.OwnsCharacter(3) && menu.Progress.Crystals==crystals-BeachEconomy.CharacterCost(3),"Confirmed character unlock charges its actual cost",log);
+                    var chapterMenu=fixture.Root.GetComponentInChildren<BeachChapterMenu>(true);
+                    foreach(var size in new[]{new Vector2Int(960,540),new Vector2Int(1600,900),new Vector2Int(2400,1080),new Vector2Int(1440,1080)})
+                    {
+                        fixture.Resize(size.x,size.y,new Rect(24,12,size.x-60,size.y-12)); chapterMenu.Open(25,12,null); fixture.Layout();
+                        var detail=Get<TMPro.TextMeshProUGUI>(chapterMenu,"detailLabel");
+                        Check(!detail.text.Contains(chapterMenu.Find(12).description) && detail.text.Contains("通关后"),"Chapter selection shows only key information "+size,log); chapterMenu.Close();
+                        menu.RequestPurchaseWeapon(2,success=>completed=success); fixture.Layout();
+                        var panel=Get<GameObject>(confirmation,"panel"); var card=panel.transform.Find("Card") as RectTransform; var bounds=fixture.Pixels(card);
+                        Check(bounds.xMin>=0 && bounds.xMax<=size.x && bounds.yMin>=0 && bounds.yMax<=size.y,"Crystal dialog fits the screen "+size,log);
+                        foreach(var label in panel.GetComponentsInChildren<TMPro.TextMeshProUGUI>(false))
+                        { label.ForceMeshUpdate(); Check(!label.isTextOverflowing,"Confirmation text fits "+size+" "+label.name,log); }
+                        fixture.Camera.Render(); fixture.Layout();
+                        var hit=fixture.Raycast(new Vector2(2,2)); Check(hit!=null && (hit==panel || hit.transform.IsChildOf(panel.transform)),"Crystal dialog blocks background touches "+size+" hit="+(hit==null?"null":hit.name)+" panel="+fixture.Pixels((RectTransform)panel.transform),log);
+                        confirmation.Close();
+                    }
+                }
+            }
+            finally { EditorUserBuildSettings.development=development; }
+        }
+        Check(snapshots.SequenceEqual(SaveSnapshots()),"Real saves untouched by hub purchase tests",log);
+        return log.Count+" shop/character confirmation and four-size UI checks passed; Edit Mode.\n"+string.Join("\n",log);
+    }
+    private static string ValidateFreshChapters()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required");
+        const string path = "Assets/Scenes/SampleScene.unity";
+        if (SceneManager.GetSceneByPath(path).isLoaded) throw new InvalidOperationException("Preserve the open battle scene");
+        var saves = SaveSnapshots(); var original = SceneManager.GetActiveScene(); var random = UnityEngine.Random.state;
+        float scale = Time.timeScale; bool development = EditorUserBuildSettings.development;
+        var cursor = Cursor.lockState; bool cursorVisible = Cursor.visible, mouseSimulation = Input.simulateMouseWithTouches;
+        var poolField = typeof(ObjectPoolManager).GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
+        var currentField = typeof(BeachChapterMission).GetField("current", BindingFlags.Static | BindingFlags.NonPublic);
+        object previousPool = poolField.GetValue(null), previousCurrent = currentField.GetValue(null);
+        bool previousRefresh = BeachTouchHitArea.SuspendEditorRefresh; var log = new List<string>();
+        using (new BeachValidationStorageScope())
+        {
+            Scene scene = default; BeachRunController owner = null;
+            try
+            {
+                BeachTouchHitArea.SuspendEditorRefresh = true; EditorUserBuildSettings.development = false;
                 var memory = new BeachEconomyValidation.Memory();
-                var initialProfile = new BeachProfile { tutorialCompleted = true, unlockedChapter = 25, selectedCharacter = BeachCharacterCatalog.DefaultId };
-                initialProfile.PutCheckpoint(new BeachChapterCheckpoint { chapter = 24, wave = 2 });
-                memory.Data[BeachProfileRepository.Key] = BeachProfileRepository.Encode(initialProfile);
-                memory.Data[BeachSaveRepository.Key] = BeachSaveRepository.Encode(new BeachProgress(coins:317, crystals:20, weapons:15, characters:4095, mastery:new[]{1,0,0,0}, milestones:31));
+                memory.Data[BeachProfileRepository.Key] = BeachProfileRepository.Encode(new BeachProfile { tutorialCompleted = true, unlockedChapter = 25 });
+                memory.Data[BeachSaveRepository.Key] = BeachSaveRepository.Encode(new BeachProgress(coins:317, crystals:20, weapons:15, characters:4095, milestones:31));
                 BeachPlatformStorage.EditorValidationStorage = memory;
-                EditorUserBuildSettings.development = false;
                 scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive); SceneManager.SetActiveScene(scene);
                 foreach (var root in scene.GetRootGameObjects())
                 {
                     var candidate = root.GetComponentInChildren<BeachRunController>(true); if (candidate != null) owner = candidate;
-                    var pool = root.GetComponentInChildren<ObjectPoolManager>(true); if (pool != null) poolField.SetValue(null, pool);
+                    var pool = root.GetComponentInChildren<ObjectPoolManager>(true); if (pool != null) poolField.SetValue(null,pool);
                 }
-                if (owner == null) throw new InvalidOperationException("Battle controller missing");
-                Set(owner, "useStandaloneHub", false); Invoke(owner, "Awake");
-                var player = Get<PlayerController>(owner, "player"); var health = player.GetComponent<Health>(); var combat = player.GetComponent<PlayerCombat>();
+                Set(owner,"useStandaloneHub",false); Invoke(owner,"Awake");
+                var player = Get<PlayerController>(owner,"player"); var health = player.GetComponent<Health>(); var combat = player.GetComponent<PlayerCombat>();
                 player.GetComponent<Animator>().Rebind(); player.GetComponent<Animator>().Update(0f);
-                Invoke(health, "Awake"); Invoke(player.GetComponent<PlayerAnimation>(), "Awake"); Invoke(player, "Awake"); Invoke(combat, "Awake"); Invoke(player, "Start"); Invoke(owner, "OnEnable");
-                var view = Get<BeachRunUI>(owner, "view"); view.Bind(owner);
-                var adventure = owner.GetComponent<BeachAdventure>(); var profile = Get<BeachProfile>(owner, "profile"); var mission = Get<BeachChapterMission>(owner, "chapterMission");
-                Set(owner, "selectedChapter", 2); owner.StartRun();
-                int fullReserve = combat.ReserveAmmo;
+                Invoke(health,"Awake"); Invoke(player.GetComponent<PlayerAnimation>(),"Awake"); Invoke(player,"Awake"); Invoke(combat,"Awake"); Invoke(player,"Start"); Invoke(owner,"OnEnable");
+                var view = Get<BeachRunUI>(owner,"view"); view.Bind(owner); var adventure = owner.GetComponent<BeachAdventure>();
+                var profile = Get<BeachProfile>(owner,"profile");
                 foreach (int chapter in new[]{2,5,6,8,25})
                 {
-                    var checkpoint = new BeachChapterCheckpoint
-                    {
-                        chapter = chapter, wave = 3, earnedCoins = 27, resourceVersion = 1, characterId = owner.CharacterId,
-                        playerMaxHealth = health.MaxHealth, playerHealth = 42f, loadedAmmo = 2, reserveAmmo = 11,
-                        abilityUsageVersion = 1, dashUses = 5, skillUses = 3, dashEnergy = 0, skillEnergy = 0,
-                        dashRemaining = 2f, skillRemaining = 3f, dashAdUsed = true, skillAdUsed = true,
-                        extraReviveUsed = true, buildRerollUsed = true, healthRecoveryOfferedMask = 7, healthRecoveryUsedMask = 3,
-                        operationCampaign = chapter == 25 ? 6 : chapter == 8 ? 3 : 0, finalBossHealth = chapter == 25 ? 121.25f : 0f,
-                        level = 3, experience = 7, buildMask = 1
-                    };
-                    checkpoint.upgrades[0] = 1; checkpoint.upgrades[1] = 1;
-                    Check(checkpoint.Valid, "Valid exhausted stage-three checkpoint for chapter " + chapter, log);
-                    profile.PutCheckpoint(checkpoint); owner.Pause(); Set(owner, "selectedChapter", chapter); Set(owner, "resumeRequested", true); owner.StartRun();
-                    Check(owner.Run.Chapter == chapter && owner.Run.Wave == 3 && owner.Run.Phase == BeachRunPhase.Combat && health.CurrentHealth == 42f
-                        && combat.CurrentAmmo == 2 && combat.ReserveAmmo == 11 && adventure.Energy.DashUses == 5 && adventure.Energy.SkillUses == 3,
-                        "Explicit continue preserves stage, actual HP/ammo and exhausted 5/3 counts for chapter " + chapter, log);
-                    Check(adventure.Energy.Dash == 0 && adventure.Energy.Skill == 0 && adventure.Energy.DashAdUsed && adventure.Energy.SkillAdUsed
-                        && adventure.DashRemaining > 0f && adventure.NovaRemaining > 0f && owner.Rewards.ReviveUsed && owner.Rewards.RerollUsed,
-                        "Continue preserves energy, cooldown and ad quotas for chapter " + chapter, log);
-                    GameObject bossRoot = null;
-                    try
-                    {
-                        if (chapter == 25)
-                        {
-                            bossRoot = new GameObject("Retry fixture final boss");
-                            bossRoot.AddComponent<Health>(); bossRoot.AddComponent<NavMeshAgent>().enabled = false; bossRoot.AddComponent<Animator>();
-                            var ai = bossRoot.AddComponent<EnemyAI>(); ai.enabled = false;
-                            var boss = bossRoot.AddComponent<BeachBossController>(); boss.enabled = false;
-                            boss.Configure(3, player.transform, player.GetComponent<PlayerWaterRefuge>(), Get<EnemyDirector>(owner, "director"), 25);
-                            Invoke(mission, "OperationEnemySpawned", ai, BeachEncounterRole.None);
-                            Check(Mathf.Approximately(boss.Health.CurrentHealth, 121.25f) && mission.Operation.CampaignMask == 6,
-                                "Continue restores actual spawned final boss exact HP and facility decisions", log);
-                        }
-                        health.TakeDamage(1000f);
-                        Check(owner.Run.Phase == BeachRunPhase.Revive && health.IsDead, "Death enters revival instead of silently refilling chapter " + chapter, log);
-                        checkpoint = owner.CaptureCheckpoint(); Check(checkpoint.Valid && checkpoint.revivePending, "Dead checkpoint is valid for chapter " + chapter, log);
-                        profile.PutCheckpoint(checkpoint); owner.DeclineRevive(); Set(owner, "resumeRequested", true); owner.StartRun();
-                        Check(owner.Run.Wave == 3 && owner.Run.Phase == BeachRunPhase.Revive && health.IsDead && adventure.Energy.DashUses == 5 && adventure.Energy.SkillUses == 3,
-                            "Explicit dead continue requires revival and retains counts for chapter " + chapter, log);
-                        int crystals = owner.Progress.Crystals; owner.RequestRevive();
-                        Check(owner.Run.Phase == BeachRunPhase.Combat && !health.IsDead && Mathf.Approximately(health.CurrentHealth, health.MaxHealth*.5f)
-                            && owner.Progress.Crystals == crystals-BeachEconomy.ReviveCrystalCost && adventure.Energy.DashUses == 5 && adventure.Energy.SkillUses == 3,
-                            "Paid in-place revival spends existing cost and retains counts for chapter " + chapter, log);
-                        if (chapter == 25)
-                            Check(Mathf.Approximately(owner.CaptureCheckpoint().finalBossHealth, 121.25f), "Revival retains exact boss restoration target", log);
-                        // Edit Mode has no advancing gameplay clock; expire revive protection while retaining the actual current HP.
-                        health.RestoreChapterHealth(health.MaxHealth,health.CurrentHealth);
-                        health.TakeDamage(1000f); Check(health.IsDead && owner.Run.Phase == BeachRunPhase.Revive,"Second death occurs after protection expires for chapter "+chapter,log);
-                        profile.PutCheckpoint(owner.CaptureCheckpoint()); owner.DeclineRevive();
-                        string wallet = BeachSaveRepository.Encode(owner.Progress); int token = owner.Rewards.TryBegin(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
-                        Set(owner, "resumeRequested", true); owner.ContinueFromResult();
-                        Check(owner.Run.Chapter == chapter && owner.Run.Wave == 1 && owner.Run.Phase == BeachRunPhase.Combat && !health.IsDead
-                            && Mathf.Approximately(health.CurrentHealth, health.MaxHealth) && combat.CurrentAmmo == combat.MaxAmmo && combat.ReserveAmmo == fullReserve,
-                            "Free result retry starts stage one with full new-run HP/ammo for chapter " + chapter+" (wave="+owner.Run.Wave+", phase="+owner.Run.Phase+", hp="+health.CurrentHealth+"/"+health.MaxHealth+", ammo="+combat.CurrentAmmo+"/"+combat.MaxAmmo+", reserve="+combat.ReserveAmmo+" expected="+fullReserve+")", log);
-                        Check(adventure.Energy.DashUsesRemaining == 5 && adventure.Energy.SkillUsesRemaining == 3 && adventure.Energy.Dash == 100 && adventure.Energy.Skill == 100
-                            && adventure.DashRemaining == 0f && adventure.NovaRemaining == 0f && !adventure.Energy.DashAdUsed && !adventure.Energy.SkillAdUsed,
-                            "Free retry renews 5/3 counts, energy and cooldowns for chapter " + chapter, log);
-                        var fresh = owner.CaptureCheckpoint();
-                        Check(fresh.Valid && fresh.earnedCoins == 0 && fresh.operationCampaign == 0 && fresh.finalBossHealth == 0f && fresh.taskRewardChoice == 0
-                            && fresh.healthRecoveryOfferedMask == 0 && fresh.healthRecoveryUsedMask == 0 && owner.Build.Count == 0 && owner.Run.CompletedWaves == 0
-                            && adventure.Model.Level == 1 && health.Shield == 0f && combat.OverclockRemaining == 0f,
-                            "New attempt clears run-only progress, choices, recovery and boss damage for chapter " + chapter, log);
-                        Check(!owner.Rewards.ReviveUsed && !owner.Rewards.RerollUsed && !fresh.freeReviveUsed && !fresh.extraReviveUsed
-                            && profile.FindCheckpoint(chapter) == null && profile.FindCheckpoint(24) != null,
-                            "New attempt discards only its chapter checkpoint and renews rescue quotas for chapter " + chapter, log);
-                        Check(wallet == BeachSaveRepository.Encode(owner.Progress) && profile.unlockedChapter == 25 && owner.Progress.MilestoneMask == 31,
-                            "Free retry preserves wallet, earned currency, ownership, mastery and completion history for chapter " + chapter, log);
-                        Check(!owner.Progress.ClaimMilestone(25) && wallet == BeachSaveRepository.Encode(owner.Progress), "Retry cannot pay an already claimed first-completion reward for chapter " + chapter, log);
-                        Check(token != 0 && !owner.Rewards.Complete(token, true, BeachRewardService.UtcDay) && wallet == BeachSaveRepository.Encode(owner.Progress),
-                            "Previous result callback cannot pay into a new attempt for chapter " + chapter, log);
-                        owner.ContinueFromResult();
-                        Check(owner.Run.Wave == 1 && owner.Run.Phase == BeachRunPhase.Combat && wallet == BeachSaveRepository.Encode(owner.Progress),
-                            "Repeated result click cannot restart or pay again during combat for chapter " + chapter, log);
-                    }
-                    finally { if (bossRoot != null) UnityEngine.Object.DestroyImmediate(bossRoot); }
+                    owner.Run.Menu(); profile.PutCheckpoint(new BeachChapterCheckpoint { chapter=chapter,wave=3,earnedCoins=27 });
+                    Set(owner,"selectedChapter",chapter); Set(owner,"resumeRequested",true); owner.StartRun();
+                    Check(owner.Run.Wave==1 && owner.Run.Phase==BeachRunPhase.Combat && health.CurrentHealth==health.MaxHealth && combat.CurrentAmmo==combat.MaxAmmo
+                        && adventure.Energy.DashUsesRemaining==5 && adventure.Energy.SkillUsesRemaining==3 && owner.Run.EarnedCoins==0,"Launch ignores old chapter progress " + chapter,log);
+                    int coins = owner.Progress.Coins; adventure.RecordDefeat(false); owner.Run.AddKillReward(3); owner.Run.ClearWave();
+                    Check(owner.Progress.Coins==coins && owner.Run.EarnedCoins>0,"Kills and completed stages do not credit permanent coins " + chapter,log);
+                    owner.Run.CompleteBuild(); health.RestoreChapterHealth(health.MaxHealth,0f); Invoke(owner,"OnPlayerDied"); owner.DeclineRevive();
+                    Check(owner.Run.Phase==BeachRunPhase.Defeat && owner.Run.EarnedCoins==0 && owner.Progress.Coins==coins
+                        && owner.Rewards.TryBegin(BeachRewardPlacement.ResultBonus,BeachRewardService.UtcDay)==0,"Failed chapter awards no base or bonus coins " + chapter,log);
+                    owner.ContinueFromResult(); Check(owner.Run.Wave==1 && health.CurrentHealth==health.MaxHealth && adventure.Energy.SkillUsesRemaining==3,"Free retry starts a fresh chapter " + chapter,log);
+                    health.RestoreChapterHealth(health.MaxHealth,0f); Invoke(owner,"OnPlayerDied"); int crystals=owner.Progress.Crystals;
+                    owner.RequestRevive(); Check(owner.CrystalConfirmationOpen && owner.Progress.Crystals==crystals && health.IsDead,"Revive waits for explicit crystal confirmation " + chapter,log);
+                    view.CloseCrystalConfirmation(); Check(owner.Progress.Crystals==crystals && health.IsDead,"Cancelled revival does not spend crystals " + chapter,log);
+                    owner.RequestRevive(); Get<BeachCrystalConfirmation>(view,"crystalConfirmation").Confirm();
+                    Check(owner.Run.Phase==BeachRunPhase.Combat && !health.IsDead && owner.Progress.Crystals==crystals-2,"Confirmed revival spends two crystals once " + chapter,log);
                 }
-                Check(!EditorApplication.isPlayingOrWillChangePlaymode, "Validation remained in Edit Mode", log);
+                adventure.Energy.Restore(75,10,false,false,5,3); int before=owner.Progress.Crystals;
+                owner.RequestEnergyRefill(false); Check(owner.CrystalConfirmationOpen && owner.Progress.Crystals==before,"Skill refill opens confirmation without advertising or payment",log);
+                view.CloseCrystalConfirmation(); Check(owner.Run.Phase==BeachRunPhase.Combat && adventure.Energy.SkillUsesRemaining==0 && owner.Progress.Crystals==before,"Cancelled skill refill resumes and preserves resources",log);
+                owner.RequestEnergyRefill(false); Get<BeachCrystalConfirmation>(view,"crystalConfirmation").Confirm();
+                Check(adventure.Energy.SkillUsesRemaining==2 && adventure.Energy.Skill==60 && owner.Progress.Crystals==before-1,"One crystal restores two skill uses and 50 energy",log);
+                owner.RequestEnergyRefill(true); Get<BeachCrystalConfirmation>(view,"crystalConfirmation").Confirm();
+                Check(adventure.Energy.DashUsesRemaining==3 && adventure.Energy.Dash==100 && owner.Progress.Crystals==before-2,"One crystal restores three dash uses with capacity cap",log);
+                combat.RestoreAmmo(0,0); owner.OpenSupply(); owner.SkipSupply();
+                var refill=Get<UnityEngine.UI.Button>(view,"ammoRefillButton"); Check(refill.gameObject.activeSelf && owner.AmmoRefillAvailable,"Closing empty-ammo popup exposes lower-left refill button",log);
+                refill.onClick.Invoke(); before=owner.Progress.Crystals; owner.ChooseSupply(0);
+                Check(owner.CrystalConfirmationOpen && combat.TotalAmmo==0 && owner.Progress.Crystals==before,"Ammo purchase waits for crystal confirmation",log);
+                view.CloseCrystalConfirmation(); Check(combat.TotalAmmo==0 && owner.Progress.Crystals==before,"Cancelling ammo purchase changes neither wallet nor ammunition",log);
+                owner.ChooseSupply(0); Get<BeachCrystalConfirmation>(view,"crystalConfirmation").Confirm();
+                Check(combat.ReserveAmmo==60 && owner.Progress.Crystals==before-1 && !refill.gameObject.activeSelf && owner.Run.Phase==BeachRunPhase.Combat,"Confirmed ammo purchase grants 60 reserve rounds for one crystal and hides button",log);
+                foreach(int gun in new[]{0,1,2,3}) { combat.ConfigureAdventure(gun,1); combat.ApplyRunStats(owner.Run,0); Check(combat.CurrentFireMode==BeachWeaponCatalog.Mode(gun),"Weapon has its required firing mode " + gun,log); }
+                owner.Run.Menu(); Set(owner,"selectedChapter",9); owner.StartRun();
+                var escort=owner.GetComponent<BeachChapterMission>().Escort; Check(escort!=null,"Real escort chapter creates a repairable boat",log);
+                player.transform.position=escort.transform.position; escort.Hull.RestoreChapterHealth(escort.Hull.MaxHealth,escort.Hull.MaxHealth-100f); Set(escort,"clock",10f);
+                int boatCoins=owner.Progress.Coins; float hull=escort.Hull.CurrentHealth;
+                memory.FailWrite=true; Check(!owner.TryRepairBoat(escort) && owner.Progress.Coins==boatCoins && escort.Hull.CurrentHealth==hull,"Failed repair save spends no coins and grants no health",log); memory.FailWrite=false;
+                Check(owner.TryRepairBoat(escort) && owner.Progress.Coins==boatCoins-30 && escort.Hull.CurrentHealth==hull+60f,"Repairing the actual boat costs 30 coins and restores 60 hull",log);
+                boatCoins=owner.Progress.Coins; Check(!owner.TryRepairBoat(escort) && owner.Progress.Coins==boatCoins,"Repair cooldown prevents duplicate charges",log);
+                string ui=BeachAbilityUIValidation.Check(view,adventure,"Docs/Testing/SeaCrystalRevision-20261014/UI/"); log.Add(ui);
+                int previousCoins=owner.Progress.Coins; owner.Run.Menu(); Set(owner,"selectedChapter",2); owner.StartRun(); adventure.RecordDefeat(false); owner.ReturnToMenu();
+                Check(owner.Progress.Coins==previousCoins,"Exiting an incomplete chapter discards earned coins",log);
+                Check(!EditorApplication.isPlayingOrWillChangePlaymode,"Validation remained in Edit Mode",log);
             }
             finally
             {
-                try
-                {
-                    if (owner != null)
-                    {
-                        try { owner.ReturnToMenu(); }
-                        finally { Invoke(owner, "OnDisable"); }
-                    }
-                }
+                try { if(owner!=null) { if(owner.CrystalConfirmationOpen) Get<BeachRunUI>(owner,"view").CloseCrystalConfirmation(); owner.ReturnToMenu(); Invoke(owner,"OnDisable"); } }
                 finally
                 {
-                    try
-                    {
-                        if (original.IsValid() && original.isLoaded) SceneManager.SetActiveScene(original);
-                        if (scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene, true);
-                    }
-                    finally
-                    {
-                        poolField.SetValue(null, previousPool); currentField.SetValue(null, previousCurrent);
-                        BeachTouchHitArea.SuspendEditorRefresh = previousRefresh;
-                        Time.timeScale = scale; UnityEngine.Random.state = random; Cursor.lockState = cursor; Cursor.visible = cursorVisible;
-                        Input.simulateMouseWithTouches = mouseSimulation; EditorUserBuildSettings.development = development;
-                    }
+                    if(original.IsValid() && original.isLoaded) SceneManager.SetActiveScene(original);
+                    if(scene.IsValid() && scene.isLoaded) EditorSceneManager.CloseScene(scene,true);
+                    poolField.SetValue(null,previousPool); currentField.SetValue(null,previousCurrent); BeachTouchHitArea.SuspendEditorRefresh=previousRefresh;
+                    Time.timeScale=scale; UnityEngine.Random.state=random; Cursor.lockState=cursor; Cursor.visible=cursorVisible;
+                    Input.simulateMouseWithTouches=mouseSimulation; EditorUserBuildSettings.development=development;
                 }
             }
         }
-        Check(ReferenceEquals(poolField.GetValue(null), previousPool) && ReferenceEquals(currentField.GetValue(null), previousCurrent), "Previous pool and current mission restored", log);
-        Check(SceneManager.GetActiveScene() == original && Time.timeScale == scale && EditorUserBuildSettings.development == development
-            && Cursor.lockState == cursor && Cursor.visible == cursorVisible && Input.simulateMouseWithTouches == mouseSimulation
-            && BeachTouchHitArea.SuspendEditorRefresh == previousRefresh, "Previous active scene and user input/editor preferences restored", log);
-        Check(saves.SequenceEqual(SaveSnapshots()), "Real PlayerPrefs unchanged", log);
-        return log.Count + " chapter retry/continue/revival checks passed; Edit Mode.\n" + string.Join("\n", log);
+        Check(saves.SequenceEqual(SaveSnapshots()),"Real PlayerPrefs unchanged",log);
+        return log.Count + " chapter/economy/confirmation integration checks passed; Edit Mode.\n" + string.Join("\n",log);
     }
 }

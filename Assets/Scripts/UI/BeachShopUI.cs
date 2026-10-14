@@ -16,13 +16,13 @@ public sealed class BeachShopUI : MonoBehaviour
     {
         menu = GetComponent<BeachMainMenu>(); close.onClick.AddListener(Close);
         upgrade.onClick.AddListener(() => Done(menu.PurchaseUpgrade()));
-        for (int i = 0; i < weapons.Length; i++) { int index = i; weapons[i].onClick.AddListener(() => Done(menu.PurchaseWeapon(index))); }
-        for (int i = 0; i < characters.Length; i++) { int index = i; characters[i].onClick.AddListener(() => Done(menu.PurchaseCharacter(index))); }
+        for (int i = 0; i < weapons.Length; i++) { int index = i; weapons[i].onClick.AddListener(() => menu.RequestPurchaseWeapon(index, Done)); }
+        for (int i = 0; i < characters.Length; i++) { int index = i; characters[i].onClick.AddListener(() => menu.RequestPurchaseCharacter(index, Done)); }
         BeachUITransition.Set(panel, false, true);
     }
     public void Open() { if (menu == null) return; Layout(); BeachUITransition.Set(panel, true); message.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发者测试 · 武器与角色免费使用" : "海晶解锁收藏 · 金币强化装备"; Render(); }
     public void Close() { BeachUITransition.Set(panel, false); menu.RefreshMenu(); }
-    private void Update() { if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close(); }
+    private void Update() { if (IsOpen && !menu.CrystalConfirmationOpen && Input.GetKeyDown(KeyCode.Escape)) Close(); }
     private void Done(bool success) { message.text = success ? BeachRuntimeCapabilities.DeveloperVersion ? "开发者测试 · 操作完成" : "已保存 · 下次出击生效" : "购买未完成 · " + BeachProgressStore.Status + " " + BeachProfileStore.Status; Render(); }
     private void Render()
     {

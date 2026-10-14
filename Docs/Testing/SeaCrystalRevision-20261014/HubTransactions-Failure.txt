@@ -1,0 +1,5 @@
+System.InvalidOperationException: Crystal dialog blocks background touches (960, 540)
+  at BeachChapterRetryValidation.Check (System.Boolean condition, System.String label, System.Collections.Generic.List`1[T] log) [0x0001b] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachChapterRetryValidation.cs:19 
+  at BeachChapterRetryValidation.HubTransactions () [0x00517] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachChapterRetryValidation.cs:63 
+  at PipelineEvaluation.PipelineEval_cb2741b3+<>c.<Execute>b__0_5 () [0x00000] in <d995ca420a8048e3a1efcbb1eece31ae>:0 
+  at PipelineEvaluation.PipelineEval_cb2741b3.Execute () [0x00161] in <d995ca420a8048e3a1efcbb1eece31ae>:0 
