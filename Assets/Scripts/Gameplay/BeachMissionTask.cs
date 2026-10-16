@@ -8,6 +8,7 @@ public sealed partial class BeachChapterMission
     private readonly List<Transform> taskPoints = new List<Transform>();
     private float taskHold, taskLaunch, taskRepairCooldown;
     private bool taskWorking, taskStarted, pressureRelieved;
+    private bool taskInteractionHeld, taskAdvancing;
     private int taskIndex;
     private Health taskFacility;
     public Health ProtectedFacility => taskFacility != null ? taskFacility : defenseHealth != null ? defenseHealth : Escort != null ? Escort.Hull : null;
@@ -30,14 +31,36 @@ public sealed partial class BeachChapterMission
         taskFacility.OnDeath += TaskFacilityDestroyed;
     }
     private bool TaskActive => stage != null && stage.Task != BeachTaskKind.None;
+    private bool TimedInteractionTask => TaskActive && (stage.Task == BeachTaskKind.RepairRoute || stage.Task == BeachTaskKind.LinkedGates || stage.Task == BeachTaskKind.RelayTransfer && taskIndex % 2 == 1);
+    public float InteractionSeconds => BeachMissionPacing.InstallationSeconds(chapter != null ? chapter.Id : 1);
+    public bool HoldInteractionAvailable => active && !ObjectiveComplete && TimedInteractionTask && taskIndex < taskPoints.Count && CloseTo(taskPoints[taskIndex]);
+    public bool InteractionInProgress => taskWorking && TimedInteractionTask && !ObjectiveComplete;
+    public float InteractionProgress => InteractionInProgress ? Mathf.Clamp01(taskHold / InteractionSeconds) : 0f;
+    public bool InteractionAdvancing => InteractionInProgress && taskAdvancing;
+    public string InteractionCaption => !InteractionAdvancing ? "进度回退" : stage.Task == BeachTaskKind.RelayTransfer ? "安装中" : stage.Task == BeachTaskKind.RepairRoute ? "抢修中" : "联动中";
+    public void SetInteractionHeld(bool held)
+    {
+        if (taskInteractionHeld == held) return;
+        taskInteractionHeld = held;
+        if (!held) { taskAdvancing = false; return; }
+        if (HoldInteractionAvailable && !taskWorking) TryTaskInteract();
+    }
+    private bool TickInteractionHold(float delta)
+    {
+        taskAdvancing = taskInteractionHeld && HoldInteractionAvailable;
+        taskHold = Mathf.Clamp(taskHold + (taskAdvancing ? delta : -delta), 0f, InteractionSeconds);
+        if (!taskAdvancing && taskHold <= 0f) taskWorking = false;
+        return taskAdvancing && taskHold >= InteractionSeconds;
+    }
     private string TaskCompactStatus
     {
         get
         {
             if (ObjectiveComplete) return "任务完成 · 危险解除";
+            if (InteractionInProgress) return InteractionCaption + " " + Mathf.FloorToInt(InteractionProgress * 100f) + "%";
             switch (stage.Task)
             {
-                case BeachTaskKind.RepairRoute: return "抢修装置 "+taskIndex+"/2"+(taskWorking ? " · 保持2s" : "");
+                case BeachTaskKind.RepairRoute: return "抢修装置 "+taskIndex+"/2";
                 case BeachTaskKind.BridgeEscape: return "过桥突围 "+taskIndex+"/"+taskPoints.Count;
                 case BeachTaskKind.Evacuation: return !taskStarted ? "启动撤离装置" : taskLaunch < stage.Seconds ? "保护撤离 "+Mathf.CeilToInt(stage.Seconds-taskLaunch)+"s · 耐久"+Mathf.CeilToInt(taskFacility.CurrentHealth) : "赶往撤离出口";
                 case BeachTaskKind.RelayTransfer: return (taskIndex%2 == 0 ? "拾取电池 " : "安装电池 ")+taskIndex/2+"/2";
@@ -54,11 +77,11 @@ public sealed partial class BeachChapterMission
     public bool UsesAuthoredEntries => TaskActive;
     public int ClosedEntryLane => TaskActive && stage.Task == BeachTaskKind.RepairRoute && taskIndex > 0 ? 0 : -1;
     private string TaskAction => !active || !TaskActive || ObjectiveComplete ? null : PilotTask ? PilotTaskAction : HasTaskVariant ? TaskVariantAction : stage.Task == BeachTaskKind.RepairRoute && taskIndex < taskPoints.Count && CloseTo(taskPoints[taskIndex])
-        ? taskWorking ? "抢修中" : "启动控制装置" : stage.Task == BeachTaskKind.Evacuation && CloseTo(taskPoints[0])
+        ? taskWorking ? InteractionCaption : "按住抢修装置" : stage.Task == BeachTaskKind.Evacuation && CloseTo(taskPoints[0])
         ? !taskStarted ? "启动撤离装置" : taskFacility != null && taskFacility.CurrentHealth < taskFacility.MaxHealth && taskRepairCooldown <= 0f ? "维修撤离装置" : null : null;
     private void BeginTask()
     {
-        taskIndex = 0; taskHold = taskLaunch = taskRepairCooldown = 0f; taskWorking = taskStarted = false;
+        taskIndex = 0; taskHold = taskLaunch = taskRepairCooldown = 0f; taskWorking = taskStarted = taskInteractionHeld = taskAdvancing = false;
         if (PilotTask) { BeginPilotTask(); CreateTaskBeacon(); SpawnInteractiveProps(stageWave); RefreshTask(); return; }
         if (BeginTaskVariant()) { CreateTaskBeacon(); SpawnInteractiveProps(stageWave); RefreshTask(); return; }
         if (stage.Task == BeachTaskKind.RepairRoute)
@@ -93,6 +116,7 @@ public sealed partial class BeachChapterMission
     }
     private bool TryTaskInteract()
     {
+        if (TimedInteractionTask && !taskInteractionHeld) return false;
         if (PilotTask) return TryPilotTaskInteract();
         if (HasTaskVariant) return TryTaskVariantInteract();
         if (TaskAction == null || taskWorking) return false;
@@ -108,10 +132,9 @@ public sealed partial class BeachChapterMission
         taskRepairCooldown = Mathf.Max(0f,taskRepairCooldown-delta);
         if (stage.Task == BeachTaskKind.RepairRoute && taskWorking)
         {
-            if (!CloseTo(taskPoints[taskIndex])) { taskWorking = false; taskHold = 0f; }
-            else if ((taskHold += delta) >= 2f)
+            if (TickInteractionHold(delta))
             {
-                taskPoints[taskIndex].gameObject.SetActive(false); taskIndex++; taskWorking = false; taskHold = 0f;
+                taskPoints[taskIndex].gameObject.SetActive(false); taskIndex++; taskWorking = taskAdvancing = false; taskHold = 0f;
                 enemies.CancelAnnouncedArrival(); if (taskIndex == taskPoints.Count) ObjectiveComplete = true;
             }
         }
@@ -134,7 +157,7 @@ public sealed partial class BeachChapterMission
         if (HasTaskVariant) { RefreshTaskVariant(); return; }
         int index = stage.Task == BeachTaskKind.Evacuation ? taskLaunch >= stage.Seconds ? 1 : 0 : Mathf.Min(taskIndex,taskPoints.Count-1);
         ObjectivePosition = taskPoints[index].position;
-        ObjectiveStatus = stage.Task == BeachTaskKind.RepairRoute ? "抢修通路 " + taskIndex + "/2 · " + (taskWorking ? "保持靠近 " + Mathf.CeilToInt(2f-taskHold) + " 秒" : "靠近控制装置并互动")
+        ObjectiveStatus = stage.Task == BeachTaskKind.RepairRoute ? "抢修通路 " + taskIndex + "/2 · " + (taskWorking ? InteractionCaption + " " + Mathf.FloorToInt(InteractionProgress * 100f) + "%" : "靠近控制装置并按住抢修")
             : stage.Task == BeachTaskKind.BridgeEscape ? "继续前进 " + taskIndex + "/" + taskPoints.Count + " · 追兵不会停止，穿过潮汐桥"
             : !taskStarted ? "靠近装置并启动撤离" : taskLaunch < stage.Seconds ? "保护启动流程 " + Mathf.CeilToInt(stage.Seconds-taskLaunch) + " 秒 · 装置耐久 " + Mathf.CeilToInt(taskFacility.CurrentHealth)
             : "撤离路线已打开 · 立即抵达出口";
@@ -164,7 +187,7 @@ public sealed partial class BeachChapterMission
     {
         ShowTaskCargo(false);
         if (taskFacility != null) taskFacility.OnDeath -= TaskFacilityDestroyed;
-        taskPoints.Clear(); taskFacility = null; taskWorking = taskStarted = false;
+        taskPoints.Clear(); taskFacility = null; taskWorking = taskStarted = taskInteractionHeld = taskAdvancing = false; taskHold = 0f;
         taskLink = null;
     }
     private void CreateTaskBeacon()

@@ -19,16 +19,16 @@ public static class BeachWeaponAimValidation
         try
         {
             // Check actual geometry too: reaching an arbitrarily placed marker must not count as gripping the gun.
-            foreach (string slug in new[] { "Styloo/mac10", "Styloo/shotgun", "Styloo/awp" })
+            for (int index = 0; index < BeachWeaponCatalog.Count; index++)
             {
-                var gun = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(BeachWeaponModelSetup.Output + slug + ".prefab"));
+                var gun = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(BeachStylizedGunSetup.ModelPath(index)));
                 try
                 {
                     float nearest = float.MaxValue; var grip = gun.transform.Find("LeftHandGrip");
                     foreach (var mf in gun.GetComponentsInChildren<MeshFilter>()) foreach (var v in mf.sharedMesh.vertices)
                         nearest = Mathf.Min(nearest, Vector3.Distance(grip.position, mf.transform.TransformPoint(v)));
                     if (nearest > .06f || gun.GetComponentsInChildren<Collider>().Length != 0)
-                        throw new InvalidOperationException(slug + " Foregrip contact/collider: " + nearest);
+                        throw new InvalidOperationException(index + " Foregrip contact/collider: " + nearest);
                 }
                 finally { UnityEngine.Object.DestroyImmediate(gun); }
             }
@@ -44,7 +44,7 @@ public static class BeachWeaponAimValidation
                     Call(combat, "Awake"); Call(movement, "Awake"); Call(animation, "Awake");
                     Set(combat, "aimCamera", camera); Set(combat, "hitMask", (LayerMask)0);
                     a.Rebind(); a.Update(0);
-                    foreach (int weapon in new[] { 0, 1, 2, 3 })
+                    for (int weapon = 0; weapon < BeachWeaponCatalog.Count; weapon++)
                     foreach (var state in new[] { PlayerMovementAnimation.Idle, PlayerMovementAnimation.Walk, PlayerMovementAnimation.Run, PlayerMovementAnimation.Crouch, PlayerMovementAnimation.Jump, PlayerMovementAnimation.Fall })
                     foreach (string upper in new[] { "Idle_Shoot_Ar", "Shoot_SingleShot_AR", "Shoot_BurstShot_AR", "Shoot_Autoshot_AR" })
                     foreach (float pitch in new[] { -50f, 0f, 60f })
@@ -73,8 +73,9 @@ public static class BeachWeaponAimValidation
                     if (rig.GripWeight != 1f) throw new InvalidOperationException("Reload returns to grip");
                     combat.ConfigureAdventure(0, 1);
                     var visuals = actor.GetComponent<BeachWeaponVisuals>();
-                    if (visuals == null || visuals.Selected != 0 || !rig.LeftHandGrip.parent.GetComponent<Renderer>().enabled)
-                        throw new InvalidOperationException("Original rifle unavailable");
+                    if (visuals == null || visuals.Selected != 0 || rig.LeftHandGrip.parent.GetComponent<Renderer>().enabled
+                        || actor.GetComponentsInChildren<Renderer>().Length == 0)
+                        throw new InvalidOperationException("Replacement rifle unavailable or old rifle still visible");
                     checks += 3;
                 }
                 finally { UnityEngine.Object.DestroyImmediate(actor); }
@@ -89,7 +90,7 @@ public static class BeachWeaponAimValidation
                 throw new InvalidOperationException("Fourth gun save roundtrip");
             var legacy = new BeachProgress(100, 0, 7, 2);
             if (!legacy.OwnsWeapon(2) || legacy.OwnsWeapon(3) || legacy.SelectedWeapon != 2) throw new InvalidOperationException("Legacy inventory unchanged");
-            return checks + " vertical look/fire/grip checks across four weapons, plus inventory compatibility; no Play Mode\n" + report;
+            return checks + " vertical look/fire/grip checks across five weapons, plus inventory compatibility; no Play Mode\n" + report;
         }
         finally { EditorSceneManager.ClosePreviewScene(scene); }
     }

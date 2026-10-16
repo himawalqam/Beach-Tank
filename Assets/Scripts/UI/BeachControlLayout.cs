@@ -7,12 +7,14 @@ public static class BeachControlGeometry
 {
     public static bool CanHide(string id) => id != "JoystickBase" && id != "Fire" && id != "Run";
     private static readonly Vector2[] PreviousCenters = { new Vector2(.119f,.2f),new Vector2(.92625f,.16222f),new Vector2(.93f,.34222f),new Vector2(.835f,.25778f),new Vector2(.83875f,.12444f),new Vector2(.76875f,.16667f),new Vector2(.0925f,.36889f),new Vector2(.74f,.35f),new Vector2(.825f,.45f),new Vector2(.1f,.59f) };
+    private static readonly string[] PreviousIds = { "JoystickBase", "Fire", "Aim", "Jump", "Crouch", "Reload", "Run", "Dash", "Nova", "FireLeft" };
     public static BeachControlPose Resolve(BeachProfile profile, BeachControlDefaults defaults, int index, RectTransform safe)
     {
         var authored=defaults.poses[index];var saved=profile.FindControl(authored.id);
         // A previously saved untouched default gets the new arc. Genuine custom placements stay intact.
-        bool previousDefault=saved!=null && index<PreviousCenters.Length && Mathf.Abs(saved.scale-1f)<.001f
-            && (new Vector2(saved.x,saved.y)-PreviousCenters[index]).sqrMagnitude<.000001f;
+        int previous = Array.IndexOf(PreviousIds, authored.id);
+        bool previousDefault=saved!=null && previous>=0 && Mathf.Abs(saved.scale-1f)<.001f
+            && (new Vector2(saved.x,saved.y)-PreviousCenters[previous]).sqrMagnitude<.000001f;
         if(saved!=null && !previousDefault)return saved.Copy();
         var pose=DefaultPose(authored,safe);if(saved!=null)pose.hidden=saved.hidden;return pose;
     }
@@ -24,6 +26,8 @@ public static class BeachControlGeometry
             ? pose.x * 1600f / Mathf.Max(1f, safe.rect.width)
             : 1f - (1f - pose.x) * 1600f / Mathf.Max(1f, safe.rect.width);
         pose.y *= 900f / Mathf.Max(1f, safe.rect.height);
+        if (pose.id == "Reload" && safe.rect.width < 1440f)
+        { pose.x = 1f - 490f / Mathf.Max(1f,safe.rect.width); pose.y = 344f / Mathf.Max(1f,safe.rect.height); }
         return pose;
     }
     public static void Apply(RectTransform item, RectTransform safe, BeachControlPose pose, float size)

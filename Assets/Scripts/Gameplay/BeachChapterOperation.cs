@@ -89,7 +89,7 @@ public sealed partial class BeachChapterMission
                 && CloseTo(operationStation) && operation.StationIntegrity < 100f && !operation.Failed ? "修复救护站" : null;
         }
     }
-    public string OperationHint => TaskActive ? "靠近目标并互动 · 完成后沿路标前进" : UsesTacticalMedicine ? "停留三秒 · 受击或移动中断 · 两项战术行动均可跳过"
+    public string OperationHint => TimedInteractionTask ? "按住 " + InteractionSeconds.ToString("0.#") + " 秒完成 · 松开或离开时进度回退" : TaskActive ? "靠近目标并互动 · 完成后沿路标前进" : UsesTacticalMedicine ? "停留三秒 · 受击或移动中断 · 两项战术行动均可跳过"
         : MainGridChargeAvailable ? "充能只有一份 · 停留两秒 · 失败中断不消耗 · 后两阶段保留另一种风险"
         : repairActive ? "停留三秒完成修复" : operation != null && operation.Carrying ? "靠近救护站自动交付" : "修复需停留三秒";
     public void ResetOperationCampaign(int chapterId, BeachChapterCheckpoint checkpoint)
@@ -437,7 +437,7 @@ public sealed partial class BeachChapterMission
         foreach (var warning in stripWarnings) if (warning != null) warning.Hide();
     }
     private void CancelOperationBeam(string reason = "Source/phase changed") { if (operationStrike.Phase != BeachStrikePhase.Idle) LastOperationBeamEvent = "Cancelled attack " + operationStrike.Identity + "; " + reason; operationStrike.Cancel(); HideOperationWarnings(); beamCooldown = Mathf.Max(beamCooldown, 1f); }
-    public void SetOperationActive(bool value) { operationRunning = value; if (!value) { repairActive = craneActive = gridWorking = false; craneClock = gridClock = 0f; gridNode = -1; CancelOperationBeam(); } }
+    public void SetOperationActive(bool value) { operationRunning = value; if (!value) { SetInteractionHeld(false); repairActive = craneActive = gridWorking = false; craneClock = gridClock = 0f; gridNode = -1; CancelOperationBeam(); } }
     public void AdvanceDragonPhase(int wave)
     {
         stageWave = wave; stage = BeachStageCatalog.Get(chapter.Id, wave);

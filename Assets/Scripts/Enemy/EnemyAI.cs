@@ -65,6 +65,7 @@ public class EnemyAI : MonoBehaviour
     private static bool IsEnemyCollider(Collider collider) => collider.GetComponentInParent<EnemyAI>() != null;
     public static IReadOnlyList<EnemyAI> ActiveEnemies => activeEnemies;
     public AIState State => currentState;
+    public bool TrainingDummy { get; set; }
     public EnemyTactics.Role TacticalRole => role;
     public Transform CombatTarget => playerTarget;
     public bool SharesSquad(EnemyAI other) => other != null && (squad == null ? other.squad == null : squad == other.squad);
@@ -182,6 +183,7 @@ public class EnemyAI : MonoBehaviour
     public bool OperationInterrupted => !encounterActive || currentState == AIState.Dead || currentState == AIState.Hit && Time.time < stunUntil;
     public bool ArchetypeMove(Vector3 point) { currentState=AIState.Pursue; bool moved=Navigate(point); UpdateMovementAnimation(); return moved; }
     public void ArchetypeStop() { Stop(); UpdateMovementAnimation(); }
+    public void BossActionStop() { CancelPendingShot(); Stop(); }
     public void ArchetypeRecover() { CancelPendingShot(); Stop(); Play(hitHash); }
     public void EndSpecialAttack() { if (squad != null) squad.ReleaseSpecial(this); }
     public Vector3 PredictTargetPosition(float seconds)
@@ -255,6 +257,7 @@ public class EnemyAI : MonoBehaviour
     public void BeginSkillTell() { if (currentState == AIState.Dead) return; CancelPendingShot(); Stop(); Play(attackHash); }
     public void ArchetypeFace(Vector3 direction)
     {
+        if (bossController != null && bossController.OwnsCombat) return;
         direction.y = 0f;
         if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
     }
@@ -279,7 +282,7 @@ public class EnemyAI : MonoBehaviour
         hitHash = Animator.StringToHash(hitAnimation);
         deathHash = Animator.StringToHash(deathAnimation);
         bool moveX = false, moveZ = false;
-        foreach (var parameter in animator.parameters)
+        foreach (var parameter in animator.runtimeAnimatorController != null ? animator.parameters : System.Array.Empty<AnimatorControllerParameter>())
         {
             if (parameter.type != AnimatorControllerParameterType.Float) continue;
             moveX |= parameter.nameHash == MoveXHash; moveZ |= parameter.nameHash == MoveZHash;
@@ -350,8 +353,9 @@ public class EnemyAI : MonoBehaviour
     }
     private void Update()
     {
+        if (TrainingDummy) { if (currentState == AIState.Hit && Time.time >= stunUntil) currentState = AIState.Patrol; return; }
         if (!encounterActive || currentState == AIState.Dead) return;
-        if (bossController != null && bossController.DragonActionActive) return;
+        if (bossController != null && bossController.OwnsCombat) return;
         if (decoyOriginal != null && (Time.time >= decoyUntil || playerTarget == null))
         {
             var original = decoyOriginal; var originalRefuge = decoyRefuge;
@@ -582,6 +586,7 @@ public class EnemyAI : MonoBehaviour
     }
     private void Face(Vector3 direction)
     {
+        if (bossController != null && bossController.OwnsCombat) return;
         if (ShieldFacingLocked) { transform.rotation = shieldAttackFacing; archetype.RefreshShieldVisual(); return; }
         direction.y = 0f;
         if (direction.sqrMagnitude > 0.01f)
@@ -597,9 +602,10 @@ public class EnemyAI : MonoBehaviour
     }
     private void HandleTakeDamage(float amount)
     {
+        if (TrainingDummy) return;
         if (soundscape != null) soundscape.Play(BeachAudioCue.Hit, transform.position);
         if (health.IsDead || currentState == AIState.Dead) return;
-        if (bossController != null && bossController.DragonActionActive) return;
+        if (bossController != null && bossController.OwnsCombat) return;
         // A held automatic weapon must not indefinitely reset every enemy's windup.
         if (Time.time < nextHitReaction) return;
         nextHitReaction = Time.time + hitReactionCooldown;

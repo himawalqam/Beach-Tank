@@ -11,7 +11,7 @@ public interface IBeachStorage
 public sealed class BeachSaveRepository
 {
     public const string Key = "BeachTank.Progress.v2", BackupKey = Key + ".backup";
-    public const int Version = 7;
+    public const int Version = 8;
     [Serializable] private sealed class Snapshot
     {
         public int version, coins, weaponLevel, weaponMask, selectedWeapon, characterMask;
@@ -19,6 +19,7 @@ public sealed class BeachSaveRepository
         public int milestoneMask;
         public bool milestoneMigrationPending;
         public int[] weaponMastery;
+        public int equipmentMask, moduleMask, shoe, tool, trainingMask, clearedChapters, missionFlags, contractClaims, taskChapters;
         public string checksum;
     }
     private readonly IBeachStorage storage;
@@ -62,7 +63,9 @@ public sealed class BeachSaveRepository
         var s = new Snapshot { version = Version, coins = progress.Coins, weaponMask = progress.WeaponMask,
             selectedWeapon = progress.SelectedWeapon, characterMask = progress.CharacterMask, crystals = progress.Crystals,
             weaponMastery = progress.CopyMastery(), campRewardDay = progress.CampRewardDay, campRewardCount = progress.CampRewardCount,
-            milestoneMask = progress.MilestoneMask, milestoneMigrationPending = progress.NeedsMilestoneMigration };
+            milestoneMask = progress.MilestoneMask, milestoneMigrationPending = progress.NeedsMilestoneMigration,
+            equipmentMask = progress.Loadout.OwnedMask, moduleMask = progress.Loadout.ModuleMask, shoe = progress.Loadout.Shoe, tool = progress.Loadout.Tool,
+            trainingMask = progress.Loadout.TrainingMask, clearedChapters = progress.Loadout.ChapterMask, missionFlags = progress.Loadout.MissionFlags, contractClaims = progress.Loadout.ClaimedMask, taskChapters = progress.Loadout.TaskChapterMask };
         s.checksum = CurrentChecksum(s); return JsonUtility.ToJson(s);
     }
     private static string CurrentChecksum(Snapshot s)
@@ -71,6 +74,7 @@ public sealed class BeachSaveRepository
             + ":" + s.characterMask + ":" + s.campRewardDay + ":" + s.campRewardCount + ":" + s.weaponLevel;
         if (s.weaponMastery != null) foreach (int value in s.weaponMastery) values += ":" + value;
         if (s.version >= 7) values += ":" + s.milestoneMask + ":" + (s.milestoneMigrationPending ? 1 : 0);
+        if (s.version >= 8) values += ":" + s.equipmentMask + ":" + s.moduleMask + ":" + s.shoe + ":" + s.tool + ":" + s.trainingMask + ":" + s.clearedChapters + ":" + s.missionFlags + ":" + s.contractClaims + ":" + s.taskChapters;
         uint h = 2166136261; foreach (char c in values) { h ^= c; h = unchecked(h * 16777619); }
         return h.ToString("X8");
     }
@@ -91,7 +95,7 @@ public sealed class BeachSaveRepository
                 if (s.checksum != LegacyChecksum(s.coins, s.weaponLevel)) return false;
                 progress = new BeachProgress(s.coins, s.weaponLevel); return true;
             }
-            int weaponCount = s.version < 5 ? 3 : BeachWeaponCatalog.Count;
+            int weaponCount = s.version < 5 ? 3 : s.version < 8 ? 4 : BeachWeaponCatalog.Count;
             int characterCount = s.version == 3 ? 4 : s.version == 4 ? 6 : BeachProgress.CharacterCount;
             if (s.weaponMask < 1 || s.weaponMask >= 1 << weaponCount || (s.weaponMask & 1) == 0 || s.selectedWeapon < 0
                 || s.selectedWeapon >= weaponCount || (s.weaponMask & 1 << s.selectedWeapon) == 0 || s.characterMask < 1
@@ -102,12 +106,22 @@ public sealed class BeachSaveRepository
                 progress = new BeachProgress(s.coins, s.weaponLevel, s.weaponMask, s.selectedWeapon, s.characterMask) { NeedsMilestoneMigration = true }; return true;
             }
             if (s.weaponLevel != 0 || s.crystals < 0 || s.campRewardDay < 0 || s.campRewardCount < 0
-                || s.campRewardCount > BeachRewardService.CampDailyLimit || s.weaponMastery == null || s.weaponMastery.Length != BeachWeaponCatalog.Count
+                || s.campRewardCount > BeachRewardService.CampDailyLimit || s.weaponMastery == null || s.weaponMastery.Length != weaponCount
                 || s.milestoneMask < 0 || s.milestoneMask > 31 || s.checksum != CurrentChecksum(s)) return false;
             for (int i = 0; i < s.weaponMastery.Length; i++) if (s.weaponMastery[i] < 0 || s.weaponMastery[i] > BeachProgress.MaxMastery
                 || (s.weaponMask & 1 << i) == 0 && s.weaponMastery[i] != 0) return false;
+            BeachLoadoutState loadout = null;
+            if (s.version >= 8)
+            {
+                if (s.equipmentMask < 0 || s.equipmentMask > BeachLoadoutCatalog.ValidMask || s.moduleMask < 0 || (s.moduleMask & ~(s.equipmentMask & 15)) != 0
+                    || s.shoe < -1 || s.shoe > 6 || s.shoe >= 0 && (s.shoe < 4 || (s.equipmentMask & (1 << s.shoe)) == 0)
+                    || s.tool < -1 || s.tool > 9 || s.tool >= 0 && (s.tool < 7 || (s.equipmentMask & (1 << s.tool)) == 0)
+                    || s.trainingMask < 0 || s.trainingMask > 3 || s.clearedChapters < 0 || s.clearedChapters > 0x1ffffff || s.missionFlags < 0 || s.missionFlags > 7 || s.contractClaims < 0 || s.contractClaims > 31
+                    || s.taskChapters < 0 || (s.taskChapters & ~s.clearedChapters) != 0) return false;
+                loadout = new BeachLoadoutState(s.equipmentMask, s.moduleMask, s.shoe, s.tool, s.trainingMask, s.clearedChapters, s.missionFlags, s.contractClaims, s.taskChapters);
+            }
             progress = new BeachProgress(s.coins, 0, s.weaponMask, s.selectedWeapon, s.characterMask,
-                s.crystals, s.weaponMastery, s.campRewardDay, s.campRewardCount, s.milestoneMask) { NeedsMilestoneMigration = s.version < 7 || s.milestoneMigrationPending }; return true;
+                s.crystals, s.weaponMastery, s.campRewardDay, s.campRewardCount, s.milestoneMask, loadout) { NeedsMilestoneMigration = s.version < 7 || s.milestoneMigrationPending }; return true;
         }
         catch (ArgumentException) { return false; }
     }

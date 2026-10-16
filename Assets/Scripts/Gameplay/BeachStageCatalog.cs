@@ -40,7 +40,7 @@ public static class BeachStageCatalog
         new[]{Task("登陆开路 · 夺取通路信标",BeachTaskKind.PreparedRoute,1,1), Carry("巡线补给 · 沿已开通路交付",1,120), new BeachStageDefinition(BeachMissionType.Sprint,"岸线撤离 · 启动后抵达出口",1,36f,region:1,pressure:8f,task:BeachTaskKind.AutomaticExit)},
         new[]{Task("浮标供电 · 搬移电池接通两站",BeachTaskKind.RelayTransfer,1), Guard("保护回波中继",45), Route("携带供电情报撤离",3,100)},
         new[]{Break("盾墙换线 · 绕侧或引爆破开设施",1), Task("补给窗口 · 清路取货，可暂放货物",BeachTaskKind.CargoWindow,1,1), Route("侧口撤离 · 绕过盾卫截击",2,100)},
-        new[]{Break("教学 · 引爆火药桶摧毁炮位",2), Carry("组合 · 搬运炸药时无法 Dash",2,120,Chain), Kill("考试 · 环境爆破破开梦魇鳞甲",Chain)},
+        new[]{Break("教学 · 引爆火药桶摧毁炮位",2), Carry("组合 · 搬运炸药时无法 Dash",2,120,Chain), Kill("考试 · 击败破湾梦魇龙",Chain)},
         new[]{BeachOperationPlan.Stage(BeachOperationKind.BeamLesson,"击毁第一座光束炮台",1), BeachOperationPlan.Stage(BeachOperationKind.Capacitor,"击毁第二座光束炮台",2), BeachOperationPlan.Stage(BeachOperationKind.Commander,"击败炮击指挥官",2)},
         new[]{BeachOperationPlan.Stage(BeachOperationKind.TacticalMedicine,"港口夺药 · 强攻、落掩体或断通信",1), BeachOperationPlan.Stage(BeachOperationKind.Intercept,"救援拦截 · 先断支援还是先堵路",1), BeachOperationPlan.Stage(BeachOperationKind.RescueSignal,"守住救护站 · 解决最后破坏者",1)},
         new[]{Task("灯塔方向 · 联动两处设备",BeachTaskKind.LinkedGates,2), Route("信号接力跑",4,100), Guard("最后的光 · 等待接应",55,Heat)},

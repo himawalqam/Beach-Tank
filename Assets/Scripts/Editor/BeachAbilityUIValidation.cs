@@ -23,6 +23,7 @@ public static class BeachAbilityUIValidation
         var fields = new SerializedObject(adventure); var dash = (Button)fields.FindProperty("dashButton").objectReferenceValue; var skill = (Button)fields.FindProperty("novaButton").objectReferenceValue;
         var dashFill = panel.Find("DashEnergy/Track/Fill").GetComponent<Image>(); var skillFill = panel.Find("SkillEnergy/Track/Fill").GetComponent<Image>();
         var dashRefill = panel.Find("DashEnergy/Refill").GetComponent<Button>(); var skillRefill = panel.Find("SkillEnergy/Refill").GetComponent<Button>();
+        var ammoRefill = panel.parent.Find("RefillAmmo").GetComponent<Button>();
         var original = typeof(BeachAdventure).GetField("ability",Hidden).GetValue(adventure); var title = typeof(BeachAdventure).GetField("novaTitle",Hidden).GetValue(adventure);
         var sprites = new HashSet<Sprite>(); var canvas = view.GetComponent<Canvas>(); var oldMode = canvas.renderMode; var oldCamera = canvas.worldCamera; float oldDistance = canvas.planeDistance;
         var camera = new GameObject("Ability UI preview camera").AddComponent<Camera>(); var events = new GameObject("Ability UI preview events").AddComponent<EventSystem>();
@@ -46,16 +47,19 @@ public static class BeachAbilityUIValidation
                 {
                     var definition = BeachCharacterAbilities.Get(id); typeof(BeachAdventure).GetField("ability",Hidden).SetValue(adventure,definition); typeof(BeachAdventure).GetField("novaTitle",Hidden).SetValue(adventure,definition.Title);
                     hud.Bind(adventure,dash,skill); adventure.Energy.Restore(60,35,false,false); Refresh(view,adventure);
+                    view.UpdateAmmoRefill(false);
                     check(skill.transform.Find("ActionIcon").GetComponent<Image>().sprite == hud.Icon(definition.Skill), "Selected skill button binds correct icon " + id);
                     check(!sprites.Contains(dash.transform.Find("ActionIcon").GetComponent<Image>().sprite), "Dash icon differs from all skills " + id);
                     check(Mathf.Abs(dashFill.fillAmount-.6f) < .001f && Mathf.Abs(skillFill.fillAmount-.35f) < .001f && !dashRefill.gameObject.activeSelf && !skillRefill.gameObject.activeSelf, "Independent bars show remaining energy " + id);
-                    check(panel.GetComponentsInChildren<TextMeshProUGUI>(false).Length == 2 && !panel.GetComponentsInChildren<TextMeshProUGUI>(false).Any(label => label.text.Contains("/100")), "Only use counts appear beside the energy bars " + id);
+                    check(dashFill.rectTransform.rect.height > 0f && skillFill.rectTransform.rect.height > 0f, "Compact energy fills retain positive height " + size);
+                    check(panel.GetComponentsInChildren<TextMeshProUGUI>(false).Length == 4 && !panel.GetComponentsInChildren<TextMeshProUGUI>(false).Any(label => label.text.Contains("/100")), "Compact cards show names and remaining uses without energy numbers " + id);
                     check(!dash.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次") && !skill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("次"), "Ability buttons retain names or cooldowns without use counts " + id);
                     check(panel.Find("DashEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "5/5次" && panel.Find("SkillEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "3/3次", "Lower-left panel exposes remaining chapter uses " + id);
                     Inspect(view,size,id,ref labels);
                     if (id == "casual" && (size.x == 960 || size.x == 1600)) Capture(target,camera,"Bars-"+size.x+".png",output);
                     if (size.x == 1600) Capture(target,camera,"Skill-"+definition.Skill+".png",output);
                     adventure.Energy.Restore(0,definition.Cost-1,false,false); Refresh(view,adventure);
+                    view.UpdateAmmoRefill(true);
                     check(dashRefill.gameObject.activeSelf && skillRefill.gameObject.activeSelf && !dashFill.transform.parent.gameObject.activeSelf && !skillFill.transform.parent.gameObject.activeSelf, "Exhausted or unusable remainder switches both rows " + id);
                     check(dashRefill.interactable == adventure.CanRefillEnergy(true) && skillRefill.interactable == adventure.CanRefillEnergy(false), "Reward buttons respect actual ad availability " + id);
                     Inspect(view,size,id+" refill",ref labels);
@@ -67,7 +71,7 @@ public static class BeachAbilityUIValidation
                         var other = Bounds((RectTransform)view.transform.Find("SafeArea/GameplayHUD/"+action),camera);
                         check(!dashBounds.Overlaps(other) && !skillBounds.Overlaps(other),"Larger abilities avoid " + action + " " + size);
                     }
-                    foreach (var button in new[] { dashRefill,skillRefill })
+                    foreach (var button in new[] { dashRefill,skillRefill,ammoRefill })
                     {
                         var point = RectTransformUtility.WorldToScreenPoint(camera,button.transform.position); var hits = new List<RaycastResult>();
                         view.GetComponent<GraphicRaycaster>().Raycast(new PointerEventData(events) { position = point },hits);
@@ -76,7 +80,29 @@ public static class BeachAbilityUIValidation
                     var energyBounds = Bounds((RectTransform)panel,camera); var water = Bounds((RectTransform)view.transform.Find("SafeArea/GameplayHUD/WaterRecoveryIcon"),camera);
                     var stick = Bounds((RectTransform)view.transform.Find("SafeArea/GameplayHUD/MoveArea/JoystickBase"),camera); var safeBounds = Bounds(safe,camera);
                     check(!energyBounds.Overlaps(water) && !energyBounds.Overlaps(stick) && energyBounds.xMin >= safeBounds.xMin && energyBounds.xMax <= safeBounds.xMax, "Energy rows fit safe area without joystick or water overlap " + size + " energy=" + energyBounds + " stick=" + stick + " water=" + water + " safe=" + safeBounds);
-                    check(dashRefill.transform.position.y > skillRefill.transform.position.y, "Dash row remains above skill row");
+                    check(dashRefill.transform.position.x < skillRefill.transform.position.x && skillRefill.transform.position.x < ammoRefill.transform.position.x
+                        && Mathf.Abs(dashRefill.transform.position.y-ammoRefill.transform.position.y) < .01f, "Three refill buttons share one bottom-left row");
+                    var quick = new[] { Bounds((RectTransform)dashRefill.transform,camera), Bounds((RectTransform)skillRefill.transform,camera), Bounds((RectTransform)ammoRefill.transform,camera) };
+                    for (int i = 0; i < quick.Length; i++)
+                    {
+                        check(!quick[i].Overlaps(stick) && !quick[i].Overlaps(water) && quick[i].xMin >= safeBounds.xMin && quick[i].yMin >= safeBounds.yMin,
+                            "Quick action clears joystick, water icon and safe edges " + size + " slot " + i);
+                        check(Mathf.Abs(quick[i].height-quick[0].height) < .1f && Mathf.Abs(quick[i].width-quick[0].width) < .1f,
+                            "Quick action card sizes match " + size + " slot " + i + " reference=" + quick[0] + " actual=" + quick[i]);
+                        if (i > 0) check(!quick[i].Overlaps(quick[i-1]), "Quick action cards do not overlap " + size + " slot " + i);
+                        var card = i == 2 ? (RectTransform)ammoRefill.transform : (RectTransform)(i == 0 ? dashRefill : skillRefill).transform.parent;
+                        foreach (var text in card.GetComponentsInChildren<TextMeshProUGUI>(false))
+                        {
+                            text.ForceMeshUpdate();
+                            foreach (var character in text.textInfo.characterInfo.Take(text.textInfo.characterCount).Where(c => c.isVisible))
+                            {
+                                var low = card.InverseTransformPoint(text.transform.TransformPoint(character.bottomLeft));
+                                var high = card.InverseTransformPoint(text.transform.TransformPoint(character.topRight));
+                                check(low.x >= card.rect.xMin+2f && high.x <= card.rect.xMax-2f && low.y >= card.rect.yMin+2f && high.y <= card.rect.yMax-2f,
+                                    "Quick action glyph stays inside card " + size + " " + text.text + " glyph=" + character.character);
+                            }
+                        }
+                    }
                     if (id == "casual" && (size.x == 960 || size.x == 2400)) Capture(target,camera,"Refill-"+size.x+".png",output);
                 }
             }
@@ -99,7 +125,8 @@ public static class BeachAbilityUIValidation
                 check(panel.Find("DashEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "0/5次" && panel.Find("SkillEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "0/3次", "Lower-left panel displays exhausted chapter counts " + size);
                 check(dashRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("恢复50%") && skillRefill.GetComponentInChildren<TextMeshProUGUI>().text.Contains("恢复50%"), "Energy rows show the paid half refill " + size);
                 Inspect(view,size,"chapter uses exhausted",ref labels);
-                if (size.x == 960 || size.x == 1600) Capture(target,camera,"UsesExhausted-"+size.x+".png",output);
+                view.UpdateAmmoRefill(true);
+                Capture(target,camera,"UsesExhausted-"+size.x+".png",output);
                 adventure.Energy.Restore(80,70,false,false,4,2); Refresh(view,adventure);
                 check(panel.Find("DashEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "1/5次" && panel.Find("SkillEnergy/RemainingUses").GetComponent<TextMeshProUGUI>().text == "1/3次", "Last remaining shared chapter uses are readable in the panel " + size);
                 Inspect(view,size,"one chapter use left",ref labels);
@@ -111,6 +138,7 @@ public static class BeachAbilityUIValidation
         {
             typeof(BeachAdventure).GetField("ability",Hidden).SetValue(adventure,original); typeof(BeachAdventure).GetField("novaTitle",Hidden).SetValue(adventure,title);
             adventure.Energy.Reset(); hud.Bind(adventure,dash,skill); Refresh(view,adventure);
+            view.UpdateAmmoRefill(false);
             safe.anchorMin = min; safe.anchorMax = max; canvas.renderMode = oldMode; canvas.worldCamera = oldCamera; canvas.planeDistance = oldDistance;
             camera.targetTexture = null; RenderTexture.active = previous; UnityEngine.Object.DestroyImmediate(camera.gameObject); UnityEngine.Object.DestroyImmediate(events.gameObject);
             if (target != null) { target.Release(); UnityEngine.Object.DestroyImmediate(target); }

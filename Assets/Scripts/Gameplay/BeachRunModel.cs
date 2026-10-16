@@ -16,6 +16,7 @@ public sealed class BeachRunModel
     public int CompletedWaves { get; private set; }
     public int Chapter { get; private set; } = 1;
     public bool IsTacticalPrototype { get; private set; }
+    public bool IsShopTrial { get; private set; }
     public bool MidWaveBuild { get; private set; }
     public bool OpenBuild() { if (Phase != BeachRunPhase.Combat) return false; MidWaveBuild = true; Phase = BeachRunPhase.Upgrade; return true; }
     public bool CompleteBuild()
@@ -49,6 +50,7 @@ public sealed class BeachRunModel
 
     public void Begin(int chapter = 1)
     {
+        IsShopTrial = false;
         IsTacticalPrototype = false;
         Chapter = Math.Max(1, Math.Min(BeachChapterCatalog.ChapterCount, chapter));
         Array.Clear(upgrades, 0, upgrades.Length);
@@ -58,6 +60,7 @@ public sealed class BeachRunModel
         MidWaveBuild = false;
     }
     public void BeginTacticalPrototype() { Begin(6); IsTacticalPrototype = true; }
+    public void BeginShopTrial() { Begin(1); IsTacticalPrototype = IsShopTrial = true; }
     public bool CompleteTacticalPrototype()
     {
         if (!IsTacticalPrototype || Phase != BeachRunPhase.Combat) return false;

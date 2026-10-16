@@ -139,9 +139,9 @@ public static class BeachReconstructionValidation
                     var points = Get<List<Transform>>(mission,"taskPoints");
                     if (wave == 1)
                     {
-                        avatar.transform.position = points[0].position; Physics.SyncTransforms(); Check(mission.TryInteract(),"first route control accepts interaction",log); CheckTaskHud(mission,view,avatar,log); mission.Tick(2.1f);
+                        avatar.transform.position = points[0].position; Physics.SyncTransforms(); Check(mission.HoldInteractionAvailable,"first route control accepts hold",log); mission.SetInteractionHeld(true); CheckTaskHud(mission,view,avatar,log); mission.Tick(2.1f); mission.SetInteractionHeld(false);
                         Check(mission.ClosedEntryLane == 0 && !mission.ObjectiveComplete,"first control removes one pressure direction",log);
-                        avatar.transform.position = points[1].position; Physics.SyncTransforms(); Check(mission.TryInteract(),"second route control accepts interaction",log); mission.Tick(2.1f);
+                        avatar.transform.position = points[1].position; Physics.SyncTransforms(); Check(mission.HoldInteractionAvailable,"second route control accepts hold",log); mission.SetInteractionHeld(true); mission.Tick(2.1f); mission.SetInteractionHeld(false);
                     }
                     else if (wave == 2) foreach (var point in points) { avatar.transform.position = point.position; mission.Tick(.1f); }
                     else
@@ -187,7 +187,7 @@ public static class BeachReconstructionValidation
     private static void ValidateTask(BeachChapterMission mission,GameObject avatar,BeachRunUI view,List<string> log)
     {
         var task = Get<BeachStageDefinition>(mission,"stage").Task; var points = Get<List<Transform>>(mission,"taskPoints");
-        Action<int> interact = index => { avatar.transform.position = points[index].position; Physics.SyncTransforms(); Check(mission.TryInteract(),"task interaction "+task+" node "+index,log); CheckTaskHud(mission,view,avatar,log); };
+        Action<int> interact = index => { mission.SetInteractionHeld(false); avatar.transform.position = points[index].position; Physics.SyncTransforms(); bool hold = mission.HoldInteractionAvailable; if (hold) mission.SetInteractionHeld(true); Check(hold || mission.TryInteract(),"task interaction "+task+" node "+index,log); CheckTaskHud(mission,view,avatar,log); };
         if (task == BeachTaskKind.RelayTransfer) for (int i=0;i<4;i++) { interact(i); mission.Tick(2.1f); }
         else if (task == BeachTaskKind.AlarmReturn) { interact(0); Check(!mission.ObjectiveComplete,"opening cargo starts alarm without clearing task",log); avatar.transform.position = points[1].position; mission.Tick(.1f); }
         else if (task == BeachTaskKind.LinkedGates)

@@ -19,7 +19,7 @@ public sealed class BeachAmmoPickup : MonoBehaviour
     private void Update()
     {
         if (recipient == null || Time.time >= expires) { Destroy(gameObject); return; }
-        if ((recipient.transform.position-transform.position).sqrMagnitude > 6.25f || recipient.ReserveAmmo >= WeaponAmmo.ReserveLimit) return;
+        if ((recipient.transform.position-transform.position).sqrMagnitude > recipient.PickupRadius * recipient.PickupRadius || recipient.ReserveAmmo >= WeaponAmmo.ReserveLimit) return;
         recipient.AddReserveAmmo(18); BeachVfx.Play(BeachVfx.Cue.Collect, transform.position); Destroy(gameObject);
     }
     private void OnDestroy() => active.Remove(this);

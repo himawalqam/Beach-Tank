@@ -3,6 +3,7 @@ using UnityEngine;
 /// <summary>Long holds escalate through readable environmental pressure, without larger enemy quotas.</summary>
 public static class BeachMissionPacing
 {
+    public static float InstallationSeconds(int chapter) => chapter <= 3 ? 1f : chapter <= 15 ? 1.5f : 2f;
     public static int Band(float elapsed, float duration)
     {
         float progress = Mathf.Clamp01(elapsed / Mathf.Max(1f,duration));

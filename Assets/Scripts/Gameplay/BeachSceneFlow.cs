@@ -8,13 +8,15 @@ public static class BeachSceneFlow
     private static int pendingChapter;
     private static bool pendingResume;
     private static bool pendingTacticalPrototype;
+    private static BeachShopTrialSpec pendingPractice;
+    public static BeachShopTrialSpec Practice { get; private set; }
     private static AsyncOperation sceneTransition;
     private static bool IsTransitioning => sceneTransition != null && !sceneTransition.isDone;
     public static int Chapter { get; private set; } = 1;
     public static bool TacticalPrototype { get; private set; }
     public static bool ResumeRequested => pendingResume;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Reset() { pendingChapter = 0; pendingResume = pendingTacticalPrototype = TacticalPrototype = false; Chapter = 1; sceneTransition = null; }
+    private static void Reset() { pendingChapter = 0; pendingResume = pendingTacticalPrototype = TacticalPrototype = false; Chapter = 1; sceneTransition = null; Practice = pendingPractice = null; }
     public static bool Consume(out int chapter)
     { bool resume; return Consume(out chapter, out resume); }
     public static bool Consume(out int chapter, out bool resume)
@@ -22,6 +24,7 @@ public static class BeachSceneFlow
         resume = pendingResume; pendingResume = false;
         chapter = pendingChapter; pendingChapter = 0;
         TacticalPrototype = pendingTacticalPrototype; pendingTacticalPrototype = false;
+        Practice = pendingPractice; pendingPractice = null;
         if (chapter < 1 || chapter > BeachChapterCatalog.ChapterCount) return false;
         Chapter = chapter; return true;
     }
@@ -31,6 +34,7 @@ public static class BeachSceneFlow
         Chapter = pendingChapter = chapter;
         pendingResume = false;
         pendingTacticalPrototype = tacticalPrototype;
+        pendingPractice = null;
         Time.timeScale = 1f;
         sceneTransition = SceneManager.LoadSceneAsync(BattleScene, LoadSceneMode.Single);
         sceneTransition.allowSceneActivation = !deferActivation;
@@ -40,8 +44,16 @@ public static class BeachSceneFlow
     {
         if (IsTransitioning) return null;
         pendingChapter = 0; pendingResume = pendingTacticalPrototype = TacticalPrototype = false; Time.timeScale = 1f;
+        Practice = pendingPractice = null;
         sceneTransition = SceneManager.LoadSceneAsync(MenuScene, LoadSceneMode.Single);
         sceneTransition.allowSceneActivation = !deferActivation;
         return sceneTransition;
+    }
+    public static AsyncOperation LaunchPractice(BeachShopTrialSpec spec)
+    {
+        if (spec == null) return null;
+        var operation = Launch(1);
+        if (operation != null) pendingPractice = spec;
+        return operation;
     }
 }

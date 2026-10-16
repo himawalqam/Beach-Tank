@@ -62,7 +62,7 @@ public sealed class BeachMainMenu : MonoBehaviour
             chapterSelectButton.onClick.AddListener(OpenChapters);
         }
         layoutButton.onClick.AddListener(() => layoutEditor.Open(profile));
-        charactersButton.onClick.AddListener(() => { selectedCharacter = Mathf.Max(0, System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter)); BeachUITransition.Set(characterPanel, true); RenderCharacter(); if (characterScroll != null) characterScroll.Show(selectedCharacter); });
+        charactersButton.onClick.AddListener(() => { selectedCharacter = Mathf.Max(0, System.Array.FindIndex(characters.characters, e => e.id == profile.selectedCharacter)); BeachUITransition.Set(characterPanel, true); RenderCharacter(); if (characterScroll != null) characterScroll.Show(0); });
         closeCharacters.onClick.AddListener(() => BeachUITransition.Set(characterPanel, false));
         unlockCharacter.onClick.AddListener(ClaimCharacter);
         if (characterInfo != null) characterInfo.onClick.AddListener(() => characterProfile.Open(characters.characters[selectedCharacter]));
@@ -104,11 +104,16 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void Render()
     {
-        if (buildVersionLabel != null) buildVersionLabel.text = "V" + Application.version + (BeachRuntimeCapabilities.DeveloperVersion ? " · 开发者版本\n角色武器关卡全开放" : " · 正式版本\n海晶解锁 · 逐章通关");
+        if (buildVersionLabel != null)
+        {
+            bool developer = BeachRuntimeCapabilities.DeveloperVersion;
+            buildVersionLabel.gameObject.SetActive(developer);
+            if (developer) buildVersionLabel.text = "V" + Application.version + " · 开发者版本\n角色武器关卡全开放";
+        }
         wallet.text = progress.Coins.ToString("N0") + " 金币   ·   " + progress.Crystals + " 海晶";
         if (supportButton != null)
         {
-            supportButton.GetComponentInChildren<TextMeshProUGUI>().text = "视频 · 海晶 +1\n<size=75%>今日剩余 " + progress.CampRewardsRemaining(BeachRewardService.UtcDay) + "/" + BeachRewardService.CampDailyLimit + "</size>";
+            supportButton.GetComponentInChildren<TextMeshProUGUI>().text = "支持作者\n<size=70%>海晶+1 · " + progress.CampRewardsRemaining(BeachRewardService.UtcDay) + "/" + BeachRewardService.CampDailyLimit + "</size>";
             supportButton.interactable = !busy && rewards.CanOffer(BeachRewardPlacement.CampCrystal, BeachRewardService.UtcDay);
         }
         var hero = characters.Find(profile.selectedCharacter);
@@ -144,7 +149,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         var entry = characters.characters[selectedCharacter]; bool owned = OwnsCharacter(selectedCharacter);
         var heading = characterPanel.transform.Find("Card/Title").GetComponent<TextMeshProUGUI>();
         heading.text = "角色收藏 / " + System.Array.FindAll(characters.characters,e => !e.Retired).Length;
-        characterDetail.text = entry.title + " · " + entry.specialty + "\n" + (!entry.Available ? "素材尚未就绪" : owned ? "已解锁 · 可直接出击" : "海岸商店 · " + CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "永久解锁");
+        characterDetail.text = entry.title + " · " + entry.specialty + "\n" + (!entry.Available ? "素材尚未就绪" : owned ? "已解锁 · 可直接出击" : "角色收藏 · " + CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "永久解锁");
         unlockCharacter.interactable = entry.Available && !owned && BeachEconomy.CanBuyCharacter(progress, selectedCharacter);
         unlockCharacter.GetComponentInChildren<TextMeshProUGUI>().text = !entry.Available ? "素材未就绪" : owned ? "已选用" : CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "解锁";
         for (int i = 0; i < characterButtons.Length && i < characters.characters.Length; i++)
@@ -158,6 +163,7 @@ public sealed class BeachMainMenu : MonoBehaviour
             if (portrait != null) portrait.GetComponent<UnityEngine.UI.Image>().sprite = item.portrait;
             BeachUIVariant.State(characterButtons[i], !OwnsCharacter(i), profile.selectedCharacter == item.id);
         }
+        if (characterButtons.Length > BeachCharacterCatalog.DefaultIndex) characterButtons[BeachCharacterCatalog.DefaultIndex].transform.SetAsFirstSibling();
         if (characterScroll != null) characterScroll.Layout();
     }
     private void ClaimCharacter()
@@ -191,7 +197,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     public void RequestPurchaseWeapon(int index, System.Action<bool> completed)
     {
         if (busy || CrystalConfirmationOpen || index < 0 || index >= BeachWeaponCatalog.Count) return;
-        if (BeachEconomy.OwnsWeapon(progress,index)) { completed?.Invoke(PurchaseWeapon(index)); return; }
+        if (BeachEconomy.OwnsWeapon(progress,index) || BeachWeaponCatalog.Cost(index) == 0) { completed?.Invoke(PurchaseWeapon(index)); return; }
         crystalConfirmation.Open("永久解锁 " + BeachWeaponCatalog.Title(index), BeachWeaponCatalog.Cost(index), progress.Crystals,
             () => completed?.Invoke(PurchaseWeapon(index)));
     }
@@ -213,16 +219,24 @@ public sealed class BeachMainMenu : MonoBehaviour
         {
             bool selected = BeachEconomy.SelectWeapon(progress,index); if (selected) Render(); return selected;
         }
-        bool result = progress.OwnsWeapon(index) ? progress.SelectWeapon(index) : progress.BuyWeapon(index);
-        if (!result) return false;
-        if (!BeachProgressStore.Save(progress)) { progress.CopyFrom(BeachProgressStore.Load()); Render(); return false; }
-        if (soundscape != null) soundscape.Play(BeachAudioCue.Collect); Render(); return true;
+        return CommitShop(p => p.OwnsWeapon(index) ? p.SelectWeapon(index) : p.BuyWeapon(index));
     }
     public bool PurchaseUpgrade()
     {
-        if (busy || !progress.BuyMastery(BeachEconomy.SelectedWeapon(progress))) return false;
-        if (!BeachProgressStore.Save(progress)) { progress.CopyFrom(BeachProgressStore.Load()); Render(); return false; }
-        if (soundscape != null) soundscape.Play(BeachAudioCue.Collect); Render(); return true;
+        return CommitShop(p => p.BuyMastery(BeachEconomy.SelectedWeapon(p)));
+    }
+    public bool CommitShop(System.Func<BeachProgress, bool> transaction)
+    {
+        if (busy) return false;
+        var next = progress.Copy();
+        if (!transaction(next) || !BeachProgressStore.Save(next)) return false;
+        progress.CopyFrom(next); Render();
+        if (soundscape != null) soundscape.Play(BeachAudioCue.Collect);
+        return true;
+    }
+    public void ConfirmShop(string title, int crystals, System.Action action)
+    {
+        if (!busy && !CrystalConfirmationOpen) crystalConfirmation.Open(title, crystals, progress.Crystals, action);
     }
     private void RequestAd(BeachRewardPlacement placement, string reward)
     {

@@ -20,6 +20,8 @@ public sealed class PlayerInputRouter : MonoBehaviour
     private static bool previousMouseSimulation;
     private bool ownsMouseSimulation;
     public bool GameplayEnabled { get; private set; }
+    public bool SkillTargeting { get; private set; }
+    public void SetSkillTargeting(bool value) { SkillTargeting = GameplayEnabled && value; touchLook = Vector2.zero; }
     public bool TouchPreview { get; private set; }
     public bool UsesTouch => Application.isMobilePlatform || TouchPreview || Input.touchCount > 0;
     public Vector2 Move { get; private set; }
@@ -109,7 +111,7 @@ public sealed class PlayerInputRouter : MonoBehaviour
         LookDegrees = touchLook;
         touchLook = Vector2.zero;
         // Mouse sensitivity remains on CameraFollow; touch deltas are already expressed in degrees.
-        bool fire = touchFire || (mouse && !waitForMouseRelease && Input.GetKey(fireKey));
+        bool fire = !SkillTargeting && (touchFire || (mouse && !waitForMouseRelease && Input.GetKey(fireKey)));
         FirePressed = fire && !FireHeld;
         FireReleased = !fire && FireHeld;
         FireHeld = fire;
@@ -130,6 +132,7 @@ public sealed class PlayerInputRouter : MonoBehaviour
 
     private void ClearTouch()
     {
+        SkillTargeting = false;
         touchMove = touchLook = Vector2.zero;
         fireOwners.Clear();
         touchFire = touchAim = touchCrouch = touchRun = jumpQueued = reloadQueued = false;

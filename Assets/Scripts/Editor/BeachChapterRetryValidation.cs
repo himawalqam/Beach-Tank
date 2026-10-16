@@ -181,11 +181,11 @@ public static class BeachChapterRetryValidation
                 Check(adventure.Energy.DashUsesRemaining==3 && adventure.Energy.Dash==100 && owner.Progress.Crystals==before-2,"One crystal restores three dash uses with capacity cap",log);
                 combat.RestoreAmmo(0,0); owner.OpenSupply(); owner.SkipSupply();
                 var refill=Get<UnityEngine.UI.Button>(view,"ammoRefillButton"); Check(refill.gameObject.activeSelf && owner.AmmoRefillAvailable,"Closing empty-ammo popup exposes lower-left refill button",log);
-                refill.onClick.Invoke(); before=owner.Progress.Crystals; owner.ChooseSupply(0);
-                Check(owner.CrystalConfirmationOpen && combat.TotalAmmo==0 && owner.Progress.Crystals==before,"Ammo purchase waits for crystal confirmation",log);
-                view.CloseCrystalConfirmation(); Check(combat.TotalAmmo==0 && owner.Progress.Crystals==before,"Cancelling ammo purchase changes neither wallet nor ammunition",log);
-                owner.ChooseSupply(0); Get<BeachCrystalConfirmation>(view,"crystalConfirmation").Confirm();
-                Check(combat.ReserveAmmo==60 && owner.Progress.Crystals==before-1 && !refill.gameObject.activeSelf && owner.Run.Phase==BeachRunPhase.Combat,"Confirmed ammo purchase grants 60 reserve rounds for one crystal and hides button",log);
+                refill.onClick.Invoke(); before=owner.Progress.Crystals; int ammoCoins=owner.Progress.Coins;
+                memory.FailWrite=true;owner.ChooseSupply(0);memory.FailWrite=false;
+                Check(combat.TotalAmmo==0 && owner.Progress.Coins==ammoCoins && owner.Progress.Crystals==before,"Failed ammo save grants nothing and preserves both currencies",log);
+                owner.ChooseSupply(0);
+                Check(!owner.CrystalConfirmationOpen && combat.ReserveAmmo==120 && owner.Progress.Coins==ammoCoins-100 && owner.Progress.Crystals==before && !refill.gameObject.activeSelf && owner.Run.Phase==BeachRunPhase.Combat,"Ammo purchase grants 120 reserve rounds for 100 coins and hides button",log);
                 foreach(int gun in new[]{0,1,2,3}) { combat.ConfigureAdventure(gun,1); combat.ApplyRunStats(owner.Run,0); Check(combat.CurrentFireMode==BeachWeaponCatalog.Mode(gun),"Weapon has its required firing mode " + gun,log); }
                 owner.Run.Menu(); Set(owner,"selectedChapter",9); owner.StartRun();
                 var escort=owner.GetComponent<BeachChapterMission>().Escort; Check(escort!=null,"Real escort chapter creates a repairable boat",log);

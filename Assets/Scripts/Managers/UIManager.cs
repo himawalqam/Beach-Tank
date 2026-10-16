@@ -48,7 +48,7 @@ public class UIManager : MonoBehaviour
             if (healthText != null && lastHealth != value)
             {
                 lastHealth = value;
-                healthText.text = $"{value:000} <size=55%>/ {Mathf.CeilToInt(playerHealth.MaxHealth)}</size>";
+                healthText.text = $"{value} <size=65%>/ {Mathf.CeilToInt(playerHealth.MaxHealth)}</size>";
             }
             float fraction = Mathf.Clamp01(playerHealth.CurrentHealth / Mathf.Max(1f, playerHealth.MaxHealth));
             bool changed = Mathf.Abs(fraction - previousFraction) > 0.0001f;

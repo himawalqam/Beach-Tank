@@ -11,6 +11,9 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
     private EnemyDirector enemies;
     private float durability = 35f, readyAt;
     private int cannonShots = 3;
+    private int ammoAmount = 24;
+    public int AmmoAmount => ammoAmount;
+    public void SetAmmoAmount(int amount) => ammoAmount = Mathf.Clamp(amount,1,WeaponAmmo.ReserveLimit);
     private bool used;
     public bool ChainEnabled { get; set; }
     public Kind PropKind => kind;
@@ -29,7 +32,7 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
     }
     public float CurrentHealth => used ? 0f : durability;
     public string ActionTitle => kind == Kind.AmmoCrate ? "拾取弹药" : kind == Kind.MedicineChest ? "打开急救箱" : kind == Kind.PowderBarrel ? "引爆火药桶" : "发射岸防炮";
-    public string Hint => kind == Kind.AmmoCrate ? "备弹 +24 · 免费" : kind == Kind.MedicineChest ? "恢复 20 生命 · 免费"
+    public string Hint => kind == Kind.AmmoCrate ? "备弹 +" + ammoAmount + " · 免费" : kind == Kind.MedicineChest ? "恢复 20 生命 · 免费"
         : kind == Kind.PowderBarrel ? "爆炸范围 6 米 · 也可射击引爆" : "近处敌人受击 · 剩余 " + cannonShots + " 发";
     public void Initialize(Kind type, Transform avatar, PlayerCombat weapon, Health health, EnemyDirector director)
     { kind = type; player = avatar; combat = weapon; playerHealth = health; enemies = director; }
@@ -54,7 +57,7 @@ public sealed class BeachInteractiveProp : MonoBehaviour, IDamageable
     {
         if (!CanUse) return false;
         if (kind == Kind.Cannon) return FireCannon();
-        if (kind == Kind.AmmoCrate) combat.AddReserveAmmo(24);
+        if (kind == Kind.AmmoCrate) combat.AddReserveAmmo(ammoAmount);
         else if (kind == Kind.MedicineChest) playerHealth.Heal(20f);
         else { used = true; Detonate(); }
         if (kind != Kind.PowderBarrel) BeachVfx.Play(BeachVfx.Cue.Collect, transform.position + Vector3.up * .5f);

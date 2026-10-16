@@ -57,6 +57,7 @@ public class CameraFollow : MonoBehaviour
     private Vector3 currentCameraPosition;
     private PlayerController playerController;
     public Quaternion PlanarRotation => Quaternion.Euler(0f, yaw, 0f);
+    private float CameraDelta => inputSource != null && inputSource.SkillTargeting ? Time.unscaledDeltaTime : Time.deltaTime;
     public void BindPlayer(Transform avatar, PlayerInputRouter source) { target = avatar; inputSource = source; playerController = avatar.GetComponent<PlayerController>(); }
 
     // --- 真实后坐力状态 ---
@@ -116,6 +117,7 @@ public class CameraFollow : MonoBehaviour
 
     private void HandleMouseInput()
     {
+        float deltaTime = CameraDelta;
         bool mouseAllowed = inputSource == null || (!inputSource.UsesTouch && Cursor.lockState == CursorLockMode.Locked);
         float mouseX = mouseAllowed ? Input.GetAxis("Mouse X") : 0f;
         float mouseY = mouseAllowed ? Input.GetAxis("Mouse Y") : 0f;
@@ -133,20 +135,21 @@ public class CameraFollow : MonoBehaviour
 
         // 【核心打击感】：将后坐力速度平滑地注入真实的视角中
         // 这会让准星真实地“飘高”，玩家必须手动下拉鼠标来压枪
-        pitch += recoilPitchVelocity * Time.deltaTime * recoilSnappiness;
-        yaw += recoilYawVelocity * Time.deltaTime * recoilSnappiness;
+        pitch += recoilPitchVelocity * deltaTime * recoilSnappiness;
+        yaw += recoilYawVelocity * deltaTime * recoilSnappiness;
 
         // 后坐力势能快速衰减，形成爆发后的顿挫感
-        recoilPitchVelocity = Mathf.Lerp(recoilPitchVelocity, 0f, Time.deltaTime * recoilSnappiness);
-        recoilYawVelocity = Mathf.Lerp(recoilYawVelocity, 0f, Time.deltaTime * recoilSnappiness);
+        recoilPitchVelocity = Mathf.Lerp(recoilPitchVelocity, 0f, deltaTime * recoilSnappiness);
+        recoilYawVelocity = Mathf.Lerp(recoilYawVelocity, 0f, deltaTime * recoilSnappiness);
 
         pitch = Mathf.Clamp(pitch, isAiming ? aimMinPitch : minPitch, isAiming ? aimMaxPitch : maxPitch);
     }
 
     private void FollowTarget()
     {
+        float deltaTime = CameraDelta;
         bool isAiming = playerController != null && playerController.IsAiming;
-        float transitionT = 1f - Mathf.Exp(-aimTransitionSpeed * Time.deltaTime);
+        float transitionT = 1f - Mathf.Exp(-aimTransitionSpeed * deltaTime);
         currentDistance = Mathf.Lerp(currentDistance, isAiming ? aimDistance : distance, transitionT);
         currentSideOffset = Mathf.Lerp(currentSideOffset, isAiming ? aimSideOffset : sideOffset, transitionT);
         currentTargetHeight = Mathf.Lerp(currentTargetHeight, isAiming ? aimTargetHeight : targetHeight, transitionT);
@@ -166,19 +169,19 @@ public class CameraFollow : MonoBehaviour
         Vector3 desiredCameraPosition = targetPosition + backwardOffset + shoulderOffset + heightOffset;
         desiredCameraPosition = CheckCameraCollision(targetPosition, desiredCameraPosition);
 
-        currentCameraPosition = Vector3.SmoothDamp(currentCameraPosition, desiredCameraPosition, ref positionVelocity, positionSmoothTime);
+        currentCameraPosition = Vector3.SmoothDamp(currentCameraPosition, desiredCameraPosition, ref positionVelocity, positionSmoothTime, Mathf.Infinity, deltaTime);
 
         // 【核心打击感】：摄像机向后的弹簧缓冲反馈（模拟枪托撞击肩膀再恢复的过程）
-        kickOffset = Mathf.SmoothDamp(kickOffset, 0f, ref kickVelocity, kickBackSmoothTime);
+        kickOffset = Mathf.SmoothDamp(kickOffset, 0f, ref kickVelocity, kickBackSmoothTime, Mathf.Infinity, deltaTime);
         Vector3 kickPositionOffset = cameraRotation * Vector3.back * kickOffset;
 
         // 将后撞位移叠加到摄像机最终位置上
         float impact = impactRemaining > 0f ? Mathf.Sin((.18f - impactRemaining) * 95f) * (impactRemaining / .18f) : 0f;
-        impactRemaining = Mathf.Max(0f, impactRemaining - Time.deltaTime);
+        impactRemaining = Mathf.Max(0f, impactRemaining - deltaTime);
         transform.position = currentCameraPosition + kickPositionOffset + cameraRotation * new Vector3(impact * .045f, impact * .025f, 0f);
 
         Quaternion baseRotation = Quaternion.Slerp(transform.rotation * Quaternion.Inverse(impactRotation), cameraRotation,
-            1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.001f, rotationSmoothTime)));
+            1f - Mathf.Exp(-deltaTime / Mathf.Max(0.001f, rotationSmoothTime)));
         impactRotation = Quaternion.Euler(0f, 0f, impact * 1.2f); transform.rotation = baseRotation * impactRotation;
     }
 

@@ -25,6 +25,10 @@ public sealed partial class BeachBossController
     private float dragonClock, dragonWarning, dragonRecovery, dragonGuardUntil, dragonLandDuration = 2.5f;
     private Vector3 dragonFrom, dragonTo, dragonForward, dragonVisualRest, dragonPrevious;
     private bool dragonHit, dragonFlying, dragonVisualCached;
+    public const float HornRushSpeed = 18f, HornRushRange = 24f;
+    public static Vector3 StepHornRush(Vector3 position,Vector3 destination,float delta,float movementFactor) => Vector3.MoveTowards(position,destination,Mathf.Max(0f,delta)*HornRushSpeed*Mathf.Clamp(movementFactor,.5f,1f));
+    private UnityEngine.AI.NavMeshAgent dragonRushAgent;
+    private BeachEnemyStatus dragonRushStatus;
     private LineRenderer dragonShape;
     private ParticleSystem dragonFlame;
     public bool UsesDragonRig => usesDragonRig;
@@ -78,7 +82,11 @@ public sealed partial class BeachBossController
             if (combat != null && !combat.TrySpecialAttack(now,6f)) return;
             BeginDragonSkill(DragonSkillAt(dragonKind,dragonSequence++));
         }
+        if (dragonPhase == 0) return;
+        RefreshBossFacing();
         dragonClock += delta;
+        if (dragonPhase == 4)
+        { if (dragonClock >= HornRushRecovery) FinishDragon(now); return; }
         if (dragonPhase == 1 && dragonSkill == BeachDragonSkill.LeapSlam)
         {
             var agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
@@ -96,9 +104,19 @@ public sealed partial class BeachBossController
         {
             if (dragonSkill == BeachDragonSkill.HornRush)
             {
-                if (!dragonHit && BeachEnemyArchetype.SegmentDistance(player.position,dragonPrevious,transform.position) <= 2f && Mathf.Abs(player.position.y-transform.position.y) < 2f)
+                Vector3 position = transform.position;
+                if (dragonRushAgent != null && dragonRushAgent.enabled && dragonRushAgent.isOnNavMesh)
+                {
+                    float factor = dragonRushStatus != null ? dragonRushStatus.MovementFactor : 1f;
+                    Vector3 origin = dragonRushAgent.nextPosition;
+                    dragonRushAgent.Move(StepHornRush(origin,dragonTo,delta,factor)-origin);
+                    position = dragonRushAgent.nextPosition;
+                }
+                if (!dragonHit && BeachEnemyArchetype.SegmentDistance(player.position,dragonPrevious,position) <= 2f && Mathf.Abs(player.position.y-position.y) < 2f)
                 { HitDragonPlayer(26f); dragonHit = true; }
-                dragonPrevious = transform.position;
+                dragonPrevious = position;
+                Vector3 remaining = dragonTo-position; remaining.y = 0f;
+                if (remaining.sqrMagnitude <= .04f) { BeginDragonRecovery(); return; }
             }
             if (dragonSkill == BeachDragonSkill.AirRain)
             {
@@ -115,7 +133,7 @@ public sealed partial class BeachBossController
             {
                 if (dragonFlame != null) dragonFlame.Stop(true,ParticleSystemStopBehavior.StopEmitting);
                 if (dragonFlying) { DragonPose("Land"); dragonPhase = 3; dragonClock = 0f; return; }
-                FinishDragon(now);
+                if (dragonSkill == BeachDragonSkill.HornRush) BeginDragonRecovery(); else FinishDragon(now);
             }
         }
         else if (dragonPhase == 3)
@@ -128,9 +146,9 @@ public sealed partial class BeachBossController
     {
         dragonSkill = skill; dragonPhase = 1; dragonClock = 0f; dragonHit = false; dragonReleases = 0; Telegraphing = true;
         dragonAttackCount = Enraged ? 5 : 3;
-        if (combat != null) combat.ArchetypeStop();
+        if (combat != null) combat.BossActionStop();
         dragonFrom = GroundVariant(transform.position); Vector3 direction = player.position-transform.position; direction.y = 0f;
-        dragonForward = direction.sqrMagnitude > .01f ? direction.normalized : transform.forward; transform.rotation = Quaternion.LookRotation(dragonForward);
+        dragonForward = direction.sqrMagnitude > .01f ? direction.normalized : transform.forward; LockBossFacing(dragonForward);
         dragonTo = GroundVariant(player.position); dragonWarning = skill == BeachDragonSkill.AirRain ? 2.9f : skill == BeachDragonSkill.WingGust ? 1.8f : 1.3f;
         dragonRecovery = skill == BeachDragonSkill.HornRush ? 1.4f : skill == BeachDragonSkill.AirRain ? 2.2f : skill == BeachDragonSkill.Guard ? 3f : 1.8f;
         dragonFlying = skill == BeachDragonSkill.AirRain && dragonKind != BeachDragonKind.Nightmare;
@@ -138,8 +156,10 @@ public sealed partial class BeachBossController
         { DragonSector(skill == BeachDragonSkill.Claw ? 7f : 18f,skill == BeachDragonSkill.Claw ? 65f : 30f); DragonPose(skill == BeachDragonSkill.Claw ? "Claw Attack" : "Flame Attack"); }
         else if (skill == BeachDragonSkill.HornRush)
         {
-            Vector3 destination; if (combat != null && combat.TryChargeDestination(dragonForward,10f,out destination)) dragonTo = destination;
-            else dragonTo = dragonFrom+dragonForward*Mathf.Min(10f,Vector3.Distance(dragonFrom,dragonTo));
+            float distance = Mathf.Clamp(Vector3.ProjectOnPlane(dragonTo-dragonFrom,Vector3.up).magnitude+1.5f,6f,HornRushRange);
+            Vector3 destination;
+            if (combat == null || !combat.TryChargeDestination(dragonForward,distance,out destination)) { FinishDragon(Time.time); return; }
+            dragonTo = destination;
             RectWarning(0,dragonFrom,dragonTo,2f,new Color(1f,.3f,.12f)); DragonPose("Horn Attack");
         }
         else if (skill == BeachDragonSkill.WingGust)
@@ -185,9 +205,11 @@ public sealed partial class BeachBossController
         }
         if (dragonSkill == BeachDragonSkill.HornRush)
         {
-            dragonPrevious=transform.position;
-            if(combat!=null)combat.ArchetypeMove(dragonTo);
-            var agent=GetComponent<UnityEngine.AI.NavMeshAgent>(); if(agent!=null){originalRushSpeed=agent.speed; rushAgent=agent; agent.speed=9f;}
+            dragonRushAgent=GetComponent<UnityEngine.AI.NavMeshAgent>();dragonRushStatus=GetComponent<BeachEnemyStatus>();
+            if(dragonRushAgent==null || !dragonRushAgent.enabled || !dragonRushAgent.isOnNavMesh) { FinishDragon(now); return; }
+            dragonRushAgent.isStopped=true;dragonRushAgent.ResetPath();dragonPrevious=dragonRushAgent.nextPosition;
+            // The slowest supported status is 50%; arrival normally ends the rush much sooner.
+            dragonRecovery=Vector3.Distance(dragonPrevious,dragonTo)/(HornRushSpeed*.5f)+.3f;
             return;
         }
         bool hit = dragonSkill == BeachDragonSkill.Claw ? DragonConeHits(player.position,dragonFrom,dragonForward,7f,65f)
@@ -242,6 +264,8 @@ public sealed partial class BeachBossController
         dragonPhase=0; dragonClock=0f; dragonGuardUntil=0f; dragonFlying=false; Telegraphing=false; HideDragonWarnings(); RestoreRushSpeed();
         if(dragonVisual!=null)dragonVisual.localPosition=dragonVisualRest;
         if(dragonFlame!=null)dragonFlame.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-        if(combat!=null){combat.ArchetypeStop();combat.EndSpecialAttack();}
+        if(combat!=null){combat.BossActionStop();combat.EndSpecialAttack();}
+        dragonRushAgent=null;dragonRushStatus=null;
+        if (!ArmorStunned) RestoreBossFacing();
     }
 }

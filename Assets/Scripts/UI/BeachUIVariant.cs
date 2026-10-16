@@ -28,7 +28,7 @@ public sealed class BeachUIVariant : MonoBehaviour
         bool water = build==BeachBuild.TideRounds || build==BeachBuild.ElectricEel || build==BeachBuild.TidalShield;
         bool powder = build==BeachBuild.PowderRounds || build==BeachBuild.ChainPowder;
         if (accent != null) accent.color = water ? Sea : powder ? Gold : Ink;
-        if (icon != null) { icon.sprite = water ? waterIcon : powder ? powderIcon : build==BeachBuild.TacticalReload ? reloadIcon : fireIcon; icon.color=Ink; }
+        if (icon != null) { icon.sprite = water ? waterIcon : powder ? powderIcon : build==BeachBuild.TacticalReload ? reloadIcon : fireIcon; icon.color=GetComponentInParent<BeachBreezeSkin>() != null ? BeachBreezeSkin.Text : Ink; }
     }
     public static void State(Button button, bool locked, bool selected)
     { if (button != null) { var variant=button.GetComponent<BeachUIVariant>(); if(variant!=null)variant.SetState(locked,selected); } }

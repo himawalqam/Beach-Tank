@@ -1,0 +1,50 @@
+49 installation checks passed in Edit Mode.
+PASS Battery pickup remains a click action
+PASS A click alone cannot auto-install the battery
+PASS No hold means no installation
+PASS Repeated held input advances without resetting the clock
+PASS Release rolls progress back smoothly
+PASS Second chapter does not complete before one accumulated second
+PASS One second installs the first station; the second remains required
+PASS Second battery remains available
+PASS Both stations complete and retire the progress indicator
+PASS Chapter 7 scales duration to 1.5 seconds
+PASS Later installation cannot finish early: chapter 7
+PASS Later installation completes at its authored duration: chapter 7
+PASS Later linked/repair objective still completes: chapter 7
+PASS Chapter 22 scales duration to 2 seconds
+PASS Later installation cannot finish early: chapter 22
+PASS Later installation completes at its authored duration: chapter 22
+PASS Later linked/repair objective still completes: chapter 22
+PASS Linked-device timeout still resets its own node sequence
+PASS Authored hold button drives the real radial indicator
+PASS An unrelated finger cannot release installation
+PASS Matching release rolls back; its trailing click cannot restart installation
+PASS Sliding off the button releases the hold
+PASS Focus loss releases the owning finger
+PASS Pause hides the ring and rejects new holds
+PASS Resume does not restore a stale held gesture
+PASS A fully rolled-back installation hides the ring
+PASS Installation ring stays within the safe area at (960, 540)
+PASS Ring does not overlap the interaction hint at (960, 540)
+PASS Percent fits at (960, 540)
+PASS Caption fits at (960, 540)
+PASS Ring cannot intercept gameplay touches at (960, 540)
+PASS Installation ring stays within the safe area at (1600, 900)
+PASS Ring does not overlap the interaction hint at (1600, 900)
+PASS Percent fits at (1600, 900)
+PASS Caption fits at (1600, 900)
+PASS Ring cannot intercept gameplay touches at (1600, 900)
+PASS Installation ring stays within the safe area at (2400, 1080)
+PASS Ring does not overlap the interaction hint at (2400, 1080)
+PASS Percent fits at (2400, 1080)
+PASS Caption fits at (2400, 1080)
+PASS Ring cannot intercept gameplay touches at (2400, 1080)
+PASS Installation ring stays within the safe area at (1440, 1080)
+PASS Ring does not overlap the interaction hint at (1440, 1080)
+PASS Percent fits at (1440, 1080)
+PASS Caption fits at (1440, 1080)
+PASS Ring cannot intercept gameplay touches at (1440, 1080)
+PASS Leaving station range rolls back instead of installing remotely
+PASS Successful release cannot collect the next battery automatically
+PASS Cloned ammo-refill button never inherits installation input

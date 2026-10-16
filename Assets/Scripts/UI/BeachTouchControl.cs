@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public enum BeachTouchAction { Move, Look, Fire, Aim, Jump, Reload, Crouch, Run }
+public enum BeachTouchAction { Move, Look, Fire, Aim, Jump, Reload, Crouch, Run, Mark }
 
 public sealed class BeachTouchControl : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IDragHandler, IInitializePotentialDragHandler
 {
@@ -21,6 +21,7 @@ public sealed class BeachTouchControl : MonoBehaviour, IPointerDownHandler, IPoi
     private UnityEngine.UI.Image graphic;
     private Color restingTint;
     private bool lastActive;
+    private BeachMarkTargeting markTargeting;
     public bool IsPressed => pointer != int.MinValue;
     public BeachTouchAction Action => action;
     public PlayerInputRouter InputSource => input;
@@ -43,6 +44,10 @@ public sealed class BeachTouchControl : MonoBehaviour, IPointerDownHandler, IPoi
     {
         input = source; action = controlAction; stickKnob = knob; CacheStick();
     }
+    public void ConfigureMark(PlayerInputRouter source, BeachMarkTargeting targeting)
+    {
+        Release(); Configure(source, BeachTouchAction.Mark); markTargeting = targeting;
+    }
 
     public void OnInitializePotentialDrag(PointerEventData eventData) => eventData.useDragThreshold = false;
     public void OnPointerDown(PointerEventData eventData)
@@ -51,6 +56,9 @@ public sealed class BeachTouchControl : MonoBehaviour, IPointerDownHandler, IPoi
         pointer = eventData.pointerId;
         switch (action)
         {
+            case BeachTouchAction.Mark:
+                if (markTargeting == null || !markTargeting.BeginAim(GetInstanceID())) { pointer = int.MinValue; return; }
+                break;
             case BeachTouchAction.Move:
                 if (stickBase != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, eventData.position, eventData.pressEventCamera, out Vector2 center))
                 {
@@ -75,7 +83,7 @@ public sealed class BeachTouchControl : MonoBehaviour, IPointerDownHandler, IPoi
     {
         if (eventData.pointerId != pointer || input == null || !input.GameplayEnabled) return;
         if (action == BeachTouchAction.Move) UpdateStick(eventData);
-        else if (action == BeachTouchAction.Look || action == BeachTouchAction.Fire && dragAim)
+        else if (action == BeachTouchAction.Look || action == BeachTouchAction.Mark && markTargeting != null && markTargeting.IsAiming || action == BeachTouchAction.Fire && dragAim)
             input.AddLook(BeachTouchMath.LookDelta(eventData.delta, Screen.width, Screen.height, degreesPerScreen));
     }
 
@@ -88,9 +96,24 @@ public sealed class BeachTouchControl : MonoBehaviour, IPointerDownHandler, IPoi
         if (stickKnob != null) stickKnob.anchoredPosition = move * stickRadius;
     }
 
-    public void OnPointerUp(PointerEventData eventData) { if (eventData.pointerId == pointer) Release(); }
-    private void Release()
+    public void OnPointerUp(PointerEventData eventData)
     {
+        if (eventData.pointerId != pointer) return;
+        bool commit = true;
+        if (action == BeachTouchAction.Mark)
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                var touch = Input.GetTouch(i);
+                if (touch.fingerId == pointer && touch.phase == TouchPhase.Canceled) commit = false;
+            }
+        Release(commit);
+    }
+    private void Release(bool commit = false)
+    {
+        if (action == BeachTouchAction.Mark && markTargeting != null && pointer != int.MinValue)
+        {
+            if (commit) markTargeting.ReleaseAim(GetInstanceID()); else markTargeting.Cancel();
+        }
         if (input != null)
         {
             if (action == BeachTouchAction.Move) input.SetMove(Vector2.zero);

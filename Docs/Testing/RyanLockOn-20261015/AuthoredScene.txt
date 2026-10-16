@@ -1,0 +1,17 @@
+16 authored Ryan/controller checks passed; Edit Mode and in-memory stores.
+PASS Actual selected Ryan initializes the mark-targeting owner
+PASS Authored skill button is active and automatically bound to Ryan's actual input
+PASS Authored button has no old persistent callback that can duplicate release
+PASS uGUI pointer dispatch starts targeting through the authored skill button
+PASS uGUI drag dispatch keeps actual Ryan's camera input responsive
+PASS Actual targeting overlay is visible and does not intercept other touch controls
+PASS Authored aiming HUD typography fits at 960x540
+PASS Authored aiming HUD typography fits at 1600x900
+PASS Authored aiming HUD typography fits at 2400x1080
+PASS Authored aiming HUD typography fits at 1440x1080
+PASS Real controller pause cancels targeting and restores physics before staying paused
+PASS Releasing the old finger cannot unpause or spend a skill
+PASS Real resume returns to normal gameplay speed
+PASS Targeting can begin again after pause and resume
+PASS Actual death/revive transition cancels held targeting without resuming the world
+PASS Dead-player pointer release cannot consume or unpause

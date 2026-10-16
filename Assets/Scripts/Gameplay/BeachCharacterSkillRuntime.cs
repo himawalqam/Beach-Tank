@@ -4,6 +4,7 @@ using UnityEngine.AI;
 /// <summary>Character-specific effects owned by the player. Temporary world effects never enter saves.</summary>
 public sealed class BeachCharacterSkillRuntime : MonoBehaviour
 {
+    public const float MarkRange = 40f;
     private PlayerCombat combat;
     private Health health;
     private readonly HitscanWeapon query = new HitscanWeapon();
@@ -17,7 +18,7 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
     private float grenadeStarted;
     private readonly System.Collections.Generic.List<BeachSkillVisual> effects = new System.Collections.Generic.List<BeachSkillVisual>();
     public void Configure(PlayerCombat weapon, Health hp) { combat = weapon; health = hp; }
-    public bool TryActivate(BeachCharacterSkill skill)
+    public bool TryActivate(BeachCharacterSkill skill, Health selectedTarget = null)
     {
         if (combat == null || health == null || health.IsDead) return false;
         FailureMessage = "请瞄准可见敌人后释放技能";
@@ -62,7 +63,8 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
                 health.Heal(40f); health.ReduceDamage(.65f, 5f); BeachChapterMission.SupportNearby(transform.position,6f,45f,0f,0f);
                 BeachAbilityRing.Create(transform.position, new Color(.3f,1f,.5f), 2f); EnsureBuffVisuals(); break;
             case BeachCharacterSkill.Mark:
-                Health target = AimedEnemy(40f); if (target == null) return false;
+                Health target = selectedTarget != null ? selectedTarget : AimedEnemy(MarkRange);
+                if (!CanMarkTarget(target)) return false;
                 combat.Mark(target, 8f); BeachAbilityRing.Create(target.transform.position, new Color(1f,.35f,.25f), 1.3f);
                 var markedAI = target.GetComponent<EnemyAI>(); if (markedAI != null) markedAI.InterruptAttack(1.25f);
                 var markedBoss = target.GetComponent<BeachBossController>(); if (markedBoss != null) { markedBoss.InterruptSkill(1.25f); BeachChapterMission.InterruptBossAttack(markedBoss); }
@@ -250,6 +252,18 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
         Vector3 origin = transform.position + Vector3.up; RaycastHit hit;
         if (!query.TryGetHit(new Ray(origin, (combat.WeaponAimTarget - origin).normalized), range, Physics.DefaultRaycastLayers, transform, out hit)) return null;
         var enemy = hit.collider.GetComponentInParent<EnemyAI>(); return enemy != null && enemy.State != EnemyAI.AIState.Dead ? enemy.GetComponent<Health>() : null;
+    }
+    public static Vector3 MarkPoint(Health target)
+    {
+        var body = target.GetComponent<Collider>();
+        return body != null ? body.bounds.center : target.transform.position + Vector3.up;
+    }
+    public bool CanMarkTarget(Health target)
+    {
+        if (target == null || target.IsDead || !target.gameObject.activeInHierarchy || target.gameObject.scene != gameObject.scene) return false;
+        var enemy = target.GetComponent<EnemyAI>();
+        return enemy != null && enemy.State != EnemyAI.AIState.Dead
+            && (MarkPoint(target) - (transform.position + Vector3.up)).sqrMagnitude <= MarkRange * MarkRange && Visible(transform.position + Vector3.up, enemy);
     }
     private bool Visible(Vector3 origin, EnemyAI enemy)
     {

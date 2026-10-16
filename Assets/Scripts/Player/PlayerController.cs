@@ -46,6 +46,15 @@ public class PlayerController : MonoBehaviour
     private bool isDead;
     private float runSpeedMultiplier = 1f;
     private float characterMovement = 1f;
+    private float loadoutJump = 1f, loadoutRun = 1f;
+    public bool IsGrounded => movementState == MovementState.Grounded;
+    public float EffectiveJumpHeight => jumpHeight * loadoutJump;
+    public void SetLoadoutMovement(float jump, float run) { loadoutJump = Mathf.Clamp(jump, .7f, 1.1f); loadoutRun = Mathf.Clamp(run, .92f, 1.08f); }
+    public bool ApplyAerialRecoil(Vector3 direction)
+    {
+        if (!IsAirborne || IsStaggered || health == null || health.IsDead) return false;
+        direction.y = 0f; chargeImpulse = direction.normalized * 4f; chargeImpulseRemaining = ChargeImpulseDuration; return true;
+    }
     public void SetCharacterMovement(float multiplier) => characterMovement = Mathf.Clamp(multiplier, 0.75f, 1.3f);
     private float dashRemaining;
     private Vector3 dashDirection;
@@ -136,7 +145,7 @@ public class PlayerController : MonoBehaviour
         CalculateGravityAndJump(!IsStaggered && (inputSource != null ? inputSource.JumpPressed : Input.GetKeyDown(jumpKey)));
         controller.stepOffset = movementState == MovementState.Grounded ? groundedStepOffset : 0f;
 
-        float currentSpeed = (isRunning ? runSpeed : walkSpeed) * runSpeedMultiplier * characterMovement;
+        float currentSpeed = (isRunning ? runSpeed * loadoutRun : walkSpeed) * runSpeedMultiplier * characterMovement;
         float response = moveDirection.sqrMagnitude > 0.001f ? acceleration : deceleration;
         if (movementState != MovementState.Grounded) response *= airControl;
         planarVelocity = PlayerMovementMath.Accelerate(planarVelocity, moveDirection * currentSpeed, response, Time.deltaTime);
@@ -277,7 +286,7 @@ public class PlayerController : MonoBehaviour
 
         jumpConsumed = true;
         isJumping = true;
-        verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        verticalVelocity = Mathf.Sqrt(EffectiveJumpHeight * -2f * gravity);
         SetMovementState(MovementState.Jumping, "Jump key pressed");
         playerAnimation.PlayMovement(PlayerMovementAnimation.Jump, true);
         if (soundscape != null) soundscape.Play(BeachAudioCue.Jump);

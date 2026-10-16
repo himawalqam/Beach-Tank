@@ -67,7 +67,7 @@ public static class BeachChapterCatalog
         new BeachChapterDefinition(1, "海玻璃巡线", "沿礁岸清理三段虫群，熟悉掩体与海岸退路。", BeachMissionType.Eliminate, "palm-straight", "rocks-sand-a", 0, 0f, 0),
         new BeachChapterDefinition(2, "浮标回波", "依次稳住两座潮汐浮标，离开圈外时进度会回退。", BeachMissionType.Secure, "structure-platform-dock", "tower-watch", 2, 7f, 1),
         new BeachChapterDefinition(3, "沉船拾荒", "从沉船周围取回三只补给箱，同时压住来袭敌群。", BeachMissionType.Recover, "ship-wreck", "crate", 3, 0f, 1),
-        new BeachChapterDefinition(4, "火药湾", "爆破炮位、搬运炸药、引爆火药桶破开巨蟹甲壳。", BeachMissionType.Demolish, "cannon-mobile", "cannon", 2, 0f, 0, 1),
+        new BeachChapterDefinition(4, "火药湾", "爆破炮位、搬运炸药，迎战破湾梦魇龙。", BeachMissionType.Demolish, "cannon-mobile", "cannon", 2, 0f, 0, 1),
         new BeachChapterDefinition(5, "黑雨守望", "击毁光束炮台，躲开锁定光圈。", BeachMissionType.Survive, "ship-ghost", "barrel", 0, 30f, 1, 0, 9f),
         new BeachChapterDefinition(6, "海龟保育湾", "送药后守住救护站，拦截菱形破坏者。", BeachMissionType.Recover, "palm-bend", "crate-bottles", 4, 0f, 2),
         new BeachChapterDefinition(7, "灯塔接力", "按顺序点亮三处岸防信标，每处都必须守满短暂时间。", BeachMissionType.Secure, "tower-complete-small", "tower-watch", 3, 6f, 1),

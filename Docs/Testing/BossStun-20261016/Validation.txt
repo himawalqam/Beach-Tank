@@ -1,0 +1,154 @@
+153 boss stun / animation / opening checks passed in Edit Mode
+PASS Threshold opens one fixed stun 1
+PASS Stun takes exactly unarmored damage from all sides 1
+PASS Entire shield disappears only during the stun 1
+PASS Encounter pause freezes stun and visual state 1
+PASS Actual Die clip reaches its held final pose 1
+PASS Hits neither restart nor chain the stun 1
+PASS Stun blocks all turning paths 1
+PASS Final imported bone pose stays frozen 1 drift=0 normalized=0.999 transition=False
+PASS Stun preserves life and hittable colliders 1
+PASS Recovery restores original protection and animation speed 1
+PASS Shield geometry is completely restored without shrinking 1
+PASS Recovered living boss leaves death presentation 1
+PASS Threshold opens one fixed stun 2
+PASS Stun takes exactly unarmored damage from all sides 2
+PASS Entire shield disappears only during the stun 2
+PASS Encounter pause freezes stun and visual state 2
+PASS Actual Die clip reaches its held final pose 2
+PASS Hits neither restart nor chain the stun 2
+PASS Stun blocks all turning paths 2
+PASS Final imported bone pose stays frozen 2 drift=0 normalized=0.999 transition=False
+PASS Stun preserves life and hittable colliders 2
+PASS Recovery restores original protection and animation speed 2
+PASS Shield geometry is completely restored without shrinking 2
+PASS Recovered living boss leaves death presentation 2
+PASS Threshold opens one fixed stun 3
+PASS Stun takes exactly unarmored damage from all sides 3
+PASS Entire shield disappears only during the stun 3
+PASS Encounter pause freezes stun and visual state 3
+PASS Actual Die clip reaches its held final pose 3
+PASS Hits neither restart nor chain the stun 3
+PASS Stun blocks all turning paths 3
+PASS Final imported bone pose stays frozen 3 drift=0 normalized=0.999 transition=False
+PASS Stun preserves life and hittable colliders 3
+PASS Recovery restores original protection and animation speed 3
+PASS Shield geometry is completely restored without shrinking 3
+PASS Recovered living boss leaves death presentation 3
+PASS Healing and later damage cannot add a fourth stun
+PASS Actual player raycast applies correct front/rear damage stunned=False rear=False
+PASS Actual player raycast applies correct front/rear damage stunned=False rear=True
+PASS Actual player raycast applies correct front/rear damage stunned=True rear=False
+PASS Actual player raycast applies correct front/rear damage stunned=True rear=True
+PASS Windup locks direction before players dodge Claw
+PASS Committed attack rewards a real rear hit Claw
+PASS Front and side retain armor strength Claw
+PASS Exposed back has an in-world visual response Claw
+PASS Cancel removes rear bonus and glow Claw
+PASS Windup locks direction before players dodge LeapSlam
+PASS Committed attack rewards a real rear hit LeapSlam
+PASS Front and side retain armor strength LeapSlam
+PASS Exposed back has an in-world visual response LeapSlam
+PASS Cancel removes rear bonus and glow LeapSlam
+PASS Windup locks direction before players dodge HornRush
+PASS Committed attack rewards a real rear hit HornRush
+PASS Front and side retain armor strength HornRush
+PASS Exposed back has an in-world visual response HornRush
+PASS Arrival starts recovery instead of immediate pursuit
+PASS No backward tracking during rush recovery frame 0
+PASS No backward tracking during rush recovery frame 1
+PASS No backward tracking during rush recovery frame 2
+PASS No backward tracking during rush recovery frame 3
+PASS No backward tracking during rush recovery frame 4
+PASS No backward tracking during rush recovery frame 5
+PASS No backward tracking during rush recovery frame 6
+PASS No backward tracking during rush recovery frame 7
+PASS No backward tracking during rush recovery frame 8
+PASS No backward tracking during rush recovery frame 9
+PASS No backward tracking during rush recovery frame 10
+PASS No backward tracking during rush recovery frame 11
+PASS No backward tracking during rush recovery frame 12
+PASS No backward tracking during rush recovery frame 13
+PASS No backward tracking during rush recovery frame 14
+PASS No backward tracking during rush recovery frame 15
+PASS No backward tracking during rush recovery frame 16
+PASS No backward tracking during rush recovery frame 17
+PASS No backward tracking during rush recovery frame 18
+PASS No backward tracking during rush recovery frame 19
+PASS No backward tracking during rush recovery frame 20
+PASS No backward tracking during rush recovery frame 21
+PASS No backward tracking during rush recovery frame 22
+PASS No backward tracking during rush recovery frame 23
+PASS No backward tracking during rush recovery frame 24
+PASS No backward tracking during rush recovery frame 25
+PASS No backward tracking during rush recovery frame 26
+PASS No backward tracking during rush recovery frame 27
+PASS No backward tracking during rush recovery frame 28
+PASS No backward tracking during rush recovery frame 29
+PASS No backward tracking during rush recovery frame 30
+PASS No backward tracking during rush recovery frame 31
+PASS No backward tracking during rush recovery frame 32
+PASS No backward tracking during rush recovery frame 33
+PASS No backward tracking during rush recovery frame 34
+PASS No backward tracking during rush recovery frame 35
+PASS No backward tracking during rush recovery frame 36
+PASS No backward tracking during rush recovery frame 37
+PASS No backward tracking during rush recovery frame 38
+PASS No backward tracking during rush recovery frame 39
+PASS No backward tracking during rush recovery frame 40
+PASS No backward tracking during rush recovery frame 41
+PASS No backward tracking during rush recovery frame 42
+PASS No backward tracking during rush recovery frame 43
+PASS No backward tracking during rush recovery frame 44
+PASS No backward tracking during rush recovery frame 45
+PASS No backward tracking during rush recovery frame 46
+PASS No backward tracking during rush recovery frame 47
+PASS No backward tracking during rush recovery frame 48
+PASS No backward tracking during rush recovery frame 49
+PASS No backward tracking during rush recovery frame 50
+PASS No backward tracking during rush recovery frame 51
+PASS No backward tracking during rush recovery frame 52
+PASS No backward tracking during rush recovery frame 53
+PASS No backward tracking during rush recovery frame 54
+PASS No backward tracking during rush recovery frame 55
+PASS No backward tracking during rush recovery frame 56
+PASS No backward tracking during rush recovery frame 57
+PASS No backward tracking during rush recovery frame 58
+PASS No backward tracking during rush recovery frame 59
+PASS No backward tracking during rush recovery frame 60
+PASS No backward tracking during rush recovery frame 61
+PASS No backward tracking during rush recovery frame 62
+PASS No backward tracking during rush recovery frame 63
+PASS No backward tracking during rush recovery frame 64
+PASS No backward tracking during rush recovery frame 65
+PASS No backward tracking during rush recovery frame 66
+PASS No backward tracking during rush recovery frame 67
+PASS No backward tracking during rush recovery frame 68
+PASS No backward tracking during rush recovery frame 69
+PASS No backward tracking during rush recovery frame 70
+PASS No backward tracking during rush recovery frame 71
+PASS No backward tracking during rush recovery frame 72
+PASS No backward tracking during rush recovery frame 73
+PASS No backward tracking during rush recovery frame 74
+PASS No backward tracking during rush recovery frame 75
+PASS No backward tracking during rush recovery frame 76
+PASS No backward tracking during rush recovery frame 77
+PASS No backward tracking during rush recovery frame 78
+PASS No backward tracking during rush recovery frame 79
+PASS No backward tracking during rush recovery frame 80
+PASS No backward tracking during rush recovery frame 81
+PASS No backward tracking during rush recovery frame 82
+PASS No backward tracking during rush recovery frame 83
+PASS No backward tracking during rush recovery frame 84
+PASS No backward tracking during rush recovery frame 85
+PASS No backward tracking during rush recovery frame 86
+PASS No backward tracking during rush recovery frame 87
+PASS No backward tracking during rush recovery frame 88
+PASS Recovery ends after 1.5 seconds and clears the opening
+PASS Cancel removes rear bonus and glow HornRush
+PASS A frontal claw genuinely misses the player who gets behind it
+PASS A real lethal hit during held pose releases the freeze and emits death exactly once
+PASS Retry resets stun, armor progress and animator ownership
+PASS Disable and enable cannot leave the living rig frozen in Die
+PASS Imported prefab and animation references are not rewritten
+PASS No Play Mode entered

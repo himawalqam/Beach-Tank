@@ -34,11 +34,14 @@ public sealed class BeachEscortMission : MonoBehaviour
     public Vector3 BarPosition => transform.position + Vector3.up * barHeight;
     public bool CanRepair => !Failed && !Complete && repairs > 0 && health.CurrentHealth < health.MaxHealth
         && Nearby(9f) && clock - lastDamageAt >= 2f && repairClock <= 0f;
-    public string RepairHint => "船体 +60 · " + BeachEconomy.BoatRepairCost + " 金币 · 剩余 " + repairs + " 次";
+    private BeachLoadoutRuntime equipment;
+    private float RepairAmount => 60f * (equipment != null ? equipment.RepairMultiplier : 1f);
+    public string RepairHint => "船体 +" + Mathf.RoundToInt(RepairAmount) + " · " + BeachEconomy.BoatRepairCost + " 金币 · 剩余 " + repairs + " 次";
 
     public void Initialize(BeachEscortRoutes.Route path, int chapterId, Transform avatar, PlayerWaterRefuge environment, Transform model, Material markerMaterial)
     {
         route = path; chapter = chapterId; player = avatar; refuge = environment; water = environment.WaterZone; visual = model;
+        equipment = avatar.GetComponent<BeachLoadoutRuntime>();
         modelRotation = visual.localRotation;
         health = GetComponent<Health>(); health.SetEncounterMaxHealth(chapter == 24 ? 420f : chapter == 16 ? 360f : 300f);
         health.OnTakeDamageEvent += OnDamaged;
@@ -56,7 +59,7 @@ public sealed class BeachEscortMission : MonoBehaviour
     public bool TryRepair()
     {
         if (!CanRepair) return false;
-        health.Heal(60f); repairs--; repairClock = 6f;
+        health.Heal(RepairAmount); repairs--; repairClock = 6f;
         return true;
     }
     public void Tick(float deltaTime)

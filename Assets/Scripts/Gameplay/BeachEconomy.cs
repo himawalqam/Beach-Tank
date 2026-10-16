@@ -9,8 +9,9 @@ public static class BeachEconomy
     public static int MasteryCost(int level) => 100 + System.Math.Max(0, level) * 100;
     public static bool CharacterUsesCrystals(int index) => index >= 3 && index < BeachProgress.CharacterCount && index != BeachCharacterCatalog.DefaultIndex;
     public static string CharacterCurrency(int index) => CharacterUsesCrystals(index) ? "海晶" : "金币";
-    public const int AmmoCost = 12, HealingCost = 16, WaterRecoveryCost = 36, ReviveCrystalCost = 2;
-    public const int AmmoCrystalCost = 1, EnergyCrystalCost = 1, BoatRepairCost = 30;
+    public const int AmmoCost = 100, HealingCost = 16, WaterRecoveryCost = 36, ReviveCrystalCost = 2;
+    public const int EnergyCrystalCost = 1, BoatRepairCost = 30;
+    public const int AmmoRefillAmount = 120;
     public static int BuildCost(BeachBuild card) => card == BeachBuild.Recovery ? 0 : card == BeachBuild.ElectricEel || card == BeachBuild.PowderRounds || card == BeachBuild.PiercingRounds ? 20
         : card == BeachBuild.TacticalReload || card == BeachBuild.ShoreHunter || card == BeachBuild.HuntingInstinct || card == BeachBuild.LastStand ? 15 : 10;
     public static int SupplyCost(int index) => index == 0 ? AmmoCost : index == 1 ? HealingCost : WaterRecoveryCost;

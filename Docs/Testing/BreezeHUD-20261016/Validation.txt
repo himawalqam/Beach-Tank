@@ -1,0 +1,1748 @@
+1747 checks, 0 failures
+PASS Centered thin mission banner 960x540
+PASS Mission clears wallet and pause 960x540
+PASS Text fits Wave/Wave 960x540 : 浮标供电 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 : 当前目标 · 电池已放入 · 按住完成两座供电站的安装
+PASS HealthPanel remains inside safe area 960x540
+PASS HealthPanel clears CombatHUD 960x540
+PASS HealthPanel clears AdventureHUD/ProgressPanel 960x540
+PASS HealthPanel clears AdventureHUD/XPTrack 960x540
+PASS HealthPanel clears AbilityEnergy 960x540
+PASS HealthPanel clears RefillAmmo 960x540
+PASS CombatHUD remains inside safe area 960x540
+PASS CombatHUD clears AdventureHUD/ProgressPanel 960x540
+PASS CombatHUD clears AdventureHUD/XPTrack 960x540
+PASS CombatHUD clears AbilityEnergy 960x540
+PASS CombatHUD clears RefillAmmo 960x540
+PASS AdventureHUD/ProgressPanel remains inside safe area 960x540
+PASS AdventureHUD/ProgressPanel clears AdventureHUD/XPTrack 960x540
+PASS AdventureHUD/ProgressPanel clears AbilityEnergy 960x540
+PASS AdventureHUD/ProgressPanel clears RefillAmmo 960x540
+PASS AdventureHUD/XPTrack remains inside safe area 960x540
+PASS AdventureHUD/XPTrack clears AbilityEnergy 960x540
+PASS AdventureHUD/XPTrack clears RefillAmmo 960x540
+PASS AbilityEnergy remains inside safe area 960x540
+PASS AbilityEnergy clears RefillAmmo 960x540
+PASS RefillAmmo remains inside safe area 960x540
+PASS Fire inside safe area 960x540
+PASS Fire clears HealthPanel 960x540
+PASS Fire clears CombatHUD 960x540
+PASS Fire clears Aim 960x540
+PASS Fire clears Jump 960x540
+PASS Fire clears Reload 960x540
+PASS Fire clears Dash 960x540
+PASS Fire clears Nova 960x540
+PASS Fire clears FireLeft 960x540
+PASS Text fits Fire/Label 960x540 : 开火
+PASS Fire receives touches 960x540
+PASS Aim inside safe area 960x540
+PASS Aim clears HealthPanel 960x540
+PASS Aim clears CombatHUD 960x540
+PASS Aim clears Jump 960x540
+PASS Aim clears Reload 960x540
+PASS Aim clears Dash 960x540
+PASS Aim clears Nova 960x540
+PASS Aim clears FireLeft 960x540
+PASS Text fits Aim/Label 960x540 : 瞄准
+PASS Aim receives touches 960x540
+PASS Jump inside safe area 960x540
+PASS Jump clears HealthPanel 960x540
+PASS Jump clears CombatHUD 960x540
+PASS Jump clears Reload 960x540
+PASS Jump clears Dash 960x540
+PASS Jump clears Nova 960x540
+PASS Jump clears FireLeft 960x540
+PASS Text fits Jump/Label 960x540 : 跳跃
+PASS Jump receives touches 960x540
+PASS Reload inside safe area 960x540
+PASS Reload clears HealthPanel 960x540
+PASS Reload clears CombatHUD 960x540
+PASS Reload clears Dash 960x540
+PASS Reload clears Nova 960x540
+PASS Reload clears FireLeft 960x540
+PASS Text fits Reload/Label 960x540 : 换弹
+PASS Reload receives touches 960x540
+PASS Dash inside safe area 960x540
+PASS Dash clears HealthPanel 960x540
+PASS Dash clears CombatHUD 960x540
+PASS Dash clears Nova 960x540
+PASS Dash clears FireLeft 960x540
+PASS Text fits Dash/Label 960x540 : 冲刺
+PASS Dash receives touches 960x540
+PASS Nova inside safe area 960x540
+PASS Nova clears HealthPanel 960x540
+PASS Nova clears CombatHUD 960x540
+PASS Nova clears FireLeft 960x540
+PASS Text fits Nova/Label 960x540 : 海浪脉冲
+PASS Nova receives touches 960x540
+PASS FireLeft inside safe area 960x540
+PASS FireLeft clears HealthPanel 960x540
+PASS FireLeft clears CombatHUD 960x540
+PASS Text fits FireLeft/Label 960x540 : 开火
+PASS FireLeft receives touches 960x540
+PASS Removed crouch and inactive legacy run 960x540
+PASS Text fits HealthPanel/HealthTMP 960x540 : 100 / 100
+PASS Text fits HealthPanel/RecoveryStatus 960x540 : 
+PASS Text fits CombatHUD/AmmoValue 960x540 : 30 / 30
+PASS Text fits CombatHUD/FireMode 960x540 : 全自动
+PASS Text fits CombatHUD/ReserveValue 960x540 : 备弹 150
+PASS Text fits CombatHUD/WeaponTitle 960x540 : 海风步枪
+PASS Text fits Label/Label 960x540 skill casual : 海浪脉冲
+PASS Text fits Label/Label 960x540 skill pirate : 海市诱饵
+PASS Text fits Label/Label 960x540 skill baka : 武器超载
+PASS Text fits Label/Label 960x540 skill mike : 爆破榴弹
+PASS Text fits Label/Label 960x540 skill mona : 应急救护
+PASS Text fits Label/Label 960x540 skill ryan : 猎杀标记
+PASS Text fits Label/Label 960x540 skill stylized : 寒潮领域
+PASS Text fits Label/Label 960x540 skill tactical : 部署哨戒炮
+PASS Text fits Label/Label 960x540 skill polyart : 电磁护盾
+PASS Text fits Label/Label 960x540 cooldown : 15.0s
+PASS Text fits RefillAmmo/Label 960x540 : 补充弹药 <size=80%>100 金币</size>
+PASS Reload clock remains bound to reload action 960x540
+PASS Text fits Wave/Wave 960x540 chapter 1 stage 1 : 登陆开路 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 1 stage 1 : 当前目标 · 登陆开路 · 夺取通路信标
+PASS Text fits Wave/Wave 960x540 guided chapter 1 stage 1 : 登陆开路 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 1 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 1 stage 2 : 当前目标 · 巡线补给 · 沿已开通路交付
+PASS Text fits Wave/Wave 960x540 guided chapter 1 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 1 stage 3 : 岸线撤离 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 1 stage 3 : 当前目标 · 岸线撤离 · 启动后抵达出口
+PASS Text fits Wave/Wave 960x540 guided chapter 1 stage 3 : 岸线撤离 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 2 stage 1 : 浮标供电 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 2 stage 1 : 当前目标 · 浮标供电 · 搬移电池接通两站
+PASS Text fits Wave/Wave 960x540 guided chapter 2 stage 1 : 浮标供电 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 2 stage 2 : 补给点防守 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 2 stage 2 : 当前目标 · 保护回波中继
+PASS Text fits Wave/Wave 960x540 guided chapter 2 stage 2 : 补给点防守 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 2 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 2 stage 3 : 当前目标 · 携带供电情报撤离
+PASS Text fits Wave/Wave 960x540 guided chapter 2 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 3 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 3 stage 1 : 当前目标 · 盾墙换线 · 绕侧或引爆破开设施
+PASS Text fits Wave/Wave 960x540 guided chapter 3 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 3 stage 2 : 补给窗口 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 3 stage 2 : 当前目标 · 补给窗口 · 清路取货，可暂放货物
+PASS Text fits Wave/Wave 960x540 guided chapter 3 stage 2 : 补给窗口 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 3 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 3 stage 3 : 当前目标 · 侧口撤离 · 绕过盾卫截击
+PASS Text fits Wave/Wave 960x540 guided chapter 3 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 4 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 4 stage 1 : 当前目标 · 教学 · 引爆火药桶摧毁炮位
+PASS Text fits Wave/Wave 960x540 guided chapter 4 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 4 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 4 stage 2 : 当前目标 · 组合 · 搬运炸药时无法 Dash
+PASS Text fits Wave/Wave 960x540 guided chapter 4 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 4 stage 3 : 考试 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 4 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 4 stage 3 : 考试 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 5 stage 1 : 击毁第一座光束炮台 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 5 stage 1 : 当前目标 · 击毁第一座光束炮台
+PASS Text fits Wave/Wave 960x540 guided chapter 5 stage 1 : 击毁第一座光束炮台 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 5 stage 2 : 击毁第二座光束炮台 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 5 stage 2 : 当前目标 · 击毁第二座光束炮台
+PASS Text fits Wave/Wave 960x540 guided chapter 5 stage 2 : 击毁第二座光束炮台 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 5 stage 3 : 击败炮击指挥官 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 5 stage 3 : 当前目标 · 击败炮击指挥官
+PASS Text fits Wave/Wave 960x540 guided chapter 5 stage 3 : 击败炮击指挥官 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 6 stage 1 : 港口夺药 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 6 stage 1 : 当前目标 · 港口夺药 · 强攻、落掩体或断通信
+PASS Text fits Wave/Wave 960x540 guided chapter 6 stage 1 : 港口夺药 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 6 stage 2 : 救援拦截 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 6 stage 2 : 当前目标 · 救援拦截 · 先断支援还是先堵路
+PASS Text fits Wave/Wave 960x540 guided chapter 6 stage 2 : 救援拦截 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 6 stage 3 : 守住救护站 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 6 stage 3 : 当前目标 · 守住救护站 · 解决最后破坏者
+PASS Text fits Wave/Wave 960x540 guided chapter 6 stage 3 : 守住救护站 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 7 stage 1 : 灯塔方向 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 7 stage 1 : 当前目标 · 灯塔方向 · 联动两处设备
+PASS Text fits Wave/Wave 960x540 guided chapter 7 stage 1 : 灯塔方向 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 7 stage 2 : 前往撤离点 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 7 stage 2 : 当前目标 · 信号接力跑
+PASS Text fits Wave/Wave 960x540 guided chapter 7 stage 2 : 前往撤离点 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 7 stage 3 : 补给点防守 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 7 stage 3 : 当前目标 · 最后的光 · 等待接应
+PASS Text fits Wave/Wave 960x540 guided chapter 7 stage 3 : 补给点防守 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 8 stage 1 : 单份干扰 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 8 stage 1 : 当前目标 · 单份干扰 · 关闭一条离岸主网
+PASS Text fits Wave/Wave 960x540 guided chapter 8 stage 1 : 单份干扰 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 8 stage 2 : 街口突破 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 8 stage 2 : 当前目标 · 街口突破 · 应对保留的风险
+PASS Text fits Wave/Wave 960x540 guided chapter 8 stage 2 : 街口突破 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 8 stage 3 : 据点核心 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 8 stage 3 : 当前目标 · 据点核心 · 利用断网结果
+PASS Text fits Wave/Wave 960x540 guided chapter 8 stage 3 : 据点核心 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 9 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 9 stage 1 : 当前目标 · 补给渡航
+PASS Text fits Wave/Wave 960x540 guided chapter 9 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 9 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 9 stage 2 : 当前目标 · 卸船转运
+PASS Text fits Wave/Wave 960x540 guided chapter 9 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 9 stage 3 : 补给点防守 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 9 stage 3 : 当前目标 · 守住卸货码头
+PASS Text fits Wave/Wave 960x540 guided chapter 9 stage 3 : 补给点防守 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 10 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 10 stage 1 : 当前目标 · 船长的炮阵
+PASS Text fits Wave/Wave 960x540 guided chapter 10 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 10 stage 2 : 夺取信标 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 10 stage 2 : 当前目标 · 夺取船长据点
+PASS Text fits Wave/Wave 960x540 guided chapter 10 stage 2 : 夺取信标 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 10 stage 3 : 海盗梦魇龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 10 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 10 stage 3 : 海盗梦魇龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 11 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 11 stage 1 : 当前目标 · 涨潮双区
+PASS Text fits Wave/Wave 960x540 guided chapter 11 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 11 stage 2 : 潮汐岔路 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 11 stage 2 : 当前目标 · 潮汐岔路 · 主桥或海侧桥
+PASS Text fits Wave/Wave 960x540 guided chapter 11 stage 2 : 潮汐岔路 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 11 stage 3 : 守住区域 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 11 stage 3 : 当前目标 · 潮头生存
+PASS Text fits Wave/Wave 960x540 guided chapter 11 stage 3 : 守住区域 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 12 stage 1 : 回收补给 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 12 stage 1 : 当前目标 · 密舱钥匙
+PASS Text fits Wave/Wave 960x540 guided chapter 12 stage 1 : 回收补给 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 12 stage 2 : 打开密舱 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 12 stage 2 : 当前目标 · 打开密舱 · 警报后的返程
+PASS Text fits Wave/Wave 960x540 guided chapter 12 stage 2 : 打开密舱 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 12 stage 3 : 密舱噬魂龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 12 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 12 stage 3 : 密舱噬魂龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 13 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 13 stage 1 : 当前目标 · 幽灵通航
+PASS Text fits Wave/Wave 960x540 guided chapter 13 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 13 stage 2 : 诱饵引流 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 13 stage 2 : 当前目标 · 诱饵引流 · 趁敌群转向突破
+PASS Text fits Wave/Wave 960x540 guided chapter 13 stage 2 : 诱饵引流 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 13 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 13 stage 3 : 当前目标 · 幽灵追猎 · 穿过侧翼路线
+PASS Text fits Wave/Wave 960x540 guided chapter 13 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 14 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 14 stage 1 : 当前目标 · 拆除瞭望塔
+PASS Text fits Wave/Wave 960x540 guided chapter 14 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 14 stage 2 : 追击通信官 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 14 stage 2 : 当前目标 · 追击通信官 · 回收掉落情报
+PASS Text fits Wave/Wave 960x540 guided chapter 14 stage 2 : 追击通信官 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 14 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 14 stage 3 : 当前目标 · 通信线路巡检
+PASS Text fits Wave/Wave 960x540 guided chapter 14 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 15 stage 1 : 守住区域 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 15 stage 1 : 当前目标 · 风墙突围
+PASS Text fits Wave/Wave 960x540 guided chapter 15 stage 1 : 守住区域 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 15 stage 2 : 拆除敌方设施 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 15 stage 2 : 当前目标 · 风暴发生器
+PASS Text fits Wave/Wave 960x540 guided chapter 15 stage 2 : 拆除敌方设施 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 15 stage 3 : 风暴灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 15 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 15 stage 3 : 风暴灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 16 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 16 stage 1 : 当前目标 · 黑沙接应
+PASS Text fits Wave/Wave 960x540 guided chapter 16 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 16 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 16 stage 2 : 当前目标 · 救援物资交付
+PASS Text fits Wave/Wave 960x540 guided chapter 16 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 16 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 16 stage 3 : 当前目标 · 赶上最后救生艇
+PASS Text fits Wave/Wave 960x540 guided chapter 16 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 17 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 17 stage 1 : 当前目标 · 珊瑚制高点
+PASS Text fits Wave/Wave 960x540 guided chapter 17 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 17 stage 2 : 补给点防守 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 17 stage 2 : 当前目标 · 瞭望台遭袭
+PASS Text fits Wave/Wave 960x540 guided chapter 17 stage 2 : 补给点防守 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 17 stage 3 : 夺取信标 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 17 stage 3 : 当前目标 · 移动防线
+PASS Text fits Wave/Wave 960x540 guided chapter 17 stage 3 : 夺取信标 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 18 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 18 stage 1 : 当前目标 · 压力闸门
+PASS Text fits Wave/Wave 960x540 guided chapter 18 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 18 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 18 stage 2 : 当前目标 · 压力芯片回收
+PASS Text fits Wave/Wave 960x540 guided chapter 18 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 18 stage 3 : 闸门梦魇龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 18 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 18 stage 3 : 闸门梦魇龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 19 stage 1 : 物资转运 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 19 stage 1 : 当前目标 · 失散船团
+PASS Text fits Wave/Wave 960x540 guided chapter 19 stage 1 : 物资转运 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 19 stage 2 : 前往撤离点 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 19 stage 2 : 当前目标 · 追踪漂流信号
+PASS Text fits Wave/Wave 960x540 guided chapter 19 stage 2 : 前往撤离点 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 19 stage 3 : 情报或战术支援 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 19 stage 3 : 当前目标 · 情报或战术支援 · 选择后撤离
+PASS Text fits Wave/Wave 960x540 guided chapter 19 stage 3 : 情报或战术支援 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 20 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 20 stage 1 : 当前目标 · 唤醒深渊
+PASS Text fits Wave/Wave 960x540 guided chapter 20 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 20 stage 2 : 弹药补给或切断治疗支援 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 20 stage 2 : 当前目标 · 弹药补给或切断治疗支援
+PASS Text fits Wave/Wave 960x540 guided chapter 20 stage 2 : 弹药补给或切断治疗支援 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 20 stage 3 : 深渊噬魂龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 20 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 20 stage 3 : 深渊噬魂龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 21 stage 1 : 引导光束 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 21 stage 1 : 当前目标 · 引导光束 · 断开能量连接
+PASS Text fits Wave/Wave 960x540 guided chapter 21 stage 1 : 引导光束 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 21 stage 2 : 拆除敌方设施 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 21 stage 2 : 当前目标 · 锚链核心
+PASS Text fits Wave/Wave 960x540 guided chapter 21 stage 2 : 拆除敌方设施 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 21 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 21 stage 3 : 当前目标 · 漩涡撤离
+PASS Text fits Wave/Wave 960x540 guided chapter 21 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 22 stage 1 : 抢修通路 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 22 stage 1 : 当前目标 · 抢修通路 · 启动两处控制装置
+PASS Text fits Wave/Wave 960x540 guided chapter 22 stage 1 : 抢修通路 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 22 stage 2 : 被追赶的突围 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 22 stage 2 : 当前目标 · 被追赶的突围 · 穿过潮汐桥
+PASS Text fits Wave/Wave 960x540 guided chapter 22 stage 2 : 被追赶的突围 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 22 stage 3 : 最后的撤离 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 22 stage 3 : 当前目标 · 最后的撤离 · 启动装置并抵达出口
+PASS Text fits Wave/Wave 960x540 guided chapter 22 stage 3 : 最后的撤离 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 23 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 23 stage 1 : 当前目标 · 舰队拆解
+PASS Text fits Wave/Wave 960x540 guided chapter 23 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 23 stage 2 : 弹药库警报 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 23 stage 2 : 当前目标 · 弹药库警报 · 回收情报突围
+PASS Text fits Wave/Wave 960x540 guided chapter 23 stage 2 : 弹药库警报 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 23 stage 3 : 舰队灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 23 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 23 stage 3 : 舰队灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 24 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 24 stage 1 : 当前目标 · 风暴救援
+PASS Text fits Wave/Wave 960x540 guided chapter 24 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 24 stage 2 : 开启登船路线并撤离 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 24 stage 2 : 当前目标 · 开启登船路线并撤离
+PASS Text fits Wave/Wave 960x540 guided chapter 24 stage 2 : 开启登船路线并撤离 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 24 stage 3 : 救援灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 24 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 24 stage 3 : 救援灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 25 stage 1 : 击败岛心巨龙 · 阶段 1/3
+PASS Text fits Encounter/Encounter 960x540 chapter 25 stage 1 : 当前目标 · 击败岛心巨龙
+PASS Text fits Wave/Wave 960x540 guided chapter 25 stage 1 : 击败岛心巨龙 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 25 stage 2 : 巨龙横向轰击 · 阶段 2/3
+PASS Text fits Encounter/Encounter 960x540 chapter 25 stage 2 : 当前目标 · 巨龙横向轰击
+PASS Text fits Wave/Wave 960x540 guided chapter 25 stage 2 : 巨龙横向轰击 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 960x540 chapter 25 stage 3 : 巨龙最终反击 · 阶段 3/3
+PASS Text fits Encounter/Encounter 960x540 chapter 25 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 960x540 guided chapter 25 stage 3 : 巨龙最终反击 · 阶段 3/3 · 移动摇杆
+PASS Boss and escort bars stack separately 960x540
+PASS Text fits BossHUD/Title 960x540 : 烈焰幼龙 · 100%
+PASS Text fits EscortHUD/Title 960x540 : 船体 100/100
+PASS PausePanel opens 960x540
+PASS PausePanel card inside safe area 960x540
+PASS Text fits PausePanel/Title 960x540 PausePanel : 海风休息站
+PASS Text fits PausePanel/Subtitle 960x540 PausePanel : 本章阶段 1/3 · 退出后从本章开始 未完成本章，获取的金币不会入账
+PASS Text fits PausePanel/Label 960x540 PausePanel : 继续游戏
+PASS Text fits PausePanel/Label 960x540 PausePanel : 重新开始
+PASS Text fits PausePanel/Label 960x540 PausePanel : 返回营地
+PASS Text fits PausePanel/Label 960x540 PausePanel : 操作设置 / 按键布局
+PASS PausePanel shade blocks gameplay outside safe area 960x540
+PASS SupplyPanel opens 960x540
+PASS SupplyPanel card inside safe area 960x540
+PASS Text fits SupplyPanel/Title 960x540 SupplyPanel : 海岸补给站
+PASS Text fits SupplyPanel/Subtitle 960x540 SupplyPanel : 每次购买一项 · 金币 50000 · 海晶 999
+PASS Text fits SupplyPanel/Label 960x540 SupplyPanel : 弹药补给 <size=80%>备弹 +120 当前备弹 50 100 金币</size>
+PASS Text fits SupplyPanel/Label 960x540 SupplyPanel : 清凉急救 <size=80%>生命 +30 当前生命 70 / 100 16 金币</size>
+PASS Text fits SupplyPanel/Label 960x540 SupplyPanel : 海水疗愈 <size=80%>水中慢速回血 仅本局生效 36 金币</size>
+PASS Text fits SupplyPanel/Label 960x540 SupplyPanel : 暂不购买
+PASS SupplyPanel shade blocks gameplay outside safe area 960x540
+PASS AmmoOnly opens 960x540
+PASS AmmoOnly card inside safe area 960x540
+PASS Text fits SupplyPanel/Title 960x540 AmmoOnly : 弹药已用尽
+PASS Text fits SupplyPanel/Subtitle 960x540 AmmoOnly : 每次购买一项 · 金币 50000 · 海晶 999
+PASS Text fits SupplyPanel/Label 960x540 AmmoOnly : 弹药补给 <size=80%>备弹 +120 当前备弹 50 100 金币</size>
+PASS Text fits SupplyPanel/Label 960x540 AmmoOnly : 暂不购买
+PASS AmmoOnly shade blocks gameplay outside safe area 960x540
+PASS UpgradePanel opens 960x540
+PASS UpgradePanel card inside safe area 960x540
+PASS Text fits UpgradePanel/Title 960x540 UpgradePanel : 本局构筑
+PASS Text fits UpgradePanel/Subtitle 960x540 UpgradePanel : 阶段 1/3 完成 · 本阶段仅选一次 可用金币 50000 · 可购买一张或跳过
+PASS Text fits UpgradePanel/Label 960x540 UpgradePanel : <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 960x540 UpgradePanel : <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 960x540 UpgradePanel : <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 960x540 UpgradePanel : 跳过强化
+PASS Text fits UpgradePanel/Label 960x540 UpgradePanel : 重抽三张 <size=75%>视频 · 本章 1 次</size>
+PASS UpgradePanel shade blocks gameplay outside safe area 960x540
+PASS RecoveryCards opens 960x540
+PASS RecoveryCards card inside safe area 960x540
+PASS Text fits UpgradePanel/Title 960x540 RecoveryCards : 本局构筑
+PASS Text fits UpgradePanel/Subtitle 960x540 RecoveryCards : 阶段 1/3 完成 · 本阶段仅选一次 可用金币 50000 · 可购买一张或跳过
+PASS Text fits UpgradePanel/Label 960x540 RecoveryCards : <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 960x540 RecoveryCards : <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 960x540 RecoveryCards : <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 960x540 RecoveryCards : 跳过强化
+PASS Text fits UpgradePanel/Label 960x540 RecoveryCards : <b>应急恢复</b> <size=80%>立即恢复最大生命的 20% · 本阶段仅选一次 免费 · 立即恢复</size>
+PASS Text fits UpgradePanel/Label 960x540 RecoveryCards : 重抽三张 <size=75%>视频 · 本章 1 次</size>
+PASS RecoveryCards shade blocks gameplay outside safe area 960x540
+PASS RevivePanel opens 960x540
+PASS RevivePanel card inside safe area 960x540
+PASS Text fits RevivePanel/Title 960x540 RevivePanel : 还有机会！
+PASS Text fits RevivePanel/Subtitle 960x540 RevivePanel : 2 海晶或观看视频 · 分别限本章一次 恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒 当前 999 海晶 任务失败时，本局获得的金币不予结算
+PASS Text fits RevivePanel/Label 960x540 RevivePanel : 2 海晶复活 <size=75%>恢复 50% 生命</size>
+PASS Text fits RevivePanel/Label 960x540 RevivePanel : 放弃
+PASS Text fits RevivePanel/Countdown 960x540 RevivePanel : 15 秒
+PASS Text fits RevivePanel/Label 960x540 RevivePanel : 视频复活 <size=75%>50% 生命 · 1 次</size>
+PASS RevivePanel shade blocks gameplay outside safe area 960x540
+PASS CrystalConfirmation opens 960x540
+PASS CrystalConfirmation card inside safe area 960x540
+PASS Text fits CrystalConfirmation/Title 960x540 CrystalConfirmation : 确认消耗海晶
+PASS Text fits CrystalConfirmation/Subtitle 960x540 CrystalConfirmation : 弹药补给 · 恢复 120 发备弹 是否消耗 1 海晶？ 当前拥有 999 海晶
+PASS Text fits CrystalConfirmation/Label 960x540 CrystalConfirmation : 确认消耗 1 海晶
+PASS Text fits CrystalConfirmation/Label 960x540 CrystalConfirmation : 取消
+PASS CrystalConfirmation shade blocks gameplay outside safe area 960x540
+PASS AdPlaceholderPanel opens 960x540
+PASS AdPlaceholderPanel card inside safe area 960x540
+PASS Text fits AdPlaceholderPanel/Title 960x540 AdPlaceholderPanel : 此处有广告
+PASS Text fits AdPlaceholderPanel/Subtitle 960x540 AdPlaceholderPanel : 编辑器广告测试 模拟完整观看才发奖 · 取消不发奖
+PASS Text fits AdPlaceholderPanel/Label 960x540 AdPlaceholderPanel : 暂不领取
+PASS Text fits AdPlaceholderPanel/Label 960x540 AdPlaceholderPanel : 模拟完整观看
+PASS Text fits AdPlaceholderPanel/Label 960x540 AdPlaceholderPanel : 游戏隐私说明
+PASS Text fits AdPlaceholderPanel/Label 960x540 AdPlaceholderPanel : 广告隐私政策
+PASS AdPlaceholderPanel shade blocks gameplay outside safe area 960x540
+PASS ResultPanel opens 960x540
+PASS ResultPanel card inside safe area 960x540
+PASS Text fits ResultPanel/Title 960x540 ResultPanel : 任务失败
+PASS Text fits ResultPanel/ResultDetail 960x540 ResultPanel : 第 2 章 · 完成 0 / 3 阶段 本局获得的金币不予结算 金币余额已恢复为 50000 永久升级与角色收藏保留
+PASS Text fits ResultPanel/Label 960x540 ResultPanel : 重新挑战本章
+PASS Text fits ResultPanel/Label 960x540 ResultPanel : 返回营地
+PASS Text fits ResultPanel/Label 960x540 ResultPanel : 本枪熟练度 +1 · 100 金币
+PASS ResultPanel shade blocks gameplay outside safe area 960x540
+PASS VictoryPanel opens 960x540
+PASS VictoryPanel card inside safe area 960x540
+PASS Text fits ResultPanel/Title 960x540 VictoryPanel : 本章挑战完成！
+PASS Text fits ResultPanel/ResultDetail 960x540 VictoryPanel : 第 2 章 · 完成 3 / 3 阶段 本章金币 +40 · 已存入钱包 下一章：沉船拾荒
+PASS Text fits ResultPanel/Label 960x540 VictoryPanel : 下一章 · 3
+PASS Text fits ResultPanel/Label 960x540 VictoryPanel : 返回营地
+PASS Text fits ResultPanel/Label 960x540 VictoryPanel : 本枪熟练度 +1 · 100 金币
+PASS Text fits ResultPanel/Label 960x540 VictoryPanel : 额外金币 +50% <size=75%>视频 · +20 金币</size>
+PASS VictoryPanel shade blocks gameplay outside safe area 960x540
+PASS ControlLayoutPanel opens 960x540
+PASS Text fits ControlLayoutPanel/Crosshair 960x540 ControlLayoutPanel : +
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 移动摇杆
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 开火
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 瞄准
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 跳跃
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 换弹
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 冲刺
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 潮汐
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 左开火
+PASS Text fits ControlLayoutPanel/Selected 960x540 ControlLayoutPanel : 移动摇杆 · 推满奔跑  ·  100%
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 保存
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 取消
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 恢复默认
+PASS Text fits ControlLayoutPanel/Status 960x540 ControlLayoutPanel : 拖动按键 · 淡色按键可重新显示
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 显示按键
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 按键布局
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 操作 / 声音
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : ×
+PASS ControlLayoutPanel shade blocks gameplay outside safe area 960x540
+PASS Centered thin mission banner 1600x900
+PASS Mission clears wallet and pause 1600x900
+PASS Text fits Wave/Wave 1600x900 : 浮标供电 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 : 当前目标 · 电池已放入 · 按住完成两座供电站的安装
+PASS HealthPanel remains inside safe area 1600x900
+PASS HealthPanel clears CombatHUD 1600x900
+PASS HealthPanel clears AdventureHUD/ProgressPanel 1600x900
+PASS HealthPanel clears AdventureHUD/XPTrack 1600x900
+PASS HealthPanel clears AbilityEnergy 1600x900
+PASS HealthPanel clears RefillAmmo 1600x900
+PASS CombatHUD remains inside safe area 1600x900
+PASS CombatHUD clears AdventureHUD/ProgressPanel 1600x900
+PASS CombatHUD clears AdventureHUD/XPTrack 1600x900
+PASS CombatHUD clears AbilityEnergy 1600x900
+PASS CombatHUD clears RefillAmmo 1600x900
+PASS AdventureHUD/ProgressPanel remains inside safe area 1600x900
+PASS AdventureHUD/ProgressPanel clears AdventureHUD/XPTrack 1600x900
+PASS AdventureHUD/ProgressPanel clears AbilityEnergy 1600x900
+PASS AdventureHUD/ProgressPanel clears RefillAmmo 1600x900
+PASS AdventureHUD/XPTrack remains inside safe area 1600x900
+PASS AdventureHUD/XPTrack clears AbilityEnergy 1600x900
+PASS AdventureHUD/XPTrack clears RefillAmmo 1600x900
+PASS AbilityEnergy remains inside safe area 1600x900
+PASS AbilityEnergy clears RefillAmmo 1600x900
+PASS RefillAmmo remains inside safe area 1600x900
+PASS Fire inside safe area 1600x900
+PASS Fire clears HealthPanel 1600x900
+PASS Fire clears CombatHUD 1600x900
+PASS Fire clears Aim 1600x900
+PASS Fire clears Jump 1600x900
+PASS Fire clears Reload 1600x900
+PASS Fire clears Dash 1600x900
+PASS Fire clears Nova 1600x900
+PASS Fire clears FireLeft 1600x900
+PASS Text fits Fire/Label 1600x900 : 开火
+PASS Fire receives touches 1600x900
+PASS Aim inside safe area 1600x900
+PASS Aim clears HealthPanel 1600x900
+PASS Aim clears CombatHUD 1600x900
+PASS Aim clears Jump 1600x900
+PASS Aim clears Reload 1600x900
+PASS Aim clears Dash 1600x900
+PASS Aim clears Nova 1600x900
+PASS Aim clears FireLeft 1600x900
+PASS Text fits Aim/Label 1600x900 : 瞄准
+PASS Aim receives touches 1600x900
+PASS Jump inside safe area 1600x900
+PASS Jump clears HealthPanel 1600x900
+PASS Jump clears CombatHUD 1600x900
+PASS Jump clears Reload 1600x900
+PASS Jump clears Dash 1600x900
+PASS Jump clears Nova 1600x900
+PASS Jump clears FireLeft 1600x900
+PASS Text fits Jump/Label 1600x900 : 跳跃
+PASS Jump receives touches 1600x900
+PASS Reload inside safe area 1600x900
+PASS Reload clears HealthPanel 1600x900
+PASS Reload clears CombatHUD 1600x900
+PASS Reload clears Dash 1600x900
+PASS Reload clears Nova 1600x900
+PASS Reload clears FireLeft 1600x900
+PASS Text fits Reload/Label 1600x900 : 换弹
+PASS Reload receives touches 1600x900
+PASS Dash inside safe area 1600x900
+PASS Dash clears HealthPanel 1600x900
+PASS Dash clears CombatHUD 1600x900
+PASS Dash clears Nova 1600x900
+PASS Dash clears FireLeft 1600x900
+PASS Text fits Dash/Label 1600x900 : 冲刺
+PASS Dash receives touches 1600x900
+PASS Nova inside safe area 1600x900
+PASS Nova clears HealthPanel 1600x900
+PASS Nova clears CombatHUD 1600x900
+PASS Nova clears FireLeft 1600x900
+PASS Text fits Nova/Label 1600x900 : 海浪脉冲
+PASS Nova receives touches 1600x900
+PASS FireLeft inside safe area 1600x900
+PASS FireLeft clears HealthPanel 1600x900
+PASS FireLeft clears CombatHUD 1600x900
+PASS Text fits FireLeft/Label 1600x900 : 开火
+PASS FireLeft receives touches 1600x900
+PASS Removed crouch and inactive legacy run 1600x900
+PASS Text fits HealthPanel/HealthTMP 1600x900 : 100 / 100
+PASS Text fits HealthPanel/RecoveryStatus 1600x900 : 
+PASS Text fits CombatHUD/AmmoValue 1600x900 : 30 / 30
+PASS Text fits CombatHUD/FireMode 1600x900 : 全自动
+PASS Text fits CombatHUD/ReserveValue 1600x900 : 备弹 150
+PASS Text fits CombatHUD/WeaponTitle 1600x900 : 海风步枪
+PASS Text fits Label/Label 1600x900 skill casual : 海浪脉冲
+PASS Text fits Label/Label 1600x900 skill pirate : 海市诱饵
+PASS Text fits Label/Label 1600x900 skill baka : 武器超载
+PASS Text fits Label/Label 1600x900 skill mike : 爆破榴弹
+PASS Text fits Label/Label 1600x900 skill mona : 应急救护
+PASS Text fits Label/Label 1600x900 skill ryan : 猎杀标记
+PASS Text fits Label/Label 1600x900 skill stylized : 寒潮领域
+PASS Text fits Label/Label 1600x900 skill tactical : 部署哨戒炮
+PASS Text fits Label/Label 1600x900 skill polyart : 电磁护盾
+PASS Text fits Label/Label 1600x900 cooldown : 15.0s
+PASS Text fits RefillAmmo/Label 1600x900 : 补充弹药 <size=80%>100 金币</size>
+PASS Reload clock remains bound to reload action 1600x900
+PASS Text fits Wave/Wave 1600x900 chapter 1 stage 1 : 登陆开路 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 1 stage 1 : 当前目标 · 登陆开路 · 夺取通路信标
+PASS Text fits Wave/Wave 1600x900 guided chapter 1 stage 1 : 登陆开路 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 1 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 1 stage 2 : 当前目标 · 巡线补给 · 沿已开通路交付
+PASS Text fits Wave/Wave 1600x900 guided chapter 1 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 1 stage 3 : 岸线撤离 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 1 stage 3 : 当前目标 · 岸线撤离 · 启动后抵达出口
+PASS Text fits Wave/Wave 1600x900 guided chapter 1 stage 3 : 岸线撤离 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 2 stage 1 : 浮标供电 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 2 stage 1 : 当前目标 · 浮标供电 · 搬移电池接通两站
+PASS Text fits Wave/Wave 1600x900 guided chapter 2 stage 1 : 浮标供电 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 2 stage 2 : 补给点防守 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 2 stage 2 : 当前目标 · 保护回波中继
+PASS Text fits Wave/Wave 1600x900 guided chapter 2 stage 2 : 补给点防守 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 2 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 2 stage 3 : 当前目标 · 携带供电情报撤离
+PASS Text fits Wave/Wave 1600x900 guided chapter 2 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 3 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 3 stage 1 : 当前目标 · 盾墙换线 · 绕侧或引爆破开设施
+PASS Text fits Wave/Wave 1600x900 guided chapter 3 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 3 stage 2 : 补给窗口 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 3 stage 2 : 当前目标 · 补给窗口 · 清路取货，可暂放货物
+PASS Text fits Wave/Wave 1600x900 guided chapter 3 stage 2 : 补给窗口 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 3 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 3 stage 3 : 当前目标 · 侧口撤离 · 绕过盾卫截击
+PASS Text fits Wave/Wave 1600x900 guided chapter 3 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 4 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 4 stage 1 : 当前目标 · 教学 · 引爆火药桶摧毁炮位
+PASS Text fits Wave/Wave 1600x900 guided chapter 4 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 4 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 4 stage 2 : 当前目标 · 组合 · 搬运炸药时无法 Dash
+PASS Text fits Wave/Wave 1600x900 guided chapter 4 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 4 stage 3 : 考试 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 4 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 4 stage 3 : 考试 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 5 stage 1 : 击毁第一座光束炮台 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 5 stage 1 : 当前目标 · 击毁第一座光束炮台
+PASS Text fits Wave/Wave 1600x900 guided chapter 5 stage 1 : 击毁第一座光束炮台 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 5 stage 2 : 击毁第二座光束炮台 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 5 stage 2 : 当前目标 · 击毁第二座光束炮台
+PASS Text fits Wave/Wave 1600x900 guided chapter 5 stage 2 : 击毁第二座光束炮台 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 5 stage 3 : 击败炮击指挥官 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 5 stage 3 : 当前目标 · 击败炮击指挥官
+PASS Text fits Wave/Wave 1600x900 guided chapter 5 stage 3 : 击败炮击指挥官 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 6 stage 1 : 港口夺药 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 6 stage 1 : 当前目标 · 港口夺药 · 强攻、落掩体或断通信
+PASS Text fits Wave/Wave 1600x900 guided chapter 6 stage 1 : 港口夺药 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 6 stage 2 : 救援拦截 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 6 stage 2 : 当前目标 · 救援拦截 · 先断支援还是先堵路
+PASS Text fits Wave/Wave 1600x900 guided chapter 6 stage 2 : 救援拦截 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 6 stage 3 : 守住救护站 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 6 stage 3 : 当前目标 · 守住救护站 · 解决最后破坏者
+PASS Text fits Wave/Wave 1600x900 guided chapter 6 stage 3 : 守住救护站 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 7 stage 1 : 灯塔方向 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 7 stage 1 : 当前目标 · 灯塔方向 · 联动两处设备
+PASS Text fits Wave/Wave 1600x900 guided chapter 7 stage 1 : 灯塔方向 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 7 stage 2 : 前往撤离点 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 7 stage 2 : 当前目标 · 信号接力跑
+PASS Text fits Wave/Wave 1600x900 guided chapter 7 stage 2 : 前往撤离点 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 7 stage 3 : 补给点防守 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 7 stage 3 : 当前目标 · 最后的光 · 等待接应
+PASS Text fits Wave/Wave 1600x900 guided chapter 7 stage 3 : 补给点防守 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 8 stage 1 : 单份干扰 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 8 stage 1 : 当前目标 · 单份干扰 · 关闭一条离岸主网
+PASS Text fits Wave/Wave 1600x900 guided chapter 8 stage 1 : 单份干扰 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 8 stage 2 : 街口突破 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 8 stage 2 : 当前目标 · 街口突破 · 应对保留的风险
+PASS Text fits Wave/Wave 1600x900 guided chapter 8 stage 2 : 街口突破 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 8 stage 3 : 据点核心 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 8 stage 3 : 当前目标 · 据点核心 · 利用断网结果
+PASS Text fits Wave/Wave 1600x900 guided chapter 8 stage 3 : 据点核心 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 9 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 9 stage 1 : 当前目标 · 补给渡航
+PASS Text fits Wave/Wave 1600x900 guided chapter 9 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 9 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 9 stage 2 : 当前目标 · 卸船转运
+PASS Text fits Wave/Wave 1600x900 guided chapter 9 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 9 stage 3 : 补给点防守 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 9 stage 3 : 当前目标 · 守住卸货码头
+PASS Text fits Wave/Wave 1600x900 guided chapter 9 stage 3 : 补给点防守 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 10 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 10 stage 1 : 当前目标 · 船长的炮阵
+PASS Text fits Wave/Wave 1600x900 guided chapter 10 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 10 stage 2 : 夺取信标 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 10 stage 2 : 当前目标 · 夺取船长据点
+PASS Text fits Wave/Wave 1600x900 guided chapter 10 stage 2 : 夺取信标 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 10 stage 3 : 海盗梦魇龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 10 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 10 stage 3 : 海盗梦魇龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 11 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 11 stage 1 : 当前目标 · 涨潮双区
+PASS Text fits Wave/Wave 1600x900 guided chapter 11 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 11 stage 2 : 潮汐岔路 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 11 stage 2 : 当前目标 · 潮汐岔路 · 主桥或海侧桥
+PASS Text fits Wave/Wave 1600x900 guided chapter 11 stage 2 : 潮汐岔路 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 11 stage 3 : 守住区域 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 11 stage 3 : 当前目标 · 潮头生存
+PASS Text fits Wave/Wave 1600x900 guided chapter 11 stage 3 : 守住区域 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 12 stage 1 : 回收补给 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 12 stage 1 : 当前目标 · 密舱钥匙
+PASS Text fits Wave/Wave 1600x900 guided chapter 12 stage 1 : 回收补给 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 12 stage 2 : 打开密舱 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 12 stage 2 : 当前目标 · 打开密舱 · 警报后的返程
+PASS Text fits Wave/Wave 1600x900 guided chapter 12 stage 2 : 打开密舱 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 12 stage 3 : 密舱噬魂龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 12 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 12 stage 3 : 密舱噬魂龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 13 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 13 stage 1 : 当前目标 · 幽灵通航
+PASS Text fits Wave/Wave 1600x900 guided chapter 13 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 13 stage 2 : 诱饵引流 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 13 stage 2 : 当前目标 · 诱饵引流 · 趁敌群转向突破
+PASS Text fits Wave/Wave 1600x900 guided chapter 13 stage 2 : 诱饵引流 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 13 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 13 stage 3 : 当前目标 · 幽灵追猎 · 穿过侧翼路线
+PASS Text fits Wave/Wave 1600x900 guided chapter 13 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 14 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 14 stage 1 : 当前目标 · 拆除瞭望塔
+PASS Text fits Wave/Wave 1600x900 guided chapter 14 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 14 stage 2 : 追击通信官 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 14 stage 2 : 当前目标 · 追击通信官 · 回收掉落情报
+PASS Text fits Wave/Wave 1600x900 guided chapter 14 stage 2 : 追击通信官 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 14 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 14 stage 3 : 当前目标 · 通信线路巡检
+PASS Text fits Wave/Wave 1600x900 guided chapter 14 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 15 stage 1 : 守住区域 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 15 stage 1 : 当前目标 · 风墙突围
+PASS Text fits Wave/Wave 1600x900 guided chapter 15 stage 1 : 守住区域 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 15 stage 2 : 拆除敌方设施 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 15 stage 2 : 当前目标 · 风暴发生器
+PASS Text fits Wave/Wave 1600x900 guided chapter 15 stage 2 : 拆除敌方设施 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 15 stage 3 : 风暴灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 15 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 15 stage 3 : 风暴灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 16 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 16 stage 1 : 当前目标 · 黑沙接应
+PASS Text fits Wave/Wave 1600x900 guided chapter 16 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 16 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 16 stage 2 : 当前目标 · 救援物资交付
+PASS Text fits Wave/Wave 1600x900 guided chapter 16 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 16 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 16 stage 3 : 当前目标 · 赶上最后救生艇
+PASS Text fits Wave/Wave 1600x900 guided chapter 16 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 17 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 17 stage 1 : 当前目标 · 珊瑚制高点
+PASS Text fits Wave/Wave 1600x900 guided chapter 17 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 17 stage 2 : 补给点防守 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 17 stage 2 : 当前目标 · 瞭望台遭袭
+PASS Text fits Wave/Wave 1600x900 guided chapter 17 stage 2 : 补给点防守 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 17 stage 3 : 夺取信标 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 17 stage 3 : 当前目标 · 移动防线
+PASS Text fits Wave/Wave 1600x900 guided chapter 17 stage 3 : 夺取信标 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 18 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 18 stage 1 : 当前目标 · 压力闸门
+PASS Text fits Wave/Wave 1600x900 guided chapter 18 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 18 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 18 stage 2 : 当前目标 · 压力芯片回收
+PASS Text fits Wave/Wave 1600x900 guided chapter 18 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 18 stage 3 : 闸门梦魇龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 18 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 18 stage 3 : 闸门梦魇龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 19 stage 1 : 物资转运 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 19 stage 1 : 当前目标 · 失散船团
+PASS Text fits Wave/Wave 1600x900 guided chapter 19 stage 1 : 物资转运 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 19 stage 2 : 前往撤离点 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 19 stage 2 : 当前目标 · 追踪漂流信号
+PASS Text fits Wave/Wave 1600x900 guided chapter 19 stage 2 : 前往撤离点 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 19 stage 3 : 情报或战术支援 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 19 stage 3 : 当前目标 · 情报或战术支援 · 选择后撤离
+PASS Text fits Wave/Wave 1600x900 guided chapter 19 stage 3 : 情报或战术支援 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 20 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 20 stage 1 : 当前目标 · 唤醒深渊
+PASS Text fits Wave/Wave 1600x900 guided chapter 20 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 20 stage 2 : 弹药补给或切断治疗支援 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 20 stage 2 : 当前目标 · 弹药补给或切断治疗支援
+PASS Text fits Wave/Wave 1600x900 guided chapter 20 stage 2 : 弹药补给或切断治疗支援 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 20 stage 3 : 深渊噬魂龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 20 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 20 stage 3 : 深渊噬魂龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 21 stage 1 : 引导光束 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 21 stage 1 : 当前目标 · 引导光束 · 断开能量连接
+PASS Text fits Wave/Wave 1600x900 guided chapter 21 stage 1 : 引导光束 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 21 stage 2 : 拆除敌方设施 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 21 stage 2 : 当前目标 · 锚链核心
+PASS Text fits Wave/Wave 1600x900 guided chapter 21 stage 2 : 拆除敌方设施 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 21 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 21 stage 3 : 当前目标 · 漩涡撤离
+PASS Text fits Wave/Wave 1600x900 guided chapter 21 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 22 stage 1 : 抢修通路 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 22 stage 1 : 当前目标 · 抢修通路 · 启动两处控制装置
+PASS Text fits Wave/Wave 1600x900 guided chapter 22 stage 1 : 抢修通路 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 22 stage 2 : 被追赶的突围 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 22 stage 2 : 当前目标 · 被追赶的突围 · 穿过潮汐桥
+PASS Text fits Wave/Wave 1600x900 guided chapter 22 stage 2 : 被追赶的突围 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 22 stage 3 : 最后的撤离 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 22 stage 3 : 当前目标 · 最后的撤离 · 启动装置并抵达出口
+PASS Text fits Wave/Wave 1600x900 guided chapter 22 stage 3 : 最后的撤离 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 23 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 23 stage 1 : 当前目标 · 舰队拆解
+PASS Text fits Wave/Wave 1600x900 guided chapter 23 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 23 stage 2 : 弹药库警报 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 23 stage 2 : 当前目标 · 弹药库警报 · 回收情报突围
+PASS Text fits Wave/Wave 1600x900 guided chapter 23 stage 2 : 弹药库警报 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 23 stage 3 : 舰队灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 23 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 23 stage 3 : 舰队灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 24 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 24 stage 1 : 当前目标 · 风暴救援
+PASS Text fits Wave/Wave 1600x900 guided chapter 24 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 24 stage 2 : 开启登船路线并撤离 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 24 stage 2 : 当前目标 · 开启登船路线并撤离
+PASS Text fits Wave/Wave 1600x900 guided chapter 24 stage 2 : 开启登船路线并撤离 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 24 stage 3 : 救援灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 24 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 24 stage 3 : 救援灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 25 stage 1 : 击败岛心巨龙 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 25 stage 1 : 当前目标 · 击败岛心巨龙
+PASS Text fits Wave/Wave 1600x900 guided chapter 25 stage 1 : 击败岛心巨龙 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 25 stage 2 : 巨龙横向轰击 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 25 stage 2 : 当前目标 · 巨龙横向轰击
+PASS Text fits Wave/Wave 1600x900 guided chapter 25 stage 2 : 巨龙横向轰击 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1600x900 chapter 25 stage 3 : 巨龙最终反击 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1600x900 chapter 25 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1600x900 guided chapter 25 stage 3 : 巨龙最终反击 · 阶段 3/3 · 移动摇杆
+PASS Boss and escort bars stack separately 1600x900
+PASS Text fits BossHUD/Title 1600x900 : 烈焰幼龙 · 100%
+PASS Text fits EscortHUD/Title 1600x900 : 船体 100/100
+PASS PausePanel opens 1600x900
+PASS PausePanel card inside safe area 1600x900
+PASS Text fits PausePanel/Title 1600x900 PausePanel : 海风休息站
+PASS Text fits PausePanel/Subtitle 1600x900 PausePanel : 本章阶段 1/3 · 退出后从本章开始 未完成本章，获取的金币不会入账
+PASS Text fits PausePanel/Label 1600x900 PausePanel : 继续游戏
+PASS Text fits PausePanel/Label 1600x900 PausePanel : 重新开始
+PASS Text fits PausePanel/Label 1600x900 PausePanel : 返回营地
+PASS Text fits PausePanel/Label 1600x900 PausePanel : 操作设置 / 按键布局
+PASS PausePanel shade blocks gameplay outside safe area 1600x900
+PASS SupplyPanel opens 1600x900
+PASS SupplyPanel card inside safe area 1600x900
+PASS Text fits SupplyPanel/Title 1600x900 SupplyPanel : 海岸补给站
+PASS Text fits SupplyPanel/Subtitle 1600x900 SupplyPanel : 每次购买一项 · 金币 50000 · 海晶 999
+PASS Text fits SupplyPanel/Label 1600x900 SupplyPanel : 弹药补给 <size=80%>备弹 +120 当前备弹 50 100 金币</size>
+PASS Text fits SupplyPanel/Label 1600x900 SupplyPanel : 清凉急救 <size=80%>生命 +30 当前生命 70 / 100 16 金币</size>
+PASS Text fits SupplyPanel/Label 1600x900 SupplyPanel : 海水疗愈 <size=80%>水中慢速回血 仅本局生效 36 金币</size>
+PASS Text fits SupplyPanel/Label 1600x900 SupplyPanel : 暂不购买
+PASS SupplyPanel shade blocks gameplay outside safe area 1600x900
+PASS AmmoOnly opens 1600x900
+PASS AmmoOnly card inside safe area 1600x900
+PASS Text fits SupplyPanel/Title 1600x900 AmmoOnly : 弹药已用尽
+PASS Text fits SupplyPanel/Subtitle 1600x900 AmmoOnly : 每次购买一项 · 金币 50000 · 海晶 999
+PASS Text fits SupplyPanel/Label 1600x900 AmmoOnly : 弹药补给 <size=80%>备弹 +120 当前备弹 50 100 金币</size>
+PASS Text fits SupplyPanel/Label 1600x900 AmmoOnly : 暂不购买
+PASS AmmoOnly shade blocks gameplay outside safe area 1600x900
+PASS UpgradePanel opens 1600x900
+PASS UpgradePanel card inside safe area 1600x900
+PASS Text fits UpgradePanel/Title 1600x900 UpgradePanel : 本局构筑
+PASS Text fits UpgradePanel/Subtitle 1600x900 UpgradePanel : 阶段 1/3 完成 · 本阶段仅选一次 可用金币 50000 · 可购买一张或跳过
+PASS Text fits UpgradePanel/Label 1600x900 UpgradePanel : <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1600x900 UpgradePanel : <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1600x900 UpgradePanel : <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1600x900 UpgradePanel : 跳过强化
+PASS Text fits UpgradePanel/Label 1600x900 UpgradePanel : 重抽三张 <size=75%>视频 · 本章 1 次</size>
+PASS UpgradePanel shade blocks gameplay outside safe area 1600x900
+PASS RecoveryCards opens 1600x900
+PASS RecoveryCards card inside safe area 1600x900
+PASS Text fits UpgradePanel/Title 1600x900 RecoveryCards : 本局构筑
+PASS Text fits UpgradePanel/Subtitle 1600x900 RecoveryCards : 阶段 1/3 完成 · 本阶段仅选一次 可用金币 50000 · 可购买一张或跳过
+PASS Text fits UpgradePanel/Label 1600x900 RecoveryCards : <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1600x900 RecoveryCards : <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1600x900 RecoveryCards : <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1600x900 RecoveryCards : 跳过强化
+PASS Text fits UpgradePanel/Label 1600x900 RecoveryCards : <b>应急恢复</b> <size=80%>立即恢复最大生命的 20% · 本阶段仅选一次 免费 · 立即恢复</size>
+PASS Text fits UpgradePanel/Label 1600x900 RecoveryCards : 重抽三张 <size=75%>视频 · 本章 1 次</size>
+PASS RecoveryCards shade blocks gameplay outside safe area 1600x900
+PASS RevivePanel opens 1600x900
+PASS RevivePanel card inside safe area 1600x900
+PASS Text fits RevivePanel/Title 1600x900 RevivePanel : 还有机会！
+PASS Text fits RevivePanel/Subtitle 1600x900 RevivePanel : 2 海晶或观看视频 · 分别限本章一次 恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒 当前 999 海晶 任务失败时，本局获得的金币不予结算
+PASS Text fits RevivePanel/Label 1600x900 RevivePanel : 2 海晶复活 <size=75%>恢复 50% 生命</size>
+PASS Text fits RevivePanel/Label 1600x900 RevivePanel : 放弃
+PASS Text fits RevivePanel/Countdown 1600x900 RevivePanel : 15 秒
+PASS Text fits RevivePanel/Label 1600x900 RevivePanel : 视频复活 <size=75%>50% 生命 · 1 次</size>
+PASS RevivePanel shade blocks gameplay outside safe area 1600x900
+PASS CrystalConfirmation opens 1600x900
+PASS CrystalConfirmation card inside safe area 1600x900
+PASS Text fits CrystalConfirmation/Title 1600x900 CrystalConfirmation : 确认消耗海晶
+PASS Text fits CrystalConfirmation/Subtitle 1600x900 CrystalConfirmation : 弹药补给 · 恢复 120 发备弹 是否消耗 1 海晶？ 当前拥有 999 海晶
+PASS Text fits CrystalConfirmation/Label 1600x900 CrystalConfirmation : 确认消耗 1 海晶
+PASS Text fits CrystalConfirmation/Label 1600x900 CrystalConfirmation : 取消
+PASS CrystalConfirmation shade blocks gameplay outside safe area 1600x900
+PASS AdPlaceholderPanel opens 1600x900
+PASS AdPlaceholderPanel card inside safe area 1600x900
+PASS Text fits AdPlaceholderPanel/Title 1600x900 AdPlaceholderPanel : 此处有广告
+PASS Text fits AdPlaceholderPanel/Subtitle 1600x900 AdPlaceholderPanel : 编辑器广告测试 模拟完整观看才发奖 · 取消不发奖
+PASS Text fits AdPlaceholderPanel/Label 1600x900 AdPlaceholderPanel : 暂不领取
+PASS Text fits AdPlaceholderPanel/Label 1600x900 AdPlaceholderPanel : 模拟完整观看
+PASS Text fits AdPlaceholderPanel/Label 1600x900 AdPlaceholderPanel : 游戏隐私说明
+PASS Text fits AdPlaceholderPanel/Label 1600x900 AdPlaceholderPanel : 广告隐私政策
+PASS AdPlaceholderPanel shade blocks gameplay outside safe area 1600x900
+PASS ResultPanel opens 1600x900
+PASS ResultPanel card inside safe area 1600x900
+PASS Text fits ResultPanel/Title 1600x900 ResultPanel : 任务失败
+PASS Text fits ResultPanel/ResultDetail 1600x900 ResultPanel : 第 2 章 · 完成 0 / 3 阶段 本局获得的金币不予结算 金币余额已恢复为 50000 永久升级与角色收藏保留
+PASS Text fits ResultPanel/Label 1600x900 ResultPanel : 重新挑战本章
+PASS Text fits ResultPanel/Label 1600x900 ResultPanel : 返回营地
+PASS Text fits ResultPanel/Label 1600x900 ResultPanel : 本枪熟练度 +1 · 100 金币
+PASS ResultPanel shade blocks gameplay outside safe area 1600x900
+PASS VictoryPanel opens 1600x900
+PASS VictoryPanel card inside safe area 1600x900
+PASS Text fits ResultPanel/Title 1600x900 VictoryPanel : 本章挑战完成！
+PASS Text fits ResultPanel/ResultDetail 1600x900 VictoryPanel : 第 2 章 · 完成 3 / 3 阶段 本章金币 +40 · 已存入钱包 下一章：沉船拾荒
+PASS Text fits ResultPanel/Label 1600x900 VictoryPanel : 下一章 · 3
+PASS Text fits ResultPanel/Label 1600x900 VictoryPanel : 返回营地
+PASS Text fits ResultPanel/Label 1600x900 VictoryPanel : 本枪熟练度 +1 · 100 金币
+PASS Text fits ResultPanel/Label 1600x900 VictoryPanel : 额外金币 +50% <size=75%>视频 · +20 金币</size>
+PASS VictoryPanel shade blocks gameplay outside safe area 1600x900
+PASS ControlLayoutPanel opens 1600x900
+PASS Text fits ControlLayoutPanel/Crosshair 1600x900 ControlLayoutPanel : +
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 移动摇杆
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 开火
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 瞄准
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 跳跃
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 换弹
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 冲刺
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 潮汐
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 左开火
+PASS Text fits ControlLayoutPanel/Selected 1600x900 ControlLayoutPanel : 移动摇杆 · 推满奔跑  ·  100%
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 保存
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 取消
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 恢复默认
+PASS Text fits ControlLayoutPanel/Status 1600x900 ControlLayoutPanel : 拖动按键 · 淡色按键可重新显示
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 显示按键
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 按键布局
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 操作 / 声音
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : ×
+PASS ControlLayoutPanel shade blocks gameplay outside safe area 1600x900
+PASS Centered thin mission banner 2400x1080
+PASS Mission clears wallet and pause 2400x1080
+PASS Text fits Wave/Wave 2400x1080 : 浮标供电 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 : 当前目标 · 电池已放入 · 按住完成两座供电站的安装
+PASS HealthPanel remains inside safe area 2400x1080
+PASS HealthPanel clears CombatHUD 2400x1080
+PASS HealthPanel clears AdventureHUD/ProgressPanel 2400x1080
+PASS HealthPanel clears AdventureHUD/XPTrack 2400x1080
+PASS HealthPanel clears AbilityEnergy 2400x1080
+PASS HealthPanel clears RefillAmmo 2400x1080
+PASS CombatHUD remains inside safe area 2400x1080
+PASS CombatHUD clears AdventureHUD/ProgressPanel 2400x1080
+PASS CombatHUD clears AdventureHUD/XPTrack 2400x1080
+PASS CombatHUD clears AbilityEnergy 2400x1080
+PASS CombatHUD clears RefillAmmo 2400x1080
+PASS AdventureHUD/ProgressPanel remains inside safe area 2400x1080
+PASS AdventureHUD/ProgressPanel clears AdventureHUD/XPTrack 2400x1080
+PASS AdventureHUD/ProgressPanel clears AbilityEnergy 2400x1080
+PASS AdventureHUD/ProgressPanel clears RefillAmmo 2400x1080
+PASS AdventureHUD/XPTrack remains inside safe area 2400x1080
+PASS AdventureHUD/XPTrack clears AbilityEnergy 2400x1080
+PASS AdventureHUD/XPTrack clears RefillAmmo 2400x1080
+PASS AbilityEnergy remains inside safe area 2400x1080
+PASS AbilityEnergy clears RefillAmmo 2400x1080
+PASS RefillAmmo remains inside safe area 2400x1080
+PASS Fire inside safe area 2400x1080
+PASS Fire clears HealthPanel 2400x1080
+PASS Fire clears CombatHUD 2400x1080
+PASS Fire clears Aim 2400x1080
+PASS Fire clears Jump 2400x1080
+PASS Fire clears Reload 2400x1080
+PASS Fire clears Dash 2400x1080
+PASS Fire clears Nova 2400x1080
+PASS Fire clears FireLeft 2400x1080
+PASS Text fits Fire/Label 2400x1080 : 开火
+PASS Fire receives touches 2400x1080
+PASS Aim inside safe area 2400x1080
+PASS Aim clears HealthPanel 2400x1080
+PASS Aim clears CombatHUD 2400x1080
+PASS Aim clears Jump 2400x1080
+PASS Aim clears Reload 2400x1080
+PASS Aim clears Dash 2400x1080
+PASS Aim clears Nova 2400x1080
+PASS Aim clears FireLeft 2400x1080
+PASS Text fits Aim/Label 2400x1080 : 瞄准
+PASS Aim receives touches 2400x1080
+PASS Jump inside safe area 2400x1080
+PASS Jump clears HealthPanel 2400x1080
+PASS Jump clears CombatHUD 2400x1080
+PASS Jump clears Reload 2400x1080
+PASS Jump clears Dash 2400x1080
+PASS Jump clears Nova 2400x1080
+PASS Jump clears FireLeft 2400x1080
+PASS Text fits Jump/Label 2400x1080 : 跳跃
+PASS Jump receives touches 2400x1080
+PASS Reload inside safe area 2400x1080
+PASS Reload clears HealthPanel 2400x1080
+PASS Reload clears CombatHUD 2400x1080
+PASS Reload clears Dash 2400x1080
+PASS Reload clears Nova 2400x1080
+PASS Reload clears FireLeft 2400x1080
+PASS Text fits Reload/Label 2400x1080 : 换弹
+PASS Reload receives touches 2400x1080
+PASS Dash inside safe area 2400x1080
+PASS Dash clears HealthPanel 2400x1080
+PASS Dash clears CombatHUD 2400x1080
+PASS Dash clears Nova 2400x1080
+PASS Dash clears FireLeft 2400x1080
+PASS Text fits Dash/Label 2400x1080 : 冲刺
+PASS Dash receives touches 2400x1080
+PASS Nova inside safe area 2400x1080
+PASS Nova clears HealthPanel 2400x1080
+PASS Nova clears CombatHUD 2400x1080
+PASS Nova clears FireLeft 2400x1080
+PASS Text fits Nova/Label 2400x1080 : 海浪脉冲
+PASS Nova receives touches 2400x1080
+PASS FireLeft inside safe area 2400x1080
+PASS FireLeft clears HealthPanel 2400x1080
+PASS FireLeft clears CombatHUD 2400x1080
+PASS Text fits FireLeft/Label 2400x1080 : 开火
+PASS FireLeft receives touches 2400x1080
+PASS Removed crouch and inactive legacy run 2400x1080
+PASS Text fits HealthPanel/HealthTMP 2400x1080 : 100 / 100
+PASS Text fits HealthPanel/RecoveryStatus 2400x1080 : 
+PASS Text fits CombatHUD/AmmoValue 2400x1080 : 30 / 30
+PASS Text fits CombatHUD/FireMode 2400x1080 : 全自动
+PASS Text fits CombatHUD/ReserveValue 2400x1080 : 备弹 150
+PASS Text fits CombatHUD/WeaponTitle 2400x1080 : 海风步枪
+PASS Text fits Label/Label 2400x1080 skill casual : 海浪脉冲
+PASS Text fits Label/Label 2400x1080 skill pirate : 海市诱饵
+PASS Text fits Label/Label 2400x1080 skill baka : 武器超载
+PASS Text fits Label/Label 2400x1080 skill mike : 爆破榴弹
+PASS Text fits Label/Label 2400x1080 skill mona : 应急救护
+PASS Text fits Label/Label 2400x1080 skill ryan : 猎杀标记
+PASS Text fits Label/Label 2400x1080 skill stylized : 寒潮领域
+PASS Text fits Label/Label 2400x1080 skill tactical : 部署哨戒炮
+PASS Text fits Label/Label 2400x1080 skill polyart : 电磁护盾
+PASS Text fits Label/Label 2400x1080 cooldown : 15.0s
+PASS Text fits RefillAmmo/Label 2400x1080 : 补充弹药 <size=80%>100 金币</size>
+PASS Reload clock remains bound to reload action 2400x1080
+PASS Text fits Wave/Wave 2400x1080 chapter 1 stage 1 : 登陆开路 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 1 stage 1 : 当前目标 · 登陆开路 · 夺取通路信标
+PASS Text fits Wave/Wave 2400x1080 guided chapter 1 stage 1 : 登陆开路 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 1 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 1 stage 2 : 当前目标 · 巡线补给 · 沿已开通路交付
+PASS Text fits Wave/Wave 2400x1080 guided chapter 1 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 1 stage 3 : 岸线撤离 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 1 stage 3 : 当前目标 · 岸线撤离 · 启动后抵达出口
+PASS Text fits Wave/Wave 2400x1080 guided chapter 1 stage 3 : 岸线撤离 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 2 stage 1 : 浮标供电 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 2 stage 1 : 当前目标 · 浮标供电 · 搬移电池接通两站
+PASS Text fits Wave/Wave 2400x1080 guided chapter 2 stage 1 : 浮标供电 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 2 stage 2 : 补给点防守 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 2 stage 2 : 当前目标 · 保护回波中继
+PASS Text fits Wave/Wave 2400x1080 guided chapter 2 stage 2 : 补给点防守 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 2 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 2 stage 3 : 当前目标 · 携带供电情报撤离
+PASS Text fits Wave/Wave 2400x1080 guided chapter 2 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 3 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 3 stage 1 : 当前目标 · 盾墙换线 · 绕侧或引爆破开设施
+PASS Text fits Wave/Wave 2400x1080 guided chapter 3 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 3 stage 2 : 补给窗口 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 3 stage 2 : 当前目标 · 补给窗口 · 清路取货，可暂放货物
+PASS Text fits Wave/Wave 2400x1080 guided chapter 3 stage 2 : 补给窗口 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 3 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 3 stage 3 : 当前目标 · 侧口撤离 · 绕过盾卫截击
+PASS Text fits Wave/Wave 2400x1080 guided chapter 3 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 4 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 4 stage 1 : 当前目标 · 教学 · 引爆火药桶摧毁炮位
+PASS Text fits Wave/Wave 2400x1080 guided chapter 4 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 4 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 4 stage 2 : 当前目标 · 组合 · 搬运炸药时无法 Dash
+PASS Text fits Wave/Wave 2400x1080 guided chapter 4 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 4 stage 3 : 考试 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 4 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 4 stage 3 : 考试 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 5 stage 1 : 击毁第一座光束炮台 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 5 stage 1 : 当前目标 · 击毁第一座光束炮台
+PASS Text fits Wave/Wave 2400x1080 guided chapter 5 stage 1 : 击毁第一座光束炮台 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 5 stage 2 : 击毁第二座光束炮台 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 5 stage 2 : 当前目标 · 击毁第二座光束炮台
+PASS Text fits Wave/Wave 2400x1080 guided chapter 5 stage 2 : 击毁第二座光束炮台 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 5 stage 3 : 击败炮击指挥官 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 5 stage 3 : 当前目标 · 击败炮击指挥官
+PASS Text fits Wave/Wave 2400x1080 guided chapter 5 stage 3 : 击败炮击指挥官 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 6 stage 1 : 港口夺药 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 6 stage 1 : 当前目标 · 港口夺药 · 强攻、落掩体或断通信
+PASS Text fits Wave/Wave 2400x1080 guided chapter 6 stage 1 : 港口夺药 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 6 stage 2 : 救援拦截 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 6 stage 2 : 当前目标 · 救援拦截 · 先断支援还是先堵路
+PASS Text fits Wave/Wave 2400x1080 guided chapter 6 stage 2 : 救援拦截 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 6 stage 3 : 守住救护站 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 6 stage 3 : 当前目标 · 守住救护站 · 解决最后破坏者
+PASS Text fits Wave/Wave 2400x1080 guided chapter 6 stage 3 : 守住救护站 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 7 stage 1 : 灯塔方向 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 7 stage 1 : 当前目标 · 灯塔方向 · 联动两处设备
+PASS Text fits Wave/Wave 2400x1080 guided chapter 7 stage 1 : 灯塔方向 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 7 stage 2 : 前往撤离点 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 7 stage 2 : 当前目标 · 信号接力跑
+PASS Text fits Wave/Wave 2400x1080 guided chapter 7 stage 2 : 前往撤离点 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 7 stage 3 : 补给点防守 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 7 stage 3 : 当前目标 · 最后的光 · 等待接应
+PASS Text fits Wave/Wave 2400x1080 guided chapter 7 stage 3 : 补给点防守 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 8 stage 1 : 单份干扰 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 8 stage 1 : 当前目标 · 单份干扰 · 关闭一条离岸主网
+PASS Text fits Wave/Wave 2400x1080 guided chapter 8 stage 1 : 单份干扰 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 8 stage 2 : 街口突破 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 8 stage 2 : 当前目标 · 街口突破 · 应对保留的风险
+PASS Text fits Wave/Wave 2400x1080 guided chapter 8 stage 2 : 街口突破 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 8 stage 3 : 据点核心 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 8 stage 3 : 当前目标 · 据点核心 · 利用断网结果
+PASS Text fits Wave/Wave 2400x1080 guided chapter 8 stage 3 : 据点核心 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 9 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 9 stage 1 : 当前目标 · 补给渡航
+PASS Text fits Wave/Wave 2400x1080 guided chapter 9 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 9 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 9 stage 2 : 当前目标 · 卸船转运
+PASS Text fits Wave/Wave 2400x1080 guided chapter 9 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 9 stage 3 : 补给点防守 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 9 stage 3 : 当前目标 · 守住卸货码头
+PASS Text fits Wave/Wave 2400x1080 guided chapter 9 stage 3 : 补给点防守 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 10 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 10 stage 1 : 当前目标 · 船长的炮阵
+PASS Text fits Wave/Wave 2400x1080 guided chapter 10 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 10 stage 2 : 夺取信标 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 10 stage 2 : 当前目标 · 夺取船长据点
+PASS Text fits Wave/Wave 2400x1080 guided chapter 10 stage 2 : 夺取信标 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 10 stage 3 : 海盗梦魇龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 10 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 10 stage 3 : 海盗梦魇龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 11 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 11 stage 1 : 当前目标 · 涨潮双区
+PASS Text fits Wave/Wave 2400x1080 guided chapter 11 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 11 stage 2 : 潮汐岔路 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 11 stage 2 : 当前目标 · 潮汐岔路 · 主桥或海侧桥
+PASS Text fits Wave/Wave 2400x1080 guided chapter 11 stage 2 : 潮汐岔路 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 11 stage 3 : 守住区域 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 11 stage 3 : 当前目标 · 潮头生存
+PASS Text fits Wave/Wave 2400x1080 guided chapter 11 stage 3 : 守住区域 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 12 stage 1 : 回收补给 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 12 stage 1 : 当前目标 · 密舱钥匙
+PASS Text fits Wave/Wave 2400x1080 guided chapter 12 stage 1 : 回收补给 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 12 stage 2 : 打开密舱 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 12 stage 2 : 当前目标 · 打开密舱 · 警报后的返程
+PASS Text fits Wave/Wave 2400x1080 guided chapter 12 stage 2 : 打开密舱 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 12 stage 3 : 密舱噬魂龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 12 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 12 stage 3 : 密舱噬魂龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 13 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 13 stage 1 : 当前目标 · 幽灵通航
+PASS Text fits Wave/Wave 2400x1080 guided chapter 13 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 13 stage 2 : 诱饵引流 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 13 stage 2 : 当前目标 · 诱饵引流 · 趁敌群转向突破
+PASS Text fits Wave/Wave 2400x1080 guided chapter 13 stage 2 : 诱饵引流 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 13 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 13 stage 3 : 当前目标 · 幽灵追猎 · 穿过侧翼路线
+PASS Text fits Wave/Wave 2400x1080 guided chapter 13 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 14 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 14 stage 1 : 当前目标 · 拆除瞭望塔
+PASS Text fits Wave/Wave 2400x1080 guided chapter 14 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 14 stage 2 : 追击通信官 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 14 stage 2 : 当前目标 · 追击通信官 · 回收掉落情报
+PASS Text fits Wave/Wave 2400x1080 guided chapter 14 stage 2 : 追击通信官 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 14 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 14 stage 3 : 当前目标 · 通信线路巡检
+PASS Text fits Wave/Wave 2400x1080 guided chapter 14 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 15 stage 1 : 守住区域 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 15 stage 1 : 当前目标 · 风墙突围
+PASS Text fits Wave/Wave 2400x1080 guided chapter 15 stage 1 : 守住区域 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 15 stage 2 : 拆除敌方设施 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 15 stage 2 : 当前目标 · 风暴发生器
+PASS Text fits Wave/Wave 2400x1080 guided chapter 15 stage 2 : 拆除敌方设施 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 15 stage 3 : 风暴灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 15 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 15 stage 3 : 风暴灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 16 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 16 stage 1 : 当前目标 · 黑沙接应
+PASS Text fits Wave/Wave 2400x1080 guided chapter 16 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 16 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 16 stage 2 : 当前目标 · 救援物资交付
+PASS Text fits Wave/Wave 2400x1080 guided chapter 16 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 16 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 16 stage 3 : 当前目标 · 赶上最后救生艇
+PASS Text fits Wave/Wave 2400x1080 guided chapter 16 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 17 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 17 stage 1 : 当前目标 · 珊瑚制高点
+PASS Text fits Wave/Wave 2400x1080 guided chapter 17 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 17 stage 2 : 补给点防守 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 17 stage 2 : 当前目标 · 瞭望台遭袭
+PASS Text fits Wave/Wave 2400x1080 guided chapter 17 stage 2 : 补给点防守 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 17 stage 3 : 夺取信标 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 17 stage 3 : 当前目标 · 移动防线
+PASS Text fits Wave/Wave 2400x1080 guided chapter 17 stage 3 : 夺取信标 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 18 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 18 stage 1 : 当前目标 · 压力闸门
+PASS Text fits Wave/Wave 2400x1080 guided chapter 18 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 18 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 18 stage 2 : 当前目标 · 压力芯片回收
+PASS Text fits Wave/Wave 2400x1080 guided chapter 18 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 18 stage 3 : 闸门梦魇龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 18 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 18 stage 3 : 闸门梦魇龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 19 stage 1 : 物资转运 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 19 stage 1 : 当前目标 · 失散船团
+PASS Text fits Wave/Wave 2400x1080 guided chapter 19 stage 1 : 物资转运 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 19 stage 2 : 前往撤离点 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 19 stage 2 : 当前目标 · 追踪漂流信号
+PASS Text fits Wave/Wave 2400x1080 guided chapter 19 stage 2 : 前往撤离点 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 19 stage 3 : 情报或战术支援 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 19 stage 3 : 当前目标 · 情报或战术支援 · 选择后撤离
+PASS Text fits Wave/Wave 2400x1080 guided chapter 19 stage 3 : 情报或战术支援 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 20 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 20 stage 1 : 当前目标 · 唤醒深渊
+PASS Text fits Wave/Wave 2400x1080 guided chapter 20 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 20 stage 2 : 弹药补给或切断治疗支援 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 20 stage 2 : 当前目标 · 弹药补给或切断治疗支援
+PASS Text fits Wave/Wave 2400x1080 guided chapter 20 stage 2 : 弹药补给或切断治疗支援 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 20 stage 3 : 深渊噬魂龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 20 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 20 stage 3 : 深渊噬魂龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 21 stage 1 : 引导光束 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 21 stage 1 : 当前目标 · 引导光束 · 断开能量连接
+PASS Text fits Wave/Wave 2400x1080 guided chapter 21 stage 1 : 引导光束 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 21 stage 2 : 拆除敌方设施 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 21 stage 2 : 当前目标 · 锚链核心
+PASS Text fits Wave/Wave 2400x1080 guided chapter 21 stage 2 : 拆除敌方设施 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 21 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 21 stage 3 : 当前目标 · 漩涡撤离
+PASS Text fits Wave/Wave 2400x1080 guided chapter 21 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 22 stage 1 : 抢修通路 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 22 stage 1 : 当前目标 · 抢修通路 · 启动两处控制装置
+PASS Text fits Wave/Wave 2400x1080 guided chapter 22 stage 1 : 抢修通路 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 22 stage 2 : 被追赶的突围 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 22 stage 2 : 当前目标 · 被追赶的突围 · 穿过潮汐桥
+PASS Text fits Wave/Wave 2400x1080 guided chapter 22 stage 2 : 被追赶的突围 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 22 stage 3 : 最后的撤离 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 22 stage 3 : 当前目标 · 最后的撤离 · 启动装置并抵达出口
+PASS Text fits Wave/Wave 2400x1080 guided chapter 22 stage 3 : 最后的撤离 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 23 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 23 stage 1 : 当前目标 · 舰队拆解
+PASS Text fits Wave/Wave 2400x1080 guided chapter 23 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 23 stage 2 : 弹药库警报 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 23 stage 2 : 当前目标 · 弹药库警报 · 回收情报突围
+PASS Text fits Wave/Wave 2400x1080 guided chapter 23 stage 2 : 弹药库警报 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 23 stage 3 : 舰队灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 23 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 23 stage 3 : 舰队灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 24 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 24 stage 1 : 当前目标 · 风暴救援
+PASS Text fits Wave/Wave 2400x1080 guided chapter 24 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 24 stage 2 : 开启登船路线并撤离 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 24 stage 2 : 当前目标 · 开启登船路线并撤离
+PASS Text fits Wave/Wave 2400x1080 guided chapter 24 stage 2 : 开启登船路线并撤离 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 24 stage 3 : 救援灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 24 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 24 stage 3 : 救援灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 25 stage 1 : 击败岛心巨龙 · 阶段 1/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 25 stage 1 : 当前目标 · 击败岛心巨龙
+PASS Text fits Wave/Wave 2400x1080 guided chapter 25 stage 1 : 击败岛心巨龙 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 25 stage 2 : 巨龙横向轰击 · 阶段 2/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 25 stage 2 : 当前目标 · 巨龙横向轰击
+PASS Text fits Wave/Wave 2400x1080 guided chapter 25 stage 2 : 巨龙横向轰击 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 2400x1080 chapter 25 stage 3 : 巨龙最终反击 · 阶段 3/3
+PASS Text fits Encounter/Encounter 2400x1080 chapter 25 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 2400x1080 guided chapter 25 stage 3 : 巨龙最终反击 · 阶段 3/3 · 移动摇杆
+PASS Boss and escort bars stack separately 2400x1080
+PASS Text fits BossHUD/Title 2400x1080 : 烈焰幼龙 · 100%
+PASS Text fits EscortHUD/Title 2400x1080 : 船体 100/100
+PASS PausePanel opens 2400x1080
+PASS PausePanel card inside safe area 2400x1080
+PASS Text fits PausePanel/Title 2400x1080 PausePanel : 海风休息站
+PASS Text fits PausePanel/Subtitle 2400x1080 PausePanel : 本章阶段 1/3 · 退出后从本章开始 未完成本章，获取的金币不会入账
+PASS Text fits PausePanel/Label 2400x1080 PausePanel : 继续游戏
+PASS Text fits PausePanel/Label 2400x1080 PausePanel : 重新开始
+PASS Text fits PausePanel/Label 2400x1080 PausePanel : 返回营地
+PASS Text fits PausePanel/Label 2400x1080 PausePanel : 操作设置 / 按键布局
+PASS PausePanel shade blocks gameplay outside safe area 2400x1080
+PASS SupplyPanel opens 2400x1080
+PASS SupplyPanel card inside safe area 2400x1080
+PASS Text fits SupplyPanel/Title 2400x1080 SupplyPanel : 海岸补给站
+PASS Text fits SupplyPanel/Subtitle 2400x1080 SupplyPanel : 每次购买一项 · 金币 50000 · 海晶 999
+PASS Text fits SupplyPanel/Label 2400x1080 SupplyPanel : 弹药补给 <size=80%>备弹 +120 当前备弹 50 100 金币</size>
+PASS Text fits SupplyPanel/Label 2400x1080 SupplyPanel : 清凉急救 <size=80%>生命 +30 当前生命 70 / 100 16 金币</size>
+PASS Text fits SupplyPanel/Label 2400x1080 SupplyPanel : 海水疗愈 <size=80%>水中慢速回血 仅本局生效 36 金币</size>
+PASS Text fits SupplyPanel/Label 2400x1080 SupplyPanel : 暂不购买
+PASS SupplyPanel shade blocks gameplay outside safe area 2400x1080
+PASS AmmoOnly opens 2400x1080
+PASS AmmoOnly card inside safe area 2400x1080
+PASS Text fits SupplyPanel/Title 2400x1080 AmmoOnly : 弹药已用尽
+PASS Text fits SupplyPanel/Subtitle 2400x1080 AmmoOnly : 每次购买一项 · 金币 50000 · 海晶 999
+PASS Text fits SupplyPanel/Label 2400x1080 AmmoOnly : 弹药补给 <size=80%>备弹 +120 当前备弹 50 100 金币</size>
+PASS Text fits SupplyPanel/Label 2400x1080 AmmoOnly : 暂不购买
+PASS AmmoOnly shade blocks gameplay outside safe area 2400x1080
+PASS UpgradePanel opens 2400x1080
+PASS UpgradePanel card inside safe area 2400x1080
+PASS Text fits UpgradePanel/Title 2400x1080 UpgradePanel : 本局构筑
+PASS Text fits UpgradePanel/Subtitle 2400x1080 UpgradePanel : 阶段 1/3 完成 · 本阶段仅选一次 可用金币 50000 · 可购买一张或跳过
+PASS Text fits UpgradePanel/Label 2400x1080 UpgradePanel : <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 2400x1080 UpgradePanel : <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 2400x1080 UpgradePanel : <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 2400x1080 UpgradePanel : 跳过强化
+PASS Text fits UpgradePanel/Label 2400x1080 UpgradePanel : 重抽三张 <size=75%>视频 · 本章 1 次</size>
+PASS UpgradePanel shade blocks gameplay outside safe area 2400x1080
+PASS RecoveryCards opens 2400x1080
+PASS RecoveryCards card inside safe area 2400x1080
+PASS Text fits UpgradePanel/Title 2400x1080 RecoveryCards : 本局构筑
+PASS Text fits UpgradePanel/Subtitle 2400x1080 RecoveryCards : 阶段 1/3 完成 · 本阶段仅选一次 可用金币 50000 · 可购买一张或跳过
+PASS Text fits UpgradePanel/Label 2400x1080 RecoveryCards : <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 2400x1080 RecoveryCards : <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 2400x1080 RecoveryCards : <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 2400x1080 RecoveryCards : 跳过强化
+PASS Text fits UpgradePanel/Label 2400x1080 RecoveryCards : <b>应急恢复</b> <size=80%>立即恢复最大生命的 20% · 本阶段仅选一次 免费 · 立即恢复</size>
+PASS Text fits UpgradePanel/Label 2400x1080 RecoveryCards : 重抽三张 <size=75%>视频 · 本章 1 次</size>
+PASS RecoveryCards shade blocks gameplay outside safe area 2400x1080
+PASS RevivePanel opens 2400x1080
+PASS RevivePanel card inside safe area 2400x1080
+PASS Text fits RevivePanel/Title 2400x1080 RevivePanel : 还有机会！
+PASS Text fits RevivePanel/Subtitle 2400x1080 RevivePanel : 2 海晶或观看视频 · 分别限本章一次 恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒 当前 999 海晶 任务失败时，本局获得的金币不予结算
+PASS Text fits RevivePanel/Label 2400x1080 RevivePanel : 2 海晶复活 <size=75%>恢复 50% 生命</size>
+PASS Text fits RevivePanel/Label 2400x1080 RevivePanel : 放弃
+PASS Text fits RevivePanel/Countdown 2400x1080 RevivePanel : 15 秒
+PASS Text fits RevivePanel/Label 2400x1080 RevivePanel : 视频复活 <size=75%>50% 生命 · 1 次</size>
+PASS RevivePanel shade blocks gameplay outside safe area 2400x1080
+PASS CrystalConfirmation opens 2400x1080
+PASS CrystalConfirmation card inside safe area 2400x1080
+PASS Text fits CrystalConfirmation/Title 2400x1080 CrystalConfirmation : 确认消耗海晶
+PASS Text fits CrystalConfirmation/Subtitle 2400x1080 CrystalConfirmation : 弹药补给 · 恢复 120 发备弹 是否消耗 1 海晶？ 当前拥有 999 海晶
+PASS Text fits CrystalConfirmation/Label 2400x1080 CrystalConfirmation : 确认消耗 1 海晶
+PASS Text fits CrystalConfirmation/Label 2400x1080 CrystalConfirmation : 取消
+PASS CrystalConfirmation shade blocks gameplay outside safe area 2400x1080
+PASS AdPlaceholderPanel opens 2400x1080
+PASS AdPlaceholderPanel card inside safe area 2400x1080
+PASS Text fits AdPlaceholderPanel/Title 2400x1080 AdPlaceholderPanel : 此处有广告
+PASS Text fits AdPlaceholderPanel/Subtitle 2400x1080 AdPlaceholderPanel : 编辑器广告测试 模拟完整观看才发奖 · 取消不发奖
+PASS Text fits AdPlaceholderPanel/Label 2400x1080 AdPlaceholderPanel : 暂不领取
+PASS Text fits AdPlaceholderPanel/Label 2400x1080 AdPlaceholderPanel : 模拟完整观看
+PASS Text fits AdPlaceholderPanel/Label 2400x1080 AdPlaceholderPanel : 游戏隐私说明
+PASS Text fits AdPlaceholderPanel/Label 2400x1080 AdPlaceholderPanel : 广告隐私政策
+PASS AdPlaceholderPanel shade blocks gameplay outside safe area 2400x1080
+PASS ResultPanel opens 2400x1080
+PASS ResultPanel card inside safe area 2400x1080
+PASS Text fits ResultPanel/Title 2400x1080 ResultPanel : 任务失败
+PASS Text fits ResultPanel/ResultDetail 2400x1080 ResultPanel : 第 2 章 · 完成 0 / 3 阶段 本局获得的金币不予结算 金币余额已恢复为 50000 永久升级与角色收藏保留
+PASS Text fits ResultPanel/Label 2400x1080 ResultPanel : 重新挑战本章
+PASS Text fits ResultPanel/Label 2400x1080 ResultPanel : 返回营地
+PASS Text fits ResultPanel/Label 2400x1080 ResultPanel : 本枪熟练度 +1 · 100 金币
+PASS ResultPanel shade blocks gameplay outside safe area 2400x1080
+PASS VictoryPanel opens 2400x1080
+PASS VictoryPanel card inside safe area 2400x1080
+PASS Text fits ResultPanel/Title 2400x1080 VictoryPanel : 本章挑战完成！
+PASS Text fits ResultPanel/ResultDetail 2400x1080 VictoryPanel : 第 2 章 · 完成 3 / 3 阶段 本章金币 +40 · 已存入钱包 下一章：沉船拾荒
+PASS Text fits ResultPanel/Label 2400x1080 VictoryPanel : 下一章 · 3
+PASS Text fits ResultPanel/Label 2400x1080 VictoryPanel : 返回营地
+PASS Text fits ResultPanel/Label 2400x1080 VictoryPanel : 本枪熟练度 +1 · 100 金币
+PASS Text fits ResultPanel/Label 2400x1080 VictoryPanel : 额外金币 +50% <size=75%>视频 · +20 金币</size>
+PASS VictoryPanel shade blocks gameplay outside safe area 2400x1080
+PASS ControlLayoutPanel opens 2400x1080
+PASS Text fits ControlLayoutPanel/Crosshair 2400x1080 ControlLayoutPanel : +
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 移动摇杆
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 开火
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 瞄准
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 跳跃
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 换弹
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 冲刺
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 潮汐
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 左开火
+PASS Text fits ControlLayoutPanel/Selected 2400x1080 ControlLayoutPanel : 移动摇杆 · 推满奔跑  ·  100%
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 保存
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 取消
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 恢复默认
+PASS Text fits ControlLayoutPanel/Status 2400x1080 ControlLayoutPanel : 拖动按键 · 淡色按键可重新显示
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 显示按键
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 按键布局
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 操作 / 声音
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : ×
+PASS ControlLayoutPanel shade blocks gameplay outside safe area 2400x1080
+PASS Centered thin mission banner 1440x1080
+PASS Mission clears wallet and pause 1440x1080
+PASS Text fits Wave/Wave 1440x1080 : 浮标供电 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 : 当前目标 · 电池已放入 · 按住完成两座供电站的安装
+PASS HealthPanel remains inside safe area 1440x1080
+PASS HealthPanel clears CombatHUD 1440x1080
+PASS HealthPanel clears AdventureHUD/ProgressPanel 1440x1080
+PASS HealthPanel clears AdventureHUD/XPTrack 1440x1080
+PASS HealthPanel clears AbilityEnergy 1440x1080
+PASS HealthPanel clears RefillAmmo 1440x1080
+PASS CombatHUD remains inside safe area 1440x1080
+PASS CombatHUD clears AdventureHUD/ProgressPanel 1440x1080
+PASS CombatHUD clears AdventureHUD/XPTrack 1440x1080
+PASS CombatHUD clears AbilityEnergy 1440x1080
+PASS CombatHUD clears RefillAmmo 1440x1080
+PASS AdventureHUD/ProgressPanel remains inside safe area 1440x1080
+PASS AdventureHUD/ProgressPanel clears AdventureHUD/XPTrack 1440x1080
+PASS AdventureHUD/ProgressPanel clears AbilityEnergy 1440x1080
+PASS AdventureHUD/ProgressPanel clears RefillAmmo 1440x1080
+PASS AdventureHUD/XPTrack remains inside safe area 1440x1080
+PASS AdventureHUD/XPTrack clears AbilityEnergy 1440x1080
+PASS AdventureHUD/XPTrack clears RefillAmmo 1440x1080
+PASS AbilityEnergy remains inside safe area 1440x1080
+PASS AbilityEnergy clears RefillAmmo 1440x1080
+PASS RefillAmmo remains inside safe area 1440x1080
+PASS Fire inside safe area 1440x1080
+PASS Fire clears HealthPanel 1440x1080
+PASS Fire clears CombatHUD 1440x1080
+PASS Fire clears Aim 1440x1080
+PASS Fire clears Jump 1440x1080
+PASS Fire clears Reload 1440x1080
+PASS Fire clears Dash 1440x1080
+PASS Fire clears Nova 1440x1080
+PASS Fire clears FireLeft 1440x1080
+PASS Text fits Fire/Label 1440x1080 : 开火
+PASS Fire receives touches 1440x1080
+PASS Aim inside safe area 1440x1080
+PASS Aim clears HealthPanel 1440x1080
+PASS Aim clears CombatHUD 1440x1080
+PASS Aim clears Jump 1440x1080
+PASS Aim clears Reload 1440x1080
+PASS Aim clears Dash 1440x1080
+PASS Aim clears Nova 1440x1080
+PASS Aim clears FireLeft 1440x1080
+PASS Text fits Aim/Label 1440x1080 : 瞄准
+PASS Aim receives touches 1440x1080
+PASS Jump inside safe area 1440x1080
+PASS Jump clears HealthPanel 1440x1080
+PASS Jump clears CombatHUD 1440x1080
+PASS Jump clears Reload 1440x1080
+PASS Jump clears Dash 1440x1080
+PASS Jump clears Nova 1440x1080
+PASS Jump clears FireLeft 1440x1080
+PASS Text fits Jump/Label 1440x1080 : 跳跃
+PASS Jump receives touches 1440x1080
+PASS Reload inside safe area 1440x1080
+PASS Reload clears HealthPanel 1440x1080
+PASS Reload clears CombatHUD 1440x1080
+PASS Reload clears Dash 1440x1080
+PASS Reload clears Nova 1440x1080
+PASS Reload clears FireLeft 1440x1080
+PASS Text fits Reload/Label 1440x1080 : 换弹
+PASS Reload receives touches 1440x1080
+PASS Dash inside safe area 1440x1080
+PASS Dash clears HealthPanel 1440x1080
+PASS Dash clears CombatHUD 1440x1080
+PASS Dash clears Nova 1440x1080
+PASS Dash clears FireLeft 1440x1080
+PASS Text fits Dash/Label 1440x1080 : 冲刺
+PASS Dash receives touches 1440x1080
+PASS Nova inside safe area 1440x1080
+PASS Nova clears HealthPanel 1440x1080
+PASS Nova clears CombatHUD 1440x1080
+PASS Nova clears FireLeft 1440x1080
+PASS Text fits Nova/Label 1440x1080 : 海浪脉冲
+PASS Nova receives touches 1440x1080
+PASS FireLeft inside safe area 1440x1080
+PASS FireLeft clears HealthPanel 1440x1080
+PASS FireLeft clears CombatHUD 1440x1080
+PASS Text fits FireLeft/Label 1440x1080 : 开火
+PASS FireLeft receives touches 1440x1080
+PASS Removed crouch and inactive legacy run 1440x1080
+PASS Text fits HealthPanel/HealthTMP 1440x1080 : 100 / 100
+PASS Text fits HealthPanel/RecoveryStatus 1440x1080 : 
+PASS Text fits CombatHUD/AmmoValue 1440x1080 : 30 / 30
+PASS Text fits CombatHUD/FireMode 1440x1080 : 全自动
+PASS Text fits CombatHUD/ReserveValue 1440x1080 : 备弹 150
+PASS Text fits CombatHUD/WeaponTitle 1440x1080 : 海风步枪
+PASS Text fits Label/Label 1440x1080 skill casual : 海浪脉冲
+PASS Text fits Label/Label 1440x1080 skill pirate : 海市诱饵
+PASS Text fits Label/Label 1440x1080 skill baka : 武器超载
+PASS Text fits Label/Label 1440x1080 skill mike : 爆破榴弹
+PASS Text fits Label/Label 1440x1080 skill mona : 应急救护
+PASS Text fits Label/Label 1440x1080 skill ryan : 猎杀标记
+PASS Text fits Label/Label 1440x1080 skill stylized : 寒潮领域
+PASS Text fits Label/Label 1440x1080 skill tactical : 部署哨戒炮
+PASS Text fits Label/Label 1440x1080 skill polyart : 电磁护盾
+PASS Text fits Label/Label 1440x1080 cooldown : 15.0s
+PASS Text fits RefillAmmo/Label 1440x1080 : 补充弹药 <size=80%>100 金币</size>
+PASS Reload clock remains bound to reload action 1440x1080
+PASS Text fits Wave/Wave 1440x1080 chapter 1 stage 1 : 登陆开路 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 1 stage 1 : 当前目标 · 登陆开路 · 夺取通路信标
+PASS Text fits Wave/Wave 1440x1080 guided chapter 1 stage 1 : 登陆开路 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 1 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 1 stage 2 : 当前目标 · 巡线补给 · 沿已开通路交付
+PASS Text fits Wave/Wave 1440x1080 guided chapter 1 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 1 stage 3 : 岸线撤离 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 1 stage 3 : 当前目标 · 岸线撤离 · 启动后抵达出口
+PASS Text fits Wave/Wave 1440x1080 guided chapter 1 stage 3 : 岸线撤离 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 2 stage 1 : 浮标供电 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 2 stage 1 : 当前目标 · 浮标供电 · 搬移电池接通两站
+PASS Text fits Wave/Wave 1440x1080 guided chapter 2 stage 1 : 浮标供电 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 2 stage 2 : 补给点防守 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 2 stage 2 : 当前目标 · 保护回波中继
+PASS Text fits Wave/Wave 1440x1080 guided chapter 2 stage 2 : 补给点防守 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 2 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 2 stage 3 : 当前目标 · 携带供电情报撤离
+PASS Text fits Wave/Wave 1440x1080 guided chapter 2 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 3 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 3 stage 1 : 当前目标 · 盾墙换线 · 绕侧或引爆破开设施
+PASS Text fits Wave/Wave 1440x1080 guided chapter 3 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 3 stage 2 : 补给窗口 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 3 stage 2 : 当前目标 · 补给窗口 · 清路取货，可暂放货物
+PASS Text fits Wave/Wave 1440x1080 guided chapter 3 stage 2 : 补给窗口 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 3 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 3 stage 3 : 当前目标 · 侧口撤离 · 绕过盾卫截击
+PASS Text fits Wave/Wave 1440x1080 guided chapter 3 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 4 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 4 stage 1 : 当前目标 · 教学 · 引爆火药桶摧毁炮位
+PASS Text fits Wave/Wave 1440x1080 guided chapter 4 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 4 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 4 stage 2 : 当前目标 · 组合 · 搬运炸药时无法 Dash
+PASS Text fits Wave/Wave 1440x1080 guided chapter 4 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 4 stage 3 : 考试 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 4 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 4 stage 3 : 考试 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 5 stage 1 : 击毁第一座光束炮台 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 5 stage 1 : 当前目标 · 击毁第一座光束炮台
+PASS Text fits Wave/Wave 1440x1080 guided chapter 5 stage 1 : 击毁第一座光束炮台 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 5 stage 2 : 击毁第二座光束炮台 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 5 stage 2 : 当前目标 · 击毁第二座光束炮台
+PASS Text fits Wave/Wave 1440x1080 guided chapter 5 stage 2 : 击毁第二座光束炮台 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 5 stage 3 : 击败炮击指挥官 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 5 stage 3 : 当前目标 · 击败炮击指挥官
+PASS Text fits Wave/Wave 1440x1080 guided chapter 5 stage 3 : 击败炮击指挥官 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 6 stage 1 : 港口夺药 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 6 stage 1 : 当前目标 · 港口夺药 · 强攻、落掩体或断通信
+PASS Text fits Wave/Wave 1440x1080 guided chapter 6 stage 1 : 港口夺药 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 6 stage 2 : 救援拦截 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 6 stage 2 : 当前目标 · 救援拦截 · 先断支援还是先堵路
+PASS Text fits Wave/Wave 1440x1080 guided chapter 6 stage 2 : 救援拦截 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 6 stage 3 : 守住救护站 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 6 stage 3 : 当前目标 · 守住救护站 · 解决最后破坏者
+PASS Text fits Wave/Wave 1440x1080 guided chapter 6 stage 3 : 守住救护站 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 7 stage 1 : 灯塔方向 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 7 stage 1 : 当前目标 · 灯塔方向 · 联动两处设备
+PASS Text fits Wave/Wave 1440x1080 guided chapter 7 stage 1 : 灯塔方向 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 7 stage 2 : 前往撤离点 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 7 stage 2 : 当前目标 · 信号接力跑
+PASS Text fits Wave/Wave 1440x1080 guided chapter 7 stage 2 : 前往撤离点 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 7 stage 3 : 补给点防守 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 7 stage 3 : 当前目标 · 最后的光 · 等待接应
+PASS Text fits Wave/Wave 1440x1080 guided chapter 7 stage 3 : 补给点防守 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 8 stage 1 : 单份干扰 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 8 stage 1 : 当前目标 · 单份干扰 · 关闭一条离岸主网
+PASS Text fits Wave/Wave 1440x1080 guided chapter 8 stage 1 : 单份干扰 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 8 stage 2 : 街口突破 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 8 stage 2 : 当前目标 · 街口突破 · 应对保留的风险
+PASS Text fits Wave/Wave 1440x1080 guided chapter 8 stage 2 : 街口突破 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 8 stage 3 : 据点核心 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 8 stage 3 : 当前目标 · 据点核心 · 利用断网结果
+PASS Text fits Wave/Wave 1440x1080 guided chapter 8 stage 3 : 据点核心 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 9 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 9 stage 1 : 当前目标 · 补给渡航
+PASS Text fits Wave/Wave 1440x1080 guided chapter 9 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 9 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 9 stage 2 : 当前目标 · 卸船转运
+PASS Text fits Wave/Wave 1440x1080 guided chapter 9 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 9 stage 3 : 补给点防守 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 9 stage 3 : 当前目标 · 守住卸货码头
+PASS Text fits Wave/Wave 1440x1080 guided chapter 9 stage 3 : 补给点防守 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 10 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 10 stage 1 : 当前目标 · 船长的炮阵
+PASS Text fits Wave/Wave 1440x1080 guided chapter 10 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 10 stage 2 : 夺取信标 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 10 stage 2 : 当前目标 · 夺取船长据点
+PASS Text fits Wave/Wave 1440x1080 guided chapter 10 stage 2 : 夺取信标 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 10 stage 3 : 海盗梦魇龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 10 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 10 stage 3 : 海盗梦魇龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 11 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 11 stage 1 : 当前目标 · 涨潮双区
+PASS Text fits Wave/Wave 1440x1080 guided chapter 11 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 11 stage 2 : 潮汐岔路 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 11 stage 2 : 当前目标 · 潮汐岔路 · 主桥或海侧桥
+PASS Text fits Wave/Wave 1440x1080 guided chapter 11 stage 2 : 潮汐岔路 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 11 stage 3 : 守住区域 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 11 stage 3 : 当前目标 · 潮头生存
+PASS Text fits Wave/Wave 1440x1080 guided chapter 11 stage 3 : 守住区域 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 12 stage 1 : 回收补给 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 12 stage 1 : 当前目标 · 密舱钥匙
+PASS Text fits Wave/Wave 1440x1080 guided chapter 12 stage 1 : 回收补给 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 12 stage 2 : 打开密舱 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 12 stage 2 : 当前目标 · 打开密舱 · 警报后的返程
+PASS Text fits Wave/Wave 1440x1080 guided chapter 12 stage 2 : 打开密舱 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 12 stage 3 : 密舱噬魂龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 12 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 12 stage 3 : 密舱噬魂龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 13 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 13 stage 1 : 当前目标 · 幽灵通航
+PASS Text fits Wave/Wave 1440x1080 guided chapter 13 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 13 stage 2 : 诱饵引流 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 13 stage 2 : 当前目标 · 诱饵引流 · 趁敌群转向突破
+PASS Text fits Wave/Wave 1440x1080 guided chapter 13 stage 2 : 诱饵引流 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 13 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 13 stage 3 : 当前目标 · 幽灵追猎 · 穿过侧翼路线
+PASS Text fits Wave/Wave 1440x1080 guided chapter 13 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 14 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 14 stage 1 : 当前目标 · 拆除瞭望塔
+PASS Text fits Wave/Wave 1440x1080 guided chapter 14 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 14 stage 2 : 追击通信官 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 14 stage 2 : 当前目标 · 追击通信官 · 回收掉落情报
+PASS Text fits Wave/Wave 1440x1080 guided chapter 14 stage 2 : 追击通信官 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 14 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 14 stage 3 : 当前目标 · 通信线路巡检
+PASS Text fits Wave/Wave 1440x1080 guided chapter 14 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 15 stage 1 : 守住区域 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 15 stage 1 : 当前目标 · 风墙突围
+PASS Text fits Wave/Wave 1440x1080 guided chapter 15 stage 1 : 守住区域 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 15 stage 2 : 拆除敌方设施 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 15 stage 2 : 当前目标 · 风暴发生器
+PASS Text fits Wave/Wave 1440x1080 guided chapter 15 stage 2 : 拆除敌方设施 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 15 stage 3 : 风暴灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 15 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 15 stage 3 : 风暴灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 16 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 16 stage 1 : 当前目标 · 黑沙接应
+PASS Text fits Wave/Wave 1440x1080 guided chapter 16 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 16 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 16 stage 2 : 当前目标 · 救援物资交付
+PASS Text fits Wave/Wave 1440x1080 guided chapter 16 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 16 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 16 stage 3 : 当前目标 · 赶上最后救生艇
+PASS Text fits Wave/Wave 1440x1080 guided chapter 16 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 17 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 17 stage 1 : 当前目标 · 珊瑚制高点
+PASS Text fits Wave/Wave 1440x1080 guided chapter 17 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 17 stage 2 : 补给点防守 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 17 stage 2 : 当前目标 · 瞭望台遭袭
+PASS Text fits Wave/Wave 1440x1080 guided chapter 17 stage 2 : 补给点防守 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 17 stage 3 : 夺取信标 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 17 stage 3 : 当前目标 · 移动防线
+PASS Text fits Wave/Wave 1440x1080 guided chapter 17 stage 3 : 夺取信标 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 18 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 18 stage 1 : 当前目标 · 压力闸门
+PASS Text fits Wave/Wave 1440x1080 guided chapter 18 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 18 stage 2 : 物资转运 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 18 stage 2 : 当前目标 · 压力芯片回收
+PASS Text fits Wave/Wave 1440x1080 guided chapter 18 stage 2 : 物资转运 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 18 stage 3 : 闸门梦魇龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 18 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 18 stage 3 : 闸门梦魇龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 19 stage 1 : 物资转运 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 19 stage 1 : 当前目标 · 失散船团
+PASS Text fits Wave/Wave 1440x1080 guided chapter 19 stage 1 : 物资转运 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 19 stage 2 : 前往撤离点 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 19 stage 2 : 当前目标 · 追踪漂流信号
+PASS Text fits Wave/Wave 1440x1080 guided chapter 19 stage 2 : 前往撤离点 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 19 stage 3 : 情报或战术支援 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 19 stage 3 : 当前目标 · 情报或战术支援 · 选择后撤离
+PASS Text fits Wave/Wave 1440x1080 guided chapter 19 stage 3 : 情报或战术支援 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 20 stage 1 : 夺取信标 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 20 stage 1 : 当前目标 · 唤醒深渊
+PASS Text fits Wave/Wave 1440x1080 guided chapter 20 stage 1 : 夺取信标 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 20 stage 2 : 弹药补给或切断治疗支援 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 20 stage 2 : 当前目标 · 弹药补给或切断治疗支援
+PASS Text fits Wave/Wave 1440x1080 guided chapter 20 stage 2 : 弹药补给或切断治疗支援 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 20 stage 3 : 深渊噬魂龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 20 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 20 stage 3 : 深渊噬魂龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 21 stage 1 : 引导光束 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 21 stage 1 : 当前目标 · 引导光束 · 断开能量连接
+PASS Text fits Wave/Wave 1440x1080 guided chapter 21 stage 1 : 引导光束 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 21 stage 2 : 拆除敌方设施 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 21 stage 2 : 当前目标 · 锚链核心
+PASS Text fits Wave/Wave 1440x1080 guided chapter 21 stage 2 : 拆除敌方设施 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 21 stage 3 : 前往撤离点 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 21 stage 3 : 当前目标 · 漩涡撤离
+PASS Text fits Wave/Wave 1440x1080 guided chapter 21 stage 3 : 前往撤离点 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 22 stage 1 : 抢修通路 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 22 stage 1 : 当前目标 · 抢修通路 · 启动两处控制装置
+PASS Text fits Wave/Wave 1440x1080 guided chapter 22 stage 1 : 抢修通路 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 22 stage 2 : 被追赶的突围 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 22 stage 2 : 当前目标 · 被追赶的突围 · 穿过潮汐桥
+PASS Text fits Wave/Wave 1440x1080 guided chapter 22 stage 2 : 被追赶的突围 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 22 stage 3 : 最后的撤离 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 22 stage 3 : 当前目标 · 最后的撤离 · 启动装置并抵达出口
+PASS Text fits Wave/Wave 1440x1080 guided chapter 22 stage 3 : 最后的撤离 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 23 stage 1 : 拆除敌方设施 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 23 stage 1 : 当前目标 · 舰队拆解
+PASS Text fits Wave/Wave 1440x1080 guided chapter 23 stage 1 : 拆除敌方设施 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 23 stage 2 : 弹药库警报 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 23 stage 2 : 当前目标 · 弹药库警报 · 回收情报突围
+PASS Text fits Wave/Wave 1440x1080 guided chapter 23 stage 2 : 弹药库警报 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 23 stage 3 : 舰队灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 23 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 23 stage 3 : 舰队灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 24 stage 1 : 护送补给船 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 24 stage 1 : 当前目标 · 风暴救援
+PASS Text fits Wave/Wave 1440x1080 guided chapter 24 stage 1 : 护送补给船 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 24 stage 2 : 开启登船路线并撤离 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 24 stage 2 : 当前目标 · 开启登船路线并撤离
+PASS Text fits Wave/Wave 1440x1080 guided chapter 24 stage 2 : 开启登船路线并撤离 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 24 stage 3 : 救援灾厄龙 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 24 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 24 stage 3 : 救援灾厄龙 · 阶段 3/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 25 stage 1 : 击败岛心巨龙 · 阶段 1/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 25 stage 1 : 当前目标 · 击败岛心巨龙
+PASS Text fits Wave/Wave 1440x1080 guided chapter 25 stage 1 : 击败岛心巨龙 · 阶段 1/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 25 stage 2 : 巨龙横向轰击 · 阶段 2/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 25 stage 2 : 当前目标 · 巨龙横向轰击
+PASS Text fits Wave/Wave 1440x1080 guided chapter 25 stage 2 : 巨龙横向轰击 · 阶段 2/3 · 移动摇杆
+PASS Text fits Wave/Wave 1440x1080 chapter 25 stage 3 : 巨龙最终反击 · 阶段 3/3
+PASS Text fits Encounter/Encounter 1440x1080 chapter 25 stage 3 : 当前目标 · 击败区域 Boss
+PASS Text fits Wave/Wave 1440x1080 guided chapter 25 stage 3 : 巨龙最终反击 · 阶段 3/3 · 移动摇杆
+PASS Boss and escort bars stack separately 1440x1080
+PASS Text fits BossHUD/Title 1440x1080 : 烈焰幼龙 · 100%
+PASS Text fits EscortHUD/Title 1440x1080 : 船体 100/100
+PASS PausePanel opens 1440x1080
+PASS PausePanel card inside safe area 1440x1080
+PASS Text fits PausePanel/Title 1440x1080 PausePanel : 海风休息站
+PASS Text fits PausePanel/Subtitle 1440x1080 PausePanel : 本章阶段 1/3 · 退出后从本章开始 未完成本章，获取的金币不会入账
+PASS Text fits PausePanel/Label 1440x1080 PausePanel : 继续游戏
+PASS Text fits PausePanel/Label 1440x1080 PausePanel : 重新开始
+PASS Text fits PausePanel/Label 1440x1080 PausePanel : 返回营地
+PASS Text fits PausePanel/Label 1440x1080 PausePanel : 操作设置 / 按键布局
+PASS PausePanel shade blocks gameplay outside safe area 1440x1080
+PASS SupplyPanel opens 1440x1080
+PASS SupplyPanel card inside safe area 1440x1080
+PASS Text fits SupplyPanel/Title 1440x1080 SupplyPanel : 海岸补给站
+PASS Text fits SupplyPanel/Subtitle 1440x1080 SupplyPanel : 每次购买一项 · 金币 50000 · 海晶 999
+PASS Text fits SupplyPanel/Label 1440x1080 SupplyPanel : 弹药补给 <size=80%>备弹 +120 当前备弹 50 100 金币</size>
+PASS Text fits SupplyPanel/Label 1440x1080 SupplyPanel : 清凉急救 <size=80%>生命 +30 当前生命 70 / 100 16 金币</size>
+PASS Text fits SupplyPanel/Label 1440x1080 SupplyPanel : 海水疗愈 <size=80%>水中慢速回血 仅本局生效 36 金币</size>
+PASS Text fits SupplyPanel/Label 1440x1080 SupplyPanel : 暂不购买
+PASS SupplyPanel shade blocks gameplay outside safe area 1440x1080
+PASS AmmoOnly opens 1440x1080
+PASS AmmoOnly card inside safe area 1440x1080
+PASS Text fits SupplyPanel/Title 1440x1080 AmmoOnly : 弹药已用尽
+PASS Text fits SupplyPanel/Subtitle 1440x1080 AmmoOnly : 每次购买一项 · 金币 50000 · 海晶 999
+PASS Text fits SupplyPanel/Label 1440x1080 AmmoOnly : 弹药补给 <size=80%>备弹 +120 当前备弹 50 100 金币</size>
+PASS Text fits SupplyPanel/Label 1440x1080 AmmoOnly : 暂不购买
+PASS AmmoOnly shade blocks gameplay outside safe area 1440x1080
+PASS UpgradePanel opens 1440x1080
+PASS UpgradePanel card inside safe area 1440x1080
+PASS Text fits UpgradePanel/Title 1440x1080 UpgradePanel : 本局构筑
+PASS Text fits UpgradePanel/Subtitle 1440x1080 UpgradePanel : 阶段 1/3 完成 · 本阶段仅选一次 可用金币 50000 · 可购买一张或跳过
+PASS Text fits UpgradePanel/Label 1440x1080 UpgradePanel : <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1440x1080 UpgradePanel : <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1440x1080 UpgradePanel : <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1440x1080 UpgradePanel : 跳过强化
+PASS Text fits UpgradePanel/Label 1440x1080 UpgradePanel : 重抽三张 <size=75%>视频 · 本章 1 次</size>
+PASS UpgradePanel shade blocks gameplay outside safe area 1440x1080
+PASS RecoveryCards opens 1440x1080
+PASS RecoveryCards card inside safe area 1440x1080
+PASS Text fits UpgradePanel/Title 1440x1080 RecoveryCards : 本局构筑
+PASS Text fits UpgradePanel/Subtitle 1440x1080 RecoveryCards : 阶段 1/3 完成 · 本阶段仅选一次 可用金币 50000 · 可购买一张或跳过
+PASS Text fits UpgradePanel/Label 1440x1080 RecoveryCards : <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1440x1080 RecoveryCards : <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1440x1080 RecoveryCards : <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Text fits UpgradePanel/Label 1440x1080 RecoveryCards : 跳过强化
+PASS Text fits UpgradePanel/Label 1440x1080 RecoveryCards : <b>应急恢复</b> <size=80%>立即恢复最大生命的 20% · 本阶段仅选一次 免费 · 立即恢复</size>
+PASS Text fits UpgradePanel/Label 1440x1080 RecoveryCards : 重抽三张 <size=75%>视频 · 本章 1 次</size>
+PASS RecoveryCards shade blocks gameplay outside safe area 1440x1080
+PASS RevivePanel opens 1440x1080
+PASS RevivePanel card inside safe area 1440x1080
+PASS Text fits RevivePanel/Title 1440x1080 RevivePanel : 还有机会！
+PASS Text fits RevivePanel/Subtitle 1440x1080 RevivePanel : 2 海晶或观看视频 · 分别限本章一次 恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒 当前 999 海晶 任务失败时，本局获得的金币不予结算
+PASS Text fits RevivePanel/Label 1440x1080 RevivePanel : 2 海晶复活 <size=75%>恢复 50% 生命</size>
+PASS Text fits RevivePanel/Label 1440x1080 RevivePanel : 放弃
+PASS Text fits RevivePanel/Countdown 1440x1080 RevivePanel : 15 秒
+PASS Text fits RevivePanel/Label 1440x1080 RevivePanel : 视频复活 <size=75%>50% 生命 · 1 次</size>
+PASS RevivePanel shade blocks gameplay outside safe area 1440x1080
+PASS CrystalConfirmation opens 1440x1080
+PASS CrystalConfirmation card inside safe area 1440x1080
+PASS Text fits CrystalConfirmation/Title 1440x1080 CrystalConfirmation : 确认消耗海晶
+PASS Text fits CrystalConfirmation/Subtitle 1440x1080 CrystalConfirmation : 弹药补给 · 恢复 120 发备弹 是否消耗 1 海晶？ 当前拥有 999 海晶
+PASS Text fits CrystalConfirmation/Label 1440x1080 CrystalConfirmation : 确认消耗 1 海晶
+PASS Text fits CrystalConfirmation/Label 1440x1080 CrystalConfirmation : 取消
+PASS CrystalConfirmation shade blocks gameplay outside safe area 1440x1080
+PASS AdPlaceholderPanel opens 1440x1080
+PASS AdPlaceholderPanel card inside safe area 1440x1080
+PASS Text fits AdPlaceholderPanel/Title 1440x1080 AdPlaceholderPanel : 此处有广告
+PASS Text fits AdPlaceholderPanel/Subtitle 1440x1080 AdPlaceholderPanel : 编辑器广告测试 模拟完整观看才发奖 · 取消不发奖
+PASS Text fits AdPlaceholderPanel/Label 1440x1080 AdPlaceholderPanel : 暂不领取
+PASS Text fits AdPlaceholderPanel/Label 1440x1080 AdPlaceholderPanel : 模拟完整观看
+PASS Text fits AdPlaceholderPanel/Label 1440x1080 AdPlaceholderPanel : 游戏隐私说明
+PASS Text fits AdPlaceholderPanel/Label 1440x1080 AdPlaceholderPanel : 广告隐私政策
+PASS AdPlaceholderPanel shade blocks gameplay outside safe area 1440x1080
+PASS ResultPanel opens 1440x1080
+PASS ResultPanel card inside safe area 1440x1080
+PASS Text fits ResultPanel/Title 1440x1080 ResultPanel : 任务失败
+PASS Text fits ResultPanel/ResultDetail 1440x1080 ResultPanel : 第 2 章 · 完成 0 / 3 阶段 本局获得的金币不予结算 金币余额已恢复为 50000 永久升级与角色收藏保留
+PASS Text fits ResultPanel/Label 1440x1080 ResultPanel : 重新挑战本章
+PASS Text fits ResultPanel/Label 1440x1080 ResultPanel : 返回营地
+PASS Text fits ResultPanel/Label 1440x1080 ResultPanel : 本枪熟练度 +1 · 100 金币
+PASS ResultPanel shade blocks gameplay outside safe area 1440x1080
+PASS VictoryPanel opens 1440x1080
+PASS VictoryPanel card inside safe area 1440x1080
+PASS Text fits ResultPanel/Title 1440x1080 VictoryPanel : 本章挑战完成！
+PASS Text fits ResultPanel/ResultDetail 1440x1080 VictoryPanel : 第 2 章 · 完成 3 / 3 阶段 本章金币 +40 · 已存入钱包 下一章：沉船拾荒
+PASS Text fits ResultPanel/Label 1440x1080 VictoryPanel : 下一章 · 3
+PASS Text fits ResultPanel/Label 1440x1080 VictoryPanel : 返回营地
+PASS Text fits ResultPanel/Label 1440x1080 VictoryPanel : 本枪熟练度 +1 · 100 金币
+PASS Text fits ResultPanel/Label 1440x1080 VictoryPanel : 额外金币 +50% <size=75%>视频 · +20 金币</size>
+PASS VictoryPanel shade blocks gameplay outside safe area 1440x1080
+PASS ControlLayoutPanel opens 1440x1080
+PASS Text fits ControlLayoutPanel/Crosshair 1440x1080 ControlLayoutPanel : +
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 移动摇杆
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 开火
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 瞄准
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 跳跃
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 换弹
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 冲刺
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 潮汐
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 左开火
+PASS Text fits ControlLayoutPanel/Selected 1440x1080 ControlLayoutPanel : 移动摇杆 · 推满奔跑  ·  100%
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 保存
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 取消
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 恢复默认
+PASS Text fits ControlLayoutPanel/Status 1440x1080 ControlLayoutPanel : 拖动按键 · 淡色按键可重新显示
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 显示按键
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 按键布局
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 操作 / 声音
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : ×
+PASS ControlLayoutPanel shade blocks gameplay outside safe area 1440x1080
+PASS Battle UI has no missing scripts
+PASS Editor remained outside Play Mode
+PASS All four real save snapshots unchanged

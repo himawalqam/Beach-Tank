@@ -1,0 +1,28 @@
+27 Ryan targeting checks passed; isolated Edit Mode, no PlayerPrefs writes.
+PASS Ryan automatically receives the held-skill touch binding
+PASS Click alone cannot double-cast Ryan's held skill
+PASS Pointer press slows world to ten percent and scales physics consistently
+PASS Aiming reserves neither energy nor a skill activation
+PASS Visible hostile near the crosshair is selected
+PASS A second finger cannot take ownership or release the first finger's skill
+PASS Held-skill drag feeds the camera while gunfire is suppressed
+PASS Opaque cover rejects the target during selection
+PASS Enemies beyond the original forty-metre mark range are rejected
+PASS Targets behind the camera cannot be selected
+PASS Releasing the owning finger restores world and physics speed
+PASS One valid release consumes exactly one activation, twenty energy and the original cooldown
+PASS Release applies the original mark and attack interruption to the selected enemy
+PASS The following click/release cannot cast twice or bypass cooldown
+PASS An empty lock cancels with no cost or cooldown
+PASS An enemy dying before release cannot consume the skill
+PASS Release revalidates visibility if a wall appears after selection
+PASS Paused gameplay stays paused when the held finger is released
+PASS Focus loss cancels without spending or leaving slow motion behind
+PASS Application suspension cancels without spending
+PASS Disabling the skill button releases touch ownership and slow motion
+PASS Stage teardown cancels targeting without casting
+PASS Cancellation preserves a different time owner's speed
+PASS Cancellation restores the captured non-default time and physics settings
+PASS An exhausted chapter skill cannot start free slow motion
+PASS A different input owner cannot release a keyboard targeting session
+PASS Rebinding to another character retains one normal click activation and disables held marking

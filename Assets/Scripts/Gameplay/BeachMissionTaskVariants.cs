@@ -20,10 +20,10 @@ public sealed partial class BeachChapterMission
             int near = TaskNearPoint; if (near < 0) return null;
             switch (stage.Task)
             {
-                case BeachTaskKind.RelayTransfer: return near != taskIndex ? null : taskIndex%2 == 0 ? "拾取供电电池" : "安装供电电池";
+                case BeachTaskKind.RelayTransfer: return near != taskIndex ? null : taskIndex%2 == 0 ? "拾取供电电池" : taskWorking ? InteractionCaption : "按住安装电池";
                 case BeachTaskKind.AlarmReturn: return !taskStarted && near == 0 ? "开舱取出情报" : null;
                 case BeachTaskKind.LureCrossing: return near == 0 ? "启动诱敌信号" : taskStarted ? "解锁侧翼通路" : null;
-                case BeachTaskKind.LinkedGates: return near == taskIndex ? "联动压力节点" : null;
+                case BeachTaskKind.LinkedGates: return near == taskIndex ? taskWorking ? InteractionCaption : "按住联动节点" : null;
                 case BeachTaskKind.SupportChoice: return !taskStarted && near < 2 ? near == 0 ? "选择情报与弹药" : "选择治疗与防护" : null;
                 default: return null;
             }
@@ -122,14 +122,13 @@ public sealed partial class BeachChapterMission
         if (stage.Task == BeachTaskKind.LinkedGates && taskIndex == 1)
         {
             taskLaunch -= delta;
-            if (taskLaunch <= 0f) { taskIndex = 0; taskWorking = false; taskHold = 0f; taskPoints[0].gameObject.SetActive(true); }
+            if (taskLaunch <= 0f) { taskIndex = 0; taskWorking = taskAdvancing = false; taskHold = 0f; taskPoints[0].gameObject.SetActive(true); }
         }
         if (taskWorking)
         {
-            if (!CloseTo(taskPoints[taskIndex])) { taskWorking = false; taskHold = 0f; }
-            else if ((taskHold += delta) >= 2f)
+            if (TickInteractionHold(delta))
             {
-                taskPoints[taskIndex].gameObject.SetActive(false); taskIndex++; taskWorking = false; taskHold = 0f;
+                taskPoints[taskIndex].gameObject.SetActive(false); taskIndex++; taskWorking = taskAdvancing = false; taskHold = 0f;
                 if (stage.Task == BeachTaskKind.RelayTransfer) ShowTaskCargo(false);
                 if (taskIndex == taskPoints.Count) ObjectiveComplete = true;
                 else if (stage.Task == BeachTaskKind.LinkedGates) taskLaunch = 20f;
@@ -162,13 +161,13 @@ public sealed partial class BeachChapterMission
         int point = stage.Task == BeachTaskKind.TidalFork ? taskStarted ? 2 : Vector3.Distance(player.position,taskPoints[0].position) <= Vector3.Distance(player.position,taskPoints[1].position) ? 0 : 1 : stage.Task == BeachTaskKind.SupportChoice ? taskStarted ? 2 : 0 : stage.Task == BeachTaskKind.AlarmReturn || stage.Task == BeachTaskKind.LureCrossing ? taskStarted ? 1 : 0 : Mathf.Min(taskIndex,taskPoints.Count-1);
         ObjectivePosition = taskPoints[point].position;
         ObjectiveStatus = stage.Task == BeachTaskKind.TidalFork ? taskStarted ? "已过桥 · 前往汇合路标" : "主桥 / 海侧桥任选 · "+(tideLane == 0 ? "主桥" : "海侧桥")+"即将受潮汐冲击"
-            : stage.Task == BeachTaskKind.RelayTransfer ? taskIndex%2 == 0 ? "拾取供电电池 · 已供电 "+taskIndex/2+"/2" : "携带电池 · 靠近下一站互动安装"
+            : stage.Task == BeachTaskKind.RelayTransfer ? taskIndex%2 == 0 ? "拾取供电电池 · 已供电 "+taskIndex/2+"/2" : "携带电池 · 靠近下一站按住安装"
             : stage.Task == BeachTaskKind.AlarmReturn ? taskStarted ? "警报已触发 · 带着情报从原路撤离" : "开舱取情报 · 先观察返程路线"
             : stage.Task == BeachTaskKind.LureCrossing ? taskStarted ? "敌群已被引开 · 赶往侧翼通路并互动" : "启动诱敌信号 · 绕过正面敌群"
             : stage.Task == BeachTaskKind.LinkedGates ? taskIndex == 0 ? "启动压力节点 A · 随后赶往节点 B" : "节点 A 将失效 · "+Mathf.CeilToInt(taskLaunch)+" 秒内启动 B"
             : stage.Task == BeachTaskKind.SupportChoice ? taskStarted ? "支援已取得 · 沿路标撤离" : chapter.Id == 20 ? "左侧弹药补给 / 右侧切断巨兽治疗支援 · 二选一" : "左侧情报与弹药 / 右侧治疗与防护 · 二选一"
             : "断开能量节点 "+taskIndex+"/2 · 枪械射击或引导光束命中";
-        if (taskWorking) ObjectiveStatus += " · 保持靠近 "+Mathf.CeilToInt(2f-taskHold)+" 秒";
+        if (taskWorking) ObjectiveStatus += " · " + InteractionCaption + " " + Mathf.FloorToInt(InteractionProgress * 100f) + "%";
         if (beacon != null) beacon.Show(ObjectivePosition,ObjectiveStatus);
     }
     private void ShowTaskCargo(bool show)

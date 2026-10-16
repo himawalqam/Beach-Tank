@@ -42,7 +42,7 @@ public static class BeachControlsRevisionSetup
         if (!defaults.poses.Any(p=>p.id=="FireLeft"))
         { defaults.poses=defaults.poses.Concat(new[]{new BeachControlPose{id="FireLeft",x=.10f,y=.59f,scale=1}}).ToArray(); defaults.titles=defaults.titles.Concat(new[]{"左侧开火 · 三指操作"}).ToArray(); }
         defaults.sizes=new[]{230f,172f,122f,120f,116f,116f,76f,130f,140f,144f};
-        defaults.titles[0]="移动摇杆 · 推满奔跑"; defaults.titles[4]="蹲下 · 按住生效"; EditorUtility.SetDirty(defaults);
+        defaults.titles[0]="移动摇杆 · 推满奔跑"; EditorUtility.SetDirty(defaults);
         var menu=hub.GetRootGameObjects().Single(r=>r.GetComponent<BeachMainMenu>()!=null);
         var view=battle.GetRootGameObjects().Single(r=>r.GetComponent<BeachRunUI>()!=null);
         foreach(var owner in new[]{menu,view}) Typography(owner);

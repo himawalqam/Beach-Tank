@@ -21,6 +21,12 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button skipSupplyButton;
     [SerializeField] private UnityEngine.UI.Button skipUpgradeButton;
     [SerializeField] private UnityEngine.UI.Button collectSupplyButton;
+    [SerializeField] private GameObject installationProgress;
+    [SerializeField] private UnityEngine.UI.Image installationFill;
+    [SerializeField] private TextMeshProUGUI installationCaption, installationPercent;
+    private BeachInteractionHold interactionHold;
+    private int shownInstallationPercent = -1;
+    private string shownInstallationCaption;
     [SerializeField] private GameObject bossHud;
     [SerializeField] private TextMeshProUGUI bossTitle;
     [SerializeField] private UnityEngine.UI.Image bossFill;
@@ -34,8 +40,6 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI reviveCountdown, reviveDetail;
     [SerializeField] private UnityEngine.UI.Button reviveButton, declineReviveButton;
     private BeachBossController trackedBoss;
-    private Renderer[] bossRenderers;
-    private Camera gameplayCamera;
     private int lastReviveSecond = -1;
     [SerializeField] private BeachLayoutEditor controlsEditor;
     [SerializeField] private UnityEngine.UI.Button controlsButton;
@@ -59,7 +63,7 @@ public sealed class BeachRunUI : MonoBehaviour
     private string headingHint = "", writtenHeading, writtenHint;
     private int escortCurrent = -1, escortMaximum = -1;
     private BeachProgress shownProgress;
-    private int shownCoins = -1, shownEarnedCoins = -1;
+    private int shownCoins = -1, shownEarnedCoins = -1, shownCrystals = -1;
     public bool AdPlaceholderOpen => adPanel != null && adPanel.activeSelf;
     public bool AmmoOnlySupply { get; private set; }
     private static readonly string[] Titles = { "威力强化", "扩容弹匣", "快速换弹", "高速射击", "轻快步伐", "稳定握持" };
@@ -112,7 +116,7 @@ public sealed class BeachRunUI : MonoBehaviour
             BeachUIRewardDecoration.Apply(rerollButton);
             rerollButton.GetComponentInChildren<TextMeshProUGUI>().fontSize = 24f;
         }
-        if (collectSupplyButton != null) collectSupplyButton.onClick.AddListener(owner.CollectNearbySupply);
+        if (collectSupplyButton != null) collectSupplyButton.onClick.AddListener(CollectInteraction);
         if (reviveButton != null) reviveButton.onClick.AddListener(owner.RequestRevive);
         if (reviveButton != null)
         {
@@ -132,17 +136,36 @@ public sealed class BeachRunUI : MonoBehaviour
         if (collectSupplyButton != null)
         {
             ammoRefillButton = Instantiate(collectSupplyButton, collectSupplyButton.transform.parent); ammoRefillButton.name = "RefillAmmo";
+            var inheritedHold = ammoRefillButton.GetComponent<BeachInteractionHold>(); if (inheritedHold != null) inheritedHold.enabled = false;
             ammoRefillButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent(); ammoRefillButton.onClick.AddListener(owner.ReopenAmmoRefill);
             var rect = (RectTransform)ammoRefillButton.transform;
+            rect.localScale = Vector3.one; ammoRefillButton.GetComponent<BeachButtonMotion>().SetBaseScale(Vector3.one);
             rect.anchorMin = rect.anchorMax = Vector2.zero; rect.pivot = new Vector2(.5f,.5f);
-            rect.anchoredPosition = new Vector2(146f,159f); rect.sizeDelta = new Vector2(220f,66f);
+            rect.anchoredPosition = new Vector2(322f,70f); rect.sizeDelta = new Vector2(108f,96f);
+            var frame = collectSupplyButton.transform.parent.Find("AbilityEnergy/DashEnergy/Refill").GetComponent<UnityEngine.UI.Image>();
+            ammoRefillButton.image.sprite = frame.sprite; ammoRefillButton.image.type = UnityEngine.UI.Image.Type.Sliced; ammoRefillButton.image.pixelsPerUnitMultiplier = 2f;
+            var inheritedIcon = ammoRefillButton.transform.Find("IdentityIcon"); if (inheritedIcon != null) inheritedIcon.gameObject.SetActive(false);
+            UnityEngine.UI.Image sourceIcon = null;
+            foreach (var image in collectSupplyButton.transform.parent.Find("Reload").GetComponentsInChildren<UnityEngine.UI.Image>(true))
+                if (image.name == "ActionIcon") { sourceIcon = image; break; }
+            var icon = Instantiate(sourceIcon,ammoRefillButton.transform);
+            icon.name = "ActionIcon"; icon.raycastTarget = false; icon.preserveAspect = true;
+            BeachUILayout.Region((RectTransform)icon.transform,new Vector2(.30f,.52f),new Vector2(.70f,.86f));
             var label = ammoRefillButton.GetComponentInChildren<TextMeshProUGUI>();
-            label.text = "补充弹药 · 1 海晶"; label.enableAutoSizing = true; label.fontSizeMin = 20f; label.fontSizeMax = 26f;
+            label.text = "补充弹药\n<size=80%>" + BeachEconomy.AmmoCost + " 金币</size>"; label.enableAutoSizing = true; label.fontSize = label.fontSizeMax = 16f; label.fontSizeMin = 14f;
+            label.color = new Color(1f,.96f,.87f); label.margin = Vector4.zero; label.enableWordWrapping = false;
+            BeachUILayout.Region(label.rectTransform,new Vector2(.04f,.04f),new Vector2(.96f,.49f));
             ammoRefillButton.gameObject.SetActive(false);
+            GetComponent<BeachHUDLayout>().Refresh();
+        }
+        if (collectSupplyButton != null)
+        {
+            interactionHold = collectSupplyButton.GetComponent<BeachInteractionHold>();
+            if (interactionHold != null) interactionHold.Bind(owner);
         }
         foreach (var label in new[] { waveLabel, encounterLabel })
         {
-            label.enableAutoSizing = true; label.fontSizeMax = label.fontSize; label.fontSizeMin = 20f;
+            label.enableAutoSizing = true; label.fontSizeMax = label.fontSize; label.fontSizeMin = Mathf.Min(label.fontSizeMin,18f);
             label.enableWordWrapping = true; label.overflowMode = TextOverflowModes.Ellipsis;
         }
         if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
@@ -152,12 +175,14 @@ public sealed class BeachRunUI : MonoBehaviour
             int index = i;
             upgradeButtons[i].onClick.AddListener(() => owner.ChooseUpgrade(index));
         }
+        var skin = GetComponent<BeachBreezeSkin>(); if (skin != null) skin.ApplyRuntimeButtons();
     }
 
     public void Show(BeachRunModel run, BeachProgress progress, BeachUpgrade[] legacy)
     { var cards = new BeachBuild[legacy.Length]; for (int i = 0; i < cards.Length; i++) cards[i] = (BeachBuild)(int)legacy[i]; Show(run,progress,cards); }
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
     {
+        if (run.Phase != BeachRunPhase.Combat && interactionHold != null) interactionHold.Cancel();
         BeachUITransition.Set(gameplayHud, run.Phase == BeachRunPhase.Combat);
         BeachUITransition.Set(menuPanel, run.Phase == BeachRunPhase.Menu);
         BeachUITransition.Set(upgradePanel, run.Phase == BeachRunPhase.Upgrade);
@@ -242,10 +267,15 @@ public sealed class BeachRunUI : MonoBehaviour
         if (shownProgress == null || walletLabel == null) return;
         bool pending = run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Paused || run.Phase == BeachRunPhase.Supply;
         int earned = pending && !run.IsTacticalPrototype ? run.EarnedCoins : 0, coins = shownProgress.Coins + earned;
-        if (shownCoins == coins && shownEarnedCoins == earned) return;
-        shownCoins = coins; shownEarnedCoins = earned;
+        if (shownCoins == coins && shownEarnedCoins == earned && shownCrystals == shownProgress.Crystals) return;
+        shownCoins = coins; shownEarnedCoins = earned; shownCrystals = shownProgress.Crystals;
         walletLabel.enableAutoSizing = true;
-        walletLabel.text = "金币 " + coins + (earned > 0 ? "\n本局 +" + earned : "");
+        walletLabel.text = "金币 " + coins + " · 海晶 " + shownCrystals + (earned > 0 ? "\n<size=75%>本局 +" + earned + "</size>" : "");
+    }
+    public void ShowPracticeHint(int training)
+    {
+        waveLabel.text = "工坊试用 · 暂停可返回营地";
+        if (encounterLabel != null) encounterLabel.text = "免费试射 / 跳台 / 借墙折射 · " + ((training & 1) != 0 ? "折浪完成 " : "") + ((training & 2) != 0 ? "跃浪完成" : "空中命中3次");
     }
     public void UpdateEncounter(BeachRunModel run, string objectiveStatus, Vector3 objectivePosition, bool hasObjectiveMarker,
         int living, int pending, bool needsShore,
@@ -460,7 +490,7 @@ public sealed class BeachRunUI : MonoBehaviour
         supplyDetail.text = message;
         bool prototype = controller != null && controller.Run.IsTacticalPrototype;
         if (prototype) { supplyDetail.text = "试玩补给免费 · 不扣正式钱包"; coins = crystals = int.MaxValue; }
-        supplyLabels[0].text = "弹药补给\n<size=80%>备弹 +60\n当前备弹 " + combat.ReserveAmmo + "\n" + (prototype ? "试玩免费" : BeachEconomy.AmmoCrystalCost + " 海晶") + "</size>";
+        supplyLabels[0].text = "弹药补给\n<size=80%>备弹 +" + BeachEconomy.AmmoRefillAmount + "\n当前备弹 " + combat.ReserveAmmo + "\n" + (prototype ? "试玩免费" : BeachEconomy.AmmoCost + " 金币") + "</size>";
         supplyLabels[1].text = "清凉急救\n<size=80%>生命 +" + Mathf.CeilToInt(Mathf.Min(30f, health.MaxHealth - health.CurrentHealth)) + "\n当前生命 " + Mathf.CeilToInt(health.CurrentHealth) + " / " + Mathf.CeilToInt(health.MaxHealth) + "\n" + BeachEconomy.HealingCost + " 金币</size>";
         bool unlocked = refuge != null && refuge.RecoveryUnlocked;
         supplyLabels[2].text = "海水疗愈\n<size=80%>水中慢速回血\n仅本局生效\n" + (unlocked ? "本局已获得" : BeachEconomy.WaterRecoveryCost + " 金币") + "</size>";
@@ -470,7 +500,7 @@ public sealed class BeachRunUI : MonoBehaviour
         {
             bool needed = (!ammoOnly || i == 0) && BeachSupplyRules.CanOffer(i, combat, health, refuge);
             supplyButtons[i].gameObject.SetActive(needed);
-            supplyButtons[i].interactable = needed && (i == 0 ? crystals >= BeachEconomy.AmmoCrystalCost : coins >= BeachEconomy.SupplyCost(i));
+            supplyButtons[i].interactable = needed && coins >= BeachEconomy.SupplyCost(i);
             if (needed) count++;
         }
         BeachUILayout.Row(supplyButtons, new Rect(0.07f, 0.22f, 0.86f, 0.35f));
@@ -506,6 +536,25 @@ public sealed class BeachRunUI : MonoBehaviour
             supplyHint.text = operationAction != null ? operationHint : repair ? escort.RepairHint : prop != null ? prop.Hint : "靠近光束打开补给 · 选择需要的物资";
         }
     }
+    private void CollectInteraction()
+    {
+        if (interactionHold != null && interactionHold.ConsumeClick()) return;
+        controller.CollectNearbySupply();
+    }
+    public void UpdateInstallationProgress()
+    {
+        if (installationProgress == null) return;
+        var mission = controller != null ? controller.InteractionMission : null;
+        bool visible = controller != null && controller.InteractionInputEnabled && mission != null && mission.InteractionInProgress && mission.InteractionProgress > 0f;
+        if (installationProgress.activeSelf != visible) installationProgress.SetActive(visible);
+        if (!visible) return;
+        installationFill.fillAmount = mission.InteractionProgress;
+        installationFill.color = mission.InteractionAdvancing ? new Color32(96, 228, 237, 255) : new Color32(255, 197, 108, 255);
+        int percent = Mathf.FloorToInt(mission.InteractionProgress * 100f);
+        if (percent != shownInstallationPercent) { shownInstallationPercent = percent; installationPercent.SetText("{0}%", percent); }
+        string caption = mission.InteractionCaption;
+        if (caption != shownInstallationCaption) { shownInstallationCaption = caption; installationCaption.text = caption; }
+    }
     public void UpdateRevive(float remaining, string message = null)
     {
         int seconds = Mathf.CeilToInt(remaining);
@@ -516,11 +565,7 @@ public sealed class BeachRunUI : MonoBehaviour
     }
     public void UpdateBoss(BeachBossController boss)
     {
-        if (trackedBoss != boss)
-        {
-            trackedBoss = boss;
-            bossRenderers = boss != null ? boss.GetComponentsInChildren<SkinnedMeshRenderer>() : null;
-        }
+        trackedBoss = boss;
         PositionBossHUD();
     }
     public void ShowMissionFailure(string reason)
@@ -532,23 +577,14 @@ public sealed class BeachRunUI : MonoBehaviour
         if (trackedEscort != escort) escortCurrent = escortMaximum = -1;
         trackedEscort = escort; PositionEscortHUD();
     }
-    private void LateUpdate() { PositionBossHUD(); PositionEscortHUD(); }
+    private void LateUpdate() { PositionBossHUD(); PositionEscortHUD(); UpdateInstallationProgress(); }
     private void PositionEscortHUD()
     {
         if (escortHud == null) return;
         var escort = trackedEscort;
-        if (gameplayCamera == null) gameplayCamera = Camera.main;
-        bool visible = gameplayHud.activeInHierarchy && escort != null && !escort.Failed && gameplayCamera != null;
+        bool visible = gameplayHud.activeInHierarchy && escort != null && !escort.Failed;
         BeachUITransition.Set(escortHud, visible);
         if (!visible) return;
-        Vector3 screen = gameplayCamera.WorldToScreenPoint(escort.BarPosition);
-        if (screen.z <= 0f || screen.x < 0f || screen.x > Screen.width || screen.y < 0f || screen.y > Screen.height)
-        { BeachUITransition.Set(escortHud, false); return; }
-        var rect = (RectTransform)escortHud.transform;
-        var canvas = escortHud.GetComponentInParent<Canvas>();
-        Vector2 local;
-        Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)rect.parent, screen, uiCamera, out local)) rect.anchoredPosition = local;
         int hp = Mathf.CeilToInt(escort.Hull.CurrentHealth), maximum = Mathf.CeilToInt(escort.Hull.MaxHealth);
         if (escortCurrent != hp || escortMaximum != maximum)
         { escortCurrent = hp; escortMaximum = maximum; escortTitle.text = "船体 " + hp + "/" + maximum; }
@@ -559,29 +595,10 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         if (bossHud == null) return;
         var boss = trackedBoss;
-        if (gameplayCamera == null) gameplayCamera = Camera.main;
-        bool visible = gameplayHud.activeInHierarchy && boss != null && boss.Health != null && !boss.Health.IsDead && gameplayCamera != null;
+        bool visible = gameplayHud.activeInHierarchy && boss != null && boss.Health != null && !boss.Health.IsDead;
         BeachUITransition.Set(bossHud, visible);
         if (!visible) return;
-        Vector3 top = boss.transform.position + Vector3.up * 2.5f;
-        bool hasBounds = false;
-        Bounds body = new Bounds();
-        if (bossRenderers != null) foreach (var renderer in bossRenderers)
-        {
-            if (renderer == null || !renderer.enabled) continue;
-            if (hasBounds) body.Encapsulate(renderer.bounds); else body = renderer.bounds;
-            hasBounds = true;
-        }
-        if (hasBounds) { top = body.center; top.y = body.max.y + 0.4f; }
-        Vector3 screen = gameplayCamera.WorldToScreenPoint(top);
-        if (screen.z <= 0f || screen.x < 0f || screen.x > Screen.width || screen.y < 0f || screen.y > Screen.height)
-        { BeachUITransition.Set(bossHud, false); return; }
-        var rect = (RectTransform)bossHud.transform;
-        var canvas = bossHud.GetComponentInParent<Canvas>();
-        Vector2 local;
-        Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)rect.parent, screen, uiCamera, out local)) rect.anchoredPosition = local;
-        if (bossTitle != null) bossTitle.gameObject.SetActive(false);
+        if (bossTitle != null) { bossTitle.gameObject.SetActive(true); bossTitle.text = boss.Title + " · " + Mathf.CeilToInt(boss.Health.CurrentHealth / boss.Health.MaxHealth * 100f) + "%" + (boss.UsesHealthArmor ? " · " + boss.ArmorStatus : ""); }
         bossFill.fillAmount = boss.Health.CurrentHealth / boss.Health.MaxHealth;
     }
 }

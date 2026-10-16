@@ -79,7 +79,6 @@ public static class BeachGameSetup
         TouchButton("Fire", "开火", hud, input, BeachTouchAction.Fire, new Vector2(1, 0), new Vector2(-118, 146), 130, Coral);
         TouchButton("Aim", "瞄准", hud, input, BeachTouchAction.Aim, new Vector2(1, 0), new Vector2(-112, 308), 84, Sea);
         TouchButton("Jump", "跳跃", hud, input, BeachTouchAction.Jump, new Vector2(1, 0), new Vector2(-264, 232), 82, Sea);
-        TouchButton("Crouch", "蹲下", hud, input, BeachTouchAction.Crouch, new Vector2(1, 0), new Vector2(-258, 112), 76, Sea);
         TouchButton("Reload", "换弹", hud, input, BeachTouchAction.Reload, new Vector2(1, 0), new Vector2(-370, 150), 76, Sea);
         TouchButton("Run", "奔跑", hud, input, BeachTouchAction.Run, new Vector2(0, 0), new Vector2(148, 332), 76, Sea);
 

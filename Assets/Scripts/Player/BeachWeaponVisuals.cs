@@ -6,6 +6,8 @@ public sealed class BeachWeaponVisuals : MonoBehaviour
     [SerializeField] private Transform weaponRoot, firePoint, leftHandGrip;
     [SerializeField] private Renderer originalRenderer;
     [SerializeField] private GameObject[] models;
+    [SerializeField] private GameObject authoredPreview;
+    [SerializeField] private bool normalizeModelScale;
     private GameObject[] instances;
     private Vector3 originalMuzzle, originalGrip;
     private int selected = -1;
@@ -15,12 +17,14 @@ public sealed class BeachWeaponVisuals : MonoBehaviour
         if (weaponRoot == null || models == null || index < 0 || index >= models.Length || selected == index) return;
         if (instances == null)
         {
+            if (authoredPreview != null) authoredPreview.SetActive(false);
             instances = new GameObject[models.Length];
             originalMuzzle = firePoint.localPosition; originalGrip = leftHandGrip.localPosition;
         }
         if (models[index] != null && instances[index] == null)
         {
             instances[index] = Instantiate(models[index], weaponRoot, false);
+            if (normalizeModelScale) FitModel(instances[index].transform, weaponRoot);
             foreach (var t in instances[index].GetComponentsInChildren<Transform>(true)) t.gameObject.layer = weaponRoot.gameObject.layer;
         }
         for (int i = 0; i < instances.Length; i++) if (instances[i] != null) instances[i].SetActive(i == index);
@@ -32,5 +36,12 @@ public sealed class BeachWeaponVisuals : MonoBehaviour
         firePoint.localPosition = muzzle != null ? weaponRoot.InverseTransformPoint(muzzle.position) : originalMuzzle;
         leftHandGrip.localPosition = grip != null ? weaponRoot.InverseTransformPoint(grip.position) : originalGrip;
         selected = index;
+    }
+    public static void FitModel(Transform model, Transform socket)
+    {
+        Vector3 scale = socket.lossyScale;
+        var compensation = new Vector3(1f / Mathf.Max(.001f, Mathf.Abs(scale.x)), 1f / Mathf.Max(.001f, Mathf.Abs(scale.y)), 1f / Mathf.Max(.001f, Mathf.Abs(scale.z)));
+        var hand = model.Find("RightHandContact"); Vector3 anchor = hand != null ? hand.localPosition : Vector3.zero;
+        model.localScale = compensation; model.localPosition = anchor - Vector3.Scale(anchor, compensation);
     }
 }

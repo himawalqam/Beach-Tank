@@ -1,0 +1,418 @@
+{
+  "success": true,
+  "command": "command console",
+  "data": {
+    "command": "console",
+    "parameters": {},
+    "result": {
+      "entries": [
+        {
+          "seq": 5,
+          "timestampUtc": "2026-10-15T04:21:49.0768937Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object)\nUnity.Pipeline.Editor.BuildProcessors.PipelineRuntimeBuildProcessor:OnPreprocessBuild (UnityEditor.Build.Reporting.BuildReport) (at ./Packages/com.unity.pipeline/Editor/BuildProcessors/PipelineRuntimeBuildProcessor.cs:73)\nUnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 6,
+          "timestampUtc": "2026-10-15T04:21:49.2321338Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Main Object Name 'BeachRound' does not match filename 'BeachSans'",
+          "stackTrace": "UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 7,
+          "timestampUtc": "2026-10-15T04:22:52.3127328Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 8,
+          "timestampUtc": "2026-10-15T04:27:03.6104494Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[DirichletAd] Processing Gradle project at: E:\\PrivateFile\\UnityProject\\Beach Tank\\Library\\Bee\\Android\\Prj\\IL2CPP\\Gradle\\unityLibrary",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:OnPostGenerateGradleAndroidProject (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:31)\nUnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 9,
+          "timestampUtc": "2026-10-15T04:27:03.6109522Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[DirichletAd] Found build.gradle at: E:\\PrivateFile\\UnityProject\\Beach Tank\\Library\\Bee\\Android\\Prj\\IL2CPP\\Gradle\\unityLibrary\\build.gradle",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:ProcessBuildGradle (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:68)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:OnPostGenerateGradleAndroidProject (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:33)\nUnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 10,
+          "timestampUtc": "2026-10-15T04:27:03.6109522Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[DirichletAd] Original build.gradle length: 1247",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:ProcessBuildGradle (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:71)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:OnPostGenerateGradleAndroidProject (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:33)\nUnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 11,
+          "timestampUtc": "2026-10-15T04:27:03.6124664Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "[DirichletAd] Could not find repositories block, adding one",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:InjectRepositories (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:115)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:ProcessBuildGradle (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:78)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:OnPostGenerateGradleAndroidProject (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:33)\nUnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 12,
+          "timestampUtc": "2026-10-15T04:27:03.6139928Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[DirichletAd] Injected dependencies block",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:InjectDependencies (string,string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:156)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:ProcessBuildGradle (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:81)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:OnPostGenerateGradleAndroidProject (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:33)\nUnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 13,
+          "timestampUtc": "2026-10-15T04:27:03.6155103Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[DirichletAd] Updated build.gradle with Dirichlet Ad dependencies",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:ProcessBuildGradle (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:84)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:OnPostGenerateGradleAndroidProject (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:33)\nUnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 14,
+          "timestampUtc": "2026-10-15T04:27:03.6180953Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[DirichletAd] Updated settings.gradle with Dirichlet Ad repositories",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:ProcessSettingsGradle (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:247)\nDirichlet.Ad.Editor.DirichletGradlePostProcessor:OnPostGenerateGradleAndroidProject (string) (at Assets/DirichletAd/Editor/DirichletGradlePostProcessor.cs:34)\nUnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)\nBeachAndroidBuild:Build (string,bool) (at Assets/Scripts/Editor/BeachAndroidBuild.cs:47)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 15,
+          "timestampUtc": "2026-10-15T04:29:03.0949655Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "E:\\PrivateFile\\UnityProject\\Beach Tank\\Builds\\Android\\海岸行动-正式版.apk · 1618167357 bytes · Release, crystal unlocks and sequential chapters",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nBeachAndroidBuild:BuildMenu () (at Assets/Scripts/Editor/BeachAndroidBuild.cs:39)\n",
+          "seeded": false
+        },
+        {
+          "seq": 16,
+          "timestampUtc": "2026-10-15T06:15:46.5804361Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (23.23, -12.13, -51.77); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 17,
+          "timestampUtc": "2026-10-15T06:15:46.5820828Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (21.40, -12.13, -50.40); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 18,
+          "timestampUtc": "2026-10-15T06:15:46.5831104Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (23.90, -12.13, -49.63); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 19,
+          "timestampUtc": "2026-10-15T06:15:52.8749179Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (8.86, -12.13, -36.55); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 20,
+          "timestampUtc": "2026-10-15T06:15:52.876432Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (11.06, -12.13, -37.03); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 21,
+          "timestampUtc": "2026-10-15T06:16:11.7907247Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (56.43, -12.13, -55.37); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 22,
+          "timestampUtc": "2026-10-15T06:16:17.7676767Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (37.00, -9.73, 20.00); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 23,
+          "timestampUtc": "2026-10-15T06:16:17.7686815Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (37.95, -9.73, 17.96); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 24,
+          "timestampUtc": "2026-10-15T06:16:17.7686815Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (37.68, -9.73, 22.15); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 25,
+          "timestampUtc": "2026-10-15T06:16:24.0727348Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (33.09, -9.72, 27.93); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 26,
+          "timestampUtc": "2026-10-15T06:16:24.0737517Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (35.28, -9.73, 27.45); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 27,
+          "timestampUtc": "2026-10-15T06:16:24.0747544Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (31.80, -9.70, 29.78); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 28,
+          "timestampUtc": "2026-10-15T06:16:40.2278184Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (66.00, -8.83, 62.00); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 29,
+          "timestampUtc": "2026-10-15T06:16:47.2249153Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (48.63, -8.83, 68.76); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 30,
+          "timestampUtc": "2026-10-15T06:16:47.2249153Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (49.30, -8.83, 70.90); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 31,
+          "timestampUtc": "2026-10-15T06:17:10.6346028Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[Operation arrival] Arrived via 任务区增援 at (62.09, -8.83, 69.93); role guard",
+          "stackTrace": "UnityEngine.Debug:Log (object,UnityEngine.Object)\nEnemyDirector:MissionSpawnDecision (string) (at Assets/Scripts/Enemy/EnemyDirector.cs:676)\nEnemyDirector:SpawnSingleEnemy () (at Assets/Scripts/Enemy/EnemyDirector.cs:522)\nEnemyDirector:TickEncounter (single,single) (at Assets/Scripts/Enemy/EnemyDirector.cs:279)\nEnemyDirector:Update () (at Assets/Scripts/Enemy/EnemyDirector.cs:248)\n",
+          "seeded": false
+        },
+        {
+          "seq": 32,
+          "timestampUtc": "2026-10-15T06:26:27.8377604Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Failed to handle /api/exec request: Main thread operation timed out after 5000ms",
+          "stackTrace": "UnityEngine.Debug:LogError (object)\nUnity.Pipeline.BasePipelineServer/<HandleExecRequest>d__119:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2257)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nUnity.Pipeline.BasePipelineServer/<ExecuteGated>d__109:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:1589)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nUnity.Pipeline.BasePipelineServer/<>c__DisplayClass119_0/<<HandleExecRequest>b__0>d:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2218)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<object>:SetException (System.Exception)\nUnity.Pipeline.BasePipelineServer/<ExecuteCommandByName>d__137:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2664)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<object>:SetException (System.Exception)\nUnity.Pipeline.BasePipelineServer/<ExecuteCommand>d__138:MoveNext () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2703)\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 33,
+          "timestampUtc": "2026-10-15T06:29:44.4549299Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 34,
+          "timestampUtc": "2026-10-15T06:29:44.4549299Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 35,
+          "timestampUtc": "2026-10-15T06:31:46.3763363Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Main Object Name 'BeachRound' does not match filename 'BeachSans'",
+          "stackTrace": "UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)\nCompactHUDSetup:Install () (at Temp/CompactHUDSetup.cs:37)\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunEphemeral>d__2:MoveNext () (at ./Packages/com.unity.pipeline/Editor/Commands/Scripts/RunScriptCommand.cs:219)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Editor.Commands.Scripts.RunScriptResponse>:Start<Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunEphemeral>d__2> (Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunEphemeral>d__2&)\nUnity.Pipeline.Editor.Commands.Scripts.RunScriptCommand:RunEphemeral (string,string,Newtonsoft.Json.Linq.JArray,string[],string[],bool,bool,int,System.Diagnostics.Stopwatch)\nUnity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunScript>d__1:MoveNext () (at ./Packages/com.unity.pipeline/Editor/Commands/Scripts/RunScriptCommand.cs:77)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Editor.Commands.Scripts.RunScriptResponse>:Start<Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunScript>d__1> (Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunScript>d__1&)\nUnity.Pipeline.Editor.Commands.Scripts.RunScriptCommand:RunScript (string,string,Newtonsoft.Json.Linq.JArray,string,string[],string[],bool,int,bool)\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.BasePipelineServer:ExecuteCommandDirect (Unity.Pipeline.Commands.CommandInfo,object[]) (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2820)\nUnity.Pipeline.BasePipelineServer/<>c__DisplayClass138_0:<ExecuteCommand>b__1 () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2694)\nUnity.Pipeline.Threading.Dispatcher/WorkItem`1<object>:ExecuteCore () (at ./Packages/com.unity.pipeline/Runtime/Common/Dispatcher.cs:284)\nUnity.Pipeline.Threading.Dispatcher/WorkItem:Execute () (at ./Packages/com.unity.pipeline/Runtime/Common/Dispatcher.cs:229)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue (int) (at ./Packages/com.unity.pipeline/Runtime/Common/Dispatcher.cs:195)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue () (at ./Packages/com.unity.pipeline/Runtime/Common/Dispatcher.cs:210)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 36,
+          "timestampUtc": "2026-10-15T06:33:44.1879987Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 37,
+          "timestampUtc": "2026-10-15T06:33:44.1879987Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 38,
+          "timestampUtc": "2026-10-15T06:34:37.4634657Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 39,
+          "timestampUtc": "2026-10-15T06:34:37.464476Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 40,
+          "timestampUtc": "2026-10-15T06:36:31.4582319Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 41,
+          "timestampUtc": "2026-10-15T06:36:31.4582319Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 42,
+          "timestampUtc": "2026-10-15T06:38:51.9570557Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 43,
+          "timestampUtc": "2026-10-15T06:38:51.9575692Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 44,
+          "timestampUtc": "2026-10-15T06:40:05.5125242Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Main Object Name 'BeachRound' does not match filename 'BeachSans'",
+          "stackTrace": "UnityEditor.SceneManagement.EditorSceneManager:SaveScene (UnityEngine.SceneManagement.Scene)\nCompactHUDSetup:Install () (at Temp/CompactHUDSetup.cs:38)\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunEphemeral>d__2:MoveNext () (at ./Packages/com.unity.pipeline/Editor/Commands/Scripts/RunScriptCommand.cs:219)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Editor.Commands.Scripts.RunScriptResponse>:Start<Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunEphemeral>d__2> (Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunEphemeral>d__2&)\nUnity.Pipeline.Editor.Commands.Scripts.RunScriptCommand:RunEphemeral (string,string,Newtonsoft.Json.Linq.JArray,string[],string[],bool,bool,int,System.Diagnostics.Stopwatch)\nUnity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunScript>d__1:MoveNext () (at ./Packages/com.unity.pipeline/Editor/Commands/Scripts/RunScriptCommand.cs:77)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Editor.Commands.Scripts.RunScriptResponse>:Start<Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunScript>d__1> (Unity.Pipeline.Editor.Commands.Scripts.RunScriptCommand/<RunScript>d__1&)\nUnity.Pipeline.Editor.Commands.Scripts.RunScriptCommand:RunScript (string,string,Newtonsoft.Json.Linq.JArray,string,string[],string[],bool,int,bool)\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.BasePipelineServer:ExecuteCommandDirect (Unity.Pipeline.Commands.CommandInfo,object[]) (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2820)\nUnity.Pipeline.BasePipelineServer/<>c__DisplayClass138_0:<ExecuteCommand>b__1 () (at ./Packages/com.unity.pipeline/Runtime/Common/BasePipelineServer.cs:2694)\nUnity.Pipeline.Threading.Dispatcher/WorkItem`1<object>:ExecuteCore () (at ./Packages/com.unity.pipeline/Runtime/Common/Dispatcher.cs:284)\nUnity.Pipeline.Threading.Dispatcher/WorkItem:Execute () (at ./Packages/com.unity.pipeline/Runtime/Common/Dispatcher.cs:229)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue (int) (at ./Packages/com.unity.pipeline/Runtime/Common/Dispatcher.cs:195)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue () (at ./Packages/com.unity.pipeline/Runtime/Common/Dispatcher.cs:210)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 45,
+          "timestampUtc": "2026-10-15T06:41:45.483251Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Player\\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 46,
+          "timestampUtc": "2026-10-15T06:41:45.483251Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\Platform\\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used",
+          "stackTrace": "",
+          "seeded": false
+        }
+      ],
+      "cursor": 46,
+      "session": "23419f6014724c91978c26810d45abf4",
+      "returned": 42,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 1,
+        "warn": 18,
+        "log": 23
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-10-15T06:43:39.4379162Z",
+        "ageMs": 93,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 2,
+        "consoleLogs": 0,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "E:\\PrivateFile\\UnityProject\\Beach Tank"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

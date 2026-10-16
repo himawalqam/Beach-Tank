@@ -1,0 +1,143 @@
+142 authored shop/UI/layout checks passed; Edit Mode; in-memory wallets; 12 screenshots.
+PASS Nine weapon and module entries, no character sale cards
+PASS Free default character is first without renumbering ownership
+PASS Authored electric-gun button debits exactly 1200 coins
+PASS Crystal purchase waits for explicit confirmation
+PASS Confirmed crystal purchase leaves coins intact
+PASS Authored shoe purchase and equip use real loadout slot
+PASS Free trial cannot overwrite permanent equipment
+PASS UI save failure rolls back both currency and ownership
+PASS (960, 540) tab 0 entry count
+PASS Shop typography (960, 540) / 0 / 0: 
+PASS Shop typography (960, 540) / 0 / 1: 
+PASS Shop typography (960, 540) / 0 / 2: 
+PASS Shop typography (960, 540) / 0 / 3: 
+PASS Shop typography (960, 540) / 0 / 4: 
+PASS Shop typography (960, 540) / 0 / 5: 
+PASS Shop typography (960, 540) / 0 / 6: 
+PASS Shop typography (960, 540) / 0 / 7: 
+PASS Shop typography (960, 540) / 0 / 8: 
+PASS (960, 540) tab 1 entry count
+PASS Shop typography (960, 540) / 1 / 0: 
+PASS Shop typography (960, 540) / 1 / 1: 
+PASS Shop typography (960, 540) / 1 / 2: 
+PASS Shop typography (960, 540) / 1 / 3: 
+PASS Shop typography (960, 540) / 1 / 4: 
+PASS Shop typography (960, 540) / 1 / 5: 
+PASS (960, 540) tab 2 entry count
+PASS Shop typography (960, 540) / 2 / 0: 
+PASS Shop typography (960, 540) / 2 / 1: 
+PASS Shop typography (960, 540) / 2 / 2: 
+PASS Shop typography (960, 540) / 2 / 3: 
+PASS Shop typography (960, 540) / 2 / 4: 
+PASS (1600, 900) tab 0 entry count
+PASS Shop typography (1600, 900) / 0 / 0: 
+PASS Shop typography (1600, 900) / 0 / 1: 
+PASS Shop typography (1600, 900) / 0 / 2: 
+PASS Shop typography (1600, 900) / 0 / 3: 
+PASS Shop typography (1600, 900) / 0 / 4: 
+PASS Shop typography (1600, 900) / 0 / 5: 
+PASS Shop typography (1600, 900) / 0 / 6: 
+PASS Shop typography (1600, 900) / 0 / 7: 
+PASS Shop typography (1600, 900) / 0 / 8: 
+PASS (1600, 900) tab 1 entry count
+PASS Shop typography (1600, 900) / 1 / 0: 
+PASS Shop typography (1600, 900) / 1 / 1: 
+PASS Shop typography (1600, 900) / 1 / 2: 
+PASS Shop typography (1600, 900) / 1 / 3: 
+PASS Shop typography (1600, 900) / 1 / 4: 
+PASS Shop typography (1600, 900) / 1 / 5: 
+PASS (1600, 900) tab 2 entry count
+PASS Shop typography (1600, 900) / 2 / 0: 
+PASS Shop typography (1600, 900) / 2 / 1: 
+PASS Shop typography (1600, 900) / 2 / 2: 
+PASS Shop typography (1600, 900) / 2 / 3: 
+PASS Shop typography (1600, 900) / 2 / 4: 
+PASS (2400, 1080) tab 0 entry count
+PASS Shop typography (2400, 1080) / 0 / 0: 
+PASS Shop typography (2400, 1080) / 0 / 1: 
+PASS Shop typography (2400, 1080) / 0 / 2: 
+PASS Shop typography (2400, 1080) / 0 / 3: 
+PASS Shop typography (2400, 1080) / 0 / 4: 
+PASS Shop typography (2400, 1080) / 0 / 5: 
+PASS Shop typography (2400, 1080) / 0 / 6: 
+PASS Shop typography (2400, 1080) / 0 / 7: 
+PASS Shop typography (2400, 1080) / 0 / 8: 
+PASS (2400, 1080) tab 1 entry count
+PASS Shop typography (2400, 1080) / 1 / 0: 
+PASS Shop typography (2400, 1080) / 1 / 1: 
+PASS Shop typography (2400, 1080) / 1 / 2: 
+PASS Shop typography (2400, 1080) / 1 / 3: 
+PASS Shop typography (2400, 1080) / 1 / 4: 
+PASS Shop typography (2400, 1080) / 1 / 5: 
+PASS (2400, 1080) tab 2 entry count
+PASS Shop typography (2400, 1080) / 2 / 0: 
+PASS Shop typography (2400, 1080) / 2 / 1: 
+PASS Shop typography (2400, 1080) / 2 / 2: 
+PASS Shop typography (2400, 1080) / 2 / 3: 
+PASS Shop typography (2400, 1080) / 2 / 4: 
+PASS (1440, 1080) tab 0 entry count
+PASS Shop typography (1440, 1080) / 0 / 0: 
+PASS Shop typography (1440, 1080) / 0 / 1: 
+PASS Shop typography (1440, 1080) / 0 / 2: 
+PASS Shop typography (1440, 1080) / 0 / 3: 
+PASS Shop typography (1440, 1080) / 0 / 4: 
+PASS Shop typography (1440, 1080) / 0 / 5: 
+PASS Shop typography (1440, 1080) / 0 / 6: 
+PASS Shop typography (1440, 1080) / 0 / 7: 
+PASS Shop typography (1440, 1080) / 0 / 8: 
+PASS (1440, 1080) tab 1 entry count
+PASS Shop typography (1440, 1080) / 1 / 0: 
+PASS Shop typography (1440, 1080) / 1 / 1: 
+PASS Shop typography (1440, 1080) / 1 / 2: 
+PASS Shop typography (1440, 1080) / 1 / 3: 
+PASS Shop typography (1440, 1080) / 1 / 4: 
+PASS Shop typography (1440, 1080) / 1 / 5: 
+PASS (1440, 1080) tab 2 entry count
+PASS Shop typography (1440, 1080) / 2 / 0: 
+PASS Shop typography (1440, 1080) / 2 / 1: 
+PASS Shop typography (1440, 1080) / 2 / 2: 
+PASS Shop typography (1440, 1080) / 2 / 3: 
+PASS Shop typography (1440, 1080) / 2 / 4: 
+PASS Menu layout preview physically has nine controls without crouch
+PASS Large wallet and inset safe area fit: 
+PASS Character dossier uses the matching paper back button and curved arrow
+PASS Restyled dossier back button closes the actual dossier
+PASS Crouch GameObjects removed from entire battle scene, including settings
+PASS All nine control arrays remain aligned
+PASS Authored position/size/scale preserved: JoystickBase
+PASS Promoted current layout default: JoystickBase
+PASS Authored position/size/scale preserved: Fire
+PASS Promoted current layout default: Fire
+PASS Authored position/size/scale preserved: Aim
+PASS Promoted current layout default: Aim
+PASS Authored position/size/scale preserved: Jump
+PASS Promoted current layout default: Jump
+PASS Authored position/size/scale preserved: Reload
+PASS Promoted current layout default: Reload
+PASS Authored position/size/scale preserved: Run
+PASS Promoted current layout default: Run
+PASS Authored position/size/scale preserved: Dash
+PASS Promoted current layout default: Dash
+PASS Authored position/size/scale preserved: Nova
+PASS Promoted current layout default: Nova
+PASS Authored position/size/scale preserved: FireLeft
+PASS Promoted current layout default: FireLeft
+PASS Campaign includes explicit stone/metal ricochet surfaces
+PASS No missing battle scripts
+PASS Runtime default matches authored location: JoystickBase
+PASS Runtime default matches authored location: Fire
+PASS Runtime default matches authored location: Aim
+PASS Runtime default matches authored location: Jump
+PASS Runtime default matches authored location: Reload
+PASS Runtime default matches authored location: Dash
+PASS Runtime default matches authored location: Nova
+PASS Electric gun bound on pirate
+PASS Electric gun bound on polyart
+PASS Electric gun bound on casual
+PASS Electric gun bound on baka
+PASS Electric gun bound on mike
+PASS Electric gun bound on mona
+PASS Electric gun bound on ryan
+PASS Electric gun bound on stylized
+PASS Electric gun bound on tactical

@@ -24,15 +24,16 @@ public sealed partial class BeachBossController : MonoBehaviour
     public bool Telegraphing { get; private set; }
     public bool Enraged { get; private set; }
     public string Title => usesDragonRig ? DragonTitle : EncounterChapter == 10 ? "巨蟹船长" : EncounterChapter == 15 ? "风墙海怪" : EncounterChapter == 20 ? "深渊巨兽" : EncounterChapter == 24 ? "救援幼龙" : EncounterChapter == 25 ? "岛心巨龙" : Tier == 1 ? "巨蟹守卫" : Tier == 2 ? "潮汐海怪" : "烈焰幼龙";
-    public string Mechanic => usesDragonRig ? DragonHint : missionAirControl ? missionHint : VariantHint ?? (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / 榴弹破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "天降光束 · 离开法阵区域再反击");
+    public string Mechanic => UsesHealthArmor ? (DragonActionActive ? SkillHint(dragonSkill) + " · " : "") + ArmorHint : usesDragonRig ? DragonHint : missionAirControl ? missionHint : VariantHint ?? (Enraged ? "狂怒 · " : "") + (Tier == 1 ? ArmorClosed ? "甲壳闭合 · 火药桶 / 榴弹破甲" : "甲壳破裂 · 集火窗口 6 秒" : Tier == 2 ? "治疗护卫 · 优先清除绿线来源" : "天降光束 · 离开法阵区域再反击");
     private bool missionAirControl;
     private string missionHint;
     public void SetMissionAirControl(bool value, string hint) { missionAirControl = value; missionHint = hint; if (value) CancelPulse(); }
     public bool GuardsCalled { get; private set; }
     private float armorBrokenUntil;
-    public bool ArmorClosed => Tier==1 && Time.time>=armorBrokenUntil;
-    public float DirectDamageFactor => DragonGuarding ? .55f : ArmorClosed ? .3f : EncounterChapter == 20 && HasHealingChain ? .75f : 1f;
-    public void BreakArmor() { if(Tier==1) { armorBrokenUntil=Time.time+6f;BeachVfx.Play(BeachVfx.Cue.GroundSlam,transform.position); } }
+    public bool ArmorClosed => Tier==1 && (UsesHealthArmor ? !ArmorStunned : Time.time>=armorBrokenUntil);
+    public float DirectDamageFactor => UsesHealthArmor ? ArmorStunned ? 1f : ClosedArmorFactor : DragonGuarding ? .55f : ArmorClosed ? .3f : EncounterChapter == 20 && HasHealingChain ? .75f : 1f;
+    public float DamageFactorFrom(Vector3 attacker) => DirectDamageFactor * (RearOpening && IsRearAttack(attacker) ? 1.5f : 1f);
+    public void BreakArmor() { if(Tier==1 && !UsesHealthArmor) { armorBrokenUntil=Time.time+6f;BeachVfx.Play(BeachVfx.Cue.GroundSlam,transform.position); } }
     private EnemyDirector director;
     private BeachAudio soundscape;
     private Transform player;
@@ -50,6 +51,7 @@ public sealed partial class BeachBossController : MonoBehaviour
     public static int MaxHealthFor(int tier, int chapter) => Mathf.RoundToInt((chapter == 25 ? 3000 : tier == 1 ? 1200 : tier == 2 ? 1800 : 2500) * (1f + Mathf.Clamp(chapter - 1, 0, 24) * .025f));
     public void Configure(int tier, Transform target, PlayerWaterRefuge playerRefuge, EnemyDirector owner = null, int chapter = 1)
     {
+        EndArmorStun(false);
         Tier = Mathf.Clamp(tier, 1, 3); player = target; refuge = playerRefuge;
         EncounterChapter = chapter; ResetVariant();
         missionAirControl = false; missionHint = null;
@@ -57,7 +59,9 @@ public sealed partial class BeachBossController : MonoBehaviour
         soundscape = BeachAudio.FindInScene(this);
         director = owner; GuardsCalled = false; active = true; CancelPulse();
         playerHealth = target != null ? target.GetComponent<Health>() : null;
-        Health = GetComponent<Health>(); Health.SetEncounterMaxHealth(MaxHealthFor(Tier, chapter));
+        if (Health != null) Health.OnHealthChanged -= OnArmorHealthChanged;
+        ArmorBreaks = 0; armorPreviousHealth = 1f;
+        Health = GetComponent<Health>(); Health.SetEncounterMaxHealth(MaxHealthFor(Tier, chapter)); BindHealthArmor();
         Enraged = false; combat = GetComponent<EnemyAI>(); if (combat != null) combat.ConfigureBossCombat(Tier, false);
         // Reuse the authored enemy rig without altering its prefab or agent/collider scale.
         nextPulse = Time.time + firstSkillDelay;
@@ -76,9 +80,10 @@ public sealed partial class BeachBossController : MonoBehaviour
     public void TickEncounter(float now, float deltaTime)
     {
         if (Tier == 1) DrawArmor();
-        if (Health != null && Health.IsDead) { CancelPulse(); return; }
+        if (Health != null && Health.IsDead) { EndArmorStun(false); CancelPulse(); return; }
         if (!active || Health == null || player == null || playerHealth == null || playerHealth.IsDead) { CancelPulse(); return; }
         if (deltaTime <= 0) return;
+        if (TickArmorStun(deltaTime)) return;
         if (!Enraged && Health.CurrentHealth <= Health.MaxHealth * .5f)
         { Enraged = true; if (combat != null) combat.ConfigureBossCombat(Tier, true); }
         if ((!usesDragonRig || dragonKind == BeachDragonKind.SoulEater) && ShouldCallGuards(Tier, GuardsCalled, Health.CurrentHealth / Health.MaxHealth) && director != null
@@ -179,7 +184,7 @@ public sealed partial class BeachBossController : MonoBehaviour
             armorArc.SetPosition(i,transform.position+Vector3.up*1.1f+(transform.forward*Mathf.Cos(angle)+transform.right*Mathf.Sin(angle))*2f);
         }
     }
-    private void OnDisable() { CancelPulse(); if (armorArc != null) armorArc.enabled = false; }
+    private void OnDisable() { if (Health != null) Health.OnHealthChanged -= OnArmorHealthChanged; EndArmorStun(false); CancelPulse(); if (armorArc != null) armorArc.enabled = false; if (rearGlow != null) rearGlow.enabled = false; }
     private void OnDestroy() { if (ringMaterial != null) { if (Application.isPlaying) Destroy(ringMaterial); else DestroyImmediate(ringMaterial); } }
 }
 

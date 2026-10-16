@@ -1,0 +1,515 @@
+LookArea size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image,BeachTouchControl
+MoveArea size=(376.17, 381.00) pos=(-6.50, -3.60) anchors=(0.10, 0.26)/(0.10, 0.26) active=True components=RectTransform,CanvasRenderer,Image,BeachTouchControl
+  JoystickBase size=(215.00, 215.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+    JoystickKnob size=(91.67, 91.67) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+Fire size=(244.00, 244.00) pos=(0.00, 0.00) anchors=(0.93, 0.25)/(0.93, 0.25) active=True components=RectTransform,CanvasRenderer,Image,BeachTouchControl
+  PressedHalo size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(-0.05, -0.05)/(1.05, 1.05) active=False components=RectTransform,CanvasRenderer,Image
+  PressFace size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.11)/(0.94, 0.36) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+Aim size=(168.00, 168.00) pos=(0.00, 0.00) anchors=(0.93, 0.57)/(0.93, 0.57) active=True components=RectTransform,CanvasRenderer,Image,BeachTouchControl
+  PressedHalo size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(-0.05, -0.05)/(1.05, 1.05) active=False components=RectTransform,CanvasRenderer,Image
+  PressFace size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.11)/(0.94, 0.36) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+Jump size=(166.00, 166.00) pos=(0.00, 0.00) anchors=(0.83, 0.41)/(0.83, 0.41) active=True components=RectTransform,CanvasRenderer,Image,BeachTouchControl
+  PressedHalo size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(-0.05, -0.05)/(1.05, 1.05) active=False components=RectTransform,CanvasRenderer,Image
+  PressFace size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.11)/(0.94, 0.36) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+Reload size=(168.00, 168.00) pos=(0.00, 0.00) anchors=(0.74, 0.31)/(0.74, 0.31) active=True components=RectTransform,CanvasRenderer,Image,BeachTouchControl
+  PressedHalo size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(-0.05, -0.05)/(1.05, 1.05) active=False components=RectTransform,CanvasRenderer,Image
+  PressFace size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.11)/(0.94, 0.36) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+Run size=(136.00, 136.00) pos=(0.00, 0.00) anchors=(0.33, 0.46)/(0.33, 0.46) active=False components=RectTransform,CanvasRenderer,Image,BeachTouchControl
+  Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+CombatHUD size=(273.24, 104.00) pos=(123.38, 78.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=True components=RectTransform,CanvasRenderer,Image,Outline,CombatHUD,BeachPanelDepth
+  LowerRim size=(-8.00, 2.00) pos=(0.00, 2.00) anchors=(0.00, 0.00)/(1.00, 0.00) active=False components=RectTransform,CanvasRenderer,Image
+  RaisedRim size=(-8.00, 2.00) pos=(0.00, -2.00) anchors=(0.00, 1.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+  WeaponSpinner size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.05, 0.36)/(0.24, 0.86) active=True components=RectTransform,CanvasRenderer,Image
+  AmmoValue size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.27, 0.32)/(0.95, 0.70) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  FireMode size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.18, 0.13)/(0.47, 0.41) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  ReloadTrack size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.19, 0.02)/(0.96, 0.05) active=False components=RectTransform,CanvasRenderer,Image
+    ReloadFill size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+  ReloadLabel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.55, 0.08)/(0.94, 0.36) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  Hint size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.01)/(0.96, 0.10) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  ReloadRadial size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.34)/(0.26, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+  ReserveValue size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.08, 0.06)/(0.95, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  WeaponTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.28, 0.69)/(0.95, 0.96) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+HealthPanel size=(232.76, 104.00) pos=(-143.62, 78.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=True components=RectTransform,CanvasRenderer,Image,Outline,BeachPanelDepth
+  LowerRim size=(-8.00, 2.00) pos=(0.00, 2.00) anchors=(0.00, 0.00)/(1.00, 0.00) active=False components=RectTransform,CanvasRenderer,Image
+  RaisedRim size=(-8.00, 2.00) pos=(0.00, -2.00) anchors=(0.00, 1.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+  HealthTMP size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.27)/(0.94, 0.59) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  HealthTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.58)/(0.91, 0.90) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  HealthIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.07, 0.60)/(0.21, 0.89) active=True components=RectTransform,CanvasRenderer,Image
+    MedicalMark size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  HealthTrack size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.07, 0.12)/(0.93, 0.24) active=True components=RectTransform,CanvasRenderer,Image
+  HealthTrail size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.07, 0.12)/(0.93, 0.24) active=True components=RectTransform,CanvasRenderer,Image
+  HealthFill size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.07, 0.12)/(0.93, 0.24) active=True components=RectTransform,CanvasRenderer,Image
+  RecoveryStatus size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.27, 0.62)/(0.95, 0.90) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+Crosshair size=(10.00, 10.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+WaveBackdrop size=(880.00, 162.00) pos=(0.00, -95.00) anchors=(0.50, 1.00)/(0.50, 1.00) active=True components=RectTransform,CanvasRenderer,Image,BeachPanelDepth,Shadow
+  LowerRim size=(-8.00, 2.00) pos=(0.00, 2.00) anchors=(0.00, 0.00)/(1.00, 0.00) active=False components=RectTransform,CanvasRenderer,Image
+  RaisedRim size=(-8.00, 2.00) pos=(0.00, -2.00) anchors=(0.00, 1.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+Wave size=(832.00, 54.00) pos=(0.00, -52.00) anchors=(0.50, 1.00)/(0.50, 1.00) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+Encounter size=(832.00, 74.00) pos=(0.00, -120.00) anchors=(0.50, 1.00)/(0.50, 1.00) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+Pause size=(104.00, 104.00) pos=(-51.50, -128.50) anchors=(1.00, 1.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+  Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.10, 0.08)/(0.90, 0.32) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+EditorHint size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.22, 0.02)/(0.78, 0.05) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+SupplyHintBackdrop size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.33, 0.28)/(0.69, 0.38) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup
+InteractionBackdrop size=(540.00, 202.00) pos=(0.00, 304.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=False components=RectTransform,CanvasRenderer,Image
+SupplyHint size=(540.00, 64.00) pos=(0.00, 350.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI,Shadow,BeachUITransition,CanvasGroup
+BossHUD size=(230.00, 18.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=False components=RectTransform,CanvasRenderer,Image,BeachPanelDepth,Shadow,BeachUITransition,CanvasGroup
+  LowerRim size=(-8.00, 2.00) pos=(0.00, 2.00) anchors=(0.00, 0.00)/(1.00, 0.00) active=True components=RectTransform,CanvasRenderer,Image
+  RaisedRim size=(-8.00, 2.00) pos=(0.00, -2.00) anchors=(0.00, 1.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+  Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.02, 0.35)/(0.98, 1.00) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.02, 0.16)/(0.98, 0.84) active=True components=RectTransform,CanvasRenderer,Image
+    Fill size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+CollectSupply size=(320.00, 100.00) pos=(0.00, 259.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=False components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachUITransition,CanvasGroup,BeachTouchHitArea,BeachUIAudio,BeachInteractionHold
+  Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+WaterRecoveryIcon size=(38.00, 38.00) pos=(-297.20, 78.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=True components=RectTransform,CanvasRenderer,Image
+EscortHUD size=(230.00, 40.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=False components=RectTransform,CanvasRenderer,Image,BeachPanelDepth,Shadow,BeachUITransition,CanvasGroup
+  LowerRim size=(-8.00, 2.00) pos=(0.00, 2.00) anchors=(0.00, 0.00)/(1.00, 0.00) active=True components=RectTransform,CanvasRenderer,Image
+  RaisedRim size=(-8.00, 2.00) pos=(0.00, -2.00) anchors=(0.00, 1.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+  Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.02, 0.35)/(0.98, 1.00) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.08)/(0.97, 0.26) active=True components=RectTransform,CanvasRenderer,Image
+    Fill size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+AdventureHUD size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform
+  EnemyHealthBars size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,BeachEnemyBars
+    Template size=(155.00, 16.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=False components=RectTransform
+      Title size=(160.00, 20.00) pos=(0.00, -8.00) anchors=(0.50, 1.00)/(0.50, 1.00) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.02, 0.12)/(0.98, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+  ProgressPanel size=(520.00, 28.00) pos=(0.00, 151.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=True components=RectTransform,CanvasRenderer,Image
+    Progression size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  XPTrack size=(520.00, 7.00) pos=(0.00, 178.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=True components=RectTransform,CanvasRenderer,Image
+    Fill size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+  Feedback size=(740.00, 48.00) pos=(0.00, -211.00) anchors=(0.50, 1.00)/(0.50, 1.00) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+Dash size=(150.00, 150.00) pos=(14.10, -58.10) anchors=(0.73, 0.53)/(0.73, 0.53) active=True components=RectTransform,CanvasRenderer,Image,Button,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+  Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.10, 0.12)/(0.90, 0.34) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.15, 0.36)/(0.85, 0.92) active=True components=RectTransform,CanvasRenderer,Image
+  Cooldown size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+Nova size=(200.00, 200.00) pos=(0.00, 0.00) anchors=(0.84, 0.66)/(0.84, 0.66) active=True components=RectTransform,CanvasRenderer,Image,Button,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+  Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.10, 0.12)/(0.90, 0.34) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.15, 0.36)/(0.85, 0.92) active=True components=RectTransform,CanvasRenderer,Image
+  Cooldown size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+ObjectiveGuide size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,BeachObjectiveGuide
+  Pointer size=(144.00, 88.00) pos=(0.00, -180.00) anchors=(0.50, 1.00)/(0.50, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition
+    Arrow size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.32, 0.67)/(0.68, 0.98) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Distance size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.03)/(0.94, 0.70) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+FireLeft size=(176.00, 176.00) pos=(0.00, 0.00) anchors=(0.09, 0.66)/(0.09, 0.66) active=False components=RectTransform,CanvasRenderer,Image,BeachTouchControl
+  PressedHalo size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(-0.05, -0.05)/(1.05, 1.05) active=False components=RectTransform,CanvasRenderer,Image
+  PressFace size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.11)/(0.94, 0.36) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+AbilityEnergy size=(228.00, 96.00) pos=(142.00, 70.00) anchors=(0.00, 0.00)/(0.00, 0.00) active=True components=RectTransform,BeachAbilityHUD
+  DashEnergy size=(-6.00, 0.00) pos=(-3.00, 0.00) anchors=(0.00, 0.00)/(0.50, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    Refill size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,Button
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.12)/(0.96, 0.48) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Emblem size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.30, 0.48)/(0.70, 0.76) active=True components=RectTransform,CanvasRenderer,Image
+    Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.12, 0.14)/(0.88, 0.20) active=True components=RectTransform
+      Frame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+      Fill size=(-4.00, -2.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    RemainingUses size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.05, 0.76)/(0.95, 0.95) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    ActionTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.24)/(0.96, 0.44) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  SkillEnergy size=(-6.00, 0.00) pos=(3.00, 0.00) anchors=(0.50, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    Refill size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,Button
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.12)/(0.96, 0.48) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Emblem size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.30, 0.48)/(0.70, 0.76) active=True components=RectTransform,CanvasRenderer,Image
+    Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.12, 0.14)/(0.88, 0.20) active=True components=RectTransform
+      Frame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+      Fill size=(-4.00, -2.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image
+    RemainingUses size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.05, 0.76)/(0.95, 0.95) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    ActionTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.24)/(0.96, 0.44) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+InstallationProgress size=(180.00, 142.00) pos=(0.00, 475.00) anchors=(0.50, 0.00)/(0.50, 0.00) active=False components=RectTransform,CanvasGroup
+  Track size=(94.00, 94.00) pos=(0.00, 15.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+  Fill size=(94.00, 94.00) pos=(0.00, 15.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+  Percent size=(90.00, 48.00) pos=(0.00, 15.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI,Shadow
+  Caption size=(174.00, 38.00) pos=(0.00, -51.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI,Shadow
+
+MODALS
+StartPanel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup,BeachFullScreenModal
+  Card size=(1080.00, 730.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image,Shadow
+    MobileHeader size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.81)/(0.98, 0.98) active=True components=RectTransform,CanvasRenderer,Image
+    IllustratedFrame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+    Sun size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.86)/(0.09, 0.94) active=False components=RectTransform,CanvasRenderer,Image
+    Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.83)/(0.94, 0.96) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Subtitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.08, 0.68)/(0.92, 0.81) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Detail size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.08, 0.40)/(0.92, 0.66) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    StartGame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.10, 0.23)/(0.90, 0.38) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    WeaponUpgrade size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.10, 0.06)/(0.90, 0.19) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Advertisement size=(330.00, 62.00) pos=(185.00, -155.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=False components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+UpgradePanel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup,BeachFullScreenModal
+  Card size=(1080.00, 730.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image,Shadow
+    MobileHeader size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.81)/(0.98, 0.98) active=True components=RectTransform,CanvasRenderer,Image
+    IllustratedFrame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+    Sun size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.86)/(0.09, 0.94) active=False components=RectTransform,CanvasRenderer,Image
+    Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.83)/(0.94, 0.96) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Subtitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.07, 0.67)/(0.93, 0.80) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Choice1 size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.24)/(0.34, 0.63) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio,BeachUIVariant
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      IdentityAccent size=(5.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.12)/(0.03, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+      IdentityIcon size=(28.00, 28.00) pos=(0.00, 0.00) anchors=(0.92, 0.86)/(0.92, 0.86) active=True components=RectTransform,CanvasRenderer,Image
+    Choice2 size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.36, 0.24)/(0.64, 0.63) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio,BeachUIVariant
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      IdentityAccent size=(5.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.12)/(0.03, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+      IdentityIcon size=(28.00, 28.00) pos=(0.00, 0.00) anchors=(0.92, 0.86)/(0.92, 0.86) active=True components=RectTransform,CanvasRenderer,Image
+    Choice3 size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.66, 0.24)/(0.94, 0.63) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio,BeachUIVariant
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      IdentityAccent size=(5.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.12)/(0.03, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+      IdentityIcon size=(28.00, 28.00) pos=(0.00, 0.00) anchors=(0.92, 0.86)/(0.92, 0.86) active=True components=RectTransform,CanvasRenderer,Image
+    Skip size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.30, 0.06)/(0.70, 0.19) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio,BeachUIVariant
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      IdentityAccent size=(3.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.12)/(0.03, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+      IdentityIcon size=(22.00, 22.00) pos=(0.00, 0.00) anchors=(0.92, 0.86)/(0.92, 0.86) active=False components=RectTransform,CanvasRenderer,Image
+PausePanel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup,BeachFullScreenModal
+  Card size=(900.00, 760.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image,Shadow
+    MobileHeader size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.81)/(0.98, 0.98) active=True components=RectTransform,CanvasRenderer,Image
+    IllustratedFrame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+    Sun size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.86)/(0.09, 0.94) active=False components=RectTransform,CanvasRenderer,Image
+    Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.83)/(0.94, 0.96) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Subtitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.08, 0.70)/(0.92, 0.80) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Resume size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.20, 0.51)/(0.80, 0.67) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Restart size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.08, 0.13)/(0.48, 0.29) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Menu size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.52, 0.13)/(0.92, 0.29) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.34, 0.08)/(0.94, 0.92) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      BackArrow size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.12, 0.23)/(0.31, 0.77) active=True components=RectTransform,CanvasRenderer,BeachBackArrowGraphic
+    Controls size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.14, 0.33)/(0.86, 0.49) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.05)/(0.96, 0.95) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+ResultPanel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup,BeachFullScreenModal
+  Card size=(1080.00, 730.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image,Shadow
+    MobileHeader size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.81)/(0.98, 0.98) active=True components=RectTransform,CanvasRenderer,Image
+    IllustratedFrame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+    Sun size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.86)/(0.09, 0.94) active=False components=RectTransform,CanvasRenderer,Image
+    Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.83)/(0.94, 0.96) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Subtitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.07, 0.60)/(0.93, 0.72) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    ResultDetail size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.09, 0.43)/(0.91, 0.78) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Restart size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.23)/(0.75, 0.42) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Menu size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.10, 0.07)/(0.46, 0.20) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.34, 0.08)/(0.94, 0.92) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      BackArrow size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.12, 0.23)/(0.31, 0.77) active=True components=RectTransform,CanvasRenderer,BeachBackArrowGraphic
+    WeaponUpgrade size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.50, 0.07)/(0.90, 0.20) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Advertisement size=(330.00, 62.00) pos=(185.00, -145.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=False components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio,BeachUIVariant
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      IdentityAccent size=(3.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.12)/(0.03, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+      IdentityIcon size=(22.00, 22.00) pos=(0.00, 0.00) anchors=(0.92, 0.86)/(0.92, 0.86) active=False components=RectTransform,CanvasRenderer,Image
+      VideoRewardIcon size=(28.00, 28.00) pos=(0.00, 0.00) anchors=(0.08, 0.50)/(0.08, 0.50) active=True components=RectTransform,CanvasRenderer,BeachVideoIcon
+SupplyPanel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup,BeachFullScreenModal
+  Card size=(1080.00, 730.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+    MobileHeader size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.81)/(0.98, 0.98) active=True components=RectTransform,CanvasRenderer,Image
+    IllustratedFrame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+    Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.83)/(0.94, 0.96) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Subtitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.07, 0.67)/(0.93, 0.80) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Supply0 size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.24)/(0.34, 0.63) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Supply1 size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.36, 0.24)/(0.64, 0.63) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Supply2 size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.66, 0.24)/(0.94, 0.63) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Skip size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.30, 0.06)/(0.70, 0.19) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+RevivePanel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup,BeachFullScreenModal
+  Card size=(880.00, 640.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image,Shadow
+    MobileHeader size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.81)/(0.98, 0.98) active=True components=RectTransform,CanvasRenderer,Image
+    IllustratedFrame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+    Sun size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.86)/(0.09, 0.94) active=False components=RectTransform,CanvasRenderer,Image
+    Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.83)/(0.94, 0.96) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Subtitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.08, 0.33)/(0.92, 0.58) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Resume size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.07, 0.08)/(0.64, 0.26) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio,BeachUIVariant
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      IdentityAccent size=(3.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.12)/(0.03, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+      IdentityIcon size=(22.00, 22.00) pos=(0.00, 0.00) anchors=(0.92, 0.86)/(0.92, 0.86) active=False components=RectTransform,CanvasRenderer,Image
+    Restart size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.68, 0.08)/(0.93, 0.26) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio,BeachUIVariant
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      IdentityAccent size=(3.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.12)/(0.03, 0.88) active=True components=RectTransform,CanvasRenderer,Image
+      IdentityIcon size=(22.00, 22.00) pos=(0.00, 0.00) anchors=(0.92, 0.86)/(0.92, 0.86) active=False components=RectTransform,CanvasRenderer,Image
+    Menu size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.52, 0.20)/(0.92, 0.36) active=False components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.34, 0.08)/(0.94, 0.92) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      BackArrow size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.12, 0.23)/(0.31, 0.77) active=True components=RectTransform,CanvasRenderer,BeachBackArrowGraphic
+    Countdown size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.08, 0.60)/(0.92, 0.80) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+AdPlaceholderPanel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup,BeachFullScreenModal
+  Card size=(1080.00, 730.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image,Shadow,BeachAdPrivacyLinks
+    MobileHeader size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.81)/(0.98, 0.98) active=True components=RectTransform,CanvasRenderer,Image
+    IllustratedFrame size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image
+    Sun size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.86)/(0.09, 0.94) active=False components=RectTransform,CanvasRenderer,Image
+    Title size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.06, 0.83)/(0.94, 0.96) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Subtitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.08, 0.48)/(0.92, 0.79) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    AdMark size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.40, 0.34)/(0.60, 0.46) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Close size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.15)/(0.75, 0.29) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    SimulateCompleted size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.18, 0.30)/(0.82, 0.44) active=False components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    GamePrivacy size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.05, 0.03)/(0.48, 0.13) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    AdPrivacy size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.52, 0.03)/(0.95, 0.13) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+ControlLayoutPanel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=False components=RectTransform,CanvasRenderer,Image,BeachLayoutEditor,BeachUITransition,CanvasGroup,BeachFullScreenModal
+  PreviewArea size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform,BeachUITransition,CanvasGroup
+    Help size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.15, 0.90)/(0.85, 0.98) active=False components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Crosshair size=(50.00, 50.00) pos=(0.00, 0.00) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    JoystickBase size=(215.00, 215.00) pos=(0.00, 0.00) anchors=(0.10, 0.26)/(0.10, 0.26) active=True components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Fire size=(244.00, 244.00) pos=(0.00, 0.00) anchors=(0.93, 0.25)/(0.93, 0.25) active=True components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+    Aim size=(168.00, 168.00) pos=(0.00, 0.00) anchors=(0.93, 0.57)/(0.93, 0.57) active=True components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+    Jump size=(166.00, 166.00) pos=(0.00, 0.00) anchors=(0.83, 0.41)/(0.83, 0.41) active=True components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+    Reload size=(168.00, 168.00) pos=(0.00, 0.00) anchors=(0.74, 0.31)/(0.74, 0.31) active=True components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+    Run size=(136.00, 136.00) pos=(0.00, 0.00) anchors=(0.33, 0.46)/(0.33, 0.46) active=False components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+    Dash size=(164.00, 164.00) pos=(0.00, 0.00) anchors=(0.73, 0.53)/(0.73, 0.53) active=True components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+    Nova size=(180.00, 180.00) pos=(0.00, 0.00) anchors=(0.84, 0.66)/(0.84, 0.66) active=True components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+    FireLeft size=(176.00, 176.00) pos=(0.00, 0.00) anchors=(0.09, 0.66)/(0.09, 0.66) active=False components=RectTransform,CanvasRenderer,Image,BeachControlDrag,CanvasGroup
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.96, 0.30) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      ActionIcon size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.25, 0.30)/(0.75, 0.80) active=True components=RectTransform,CanvasRenderer,Image
+  Toolbar size=(937.34, 158.33) pos=(-82.44, 265.61) anchors=(0.50, 0.50)/(0.50, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+    Selected size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.73)/(0.96, 0.98) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Size size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.47, 0.45)/(0.95, 0.68) active=True components=RectTransform,Slider,CanvasRenderer,Image,BeachTouchHitArea
+      Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.37)/(1.00, 0.63) active=True components=RectTransform,CanvasRenderer,Image
+      HandleArea size=(-32.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform
+    Save size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.35, 0.05)/(0.65, 0.42) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Cancel size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.69, 0.05)/(0.98, 0.42) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Reset size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.03, 0.05)/(0.32, 0.42) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.06)/(0.96, 0.94) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    Status size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, -0.27)/(0.82, -0.04) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    VisibleControl size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.02, 0.43)/(0.43, 0.70) active=True components=RectTransform,CanvasRenderer,Image,Toggle,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.22, 0.08)/(0.96, 0.92) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      CheckBox size=(50.00, 50.00) pos=(36.00, 0.00) anchors=(0.00, 0.50)/(0.00, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+  Sensitivity size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.18, 0.23)/(0.82, 0.87) active=False components=RectTransform,CanvasRenderer,Image,BeachUITransition,CanvasGroup
+    Summary size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.89)/(0.96, 0.99) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    mouseSliderTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.76)/(0.30, 0.88) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    mouseSlider size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.35, 0.76)/(0.94, 0.88) active=True components=RectTransform,Slider,CanvasRenderer,Image,BeachTouchHitArea
+      Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.37)/(1.00, 0.63) active=True components=RectTransform,CanvasRenderer,Image
+      HandleArea size=(-32.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform
+    touchSliderTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.62)/(0.30, 0.74) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    touchSlider size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.35, 0.62)/(0.94, 0.74) active=True components=RectTransform,Slider,CanvasRenderer,Image,BeachTouchHitArea
+      Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.37)/(1.00, 0.63) active=True components=RectTransform,CanvasRenderer,Image
+      HandleArea size=(-32.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform
+    aimSliderTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.48)/(0.30, 0.60) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    aimSlider size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.35, 0.48)/(0.94, 0.60) active=True components=RectTransform,Slider,CanvasRenderer,Image,BeachTouchHitArea
+      Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.37)/(1.00, 0.63) active=True components=RectTransform,CanvasRenderer,Image
+      HandleArea size=(-32.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform
+    InvertY size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.03)/(0.49, 0.17) active=True components=RectTransform,CanvasRenderer,Image,Toggle,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.22, 0.08)/(0.96, 0.92) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      CheckBox size=(50.00, 50.00) pos=(36.00, 0.00) anchors=(0.00, 0.50)/(0.00, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+    DualFire size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.52, 0.03)/(0.97, 0.17) active=True components=RectTransform,CanvasRenderer,Image,Toggle,BeachTouchHitArea,BeachUIAudio
+      Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.22, 0.08)/(0.96, 0.92) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+      CheckBox size=(50.00, 50.00) pos=(36.00, 0.00) anchors=(0.00, 0.50)/(0.00, 0.50) active=True components=RectTransform,CanvasRenderer,Image
+    musicSlider size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.35, 0.34)/(0.94, 0.46) active=True components=RectTransform,Slider,CanvasRenderer,Image,BeachTouchHitArea
+      Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.37)/(1.00, 0.63) active=True components=RectTransform,CanvasRenderer,Image
+      HandleArea size=(-32.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform
+    effectsSlider size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.35, 0.20)/(0.94, 0.32) active=True components=RectTransform,Slider,CanvasRenderer,Image,BeachTouchHitArea
+      Track size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.37)/(1.00, 0.63) active=True components=RectTransform,CanvasRenderer,Image
+      HandleArea size=(-32.00, 0.00) pos=(0.00, 0.00) anchors=(0.00, 0.00)/(1.00, 1.00) active=True components=RectTransform
+    musicSliderTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.34)/(0.30, 0.46) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+    effectsSliderTitle size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.20)/(0.30, 0.32) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  LayoutTab size=(310.00, 72.00) pos=(-170.00, -42.00) anchors=(0.50, 1.00)/(0.50, 1.00) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+    Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.05)/(0.96, 0.95) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  PreferencesTab size=(310.00, 72.00) pos=(170.00, -42.00) anchors=(0.50, 1.00)/(0.50, 1.00) active=True components=RectTransform,CanvasRenderer,Image,Button,Shadow,BeachPanelDepth,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+    Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.04, 0.05)/(0.96, 0.95) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+  CloseSettings size=(100.00, 100.00) pos=(-65.00, -65.00) anchors=(1.00, 1.00)/(1.00, 1.00) active=True components=RectTransform,CanvasRenderer,Image,Button,BeachButtonMotion,BeachTouchHitArea,BeachUIAudio
+    Label size=(0.00, 0.00) pos=(0.00, 0.00) anchors=(0.05, 0.05)/(0.95, 0.95) active=True components=RectTransform,CanvasRenderer,TextMeshProUGUI
+DEFAULTS
+{
+    "MonoBehaviour": {
+        "m_Enabled": true,
+        "m_EditorHideFlags": 0,
+        "m_Name": "ControlDefaults",
+        "m_EditorClassIdentifier": "",
+        "poses": [
+            {
+                "id": "JoystickBase",
+                "x": 0.09893623739480972,
+                "y": 0.25155559182167055,
+                "scale": 1.0,
+                "hidden": false
+            },
+            {
+                "id": "Fire",
+                "x": 0.9321151971817017,
+                "y": 0.25,
+                "scale": 1.0,
+                "hidden": false
+            },
+            {
+                "id": "Aim",
+                "x": 0.9344559907913208,
+                "y": 0.5722222924232483,
+                "scale": 1.0,
+                "hidden": false
+            },
+            {
+                "id": "Jump",
+                "x": 0.8337992429733276,
+                "y": 0.4055555462837219,
+                "scale": 1.0,
+                "hidden": false
+            },
+            {
+                "id": "Reload",
+                "x": 0.7401649355888367,
+                "y": 0.30888888239860537,
+                "scale": 1.0,
+                "hidden": false
+            },
+            {
+                "id": "Run",
+                "x": 0.32583338022232058,
+                "y": 0.4555555284023285,
+                "scale": 1.0,
+                "hidden": false
+            },
+            {
+                "id": "Dash",
+                "x": 0.7419548630714417,
+                "y": 0.4632222354412079,
+                "scale": 1.0,
+                "hidden": false
+            },
+            {
+                "id": "Nova",
+                "x": 0.8384809494018555,
+                "y": 0.6555555462837219,
+                "scale": 1.0,
+                "hidden": false
+            },
+            {
+                "id": "FireLeft",
+                "x": 0.08895256370306015,
+                "y": 0.6555555462837219,
+                "scale": 1.0,
+                "hidden": false
+            }
+        ],
+        "titles": [
+            "移动摇杆 · 推满奔跑",
+            "开火",
+            "瞄准",
+            "跳跃",
+            "换弹",
+            "奔跑",
+            "冲刺",
+            "潮汐爆发",
+            "左侧开火 · 三指操作"
+        ],
+        "sizes": [
+            215.0,
+            244.0,
+            168.0,
+            166.0,
+            168.0,
+            136.0,
+            164.0,
+            180.0,
+            176.0
+        ],
+        "dimensions": [
+            {
+                "x": 215.0,
+                "y": 215.0
+            },
+            {
+                "x": 244.0,
+                "y": 244.0
+            },
+            {
+                "x": 168.0,
+                "y": 168.0
+            },
+            {
+                "x": 166.0,
+                "y": 166.0
+            },
+            {
+                "x": 168.0,
+                "y": 168.0
+            },
+            {
+                "x": 136.0,
+                "y": 136.0
+            },
+            {
+                "x": 150.0,
+                "y": 150.0
+            },
+            {
+                "x": 200.0,
+                "y": 200.0
+            },
+            {
+                "x": 176.0,
+                "y": 176.0
+            }
+        ],
+        "scales": [
+            {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            },
+            {
+                "x": 0.699999988079071,
+                "y": 0.699999988079071,
+                "z": 0.699999988079071
+            },
+            {
+                "x": 0.699999988079071,
+                "y": 0.699999988079071,
+                "z": 0.699999988079071
+            },
+            {
+                "x": 0.699999988079071,
+                "y": 0.699999988079071,
+                "z": 0.699999988079071
+            },
+            {
+                "x": 0.699999988079071,
+                "y": 0.699999988079071,
+                "z": 0.699999988079071
+            },
+            {
+                "x": 0.699999988079071,
+                "y": 0.699999988079071,
+                "z": 0.699999988079071
+            },
+            {
+                "x": 0.699999988079071,
+                "y": 0.699999988079071,
+                "z": 0.699999988079071
+            },
+            {
+                "x": 0.699999988079071,
+                "y": 0.699999988079071,
+                "z": 0.699999988079071
+            },
+            {
+                "x": 0.800000011920929,
+                "y": 0.800000011920929,
+                "z": 0.800000011920929
+            }
+        ]
+    }
+}
+CUSTOM CONTROLS 

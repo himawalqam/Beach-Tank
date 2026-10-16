@@ -180,6 +180,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     public void Tick(float deltaTime)
     {
         if (!active || deltaTime <= 0f || player == null || playerHealth == null || playerHealth.IsDead) return;
+        TickBossSupplies();
         if (ObjectiveComplete && IsObjectiveMission) { RelievePressure(); return; }
         if (TaskActive) { TickTask(deltaTime); return; }
         if (operation != null) { TickOperation(deltaTime); if (ObjectiveComplete) RelievePressure(); return; }
@@ -285,6 +286,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
             int kinds = chapter.Id >= 7 ? 4 : chapter.Id >= 3 ? 3 : 2;
             var kind = (BeachInteractiveProp.Kind)(i % kinds);
             if(stage.Has(BeachStageRule.ChainReaction) && i < 3) kind=BeachInteractiveProp.Kind.PowderBarrel;
+            if (FixedBossSupplies && kind == BeachInteractiveProp.Kind.AmmoCrate) continue;
             if (kind == BeachInteractiveProp.Kind.AmmoCrate && (ammoCount >= 1 || Random.value >= .35f)) continue;
             if (kind == BeachInteractiveProp.Kind.MedicineChest && (medicineCount >= 1 || Random.value >= .25f)) continue;
             string model = kind == BeachInteractiveProp.Kind.PowderBarrel ? "barrel" : "cannon-mobile";
@@ -661,6 +663,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         }
         missionRoot = null; Escort = null; beacon = null;
         objectiveObjects.Clear(); props.Clear();
+        bossAmmoSpawned=0;nextBossAmmoAttempt=0f;
         active = false;
     }
 

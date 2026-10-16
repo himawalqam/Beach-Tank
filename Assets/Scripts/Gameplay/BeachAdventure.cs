@@ -23,9 +23,13 @@ public sealed class BeachAdventure : MonoBehaviour
     private string dashTitle = "冲刺", novaTitle = "潮汐";
     private BeachCharacterAbilities.Definition ability;
     private BeachCharacterSkillRuntime skills;
+    private BeachMarkTargeting markTargeting;
+    private BeachLoadoutRuntime equipment;
+    public BeachLoadoutRuntime Equipment => equipment;
     public BeachAbilityEnergy Energy { get; } = new BeachAbilityEnergy();
     public int SkillCost => ability != null ? ability.Cost : 20;
     public BeachCharacterSkill Skill => ability != null ? ability.Skill : BeachCharacterSkill.Pulse;
+    public bool CanAimMark => Skill == BeachCharacterSkill.Mark && CanAct() && NovaRemaining <= 0f && Energy.CanSpend(false, SkillCost);
     public bool CanRefillEnergy(bool dash) => CanAct() && owner.CanRefillEnergy(dash);
     public void RequestEnergyRefill(bool dash) => owner.RequestEnergyRefill(dash);
     private int characterBonus;
@@ -54,22 +58,43 @@ public sealed class BeachAdventure : MonoBehaviour
         }
         ability = BeachCharacterAbilities.Get(run.CharacterId); novaTitle = ability.Title; novaDuration = ability.Cooldown;
         foreach (var label in new[]{dashLabel,novaLabel}) if (label != null)
-        { label.fontSizeMax = label.fontSize; label.fontSizeMin = Mathf.Min(22f,label.fontSize); label.enableAutoSizing = true; label.enableWordWrapping = false; }
+        { label.fontSizeMax = label.fontSize; label.fontSizeMin = Mathf.Min(label.fontSizeMin,22f,label.fontSize); label.enableAutoSizing = true; label.enableWordWrapping = false; }
         skills = avatar.GetComponent<BeachCharacterSkillRuntime>(); if (skills == null) skills = avatar.gameObject.AddComponent<BeachCharacterSkillRuntime>();
         skills.Configure(weapon, hp);
+        equipment = avatar.GetComponent<BeachLoadoutRuntime>(); if (equipment == null) equipment = avatar.gameObject.AddComponent<BeachLoadoutRuntime>();
+        equipment.Configure(run, avatar, weapon, hp);
         if (abilityHud != null) abilityHud.Bind(this,dashButton,novaButton);
-        if (dashButton != null) dashButton.onClick.AddListener(Dash);
-        if (novaButton != null) novaButton.onClick.AddListener(Nova);
+        if (dashButton != null) { dashButton.onClick.RemoveListener(Dash); dashButton.onClick.AddListener(Dash); }
+        markTargeting = GetComponent<BeachMarkTargeting>();
+        if (Skill == BeachCharacterSkill.Mark && markTargeting == null) markTargeting = gameObject.AddComponent<BeachMarkTargeting>();
+        if (markTargeting != null) markTargeting.Configure(this, controls, weapon, skills, novaLabel);
+        if (novaButton != null)
+        {
+            novaButton.onClick.RemoveListener(Nova);
+            var touch = novaButton.GetComponent<BeachTouchControl>();
+            if (Skill == BeachCharacterSkill.Mark)
+            {
+                if (touch == null) touch = novaButton.gameObject.AddComponent<BeachTouchControl>();
+                touch.ConfigureMark(controls, markTargeting); touch.enabled = true;
+            }
+            else
+            {
+                if (touch != null && touch.Action == BeachTouchAction.Mark) touch.enabled = false;
+                novaButton.onClick.AddListener(Nova);
+            }
+        }
     }
     public void Begin()
     {
+        CancelSkillTargeting();
         Model.Reset(); dashReady = novaReady = 0f;
         Energy.Reset(); skills.ClearWorld(); combat.ClearCharacterSkills();
+        if (equipment != null) equipment.BeginChapter();
         buildCombat.ResetRun();
         displayedLevel = displayedExperience = -1;
         pendingSave = false; nextSave = Time.unscaledTime + 4f;
         health.SetEncounterMaxHealth(baseHealth);
-        combat.ConfigureAdventure(BeachEconomy.SelectedWeapon(owner.Progress), 1);
+        combat.ConfigureAdventure(owner.EquippedWeapon, 1);
         Message(owner.Run.IsTacticalPrototype ? "取药送回救护站 · 指挥站与起重机均可跳过" : "冲刺与" + novaTitle + "已就绪 · 三阶段共用次数"); Refresh();
     }
     public void RecordDefeat(bool boss)
@@ -106,7 +131,7 @@ public sealed class BeachAdventure : MonoBehaviour
                 combat.Overclock(checkpoint.overclockRemaining);
             }
         }
-        combat.ConfigureAdventure(BeachEconomy.SelectedWeapon(owner.Progress), Model.Level); skills.EnsureBuffVisuals(); Refresh();
+        combat.ConfigureAdventure(owner.EquippedWeapon, Model.Level); skills.EnsureBuffVisuals(); Refresh();
     }
     public void CaptureResources(BeachChapterCheckpoint checkpoint)
     {
@@ -117,7 +142,8 @@ public sealed class BeachAdventure : MonoBehaviour
         checkpoint.overclockRemaining = combat.OverclockRemaining; checkpoint.shield = health.Shield;
         checkpoint.shieldRemaining = health.ShieldRemaining; checkpoint.reductionRemaining = health.ReductionRemaining;
     }
-    public void EndStage() => skills.ClearWorld();
+    public void EndStage() { CancelSkillTargeting(); skills.ClearWorld(); if (equipment != null) equipment.ClearWorld(); }
+    public void CancelSkillTargeting() { if (markTargeting != null) markTargeting.Cancel(); }
     public void RestartAbilities()
     {
         Energy.Reset(); dashReady = novaReady = 0f; Refresh();
@@ -129,15 +155,18 @@ public sealed class BeachAdventure : MonoBehaviour
         Energy.Spend(true, BeachAbilityEnergy.DashCost);
         dashReady = Time.time + dashDuration * (buildCombat.LowHealth ? .7f : 1f);
         buildCombat.Dash();
+        if (equipment != null) equipment.Dash();
         if (soundscape != null) soundscape.Play(BeachAudioCue.Dash);
         BeachAbilityRing.Create(player.transform.position, new Color(0.25f, 0.9f, 1f), 1.1f);
         owner.SaveResourceCheckpoint();
     }
-    public void Nova()
+    public void Nova() => ActivateSkill(null);
+    public bool ReleaseMark(Health target) => target != null && Skill == BeachCharacterSkill.Mark && ActivateSkill(target);
+    private bool ActivateSkill(Health target)
     {
-        if (CanAct() && Energy.SkillUsesRemaining == 0) { Message("本章角色技能次数已用尽"); return; }
-        if (!CanAct() || NovaRemaining > 0f || !Energy.CanSpend(false, SkillCost)) return;
-        if (!skills.TryActivate(ability.Skill)) { Message(skills.FailureMessage); return; }
+        if (CanAct() && Energy.SkillUsesRemaining == 0) { Message("本章角色技能次数已用尽"); return false; }
+        if (!CanAct() || NovaRemaining > 0f || !Energy.CanSpend(false, SkillCost)) return false;
+        if (!skills.TryActivate(ability.Skill, target)) { Message(skills.FailureMessage); return false; }
         Energy.Spend(false, SkillCost);
         novaReady = Time.time + novaDuration;
         if (soundscape != null) soundscape.Play(BeachAudioCue.Nova);
@@ -151,6 +180,7 @@ public sealed class BeachAdventure : MonoBehaviour
             }
         }
         Message(novaTitle); owner.SaveResourceCheckpoint();
+        return true;
     }
     private bool CanAct() => owner != null && owner.Run.Phase == BeachRunPhase.Combat && input.GameplayEnabled && !health.IsDead && !player.IsStaggered && Time.timeScale > 0f;
     public void AwardObjectiveExperience(int amount)
@@ -162,7 +192,7 @@ public sealed class BeachAdventure : MonoBehaviour
     {
         if (pendingSave && owner != null && Time.unscaledTime >= nextSave)
         { pendingSave = !BeachProgressStore.Save(owner.Progress); nextSave = Time.unscaledTime + 4f; }
-        if (CanAct()) { skills.Tick(Time.time); if (Input.GetKeyDown(KeyCode.Q)) Dash(); if (Input.GetKeyDown(KeyCode.F)) Nova(); }
+        if (CanAct()) { skills.Tick(Time.time); if (Input.GetKeyDown(KeyCode.Q)) Dash(); if (Skill != BeachCharacterSkill.Mark && Input.GetKeyDown(KeyCode.F)) Nova(); }
         if (Time.unscaledTime < nextRefresh || owner == null) return;
         nextRefresh = Time.unscaledTime + 0.1f; Refresh();
     }
@@ -205,5 +235,5 @@ public sealed class BeachAdventure : MonoBehaviour
         }
         messageUntil = Time.time + 3f;
     }
-    private void OnDisable() { experienceMotion?.Kill(); feedbackMotion?.Kill(); }
+    private void OnDisable() { CancelSkillTargeting(); experienceMotion?.Kill(); feedbackMotion?.Kill(); }
 }
