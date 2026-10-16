@@ -432,7 +432,7 @@ PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 恢复默�
 PASS Text fits ControlLayoutPanel/Status 960x540 ControlLayoutPanel : 拖动按键 · 淡色按键可重新显示
 PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 显示按键
 PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 按键布局
-PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 操作 / 声音
+PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : 操作 / 声音 / 画面
 PASS Text fits ControlLayoutPanel/Label 960x540 ControlLayoutPanel : ×
 PASS ControlLayoutPanel shade blocks gameplay outside safe area 960x540
 PASS Centered thin mission banner 1600x900
@@ -868,7 +868,7 @@ PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 恢复默�
 PASS Text fits ControlLayoutPanel/Status 1600x900 ControlLayoutPanel : 拖动按键 · 淡色按键可重新显示
 PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 显示按键
 PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 按键布局
-PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 操作 / 声音
+PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : 操作 / 声音 / 画面
 PASS Text fits ControlLayoutPanel/Label 1600x900 ControlLayoutPanel : ×
 PASS ControlLayoutPanel shade blocks gameplay outside safe area 1600x900
 PASS Centered thin mission banner 2400x1080
@@ -1304,7 +1304,7 @@ PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 恢复默
 PASS Text fits ControlLayoutPanel/Status 2400x1080 ControlLayoutPanel : 拖动按键 · 淡色按键可重新显示
 PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 显示按键
 PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 按键布局
-PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 操作 / 声音
+PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : 操作 / 声音 / 画面
 PASS Text fits ControlLayoutPanel/Label 2400x1080 ControlLayoutPanel : ×
 PASS ControlLayoutPanel shade blocks gameplay outside safe area 2400x1080
 PASS Centered thin mission banner 1440x1080
@@ -1740,7 +1740,7 @@ PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 恢复默
 PASS Text fits ControlLayoutPanel/Status 1440x1080 ControlLayoutPanel : 拖动按键 · 淡色按键可重新显示
 PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 显示按键
 PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 按键布局
-PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 操作 / 声音
+PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : 操作 / 声音 / 画面
 PASS Text fits ControlLayoutPanel/Label 1440x1080 ControlLayoutPanel : ×
 PASS ControlLayoutPanel shade blocks gameplay outside safe area 1440x1080
 PASS Battle UI has no missing scripts

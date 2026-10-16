@@ -27,6 +27,7 @@ public sealed class BeachProfile
     public bool dualFire; // Missing in older saves: one fire button remains the default.
     public bool tutorialCompleted;
     public float musicVolume = .55f, effectsVolume = .8f;
+    public int targetFrameRate = 60;
     [NonSerialized] public List<BeachChapterCheckpoint> checkpoints = new List<BeachChapterCheckpoint>();
     public BeachChapterCheckpoint FindCheckpoint(int chapter) => checkpoints.Find(c => c.chapter == chapter);
     public void PutCheckpoint(BeachChapterCheckpoint checkpoint)
@@ -78,7 +79,7 @@ public sealed class BeachProfileRepository
     public static string Encode(BeachProfile profile)
     {
         string data = JsonUtility.ToJson(profile);
-        return JsonUtility.ToJson(new Envelope { version = 5, data = data, checksum = Hash(data) });
+        return JsonUtility.ToJson(new Envelope { version = 6, data = data, checksum = Hash(data) });
     }
     public static bool Decode(string raw, out BeachProfile profile, out bool future)
     {
@@ -87,7 +88,7 @@ public sealed class BeachProfileRepository
         {
             var env = JsonUtility.FromJson<Envelope>(raw);
             if (env == null) return false;
-            if (env.version > 5) { future = true; return false; }
+            if (env.version > 6) { future = true; return false; }
             if (env.version < 1 || string.IsNullOrEmpty(env.data) || env.checksum != Hash(env.data)) return false;
             var p = JsonUtility.FromJson<BeachProfile>(env.data);
             if (p == null || p.unlockedChapter < 1 || p.unlockedChapter > BeachChapterCatalog.ChapterCount || p.controls == null || p.controls.Count > 16
@@ -109,6 +110,8 @@ public sealed class BeachProfileRepository
                 || p.aimSensitivity < 0.25f || p.aimSensitivity > 1.5f) return false;
             if (p.checkpoints == null) p.checkpoints = new List<BeachChapterCheckpoint>();
             if (!Finite(p.musicVolume) || !Finite(p.effectsVolume) || p.musicVolume < 0f || p.musicVolume > 1f || p.effectsVolume < 0f || p.effectsVolume > 1f) return false;
+            if (env.version < 6) p.targetFrameRate = 60;
+            if (!BeachPerformance.ValidFrameRate(p.targetFrameRate)) return false;
             if (p.checkpoints.Count > BeachChapterCatalog.ChapterCount) return false;
             var chapters = new HashSet<int>();
             foreach (var checkpoint in p.checkpoints)

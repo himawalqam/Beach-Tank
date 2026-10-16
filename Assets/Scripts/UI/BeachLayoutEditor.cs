@@ -21,6 +21,8 @@ public sealed class BeachLayoutEditor : MonoBehaviour
     [SerializeField] private BeachAudio soundscape;
     [SerializeField] private UnityEngine.UI.Slider musicSlider, effectsSlider;
     [SerializeField] private TextMeshProUGUI musicLabel, effectsLabel;
+    [SerializeField] private UnityEngine.UI.Button[] frameRateButtons;
+    [SerializeField] private TextMeshProUGUI frameRateHint;
     [SerializeField] private bool preserveToolbarLayout;
     [SerializeField] private Vector2 toolbarLayoutPosition;
     private System.Action<BeachProfile> applied;
@@ -28,6 +30,7 @@ public sealed class BeachLayoutEditor : MonoBehaviour
     private BeachProfile profile;
     private readonly List<BeachControlPose> draft = new List<BeachControlPose>();
     private int selected;
+    private int draftFrameRate = 60;
     private Vector2 lastSize;
     private bool bound;
     public void Open(BeachProfile source, System.Action<BeachProfile> onApplied = null)
@@ -44,6 +47,12 @@ public sealed class BeachLayoutEditor : MonoBehaviour
             if (preferencesTab != null) preferencesTab.onClick.AddListener(() => ShowPreferences(true));
             if (dualFireToggle != null) dualFireToggle.onValueChanged.AddListener(_ => Render());
             if (visibleToggle != null) visibleToggle.onValueChanged.AddListener(SetSelectedVisible);
+            if (frameRateButtons != null)
+                for (int i=0;i<frameRateButtons.Length;i++)
+                {
+                    int rate = 60+i*30;
+                    if (frameRateButtons[i] != null) frameRateButtons[i].onClick.AddListener(() => SelectFrameRate(rate));
+                }
             foreach (var slider in new[] { mouseSlider, touchSlider, aimSlider })
                 if (slider != null) slider.onValueChanged.AddListener(_ => RenderSensitivity());
             foreach (var slider in new[] { musicSlider, effectsSlider })
@@ -57,6 +66,7 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         for(int i=0;i<defaults.poses.Length;i++)draft.Add(BeachControlGeometry.Resolve(profile,defaults,i,previewArea));
         SetSensitivity(profile.mouseSensitivity, profile.touchSensitivity, profile.aimSensitivity, profile.invertLookY);
         SetAudio(profile.musicVolume, profile.effectsVolume);
+        SelectFrameRate(profile.targetFrameRate);
         if (dualFireToggle != null) dualFireToggle.SetIsOnWithoutNotify(profile.dualFire);
         ShowPreferences(false);
         BeachUITransition.Set(gameObject, true); statusLabel.text = "拖动按键 · 淡色按键可重新显示";
@@ -135,7 +145,21 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         Render();
     }
     private void Resize(float value) { if (draft.Count == 0) return; draft[selected].scale = Mathf.Clamp(value, 0.65f, 1.6f); Render(); Select(selected); }
-    private void ResetDraft() { draft.Clear(); foreach (var p in defaults.poses) draft.Add(BeachControlGeometry.DefaultPose(p, previewArea)); SetSensitivity(1f, 1f, 0.75f, false); SetAudio(.55f,.8f); if (dualFireToggle != null) dualFireToggle.SetIsOnWithoutNotify(false); Render(); Select(0); statusLabel.text = "已恢复默认预览 · 点击保存才会应用"; }
+    private void ResetDraft() { draft.Clear(); foreach (var p in defaults.poses) draft.Add(BeachControlGeometry.DefaultPose(p, previewArea)); SetSensitivity(1f, 1f, 0.75f, false); SetAudio(.55f,.8f); SelectFrameRate(60); if (dualFireToggle != null) dualFireToggle.SetIsOnWithoutNotify(false); Render(); Select(0); statusLabel.text = "已恢复默认预览 · 点击保存才会应用"; }
+    private void SelectFrameRate(int value)
+    {
+        draftFrameRate = BeachPerformance.ValidFrameRate(value) ? value : 60;
+        if (frameRateButtons != null)
+            for (int i=0;i<frameRateButtons.Length;i++)
+            {
+                var button = frameRateButtons[i]; if (button == null) continue;
+                bool chosen = draftFrameRate == 60+i*30;
+                var label = button.GetComponentInChildren<TextMeshProUGUI>(true);
+                if (label != null) { label.text = (chosen ? "✓ " : "")+(60+i*30)+" FPS"; label.color = chosen ? new Color32(255,217,135,255) : new Color32(248,244,231,255); }
+                var colors = button.colors; colors.normalColor = chosen ? new Color(1f,.86f,.55f) : Color.white; button.colors = colors;
+            }
+        if (frameRateHint != null) frameRateHint.text = BeachPerformance.Description(draftFrameRate)+" · 保存后生效\n高帧率需屏幕支持，实际帧率随设备负载变化";
+    }
     private void SetSensitivity(float mouse, float touch, float aim, bool invert)
     {
         if (mouseSlider != null) mouseSlider.SetValueWithoutNotify(mouse);
@@ -155,6 +179,7 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         var previous = profile.controls;
         float oldMouse = profile.mouseSensitivity, oldTouch = profile.touchSensitivity, oldAim = profile.aimSensitivity;
         bool oldInvert = profile.invertLookY, oldDualFire = profile.dualFire;
+        int oldFrameRate = profile.targetFrameRate;
         profile.controls = new List<BeachControlPose>(); foreach (var p in draft) profile.controls.Add(p.Copy());
         if (mouseSlider != null) profile.mouseSensitivity = mouseSlider.value;
         if (touchSlider != null) profile.touchSensitivity = touchSlider.value;
@@ -163,12 +188,14 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         if (dualFireToggle != null) profile.dualFire = dualFireToggle.isOn;
         if (musicSlider != null) profile.musicVolume = musicSlider.value;
         if (effectsSlider != null) profile.effectsVolume = effectsSlider.value;
-        if (BeachProfileStore.Save(profile)) { applied?.Invoke(profile); Close(); }
+        profile.targetFrameRate = draftFrameRate;
+        if (BeachProfileStore.Save(profile)) { BeachPerformance.ApplySettings(profile); applied?.Invoke(profile); Close(); }
         else
         {
             profile.controls = previous; profile.mouseSensitivity = oldMouse; profile.touchSensitivity = oldTouch;
             profile.aimSensitivity = oldAim; profile.invertLookY = oldInvert; profile.dualFire = oldDualFire;
             profile.musicVolume = oldMusic; profile.effectsVolume = oldEffects;
+            profile.targetFrameRate = oldFrameRate;
             if (soundscape != null) soundscape.ApplySettings(profile);
             statusLabel.text = BeachProfileStore.Status + " · 原设置仍然保留";
         }

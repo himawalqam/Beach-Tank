@@ -1,0 +1,412 @@
+411 frame-rate settings checks passed in Edit Mode
+PASS Frame preference roundtrip preserves existing layout and chapter 60
+PASS Frame preference roundtrip preserves existing layout and chapter 90
+PASS Frame preference roundtrip preserves existing layout and chapter 120
+PASS Existing v5 settings migrate to 60 FPS without losing progress
+PASS Unsupported persisted target is rejected 0
+PASS Unsupported persisted target is rejected 30
+PASS Unsupported persisted target is rejected 144
+PASS Unsupported persisted target is rejected -1
+PASS Future profile remains protected
+PASS Native runtime URP clone applies rendering budget 60
+PASS High FPS uses hard shadows and standard restores soft shadows 60
+PASS Rendering profile preserves HDR and existing antialiasing 60
+PASS Native runtime URP clone applies rendering budget 90
+PASS High FPS uses hard shadows and standard restores soft shadows 90
+PASS Rendering profile preserves HDR and existing antialiasing 90
+PASS Native runtime URP clone applies rendering budget 120
+PASS High FPS uses hard shadows and standard restores soft shadows 120
+PASS Rendering profile preserves HDR and existing antialiasing 120
+PASS Native runtime URP clone applies rendering budget 60
+PASS High FPS uses hard shadows and standard restores soft shadows 60
+PASS Rendering profile preserves HDR and existing antialiasing 60
+PASS Shared source pipeline asset is unchanged
+PASS Android mode filter handles fractional Hz, integer multiples and unsupported frame targets
+PASS Three authored frame buttons are wired True
+PASS Seed isolated settings save True
+PASS Picking a frame target edits only the draft True
+PASS Failed save keeps original frame target and does not apply True
+PASS Successful real Save callback persists and applies selected target once True
+PASS Frame save preserves progress, sensitivity, sound and dual fire True
+PASS Cancel discards a different frame target True
+PASS Restore defaults previews 60 FPS without changing saved selection True
+PASS Frame buttons have phone-sized touch artwork True (960, 540) 0
+PASS Native raycaster reaches the intended FPS button True (960, 540) 0 actual=FrameRate60 rect=(x:284.46, y:212.53, width:157.95, height:48.31)
+PASS Settings text fits True (960, 540) 0 Summary
+PASS Settings text fits True (960, 540) 0 mouseSliderTitle
+PASS Settings text fits True (960, 540) 0 touchSliderTitle
+PASS Settings text fits True (960, 540) 0 aimSliderTitle
+PASS Settings text fits True (960, 540) 0 Label
+PASS Settings text fits True (960, 540) 0 Label
+PASS Settings text fits True (960, 540) 0 musicSliderTitle
+PASS Settings text fits True (960, 540) 0 effectsSliderTitle
+PASS Settings text fits True (960, 540) 0 FrameRateTitle
+PASS Settings text fits True (960, 540) 0 Label
+PASS Settings text fits True (960, 540) 0 Label
+PASS Settings text fits True (960, 540) 0 Label
+PASS Settings text fits True (960, 540) 0 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork True (960, 540) 1
+PASS Native raycaster reaches the intended FPS button True (960, 540) 1 actual=FrameRate90 rect=(x:456.45, y:212.53, width:157.95, height:48.31)
+PASS Settings text fits True (960, 540) 1 Summary
+PASS Settings text fits True (960, 540) 1 mouseSliderTitle
+PASS Settings text fits True (960, 540) 1 touchSliderTitle
+PASS Settings text fits True (960, 540) 1 aimSliderTitle
+PASS Settings text fits True (960, 540) 1 Label
+PASS Settings text fits True (960, 540) 1 Label
+PASS Settings text fits True (960, 540) 1 musicSliderTitle
+PASS Settings text fits True (960, 540) 1 effectsSliderTitle
+PASS Settings text fits True (960, 540) 1 FrameRateTitle
+PASS Settings text fits True (960, 540) 1 Label
+PASS Settings text fits True (960, 540) 1 Label
+PASS Settings text fits True (960, 540) 1 Label
+PASS Settings text fits True (960, 540) 1 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork True (960, 540) 2
+PASS Native raycaster reaches the intended FPS button True (960, 540) 2 actual=FrameRate120 rect=(x:628.44, y:212.53, width:157.95, height:48.31)
+PASS Settings text fits True (960, 540) 2 Summary
+PASS Settings text fits True (960, 540) 2 mouseSliderTitle
+PASS Settings text fits True (960, 540) 2 touchSliderTitle
+PASS Settings text fits True (960, 540) 2 aimSliderTitle
+PASS Settings text fits True (960, 540) 2 Label
+PASS Settings text fits True (960, 540) 2 Label
+PASS Settings text fits True (960, 540) 2 musicSliderTitle
+PASS Settings text fits True (960, 540) 2 effectsSliderTitle
+PASS Settings text fits True (960, 540) 2 FrameRateTitle
+PASS Settings text fits True (960, 540) 2 Label
+PASS Settings text fits True (960, 540) 2 Label
+PASS Settings text fits True (960, 540) 2 Label
+PASS Settings text fits True (960, 540) 2 FrameRateHint
+PASS Preferences do not overlap Save/Cancel toolbar True (960, 540)
+PASS Frame buttons have phone-sized touch artwork True (1600, 900) 0
+PASS Native raycaster reaches the intended FPS button True (1600, 900) 0 actual=FrameRate60 rect=(x:469.68, y:349.26, width:270.27, height:81.25)
+PASS Settings text fits True (1600, 900) 0 Summary
+PASS Settings text fits True (1600, 900) 0 mouseSliderTitle
+PASS Settings text fits True (1600, 900) 0 touchSliderTitle
+PASS Settings text fits True (1600, 900) 0 aimSliderTitle
+PASS Settings text fits True (1600, 900) 0 Label
+PASS Settings text fits True (1600, 900) 0 Label
+PASS Settings text fits True (1600, 900) 0 musicSliderTitle
+PASS Settings text fits True (1600, 900) 0 effectsSliderTitle
+PASS Settings text fits True (1600, 900) 0 FrameRateTitle
+PASS Settings text fits True (1600, 900) 0 Label
+PASS Settings text fits True (1600, 900) 0 Label
+PASS Settings text fits True (1600, 900) 0 Label
+PASS Settings text fits True (1600, 900) 0 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork True (1600, 900) 1
+PASS Native raycaster reaches the intended FPS button True (1600, 900) 1 actual=FrameRate90 rect=(x:763.97, y:349.26, width:270.27, height:81.25)
+PASS Settings text fits True (1600, 900) 1 Summary
+PASS Settings text fits True (1600, 900) 1 mouseSliderTitle
+PASS Settings text fits True (1600, 900) 1 touchSliderTitle
+PASS Settings text fits True (1600, 900) 1 aimSliderTitle
+PASS Settings text fits True (1600, 900) 1 Label
+PASS Settings text fits True (1600, 900) 1 Label
+PASS Settings text fits True (1600, 900) 1 musicSliderTitle
+PASS Settings text fits True (1600, 900) 1 effectsSliderTitle
+PASS Settings text fits True (1600, 900) 1 FrameRateTitle
+PASS Settings text fits True (1600, 900) 1 Label
+PASS Settings text fits True (1600, 900) 1 Label
+PASS Settings text fits True (1600, 900) 1 Label
+PASS Settings text fits True (1600, 900) 1 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork True (1600, 900) 2
+PASS Native raycaster reaches the intended FPS button True (1600, 900) 2 actual=FrameRate120 rect=(x:1058.26, y:349.26, width:270.27, height:81.25)
+PASS Settings text fits True (1600, 900) 2 Summary
+PASS Settings text fits True (1600, 900) 2 mouseSliderTitle
+PASS Settings text fits True (1600, 900) 2 touchSliderTitle
+PASS Settings text fits True (1600, 900) 2 aimSliderTitle
+PASS Settings text fits True (1600, 900) 2 Label
+PASS Settings text fits True (1600, 900) 2 Label
+PASS Settings text fits True (1600, 900) 2 musicSliderTitle
+PASS Settings text fits True (1600, 900) 2 effectsSliderTitle
+PASS Settings text fits True (1600, 900) 2 FrameRateTitle
+PASS Settings text fits True (1600, 900) 2 Label
+PASS Settings text fits True (1600, 900) 2 Label
+PASS Settings text fits True (1600, 900) 2 Label
+PASS Settings text fits True (1600, 900) 2 FrameRateHint
+PASS Preferences do not overlap Save/Cancel toolbar True (1600, 900)
+PASS Frame buttons have phone-sized touch artwork True (2400, 1080) 0
+PASS Native raycaster reaches the intended FPS button True (2400, 1080) 0 actual=FrameRate60 rect=(x:701.20, y:417.63, width:410.67, height:97.72)
+PASS Settings text fits True (2400, 1080) 0 Summary
+PASS Settings text fits True (2400, 1080) 0 mouseSliderTitle
+PASS Settings text fits True (2400, 1080) 0 touchSliderTitle
+PASS Settings text fits True (2400, 1080) 0 aimSliderTitle
+PASS Settings text fits True (2400, 1080) 0 Label
+PASS Settings text fits True (2400, 1080) 0 Label
+PASS Settings text fits True (2400, 1080) 0 musicSliderTitle
+PASS Settings text fits True (2400, 1080) 0 effectsSliderTitle
+PASS Settings text fits True (2400, 1080) 0 FrameRateTitle
+PASS Settings text fits True (2400, 1080) 0 Label
+PASS Settings text fits True (2400, 1080) 0 Label
+PASS Settings text fits True (2400, 1080) 0 Label
+PASS Settings text fits True (2400, 1080) 0 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork True (2400, 1080) 1
+PASS Native raycaster reaches the intended FPS button True (2400, 1080) 1 actual=FrameRate90 rect=(x:1148.37, y:417.63, width:410.67, height:97.72)
+PASS Settings text fits True (2400, 1080) 1 Summary
+PASS Settings text fits True (2400, 1080) 1 mouseSliderTitle
+PASS Settings text fits True (2400, 1080) 1 touchSliderTitle
+PASS Settings text fits True (2400, 1080) 1 aimSliderTitle
+PASS Settings text fits True (2400, 1080) 1 Label
+PASS Settings text fits True (2400, 1080) 1 Label
+PASS Settings text fits True (2400, 1080) 1 musicSliderTitle
+PASS Settings text fits True (2400, 1080) 1 effectsSliderTitle
+PASS Settings text fits True (2400, 1080) 1 FrameRateTitle
+PASS Settings text fits True (2400, 1080) 1 Label
+PASS Settings text fits True (2400, 1080) 1 Label
+PASS Settings text fits True (2400, 1080) 1 Label
+PASS Settings text fits True (2400, 1080) 1 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork True (2400, 1080) 2
+PASS Native raycaster reaches the intended FPS button True (2400, 1080) 2 actual=FrameRate120 rect=(x:1595.54, y:417.63, width:410.67, height:97.72)
+PASS Settings text fits True (2400, 1080) 2 Summary
+PASS Settings text fits True (2400, 1080) 2 mouseSliderTitle
+PASS Settings text fits True (2400, 1080) 2 touchSliderTitle
+PASS Settings text fits True (2400, 1080) 2 aimSliderTitle
+PASS Settings text fits True (2400, 1080) 2 Label
+PASS Settings text fits True (2400, 1080) 2 Label
+PASS Settings text fits True (2400, 1080) 2 musicSliderTitle
+PASS Settings text fits True (2400, 1080) 2 effectsSliderTitle
+PASS Settings text fits True (2400, 1080) 2 FrameRateTitle
+PASS Settings text fits True (2400, 1080) 2 Label
+PASS Settings text fits True (2400, 1080) 2 Label
+PASS Settings text fits True (2400, 1080) 2 Label
+PASS Settings text fits True (2400, 1080) 2 FrameRateHint
+PASS Preferences do not overlap Save/Cancel toolbar True (2400, 1080)
+PASS Frame buttons have phone-sized touch artwork True (1440, 1080) 0
+PASS Native raycaster reaches the intended FPS button True (1440, 1080) 0 actual=FrameRate60 rect=(x:423.37, y:417.63, width:242.19, height:97.72)
+PASS Settings text fits True (1440, 1080) 0 Summary
+PASS Settings text fits True (1440, 1080) 0 mouseSliderTitle
+PASS Settings text fits True (1440, 1080) 0 touchSliderTitle
+PASS Settings text fits True (1440, 1080) 0 aimSliderTitle
+PASS Settings text fits True (1440, 1080) 0 Label
+PASS Settings text fits True (1440, 1080) 0 Label
+PASS Settings text fits True (1440, 1080) 0 musicSliderTitle
+PASS Settings text fits True (1440, 1080) 0 effectsSliderTitle
+PASS Settings text fits True (1440, 1080) 0 FrameRateTitle
+PASS Settings text fits True (1440, 1080) 0 Label
+PASS Settings text fits True (1440, 1080) 0 Label
+PASS Settings text fits True (1440, 1080) 0 Label
+PASS Settings text fits True (1440, 1080) 0 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork True (1440, 1080) 1
+PASS Native raycaster reaches the intended FPS button True (1440, 1080) 1 actual=FrameRate90 rect=(x:687.09, y:417.63, width:242.19, height:97.72)
+PASS Settings text fits True (1440, 1080) 1 Summary
+PASS Settings text fits True (1440, 1080) 1 mouseSliderTitle
+PASS Settings text fits True (1440, 1080) 1 touchSliderTitle
+PASS Settings text fits True (1440, 1080) 1 aimSliderTitle
+PASS Settings text fits True (1440, 1080) 1 Label
+PASS Settings text fits True (1440, 1080) 1 Label
+PASS Settings text fits True (1440, 1080) 1 musicSliderTitle
+PASS Settings text fits True (1440, 1080) 1 effectsSliderTitle
+PASS Settings text fits True (1440, 1080) 1 FrameRateTitle
+PASS Settings text fits True (1440, 1080) 1 Label
+PASS Settings text fits True (1440, 1080) 1 Label
+PASS Settings text fits True (1440, 1080) 1 Label
+PASS Settings text fits True (1440, 1080) 1 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork True (1440, 1080) 2
+PASS Native raycaster reaches the intended FPS button True (1440, 1080) 2 actual=FrameRate120 rect=(x:950.81, y:417.63, width:242.19, height:97.72)
+PASS Settings text fits True (1440, 1080) 2 Summary
+PASS Settings text fits True (1440, 1080) 2 mouseSliderTitle
+PASS Settings text fits True (1440, 1080) 2 touchSliderTitle
+PASS Settings text fits True (1440, 1080) 2 aimSliderTitle
+PASS Settings text fits True (1440, 1080) 2 Label
+PASS Settings text fits True (1440, 1080) 2 Label
+PASS Settings text fits True (1440, 1080) 2 musicSliderTitle
+PASS Settings text fits True (1440, 1080) 2 effectsSliderTitle
+PASS Settings text fits True (1440, 1080) 2 FrameRateTitle
+PASS Settings text fits True (1440, 1080) 2 Label
+PASS Settings text fits True (1440, 1080) 2 Label
+PASS Settings text fits True (1440, 1080) 2 Label
+PASS Settings text fits True (1440, 1080) 2 FrameRateHint
+PASS Preferences do not overlap Save/Cancel toolbar True (1440, 1080)
+PASS Three authored frame buttons are wired False
+PASS Seed isolated settings save False
+PASS Picking a frame target edits only the draft False
+PASS Failed save keeps original frame target and does not apply False
+PASS Successful real Save callback persists and applies selected target once False
+PASS Frame save preserves progress, sensitivity, sound and dual fire False
+PASS Cancel discards a different frame target False
+PASS Restore defaults previews 60 FPS without changing saved selection False
+PASS Frame buttons have phone-sized touch artwork False (960, 540) 0
+PASS Native raycaster reaches the intended FPS button False (960, 540) 0 actual=FrameRate60 rect=(x:284.46, y:212.54, width:157.95, height:48.31)
+PASS Settings text fits False (960, 540) 0 Summary
+PASS Settings text fits False (960, 540) 0 mouseSliderTitle
+PASS Settings text fits False (960, 540) 0 touchSliderTitle
+PASS Settings text fits False (960, 540) 0 aimSliderTitle
+PASS Settings text fits False (960, 540) 0 Label
+PASS Settings text fits False (960, 540) 0 Label
+PASS Settings text fits False (960, 540) 0 musicSliderTitle
+PASS Settings text fits False (960, 540) 0 effectsSliderTitle
+PASS Settings text fits False (960, 540) 0 FrameRateTitle
+PASS Settings text fits False (960, 540) 0 Label
+PASS Settings text fits False (960, 540) 0 Label
+PASS Settings text fits False (960, 540) 0 Label
+PASS Settings text fits False (960, 540) 0 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork False (960, 540) 1
+PASS Native raycaster reaches the intended FPS button False (960, 540) 1 actual=FrameRate90 rect=(x:456.45, y:212.54, width:157.95, height:48.31)
+PASS Settings text fits False (960, 540) 1 Summary
+PASS Settings text fits False (960, 540) 1 mouseSliderTitle
+PASS Settings text fits False (960, 540) 1 touchSliderTitle
+PASS Settings text fits False (960, 540) 1 aimSliderTitle
+PASS Settings text fits False (960, 540) 1 Label
+PASS Settings text fits False (960, 540) 1 Label
+PASS Settings text fits False (960, 540) 1 musicSliderTitle
+PASS Settings text fits False (960, 540) 1 effectsSliderTitle
+PASS Settings text fits False (960, 540) 1 FrameRateTitle
+PASS Settings text fits False (960, 540) 1 Label
+PASS Settings text fits False (960, 540) 1 Label
+PASS Settings text fits False (960, 540) 1 Label
+PASS Settings text fits False (960, 540) 1 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork False (960, 540) 2
+PASS Native raycaster reaches the intended FPS button False (960, 540) 2 actual=FrameRate120 rect=(x:628.44, y:212.54, width:157.95, height:48.31)
+PASS Settings text fits False (960, 540) 2 Summary
+PASS Settings text fits False (960, 540) 2 mouseSliderTitle
+PASS Settings text fits False (960, 540) 2 touchSliderTitle
+PASS Settings text fits False (960, 540) 2 aimSliderTitle
+PASS Settings text fits False (960, 540) 2 Label
+PASS Settings text fits False (960, 540) 2 Label
+PASS Settings text fits False (960, 540) 2 musicSliderTitle
+PASS Settings text fits False (960, 540) 2 effectsSliderTitle
+PASS Settings text fits False (960, 540) 2 FrameRateTitle
+PASS Settings text fits False (960, 540) 2 Label
+PASS Settings text fits False (960, 540) 2 Label
+PASS Settings text fits False (960, 540) 2 Label
+PASS Settings text fits False (960, 540) 2 FrameRateHint
+PASS Preferences do not overlap Save/Cancel toolbar False (960, 540)
+PASS Frame buttons have phone-sized touch artwork False (1600, 900) 0
+PASS Native raycaster reaches the intended FPS button False (1600, 900) 0 actual=FrameRate60 rect=(x:469.67, y:349.26, width:270.28, height:81.25)
+PASS Settings text fits False (1600, 900) 0 Summary
+PASS Settings text fits False (1600, 900) 0 mouseSliderTitle
+PASS Settings text fits False (1600, 900) 0 touchSliderTitle
+PASS Settings text fits False (1600, 900) 0 aimSliderTitle
+PASS Settings text fits False (1600, 900) 0 Label
+PASS Settings text fits False (1600, 900) 0 Label
+PASS Settings text fits False (1600, 900) 0 musicSliderTitle
+PASS Settings text fits False (1600, 900) 0 effectsSliderTitle
+PASS Settings text fits False (1600, 900) 0 FrameRateTitle
+PASS Settings text fits False (1600, 900) 0 Label
+PASS Settings text fits False (1600, 900) 0 Label
+PASS Settings text fits False (1600, 900) 0 Label
+PASS Settings text fits False (1600, 900) 0 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork False (1600, 900) 1
+PASS Native raycaster reaches the intended FPS button False (1600, 900) 1 actual=FrameRate90 rect=(x:763.97, y:349.26, width:270.27, height:81.25)
+PASS Settings text fits False (1600, 900) 1 Summary
+PASS Settings text fits False (1600, 900) 1 mouseSliderTitle
+PASS Settings text fits False (1600, 900) 1 touchSliderTitle
+PASS Settings text fits False (1600, 900) 1 aimSliderTitle
+PASS Settings text fits False (1600, 900) 1 Label
+PASS Settings text fits False (1600, 900) 1 Label
+PASS Settings text fits False (1600, 900) 1 musicSliderTitle
+PASS Settings text fits False (1600, 900) 1 effectsSliderTitle
+PASS Settings text fits False (1600, 900) 1 FrameRateTitle
+PASS Settings text fits False (1600, 900) 1 Label
+PASS Settings text fits False (1600, 900) 1 Label
+PASS Settings text fits False (1600, 900) 1 Label
+PASS Settings text fits False (1600, 900) 1 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork False (1600, 900) 2
+PASS Native raycaster reaches the intended FPS button False (1600, 900) 2 actual=FrameRate120 rect=(x:1058.26, y:349.26, width:270.27, height:81.25)
+PASS Settings text fits False (1600, 900) 2 Summary
+PASS Settings text fits False (1600, 900) 2 mouseSliderTitle
+PASS Settings text fits False (1600, 900) 2 touchSliderTitle
+PASS Settings text fits False (1600, 900) 2 aimSliderTitle
+PASS Settings text fits False (1600, 900) 2 Label
+PASS Settings text fits False (1600, 900) 2 Label
+PASS Settings text fits False (1600, 900) 2 musicSliderTitle
+PASS Settings text fits False (1600, 900) 2 effectsSliderTitle
+PASS Settings text fits False (1600, 900) 2 FrameRateTitle
+PASS Settings text fits False (1600, 900) 2 Label
+PASS Settings text fits False (1600, 900) 2 Label
+PASS Settings text fits False (1600, 900) 2 Label
+PASS Settings text fits False (1600, 900) 2 FrameRateHint
+PASS Preferences do not overlap Save/Cancel toolbar False (1600, 900)
+PASS Frame buttons have phone-sized touch artwork False (2400, 1080) 0
+PASS Native raycaster reaches the intended FPS button False (2400, 1080) 0 actual=FrameRate60 rect=(x:701.21, y:417.64, width:410.66, height:97.71)
+PASS Settings text fits False (2400, 1080) 0 Summary
+PASS Settings text fits False (2400, 1080) 0 mouseSliderTitle
+PASS Settings text fits False (2400, 1080) 0 touchSliderTitle
+PASS Settings text fits False (2400, 1080) 0 aimSliderTitle
+PASS Settings text fits False (2400, 1080) 0 Label
+PASS Settings text fits False (2400, 1080) 0 Label
+PASS Settings text fits False (2400, 1080) 0 musicSliderTitle
+PASS Settings text fits False (2400, 1080) 0 effectsSliderTitle
+PASS Settings text fits False (2400, 1080) 0 FrameRateTitle
+PASS Settings text fits False (2400, 1080) 0 Label
+PASS Settings text fits False (2400, 1080) 0 Label
+PASS Settings text fits False (2400, 1080) 0 Label
+PASS Settings text fits False (2400, 1080) 0 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork False (2400, 1080) 1
+PASS Native raycaster reaches the intended FPS button False (2400, 1080) 1 actual=FrameRate90 rect=(x:1148.37, y:417.63, width:410.66, height:97.72)
+PASS Settings text fits False (2400, 1080) 1 Summary
+PASS Settings text fits False (2400, 1080) 1 mouseSliderTitle
+PASS Settings text fits False (2400, 1080) 1 touchSliderTitle
+PASS Settings text fits False (2400, 1080) 1 aimSliderTitle
+PASS Settings text fits False (2400, 1080) 1 Label
+PASS Settings text fits False (2400, 1080) 1 Label
+PASS Settings text fits False (2400, 1080) 1 musicSliderTitle
+PASS Settings text fits False (2400, 1080) 1 effectsSliderTitle
+PASS Settings text fits False (2400, 1080) 1 FrameRateTitle
+PASS Settings text fits False (2400, 1080) 1 Label
+PASS Settings text fits False (2400, 1080) 1 Label
+PASS Settings text fits False (2400, 1080) 1 Label
+PASS Settings text fits False (2400, 1080) 1 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork False (2400, 1080) 2
+PASS Native raycaster reaches the intended FPS button False (2400, 1080) 2 actual=FrameRate120 rect=(x:1595.54, y:417.63, width:410.67, height:97.72)
+PASS Settings text fits False (2400, 1080) 2 Summary
+PASS Settings text fits False (2400, 1080) 2 mouseSliderTitle
+PASS Settings text fits False (2400, 1080) 2 touchSliderTitle
+PASS Settings text fits False (2400, 1080) 2 aimSliderTitle
+PASS Settings text fits False (2400, 1080) 2 Label
+PASS Settings text fits False (2400, 1080) 2 Label
+PASS Settings text fits False (2400, 1080) 2 musicSliderTitle
+PASS Settings text fits False (2400, 1080) 2 effectsSliderTitle
+PASS Settings text fits False (2400, 1080) 2 FrameRateTitle
+PASS Settings text fits False (2400, 1080) 2 Label
+PASS Settings text fits False (2400, 1080) 2 Label
+PASS Settings text fits False (2400, 1080) 2 Label
+PASS Settings text fits False (2400, 1080) 2 FrameRateHint
+PASS Preferences do not overlap Save/Cancel toolbar False (2400, 1080)
+PASS Frame buttons have phone-sized touch artwork False (1440, 1080) 0
+PASS Native raycaster reaches the intended FPS button False (1440, 1080) 0 actual=FrameRate60 rect=(x:423.37, y:417.63, width:242.19, height:97.72)
+PASS Settings text fits False (1440, 1080) 0 Summary
+PASS Settings text fits False (1440, 1080) 0 mouseSliderTitle
+PASS Settings text fits False (1440, 1080) 0 touchSliderTitle
+PASS Settings text fits False (1440, 1080) 0 aimSliderTitle
+PASS Settings text fits False (1440, 1080) 0 Label
+PASS Settings text fits False (1440, 1080) 0 Label
+PASS Settings text fits False (1440, 1080) 0 musicSliderTitle
+PASS Settings text fits False (1440, 1080) 0 effectsSliderTitle
+PASS Settings text fits False (1440, 1080) 0 FrameRateTitle
+PASS Settings text fits False (1440, 1080) 0 Label
+PASS Settings text fits False (1440, 1080) 0 Label
+PASS Settings text fits False (1440, 1080) 0 Label
+PASS Settings text fits False (1440, 1080) 0 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork False (1440, 1080) 1
+PASS Native raycaster reaches the intended FPS button False (1440, 1080) 1 actual=FrameRate90 rect=(x:687.09, y:417.63, width:242.18, height:97.72)
+PASS Settings text fits False (1440, 1080) 1 Summary
+PASS Settings text fits False (1440, 1080) 1 mouseSliderTitle
+PASS Settings text fits False (1440, 1080) 1 touchSliderTitle
+PASS Settings text fits False (1440, 1080) 1 aimSliderTitle
+PASS Settings text fits False (1440, 1080) 1 Label
+PASS Settings text fits False (1440, 1080) 1 Label
+PASS Settings text fits False (1440, 1080) 1 musicSliderTitle
+PASS Settings text fits False (1440, 1080) 1 effectsSliderTitle
+PASS Settings text fits False (1440, 1080) 1 FrameRateTitle
+PASS Settings text fits False (1440, 1080) 1 Label
+PASS Settings text fits False (1440, 1080) 1 Label
+PASS Settings text fits False (1440, 1080) 1 Label
+PASS Settings text fits False (1440, 1080) 1 FrameRateHint
+PASS Frame buttons have phone-sized touch artwork False (1440, 1080) 2
+PASS Native raycaster reaches the intended FPS button False (1440, 1080) 2 actual=FrameRate120 rect=(x:950.81, y:417.63, width:242.19, height:97.73)
+PASS Settings text fits False (1440, 1080) 2 Summary
+PASS Settings text fits False (1440, 1080) 2 mouseSliderTitle
+PASS Settings text fits False (1440, 1080) 2 touchSliderTitle
+PASS Settings text fits False (1440, 1080) 2 aimSliderTitle
+PASS Settings text fits False (1440, 1080) 2 Label
+PASS Settings text fits False (1440, 1080) 2 Label
+PASS Settings text fits False (1440, 1080) 2 musicSliderTitle
+PASS Settings text fits False (1440, 1080) 2 effectsSliderTitle
+PASS Settings text fits False (1440, 1080) 2 FrameRateTitle
+PASS Settings text fits False (1440, 1080) 2 Label
+PASS Settings text fits False (1440, 1080) 2 Label
+PASS Settings text fits False (1440, 1080) 2 Label
+PASS Settings text fits False (1440, 1080) 2 FrameRateHint
+PASS Preferences do not overlap Save/Cancel toolbar False (1440, 1080)
+PASS All real wallet and settings save snapshots remain unchanged
+PASS Editor remains on original frame target and shared pipeline
+PASS Frame selection leaves physics step and world speed unchanged
+PASS No Play Mode entered
