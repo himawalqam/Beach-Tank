@@ -44,7 +44,7 @@ public sealed partial class BeachBossController
             {
                 rushing = false; RestoreRushSpeed();
                 if (combat != null) combat.ArchetypeStop(); armorBrokenUntil = now+(rushBlocked ? 6f : 2f); variantRecover = now+(rushBlocked ? 3.5f : 2f); nextPulse = now+6f;
-                if (rushBlocked) BeachVfx.Play(BeachVfx.Cue.PowderBlast,attackTo);
+                if (rushBlocked) BossFeedback(BeachDragonSkill.LeapSlam,attackTo,transform.forward);
             }
             return true;
         }
@@ -75,7 +75,7 @@ public sealed partial class BeachBossController
                 BeachAbilityRing.Create(GroundVariant(attackFrom+attackRight*windGap),new Color(.2f,1f,.5f),2f);
             }
             else for (int i=0;i<2;i++) { variantPoints[i] = GroundVariant(attackFrom+attackRight*(i == 0 ? -3f : 3f)); BeachAttackWarning.Show(ref variantWarnings[i],transform,variantPoints[i],2.6f,true); }
-            if (soundscape != null) soundscape.Play(BeachAudioCue.EnemyAttack,attackFrom);
+            if (soundscape != null) soundscape.Play(BeachAudioCue.BossTell,attackFrom);
             return true;
         }
         if (now < variantRelease) return true;
@@ -88,7 +88,7 @@ public sealed partial class BeachBossController
                 var status = GetComponent<BeachEnemyStatus>(); originalRushSpeed = status != null ? status.BaseMovementSpeed : rushAgent.speed;
                 if (status != null) status.SetBaseMovementSpeed(12f); else rushAgent.speed = 12f;
                 previousRush = transform.position; rushDamaged = false; rushing = true; rushUntil = now+1.5f;
-                combat.ArchetypeMove(attackTo);
+                combat.ArchetypeMove(attackTo);BossFeedback(BeachDragonSkill.HornRush,attackFrom,transform.forward);
             }
             else { BreakArmor(); variantRecover = now+3f; nextPulse = now+6f; }
         }
@@ -96,7 +96,14 @@ public sealed partial class BeachBossController
         {
             bool hit = EncounterChapter == 15 ? WindHits(player.position,attackFrom,attackRight,windGap) : PulseHits(player.position,variantPoints[0],2.6f) || PulseHits(player.position,variantPoints[1],2.6f);
             if (hit) playerHealth.TakeDamage(EncounterChapter == 15 ? 18f : 20f);
-            BeachVfx.Play(BeachVfx.Cue.GroundSlam,attackFrom); variantRecover = now+2.5f; nextPulse = now+(Enraged ? 5.5f : 7f);
+            if(EncounterChapter==15)
+            {
+                // One compact gust per side leaves the existing moving safe gap visible.
+                BossFeedback(BeachDragonSkill.WingGust,attackFrom+attackRight*((-12f+windGap-2.2f)*.5f),transform.forward,.55f);
+                BossFeedback(BeachDragonSkill.WingGust,attackFrom+attackRight*((windGap+2.2f+12f)*.5f),transform.forward,.55f);
+            }
+            else foreach(var point in variantPoints)BossFeedback(BeachDragonSkill.AirRain,point,transform.forward);
+            variantRecover = now+2.5f; nextPulse = now+(Enraged ? 5.5f : 7f);
         }
         return true;
     }

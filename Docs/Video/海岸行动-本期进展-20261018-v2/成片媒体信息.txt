@@ -1,0 +1,19 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'D:\unityProject\Beach-Tank\Docs\Video\海岸行动-本期进展-20261018-v2\海岸行动-本期进展-1080p60.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : 海岸行动 · 本期开发进展
+    encoder         : Lavf61.7.100
+    comment         : 本期游戏实录剪辑；中文合成旁白；持续开发中
+  Duration: 00:05:00.22, start: 0.000000, bitrate: 9757 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 9551 kb/s, 60 fps, 60 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.100 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 193 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+At least one output file must be specified

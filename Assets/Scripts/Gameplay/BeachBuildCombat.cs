@@ -43,7 +43,7 @@ public sealed class BeachBuildCombat : MonoBehaviour
                 if (i >= EnemyAI.ActiveEnemies.Count) continue;
                 var enemy = EnemyAI.ActiveEnemies[i];
                 if (enemy == null || enemy.gameObject == target.gameObject || enemy.State == EnemyAI.AIState.Dead || (enemy.transform.position-origin).sqrMagnitude > 36f) continue;
-                BeachCombatBeam.Pulse(origin + Vector3.up, enemy.transform.position + Vector3.up, new Color(.2f,.8f,1f));
+                BeachCombatBeam.Electric(origin + Vector3.up, enemy.transform.position + Vector3.up);
                 enemy.GetComponent<Health>().TakeDamage(Mathf.Min(14f, damage * .7f)); links++;
             }
         }

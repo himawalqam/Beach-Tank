@@ -2,7 +2,8 @@ using System;
 using DG.Tweening;
 using UnityEngine;
 
-public enum BeachAudioCue { UiClick, Collect, Upgrade, Victory, Defeat, Reload, Shot0, Shot1, Shot2, Dash, Nova, EnemyDeath, EnemyAttack, PlayerHurt, Hit, WorldHit, Jump, Landing, Step0, Step1 }
+public enum BeachAudioCue { UiClick, Collect, Upgrade, Victory, Defeat, Reload, Shot0, Shot1, Shot2, Dash, Nova, EnemyDeath, EnemyAttack, PlayerHurt, Hit, WorldHit, Jump, Landing, Step0, Step1,
+    BossTell, BossRoar, BossClaw, BossSlam, BossWind, BossFire, BossGuard }
 
 /// <summary>Scene-owned, bounded playback. All clips and voices are authored references.</summary>
 [DefaultExecutionOrder(-300)]
@@ -81,6 +82,16 @@ public sealed class BeachAudio : MonoBehaviour
     }
     public void Play(BeachAudioCue cue) => Play(cue, Vector3.zero, false);
     public void Play(BeachAudioCue cue, Vector3 position) => Play(cue, position, true);
+    public void StopBossCues()
+    {
+        if(voices==null || lookup==null)return;
+        for(int i=2;i<voices.Length;i++)
+        {
+            var voice=voices[i];if(voice==null || voice.clip==null)continue;
+            for(int cue=(int)BeachAudioCue.BossTell;cue<lookup.Length;cue++)
+                if(lookup[cue]!=null && lookup[cue].clip==voice.clip){voice.Stop();break;}
+        }
+    }
     private void Play(BeachAudioCue cue, Vector3 position, bool spatial)
     {
         if (!Application.isPlaying || suspended || !isActiveAndEnabled || effectsVolume <= 0f || lookup == null || voices.Length < 3) return;

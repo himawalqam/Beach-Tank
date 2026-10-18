@@ -1,0 +1,148 @@
+PASS Backward, forward and lateral motion select distinct directions
+PASS Nightmare uses native backward motion or a reversed walk state
+PASS SoulEater uses native backward motion or a reversed walk state
+PASS TerrorBringer uses native backward motion or a reversed walk state
+PASS Usurper uses native backward motion or a reversed walk state
+PASS Nightmare / Claw has an authored effect
+PASS Nightmare / Claw has matching audio
+PASS Nightmare / HornRush has an authored effect
+PASS Nightmare / HornRush has matching audio
+PASS Nightmare / LeapSlam has an authored effect
+PASS Nightmare / LeapSlam has matching audio
+PASS Nightmare / Roar has an authored effect
+PASS Nightmare / Roar has matching audio
+PASS SoulEater / Fireballs has an authored effect
+PASS SoulEater / Fireballs has matching audio
+PASS SoulEater / TailSweep has an authored effect
+PASS SoulEater / TailSweep has matching audio
+PASS SoulEater / AirRain has an authored effect
+PASS SoulEater / AirRain has matching audio
+PASS SoulEater / Roar has an authored effect
+PASS SoulEater / Roar has matching audio
+PASS SoulEater / Guard has an authored effect
+PASS SoulEater / Guard has matching audio
+PASS TerrorBringer / Breath has an authored effect
+PASS TerrorBringer / Breath has matching audio
+PASS TerrorBringer / Claw has an authored effect
+PASS TerrorBringer / Claw has matching audio
+PASS TerrorBringer / WingGust has an authored effect
+PASS TerrorBringer / WingGust has matching audio
+PASS TerrorBringer / AirRain has an authored effect
+PASS TerrorBringer / AirRain has matching audio
+PASS TerrorBringer / Roar has an authored effect
+PASS TerrorBringer / Roar has matching audio
+PASS Usurper / Claw has an authored effect
+PASS Usurper / Claw has matching audio
+PASS Usurper / Breath has an authored effect
+PASS Usurper / Breath has matching audio
+PASS Usurper / WingGust has an authored effect
+PASS Usurper / WingGust has matching audio
+PASS Usurper / Guard has an authored effect
+PASS Usurper / Guard has matching audio
+PASS Usurper / AirRain has an authored effect
+PASS Usurper / AirRain has matching audio
+PASS Usurper / Roar has an authored effect
+PASS Usurper / Roar has matching audio
+PASS Nightmare actual bone pose matches the native/reversed backward clip (mean error 0)
+PASS SoulEater actual bone pose matches the native/reversed backward clip (mean error 0)
+PASS TerrorBringer actual bone pose matches the native/reversed backward clip (mean error 0)
+PASS Usurper actual bone pose matches the native/reversed backward clip (mean error 0)
+PASS BossClaw prefab exists
+PASS BossClaw uses downloaded Kenney assets
+PASS BossClaw has bounded one-shot particles: Sparks
+PASS BossClaw has bounded one-shot particles: Kenney Sparks
+PASS BossClaw has a supported material
+PASS BossClaw has a supported material
+PASS BossClaw has a supported material
+PASS BossClaw has a supported material
+PASS BossSlam prefab exists
+PASS BossSlam uses downloaded Kenney assets
+PASS BossSlam has bounded one-shot particles: Smoke
+PASS BossSlam has bounded one-shot particles: Embers
+PASS BossSlam has bounded one-shot particles: Kenney Smoke
+PASS BossSlam has a supported material
+PASS BossSlam has a supported material
+PASS BossSlam has a supported material
+PASS BossSlam has a supported material
+PASS BossSlam has a supported material
+PASS BossSlam has a supported material
+PASS BossRoar prefab exists
+PASS BossRoar uses downloaded Kenney assets
+PASS BossRoar has bounded one-shot particles: Motes
+PASS BossRoar has bounded one-shot particles: Kenney Magic
+PASS BossRoar has a supported material
+PASS BossRoar has a supported material
+PASS BossRoar has a supported material
+PASS BossRoar has a supported material
+PASS BossRoar has a supported material
+PASS BossGust prefab exists
+PASS BossGust uses downloaded Kenney assets
+PASS BossGust has bounded one-shot particles: Kenney Sparks
+PASS BossGust has bounded one-shot particles: Kenney Magic
+PASS BossGust has a supported material
+PASS BossGust has a supported material
+PASS BossCharge prefab exists
+PASS BossCharge uses downloaded Kenney assets
+PASS BossCharge has bounded one-shot particles: Kenney Smoke
+PASS BossCharge has a supported material
+PASS BossGuard prefab exists
+PASS BossGuard uses downloaded Kenney assets
+PASS BossGuard has bounded one-shot particles: Motes
+PASS BossGuard has bounded one-shot particles: Kenney Magic
+PASS BossGuard has a supported material
+PASS BossGuard has a supported material
+PASS BossGuard has a supported material
+PASS BossGuard has a supported material
+PASS BossGuard has a supported material
+PASS BossGuard has a supported material
+PASS BossBreath prefab exists
+PASS BossBreath uses downloaded Kenney assets
+PASS BossBreath has bounded one-shot particles: Kenney Fire
+PASS BossBreath has bounded one-shot particles: Kenney Sparks
+PASS BossBreath has a supported material
+PASS BossBreath has a supported material
+PASS BossRain prefab exists
+PASS BossRain uses downloaded Kenney assets
+PASS BossRain has bounded one-shot particles: Smoke
+PASS BossRain has bounded one-shot particles: Embers
+PASS BossRain has bounded one-shot particles: Kenney Sparks
+PASS BossRain has a supported material
+PASS BossRain has a supported material
+PASS BossRain has a supported material
+PASS BossRain has a supported material
+PASS BossRain has a supported material
+PASS BossRain has a supported material
+PASS Every authored effect prewarms within the shared 73-object cap
+PASS Overlapping air strikes do not allocate beyond the hard cap
+PASS Air-strike feedback has four concurrent slots under saturation
+PASS Boss cancellation immediately clears owned particles and meshes
+PASS Cancelled effect slot can be reused without stale cooldown
+PASS Assets/Scenes/BeachMainMenu.unity binds one clip for BossTell
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/BeachMainMenu.unity binds one clip for BossRoar
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/BeachMainMenu.unity binds one clip for BossClaw
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/BeachMainMenu.unity binds one clip for BossSlam
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/BeachMainMenu.unity binds one clip for BossWind
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/BeachMainMenu.unity binds one clip for BossFire
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/BeachMainMenu.unity binds one clip for BossGuard
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/SampleScene.unity binds one clip for BossTell
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/SampleScene.unity binds one clip for BossRoar
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/SampleScene.unity binds one clip for BossClaw
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/SampleScene.unity binds one clip for BossSlam
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/SampleScene.unity binds one clip for BossWind
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/SampleScene.unity binds one clip for BossFire
+PASS Boss cue stays below the authored mix ceiling
+PASS Assets/Scenes/SampleScene.unity binds one clip for BossGuard
+PASS Boss cue stays below the authored mix ceiling
+PASS Play Mode was never entered

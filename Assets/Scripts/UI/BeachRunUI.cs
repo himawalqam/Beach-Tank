@@ -182,6 +182,7 @@ public sealed class BeachRunUI : MonoBehaviour
     { var cards = new BeachBuild[legacy.Length]; for (int i = 0; i < cards.Length; i++) cards[i] = (BeachBuild)(int)legacy[i]; Show(run,progress,cards); }
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
     {
+        if(run.Phase!=BeachRunPhase.Paused && controlsEditor!=null && controlsEditor.IsOpen)controlsEditor.Close();
         if (run.Phase != BeachRunPhase.Combat && interactionHold != null) interactionHold.Cancel();
         BeachUITransition.Set(gameplayHud, run.Phase == BeachRunPhase.Combat);
         BeachUITransition.Set(menuPanel, run.Phase == BeachRunPhase.Menu);

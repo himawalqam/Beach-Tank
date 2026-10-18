@@ -62,8 +62,9 @@ public static class BeachMobileUIValidation
         {
             var loader = owner.GetComponent<BeachSceneLoader>(); var settings = new SerializedObject(loader);
             check(loader != null && settings.FindProperty("panel").objectReferenceValue != null, "Loading screen wired: " + owner.name);
-            var fill = (Image)settings.FindProperty("fill").objectReferenceValue;
-            check(fill.sprite != null && fill.type == Image.Type.Filled, "Loading bar can actually fill: " + owner.name);
+            var crew = (Animator)settings.FindProperty("crewAnimator").objectReferenceValue;
+            check(crew != null && crew.runtimeAnimatorController != null && crew.updateMode == AnimatorUpdateMode.UnscaledTime,
+                "Crab loading animation is wired and runs while paused: " + owner.name);
             var safe = owner.transform.Find("SafeArea");
             foreach (Transform screen in safe)
                 if (screen.name.EndsWith("Panel") || screen.name == "GameplayHUD" || screen.name == "Home")

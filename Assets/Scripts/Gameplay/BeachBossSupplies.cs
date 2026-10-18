@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>Two reachable ammo boxes for the first boss; quantities account for weapon and remaining ammo.</summary>
+/// <summary>One reachable mid-fight ammo box for the first boss, sized for the remaining fight.</summary>
 public sealed partial class BeachChapterMission
 {
     private int bossAmmoSpawned;
@@ -22,9 +22,9 @@ public sealed partial class BeachChapterMission
     }
     private void TickBossSupplies()
     {
-        if (!FixedBossSupplies || bossAmmoSpawned>=2 || combat==null || enemies==null || Time.time<nextBossAmmoAttempt) return;
+        if (!FixedBossSupplies || bossAmmoSpawned>=1 || combat==null || enemies==null || Time.time<nextBossAmmoAttempt) return;
         var boss=enemies.ActiveBoss;
-        if(boss==null || boss.Health==null || boss.Health.IsDead || bossAmmoSpawned==1 && boss.Health.CurrentHealth>boss.Health.MaxHealth*.5f)return;
+        if(boss==null || boss.Health==null || boss.Health.IsDead || boss.Health.CurrentHealth>boss.Health.MaxHealth*.5f)return;
         nextBossAmmoAttempt=Time.time+1f;
         Vector3 position;
         if(!TryBossAmmoPosition(out position))return;
@@ -32,7 +32,7 @@ public sealed partial class BeachChapterMission
         if(prefab==null)return;
         int available=combat.TotalAmmo;
         foreach(var item in props)if(item!=null && item.gameObject.activeSelf && item.PropKind==BeachInteractiveProp.Kind.AmmoCrate)available+=item.AmmoAmount;
-        int amount=BossAmmoAmount(bossAmmoSpawned,combat.EquippedWeapon,boss.Health.MaxHealth,available);
+        int amount=BossAmmoAmount(1,combat.EquippedWeapon,boss.Health.MaxHealth,available);
         var box=Instantiate(prefab,position,Quaternion.identity,missionRoot.transform);box.name="Boss ammo box "+(bossAmmoSpawned+1)+" · "+amount;
         var renderers=box.GetComponentsInChildren<Renderer>();
         if(renderers.Length>0)

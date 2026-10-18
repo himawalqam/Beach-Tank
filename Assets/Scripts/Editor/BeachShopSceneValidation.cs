@@ -17,9 +17,9 @@ public static class BeachShopSceneValidation
     private static void Set(object o,string field,object value)=>o.GetType().GetField(field,Hidden).SetValue(o,value);
     private static void Call(object o,string method,params object[] args)=>o.GetType().GetMethod(method,Hidden).Invoke(o,args);
     private static T[] All<T>(Scene s)where T:Component=>s.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<T>(true)).ToArray();
-    public static string Run()
+    public static string Run(bool includeCampaignRegression=true)
     {
-        const string folder="Docs/Testing/CoastShop-20261016"; Directory.CreateDirectory(folder);
+        const string folder="Docs/Testing/BossShop-20261017"; Directory.CreateDirectory(folder);
         var report=new List<string>();Action<bool,string> check=(ok,text)=>{if(!ok)throw new InvalidOperationException(text);report.Add("PASS "+text);};
         var original=SceneManager.GetActiveScene();bool developer=EditorUserBuildSettings.development,refresh=BeachTouchHitArea.SuspendEditorRefresh;
         BeachTouchHitArea.SuspendEditorRefresh=true;
@@ -54,6 +54,17 @@ public static class BeachShopSceneValidation
                         {
                             shop.SelectTab(tab);int expected=tab==0?9:tab==1?6:5;
                             check(cards.Count(b=>b.gameObject.activeSelf)==expected,size+" tab "+tab+" entry count");
+                            Canvas.ForceUpdateCanvases();f.Layout();f.Camera.Render();
+                            foreach(var card in cards.Where(b=>b.gameObject.activeSelf))
+                            {
+                                var artwork=card.transform.Find("ArtSlot");var caption=card.GetComponentInChildren<TextMeshProUGUI>();
+                                check(!f.Pixels((RectTransform)artwork).Overlaps(f.Pixels(caption.rectTransform)),"Product artwork and caption have separate regions: "+size+" / "+card.name);
+                                var hit=f.Raycast(f.Pixels((RectTransform)card.transform).center);
+                                check(hit!=null && hit.GetComponentInParent<Button>()==card,"Product remains clickable through the artwork: "+size+" / "+card.name);
+                            }
+                            var detail=Get<GameObject>(shop,"panel").transform.Find("Card/DetailArtSlot");
+                            foreach(string field in new[]{"coinPurchase","crystalPurchase","equip","trial"})
+                            {var button=Get<Button>(shop,field);check(!f.Pixels((RectTransform)detail).Overlaps(f.Pixels((RectTransform)button.transform)),"Action stays outside the featured image: "+size+" / "+field);}
                             for(int i=0;i<expected;i++)
                             {
                                 cards[i].onClick.Invoke();Canvas.ForceUpdateCanvases();var errors=new List<string>();int labels=0;
@@ -71,6 +82,11 @@ public static class BeachShopSceneValidation
                     var dossier=Get<BeachCharacterProfileUI>(menu,"characterProfile");Call(dossier,"Start");dossier.Open(menu.Characters.Find("ryan"));f.Layout();
                     check(Get<Button>(dossier,"close").GetComponentInChildren<BeachBackArrowGraphic>()!=null,"Character dossier uses the matching paper back button and curved arrow");
                     Capture(f,folder+"/CharacterProfile-1600x900.png");Get<Button>(dossier,"close").onClick.Invoke();check(!dossier.IsOpen,"Restyled dossier back button closes the actual dossier");
+                }
+                if(!includeCampaignRegression)
+                {
+                    string focused=report.Count+" shop checks passed; four resolutions, all products, purchase/save rollback and typography; Edit Mode; 12 screenshots.\n"+string.Join("\n",report);
+                    File.WriteAllText(folder+"/Authored.txt",focused);return focused;
                 }
                 var battle=EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity",OpenSceneMode.Additive);
                 try

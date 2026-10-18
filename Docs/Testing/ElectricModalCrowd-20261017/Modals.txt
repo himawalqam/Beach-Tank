@@ -1,0 +1,32 @@
+31 Modals checks passed in Edit Mode
+PASS Settings own a stable top sorting order (960, 540) preferences=False
+PASS Pause panel is fully hidden and cannot receive settings input
+PASS Settings close button wins the actual Canvas raycast
+PASS Settings shade blocks clicks outside the safe area
+PASS Closing settings restores the exact paused layer state
+PASS Settings own a stable top sorting order (960, 540) preferences=True
+PASS Pause panel is fully hidden and cannot receive settings input
+PASS Settings close button wins the actual Canvas raycast
+PASS Settings shade blocks clicks outside the safe area
+PASS Closing settings restores the exact paused layer state
+PASS Settings own a stable top sorting order (1600, 900) preferences=False
+PASS Pause panel is fully hidden and cannot receive settings input
+PASS Settings close button wins the actual Canvas raycast
+PASS Settings shade blocks clicks outside the safe area
+PASS Closing settings restores the exact paused layer state
+PASS Settings own a stable top sorting order (1600, 900) preferences=True
+PASS Pause panel is fully hidden and cannot receive settings input
+PASS Settings close button wins the actual Canvas raycast
+PASS Settings shade blocks clicks outside the safe area
+PASS Closing settings restores the exact paused layer state
+PASS Settings own a stable top sorting order (2400, 1080) preferences=False
+PASS Pause panel is fully hidden and cannot receive settings input
+PASS Settings close button wins the actual Canvas raycast
+PASS Settings shade blocks clicks outside the safe area
+PASS Closing settings restores the exact paused layer state
+PASS Settings own a stable top sorting order (2400, 1080) preferences=True
+PASS Pause panel is fully hidden and cannot receive settings input
+PASS Settings close button wins the actual Canvas raycast
+PASS Settings shade blocks clicks outside the safe area
+PASS Closing settings restores the exact paused layer state
+PASS Trial Escape closes settings first and leaves the game paused

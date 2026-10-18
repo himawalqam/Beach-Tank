@@ -1,0 +1,37 @@
+diff --git a/Assets/Scenes/SampleScene.unity b/Assets/Scenes/SampleScene.unity
+index 1ad7f27..393e4cf 100644
+--- a/Assets/Scenes/SampleScene.unity
++++ b/Assets/Scenes/SampleScene.unity
+@@ -80347,4 +80347,32 @@ MonoBehaviour:
+     gain: 0.14
+     cooldown: 0.025
++  - cue: 20
++    clip: {fileID: 8300000, guid: 64f9d573783c27246a9f4c538779e4e4, type: 3}
++    gain: 0.22
++    cooldown: 0.15
++  - cue: 21
++    clip: {fileID: 8300000, guid: a76691bf6d5266f4594c632a94c16614, type: 3}
++    gain: 0.38
++    cooldown: 1
++  - cue: 22
++    clip: {fileID: 8300000, guid: 763f69729e8c9fd4dafcc770b100156d, type: 3}
++    gain: 0.42
++    cooldown: 0.15
++  - cue: 23
++    clip: {fileID: 8300000, guid: 34f057246555ab54d9034a1f2f45ff4f, type: 3}
++    gain: 0.42
++    cooldown: 0.15
++  - cue: 24
++    clip: {fileID: 8300000, guid: 4349be22cefea07448d0868f33b90eef, type: 3}
++    gain: 0.42
++    cooldown: 0.15
++  - cue: 25
++    clip: {fileID: 8300000, guid: be6627271ad70fa49a9b3171c70e065c, type: 3}
++    gain: 0.42
++    cooldown: 0.15
++  - cue: 26
++    clip: {fileID: 8300000, guid: c0412cb1fb40fc040b73de370c025492, type: 3}
++    gain: 0.42
++    cooldown: 0.15
+ --- !u!4 &1928599663
+ Transform:

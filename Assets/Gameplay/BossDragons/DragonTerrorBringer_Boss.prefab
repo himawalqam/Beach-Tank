@@ -244,6 +244,7 @@ MonoBehaviour:
   hoverBobSpeed: 1.3
   idleAnimation: Idle01
   moveAnimation: Walk
+  backwardMoveAnimation: Walk Back
   attackAnimation: Basic Attack
   hitAnimation: Get Hit
   deathAnimation: Die

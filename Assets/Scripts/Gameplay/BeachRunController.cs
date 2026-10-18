@@ -181,7 +181,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (!initialized) return;
         if (run.IsShopTrial)
         {
-            if (Input.GetKeyDown(KeyCode.Escape)) { if (run.Phase == BeachRunPhase.Combat) Pause(); else if (run.Phase == BeachRunPhase.Paused) Resume(); }
+            if (Input.GetKeyDown(KeyCode.Escape)) HandleBack();
             if (run.Phase == BeachRunPhase.Combat)
             {
                 if (combat.ReserveAmmo < 100) combat.AddReserveAmmo(100);
@@ -212,15 +212,7 @@ public sealed class BeachRunController : MonoBehaviour
             && (chapterMission.IsObjectiveMission || director.ActiveBoss != null && director.ActiveBoss.Health.IsDead || chapterMission.RequiresRegionVisit && director.LivingCount == 0 && director.PendingCount == 0))
         { OnEncounterCleared(); return; }
         if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (CrystalConfirmationOpen) view.CloseCrystalConfirmation();
-            else if (view.ControlsEditor != null && view.ControlsEditor.IsOpen) view.ControlsEditor.Close();
-            else if (AdPlaceholderOpen) CloseAd();
-            else if (healthRecoveryOpen) DismissHealthRecovery();
-            else if (run.Phase == BeachRunPhase.Combat) Pause();
-            else if (run.Phase == BeachRunPhase.Paused) Resume();
-            else if (run.Phase == BeachRunPhase.Supply) SkipSupply();
-        }
+            HandleBack();
         if (run.Phase != BeachRunPhase.Combat) return;
         view.UpdateAmmoRefill(AmmoRefillAvailable);
         if (Input.GetKeyDown(KeyCode.E)) CollectNearbySupply();
@@ -532,8 +524,18 @@ public sealed class BeachRunController : MonoBehaviour
 
     public void OpenControls()
     {
-        if (run.Phase != BeachRunPhase.Paused || view.ControlsEditor == null) return;
+        if (run.Phase != BeachRunPhase.Paused || view.ControlsEditor == null || healthRecoveryOpen || AdPlaceholderOpen || CrystalConfirmationOpen) return;
         view.ControlsEditor.Open(profile, ApplyControlSettings);
+    }
+    private void HandleBack()
+    {
+        if(CrystalConfirmationOpen)view.CloseCrystalConfirmation();
+        else if(view.ControlsEditor!=null && view.ControlsEditor.IsOpen)view.ControlsEditor.Close();
+        else if(AdPlaceholderOpen)CloseAd();
+        else if(healthRecoveryOpen)DismissHealthRecovery();
+        else if(run.Phase==BeachRunPhase.Combat)Pause();
+        else if(run.Phase==BeachRunPhase.Paused)Resume();
+        else if(run.Phase==BeachRunPhase.Supply)SkipSupply();
     }
     private void ApplyControlSettings(BeachProfile settings)
     {

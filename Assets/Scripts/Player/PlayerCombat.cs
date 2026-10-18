@@ -81,7 +81,12 @@ public class PlayerCombat : MonoBehaviour
     private int mastery, consecutiveHits, aimedHits;
     private float precisionBuffUntil;
     private Health streakTarget;
-    private Health electricTarget;
+    [Header("电击传导")]
+    [SerializeField,Min(.1f)] private float electricRadius=6f;
+    [SerializeField,Range(0f,1f)] private float electricDamageFactor=.45f;
+    private readonly HitscanWeapon electricSight=new HitscanWeapon();
+    private readonly System.Collections.Generic.HashSet<Health> electricVictims=new System.Collections.Generic.HashSet<Health>();
+    private static readonly System.Predicate<Collider> IgnoreElectricBodies=c=>c.GetComponentInParent<EnemyAI>()!=null || c.GetComponentInParent<PlayerController>()!=null;
     private readonly BeachWeaponBallistics ballistics = new BeachWeaponBallistics();
     private System.Action<RaycastHit> resolveHit;
     private bool shotAiming, pelletDamaged;
@@ -397,7 +402,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void FirePattern(Vector3 origin, Vector3 direction, bool aiming, bool moving)
     {
-        var weapon = Definition; shotAiming = aiming; pelletTarget = null; pelletHits = 0; shotOrigin=origin;
+        var weapon = Definition; shotAiming = aiming; pelletTarget = null; pelletHits = 0; shotOrigin=origin;electricVictims.Clear();
         if (loadout != null) loadout.BeginPattern(direction);
         patternDamage = (loadout != null && loadout.Module(0) ? .9f : 1f) * (fanShot ? .6f : 1f);
         int pellets = fanShot ? 5 : weapon.PelletCount + (equippedWeapon == 2 && mastery >= 1 ? 1 : 0);
@@ -405,6 +410,7 @@ public class PlayerCombat : MonoBehaviour
         if (Time.time < precisionBuffUntil) spread *= .6f;
         if (build != null) spread *= build.BeginShot();
         float rotation = Random.Range(0f, Mathf.PI * 2f); bool anyHit = false;
+        if(shotFeedback!=null)shotFeedback.PreparePattern(pellets);
         for (int i = 0; i < pellets; i++)
         {
             pelletDamaged = false; reflectedShot = false; shotVictims.Clear(); lastImpact = default;
@@ -416,6 +422,7 @@ public class PlayerCombat : MonoBehaviour
             ballistics.Cast(new Ray(origin, shot), weapon.Range, pierce, hitMask, transform,
                 resolveHit ?? (resolveHit = ResolveWeaponHit), out end, out normal, out surface, waterRefuge != null ? waterRefuge.WaterZone : null, out waterSurface);
             anyHit |= pelletDamaged;
+            if(equippedWeapon==4)BeachCombatBeam.Electric(origin,end);
             if (shotFeedback != null && firePoint != null) shotFeedback.ShowShot(firePoint, end, surface, pelletDamaged, normal, i == 0, waterSurface);
             if (surface && !waterSurface && !pelletDamaged && soundscape != null && i == 0) soundscape.Play(BeachAudioCue.WorldHit, end);
             if (loadout != null && loadout.Module(0) && surface && !waterSurface && lastImpact.collider != null
@@ -454,6 +461,7 @@ public class PlayerCombat : MonoBehaviour
         if (hp != null && shotVictims.Contains(hp)) return;
         bool alive = hp != null && !hp.IsDead;
         float damage = shotDamage * patternDamage * (shotAiming ? 1f + Definition.AimBonus + (equippedWeapon == 0 && mastery >= 2 ? .15f : 0f) : 1f);
+        float electricPower=damage;
         if (equippedWeapon == 2) damage *= Mathf.Lerp(1f,.35f,Mathf.InverseLerp(6f,16f,Vector3.Distance(shotOrigin,hit.point)));
         if (equippedWeapon == 3 && mastery >= 2 && shotAiming && hit.point.y > hit.collider.bounds.center.y) damage *= 1.35f;
         var archetype = hp != null ? hp.GetComponent<BeachEnemyArchetype>() : null;
@@ -473,17 +481,9 @@ public class PlayerCombat : MonoBehaviour
         pelletDamaged = true;
         if (!alive || hp == null || hit.collider.GetComponentInParent<EnemyAI>() == null) return;
         if (loadout != null) loadout.DirectHit(hp, reflectedShot);
-        if (equippedWeapon == 4 && !hp.IsDead)
+        if (equippedWeapon == 4)
         {
-            if (electricTarget != hp)
-            {
-                var previous = electricTarget != null ? electricTarget.GetComponent<BeachEnemyStatus>() : null;
-                if (previous != null) previous.ClearElectricCharge();
-                electricTarget = hp;
-            }
-            var status = hp.GetComponent<BeachEnemyStatus>(); if (status == null) status = hp.gameObject.AddComponent<BeachEnemyStatus>();
-            status.ElectricHit(mastery >= 3);
-            if (Application.isPlaying) BeachCombatBeam.Pulse(shotOrigin, hit.point, new Color(.3f, .85f, 1f));
+            DischargeElectric(hp,hit.point,electricPower);
         }
         if (streakTarget == hp) consecutiveHits++; else { streakTarget = hp; consecutiveHits = 1; aimedHits = 0; }
         if (pelletTarget == hp) pelletHits++; else if (pelletTarget == null) { pelletTarget = hp; pelletHits = 1; }
@@ -493,6 +493,31 @@ public class PlayerCombat : MonoBehaviour
         var agent = hp.GetComponent<UnityEngine.AI.NavMeshAgent>();
         if (!hp.IsDead && Definition.Knockback > .5f && agent != null && agent.isOnNavMesh)
             agent.Move((hp.transform.position-transform.position).normalized * Definition.Knockback);
+    }
+    private void DischargeElectric(Health primary,Vector3 point,float power)
+    {
+        if(electricVictims.Add(primary) && !primary.IsDead)ChargeElectric(primary);
+        // One discharge around the direct hit. No recursive procs, habitat filter or collider duplicates.
+        for(int i=EnemyAI.ActiveEnemies.Count-1;i>=0;i--)
+        {
+            if(i>=EnemyAI.ActiveEnemies.Count)continue;var enemy=EnemyAI.ActiveEnemies[i];
+            if(enemy==null || !enemy.gameObject.activeInHierarchy || enemy.State==EnemyAI.AIState.Dead || enemy.gameObject.scene!=gameObject.scene)continue;
+            var hp=enemy.GetComponent<Health>();if(hp==null || hp==primary || hp.IsDead || electricVictims.Contains(hp) || (enemy.transform.position-primary.transform.position).sqrMagnitude>electricRadius*electricRadius)continue;
+            var body=enemy.GetComponent<Collider>();Vector3 target=body!=null?body.bounds.center:enemy.transform.position+Vector3.up;
+            Vector3 delta=target-point;RaycastHit wall;
+            if(delta.sqrMagnitude>.01f && electricSight.TryGetHit(new Ray(point,delta.normalized),Mathf.Max(0,delta.magnitude-.05f),hitMask,transform,out wall,IgnoreElectricBodies))continue;
+            float amount=power*electricDamageFactor;
+            var kind=hp.GetComponent<BeachEnemyArchetype>();if(kind!=null)amount*=kind.DirectDamageFactor(transform.position);
+            var boss=hp.GetComponent<BeachBossController>();if(boss!=null)amount*=boss.DamageFactorFrom(transform.position);
+            if(hp==markedTarget && Time.time<markUntil)amount*=1.45f;
+            if(build!=null)amount=build.Damage(amount,hp,(target-transform.position).magnitude);
+            electricVictims.Add(hp);BeachCombatBeam.Electric(point,target);hp.TakeDamage(amount);if(!hp.IsDead)ChargeElectric(hp);
+        }
+    }
+    private void ChargeElectric(Health hp)
+    {
+        var status=hp.GetComponent<BeachEnemyStatus>();if(status==null)status=hp.gameObject.AddComponent<BeachEnemyStatus>();
+        status.ElectricHit(mastery>=3);
     }
 
     private IEnumerator FireHitscanRoutine(int shotsToFire, float interval)

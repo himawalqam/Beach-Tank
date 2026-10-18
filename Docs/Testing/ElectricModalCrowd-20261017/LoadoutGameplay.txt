@@ -1,0 +1,34 @@
+33 authored range/loadout/combat checks passed in Edit Mode.
+PASS Actual controller starts the disposable shop range
+PASS Trial avatar spawns on its isolated platform
+PASS Campaign spawning remains disabled in trial
+PASS Actual avatar receives trial shoes and tool
+PASS Three non-attacking reusable training targets
+PASS Trial target registers actual weapon damage without campaign reward
+PASS Actual ray reflects once and retains the existing aim bonus with 90% x 65% module damage; hp=92.6875 training=1
+PASS Ordinary unmarked surfaces do not reflect
+PASS Fan module subtracts six rounds after other magazine stats
+PASS Five-round requirement, one fan per dash, cooldown
+PASS Real firing routine spends five existing rounds for a fan
+PASS Aerial shotgun uses single-shot mode and slower interval
+PASS Air recoil is horizontal and does not add jump velocity
+PASS Air recoil only occurs once before landing
+PASS Three real airborne shot patterns record the training contract
+PASS Landing resets aerial recoil
+PASS Two direct hits create a bounded anchor zone with cooldown
+PASS Actual anchor zone slows nearby ordinary enemy by 35 percent
+PASS Boss ignores new anchor slow and electric control
+PASS Electric mastery grants magazine and reload improvements
+PASS Actual electric gun stacks charges on direct hit
+PASS Direct and conducted hits each contribute to the target's independent three-hit discharge
+PASS Float waits for two seconds beside objective under threat
+PASS Actual float visual attracts ordinary enemies and excludes boss
+PASS Float cleanup restores the original combat target
+PASS Float cooldown survives phase/world cleanup
+PASS Second float available after cooldown
+PASS Expiry cleans the float and per-chapter limit prevents a third use
+PASS Actual magnetic tool extends existing pickup range; spring shoe uses original 110 percent
+PASS Real repair transaction charges the same 30 coins and heals 75 with toolkit
+PASS Exhausted repair cannot charge again
+PASS Returning from trial destroys its arena and owned materials
+PASS Only trial training progress is saved, never trial ownership or equipment

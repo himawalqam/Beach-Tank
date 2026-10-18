@@ -1,0 +1,15 @@
+14 Crowd checks passed in Edit Mode
+PASS Native navigation fixture has a valid floor
+PASS Spread goal remains reachable on the native mesh
+PASS Spread goal remains reachable on the native mesh
+PASS Spread goal remains reachable on the native mesh
+PASS Spread goal remains reachable on the native mesh
+PASS Spread goal remains reachable on the native mesh
+PASS Spread goal remains reachable on the native mesh
+PASS Spread goal remains reachable on the native mesh
+PASS Spread goal remains reachable on the native mesh
+PASS Eight enemies sharing an objective reserve separate arrival points; minimum=2.483547
+PASS Incoming enemies reserve distinct goals before their bodies form a crowd; minimum=2.012828
+PASS Arrival side stays stable across adjacent decisions
+PASS Crowded idle spacing chooses a reachable yielding point instead of the shared position
+PASS Charge windup keeps its native reachable destination without crowd offsets

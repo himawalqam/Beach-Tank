@@ -1,5 +1,4 @@
 using System.Collections;
-using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -9,11 +8,11 @@ public sealed class BeachSceneLoader : MonoBehaviour
     [SerializeField] private GameObject panel;
     [SerializeField] private BeachAudio soundscape;
     [SerializeField] private GameObject arrivalShade;
-    [SerializeField] private UnityEngine.UI.Image fill;
+    [SerializeField] private Animator crewAnimator;
     [SerializeField] private TextMeshProUGUI title, progressLabel, tip;
     private AsyncOperation operation;
-    private Tween progressMotion;
     private bool loading;
+    private static readonly string[] LoadingLabels = { "正在加载", "正在加载·", "正在加载··", "正在加载···" };
     public bool IsLoading => loading;
     private void Awake()
     {
@@ -48,26 +47,28 @@ public sealed class BeachSceneLoader : MonoBehaviour
         title.text = returning ? "返回海岸营地" : "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title;
         tip.text = returning ? "金币与收藏已保存 · 回营地更换装备" : "左手移动 · 右侧拖动转向\n按住开火可同时转向 · 冲刺越过险境";
         if (tacticalPrototype) { title.text = "战术试玩 · 港口夺药"; tip.text = "可直接夺药 · 射毁指挥站限制精英\n操作起重机形成掩体 · 两项均可跳过"; }
-        fill.fillAmount = 0f; progressLabel.text = "准备航程  0%";
+        progressLabel.text = "正在加载…";
+        double started = Time.realtimeSinceStartupAsDouble;
         BeachUITransition.Set(panel, true);
-        yield return new WaitForSecondsRealtime(0.22f);
-        while (operation.progress < 0.9f)
+        if (crewAnimator != null)
         {
-            float value = Mathf.Clamp01(operation.progress / 0.9f) * 0.94f;
-            progressMotion?.Kill();
-            progressMotion = fill.DOFillAmount(value, 0.12f).SetUpdate(true).SetEase(Ease.Linear);
-            progressLabel.text = "加载海岸  " + Mathf.FloorToInt(value * 100f) + "%";
+            crewAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            crewAnimator.Rebind();
+            crewAnimator.Play(0, 0, 0f);
+        }
+        yield return new WaitForSecondsRealtime(0.22f);
+        while (operation.progress < 0.9f || Time.realtimeSinceStartupAsDouble - started < 0.65)
+        {
+            int dots = (int)((Time.realtimeSinceStartupAsDouble - started) * 2.5) % LoadingLabels.Length;
+            if (progressLabel.text != LoadingLabels[dots]) progressLabel.text = LoadingLabels[dots];
             yield return new WaitForSecondsRealtime(0.10f);
         }
-        progressMotion?.Kill();
-        progressMotion = fill.DOFillAmount(1f, 0.18f).SetUpdate(true).SetEase(Ease.OutQuad);
-        progressLabel.text = "准备完成  100%";
-        yield return new WaitForSecondsRealtime(0.22f);
+        progressLabel.text = returning ? "补给小队到家啦" : "补给就绪，出发！";
+        yield return new WaitForSecondsRealtime(0.18f);
         operation.allowSceneActivation = true;
     }
     private void OnDestroy()
     {
-        progressMotion?.Kill();
         if (operation != null && !operation.isDone) operation.allowSceneActivation = true;
     }
 }

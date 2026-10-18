@@ -578,8 +578,8 @@ public static class BeachPhoneUIValidation
             pointerPressRaycast = new RaycastResult { module = Root.GetComponent<GraphicRaycaster>() } };
         public GameObject Raycast(Vector2 point)
         {
-            var hits = new List<RaycastResult>(); Root.GetComponent<GraphicRaycaster>().Raycast(Pointer(90, point), hits);
-            return hits.Count > 0 ? hits[0].gameObject : null;
+            var hits = new List<RaycastResult>();foreach(var raycaster in Root.GetComponentsInChildren<GraphicRaycaster>())raycaster.Raycast(Pointer(90,point),hits);
+            return hits.OrderByDescending(h=>h.sortingOrder).ThenByDescending(h=>h.depth).ThenBy(h=>h.distance).Select(h=>h.gameObject).FirstOrDefault();
         }
         public void Dispose()
         {

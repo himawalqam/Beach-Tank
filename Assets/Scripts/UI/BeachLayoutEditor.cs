@@ -33,6 +33,8 @@ public sealed class BeachLayoutEditor : MonoBehaviour
     private int draftFrameRate = 60;
     private Vector2 lastSize;
     private bool bound;
+    private struct HiddenLayer { public CanvasGroup group; public float alpha; public bool interactable,raycasts,added; }
+    private readonly List<HiddenLayer> hiddenLayers=new List<HiddenLayer>();
     public void Open(BeachProfile source, System.Action<BeachProfile> onApplied = null)
     {
         profile = source; applied = onApplied;
@@ -69,10 +71,10 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         SelectFrameRate(profile.targetFrameRate);
         if (dualFireToggle != null) dualFireToggle.SetIsOnWithoutNotify(profile.dualFire);
         ShowPreferences(false);
-        BeachUITransition.Set(gameObject, true); statusLabel.text = "拖动按键 · 淡色按键可重新显示";
+        BeachUITransition.Set(gameObject, true);TakeFocus(); statusLabel.text = "拖动按键 · 淡色按键可重新显示";
         Canvas.ForceUpdateCanvases(); Render(); Select(0);
     }
-    public void Close() { if (soundscape != null) soundscape.ApplySettings(profile); BeachUITransition.Set(gameObject, false); }
+    public void Close() { if (soundscape != null) soundscape.ApplySettings(profile); BeachUITransition.Set(gameObject, false);ReleaseFocus(); }
     public void ShowPreferences(bool value)
     {
         var toolbar = transform.Find("Toolbar") as RectTransform;
@@ -101,7 +103,37 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         if (visibleToggle != null) visibleToggle.gameObject.SetActive(!value);
         if (statusLabel != null) statusLabel.text = value ? "保存后生效" : "拖动按键 · 淡色按键可重新显示";
     }
-    private void LateUpdate() { if (draft.Count > 0 && lastSize != previewArea.rect.size) Render(); }
+    private void LateUpdate()
+    {
+        foreach(var layer in hiddenLayers)if(layer.group!=null){layer.group.alpha=0;layer.group.interactable=false;layer.group.blocksRaycasts=false;}
+        if (draft.Count > 0 && lastSize != previewArea.rect.size) Render();
+    }
+    private void TakeFocus()
+    {
+        if(hiddenLayers.Count>0)return;
+        var parentCanvas=GetComponentInParent<Canvas>();var root=parentCanvas!=null?parentCanvas.rootCanvas:null;var canvas=GetComponent<Canvas>();if(canvas==null)canvas=gameObject.AddComponent<Canvas>();
+        canvas.overrideSorting=true;canvas.sortingLayerID=root!=null?root.sortingLayerID:0;canvas.sortingOrder=(root!=null?root.sortingOrder:0)+100;
+        if(GetComponent<UnityEngine.UI.GraphicRaycaster>()==null)gameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
+        var shade=GetComponent<UnityEngine.UI.Image>();if(shade==null)shade=gameObject.AddComponent<UnityEngine.UI.Image>();shade.color=new Color(.035f,.10f,.14f,.97f);shade.raycastTarget=true;
+        transform.SetAsLastSibling();
+        if(transform.parent!=null)foreach(Transform sibling in transform.parent)
+        {
+            if(sibling==transform || !sibling.gameObject.activeSelf)continue;
+            var group=sibling.GetComponent<CanvasGroup>();bool added=group==null;if(added)group=sibling.gameObject.AddComponent<CanvasGroup>();
+            hiddenLayers.Add(new HiddenLayer{group=group,alpha=group.alpha,interactable=group.interactable,raycasts=group.blocksRaycasts,added=added});
+            group.alpha=0;group.interactable=false;group.blocksRaycasts=false;
+        }
+        if(UnityEngine.EventSystems.EventSystem.current!=null)UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+    }
+    private void ReleaseFocus()
+    {
+        foreach(var layer in hiddenLayers)if(layer.group!=null)
+        {
+            layer.group.alpha=layer.alpha;layer.group.interactable=layer.interactable;layer.group.blocksRaycasts=layer.raycasts;
+            if(layer.added){if(Application.isPlaying)Destroy(layer.group);else DestroyImmediate(layer.group);}
+        }
+        hiddenLayers.Clear();
+    }
     private void Render()
     {
         lastSize = previewArea.rect.size;
@@ -213,6 +245,6 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         if (effectsLabel != null) effectsLabel.text = "音效 " + Mathf.RoundToInt(effectsSlider.value * 100) + "%";
         if (soundscape != null) soundscape.SetVolumes(musicSlider.value, effectsSlider.value);
     }
-    private void OnDisable() { if (soundscape != null) soundscape.ApplySettings(profile); }
+    private void OnDisable() { ReleaseFocus();if (soundscape != null) soundscape.ApplySettings(profile); }
 }
 

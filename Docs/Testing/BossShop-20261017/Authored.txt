@@ -1,0 +1,313 @@
+312 shop checks passed; four resolutions, all products, purchase/save rollback and typography; Edit Mode; 12 screenshots.
+PASS Nine weapon and module entries, no character sale cards
+PASS Free default character is first without renumbering ownership
+PASS Authored electric-gun button debits exactly 1200 coins
+PASS Crystal purchase waits for explicit confirmation
+PASS Confirmed crystal purchase leaves coins intact
+PASS Authored shoe purchase and equip use real loadout slot
+PASS Free trial cannot overwrite permanent equipment
+PASS UI save failure rolls back both currency and ownership
+PASS (960, 540) tab 0 entry count
+PASS Product artwork and caption have separate regions: (960, 540) / Item0
+PASS Product remains clickable through the artwork: (960, 540) / Item0
+PASS Product artwork and caption have separate regions: (960, 540) / Item1
+PASS Product remains clickable through the artwork: (960, 540) / Item1
+PASS Product artwork and caption have separate regions: (960, 540) / Item2
+PASS Product remains clickable through the artwork: (960, 540) / Item2
+PASS Product artwork and caption have separate regions: (960, 540) / Item3
+PASS Product remains clickable through the artwork: (960, 540) / Item3
+PASS Product artwork and caption have separate regions: (960, 540) / Item4
+PASS Product remains clickable through the artwork: (960, 540) / Item4
+PASS Product artwork and caption have separate regions: (960, 540) / Item5
+PASS Product remains clickable through the artwork: (960, 540) / Item5
+PASS Product artwork and caption have separate regions: (960, 540) / Item6
+PASS Product remains clickable through the artwork: (960, 540) / Item6
+PASS Product artwork and caption have separate regions: (960, 540) / Item7
+PASS Product remains clickable through the artwork: (960, 540) / Item7
+PASS Product artwork and caption have separate regions: (960, 540) / Item8
+PASS Product remains clickable through the artwork: (960, 540) / Item8
+PASS Action stays outside the featured image: (960, 540) / coinPurchase
+PASS Action stays outside the featured image: (960, 540) / crystalPurchase
+PASS Action stays outside the featured image: (960, 540) / equip
+PASS Action stays outside the featured image: (960, 540) / trial
+PASS Shop typography (960, 540) / 0 / 0: 
+PASS Shop typography (960, 540) / 0 / 1: 
+PASS Shop typography (960, 540) / 0 / 2: 
+PASS Shop typography (960, 540) / 0 / 3: 
+PASS Shop typography (960, 540) / 0 / 4: 
+PASS Shop typography (960, 540) / 0 / 5: 
+PASS Shop typography (960, 540) / 0 / 6: 
+PASS Shop typography (960, 540) / 0 / 7: 
+PASS Shop typography (960, 540) / 0 / 8: 
+PASS (960, 540) tab 1 entry count
+PASS Product artwork and caption have separate regions: (960, 540) / Item0
+PASS Product remains clickable through the artwork: (960, 540) / Item0
+PASS Product artwork and caption have separate regions: (960, 540) / Item1
+PASS Product remains clickable through the artwork: (960, 540) / Item1
+PASS Product artwork and caption have separate regions: (960, 540) / Item2
+PASS Product remains clickable through the artwork: (960, 540) / Item2
+PASS Product artwork and caption have separate regions: (960, 540) / Item3
+PASS Product remains clickable through the artwork: (960, 540) / Item3
+PASS Product artwork and caption have separate regions: (960, 540) / Item4
+PASS Product remains clickable through the artwork: (960, 540) / Item4
+PASS Product artwork and caption have separate regions: (960, 540) / Item5
+PASS Product remains clickable through the artwork: (960, 540) / Item5
+PASS Action stays outside the featured image: (960, 540) / coinPurchase
+PASS Action stays outside the featured image: (960, 540) / crystalPurchase
+PASS Action stays outside the featured image: (960, 540) / equip
+PASS Action stays outside the featured image: (960, 540) / trial
+PASS Shop typography (960, 540) / 1 / 0: 
+PASS Shop typography (960, 540) / 1 / 1: 
+PASS Shop typography (960, 540) / 1 / 2: 
+PASS Shop typography (960, 540) / 1 / 3: 
+PASS Shop typography (960, 540) / 1 / 4: 
+PASS Shop typography (960, 540) / 1 / 5: 
+PASS (960, 540) tab 2 entry count
+PASS Product artwork and caption have separate regions: (960, 540) / Item0
+PASS Product remains clickable through the artwork: (960, 540) / Item0
+PASS Product artwork and caption have separate regions: (960, 540) / Item1
+PASS Product remains clickable through the artwork: (960, 540) / Item1
+PASS Product artwork and caption have separate regions: (960, 540) / Item2
+PASS Product remains clickable through the artwork: (960, 540) / Item2
+PASS Product artwork and caption have separate regions: (960, 540) / Item3
+PASS Product remains clickable through the artwork: (960, 540) / Item3
+PASS Product artwork and caption have separate regions: (960, 540) / Item4
+PASS Product remains clickable through the artwork: (960, 540) / Item4
+PASS Action stays outside the featured image: (960, 540) / coinPurchase
+PASS Action stays outside the featured image: (960, 540) / crystalPurchase
+PASS Action stays outside the featured image: (960, 540) / equip
+PASS Action stays outside the featured image: (960, 540) / trial
+PASS Shop typography (960, 540) / 2 / 0: 
+PASS Shop typography (960, 540) / 2 / 1: 
+PASS Shop typography (960, 540) / 2 / 2: 
+PASS Shop typography (960, 540) / 2 / 3: 
+PASS Shop typography (960, 540) / 2 / 4: 
+PASS (1600, 900) tab 0 entry count
+PASS Product artwork and caption have separate regions: (1600, 900) / Item0
+PASS Product remains clickable through the artwork: (1600, 900) / Item0
+PASS Product artwork and caption have separate regions: (1600, 900) / Item1
+PASS Product remains clickable through the artwork: (1600, 900) / Item1
+PASS Product artwork and caption have separate regions: (1600, 900) / Item2
+PASS Product remains clickable through the artwork: (1600, 900) / Item2
+PASS Product artwork and caption have separate regions: (1600, 900) / Item3
+PASS Product remains clickable through the artwork: (1600, 900) / Item3
+PASS Product artwork and caption have separate regions: (1600, 900) / Item4
+PASS Product remains clickable through the artwork: (1600, 900) / Item4
+PASS Product artwork and caption have separate regions: (1600, 900) / Item5
+PASS Product remains clickable through the artwork: (1600, 900) / Item5
+PASS Product artwork and caption have separate regions: (1600, 900) / Item6
+PASS Product remains clickable through the artwork: (1600, 900) / Item6
+PASS Product artwork and caption have separate regions: (1600, 900) / Item7
+PASS Product remains clickable through the artwork: (1600, 900) / Item7
+PASS Product artwork and caption have separate regions: (1600, 900) / Item8
+PASS Product remains clickable through the artwork: (1600, 900) / Item8
+PASS Action stays outside the featured image: (1600, 900) / coinPurchase
+PASS Action stays outside the featured image: (1600, 900) / crystalPurchase
+PASS Action stays outside the featured image: (1600, 900) / equip
+PASS Action stays outside the featured image: (1600, 900) / trial
+PASS Shop typography (1600, 900) / 0 / 0: 
+PASS Shop typography (1600, 900) / 0 / 1: 
+PASS Shop typography (1600, 900) / 0 / 2: 
+PASS Shop typography (1600, 900) / 0 / 3: 
+PASS Shop typography (1600, 900) / 0 / 4: 
+PASS Shop typography (1600, 900) / 0 / 5: 
+PASS Shop typography (1600, 900) / 0 / 6: 
+PASS Shop typography (1600, 900) / 0 / 7: 
+PASS Shop typography (1600, 900) / 0 / 8: 
+PASS (1600, 900) tab 1 entry count
+PASS Product artwork and caption have separate regions: (1600, 900) / Item0
+PASS Product remains clickable through the artwork: (1600, 900) / Item0
+PASS Product artwork and caption have separate regions: (1600, 900) / Item1
+PASS Product remains clickable through the artwork: (1600, 900) / Item1
+PASS Product artwork and caption have separate regions: (1600, 900) / Item2
+PASS Product remains clickable through the artwork: (1600, 900) / Item2
+PASS Product artwork and caption have separate regions: (1600, 900) / Item3
+PASS Product remains clickable through the artwork: (1600, 900) / Item3
+PASS Product artwork and caption have separate regions: (1600, 900) / Item4
+PASS Product remains clickable through the artwork: (1600, 900) / Item4
+PASS Product artwork and caption have separate regions: (1600, 900) / Item5
+PASS Product remains clickable through the artwork: (1600, 900) / Item5
+PASS Action stays outside the featured image: (1600, 900) / coinPurchase
+PASS Action stays outside the featured image: (1600, 900) / crystalPurchase
+PASS Action stays outside the featured image: (1600, 900) / equip
+PASS Action stays outside the featured image: (1600, 900) / trial
+PASS Shop typography (1600, 900) / 1 / 0: 
+PASS Shop typography (1600, 900) / 1 / 1: 
+PASS Shop typography (1600, 900) / 1 / 2: 
+PASS Shop typography (1600, 900) / 1 / 3: 
+PASS Shop typography (1600, 900) / 1 / 4: 
+PASS Shop typography (1600, 900) / 1 / 5: 
+PASS (1600, 900) tab 2 entry count
+PASS Product artwork and caption have separate regions: (1600, 900) / Item0
+PASS Product remains clickable through the artwork: (1600, 900) / Item0
+PASS Product artwork and caption have separate regions: (1600, 900) / Item1
+PASS Product remains clickable through the artwork: (1600, 900) / Item1
+PASS Product artwork and caption have separate regions: (1600, 900) / Item2
+PASS Product remains clickable through the artwork: (1600, 900) / Item2
+PASS Product artwork and caption have separate regions: (1600, 900) / Item3
+PASS Product remains clickable through the artwork: (1600, 900) / Item3
+PASS Product artwork and caption have separate regions: (1600, 900) / Item4
+PASS Product remains clickable through the artwork: (1600, 900) / Item4
+PASS Action stays outside the featured image: (1600, 900) / coinPurchase
+PASS Action stays outside the featured image: (1600, 900) / crystalPurchase
+PASS Action stays outside the featured image: (1600, 900) / equip
+PASS Action stays outside the featured image: (1600, 900) / trial
+PASS Shop typography (1600, 900) / 2 / 0: 
+PASS Shop typography (1600, 900) / 2 / 1: 
+PASS Shop typography (1600, 900) / 2 / 2: 
+PASS Shop typography (1600, 900) / 2 / 3: 
+PASS Shop typography (1600, 900) / 2 / 4: 
+PASS (2400, 1080) tab 0 entry count
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item0
+PASS Product remains clickable through the artwork: (2400, 1080) / Item0
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item1
+PASS Product remains clickable through the artwork: (2400, 1080) / Item1
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item2
+PASS Product remains clickable through the artwork: (2400, 1080) / Item2
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item3
+PASS Product remains clickable through the artwork: (2400, 1080) / Item3
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item4
+PASS Product remains clickable through the artwork: (2400, 1080) / Item4
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item5
+PASS Product remains clickable through the artwork: (2400, 1080) / Item5
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item6
+PASS Product remains clickable through the artwork: (2400, 1080) / Item6
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item7
+PASS Product remains clickable through the artwork: (2400, 1080) / Item7
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item8
+PASS Product remains clickable through the artwork: (2400, 1080) / Item8
+PASS Action stays outside the featured image: (2400, 1080) / coinPurchase
+PASS Action stays outside the featured image: (2400, 1080) / crystalPurchase
+PASS Action stays outside the featured image: (2400, 1080) / equip
+PASS Action stays outside the featured image: (2400, 1080) / trial
+PASS Shop typography (2400, 1080) / 0 / 0: 
+PASS Shop typography (2400, 1080) / 0 / 1: 
+PASS Shop typography (2400, 1080) / 0 / 2: 
+PASS Shop typography (2400, 1080) / 0 / 3: 
+PASS Shop typography (2400, 1080) / 0 / 4: 
+PASS Shop typography (2400, 1080) / 0 / 5: 
+PASS Shop typography (2400, 1080) / 0 / 6: 
+PASS Shop typography (2400, 1080) / 0 / 7: 
+PASS Shop typography (2400, 1080) / 0 / 8: 
+PASS (2400, 1080) tab 1 entry count
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item0
+PASS Product remains clickable through the artwork: (2400, 1080) / Item0
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item1
+PASS Product remains clickable through the artwork: (2400, 1080) / Item1
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item2
+PASS Product remains clickable through the artwork: (2400, 1080) / Item2
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item3
+PASS Product remains clickable through the artwork: (2400, 1080) / Item3
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item4
+PASS Product remains clickable through the artwork: (2400, 1080) / Item4
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item5
+PASS Product remains clickable through the artwork: (2400, 1080) / Item5
+PASS Action stays outside the featured image: (2400, 1080) / coinPurchase
+PASS Action stays outside the featured image: (2400, 1080) / crystalPurchase
+PASS Action stays outside the featured image: (2400, 1080) / equip
+PASS Action stays outside the featured image: (2400, 1080) / trial
+PASS Shop typography (2400, 1080) / 1 / 0: 
+PASS Shop typography (2400, 1080) / 1 / 1: 
+PASS Shop typography (2400, 1080) / 1 / 2: 
+PASS Shop typography (2400, 1080) / 1 / 3: 
+PASS Shop typography (2400, 1080) / 1 / 4: 
+PASS Shop typography (2400, 1080) / 1 / 5: 
+PASS (2400, 1080) tab 2 entry count
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item0
+PASS Product remains clickable through the artwork: (2400, 1080) / Item0
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item1
+PASS Product remains clickable through the artwork: (2400, 1080) / Item1
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item2
+PASS Product remains clickable through the artwork: (2400, 1080) / Item2
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item3
+PASS Product remains clickable through the artwork: (2400, 1080) / Item3
+PASS Product artwork and caption have separate regions: (2400, 1080) / Item4
+PASS Product remains clickable through the artwork: (2400, 1080) / Item4
+PASS Action stays outside the featured image: (2400, 1080) / coinPurchase
+PASS Action stays outside the featured image: (2400, 1080) / crystalPurchase
+PASS Action stays outside the featured image: (2400, 1080) / equip
+PASS Action stays outside the featured image: (2400, 1080) / trial
+PASS Shop typography (2400, 1080) / 2 / 0: 
+PASS Shop typography (2400, 1080) / 2 / 1: 
+PASS Shop typography (2400, 1080) / 2 / 2: 
+PASS Shop typography (2400, 1080) / 2 / 3: 
+PASS Shop typography (2400, 1080) / 2 / 4: 
+PASS (1440, 1080) tab 0 entry count
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item0
+PASS Product remains clickable through the artwork: (1440, 1080) / Item0
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item1
+PASS Product remains clickable through the artwork: (1440, 1080) / Item1
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item2
+PASS Product remains clickable through the artwork: (1440, 1080) / Item2
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item3
+PASS Product remains clickable through the artwork: (1440, 1080) / Item3
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item4
+PASS Product remains clickable through the artwork: (1440, 1080) / Item4
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item5
+PASS Product remains clickable through the artwork: (1440, 1080) / Item5
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item6
+PASS Product remains clickable through the artwork: (1440, 1080) / Item6
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item7
+PASS Product remains clickable through the artwork: (1440, 1080) / Item7
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item8
+PASS Product remains clickable through the artwork: (1440, 1080) / Item8
+PASS Action stays outside the featured image: (1440, 1080) / coinPurchase
+PASS Action stays outside the featured image: (1440, 1080) / crystalPurchase
+PASS Action stays outside the featured image: (1440, 1080) / equip
+PASS Action stays outside the featured image: (1440, 1080) / trial
+PASS Shop typography (1440, 1080) / 0 / 0: 
+PASS Shop typography (1440, 1080) / 0 / 1: 
+PASS Shop typography (1440, 1080) / 0 / 2: 
+PASS Shop typography (1440, 1080) / 0 / 3: 
+PASS Shop typography (1440, 1080) / 0 / 4: 
+PASS Shop typography (1440, 1080) / 0 / 5: 
+PASS Shop typography (1440, 1080) / 0 / 6: 
+PASS Shop typography (1440, 1080) / 0 / 7: 
+PASS Shop typography (1440, 1080) / 0 / 8: 
+PASS (1440, 1080) tab 1 entry count
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item0
+PASS Product remains clickable through the artwork: (1440, 1080) / Item0
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item1
+PASS Product remains clickable through the artwork: (1440, 1080) / Item1
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item2
+PASS Product remains clickable through the artwork: (1440, 1080) / Item2
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item3
+PASS Product remains clickable through the artwork: (1440, 1080) / Item3
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item4
+PASS Product remains clickable through the artwork: (1440, 1080) / Item4
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item5
+PASS Product remains clickable through the artwork: (1440, 1080) / Item5
+PASS Action stays outside the featured image: (1440, 1080) / coinPurchase
+PASS Action stays outside the featured image: (1440, 1080) / crystalPurchase
+PASS Action stays outside the featured image: (1440, 1080) / equip
+PASS Action stays outside the featured image: (1440, 1080) / trial
+PASS Shop typography (1440, 1080) / 1 / 0: 
+PASS Shop typography (1440, 1080) / 1 / 1: 
+PASS Shop typography (1440, 1080) / 1 / 2: 
+PASS Shop typography (1440, 1080) / 1 / 3: 
+PASS Shop typography (1440, 1080) / 1 / 4: 
+PASS Shop typography (1440, 1080) / 1 / 5: 
+PASS (1440, 1080) tab 2 entry count
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item0
+PASS Product remains clickable through the artwork: (1440, 1080) / Item0
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item1
+PASS Product remains clickable through the artwork: (1440, 1080) / Item1
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item2
+PASS Product remains clickable through the artwork: (1440, 1080) / Item2
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item3
+PASS Product remains clickable through the artwork: (1440, 1080) / Item3
+PASS Product artwork and caption have separate regions: (1440, 1080) / Item4
+PASS Product remains clickable through the artwork: (1440, 1080) / Item4
+PASS Action stays outside the featured image: (1440, 1080) / coinPurchase
+PASS Action stays outside the featured image: (1440, 1080) / crystalPurchase
+PASS Action stays outside the featured image: (1440, 1080) / equip
+PASS Action stays outside the featured image: (1440, 1080) / trial
+PASS Shop typography (1440, 1080) / 2 / 0: 
+PASS Shop typography (1440, 1080) / 2 / 1: 
+PASS Shop typography (1440, 1080) / 2 / 2: 
+PASS Shop typography (1440, 1080) / 2 / 3: 
+PASS Shop typography (1440, 1080) / 2 / 4: 
+PASS Menu layout preview physically has nine controls without crouch
+PASS Large wallet and inset safe area fit: 
+PASS Character dossier uses the matching paper back button and curved arrow
+PASS Restyled dossier back button closes the actual dossier

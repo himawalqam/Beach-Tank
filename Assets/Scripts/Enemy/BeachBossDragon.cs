@@ -30,7 +30,6 @@ public sealed partial class BeachBossController
     private UnityEngine.AI.NavMeshAgent dragonRushAgent;
     private BeachEnemyStatus dragonRushStatus;
     private LineRenderer dragonShape;
-    private ParticleSystem dragonFlame;
     public bool UsesDragonRig => usesDragonRig;
     public BeachDragonKind DragonKind => dragonKind;
     public bool DragonActionActive => usesDragonRig && dragonPhase != 0;
@@ -126,12 +125,11 @@ public sealed partial class BeachBossController
                     int index = dragonReleases++; if (dragonWarnings[index] != null) dragonWarnings[index].Hide();
                     if (PulseHits(player.position,dragonPoints[index],2.2f)) HitDragonPlayer(18f);
                     if (EncounterChapter == 24 && director != null && director.ProtectedFacility != null && PulseHits(director.ProtectedFacility.transform.position,dragonPoints[index],2.2f)) director.ProtectedFacility.TakeDamage(14f);
-                    BeachVfx.Play(BeachVfx.Cue.PowderBlast,dragonPoints[index],Vector3.up);
+                    BossFeedback(BeachDragonSkill.AirRain,dragonPoints[index],dragonForward);
                 }
             }
             if (dragonClock >= dragonWarning+dragonRecovery)
             {
-                if (dragonFlame != null) dragonFlame.Stop(true,ParticleSystemStopBehavior.StopEmitting);
                 if (dragonFlying) { DragonPose("Land"); dragonPhase = 3; dragonClock = 0f; return; }
                 if (dragonSkill == BeachDragonSkill.HornRush) BeginDragonRecovery(); else FinishDragon(now);
             }
@@ -189,10 +187,11 @@ public sealed partial class BeachBossController
             BeachAttackWarning.Show(ref dragonWarnings[0],transform,center,radius,true);
             DragonPose(skill == BeachDragonSkill.TailSweep ? "Tail Attack" : skill == BeachDragonSkill.LeapSlam ? "Jump" : "Scream");
         }
-        if (soundscape != null) soundscape.Play(BeachAudioCue.EnemyAttack,transform.position);
+        if (soundscape != null) soundscape.Play(BeachAudioCue.BossTell,transform.position);
     }
     private void ReleaseDragonSkill(float now)
     {
+        DragonFeedback();
         if (dragonSkill == BeachDragonSkill.AirRain)
         { DragonPose(dragonKind == BeachDragonKind.SoulEater ? "Fly Fireball Shoot" : "Fly Flame Attack"); for(int i=0;i<dragonAttackCount;i++)BeachAttackWarning.Show(ref dragonWarnings[i],transform,dragonPoints[i],2.2f,true); return; }
         if (dragonSkill == BeachDragonSkill.Guard) { dragonGuardUntil=now+3f; BeachAbilityRing.Create(dragonFrom,new Color(.3f,.8f,1f),3f); return; }
@@ -200,8 +199,8 @@ public sealed partial class BeachBossController
         {
             Vector3 start = dragonMouth != null ? dragonMouth.position : transform.position+Vector3.up*2f;
             var across = Vector3.Cross(Vector3.up,dragonForward); int count = Enraged ? 5 : 3;
-            for(int i=0;i<count;i++)BeachEnemyBolt.Launch(transform,player,start,dragonTo+Vector3.up+across*(i-count/2)*1.5f,18f,Physics.DefaultRaycastLayers,40f,refuge!=null?refuge.WaterZone:null,.55f,13f);
-            BeachVfx.Play(BeachVfx.Cue.PowderBlast,start); return;
+            for(int i=0;i<count;i++)BeachEnemyBolt.Launch(transform,player,start,dragonTo+Vector3.up+across*(i-count/2)*1.5f,18f,Physics.DefaultRaycastLayers,40f,refuge!=null?refuge.WaterZone:null,.55f,13f,true);
+            return;
         }
         if (dragonSkill == BeachDragonSkill.HornRush)
         {
@@ -218,8 +217,6 @@ public sealed partial class BeachBossController
             : dragonSkill == BeachDragonSkill.TailSweep ? PulseHits(player.position,dragonFrom,7f)
             : dragonSkill == BeachDragonSkill.Roar ? PulseHits(player.position,dragonFrom,8f) : PulseHits(player.position,dragonTo,4f);
         if(hit)HitDragonPlayer(dragonSkill==BeachDragonSkill.Roar?14f:dragonSkill==BeachDragonSkill.Breath?28f:24f);
-        if(dragonSkill==BeachDragonSkill.Breath)PlayDragonFlame();
-        else BeachVfx.Play(BeachVfx.Cue.GroundSlam,dragonSkill==BeachDragonSkill.LeapSlam?dragonTo:dragonFrom,Vector3.up);
     }
     private void HitDragonPlayer(float damage)
     {
@@ -238,32 +235,19 @@ public sealed partial class BeachBossController
         for(int i=1;i<dragonCone.Length;i++)dragonCone[i]=GroundVariant(dragonFrom+Quaternion.AngleAxis(Mathf.Lerp(-angle,angle,(i-1)/(float)(dragonCone.Length-2)),Vector3.up)*dragonForward*radius)+Vector3.up*.15f;
         dragonShape.positionCount=dragonCone.Length; dragonShape.SetPositions(dragonCone); dragonShape.startColor=dragonShape.endColor=new Color(1f,.28f,.12f); dragonShape.enabled=true;
     }
-    private void PlayDragonFlame()
-    {
-        if (!Application.isPlaying) return;
-        if (dragonFlame == null)
-        {
-            var effect=new GameObject("Dragon fire breath"); effect.transform.SetParent(dragonMouth!=null?dragonMouth:transform,false); dragonFlame=effect.AddComponent<ParticleSystem>(); dragonFlame.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main=dragonFlame.main; main.loop=false; main.playOnAwake=false; main.duration=.65f; main.startLifetime=.7f; main.startSpeed=24f; main.startSize=.55f; main.maxParticles=128; main.simulationSpace=ParticleSystemSimulationSpace.World;
-            main.startColor=new ParticleSystem.MinMaxGradient(new Color(1f,.3f,.04f,.85f),new Color(1f,.8f,.18f,.7f)); var emission=dragonFlame.emission; emission.rateOverTime=160f;
-            var shape=dragonFlame.shape; shape.shapeType=ParticleSystemShapeType.Cone; shape.angle=27f; shape.radius=.25f;
-            var renderer=dragonFlame.GetComponent<ParticleSystemRenderer>(); renderer.sharedMaterial=Resources.Load<Material>("BeachAdventure/AbilityGlow"); renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
-        }
-        dragonFlame.transform.rotation=Quaternion.LookRotation(dragonForward); dragonFlame.Play();
-    }
     private void HideDragonWarnings()
     { if(dragonShape!=null)dragonShape.enabled=false; foreach(var warning in dragonWarnings)if(warning!=null)warning.Hide(); HideVariantWarnings(); }
     private void FinishDragon(float now)
     {
-        CancelDragon(); nextPulse=now+(Enraged?4.8f:6.5f); DragonPose("Idle");
+        CancelDragon(false); nextPulse=now+(Enraged?4.8f:6.5f); DragonPose("Idle");
     }
-    private void CancelDragon()
+    private void CancelDragon(bool clearFeedback=true)
     {
         if(!usesDragonRig)return;
         if (dragonVisual != null && !dragonVisualCached) { dragonVisualRest = dragonVisual.localPosition; dragonVisualCached = true; }
         dragonPhase=0; dragonClock=0f; dragonGuardUntil=0f; dragonFlying=false; Telegraphing=false; HideDragonWarnings(); RestoreRushSpeed();
         if(dragonVisual!=null)dragonVisual.localPosition=dragonVisualRest;
-        if(dragonFlame!=null)dragonFlame.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+        if(clearFeedback){BeachVfx.StopBoss(transform);if(soundscape!=null)soundscape.StopBossCues();}
         if(combat!=null){combat.BossActionStop();combat.EndSpecialAttack();}
         dragonRushAgent=null;dragonRushStatus=null;
         if (!ArmorStunned) RestoreBossFacing();

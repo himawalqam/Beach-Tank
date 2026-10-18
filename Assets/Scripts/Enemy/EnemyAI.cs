@@ -55,6 +55,7 @@ public class EnemyAI : MonoBehaviour
     [Header("Controller 中真实的状态名")]
     [SerializeField] private string idleAnimation = "Idle";
     [SerializeField] private string moveAnimation = "Swarm09_MoveBWD";
+    [SerializeField] private string backwardMoveAnimation = "Walk Back";
     [SerializeField] private string attackAnimation = "Swarm09_Attack";
     [SerializeField] private string hitAnimation = "Swarm09_GetHit";
     [SerializeField] private string deathAnimation = "Die";
@@ -135,6 +136,9 @@ public class EnemyAI : MonoBehaviour
     private float baseDecisionInterval;
     private Vector3 lastNavigationGoal;
     private float nextPathRefresh;
+    private Vector3 crowdBase,crowdDestination,reservedNavigationPoint;
+    private float crowdChoiceUntil;
+    private bool hasCrowdChoice,hasNavigationGoal;
     private float shieldFacingUntil;
     private Quaternion shieldAttackFacing;
     private bool ShieldFacingLocked => archetype != null && archetype.Kind == BeachEnemyKind.Shield && !IsBossCombat && Time.time < shieldFacingUntil;
@@ -166,7 +170,7 @@ public class EnemyAI : MonoBehaviour
         agent.acceleration = Mathf.Max(agent.acceleration, 24f);
         agent.angularSpeed = Mathf.Max(agent.angularSpeed, 540f);
     }
-    private int idleHash, moveHash, attackHash, hitHash, deathHash, playedHash;
+    private int idleHash, moveHash, backwardMoveHash, attackHash, hitHash, deathHash, playedHash;
     private static readonly int MoveXHash = Animator.StringToHash("MoveX"), MoveZHash = Animator.StringToHash("MoveZ");
     private bool directionalAnimation;
     private bool CanNavigate => agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh;
@@ -182,7 +186,12 @@ public class EnemyAI : MonoBehaviour
     public void BindOperation(BeachOperationEnemy role) => operationEnemy = role;
     public bool OperationInterrupted => !encounterActive || currentState == AIState.Dead || currentState == AIState.Hit && Time.time < stunUntil;
     public bool ArchetypeMove(Vector3 point) { currentState=AIState.Pursue; bool moved=Navigate(point); UpdateMovementAnimation(); return moved; }
-    public void ArchetypeStop() { Stop(); UpdateMovementAnimation(); }
+    public void ArchetypeStop()
+    {
+        if(CanSpread && (GetSeparation().sqrMagnitude>.04f || CrowdPressure(transform.position)>.25f))
+        {currentState=AIState.Reposition;Navigate(transform.position);UpdateMovementAnimation();return;}
+        Stop();UpdateMovementAnimation();
+    }
     public void BossActionStop() { CancelPendingShot(); Stop(); }
     public void ArchetypeRecover() { CancelPendingShot(); Stop(); Play(hitHash); }
     public void EndSpecialAttack() { if (squad != null) squad.ReleaseSpecial(this); }
@@ -278,6 +287,7 @@ public class EnemyAI : MonoBehaviour
         baseSpeed = agent.speed > .1f ? agent.speed : 3.6f;
         idleHash = Animator.StringToHash(idleAnimation);
         moveHash = Animator.StringToHash(moveAnimation);
+        backwardMoveHash = Animator.StringToHash(backwardMoveAnimation);
         attackHash = Animator.StringToHash(attackAnimation);
         hitHash = Animator.StringToHash(hitAnimation);
         deathHash = Animator.StringToHash(deathAnimation);
@@ -309,6 +319,7 @@ public class EnemyAI : MonoBehaviour
         encounterChapter = encounterWave = 1; configuredBossTier = 0; bossEnraged = false; nextHitReaction = shieldFacingUntil = 0f;
         decisionInterval = EnemyTactics.DecisionInterval(baseDecisionInterval, encounterChapter);
         UpdateMovementProfile(); nextPathRefresh = nextChargeReposition = 0f; chargeRepositionValid = false;
+        hasCrowdChoice=hasNavigationGoal=false;crowdChoiceUntil=0f;
         agent.baseOffset = personalHeight;
         agent.avoidancePriority = 25 + identity * 7 % 50;
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
@@ -512,9 +523,9 @@ public class EnemyAI : MonoBehaviour
         Vector3 separation = GetSeparation();
         Vector3 outward = -delta.normalized;
         if(outward.sqrMagnitude < .1f) outward = transform.forward;
-        Vector3 goal = PredictTargetPosition(.2f) + Quaternion.Euler(0,angle,0)*outward*radius + separation;
+        Vector3 goal = PredictTargetPosition(.2f) + Quaternion.Euler(0,angle,0)*outward*radius;
         if (!retreat && !allyBlocking && role == EnemyTactics.Role.Flanker && squad != null && squad.Coordinated(Time.time) && distance < attackRange + 5f)
-            goal = PursuitDestination(radius) + separation;
+            goal = PursuitDestination(radius);
         Vector3 ordinaryGoal = goal;
         if (squad != null) goal = squad.Formation(this,lastSeenPoint,goal,retreat,Time.time);
         Vector3 toGoal = transform.position - goal; toGoal.y = 0f;
@@ -536,14 +547,15 @@ public class EnemyAI : MonoBehaviour
         for (int i = 0; i < activeEnemies.Count; i++)
         {
             EnemyAI other = activeEnemies[i];
-            if (other == null || other == this || other.currentState == AIState.Dead) continue;
-            offset += EnemyTactics.Separation(transform.position, other.transform.position, identity, other.identity, separationRadius);
+            if (!CrowdPeer(other)) continue;
+            offset += EnemyTactics.Separation(transform.position, other.transform.position, identity, other.identity,Clearance(other));
         }
         return Vector3.ClampMagnitude(offset * 2.2f, 3f);
     }
     private bool Navigate(Vector3 desired)
     {
         if (!CanNavigate) return false;
+        if(CanSpread)desired=SpaceDestination(desired,Time.time);
         if (arena != null) desired = arena.Clamp(desired, 2f);
         if (agent.hasPath && !agent.pathPending && !agent.isPathStale && agent.pathStatus == NavMeshPathStatus.PathComplete
             && (desired - lastNavigationGoal).sqrMagnitude < .64f && Time.time < nextPathRefresh)
@@ -551,9 +563,50 @@ public class EnemyAI : MonoBehaviour
         if (!EnemyTactics.TryNavigationPath(agent.nextPosition, desired, identity, NavigationFilter, habitat, waterZone, arena, navigationPath)) { Stop(); return false; }
         agent.isStopped = false;
         if (!agent.SetPath(navigationPath)) { Stop(); return false; }
-        lastNavigationGoal = desired; nextPathRefresh = Time.time + .25f; return true;
+        lastNavigationGoal=reservedNavigationPoint=desired;hasNavigationGoal=true;
+        nextPathRefresh = Time.time + .25f; return true;
     }
-    private void Stop() { if (CanNavigate) agent.isStopped = true; }
+    private bool CrowdMovementLocked=>IsBossCombat || ShieldFacingLocked || attackSchedule.IsPending
+        || currentState==AIState.Hit || archetype!=null && archetype.OwnsMovement;
+    private bool CanSpread=>CanNavigate && !CrowdMovementLocked;
+    private bool CrowdPeer(EnemyAI other)=>other!=null && other!=this && other.gameObject.activeInHierarchy
+        && other.gameObject.scene==gameObject.scene && other.currentState!=AIState.Dead && Mathf.Abs(other.transform.position.y-transform.position.y)<2.5f
+        && (habitat==null || !habitat.IsWater)==(other.habitat==null || !other.habitat.IsWater);
+    private float Clearance(EnemyAI other)=>Mathf.Max(separationRadius,(agent!=null?agent.radius:.65f)+(other.agent!=null?other.agent.radius:.65f)+.5f);
+    private float CrowdPressure(Vector3 point)
+    {
+        float pressure=0;
+        foreach(var other in activeEnemies)
+        {
+            if(!CrowdPeer(other))continue;float radius=Clearance(other);Vector3 delta=point-other.transform.position;delta.y=0;
+            pressure+=Mathf.Pow(Mathf.Max(0,radius-delta.magnitude),2)*2f;
+            if(other.hasNavigationGoal)
+            {delta=point-other.reservedNavigationPoint;delta.y=0;pressure+=Mathf.Pow(Mathf.Max(0,radius-delta.magnitude),2);}
+        }
+        return pressure;
+    }
+    private Vector3 SpaceDestination(Vector3 desired,float now)
+    {
+        if(CrowdMovementLocked)return desired;
+        // Keep a chosen side long enough to avoid frame-to-frame weaving around neighbours.
+        Vector3 movement=desired-crowdBase;movement.y=0;
+        if(hasCrowdChoice && now<crowdChoiceUntil && movement.sqrMagnitude<1f)return crowdDestination+movement;
+        Vector3 basis=desired+GetSeparation();float best=CrowdPressure(basis);Vector3 result=basis;
+        if(best>.1f)
+        {
+            float radius=Mathf.Clamp(separationRadius*1.5f,2f,3.6f);
+            for(int i=0;i<8;i++)
+            {
+                Vector3 candidate=EnemyTactics.Slot(basis,identity,radius,i*45f);if(arena!=null)candidate=arena.Clamp(candidate,2f);
+                NavMeshHit ground;if(!NavMesh.SamplePosition(candidate,out ground,.75f,NavigationFilter))continue;
+                if(habitat!=null && !habitat.Allows(ground.position,waterZone,arena))continue;
+                float score=CrowdPressure(ground.position)+radius*.08f;
+                if(score<best){best=score;result=ground.position;}
+            }
+        }
+        crowdBase=desired;crowdDestination=result;crowdChoiceUntil=now+.55f;hasCrowdChoice=true;return result;
+    }
+    private void Stop() { hasNavigationGoal=false;if (CanNavigate) agent.isStopped = true; }
     private void UpdateHoverHeight(float now, float deltaTime)
     {
         if (!CanNavigate) return;
@@ -572,8 +625,12 @@ public class EnemyAI : MonoBehaviour
             Vector2 direction = Vector2.ClampMagnitude(new Vector2(local.x, local.z), 1f);
             animator.SetFloat(MoveXHash, direction.x); animator.SetFloat(MoveZHash, direction.y);
         }
-        Play(moving ? moveHash : idleHash);
+        bool backing = moving && bossController != null && bossController.UsesDragonRig
+            && IsBackingUp(transform.InverseTransformDirection(velocity)) && animator.HasState(0, backwardMoveHash);
+        Play(moving ? backing ? backwardMoveHash : moveHash : idleHash);
     }
+    public static bool IsBackingUp(Vector3 localVelocity) => localVelocity.z < -.1f
+        && -localVelocity.z > Mathf.Abs(localVelocity.x) * .35f;
     private void Play(int hash)
     {
         if (currentState == AIState.Dead && hash != deathHash) return;

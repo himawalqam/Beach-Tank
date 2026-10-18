@@ -13,9 +13,11 @@ public sealed class BeachEnemyBolt : MonoBehaviour
     private LayerMask mask;
     private readonly HitscanWeapon weapon=new HitscanWeapon();
     private TrailRenderer trail;
+    private GameObject fireVisual;
+    private ParticleSystem[] fireParticles;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetPool(){pool.Clear();}
-    public static bool Launch(Transform owner,Transform target,Vector3 start,Vector3 lockedAim,float damage,LayerMask mask,float maxRange=60f,WaterRefugeZone zone=null,float size=.23f,float speed=18f)
+    public static bool Launch(Transform owner,Transform target,Vector3 start,Vector3 lockedAim,float damage,LayerMask mask,float maxRange=60f,WaterRefugeZone zone=null,float size=.23f,float speed=18f,bool bossFire=false)
     {
         BeachEnemyBolt bolt=null;
         for(int i=pool.Count-1;i>=0;i--){if(pool[i]==null){pool.RemoveAt(i);continue;}if(!pool[i].gameObject.activeSelf)bolt=pool[i];}
@@ -32,7 +34,17 @@ public sealed class BeachEnemyBolt : MonoBehaviour
         bolt.owner=owner;bolt.target=target;bolt.damage=damage;bolt.mask=mask;speed=Mathf.Max(1f,speed);bolt.remaining=Mathf.Min(3.2f,Mathf.Max(.1f,maxRange)/speed);
         var refuge=target!=null?target.GetComponent<PlayerWaterRefuge>():null;bolt.water=zone!=null?zone:refuge!=null?refuge.WaterZone:null;bolt.crossedWater=false;
         bolt.transform.localScale=Vector3.one*size;bolt.trail.startWidth=size*.7f;
-        bolt.velocity=(lockedAim-start).normalized*speed;bolt.transform.position=start;bolt.gameObject.SetActive(true);bolt.trail.Clear();return true;
+        if(bossFire && bolt.fireVisual==null)
+        {
+            var prefab=Resources.Load<GameObject>("BeachBoss/Fireball");
+            if(prefab!=null){bolt.fireVisual=Instantiate(prefab,bolt.transform,false);bolt.fireParticles=bolt.fireVisual.GetComponentsInChildren<ParticleSystem>(true);}
+        }
+        if(bolt.fireVisual!=null)bolt.fireVisual.SetActive(bossFire);
+        bolt.GetComponent<Renderer>().enabled=!bossFire || bolt.fireVisual==null;
+        bolt.trail.startColor=bossFire?new Color(1f,.65f,.2f):Color.white;bolt.trail.endColor=bossFire?new Color(1f,.24f,.06f,0f):new Color(1f,1f,1f,0f);
+        bolt.velocity=(lockedAim-start).normalized*speed;bolt.transform.SetPositionAndRotation(start,bolt.velocity.sqrMagnitude>.001f?Quaternion.LookRotation(bolt.velocity):Quaternion.identity);bolt.gameObject.SetActive(true);bolt.trail.Clear();
+        if(bossFire && bolt.fireParticles!=null)foreach(var ps in bolt.fireParticles){ps.Clear(false);ps.Play(false);}
+        return true;
     }
     private void Update()=>Tick(Time.deltaTime);
     public void Tick(float deltaTime)
@@ -46,7 +58,8 @@ public sealed class BeachEnemyBolt : MonoBehaviour
         if(!crossedWater && water!=null && water.TryRaycastSurface(ray,blocked?Mathf.Min(move.magnitude,hit.distance):move.magnitude,out waterHit))
         {crossedWater=true;BeachVfx.Play(BeachVfx.Cue.WaterImpact,waterHit.point+waterHit.normal*.04f,waterHit.normal);}
         if(blocked)
-        {HitscanWeapon.ApplyDamage(hit,damage,target);BeachVfx.Play(BeachVfx.Cue.Impact,hit.point+hit.normal*.04f,hit.normal);gameObject.SetActive(false);return;}
+        {HitscanWeapon.ApplyDamage(hit,damage,target);if(fireVisual!=null && fireVisual.activeSelf)BeachVfx.PlayBoss(BeachVfx.Cue.BossRain,hit.point,Vector3.forward,.35f,owner);else BeachVfx.Play(BeachVfx.Cue.Impact,hit.point+hit.normal*.04f,hit.normal);gameObject.SetActive(false);return;}
         transform.position+=move;remaining-=step;if(remaining<=0)gameObject.SetActive(false);
     }
+    private void OnDisable(){if(fireParticles!=null)foreach(var ps in fireParticles)ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);}
 }

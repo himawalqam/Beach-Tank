@@ -9,11 +9,11 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 
-/// <summary>Real boss health, native navigation, two pickups and transactional purchases in disposable Edit Mode fixtures.</summary>
+/// <summary>Boss health, navigation, one mid-fight pickup and purchases in disposable Edit Mode fixtures.</summary>
 public static class BeachBossAmmoValidation
 {
     private const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
-    private const string Folder="Docs/Testing/BossAmmo-20261016";
+    private const string Folder="Docs/Testing/BossAmmo-20261017";
     private static T Get<T>(object owner,string field)=>(T)owner.GetType().GetField(field,Hidden).GetValue(owner);
     private static void Set(object owner,string field,object value)=>owner.GetType().GetField(field,Hidden).SetValue(owner,value);
     private static void Call(object owner,string method,params object[] args)=>owner.GetType().GetMethod(method,Hidden).Invoke(owner,args);
@@ -51,23 +51,23 @@ public static class BeachBossAmmoValidation
                 boss.TickEncounter(6.2f,3.1f);boss.Health.TakeDamage(1);boss.TickEncounter(9.3f,3.1f);
                 boss.enabled=false;boss.enabled=true;boss.Health.Heal(1);check(boss.ArmorBreaks==3 && boss.ArmorClosed,"Disable and enable preserve three spent windows without duplicate subscriptions");
                 boss.Configure(1,target.transform,null,null,10);boss.BreakArmor();check(!boss.UsesHealthArmor && boss.DirectDamageFactor==1f,"Other bosses retain their original explosion armor rules");
-                var balance=new List<string>{"weapon,initial_ammo,first_box,second_box,shots,remaining,accuracy"};
+                var balance=new List<string>{"weapon,available_at_midpoint,midfight_box,shots,remaining,accuracy"};
                 for(int weapon=0;weapon<BeachWeaponCatalog.Count;weapon++)foreach(int initial in new[]{0,150})
                 {
                     boss.Configure(1,target.transform,null,null,4);boss.SetMissionAirControl(true,"");var definition=BeachWeaponCatalog.Get(weapon);var ammo=new WeaponAmmo();ammo.Reset(definition.Magazine,initial);if(initial==0)ammo.Restore(0,0);
-                    int first=BeachChapterMission.BossAmmoAmount(0,weapon,boss.Health.MaxHealth,ammo.Total);ammo.AddReserve(first);
-                    int second=0,shots=0;bool resupplied=false;float clock=0f,effective=definition.Damage*(weapon==2?definition.PelletCount*.65f:1f);
+                    boss.Health.TakeDamage(boss.Health.MaxHealth*.25f);boss.TickEncounter(3.1f,3.1f);
+                    boss.Health.TakeDamage(boss.Health.MaxHealth*.25f);
+                    int supply=BeachChapterMission.BossAmmoAmount(1,weapon,boss.Health.MaxHealth,ammo.Total);ammo.AddReserve(supply);
+                    int shots=0;float clock=3.1f,effective=definition.Damage*(weapon==2?definition.PelletCount*.65f:1f);
                     while(!boss.Health.IsDead && ammo.Total>0 && shots<5000)
                     {
                         if(ammo.Loaded==0){ammo.Reload();boss.TickEncounter(clock+=definition.Reload,definition.Reload);}
                         boss.TickEncounter(clock+=definition.FireInterval,definition.FireInterval);
                         check(ammo.SpendRound(),"Finite ammo ledger spends a real round "+weapon+"/"+initial+"/"+shots);shots++;
                         if(shots%5<3)boss.Health.TakeDamage(effective*boss.DirectDamageFactor);
-                        if(!resupplied && boss.Health.CurrentHealth<=boss.Health.MaxHealth*.5f)
-                        {second=BeachChapterMission.BossAmmoAmount(1,weapon,boss.Health.MaxHealth,ammo.Total);ammo.AddReserve(second);resupplied=true;}
                     }
-                    check(boss.Health.IsDead && resupplied && ammo.Total>=definition.Magazine,"Two free boxes leave at least one magazine at 60% accuracy: "+definition.Trait+" start "+initial+" remaining "+ammo.Total);
-                    balance.Add(BeachWeaponCatalog.Title(weapon)+","+initial+","+first+","+second+","+shots+","+ammo.Total+",0.60");
+                    check(boss.Health.IsDead && ammo.Total>=definition.Magazine,"One mid-fight box covers the remaining half at 60% accuracy: "+definition.Trait+" available "+initial+" remaining "+ammo.Total);
+                    balance.Add(BeachWeaponCatalog.Title(weapon)+","+initial+","+supply+","+shots+","+ammo.Total+",0.60");
                 }
                 Directory.CreateDirectory(Folder);File.WriteAllLines(Folder+"/AmmoBudget.csv",balance);
                 ValidatePurchases(f,target,check);
@@ -148,17 +148,21 @@ public static class BeachBossAmmoValidation
             boss.Configure(1,target.transform,null,null,4);actor.transform.position=center;target.transform.position=center+Vector3.forward*18;Set(boss,"dragonPhase",2);Set(boss,"dragonSkill",BeachDragonSkill.HornRush);boss.SetEncounterActive(false);Vector3 stopped=actor.transform.position;boss.TickEncounter(Time.time+10,2);
             check(!boss.DragonActionActive && (actor.transform.position-stopped).sqrMagnitude<.001f,"Pause cancels rush and leaves no residual movement");
             boss.Configure(1,target.transform,null,null,4);var combat=target.GetComponent<PlayerCombat>();combat.RestoreAmmo(0,0);
-            host=new GameObject("Two fixed boss supplies");var director=host.AddComponent<EnemyDirector>();var mission=host.AddComponent<BeachChapterMission>();mission.Configure(director,target.transform,target.GetComponent<Health>(),null,combat);
+            host=new GameObject("One mid-fight boss supply");var director=host.AddComponent<EnemyDirector>();var mission=host.AddComponent<BeachChapterMission>();mission.Configure(director,target.transform,target.GetComponent<Health>(),null,combat);
             typeof(EnemyDirector).GetProperty("ActiveBoss").GetSetMethod(true).Invoke(director,new object[]{boss});
             Set(mission,"chapter",BeachChapterCatalog.Get(4));Set(mission,"stage",BeachStageCatalog.Get(4,3));Set(mission,"stageWave",3);Set(mission,"missionRoot",new GameObject("Fixed supply props"));
             Set(mission,"ammoBoxPrefab",AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/BeachOverhaul/ammo-case.prefab"));
-            Call(mission,"TickBossSupplies");check(mission.BossAmmoSpawned==1,"First fixed ammo box appears at boss entry");
-            var props=Get<List<BeachInteractiveProp>>(mission,"props");var first=props.Single();target.transform.position=first.transform.position;check(first.TryUse() && combat.ReserveAmmo==first.AmmoAmount,"Real free pickup grants its calculated ammunition once");
-            check(!first.TryUse(),"Consumed fixed box cannot grant ammunition twice");Set(mission,"nextBossAmmoAttempt",0f);Call(mission,"TickBossSupplies");check(mission.BossAmmoSpawned==1,"Second fixed box does not arrive before half health");
-            boss.Health.TakeDamage(boss.Health.MaxHealth*.5f);Set(mission,"nextBossAmmoAttempt",0f);Call(mission,"TickBossSupplies");check(mission.BossAmmoSpawned==2,"Second fixed ammo box appears at half health");
-            var second=props.Last();target.transform.position=second.transform.position;check(second.TryUse(),"Second fixed box is reachable and collectible");
-            for(int i=0;i<12;i++){Set(mission,"nextBossAmmoAttempt",0f);Call(mission,"TickBossSupplies");}check(mission.BossAmmoSpawned==2 && props.Count==2,"Long fight and repeated polling cannot spawn a third free box");
-            var propsRoot=Get<GameObject>(mission,"missionRoot");Call(mission,"Cleanup");check(mission.BossAmmoSpawned==0 && propsRoot==null,"Encounter cleanup resets the two-box allowance and removes old pickups");
+            Call(mission,"TickBossSupplies");check(mission.BossAmmoSpawned==0,"No free ammo box appears at boss entry");
+            boss.Health.TakeDamage(boss.Health.MaxHealth*.49f);Set(mission,"nextBossAmmoAttempt",0f);Call(mission,"TickBossSupplies");
+            check(mission.BossAmmoSpawned==0,"Mid-fight supply waits until half health");
+            boss.Health.TakeDamage(boss.Health.MaxHealth*.01f);Set(mission,"nextBossAmmoAttempt",0f);Call(mission,"TickBossSupplies");
+            check(mission.BossAmmoSpawned==1,"Exactly one free ammo box appears at half health");
+            var props=Get<List<BeachInteractiveProp>>(mission,"props");var first=props.Single();target.transform.position=first.transform.position;
+            check(first.TryUse() && combat.ReserveAmmo==first.AmmoAmount,"Mid-fight pickup is reachable and grants its ammo once");
+            check(!first.TryUse(),"Consumed mid-fight box cannot grant ammo twice");
+            for(int i=0;i<12;i++){Set(mission,"nextBossAmmoAttempt",0f);Call(mission,"TickBossSupplies");}
+            check(mission.BossAmmoSpawned==1 && props.Count==1,"Long fight and repeated polling cannot spawn a second free box");
+            var propsRoot=Get<GameObject>(mission,"missionRoot");Call(mission,"Cleanup");check(mission.BossAmmoSpawned==0 && propsRoot==null,"Cleanup resets the one-box allowance and removes old pickups");
         }
         finally{if(host!=null)UnityEngine.Object.DestroyImmediate(host);if(actor!=null)UnityEngine.Object.DestroyImmediate(actor);if(navigation.valid)navigation.Remove();if(data!=null)UnityEngine.Object.DestroyImmediate(data);}
     }

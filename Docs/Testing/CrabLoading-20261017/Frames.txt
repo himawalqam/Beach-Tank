@@ -1,0 +1,58 @@
+PASS Clip is a two-second / 12 fps loop
+PASS Exactly 24 unique sprite holds fill the loop with no duplicate pause frame
+PASS Actual Image receives frame 0
+PASS Actual Image receives frame 1
+PASS Actual Image receives frame 2
+PASS Actual Image receives frame 3
+PASS Actual Image receives frame 4
+PASS Actual Image receives frame 5
+PASS Actual Image receives frame 6
+PASS Actual Image receives frame 7
+PASS Actual Image receives frame 8
+PASS Actual Image receives frame 9
+PASS Actual Image receives frame 10
+PASS Actual Image receives frame 11
+PASS Actual Image receives frame 12
+PASS Actual Image receives frame 13
+PASS Actual Image receives frame 14
+PASS Actual Image receives frame 15
+PASS Actual Image receives frame 16
+PASS Actual Image receives frame 17
+PASS Actual Image receives frame 18
+PASS Actual Image receives frame 19
+PASS Actual Image receives frame 20
+PASS Actual Image receives frame 21
+PASS Actual Image receives frame 22
+PASS Actual Image receives frame 23
+PASS Clip remains sampleable with game time paused
+PASS Reopening can restart at the first frame
+PASS All frames share a fixed 768 x 288 registration canvas
+PASS No character/effect is cropped at the outer edge in frame 0
+PASS No character/effect is cropped at the outer edge in frame 1
+PASS No character/effect is cropped at the outer edge in frame 2
+PASS No character/effect is cropped at the outer edge in frame 3
+PASS No character/effect is cropped at the outer edge in frame 4
+PASS No character/effect is cropped at the outer edge in frame 5
+PASS No character/effect is cropped at the outer edge in frame 6
+PASS No character/effect is cropped at the outer edge in frame 7
+PASS No character/effect is cropped at the outer edge in frame 8
+PASS No character/effect is cropped at the outer edge in frame 9
+PASS No character/effect is cropped at the outer edge in frame 10
+PASS No character/effect is cropped at the outer edge in frame 11
+PASS No character/effect is cropped at the outer edge in frame 12
+PASS No character/effect is cropped at the outer edge in frame 13
+PASS No character/effect is cropped at the outer edge in frame 14
+PASS No character/effect is cropped at the outer edge in frame 15
+PASS No character/effect is cropped at the outer edge in frame 16
+PASS No character/effect is cropped at the outer edge in frame 17
+PASS No character/effect is cropped at the outer edge in frame 18
+PASS No character/effect is cropped at the outer edge in frame 19
+PASS No character/effect is cropped at the outer edge in frame 20
+PASS No character/effect is cropped at the outer edge in frame 21
+PASS No character/effect is cropped at the outer edge in frame 22
+PASS No character/effect is cropped at the outer edge in frame 23
+PASS Pushing crab visibly changes across the loop: 0.1049
+PASS Pulling crab visibly changes across the loop: 0.1492
+PASS Lazy crab and claws visibly changes across the loop: 0.1177
+PASS Loop seam is no larger than ordinary adjacent-frame motion: 0.0212 / 0.0220
+PASS All frames are atlas members with explicit Android ASTC 4x4 compression

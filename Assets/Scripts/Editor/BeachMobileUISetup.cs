@@ -213,18 +213,7 @@ public static class BeachMobileUISetup
         var arrival = Picture("ArrivalShade", owner.transform, null, new Color(0.02f, 0.07f, 0.10f, 1f)); Region(arrival.transform, 0, 0, 1, 1);
         arrival.raycastTarget = true; arrival.transform.SetAsLastSibling(); Transition(arrival.gameObject, true); arrival.gameObject.SetActive(false);
         Set(loader, "arrivalShade", arrival.gameObject);
-        var screen = Picture("LoadingPanel", owner.transform, AssetDatabase.LoadAssetAtPath<Sprite>("Assets/UI/Beach/BeachLobbyBackground.png"), new Color(0.23f, 0.34f, 0.4f, 1f));
-        Region(screen.transform, 0, 0, 1, 1); screen.raycastTarget = true; screen.transform.SetAsLastSibling(); Transition(screen.gameObject, true);
-        var body = Picture("Card", screen.transform, Sprite("OceanFrame"), Color.white); Skin(body, "OceanFrame"); Region(body.transform, 0.18f, 0.17f, 0.82f, 0.79f);
-        var chart = Picture("Chart", body.transform, Sprite("CoastChart2"), Color.white); Region(chart.transform, 0.07f, 0.42f, 0.93f, 0.78f);
-        var title = Label("Title", body.transform, "准备航程", 34, Cream); Region(title.transform, 0.05f, 0.81f, 0.95f, 0.95f);
-        var tip = Label("Tip", body.transform, "左手移动 · 右手瞄准 · 右下释放技能", 23, Cream); Region(tip.transform, 0.05f, 0.22f, 0.95f, 0.38f);
-        var track = Picture("ProgressTrack", body.transform, Sprite("PaperFrame"), new Color(0.31f, 0.46f, 0.50f)); Region(track.transform, 0.08f, 0.12f, 0.92f, 0.16f);
-        var fill = Picture("Fill", track.transform, AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Gameplay/Adventure/UIWhite.png"), new Color32(249, 202, 102, 255)); Region(fill.transform, 0.015f, 0.2f, 0.985f, 0.8f);
-        fill.type = Image.Type.Filled; fill.fillMethod = Image.FillMethod.Horizontal; fill.fillAmount = 0f;
-        var progress = Label("Progress", body.transform, "准备航程  0%", 21, Cream); Region(progress.transform, 0.08f, 0.025f, 0.92f, 0.10f);
-        Set(loader, "panel", screen.gameObject); Set(loader, "fill", fill); Set(loader, "title", title); Set(loader, "tip", tip); Set(loader, "progressLabel", progress);
-        screen.gameObject.SetActive(false); return loader;
+        return BeachCrabLoadingSetup.Configure(loader);
     }
     private static void InstallBattle(Scene scene)
     {

@@ -27,7 +27,7 @@ public sealed class ShotFeedback : MonoBehaviour
         public Quaternion impactRotation;
         public float impactSize;
     }
-    private readonly Trace[] traces = new Trace[TraceCapacity];
+    private Trace[] traces = new Trace[TraceCapacity];
     private int nextTrace;
 
     private Transform effectsRoot;
@@ -64,7 +64,7 @@ public sealed class ShotFeedback : MonoBehaviour
         muzzleFlash = CreateSpark("MuzzleFlash");
         impactFlash = CreateSpark("ImpactFlash");
         impactFlash.GetComponent<MeshFilter>().sharedMesh = impactMesh;
-        for (int i = 0; i < TraceCapacity; i++)
+        for (int i = 0; i < traces.Length; i++)
         {
             var line = new GameObject("Trajectory" + i);
             line.transform.SetParent(effectsRoot, false);
@@ -80,6 +80,18 @@ public sealed class ShotFeedback : MonoBehaviour
         }
         tracer = traces[0].renderer;
         HideAll();
+    }
+    public void PreparePattern(int projectiles)
+    {
+        Initialize();if(effectsRoot==null)return;
+        int desired=projectiles>1?16:6;if(traces.Length>=desired)return;
+        int previous=traces.Length;System.Array.Resize(ref traces,desired);
+        for(int i=previous;i<desired;i++)
+        {
+            var go=new GameObject("Trajectory"+i);go.transform.SetParent(effectsRoot,false);var line=go.AddComponent<LineRenderer>();
+            line.sharedMaterial=effectMaterial;line.useWorldSpace=true;line.positionCount=2;line.alignment=LineAlignment.View;line.numCapVertices=3;
+            line.shadowCastingMode=ShadowCastingMode.Off;line.receiveShadows=false;line.enabled=false;traces[i]=new Trace{renderer=line};
+        }
     }
 
     public void ShowShot(Transform firePoint, Vector3 endPoint, bool hitSurface, bool damagedTarget, Vector3 surfaceNormal = default, bool emitMuzzle = true, bool waterSurface = false)
@@ -99,7 +111,7 @@ public sealed class ShotFeedback : MonoBehaviour
             : Vector3.ClampMagnitude(endPoint - firePoint.position, maxTracerLength);
         Trace trace = traces[nextTrace];
         if (trace.hasImpact && !trace.impactShown) PresentImpact(trace, Time.time);
-        nextTrace = (nextTrace + 1) % TraceCapacity;
+        nextTrace = (nextTrace + 1) % traces.Length;
         trace.start = firePoint.position;
         trace.end = trace.start + offset;
         trace.startedAt = Time.time;
@@ -152,7 +164,7 @@ public sealed class ShotFeedback : MonoBehaviour
     public void TickVisuals(float now)
     {
         if (effectsRoot == null) return;
-        for (int i = 0; i < TraceCapacity; i++)
+        for (int i = 0; i < traces.Length; i++)
         {
             if (charging && i == 0) continue;
             Trace trace = traces[i];

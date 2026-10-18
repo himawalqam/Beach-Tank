@@ -24,7 +24,7 @@ public static class BeachWeaponCatalog
     public static BeachWeaponDefinition Get(int index) => weapons[Mathf.Clamp(index,0,Count-1)];
     public static FireMode Mode(int index) => index == 3 || index == 4 ? FireMode.Single : index == 2 ? FireMode.Burst : FireMode.Auto;
     public static string Title(int index) => index==1 ? "浪花冲锋枪" : index==2 ? "珊瑚霰弹枪" : index==3 ? "海岸精确步枪" : index==4 ? "潮电发射器" : "海风步枪";
-    public static string Description(int index) => index==4 ? "三次命中叠电 · 短暂打断\n首领免控 · 有效距离 16m" : index==1 ? "近战 · 移动射击 · 高射速\n有效距离 22m" : index==2 ? "7 弹丸 · 近战击退\n瞄准收束 · 有效距离 16m" : index==3 ? "低射速 · 穿透一个敌人\n瞄准增益 · 有效距离 75m" : "稳定中距 · 瞄准更精准\n有效距离 45m";
+    public static string Description(int index) => index==4 ? "命中传导 · 周围6m内敌人受45%伤害\n三次电击打断 · 首领免控\n有效距离 16m" : index==1 ? "近战 · 移动射击 · 高射速\n有效距离 22m" : index==2 ? "7 弹丸 · 近战击退\n瞄准收束 · 有效距离 16m" : index==3 ? "低射速 · 穿透一个敌人\n瞄准增益 · 有效距离 75m" : "稳定中距 · 瞄准更精准\n有效距离 45m";
     public static string MasteryDescription(int index, int level) => level>=3 ? "熟练度已满级" : index==4 ? (level==0 ? "弹匣 +4" : level==1 ? "换弹时间 -15%" : "电荷保持时间 +1秒") : index==1
         ? (level==0 ? "弹匣 +8" : level==1 ? "移动散布降低" : "连续 8 发命中触发补射") : index==2
         ? (level==0 ? "弹丸 +1" : level==1 ? "换弹时间 -20%" : "近距 6 弹丸命中触发冲击波") : index==3

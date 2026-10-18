@@ -1,0 +1,34 @@
+33 Weapons checks passed in Edit Mode
+PASS Existing real-physics penetration and spread regression passes
+PASS Electric direct hit retains weapon damage
+PASS A single real shot conducts to both land and water enemies
+PASS Range boundary and solid wall stop secondary conduction
+PASS Secondary targets receive one charge each despite multiple possible colliders
+PASS Multiple colliders do not duplicate conducted damage
+PASS Third exposure interrupts both direct and conducted normal enemies
+PASS Conducted damage respects boss armor and control immunity
+PASS A killing direct hit still emits its discharge
+PASS Actual weapon 0 applies its full expected direct/pellet damage
+PASS Weapon 0 distinguishes precision penetration, electric conduction and ordinary hits
+PASS Weapon 0 cannot damage through solid cover
+PASS Weapon 0 respects its configured maximum range
+PASS Actual weapon 1 applies its full expected direct/pellet damage
+PASS Weapon 1 distinguishes precision penetration, electric conduction and ordinary hits
+PASS Weapon 1 cannot damage through solid cover
+PASS Weapon 1 respects its configured maximum range
+PASS Actual weapon 2 applies its full expected direct/pellet damage
+PASS Weapon 2 distinguishes precision penetration, electric conduction and ordinary hits
+PASS Weapon 2 cannot damage through solid cover
+PASS Weapon 2 respects its configured maximum range
+PASS Actual weapon 3 applies its full expected direct/pellet damage
+PASS Weapon 3 distinguishes precision penetration, electric conduction and ordinary hits
+PASS Weapon 3 cannot damage through solid cover
+PASS Weapon 3 respects its configured maximum range
+PASS Actual weapon 4 applies its full expected direct/pellet damage
+PASS Weapon 4 distinguishes precision penetration, electric conduction and ordinary hits
+PASS Weapon 4 cannot damage through solid cover
+PASS Weapon 4 respects its configured maximum range
+PASS Piercing plus conduction cannot stack multiple electric charges from one shot
+PASS All eight shotgun pellet trails coexist in bounded player slots
+PASS Electric beam pool stays at its hard 64-link limit under saturation
+PASS Each electric link has a visible multi-segment lightning shape

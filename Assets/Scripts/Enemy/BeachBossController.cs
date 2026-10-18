@@ -110,15 +110,14 @@ public sealed partial class BeachBossController : MonoBehaviour
         if (!Telegraphing) return;
         ring.widthMultiplier = 0.12f + Mathf.PingPong(now * 0.5f, 0.16f);
         if (now < releaseAt) return;
-        if (soundscape != null) soundscape.Play(BeachAudioCue.Nova, lockedCenter);
+        BossFeedback(BeachDragonSkill.LeapSlam,lockedCenter,transform.forward);
         Vector3 from = transform.position + Vector3.up;
         Vector3 delta = player.position + Vector3.up - from;
         RaycastHit hit;
         if (PulseHits(player.position, lockedCenter, Radius) && vision.TryGetHit(new Ray(from, delta.normalized), delta.magnitude + 0.1f,
             Physics.DefaultRaycastLayers, transform, out hit) && hit.collider.transform.IsChildOf(player)) playerHealth.TakeDamage(pulseDamage * (Enraged ? 1.2f : 1f));
-        BeachVfx.Play(BeachVfx.Cue.GroundSlam, lockedCenter, Vector3.up);
         BeachAbilityRing.Create(lockedCenter,new Color(1f,.45f,.15f),Radius);
-        CancelPulse(); nextPulse = now + (Enraged ? enragedSkillCooldown : skillCooldown);
+        Telegraphing=false;if(ring!=null)ring.enabled=false; nextPulse = now + (Enraged ? enragedSkillCooldown : skillCooldown);
     }
     private void TickAirBarrage(float now, float deltaTime)
     {
@@ -148,8 +147,7 @@ public sealed partial class BeachBossController : MonoBehaviour
                 Vector3 nearest = body != null ? body.ClosestPoint(point+Vector3.up*.5f) : facility.transform.position;
                 if (Vector3.ProjectOnPlane(nearest-point,Vector3.up).sqrMagnitude < airHitRadius*airHitRadius && Mathf.Abs(nearest.y-point.y)<3f) facility.TakeDamage(airDamage);
             }
-            BeachVfx.Play(BeachVfx.Cue.ArtilleryBurst, point, Vector3.up);
-            if (soundscape != null && index == 0) soundscape.Play(BeachAudioCue.Nova, point);
+            BossFeedback(BeachDragonSkill.AirRain,point,transform.forward);
         }
         if (!airBarrage.Active)
         { Telegraphing = false; nextPulse = now + (Enraged ? enragedSkillCooldown : skillCooldown); }
@@ -161,6 +159,8 @@ public sealed partial class BeachBossController : MonoBehaviour
     public void InterruptSkill(float seconds) { CancelPulse(); nextPulse = Mathf.Max(nextPulse,Time.time+seconds); }
     private void CancelPulse()
     {
+        BeachVfx.StopBoss(transform);
+        if(soundscape!=null)soundscape.StopBossCues();
         Telegraphing = false; airBarrage.Cancel(); if (ring != null) ring.enabled = false;
         CancelDragon();
         CancelVariant();

@@ -1,0 +1,70 @@
+PASS Hub has an unscaled, always-updating Animator with no root motion
+PASS Loading is the final opaque screen above the old menu/HUD
+PASS Loading contains no old filled progress bars
+PASS Opaque backdrop covers the full screen at (960, 540) hub=True
+PASS Crab art stays on screen and prominent at (960, 540) hub=True
+PASS Text fits: Title (960, 540) hub=True
+PASS Text fits: Tip (960, 540) hub=True
+PASS Text fits: Progress (960, 540) hub=True
+PASS Text fits: Headline (960, 540) hub=True
+PASS Loading blocks taps outside the safe area at (960, 540) hub=True
+PASS Hidden loader releases its input blocker
+PASS Opaque backdrop covers the full screen at (1600, 900) hub=True
+PASS Crab art stays on screen and prominent at (1600, 900) hub=True
+PASS Text fits: Title (1600, 900) hub=True
+PASS Text fits: Tip (1600, 900) hub=True
+PASS Text fits: Progress (1600, 900) hub=True
+PASS Text fits: Headline (1600, 900) hub=True
+PASS Loading blocks taps outside the safe area at (1600, 900) hub=True
+PASS Hidden loader releases its input blocker
+PASS Opaque backdrop covers the full screen at (2400, 1080) hub=True
+PASS Crab art stays on screen and prominent at (2400, 1080) hub=True
+PASS Text fits: Title (2400, 1080) hub=True
+PASS Text fits: Tip (2400, 1080) hub=True
+PASS Text fits: Progress (2400, 1080) hub=True
+PASS Text fits: Headline (2400, 1080) hub=True
+PASS Loading blocks taps outside the safe area at (2400, 1080) hub=True
+PASS Hidden loader releases its input blocker
+PASS Opaque backdrop covers the full screen at (1440, 1080) hub=True
+PASS Crab art stays on screen and prominent at (1440, 1080) hub=True
+PASS Text fits: Title (1440, 1080) hub=True
+PASS Text fits: Tip (1440, 1080) hub=True
+PASS Text fits: Progress (1440, 1080) hub=True
+PASS Text fits: Headline (1440, 1080) hub=True
+PASS Loading blocks taps outside the safe area at (1440, 1080) hub=True
+PASS Hidden loader releases its input blocker
+PASS Battle has an unscaled, always-updating Animator with no root motion
+PASS Loading is the final opaque screen above the old menu/HUD
+PASS Loading contains no old filled progress bars
+PASS Opaque backdrop covers the full screen at (960, 540) hub=False
+PASS Crab art stays on screen and prominent at (960, 540) hub=False
+PASS Text fits: Title (960, 540) hub=False
+PASS Text fits: Tip (960, 540) hub=False
+PASS Text fits: Progress (960, 540) hub=False
+PASS Text fits: Headline (960, 540) hub=False
+PASS Loading blocks taps outside the safe area at (960, 540) hub=False
+PASS Hidden loader releases its input blocker
+PASS Opaque backdrop covers the full screen at (1600, 900) hub=False
+PASS Crab art stays on screen and prominent at (1600, 900) hub=False
+PASS Text fits: Title (1600, 900) hub=False
+PASS Text fits: Tip (1600, 900) hub=False
+PASS Text fits: Progress (1600, 900) hub=False
+PASS Text fits: Headline (1600, 900) hub=False
+PASS Loading blocks taps outside the safe area at (1600, 900) hub=False
+PASS Hidden loader releases its input blocker
+PASS Opaque backdrop covers the full screen at (2400, 1080) hub=False
+PASS Crab art stays on screen and prominent at (2400, 1080) hub=False
+PASS Text fits: Title (2400, 1080) hub=False
+PASS Text fits: Tip (2400, 1080) hub=False
+PASS Text fits: Progress (2400, 1080) hub=False
+PASS Text fits: Headline (2400, 1080) hub=False
+PASS Loading blocks taps outside the safe area at (2400, 1080) hub=False
+PASS Hidden loader releases its input blocker
+PASS Opaque backdrop covers the full screen at (1440, 1080) hub=False
+PASS Crab art stays on screen and prominent at (1440, 1080) hub=False
+PASS Text fits: Title (1440, 1080) hub=False
+PASS Text fits: Tip (1440, 1080) hub=False
+PASS Text fits: Progress (1440, 1080) hub=False
+PASS Text fits: Headline (1440, 1080) hub=False
+PASS Loading blocks taps outside the safe area at (1440, 1080) hub=False
+PASS Hidden loader releases its input blocker

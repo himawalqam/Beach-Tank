@@ -1,5 +1,19 @@
 # Unity Project Context
 
+## 2026-10-17 螃蟹加载帧动画
+
+用户认可螃蟹搬补给概念图，选择简单帧动画，已通过内置图片生成工具生成透明分件，再在 Unity Edit Mode 烘焙出同一角色的 24 帧。`Assets/UI/Beach/Loading/CrabCrewLoop.anim` + `CrabCrew.controller` 原生 Image Sprite 动画，12 fps / 2 秒循环、Animator UnscaledTime；两侧蹬腿推拉、箱顶挥钳、箱子轻摆和尘土/汗滴都有动作。两个场景加载 UI 已替换旧进度条，原场景激活和声音流程保留。58 帧检查、70 场景 UI、64 文案检查与原生 AnimatorControllerPlayable 循环采样通过，编译成功、当前 Console 0 errors、Edit Mode stopped。GIF 在 `Docs/Design/CrabLoading-20261017/CrabCrewPreview.gif`；来源、再生成、图集模式和验证限制见 [CrabLoading-20261017.md](CrabLoading-20261017.md)。继续官方 CLI、直接改源码、禁止 Play Mode；未做实际异步跳转或真机/打包验证。
+
+## 2026-10-17 电击、设置层级与分散
+
+电击枪命中时传导至目标周围 6 米内的水陆敌人，二次伤害 45%，墙体阻挡，按敌人去重且每发最多叠电一次；Boss 保留护甲与免控。电流使用青白闪动折线，64 条电弧上限。玩家弹道槽普通按需 6 个、霰弹 16 个，敌人原有 3 个不变。设置在激活后独占上层 Canvas，隐藏/禁用下层 UI，关闭恢复；局内与试用共用 Esc 返回优先级。敌人导航入口增加落点预订、分散和待机让位，保留冲撞/技能锁定。详见 [ElectricModalCrowd-20261017.md](ElectricModalCrowd-20261017.md)，证据在 `Docs/Testing/ElectricModalCrowd-20261017/`。继续 CLI、直接改源码、禁止 Play Mode；实际群体走位与真机手感未做运行验证。
+
+## 2026-10-17 Boss 反馈与海岸商店
+
+当前用户要求：使用官方 Unity CLI 控制 Editor，C# 直接改源码，禁止进入 Play Mode。此机 CLI 已安装为 `C:/Users/himawari/AppData/Local/Unity/bin/unity.exe`（1.0.0-beta.13），项目仍为 Unity 2022.3.62f3c1。
+
+第四章第三阶段仅在 Boss 半血时补给一次，取消入场箱；四龙按本地移动方向选择倒退动画。所有龙型技能及旧版 Boss 技能接入八种专用 VFX、火球外观和七种音效；使用新下载的 Kenney CC0 预设/音效与现有外部网格资源，特效池硬上限 73。商店保留原海岸美术，横向分类、三列商品、分离图片/文字/购买操作；修正工具包与浮灯的图集切片。详情、素材来源、验证边界见 [BossShop-20261017.md](BossShop-20261017.md)，证据在 `Docs/Testing/BossShop-20261017/` 与 `Docs/Testing/BossAmmo-20261017/`。禁止用这些 Edit Mode 结果宣称已经进行实战或真机验收。
+
 ## 2026-10-14 海晶消费、整章结算与四龙 BOSS
 
 最新规则覆盖下方历史续章/技能广告记录：章节内不存档，退出重新从第一阶段开始；击杀/阶段金币整章成功才入账，失败或未完成退出不发币。护航维修 30 金币/60 船体生命；弹药与医疗箱每阶段各最多 1 个、候选概率 35%/25%。技能消耗 1 海晶恢复 50 能量和 50% 次数向上取整（Dash 3、专属 2）；弹药 1 海晶/60 备用，关闭空弹提示后左下角可重开；所有海晶入口确认，支持作者每日 5 次。精确枪单发、霰弹三连发、其余自动；用户确认 Styloo 三枪已海岸配色接入，原海风枪保留。
