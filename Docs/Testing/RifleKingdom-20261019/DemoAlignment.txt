@@ -1,0 +1,52 @@
+PASS original hierarchy/placement/scale/meshes/materials Market Stall 2 (39 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Market Stall 3 (19 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Market Stall 1 (36 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Inn (59 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House_1 (44 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House_1 (4) (42 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House_1 (2) (42 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House_1 (3) (42 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House_1 (1) (38 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House1 (1) (43 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 2 (30 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 2 (2) (30 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 2 (1) (23 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 3 (36 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 4 (12 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 5 (146 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 6 (17 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 7 (26 transforms)
+PASS original hierarchy/placement/scale/meshes/materials House 7 (1) (16 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Smithy (29 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Water (1 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Other Prefabs (1799 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Directional Light (1 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Global Volume (1 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Terrain (1 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Pig Variant (18 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Pig Variant (1) (18 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Pig Variant (2) (18 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Pig Variant (3) (18 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Pig Variant (4) (18 transforms)
+PASS original hierarchy/placement/scale/meshes/materials Sheep Variant (19 transforms)
+PASS skybox=Assets/Stylized Medieval Kingdom URP/Sky/Sky Material.mat
+PASS sun=Directional Light
+PASS ambientMode=Flat
+PASS ambientIntensity=1.27
+PASS ambientLight={"r":0.6560163497924805,"g":0.7054309844970703,"b":0.7358490228652954,"a":1.0}
+PASS ambientSky={"r":0.6560163497924805,"g":0.7054309844970703,"b":0.7358490228652954,"a":1.0}
+PASS ambientEquator={"r":0.11400000005960465,"g":0.125,"b":0.13300000131130219,"a":1.0}
+PASS ambientGround={"r":0.04699999839067459,"g":0.0430000014603138,"b":0.03500000014901161,"a":1.0}
+PASS fog=False
+PASS fogMode=ExponentialSquared
+PASS fogColor={"r":0.5,"g":0.5,"b":0.5,"a":1.0}
+PASS fogDensity=0.01
+PASS fogStart=0
+PASS fogEnd=300
+PASS reflectionMode=Skybox
+PASS reflectionIntensity=0.565
+PASS reflectionBounces=1
+PASS reflectionResolution=128
+PASS sunlight, original Volume profile, terrain and lighting-preservation setting
+PASS 10115 components without missing/cross-scene references
+39901 demo fidelity/configuration checks passed; no Play Mode

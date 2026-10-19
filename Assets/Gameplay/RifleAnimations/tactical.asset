@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb97f37a0c573940a61b9f186c57bc5, type: 3}
+  m_Name: tactical
+  m_EditorClassIdentifier: 
+  idleState: Idle
+  walkState: Walk
+  runState: Run
+  jumpState: Jump
+  fallState: Fall
+  crouchState: Crouch
+  idle: {fileID: 7400000, guid: 22e03045112d0d64bab38bcde65e7699, type: 2}
+  walk: {fileID: 7400000, guid: 77bc1cd5e62d0704aae8a0bea76b6032, type: 2}
+  walkBack: {fileID: 7400000, guid: e5b94d26846654c43b0b07b0cda5707e, type: 2}
+  run: {fileID: 7400000, guid: e4e0cc5fecb55cf4da41b9c41f49d101, type: 2}
+  jump: {fileID: 7400000, guid: 602c1e79a7828dc45a2113743802d690, type: 2}
+  fall: {fileID: 7400000, guid: d903fe1ac4657e44eb4dd2139086927e, type: 2}
+  crouch: {fileID: 7400000, guid: 45af5d9568674e84a8077563d1288de7, type: 2}
+  singleShotStart: 0.1
+  burstShotStart: 0.1
+  autoShotStart: 0.1
+  standingShotStart: 0.1

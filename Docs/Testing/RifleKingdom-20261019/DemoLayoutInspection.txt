@@ -1,0 +1,109 @@
+Loaded Assets/Scenes/BeachMainMenu.unity dirty=False
+ROOT Market Stall 2 True pos=(10.55, 12.70, -14.92) children=38
+ROOT Market Stall 3 True pos=(10.55, 12.70, -14.92) children=18
+  Apple Variant pos=(15.64, 13.23, -13.22) bounds=Center: (15.64, 13.28, -13.22), Extents: (0.06, 0.06, 0.07) children=0
+  Apple Variant pos=(16.71, 13.81, -11.59) bounds=Center: (16.71, 13.87, -11.59), Extents: (0.06, 0.06, 0.07) children=0
+  Apple Variant pos=(16.66, 13.61, -10.83) bounds=Center: (16.66, 13.66, -10.83), Extents: (0.06, 0.06, 0.07) children=0
+  Crate_1_Apples Variant pos=(16.95, 13.69, -11.76) bounds=Center: (16.90, 13.82, -11.76), Extents: (0.39, 0.26, 0.28) children=0
+  Crate_1_Apples Variant pos=(17.02, 13.64, -10.54) bounds=Center: (16.97, 13.77, -10.53), Extents: (0.39, 0.26, 0.28) children=0
+  Crate_1_Apples Variant pos=(16.03, 12.70, -10.56) bounds=Center: (16.03, 12.88, -10.56), Extents: (0.54, 0.20, 0.46) children=0
+  Skin on bal Variant pos=(18.19, 12.70, -7.42) bounds=Center: (18.17, 13.51, -7.31), Extents: (0.79, 0.81, 1.04) children=0
+  Stall_1 Variant (1) pos=(18.42, 12.70, -11.07) bounds=Center: (18.04, 14.21, -11.06), Extents: (1.27, 1.51, 1.96) children=0
+  Basin_1 Variant pos=(16.83, 12.70, -13.93) bounds=Center: (16.83, 13.05, -13.93), Extents: (0.76, 0.35, 0.76) children=0
+  Market_Table_2 Variant pos=(17.69, 12.70, -11.22) bounds=Center: (17.16, 13.29, -11.22), Extents: (0.59, 0.59, 1.06) children=0
+  Basin_Apple Variant pos=(15.94, 12.70, -13.04) bounds=Center: (15.94, 13.05, -13.04), Extents: (0.66, 0.35, 0.67) children=0
+  Crate_1_Apples Variant pos=(16.27, 12.70, -9.75) bounds=Center: (16.27, 12.88, -9.75), Extents: (0.46, 0.20, 0.35) children=0
+  Bag_3 Variant (4) pos=(16.65, 12.70, -12.60) bounds=Center: (16.66, 13.09, -12.60), Extents: (0.36, 0.40, 0.37) children=0
+  Bag_1 Variant (2) pos=(18.18, 12.70, -9.50) bounds=Center: (18.20, 13.16, -9.51), Extents: (0.36, 0.43, 0.37) children=0
+  Barrel_1 Variant (6) pos=(17.21, 12.70, -8.86) bounds=Center: (17.21, 13.15, -8.86), Extents: (0.50, 0.45, 0.50) children=0
+  Barrel_Open Variant (1) pos=(18.37, 12.70, -8.67) bounds=Center: (18.37, 13.16, -8.67), Extents: (0.50, 0.47, 0.50) children=0
+  Bucket_1 Variant (2) pos=(16.41, 12.70, -11.90) bounds=Center: (16.41, 12.90, -11.90), Extents: (0.24, 0.20, 0.24) children=0
+  Wheelbarrow Variant (1) pos=(18.62, 12.70, -13.84) bounds=Center: (19.50, 13.15, -13.44), Extents: (1.52, 0.49, 1.01) children=0
+ROOT Market Stall 1 True pos=(10.55, 12.70, -14.92) children=35
+ROOT Inn True pos=(13.51, 12.41, -29.71) children=58
+ROOT House_1 True pos=(-21.15, 12.69, -75.74) children=43
+ROOT House_1 (4) True pos=(23.54, 12.69, -64.94) children=41
+ROOT House_1 (2) True pos=(-21.83, 12.69, -18.10) children=41
+ROOT House_1 (3) True pos=(-49.64, 12.69, -6.79) children=41
+ROOT House_1 (1) True pos=(16.45, 12.69, 5.71) children=37
+ROOT House1 (1) True pos=(-7.85, 12.69, -158.50) children=42
+ROOT House 2 True pos=(-8.34, 12.66, -66.34) children=29
+ROOT House 2 (2) True pos=(-47.88, 12.66, -23.10) children=29
+ROOT House 2 (1) True pos=(22.74, 12.66, -3.65) children=22
+ROOT House 3 True pos=(-38.24, 12.57, -125.52) children=35
+ROOT House 4 True pos=(-17.45, 12.70, -133.85) children=11
+  barrier_5 Variant pos=(-18.75, 12.70, -129.66) bounds=Center: (-18.58, 13.14, -129.43), Extents: (2.09, 0.44, 2.25) children=0
+  barrier_5 Variant pos=(-21.55, 12.70, -138.51) bounds=Center: (-21.65, 13.14, -138.24), Extents: (1.13, 0.44, 2.64) children=0
+  barrier_6 Variant pos=(-19.12, 12.70, -140.74) bounds=Center: (-19.73, 13.14, -140.77), Extents: (1.58, 0.44, 0.42) children=0
+  Bench_2 Variant pos=(-17.45, 12.70, -133.85) bounds=Center: (-17.45, 13.24, -133.85), Extents: (0.38, 0.54, 0.77) children=0
+  Ladder_Long Variant pos=(-17.36, 12.70, -130.92) bounds=Center: (-16.38, 14.67, -131.01), Extents: (1.13, 1.99, 0.55) children=0
+  Buidling_2 Variant pos=(-16.18, 12.70, -136.08) bounds=Center: (-14.56, 15.49, -135.58), Extents: (4.63, 2.79, 6.61) children=0
+  PineTree_1 Variant pos=(-8.23, 12.57, -130.56) bounds=Center: (-8.21, 20.13, -130.70), Extents: (5.31, 7.65, 5.21) children=0
+  barrier_5 Variant pos=(-14.98, 12.70, -127.96) bounds=Center: (-14.69, 13.14, -127.92), Extents: (2.62, 0.44, 0.56) children=0
+  Building_Addon_6 Variant pos=(-12.97, 12.70, -129.90) bounds=Center: (-13.09, 14.33, -130.33), Extents: (1.98, 1.63, 1.90) children=0
+  Pitchfork Variant pos=(-18.14, 12.70, -139.83) bounds=Center: (-18.00, 13.49, -139.63), Extents: (0.29, 0.79, 0.32) children=0
+  Broom Variant pos=(-18.08, 12.70, -137.78) bounds=Center: (-17.87, 13.50, -137.78), Extents: (0.26, 0.80, 0.13) children=0
+ROOT House 5 True pos=(-83.29, 13.05, -211.17) children=35
+ROOT House 6 True pos=(-21.15, 12.69, -75.74) children=16
+  WodenLog_Cuted Variant pos=(-75.62, 12.68, -180.85) bounds=Center: (-75.62, 13.11, -180.84), Extents: (1.42, 0.43, 0.72) children=0
+  Axe_1 Variant pos=(-75.61, 14.01, -180.14) bounds=Center: (-75.62, 13.76, -180.56), Extents: (0.06, 0.36, 0.53) children=0
+  Cuted Wood Variant (5) pos=(-74.58, 12.74, -179.03) bounds=Center: (-74.75, 12.95, -178.96), Extents: (0.60, 0.24, 0.60) children=0
+  Cuted Wood Variant (6) pos=(-73.82, 12.72, -179.10) bounds=Center: (-73.73, 12.95, -178.96), Extents: (0.73, 0.27, 0.63) children=0
+  Building 10_1 Variant pos=(-77.72, 12.97, -175.47) bounds=Center: (-79.89, 17.58, -173.04), Extents: (7.24, 4.61, 7.33) children=0
+  Door_2 Variant pos=(-77.98, 12.70, -175.71) bounds=Center: (-78.17, 14.28, -176.55), Extents: (1.54, 1.60, 1.61) children=0
+  Window_1 Variant pos=(-77.74, 18.53, -177.21) bounds=Center: (-77.76, 18.46, -177.32), Extents: (0.64, 0.61, 0.37) children=0
+  Window_1 Variant pos=(-80.15, 14.77, -171.11) bounds=Center: (-80.17, 14.67, -171.22), Extents: (0.69, 0.62, 0.29) children=0
+  Window_1 Variant (1) pos=(-81.89, 14.77, -170.64) bounds=Center: (-81.91, 14.67, -170.75), Extents: (0.69, 0.62, 0.29) children=0
+  Window_1 Variant pos=(-81.58, 17.78, -174.51) bounds=Center: (-81.60, 17.70, -174.61), Extents: (0.60, 0.54, 0.25) children=0
+  Window_1 Variant (2) pos=(-78.74, 17.78, -178.92) bounds=Center: (-78.76, 17.70, -179.02), Extents: (0.60, 0.54, 0.25) children=0
+  Window_1 Variant pos=(-83.78, 17.78, -173.91) bounds=Center: (-83.80, 17.70, -174.01), Extents: (0.60, 0.54, 0.25) children=0
+  Building_Addon_4_1 Variant pos=(-73.52, 12.70, -174.54) bounds=Center: (-72.90, 14.30, -174.70), Extents: (2.41, 1.60, 2.19) children=0
+  Plank_4 Variant (1) pos=(-72.32, 13.95, -177.23) bounds=Center: (-72.34, 13.98, -177.29), Extents: (0.24, 1.41, 0.70) children=0
+  Bush_1 Variant (1) pos=(-80.50, 12.42, -172.43) bounds=Center: (-80.50, 13.10, -172.43), Extents: (0.90, 0.64, 0.89) children=0
+  Stone_1 Variant (12) pos=(-72.57, 12.62, -178.01) bounds=Center: (-72.53, 12.72, -178.05), Extents: (0.29, 0.15, 0.32) children=0
+ROOT House 7 True pos=(0.83, 12.62, -17.70) children=25
+ROOT House 7 (1) True pos=(-23.38, 12.63, -223.32) children=15
+  WatermillWheel Variant pos=(-21.97, 14.12, -215.80) bounds=Center: (-22.65, 14.12, -213.58), Extents: (5.60, 5.12, 3.79) children=0
+  Door_1 Variant (3) pos=(-24.84, 12.71, -223.97) bounds=Center: (-24.86, 13.94, -224.11), Extents: (1.03, 1.25, 0.58) children=0
+  Building_Addon_7_1 Variant (2) pos=(-28.22, 18.02, -221.05) bounds=Center: (-27.92, 19.56, -220.89), Extents: (2.98, 1.53, 2.96) children=0
+  Building_Addon_4_2 Variant (1) pos=(-30.26, 12.71, -228.13) bounds=Center: (-30.28, 14.31, -228.14), Extents: (1.33, 1.60, 1.90) children=0
+  Building_Addon_1 Variant (2) pos=(-31.39, 17.10, -222.94) bounds=Center: (-32.05, 18.70, -223.50), Extents: (2.04, 1.59, 2.23) children=0
+  Building_Addon_1 Variant (3) pos=(-30.11, 17.10, -227.46) bounds=Center: (-30.78, 18.70, -227.98), Extents: (1.94, 1.59, 1.96) children=0
+  Column_4 Variant (1) pos=(-22.45, 11.30, -219.54) bounds=Center: (-22.61, 13.81, -220.11), Extents: (0.76, 2.51, 0.76) children=0
+  Column_4 Variant (2) pos=(-33.49, 12.22, -222.76) bounds=Center: (-32.92, 14.73, -222.93), Extents: (0.75, 2.51, 0.75) children=0
+  Column_4 Variant (4) pos=(-32.25, 12.22, -227.30) bounds=Center: (-31.68, 14.73, -227.48), Extents: (0.75, 2.51, 0.75) children=0
+  Column_4 Variant (5) pos=(-31.39, 12.22, -229.43) bounds=Center: (-31.21, 14.73, -228.87), Extents: (0.75, 2.51, 0.75) children=0
+  Column_4 Variant (3) pos=(-32.42, 12.22, -225.16) bounds=Center: (-32.25, 14.73, -224.59), Extents: (0.75, 2.51, 0.75) children=0
+  Building_8 Variant pos=(-26.69, 12.63, -222.41) bounds=Center: (-24.80, 18.08, -222.27), Extents: (8.39, 5.45, 8.24) children=0
+  Column_4 Variant pos=(-31.66, 11.29, -220.91) bounds=Center: (-31.14, 13.80, -221.20), Extents: (0.69, 2.51, 0.69) children=0
+  Podest_Bricks_1 Variant pos=(-20.88, 11.08, -219.60) bounds=Center: (-20.79, 12.99, -221.28), Extents: (4.27, 1.90, 6.71) children=0
+  Podest_Bricks_1 Variant (1) pos=(-21.40, 11.08, -217.61) bounds=Center: (-21.52, 12.99, -218.78), Extents: (4.01, 1.90, 4.82) children=0
+ROOT Smithy True pos=(-21.15, 12.69, -75.74) children=28
+ROOT Water True pos=(-36.10, 12.00, -355.10) children=0
+ROOT Other Prefabs True pos=(-16.27, 13.54, -55.84) children=1330
+ROOT Camera True pos=(-4.50, 15.46, 44.66) children=2
+  TopRig pos=(14.18, 16.64, 180.18) bounds=Center: (14.18, 16.64, 180.18), Extents: (0.00, 0.00, 0.00) children=1
+  BottomRig pos=(14.18, 16.64, 180.18) bounds=Center: (14.18, 16.64, 180.18), Extents: (0.00, 0.00, 0.00) children=1
+ROOT Directional Light True pos=(0.56, 25.63, 29.85) children=0
+ROOT Global Volume True pos=(39.47, 15.01, 4.44) children=0
+ROOT Terrain True pos=(-162.00, 9.90, -644.00) children=0
+ROOT Pig Variant True pos=(-0.22, 12.70, -82.18) children=2
+  Pig pos=(-0.22, 12.70, -82.18) bounds=Center: (-0.27, 13.13, -82.08), Extents: (0.90, 0.55, 1.04) children=0
+  Pig_Armature pos=(-0.22, 12.70, -82.18) bounds=Center: (-0.22, 12.70, -82.18), Extents: (0.00, 0.00, 0.00) children=2
+ROOT Pig Variant (1) True pos=(-2.89, 12.70, -82.92) children=2
+  Pig pos=(-2.89, 12.70, -82.92) bounds=Center: (-3.00, 13.13, -82.88), Extents: (1.04, 0.56, 0.84) children=0
+  Pig_Armature pos=(-2.89, 12.70, -82.92) bounds=Center: (-2.89, 12.70, -82.92), Extents: (0.00, 0.00, 0.00) children=2
+ROOT Pig Variant (2) True pos=(14.58, 12.70, -49.27) children=2
+  Pig pos=(14.58, 12.70, -49.27) bounds=Center: (14.59, 13.36, -49.09), Extents: (0.85, 0.86, 1.38) children=0
+  Pig_Armature pos=(14.58, 12.70, -49.27) bounds=Center: (14.58, 12.70, -49.27), Extents: (0.00, 0.00, 0.00) children=2
+ROOT Pig Variant (3) True pos=(11.59, 12.70, -49.43) children=2
+  Pig pos=(11.59, 12.70, -49.43) bounds=Center: (11.50, 13.11, -49.36), Extents: (1.00, 0.53, 0.94) children=0
+  Pig_Armature pos=(11.59, 12.70, -49.43) bounds=Center: (11.59, 12.70, -49.43), Extents: (0.00, 0.00, 0.00) children=2
+ROOT Pig Variant (4) True pos=(17.33, 12.70, -53.89) children=2
+  Pig pos=(17.33, 12.70, -53.89) bounds=Center: (17.20, 13.34, -54.00), Extents: (1.54, 0.83, 1.52) children=0
+  Pig_Armature pos=(17.33, 12.70, -53.89) bounds=Center: (17.33, 12.70, -53.89), Extents: (0.00, 0.00, 0.00) children=2
+ROOT Sheep Variant True pos=(8.12, 12.70, -46.87) children=2
+  Sheep pos=(8.12, 12.70, -46.87) bounds=Center: (8.35, 13.14, -46.86), Extents: (1.10, 0.82, 0.74) children=0
+  Sheep_Armature pos=(8.12, 12.70, -46.87) bounds=Center: (8.12, 12.70, -46.87), Extents: (0.00, 0.00, 0.00) children=2
+Lighting skybox=Assets/Stylized Medieval Kingdom URP/Sky/Sky Material.mat ambient=Flat intensity=1.27 fog=False fogColor=RGBA(0.500, 0.500, 0.500, 1.000) fogDensity=0.01
+Light Directional Light color=RGBA(0.920, 0.990, 1.000, 1.000) intensity=0.5 rotation=(48.01, 36.77, 270.63) enabled=True

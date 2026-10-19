@@ -242,6 +242,11 @@ public sealed class BeachRunController : MonoBehaviour
     {
         if (!initialized || AdPlaceholderOpen || CrystalConfirmationOpen || run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Supply || run.Phase == BeachRunPhase.Revive) return;
         if (selectedChapter < 1 || selectedChapter > BeachChapterCatalog.ChapterCount) return;
+        if (Application.isPlaying && gameObject.scene.name != BeachSceneFlow.BattleSceneFor(selectedChapter))
+        {
+            if (sceneLoader != null) sceneLoader.Launch(selectedChapter); else BeachSceneFlow.Launch(selectedChapter);
+            return;
+        }
         if (BeachSceneFlow.Practice != null) { StartShopTrial(); return; }
         BeachChapterCheckpoint checkpoint = null;
         resumeRequested = false;

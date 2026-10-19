@@ -66,9 +66,9 @@ public sealed class EnemyHabitat : MonoBehaviour
         bool found = false;
         foreach (Vector3 point in points)
         {
-            if (!Allows(point, zone, arena)) continue;
             Vector3 delta = point - desired; delta.y = 0f;
             if (delta.sqrMagnitude >= best) continue;
+            if (!Allows(point, zone, arena)) continue;
             best = delta.sqrMagnitude; ground = point; found = true;
         }
         return found;

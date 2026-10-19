@@ -22,7 +22,7 @@ public sealed partial class BeachChapterMission
     private void BeginBossRescue()
     {
         var ship = OperationProp("ship-pirate-medium",1,"救援船 · 把空袭引离船体",false,false);
-        Vector3 desired = new Vector3(86,-13,65), surface;
+        Vector3 desired = townLayout != null && townLayout.RescueVesselPoint != null ? townLayout.RescueVesselPoint.position : new Vector3(86,-13,65), surface;
         if (refuge != null && refuge.WaterZone != null && refuge.WaterZone.TryGetSurfacePoint(desired,out surface)) desired.y = surface.y+.08f;
         ship.position = desired; Bounds visible;
         if (BeachCollisionGeometry.TryLocalBounds(ship.gameObject,out visible)) ship.GetChild(0).localScale *= 5f/Mathf.Max(.1f,Mathf.Max(visible.size.x,visible.size.z));
@@ -91,7 +91,9 @@ public sealed partial class BeachChapterMission
         }
         else if (stage.Task == BeachTaskKind.BridgeEscape)
         {
-            foreach (var p in new[]{new Vector3(26,-12,-18),new Vector3(26,-12,-10),new Vector3(26,-12,-1),new Vector3(26,-10,10),new Vector3(27,-10,20)})
+            var route = townLayout != null && townLayout.BridgeEscapePoints != null && townLayout.BridgeEscapePoints.Length > 0 ? townLayout.BridgeEscapePoints
+                : new[]{new Vector3(26,-12,-18),new Vector3(26,-12,-10),new Vector3(26,-12,-1),new Vector3(26,-10,10),new Vector3(27,-10,20)};
+            foreach (var p in route)
             {
                 NavMeshHit hit; var path = new NavMeshPath(); NavMeshHit origin;
                 if (!NavMesh.SamplePosition(p,out hit,3f,NavMesh.AllAreas) || !NavMesh.SamplePosition(player.position,out origin,2f,NavMesh.AllAreas)

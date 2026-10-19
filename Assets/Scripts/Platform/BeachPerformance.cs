@@ -46,7 +46,9 @@ public sealed class BeachPerformance : MonoBehaviour
             source = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             if (source != null)
             {
-                mobilePipeline = Instantiate(source); mobilePipeline.name = "Beach mobile quality (runtime)"; mobilePipeline.hideFlags = HideFlags.DontSave;
+                mobilePipeline = Instantiate(source); 
+                mobilePipeline.name = "Beach mobile quality (runtime)"; 
+                mobilePipeline.hideFlags = HideFlags.DontSave;
                 QualitySettings.renderPipeline = mobilePipeline;
             }
         }

@@ -8,8 +8,10 @@ public sealed class BeachWeaponVisuals : MonoBehaviour
     [SerializeField] private GameObject[] models;
     [SerializeField] private GameObject authoredPreview;
     [SerializeField] private bool normalizeModelScale;
+    [SerializeField] private Vector3 leftGripContactOffset;
     private GameObject[] instances;
     private Vector3 originalMuzzle, originalGrip;
+    private Quaternion originalGripRotation;
     private int selected = -1;
     public int Selected => selected;
     public void Select(int index)
@@ -20,6 +22,7 @@ public sealed class BeachWeaponVisuals : MonoBehaviour
             if (authoredPreview != null) authoredPreview.SetActive(false);
             instances = new GameObject[models.Length];
             originalMuzzle = firePoint.localPosition; originalGrip = leftHandGrip.localPosition;
+            originalGripRotation = leftHandGrip.localRotation;
         }
         if (models[index] != null && instances[index] == null)
         {
@@ -34,7 +37,8 @@ public sealed class BeachWeaponVisuals : MonoBehaviour
         var muzzle = model != null ? model.transform.Find("Muzzle") : null;
         var grip = model != null ? model.transform.Find("LeftHandGrip") : null;
         firePoint.localPosition = muzzle != null ? weaponRoot.InverseTransformPoint(muzzle.position) : originalMuzzle;
-        leftHandGrip.localPosition = grip != null ? weaponRoot.InverseTransformPoint(grip.position) : originalGrip;
+        leftHandGrip.localPosition = grip != null ? weaponRoot.InverseTransformPoint(grip.position) + leftGripContactOffset : originalGrip;
+        leftHandGrip.localRotation = grip != null ? grip.localRotation * originalGripRotation : originalGripRotation;
         selected = index;
     }
     public static void FitModel(Transform model, Transform socket)

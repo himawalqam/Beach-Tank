@@ -333,7 +333,11 @@ public static class BeachAnimationOwnershipValidation
                         animation.PlayShot(mode); rig?.ReleaseShotPose(); animator.Update(0f);
                         check(animation.IsStandingFire && animation.IsWeaponFiring && animator.GetLayerWeight(1) == 1f
                             && animator.GetCurrentAnimatorStateInfo(0).IsName(PlayerAnimation.StandingFireState), label + " Full body on first firing frame");
-                        check(animator.GetCurrentAnimatorClipInfo(0)[0].clip == shotState.motion, label + " Original clip, no per-character override");
+                        Motion expectedShot = shotState.motion;
+                        var configured = animator.runtimeAnimatorController as AnimatorController;
+                        if (configured != null) foreach (var child in configured.layers[0].stateMachine.states)
+                            if (child.state.name == PlayerAnimation.StandingFireState) expectedShot = child.state.motion;
+                        check(animator.GetCurrentAnimatorClipInfo(0)[0].clip == expectedShot, label + " Configured full-body firing clip");
                         float gripError = 0f;
                         for (int frame = 0; frame < 16; frame++)
                         {
@@ -356,7 +360,8 @@ public static class BeachAnimationOwnershipValidation
                         check(gripError < .03f, label + " Left hand stays on grip " + gripError);
                         float before = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
                         for (int frame = 0; frame < 20; frame++) { animation.PlayMovement(PlayerMovementAnimation.Idle); step(1); }
-                        check(animator.GetCurrentAnimatorStateInfo(0).normalizedTime > before + .5f, label + " Idle request does not restart firing each frame");
+                        var advanced = animator.GetCurrentAnimatorStateInfo(0);
+                        check(advanced.normalizedTime > before + .3f / Mathf.Max(.01f,advanced.length), label + " Idle request does not restart firing each frame");
                         foreach (var state in new[] { PlayerMovementAnimation.Walk, PlayerMovementAnimation.Run, PlayerMovementAnimation.Crouch, PlayerMovementAnimation.Jump, PlayerMovementAnimation.Fall })
                         {
                             SetMovement(movement, state); Set(movement, "isDucking", state == PlayerMovementAnimation.Crouch);

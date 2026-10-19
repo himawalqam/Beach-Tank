@@ -251,6 +251,7 @@ public class EnemyDirector : MonoBehaviour
     public void TickEncounter(float now, float deltaTime)
     {
         if (!encounterControlled || !encounterRunning || encounterSuspended || deltaTime <= 0f) return;
+        for (int i = ownedEnemies.Count - 1; i >= 0; i--) if (ownedEnemies[i] == null) ownedEnemies.RemoveAt(i);
         clockNow = now;
         if (squad != null && mission != null) squad.SetObjective(mission.EnemySpawnFocus);
         if (mission != null && !mission.EnemySpawningAllowed) return;

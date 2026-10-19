@@ -46,6 +46,8 @@ public sealed class BeachSceneLoader : MonoBehaviour
         if (soundscape != null) soundscape.FadeForSceneChange();
         title.text = returning ? "返回海岸营地" : "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title;
         tip.text = returning ? "金币与收藏已保存 · 回营地更换装备" : "左手移动 · 右侧拖动转向\n按住开火可同时转向 · 冲刺越过险境";
+        if (!returning && chapter >= 13) tip.text = BeachChapterCatalog.Get(chapter).Story;
+        else if (!returning && chapter == 12) tip.text = "夺回密舱情报，追查海晶补给线\n线索将指向岛内被围困的旧王国小镇";
         if (tacticalPrototype) { title.text = "战术试玩 · 港口夺药"; tip.text = "可直接夺药 · 射毁指挥站限制精英\n操作起重机形成掩体 · 两项均可跳过"; }
         progressLabel.text = "正在加载…";
         double started = Time.realtimeSinceStartupAsDouble;

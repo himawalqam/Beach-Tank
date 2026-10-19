@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 public static class BeachSceneFlow
 {
     public const string MenuScene = "BeachMainMenu", BattleScene = "SampleScene";
+    public const string KingdomScene = "KingdomBattle";
+    public static string BattleSceneFor(int chapter) => chapter >= 13 ? KingdomScene : BattleScene;
     private static int pendingChapter;
     private static bool pendingResume;
     private static bool pendingTacticalPrototype;
@@ -36,7 +38,7 @@ public static class BeachSceneFlow
         pendingTacticalPrototype = tacticalPrototype;
         pendingPractice = null;
         Time.timeScale = 1f;
-        sceneTransition = SceneManager.LoadSceneAsync(BattleScene, LoadSceneMode.Single);
+        sceneTransition = SceneManager.LoadSceneAsync(BattleSceneFor(chapter), LoadSceneMode.Single);
         sceneTransition.allowSceneActivation = !deferActivation;
         return sceneTransition;
     }

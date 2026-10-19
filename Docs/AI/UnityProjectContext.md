@@ -1,5 +1,25 @@
 # Unity Project Context
 
+## 2026-10-19 护送岸边查询热点与失效敌人引用
+
+用户本轮任务顺序为2卡顿/内存→1清理→3恢复Character0/1/2，明确只做Edit Mode。已将 EnemyHabitat.TryProject 回退循环的距离筛选前置：实际护送坐标投影约77ms→0.24ms，完整寻路158ms→4.4ms，保持合法落点一致、热查询零分配。护送扫描移除死亡/禁用/已销毁攻击者引用，EnemyDirector Tick 剔除已销毁 ownedEnemies。262项落点/完整护送/反复创建销毁/引用清理检查通过，覆盖9/13/16/24章，预热后对象、材质、网格数量稳定。未做PlayMode帧率或运行堆采样，不能宣称实战问题已全部排除。详情 [EscortStall-20261019.md](EscortStall-20261019.md)，证据 `Docs/Testing/EscortStall-20261019/`。
+
+## 2026-10-19 按 Demo 原布局与灯光修正 KingdomBattle
+
+此节覆盖下方初版地图布局。用户不接受重拼版本，要求直接对齐 `Demo Stylized Medieval`，尽量少改。现已以源 Demo 为底本保存 KingdomBattle，所有原环境层级、坐标、比例、网格、材质、TerrainData、水面、城墙、护城河和植被保留，仅替换相机并迁入游戏组件。原示例两处 Volume（全局及相机）均保留/复制；主光方向、颜色、0.5 强度、温度、阴影、Flat 环境光 1.27、天空盒与后处理匹配。新场景 `BeachChapterMission.preserveSceneLighting=true`，防止开局天气覆盖；海岸默认 false。
+
+可玩边界约178×174米，围墙主体约122×113米，外围原环境保留背景。35 个任务点/陆地出生口可达；三条护送航线移至原护城河东侧、玩家走外岸。22章过桥点和24章保护船从 BeachTownLayout 可选场景配置读取，海岸保持原默认坐标。两座吊桥只补不可见碰撞坡面接缝，并用玩家实际 CharacterController 配置验证通行，未动模型。独立 KingdomNavMesh、KingdomEscortRoutes 和 KingdomGateSeams 位于 Gameplay/KingdomTown。
+
+39阶段103项任务检查、35导航点和39901项Demo一致性/引用检查通过，10115组件无丢失或跨场景引用。对照图 Kingdom-*.png 与 Demo-reference-*.png、DemoAlignment.txt 和 BridgeCollision.txt 位于 `Docs/Testing/RifleKingdom-20261019/`。CLI 操作、未PlayMode/构建/提交/推送；实际整章通关与真机性能未测。修改前地图/导航备份在 `.utmp/kingdom-before-demo-20261019-*`。用户其他未提交改动（包括本轮并行出现的 BeachPerformance.cs）保留，未替用户修其格式。详情见 [RifleKingdom-20261019.md](../Design/RifleKingdom-20261019.md)。
+
+## 2026-10-19 新导入 Rifle 动画与旧王国小镇（初版，地图由上节替换）
+
+用户确认 1–12 章现有海岸、13–25 章同岛旧王国围墙小镇，沿补给线登陆并救援居民。已通过 CLI 创建并绑定 `Assets/Scenes/KingdomBattle.unity`，加入 Build Settings，章节入口及跨 12→13 继续按章节选择地图；原 SampleScene、BeachMainMenu 文件未改。小镇约 98×140 米，取材新 Medieval 示例的完整建筑组合，保留港岸、桥、水路及原任务地形高差，使用独立地形/材质层/NavMesh，三地区分别为旧港、市集救护街、内城遗迹广场。
+
+除铁卫外八角色已接入 `Assets/Gameplay/RifleAnimations/RifleGameplay.controller` 与各自配置。来源原先 Generic，选中 18 段已通过 ModelImporter 转为 Humanoid。跳跃截取为 0.65 秒，空中使用腾空保持姿势；五枪、八角色按护木与掌指位置重新校准。铁卫保留自己的动画，原用户 PlayerGameplay 控制器不覆盖。18/20 章的实际巨龙 Boss 长约 8 米，有生命/AI/攻击/任务结算；19/21/22 无 Boss。新地图为大型敌人保留广场，没有删除真正 Boss。
+
+35 导航、103 后半段阶段配置、3993 瞄准握持、2967 动画控制权、366 即时发弹、13256 站立开火及 1919 V2 任务证据通过；八角色新绑定和场景配置核对通过，当前编译完成、Console 0 errors/0 warnings。全程 Edit Mode，未 PlayMode、打包、提交或推送；实际通关、动态避障、异步切换及真机手感未验证。保留 Arisa 层级、Owerview、URP、材质与字体等原用户修改。详情见 [RifleKingdom-20261019.md](../Design/RifleKingdom-20261019.md)，证据在 `Docs/Testing/RifleKingdom-20261019/`。历史预览脚本当前不在文件基线中，不沿用旧预览结论。
+
 ## 2026-10-17 螃蟹加载帧动画
 
 用户认可螃蟹搬补给概念图，选择简单帧动画，已通过内置图片生成工具生成透明分件，再在 Unity Edit Mode 烘焙出同一角色的 24 帧。`Assets/UI/Beach/Loading/CrabCrewLoop.anim` + `CrabCrew.controller` 原生 Image Sprite 动画，12 fps / 2 秒循环、Animator UnscaledTime；两侧蹬腿推拉、箱顶挥钳、箱子轻摆和尘土/汗滴都有动作。两个场景加载 UI 已替换旧进度条，原场景激活和声音流程保留。58 帧检查、70 场景 UI、64 文案检查与原生 AnimatorControllerPlayable 循环采样通过，编译成功、当前 Console 0 errors、Edit Mode stopped。GIF 在 `Docs/Design/CrabLoading-20261017/CrabCrewPreview.gif`；来源、再生成、图集模式和验证限制见 [CrabLoading-20261017.md](CrabLoading-20261017.md)。继续官方 CLI、直接改源码、禁止 Play Mode；未做实际异步跳转或真机/打包验证。

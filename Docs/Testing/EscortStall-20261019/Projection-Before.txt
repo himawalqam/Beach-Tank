@@ -1,0 +1,8 @@
+triangulation vertices=15305
+Prime ms=94.802
+TryProject Swarm08 water=True desired=(69.00, 12.00, -25.00) avg ms=0.076 allocation=0 valid=True point=(69.00, 10.02, -25.00)
+TryProject Swarm08 water=True desired=(79.00, 13.00, -25.00) avg ms=0.974 allocation=0 valid=True point=(73.80, 10.43, -27.75)
+TryProject Swarm08 water=True desired=(45.00, 13.00, -30.00) avg ms=0.974 allocation=0 valid=True point=(62.25, 10.35, -34.65)
+TryProject Swarm09PA water=False desired=(69.00, 12.00, -25.00) avg ms=77.085 allocation=0 valid=True point=(61.35, 12.60, -24.60)
+TryProject Swarm09PA water=False desired=(79.00, 13.00, -25.00) avg ms=0.007 allocation=0 valid=True point=(79.00, 12.77, -25.00)
+TryProject Swarm09PA water=False desired=(45.00, 13.00, -30.00) avg ms=0.006 allocation=0 valid=True point=(43.20, 12.75, -30.00)

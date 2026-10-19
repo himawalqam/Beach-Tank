@@ -531,11 +531,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.0028846553, y: -0.030649927, z: 0.04395314, w: 0.9985592}
   m_LocalPosition: {x: -0.000000009313226, y: 0.04894448, z: 0.000000026077032}
-  m_LocalScale: {x: 0.9999998, y: 0.9999999, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 978005902492169689}
-  m_Father: {fileID: 1107896599753461296}
+  m_Father: {fileID: 8070417862137118518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1853621393908908662
 GameObject:
@@ -1640,6 +1640,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7204995710684725677}
   - {fileID: 6630379660566482005}
   m_Father: {fileID: 4270718431487712067}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1770,7 +1771,7 @@ MonoBehaviour:
   shotRange: 1000
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 243
   currentFireMode: 2
   shotFeedback: {fileID: 1223610373932656475}
   fireRateAuto: 0.1
@@ -1790,6 +1791,8 @@ MonoBehaviour:
   inputSource: {fileID: 201943481074029543}
   fireKey: 323
   reloadKey: 114
+  electricRadius: 6
+  electricDamageFactor: 0.45
 --- !u!114 &1489967276662565203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2192,8 +2195,7 @@ Transform:
   m_LocalPosition: {x: 0.0000000018626451, y: 0.048927087, z: -0.000000026077032}
   m_LocalScale: {x: 0.99999994, y: 1, z: 0.99999994}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 7204995710684725677}
+  m_Children: []
   m_Father: {fileID: 2513486548843038071}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5307717355541474294

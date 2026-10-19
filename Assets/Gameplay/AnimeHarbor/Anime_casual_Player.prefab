@@ -6322,6 +6322,8 @@ MonoBehaviour:
   defaultTransitionDuration: 0.2
   quickTransitionDuration: 0.1
   layerFadeSpeed: 5
+  airborneUpperBodyWeight: 0.5
+  profile: {fileID: 0}
 --- !u!114 &9004916356864232324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6339,7 +6341,7 @@ MonoBehaviour:
   shotRange: 1000
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 243
   currentFireMode: 2
   shotFeedback: {fileID: 4728975513093922111}
   fireRateAuto: 0.1
@@ -6347,7 +6349,6 @@ MonoBehaviour:
   maxAmmo: 30
   initialReserveAmmo: 150
   reloadTime: 2
-  firstShotDelay: 0.2
   aimDamageBonus: 1
   aimRecoilMultiplier: 0.45
   burstCount: 3
@@ -6360,7 +6361,8 @@ MonoBehaviour:
   inputSource: {fileID: 2329138456712792220}
   fireKey: 323
   reloadKey: 114
-  switchModeKey: 98
+  electricRadius: 6
+  electricDamageFactor: 0.45
 --- !u!114 &7874292397716401235
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -7,6 +7,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
 {
     [SerializeField] private GameObject ammoBoxPrefab, medicalBoxPrefab;
     [SerializeField] private BeachEscortRoutes escortRoutes;
+    [SerializeField] private bool preserveSceneLighting;
     [SerializeField] private BeachTownLayout townLayout;
     [SerializeField] private Material escortMarkerMaterial;
     [SerializeField] private Material objectiveMarkerMaterial;
@@ -740,7 +741,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     }
     private void ApplyAtmosphere()
     {
-        if(!Application.isPlaying) return;
+        if(!Application.isPlaying || preserveSceneLighting) return;
         foreach(var root in player.gameObject.scene.GetRootGameObjects())foreach(var light in root.GetComponentsInChildren<Light>())
             if(light.type==LightType.Directional) {sun=light;break;}
         originalAmbient=RenderSettings.ambientLight;originalFogEnabled=RenderSettings.fog;originalFog=RenderSettings.fogColor;originalFogDensity=RenderSettings.fogDensity;

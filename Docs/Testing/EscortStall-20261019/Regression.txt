@@ -1,0 +1,29 @@
+SampleScene Swarm08 desired=(95.00, -12.97, 12.00) legacyMs=0.561 fixedMs=0.212 allocated=0 equivalent=true
+SampleScene Swarm08 desired=(77.00, -9.67, 12.00) legacyMs=0.392 fixedMs=0.018 allocated=0 equivalent=true
+SampleScene Swarm09PA desired=(95.00, -12.97, 12.00) legacyMs=11.837 fixedMs=0.044 allocated=0 equivalent=true
+SampleScene Swarm09PA desired=(77.00, -9.67, 12.00) legacyMs=0.005 fixedMs=0.005 allocated=0 equivalent=true
+PASS full escort simulation 9/1
+PASS lifecycle batch 0 SampleScene transforms=1097 materials=158 meshes=748
+PASS lifecycle batch 1 SampleScene transforms=1097 materials=158 meshes=748
+PASS lifecycle batch 2 SampleScene transforms=1097 materials=158 meshes=748
+PASS destroyed attacker and director references pruned SampleScene
+KingdomBattle Swarm08 desired=(69.00, 12.08, -35.00) legacyMs=0.010 fixedMs=0.002 allocated=0 equivalent=true
+KingdomBattle Swarm08 desired=(79.00, 12.70, -35.00) legacyMs=1.000 fixedMs=0.032 allocated=0 equivalent=true
+KingdomBattle Swarm08 desired=(69.00, 12.08, -35.00) legacyMs=0.003 fixedMs=0.002 allocated=0 equivalent=true
+KingdomBattle Swarm08 desired=(79.00, 12.70, -35.00) legacyMs=0.972 fixedMs=0.033 allocated=0 equivalent=true
+KingdomBattle Swarm08 desired=(69.00, 12.08, -35.00) legacyMs=0.003 fixedMs=0.002 allocated=0 equivalent=true
+KingdomBattle Swarm08 desired=(79.00, 12.70, -35.00) legacyMs=0.948 fixedMs=0.027 allocated=0 equivalent=true
+KingdomBattle Swarm09PA desired=(69.00, 12.08, -35.00) legacyMs=76.551 fixedMs=0.233 allocated=0 equivalent=true
+KingdomBattle Swarm09PA desired=(79.00, 12.70, -35.00) legacyMs=0.009 fixedMs=0.007 allocated=0 equivalent=true
+KingdomBattle Swarm09PA desired=(69.00, 12.08, -35.00) legacyMs=77.524 fixedMs=0.242 allocated=0 equivalent=true
+KingdomBattle Swarm09PA desired=(79.00, 12.70, -35.00) legacyMs=0.010 fixedMs=0.007 allocated=0 equivalent=true
+KingdomBattle Swarm09PA desired=(69.00, 12.08, -35.00) legacyMs=76.729 fixedMs=0.233 allocated=0 equivalent=true
+KingdomBattle Swarm09PA desired=(79.00, 12.70, -35.00) legacyMs=0.009 fixedMs=0.007 allocated=0 equivalent=true
+PASS full escort simulation 13/1
+PASS full escort simulation 16/1
+PASS full escort simulation 24/1
+PASS lifecycle batch 0 KingdomBattle transforms=3245 materials=158 meshes=754
+PASS lifecycle batch 1 KingdomBattle transforms=3245 materials=158 meshes=754
+PASS lifecycle batch 2 KingdomBattle transforms=3245 materials=158 meshes=754
+PASS destroyed attacker and director references pruned KingdomBattle
+262 shore projection/escort lifecycle checks passed; no Play Mode, no runtime frame-rate claim

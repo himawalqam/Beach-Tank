@@ -16,7 +16,11 @@ public sealed class BeachTownLayout : MonoBehaviour
     [SerializeField] private Region[] regions;
     [SerializeField] private BeachSpawnGate bossGate;
     [SerializeField] private BeachSpawnGate alternateBossGate;
+    [SerializeField] private Vector3[] bridgeEscapePoints;
+    [SerializeField] private Transform rescueVesselPoint;
     public Region[] Regions => regions;
+    public Vector3[] BridgeEscapePoints => bridgeEscapePoints;
+    public Transform RescueVesselPoint => rescueVesselPoint;
     public Region Stage(int regionId) => regions[Mathf.Clamp(regionId - 1, 0, regions.Length - 1)];
     public Region Route(int chapter, int wave) => Stage(RegionFor(chapter, wave));
     public int RegionFor(int chapter, int wave) { int region = BeachStageCatalog.Get(chapter, wave).Region; return region > 0 ? region : wave; }
@@ -35,5 +39,6 @@ public sealed class BeachTownLayout : MonoBehaviour
     }
 #if UNITY_EDITOR
     public void Configure(Region[] value, BeachSpawnGate boss, BeachSpawnGate alternate = null) { regions = value; bossGate = boss; alternateBossGate = alternate; }
+    public void ConfigureMissionPositions(Vector3[] escape, Transform rescue) { bridgeEscapePoints = escape; rescueVesselPoint = rescue; }
 #endif
 }

@@ -1,0 +1,14 @@
+PASS elle humanoid profile, jump=0.65
+PASS futaba humanoid profile, jump=0.65
+PASS baka humanoid profile, jump=0.65
+PASS mike humanoid profile, jump=0.65
+PASS mona humanoid profile, jump=0.65
+PASS ryan humanoid profile, jump=0.65
+PASS stylized humanoid profile, jump=0.65
+PASS tactical humanoid profile, jump=0.65
+BuildScene True Assets/Scenes/BeachMainMenu.unity
+BuildScene True Assets/Scenes/SampleScene.unity
+BuildScene True Assets/Scenes/KingdomBattle.unity
+Loaded BeachMainMenu dirty=False
+isPlaying=False
+3993 vertical look/fire/grip checks across five weapons, plus inventory compatibility; no Play Mode

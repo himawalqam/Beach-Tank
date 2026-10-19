@@ -11,6 +11,7 @@ public sealed class BeachEscortMission : MonoBehaviour
     private WaterRefugeZone water;
     private Health health;
     private readonly HashSet<EnemyAI> attackers = new HashSet<EnemyAI>();
+    private static readonly System.Predicate<EnemyAI> ExpiredAttacker = enemy => enemy == null || !enemy.isActiveAndEnabled || enemy.State == EnemyAI.AIState.Dead;
     private readonly List<GameObject> dockMarkers = new List<GameObject>();
     private int chapter, pointIndex, checkpoint, repairs;
     private float clock, scanClock, dockClock, repairClock, lastDamageAt, barHeight = 2.2f;
@@ -126,6 +127,7 @@ public sealed class BeachEscortMission : MonoBehaviour
     }
     private void AssignAttackers()
     {
+        attackers.RemoveWhere(ExpiredAttacker);
         foreach (var enemy in EnemyAI.ActiveEnemies)
         {
             if (enemy == null || enemy.State == EnemyAI.AIState.Dead || enemy.HabitatSettings == null || !enemy.HabitatSettings.IsWater) continue;

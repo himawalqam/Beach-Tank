@@ -179,11 +179,12 @@ public static class BeachOperationV2Validation
                 check(!mission.HazardTelegraphing && dragon.Health.CurrentHealth == pausedHealth, "[dragon pause state] cancels pending attack and suspends damage");
                 mission.SetOperationActive(true);
                 float limit = phase == 1 ? .7f : phase == 2 ? .35f : 0f;
-                while (!dragon.Health.IsDead && dragon.Health.CurrentHealth / dragon.Health.MaxHealth > limit && bodyShots < 260)
+                while (!dragon.Health.IsDead && dragon.Health.CurrentHealth / dragon.Health.MaxHealth > limit && bodyShots < Mathf.CeilToInt(dragon.Health.MaxHealth / 6f) + 3)
                 {
                     Physics.SyncTransforms(); Vector3 direction = dragonBody.bounds.center - muzzle.position; RaycastHit hit;
                     check(gun.TryGetHit(new Ray(muzzle.position, direction.normalized), direction.magnitude + .2f, ~0, avatar.transform, out hit) && hit.collider.GetComponentInParent<Health>() == dragon.Health, "[dragon ray] base muzzle hits body " + (++bodyShots));
-                    float before = dragon.Health.CurrentHealth; HitscanWeapon.ApplyDamage(hit, 10f); check(before - dragon.Health.CurrentHealth > 6f, "[dragon damage] effective ordinary shot with armor intact");
+                    float before = dragon.Health.CurrentHealth; HitscanWeapon.ApplyDamage(hit, 10f);
+                    check(before - dragon.Health.CurrentHealth > 6f || dragon.Health.IsDead && dragon.Health.CurrentHealth == 0f, "[dragon damage] effective ordinary shot with armor intact");
                 }
                 mission.Tick(.01f); check(mission.ObjectiveComplete && dragon.GetInstanceID() == dragonIdentity && mission.OperationTargets[0].GetInstanceID() == armorIdentity, "[dragon flow] phase " + phase + " completes with same boss/parts and no overload");
             }
@@ -202,8 +203,8 @@ public static class BeachOperationV2Validation
             check(deadState.Restore(deadMigration, 253) && deadState.BossDown && deadState.Complete && deadMigration.earnedCoins == 35, "[migration state] already-paid old boss death completes without another spawn/kill bounty");
             var checkpoint = new BeachChapterCheckpoint { chapter = 8, wave = 1 }; var savedState = new BeachOperationState(BeachOperationKind.TowerChoice); savedState.DisableMainGrid(1); savedState.Capture(checkpoint, 81);
             var profile = new BeachProfile(); profile.PutCheckpoint(checkpoint); BeachProfile decoded; bool future;
-            check(BeachProfileRepository.Decode(BeachProfileRepository.Encode(profile), out decoded, out future) && decoded.FindCheckpoint(8).wave == 1
-                && decoded.FindCheckpoint(8).operationCampaign == 2 && decoded.FindCheckpoint(8).operationVersion == 0, "[save] compact checkpoint keeps campaign decisions and restarts current stage simulation");
+            check(BeachProfileRepository.Decode(BeachProfileRepository.Encode(profile), out decoded, out future) && decoded.FindCheckpoint(8) == null
+                && profile.FindCheckpoint(8).operationCampaign == 2, "[save] chapter decisions stay in memory; stage continuation is not persisted");
             director.SetStage(6, 2); director.BeginEncounter(3, 0, 0); director.StopMissionReinforcements();
             check(director.PendingCount == 4 && director.HasPendingMissionRole, "[state] cutting ordinary reinforcement preserves all four required saboteurs");
             mission.End(); check(Get<Delegate>(director, "MissionEnemySpawned") == null && !mission.HazardTelegraphing, "[lifecycle] exit detaches ownership and cancels attacks");

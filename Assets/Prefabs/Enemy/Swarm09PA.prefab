@@ -573,7 +573,7 @@ MonoBehaviour:
   shotRange: 100
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 243
   fireRate: 1.5
   attackWindup: 0.5
   shotFeedback: {fileID: 8539158314158315764}
@@ -597,9 +597,11 @@ MonoBehaviour:
   hoverBobSpeed: 1.3
   idleAnimation: Idle
   moveAnimation: Swarm09_MoveFWD
+  backwardMoveAnimation: Walk Back
   attackAnimation: Swarm09_Attack
   hitAnimation: Swarm09_GetHit
   deathAnimation: Die
+  animatedRig: {fileID: 0}
 --- !u!136 &7196357673895094664
 CapsuleCollider:
   m_ObjectHideFlags: 0

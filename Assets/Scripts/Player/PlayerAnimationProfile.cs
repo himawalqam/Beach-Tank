@@ -9,6 +9,7 @@ public sealed class PlayerAnimationProfile : ScriptableObject
     public string idleState = "Idle", walkState = "Walk", runState = "Run";
     public string jumpState = "Jump", fallState = "Fall", crouchState = "Crouch";
     public AnimationClip idle, walk, walkBack, run, jump, fall, crouch;
+    [Range(0f, 1f)] public float singleShotStart = .5f, burstShotStart = .4f, autoShotStart = .1f, standingShotStart = .1f;
     public string State(PlayerMovementAnimation movement)
     {
         switch (movement)

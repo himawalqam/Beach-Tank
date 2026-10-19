@@ -6,6 +6,7 @@ public sealed class BeachChapterDefinition
 {
     public readonly int Id;
     public readonly string Title;
+    public readonly string Story;
     public string Briefing => ObjectiveTitle(1) + " → " + ObjectiveTitle(2) + " → " + ObjectiveTitle(3);
     public readonly BeachMissionType Mission;
     public readonly string Setpiece;
@@ -20,7 +21,7 @@ public sealed class BeachChapterDefinition
         string setpiece, string objectiveProp, int objectiveCount, float objectiveSeconds,
         int waterPressure, int bossTier = 0, float hazardInterval = 0f)
     {
-        Id = id; Title = title; Mission = mission; Setpiece = setpiece;
+        Id = id; Title = title; Story = briefing; Mission = mission; Setpiece = setpiece;
         ObjectiveProp = objectiveProp; ObjectiveCount = objectiveCount; ObjectiveSeconds = objectiveSeconds;
         WaterPressure = waterPressure; BossTier = bossTier; HazardInterval = hazardInterval;
     }
@@ -76,18 +77,18 @@ public static class BeachChapterCatalog
         new BeachChapterDefinition(10, "海盗梦魇", "突破海盗防线，迎战会角撞和扑击的梦魇龙。", BeachMissionType.Eliminate, "ship-pirate-medium", "barrel", 0, 0f, 1, 1),
         new BeachChapterDefinition(11, "涨潮时钟", "夺回三个潮位控制点；潮水每隔一段时间扫过岸线。", BeachMissionType.Secure, "structure-platform", "tower-watch", 3, 8f, 2, 0, 11f),
         new BeachChapterDefinition(12, "海底密舱", "夺回密舱钥匙与情报，击败守护宝藏的噬魂龙。", BeachMissionType.Recover, "ship-wreck", "chest", 4, 0f, 2, 2),
-        new BeachChapterDefinition(13, "幽灵船队", "护送幽灵船穿过潮汐航道；等待通航窗口，保护船体并守住泊位。", BeachMissionType.Escort, "ship-ghost", "ship-ghost", 4, 0f, 2, 0, 13f),
-        new BeachChapterDefinition(14, "信号熄灭", "逐个击毁四座海盗瞭望塔，夺回海岸通讯。", BeachMissionType.Demolish, "tower-complete-small", "tower-watch", 4, 0f, 1),
-        new BeachChapterDefinition(15, "风墙前线", "在风暴下坚守三十五秒，再突破敌群迎战潮汐海怪。", BeachMissionType.Survive, "ship-ghost", "cannon-mobile", 0, 35f, 2, 2, 8f),
-        new BeachChapterDefinition(16, "黑沙撤离", "护送救生艇分站接应幸存者，守住登船时间；仅有两包船体维修物资。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 4, 0f, 2, 0, 14f),
-        new BeachChapterDefinition(17, "珊瑚瞭望", "夺下四座制高点信标，逐步打开被封锁的海岸线。", BeachMissionType.Secure, "tower-watch", "tower-complete-small", 4, 7f, 2),
-        new BeachChapterDefinition(18, "深压闸门", "击毁压力锁并回收芯片，击退闸门梦魇龙。", BeachMissionType.Demolish, "tower-complete-small", "cannon", 5, 0f, 2, 2, 12f),
-        new BeachChapterDefinition(19, "失散船团", "回收五箱漂流补给，水路敌人会争夺每个回收点。", BeachMissionType.Recover, "ship-large", "crate-bottles", 5, 0f, 2, 0, 10f),
-        new BeachChapterDefinition(20, "深渊巨兽", "穿过两轮深海虫群，最后击退会召来护卫的海怪。", BeachMissionType.Eliminate, "ship-ghost", "rocks-sand-b", 0, 0f, 2, 2),
-        new BeachChapterDefinition(21, "漩涡锚链", "按次序解除四处锚链区，每一处都需要站稳占领。", BeachMissionType.Secure, "ship-pirate-medium", "cannon-mobile", 4, 8f, 2, 0, 10f),
-        new BeachChapterDefinition(22, "逆流突围", "避开风暴轰击坚守四十秒，再清除两段拦截敌群。", BeachMissionType.Survive, "ship-ghost", "barrel", 0, 40f, 2, 0, 7f),
-        new BeachChapterDefinition(23, "舰队拆解", "拆除海盗炮台，取回情报后迎战舰队灾厄龙。", BeachMissionType.Demolish, "ship-pirate-medium", "cannon-mobile", 5, 0f, 3, 3, 9f),
-        new BeachChapterDefinition(24, "风暴救援", "在风暴中护送救援船，船体重创会减速；保护泊位后迎战幼龙首领。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 5, 0f, 3, 3, 10f),
+        new BeachChapterDefinition(13, "旧港来信", "密舱情报指向岛内旧王国。护送接应船登陆，诱开守卫，从侧门进入围困小镇。", BeachMissionType.Escort, "ship-ghost", "ship-ghost", 4, 0f, 2, 0, 13f),
+        new BeachChapterDefinition(14, "城门失联", "拆除报警终端，截住传令敌人，恢复镇内通讯。", BeachMissionType.Demolish, "tower-complete-small", "tower-watch", 4, 0f, 1),
+        new BeachChapterDefinition(15, "风墙围城", "拆掉封锁城门的风墙发生器，在外广场击退灾厄龙。", BeachMissionType.Survive, "ship-ghost", "cannon-mobile", 0, 35f, 2, 2, 8f),
+        new BeachChapterDefinition(16, "伤员转运", "接应救援船，向旅馆救护点运送物资，打开居民回港通路。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 4, 0f, 2, 0, 14f),
+        new BeachChapterDefinition(17, "集市反守", "夺回市场制高点，抵挡街口反扑，稳住居民撤离线路。", BeachMissionType.Secure, "tower-watch", "tower-complete-small", 4, 7f, 2),
+        new BeachChapterDefinition(18, "内门压力", "拆除内门压力锁，回收通行芯片，在内庭迎战梦魇龙。", BeachMissionType.Demolish, "tower-complete-small", "cannon", 5, 0f, 2, 2, 12f),
+        new BeachChapterDefinition(19, "失散商队", "找回商队补给，沿信号追踪幸存者，选择支援后安全撤回。", BeachMissionType.Recover, "ship-large", "crate-bottles", 5, 0f, 2, 0, 10f),
+        new BeachChapterDefinition(20, "龙巢暗流", "夺下内庭供能点，切断治疗链，击败噬魂龙并确认遗迹入口。", BeachMissionType.Eliminate, "ship-ghost", "rocks-sand-b", 0, 0f, 2, 2),
+        new BeachChapterDefinition(21, "遗迹锁链", "引导光束断开遗迹连接，摧毁供能核心，沿打开的通道撤离。", BeachMissionType.Secure, "ship-pirate-medium", "cannon-mobile", 4, 8f, 2, 0, 10f),
+        new BeachChapterDefinition(22, "窄街突围", "抢修城防装置，穿过侧巷与城门，带着供能情报撤出。", BeachMissionType.Survive, "ship-ghost", "barrel", 0, 40f, 2, 0, 7f),
+        new BeachChapterDefinition(23, "军械库警报", "拆掉军械库炮位，取回最终供能图，击退守卫灾厄龙。", BeachMissionType.Demolish, "ship-pirate-medium", "cannon-mobile", 5, 0f, 3, 3, 9f),
+        new BeachChapterDefinition(24, "最后一船", "护送最后一批居民登船，将巨龙锁定攻击引离救援船。", BeachMissionType.Escort, "ship-large", "ship-pirate-medium", 5, 0f, 3, 3, 10f),
         new BeachChapterDefinition(25, "岛屿之心", "击败岛心巨龙；射毁供能器可破甲、停止支援。", BeachMissionType.Secure, "ship-ghost", "tower-complete-small", 3, 9f, 3, 3, 8f)
     };
 

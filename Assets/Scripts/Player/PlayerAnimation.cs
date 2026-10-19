@@ -199,8 +199,9 @@ public class PlayerAnimation : MonoBehaviour
         targetLayerWeights[1] = 1f;
         // 全身使用原始射击片段；上层同步同一片段，仅沿用原有握枪 IK 执行方式。
         animator.SetLayerWeight(1, 1f);
-        animator.Play(StandingFireState, 0, .1f);
-        animator.Play(StandingFireState, 1, .1f);
+        float start = profile != null ? profile.standingShotStart : .1f;
+        animator.Play(StandingFireState, 0, start);
+        animator.Play(StandingFireState, 1, start);
     }
 
     private void ResumeMovingShot()
@@ -217,6 +218,7 @@ public class PlayerAnimation : MonoBehaviour
         string state = mode == FireMode.Single ? "Shoot_SingleShot_AR"
             : mode == FireMode.Burst ? "Shoot_BurstShot_AR" : "Shoot_Autoshot_AR";
         float normalizedTime = mode == FireMode.Single ? .5f : mode == FireMode.Burst ? .4f : .1f;
+        if (profile != null) normalizedTime = mode == FireMode.Single ? profile.singleShotStart : mode == FireMode.Burst ? profile.burstShotStart : profile.autoShotStart;
         currentAnimations[1] = state;
         targetLayerWeights[1] = 1f;
         // The whole masked upper body owns the first firing frame, including the torso.
