@@ -23,7 +23,14 @@ public sealed class BeachReinforcementCrowd : MonoBehaviour
             var actor = source.GetComponent<Animator>(); if (actor != null) { actor.Rebind(); actor.Update(0f); }
             source.SetActive(false);
             var skins = source.GetComponentsInChildren<SkinnedMeshRenderer>(true);
-            foreach (var skin in skins) { var mesh = new Mesh(); skin.BakeMesh(mesh); meshes.Add(mesh); }
+
+            foreach (var skin in skins)
+            { 
+                var mesh = new Mesh(); 
+                skin.BakeMesh(mesh, true); 
+                meshes.Add(mesh); 
+            }
+
             foreach (var gate in gates)
             {
                 if (gate == null || gate.water || figures.Count >= 9) continue;
@@ -39,7 +46,7 @@ public sealed class BeachReinforcementCrowd : MonoBehaviour
                         var visual = new GameObject("Background mesh",typeof(MeshFilter),typeof(MeshRenderer)); visual.layer = 2; visual.transform.SetParent(figure.transform,false);
                         visual.transform.localPosition = source.transform.InverseTransformPoint(skins[j].transform.position);
                         visual.transform.localRotation = Quaternion.Inverse(source.transform.rotation)*skins[j].transform.rotation;
-                        visual.transform.localScale = skins[j].transform.lossyScale;
+                        visual.transform.localScale = Vector3.one;
                         visual.GetComponent<MeshFilter>().sharedMesh = meshes[j]; var renderer = visual.GetComponent<MeshRenderer>(); renderer.sharedMaterials = skins[j].sharedMaterials;
                         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                     }
