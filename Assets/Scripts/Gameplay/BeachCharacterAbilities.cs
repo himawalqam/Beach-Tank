@@ -1,6 +1,6 @@
 public enum BeachCharacterSkill { Pulse, Decoy, Overclock, Grenade, Medic, Mark, Frost, Turret, Shield }
 
-/// <summary>Stable character IDs define skills; retired inventory slots remain untouched.</summary>
+/// <summary>Stable character IDs define skills without renumbering inventory slots.</summary>
 public static class BeachCharacterAbilities
 {
     public sealed class Definition
@@ -25,7 +25,7 @@ public static class BeachCharacterAbilities
     };
     public static Definition Get(string id)
     {
-        int index = id == "pirate" ? 1 : id == "baka" ? 2 : id == "mike" ? 3 : id == "mona" ? 4 : id == "ryan" ? 5
+        int index = id == "pirate" ? 1 : id == "baka" || id == "tide" ? 2 : id == "mike" ? 3 : id == "mona" || id == "default" ? 4 : id == "ryan" ? 5
             : id == "stylized" ? 6 : id == "tactical" ? 7 : id == "polyart" ? 8 : 0;
         return entries[index];
     }
@@ -46,6 +46,9 @@ public static class BeachCharacterAbilities
     }
     public static string[] Biography(string id)
     {
+        if (id == "default") return new[] { "机动救护员 · 支援撤离", "Arisa 随救援队巡查海岸，负责在转移途中照护伤员。轻便装备让她能迅速赶到需要支援的位置。", "用冲刺赶到安全位置，再开启救护恢复生命并修复附近友方设施。" };
+        if (id == "summer") return new[] { "海岸巡护员 · 近身解围", "Souta 负责保护补给运输线，使用便携脉冲装置处理近身威胁，为队伍争取转移空间。", "敌人接近搬运或护送路线时使用脉冲，再配合冲刺拉开距离。" };
+        if (id == "tide") return new[] { "快速射手 · 火力支援", "Yong 负责队伍的机动火力，熟练的换弹动作与武器超载装置让他能迅速接替防线。", "在弹匣充足时开启超载，集中处理关键敌人，并利用快速换弹维持火力。" };
         switch (Get(id).Skill)
         {
             case BeachCharacterSkill.Decoy: return new[] { "海岸向导 · 诱敌与脱身", "Elle 熟悉海岸小路，负责引开追兵。她的投影装置会留下自己的影像，为小队争取转移时间。", "在撤离或搬运时释放诱饵，把普通敌人从任务点引开；首领不会被诱导。" };

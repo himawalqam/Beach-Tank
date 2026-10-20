@@ -1541,6 +1541,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: a144cfd39b70e744497187c6b831e934, type: 3}
   - {fileID: 2800000, guid: 8e8649e062b81b349b4c17213135e77a, type: 3}
   - {fileID: 2800000, guid: 5af19ed6c072424488b79f9c1fdbe83d, type: 3}
+  - {fileID: 2800000, guid: 509d1c2c0a87d1c439e7117fb85b797a, type: 3}
   equipmentAtlas: {fileID: 2800000, guid: 45563e87c40c8d946bdff3f5fab8dcab, type: 3}
   entryArt:
   - {fileID: 376703450}
@@ -2495,7 +2496,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Souta\n<size=80%>\u6F6E\u6D8C \xB7 \u6F6E\u6C50\u51B7\u5374 7.5 \u79D2</size>"
+  m_text: "Souta\n<size=80%>\u8FD1\u8EAB\u4F24\u5BB335 \xB7 \u77ED\u6682\u4FDD\u62A4</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6be13becbf227f74fa0af594c514e90e, type: 2}
   m_sharedMaterial: {fileID: 456466752196698589, guid: 6be13becbf227f74fa0af594c514e90e,
@@ -5964,7 +5965,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0bfabadc2d554bb45930880f8a314fed, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6ccbedceefaf041448cf3fba0c669689, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -8400,7 +8401,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 248329e05c827e942aa0751bb37849c6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 456d83aa6c4c3f945be946c3302c96ab, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -13180,7 +13181,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Yong\n<size=80%>\u719F\u7EC3 \xB7 \u6362\u5F39\u65F6\u95F4 -22%</size>"
+  m_text: "Yong\n<size=80%>\u5C04\u901F+35% \xB7 \u540E\u5750\u529B-40%</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6be13becbf227f74fa0af594c514e90e, type: 2}
   m_sharedMaterial: {fileID: 456466752196698589, guid: 6be13becbf227f74fa0af594c514e90e,
@@ -15055,7 +15056,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 43c34235238e69343b2b0546e8fec8c4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: fdb5249efcf5feb4ca925b2db67f33da, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -16971,7 +16972,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &639298313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17012,7 +17013,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 639298314}
   m_OnClick:
     m_PersistentCalls:
@@ -18581,7 +18582,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &717018344
 RectTransform:
   m_ObjectHideFlags: 0
@@ -18698,7 +18699,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 717018346}
   m_OnClick:
     m_PersistentCalls:
@@ -24665,7 +24666,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: eee2c0a5f2c3fef418431ec5b9802505, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6b67ac4ac1b6a1c40a2f3542ec0a35b9, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -30771,7 +30772,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Arisa\n<size=80%>\u8F7B\u76C8 \xB7 \u51B2\u523A\u51B7\u5374 2.8 \u79D2</size>"
+  m_text: "Arisa\n<size=80%>\u751F\u547D+40 \xB7 \u53CB\u65B9\u8BBE\u65BD\u4FEE\u590D</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6be13becbf227f74fa0af594c514e90e, type: 2}
   m_sharedMaterial: {fileID: 456466752196698589, guid: 6be13becbf227f74fa0af594c514e90e,
@@ -32592,7 +32593,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: eae94e5a1618f434a85c90efa60ee84c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 968d8d49f0d08de4eaeb5bf41c2fcd8a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -33352,7 +33353,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1fb9ca5b398bdf14e8dee9ed87226036, type: 3}
+  m_Sprite: {fileID: 21300000, guid: af94c5282f317d840840769dd8a3efbb, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -38387,7 +38388,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1488917940
 RectTransform:
   m_ObjectHideFlags: 0
@@ -38504,7 +38505,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1488917942}
   m_OnClick:
     m_PersistentCalls:
@@ -43114,7 +43115,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 47caf0e7d88b8944497bcd69d4368a6b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1cb207c8a1dfbc440b128bc0ca73055c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -45005,7 +45006,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c888a70a07533694c975ef2b74878823, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7439472fca45448449436822d2691b3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -47958,7 +47959,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Baka / Elle / Futaba\nMona / Mike / Ryan / Aoi / Tactical \xB7 Polyart"
+  m_text: 'Baka / Elle / Futaba / Mona / Mike
+
+    Ryan / Aoi / Tactical / Polyart'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6be13becbf227f74fa0af594c514e90e, type: 2}
   m_sharedMaterial: {fileID: 456466752196698589, guid: 6be13becbf227f74fa0af594c514e90e,
@@ -50257,7 +50260,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f0d2d89f97d43bc4e82f33f71f308d2d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bb4cd4212b9ba5949aa7c67e9c8eb54c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

@@ -1,0 +1,68 @@
+{
+  "apk": "E:\\PrivateFile\\UnityProject\\Beach Tank\\Builds\\Android\\SizeAudit-20261020\\海岸行动-正式版.apk",
+  "bytes": 488010707,
+  "sha256": "439b333a48e1b412d0d08b562473dbdee224814b968d8a19b3d63220e0df719e",
+  "checks": [
+    {
+      "check": "Full ZIP CRC verification",
+      "passed": true
+    },
+    {
+      "check": "IL2CPP arm64-v8a",
+      "passed": true
+    },
+    {
+      "check": "IL2CPP armeabi-v7a",
+      "passed": true
+    },
+    {
+      "check": "Design source excluded: LUUL_LOGO_rules02.ai",
+      "passed": true
+    },
+    {
+      "check": "Design source excluded: LUUL_LOGO_rules02.psd",
+      "passed": true
+    },
+    {
+      "check": "Design source excluded: LUUL_logo-guideline_en.pdf",
+      "passed": true
+    },
+    {
+      "check": "Design source excluded: LUUL_logo-guideline.pdf",
+      "passed": true
+    },
+    {
+      "check": "License preserved: EN_Unity-Chan License Terms and Condition_UCL3.0.pdf",
+      "passed": true
+    },
+    {
+      "check": "License preserved: JP_Unity-Chan License Terms and Condition_UCL3.0.pdf",
+      "passed": true
+    },
+    {
+      "check": "Audio credits preserved",
+      "passed": true
+    },
+    {
+      "check": "Ad runtime bundle retained",
+      "passed": true
+    },
+    {
+      "check": "Archived design source SHA256 unchanged: LUUL_LOGO_rules02.ai",
+      "passed": true
+    },
+    {
+      "check": "Archived design source SHA256 unchanged: LUUL_LOGO_rules02.psd",
+      "passed": true
+    },
+    {
+      "check": "Archived design source SHA256 unchanged: LUUL_logo-guideline_en.pdf",
+      "passed": true
+    },
+    {
+      "check": "Archived design source SHA256 unchanged: LUUL_logo-guideline.pdf",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

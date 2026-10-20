@@ -1,0 +1,131 @@
+130 iron weapon/skill/save/shop checks passed; Edit Mode.
+PASS Existing five-weapon v8 save decodes
+PASS Existing currency, ownership, selection and characters preserved
+PASS Existing five mastery slots preserved; new slot starts at zero
+PASS New weapon does not silently alter existing purchases
+PASS Coin purchase unlocks and equips the actual sixth weapon
+PASS Duplicate purchase spends nothing
+PASS Crystal purchase uses the listed price
+PASS Six-weapon v9 save roundtrip
+PASS Sixth weapon has independent mastery
+PASS Six distinct model prefabs match the catalog
+PASS Weapon markers complete: 0
+PASS Weapon visual has no stray collider: 0
+PASS Weapon markers complete: 1
+PASS Weapon visual has no stray collider: 1
+PASS Weapon markers complete: 2
+PASS Weapon visual has no stray collider: 2
+PASS Weapon markers complete: 3
+PASS Weapon visual has no stray collider: 3
+PASS Weapon markers complete: 4
+PASS Weapon visual has no stray collider: 4
+PASS Weapon markers complete: 5
+PASS Weapon visual has no stray collider: 5
+PASS Iron Guard has its exclusive active shield skill
+PASS Character catalog describes current shield values
+PASS Native weapon is an actual 48-round automatic weapon
+PASS First three hits use normal weapon damage
+PASS Fourth consecutive hit adds 75% damage and interrupts ordinary enemy
+PASS A missed shot resets suppression buildup
+PASS Switching weapons resets suppression buildup
+PASS Boss takes suppression bonus damage but is not interrupted
+PASS Max mastery triggers suppression on third hit
+PASS Mastery magazine and reload bonuses match the shop text
+PASS Suppression cannot hit or proc through a wall
+PASS Actual active shield grants 90 absorption for eight seconds
+PASS Shield absorbs real incoming damage
+15 weapon ballistics checks passed; real Unity physics, temporary additive scene.
+PASS Shop has six distinct images of the actual six models
+PASS All six weapons and four existing modules are reachable
+PASS Selecting sixth slot opens Iron Guard weapon details
+PASS Trial request uses the sixth weapon
+PASS Fourth item row does not overlap current loadout: (960, 540)
+PASS Visible item bounds 0: (960, 540)
+PASS Readable item label 0: (960, 540)
+PASS Visible item bounds 1: (960, 540)
+PASS Readable item label 1: (960, 540)
+PASS Visible item bounds 2: (960, 540)
+PASS Readable item label 2: (960, 540)
+PASS Visible item bounds 3: (960, 540)
+PASS Readable item label 3: (960, 540)
+PASS Visible item bounds 4: (960, 540)
+PASS Readable item label 4: (960, 540)
+PASS Visible item bounds 5: (960, 540)
+PASS Readable item label 5: (960, 540)
+PASS Visible item bounds 6: (960, 540)
+PASS Readable item label 6: (960, 540)
+PASS Visible item bounds 7: (960, 540)
+PASS Readable item label 7: (960, 540)
+PASS Visible item bounds 8: (960, 540)
+PASS Readable item label 8: (960, 540)
+PASS Visible item bounds 9: (960, 540)
+PASS Readable item label 9: (960, 540)
+PASS Native weapon description fits: (960, 540)
+PASS Fourth item row does not overlap current loadout: (1600, 900)
+PASS Visible item bounds 0: (1600, 900)
+PASS Readable item label 0: (1600, 900)
+PASS Visible item bounds 1: (1600, 900)
+PASS Readable item label 1: (1600, 900)
+PASS Visible item bounds 2: (1600, 900)
+PASS Readable item label 2: (1600, 900)
+PASS Visible item bounds 3: (1600, 900)
+PASS Readable item label 3: (1600, 900)
+PASS Visible item bounds 4: (1600, 900)
+PASS Readable item label 4: (1600, 900)
+PASS Visible item bounds 5: (1600, 900)
+PASS Readable item label 5: (1600, 900)
+PASS Visible item bounds 6: (1600, 900)
+PASS Readable item label 6: (1600, 900)
+PASS Visible item bounds 7: (1600, 900)
+PASS Readable item label 7: (1600, 900)
+PASS Visible item bounds 8: (1600, 900)
+PASS Readable item label 8: (1600, 900)
+PASS Visible item bounds 9: (1600, 900)
+PASS Readable item label 9: (1600, 900)
+PASS Native weapon description fits: (1600, 900)
+PASS Fourth item row does not overlap current loadout: (2400, 1080)
+PASS Visible item bounds 0: (2400, 1080)
+PASS Readable item label 0: (2400, 1080)
+PASS Visible item bounds 1: (2400, 1080)
+PASS Readable item label 1: (2400, 1080)
+PASS Visible item bounds 2: (2400, 1080)
+PASS Readable item label 2: (2400, 1080)
+PASS Visible item bounds 3: (2400, 1080)
+PASS Readable item label 3: (2400, 1080)
+PASS Visible item bounds 4: (2400, 1080)
+PASS Readable item label 4: (2400, 1080)
+PASS Visible item bounds 5: (2400, 1080)
+PASS Readable item label 5: (2400, 1080)
+PASS Visible item bounds 6: (2400, 1080)
+PASS Readable item label 6: (2400, 1080)
+PASS Visible item bounds 7: (2400, 1080)
+PASS Readable item label 7: (2400, 1080)
+PASS Visible item bounds 8: (2400, 1080)
+PASS Readable item label 8: (2400, 1080)
+PASS Visible item bounds 9: (2400, 1080)
+PASS Readable item label 9: (2400, 1080)
+PASS Native weapon description fits: (2400, 1080)
+PASS Fourth item row does not overlap current loadout: (1440, 1080)
+PASS Visible item bounds 0: (1440, 1080)
+PASS Readable item label 0: (1440, 1080)
+PASS Visible item bounds 1: (1440, 1080)
+PASS Readable item label 1: (1440, 1080)
+PASS Visible item bounds 2: (1440, 1080)
+PASS Readable item label 2: (1440, 1080)
+PASS Visible item bounds 3: (1440, 1080)
+PASS Readable item label 3: (1440, 1080)
+PASS Visible item bounds 4: (1440, 1080)
+PASS Readable item label 4: (1440, 1080)
+PASS Visible item bounds 5: (1440, 1080)
+PASS Readable item label 5: (1440, 1080)
+PASS Visible item bounds 6: (1440, 1080)
+PASS Readable item label 6: (1440, 1080)
+PASS Visible item bounds 7: (1440, 1080)
+PASS Readable item label 7: (1440, 1080)
+PASS Visible item bounds 8: (1440, 1080)
+PASS Readable item label 8: (1440, 1080)
+PASS Visible item bounds 9: (1440, 1080)
+PASS Readable item label 9: (1440, 1080)
+PASS Native weapon description fits: (1440, 1080)
+PASS Actual shop button purchases and equips the native weapon
+PASS Original scene restored; no Play Mode

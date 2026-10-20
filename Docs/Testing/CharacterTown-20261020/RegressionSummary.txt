@@ -1,0 +1,11 @@
+PASS Ownership: 2967 real Animator/IK checks in disposable Edit Mode fixtures; no Play Mode.
+PASS ImmediateFire: 366 immediate-fire checks passed: all 11 Humanoids / three modes; real Animator and ammunition routine, no Play Mode.
+PASS StandingFire: 17684 standing full-body/idle holding/side running/IK/state transition checks passed; available roster, three modes; real Animator in Edit Mode.
+PASS Aim: 3993 vertical look/fire/grip checks across five weapons, plus inventory compatibility; no Play Mode
+PASS Rules: 120 character/resource/save checks passed.
+PASS Skills: 34 real skill component/ray checks passed; Edit Mode.
+PASS Economy: 81 economy/migration/reward behavior checks passed; in-memory stores only.
+PASS RosterUI: 118 restored roster selection/persistence/portrait/typography checks; isolated storage only
+PASS Resume: 48 actual current-character chapter entry/resource checks passed; no Play Mode or player-save writes.
+PASS Town: 35 town checks; failures=0
+PASS Missions: 103 kingdom mission/resource/escort checks passed across all 39 stages; no save writes or Play Mode

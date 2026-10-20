@@ -1,0 +1,45 @@
+44 home portrait / ammo reward / UI checks passed.
+PASS pirate uses generated unarmed Idle portrait
+PASS pirate selected portrait reaches home view
+PASS polyart uses generated unarmed Idle portrait
+PASS polyart selected portrait reaches home view
+PASS casual uses generated unarmed Idle portrait
+PASS casual selected portrait reaches home view
+PASS baka uses generated unarmed Idle portrait
+PASS baka selected portrait reaches home view
+PASS mike uses generated unarmed Idle portrait
+PASS mike selected portrait reaches home view
+PASS mona uses generated unarmed Idle portrait
+PASS mona selected portrait reaches home view
+PASS ryan uses generated unarmed Idle portrait
+PASS ryan selected portrait reaches home view
+PASS stylized uses generated unarmed Idle portrait
+PASS stylized selected portrait reaches home view
+PASS tactical uses generated unarmed Idle portrait
+PASS tactical selected portrait reaches home view
+PASS Depleted ammo opens paused supply modal
+PASS Zero coins disables 100-coin option but keeps watch-ad option available
+PASS Coin and ad options are adjacent without overlap: (960, 540)
+PASS Supply0 text fits (960, 540)
+PASS WatchAmmoAd text fits (960, 540)
+PASS Coin and ad options are adjacent without overlap: (1600, 900)
+PASS Supply0 text fits (1600, 900)
+PASS WatchAmmoAd text fits (1600, 900)
+PASS Coin and ad options are adjacent without overlap: (2400, 1080)
+PASS Supply0 text fits (2400, 1080)
+PASS WatchAmmoAd text fits (2400, 1080)
+PASS Coin and ad options are adjacent without overlap: (1440, 1080)
+PASS Supply0 text fits (1440, 1080)
+PASS WatchAmmoAd text fits (1440, 1080)
+PASS One pending video request at a time
+PASS Incomplete video grants nothing and leaves refill choices
+PASS Cancelled video ignores a late successful callback
+PASS Verified callback grants same reserve refill free and resumes gameplay
+PASS Duplicate verified callback cannot grant twice
+PASS Old token cannot refill a later depletion
+PASS Wrong chapter callback cannot grant ammo
+PASS Dead player cannot receive stale ammo reward
+PASS Existing 100-coin purchase still works through actual button click
+PASS Ammo ad option stays limited to depleted-ammo modal
+PASS Ammo video does not spend other reward quotas
+PASS Real user save data unchanged

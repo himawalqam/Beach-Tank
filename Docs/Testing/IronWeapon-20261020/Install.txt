@@ -1,0 +1,6 @@
+6 catalog weapon models installed on 12 player prefabs; native Iron Guard rifle and matching shop renders included.
+Assets/Scenes/BeachMainMenu.unity: players=0, shop presentations=1
+Assets/Scenes/SampleScene.unity: players=1, shop presentations=0
+Scene weapon Model mesh=Assets/Gameplay/Weapons/CoastalDemo/IronGuardMesh.asset:IronGuardRifle active=True renderer=True player=True enemy=False
+Assets/Scenes/KingdomBattle.unity: players=1, shop presentations=0
+Scene weapon Model mesh=Assets/Gameplay/Weapons/CoastalDemo/IronGuardMesh.asset:IronGuardRifle active=True renderer=True player=True enemy=False

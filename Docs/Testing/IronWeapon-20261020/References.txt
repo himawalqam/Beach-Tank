@@ -1,0 +1,15 @@
+PASS Assets/Scenes/BeachMainMenu.unity no missing scripts, broken or cross-scene component references
+PASS Assets/Scenes/SampleScene.unity no missing scripts, broken or cross-scene component references
+PASS Assets/Scenes/SampleScene.unity one visible weapon, complete six-model list and hand rig
+PASS Assets/Scenes/KingdomBattle.unity no missing scripts, broken or cross-scene component references
+PASS Assets/Scenes/KingdomBattle.unity one visible weapon, complete six-model list and hand rig
+PASS pirate correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS polyart correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS casual correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS baka correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS mike correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS mona correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS ryan correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS stylized correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS tactical correct six-model catalog; hand rig present; redundant original weapon renderer removed
+PASS 14867 scene components / 29997 serialized references inspected; current-scene startup retained; Edit Mode

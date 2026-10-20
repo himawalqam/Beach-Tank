@@ -118,8 +118,13 @@ public static class BeachShopSceneValidation
                 var catalog=AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);
                 foreach(var entry in catalog.characters.Where(e=>e.Available))
                 {
+                    if(entry.id=="polyart")
+                    {
+                        check(entry.playerPrefab.GetComponent<PlayerAnimation>().UsesNativeWeaponAnimations&&entry.playerPrefab.GetComponent<BeachWeaponVisuals>()==null,"Iron Guard retains native animation and exclusive skin");
+                        continue;
+                    }
                     var models=new SerializedObject(entry.playerPrefab.GetComponent<BeachWeaponVisuals>()).FindProperty("models");
-                    check(models.arraySize==5&&models.GetArrayElementAtIndex(4).objectReferenceValue!=null,"Electric gun bound on "+entry.id);
+                    check(models.arraySize==BeachWeaponCatalog.IronGuard&&models.GetArrayElementAtIndex(4).objectReferenceValue!=null,"Shared guns bound without Iron Guard weapon on "+entry.id);
                 }
                 string result=report.Count+" authored shop/UI/layout checks passed; Edit Mode; in-memory wallets; 12 screenshots.\n"+string.Join("\n",report);
                 File.WriteAllText(folder+"/Authored.txt",result);return result;

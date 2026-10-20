@@ -360,21 +360,59 @@ public static class BeachPhoneUIValidation
                 }
                 finally{UnityEngine.Object.DestroyImmediate(crab);}
             }
-            var catalog=AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");var stored=BeachProfileStore.Load();BeachProgressStore.Load(stored,catalog);stored.selectedCharacter="default";check(BeachProfileStore.Save(stored),"Save retired selection in isolated store");
+            var catalog=AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>("Assets/Gameplay/BeachCharacters.asset");var stored=BeachProfileStore.Load();BeachProgressStore.Load(stored,catalog);stored.selectedCharacter="default";check(BeachProfileStore.Save(stored),"Save restored selection in isolated store");
             using(var fixture=new Fixture(true))
             {
                 var menu=fixture.Root.GetComponent<BeachMainMenu>();Invoke(menu,"Start");Invoke(fixture.Root.GetComponent<BeachShopUI>(),"Start");
-                check(menu.Profile.selectedCharacter==BeachCharacterCatalog.DefaultId && menu.OwnsCharacter(BeachCharacterCatalog.DefaultIndex),"Retired selection did not migrate to a free compatible character");
+                check(menu.Profile.selectedCharacter=="default" && menu.OwnsCharacter(0),"Restored Arisa selection survives menu startup");
                 ((Button)new SerializedObject(menu).FindProperty("charactersButton").objectReferenceValue).onClick.Invoke();fixture.Layout();
                 var strip=fixture.Safe.Find("CharacterPanel").GetComponentInChildren<BeachRosterStrip>(true);
-                check(strip.content.Cast<Transform>().Count(t=>t.gameObject.activeSelf)==9,"Collection contains retired cards");
-                fixture.Root.GetComponent<BeachShopUI>().Open();fixture.Layout();var shopFields=new SerializedObject(fixture.Root.GetComponent<BeachShopUI>());
-                for(int i=0;i<3;i++)check(!((Button)shopFields.FindProperty("characters").GetArrayElementAtIndex(i).objectReferenceValue).gameObject.activeSelf && !menu.PurchaseCharacter(i) && catalog.Find(catalog.characters[i].id)==null,"Retired character remains purchasable");
+                check(strip.content.Cast<Transform>().Count(t=>t.gameObject.activeSelf)==12,"Collection shows all twelve cards");
+                var menuFields=new SerializedObject(menu);
+                string walletBefore=BeachSaveRepository.Encode(menu.Progress);
+                for(int i=0;i<3;i++)check(((Button)menuFields.FindProperty("characterButtons").GetArrayElementAtIndex(i).objectReferenceValue).gameObject.activeSelf && menu.PurchaseCharacter(i) && menu.Profile.selectedCharacter==catalog.characters[i].id && catalog.Find(catalog.characters[i].id)!=null,"Restored character can be selected "+i);
+                check(BeachSaveRepository.Encode(menu.Progress)==walletBefore,"Restored starter selection preserves wallet and ownership bits");
             }
             return count+" feedback regression checks passed in Edit Mode";
         });
     }
 
+    public static string RestoredRoster()
+    {
+        return BeachValidationStorageScope.Run(() =>
+        {
+            int checks = 0;
+            Action<bool, string> check = (valid, label) => { if (!valid) throw new InvalidOperationException(label); checks++; };
+            using (var fixture = new Fixture(true))
+            {
+                var menu = fixture.Root.GetComponent<BeachMainMenu>(); Invoke(menu, "Start");
+                Invoke(fixture.Root.GetComponent<BeachShopUI>(), "Start");
+                ((Button)new SerializedObject(menu).FindProperty("charactersButton").objectReferenceValue).onClick.Invoke();
+                var buttons = (Button[])typeof(BeachMainMenu).GetField("characterButtons", Hidden).GetValue(menu);
+                check(buttons.Length == 12 && buttons.All(b => b.gameObject.activeSelf), "All twelve collection cards are visible");
+                string wallet = BeachSaveRepository.Encode(menu.Progress);
+                foreach (var size in new[] { new Vector2Int(1920, 1080), new Vector2Int(2712, 1220), new Vector2Int(1440, 1080) })
+                {
+                    fixture.Resize(size.x, size.y, new Rect(0, 0, size.x, size.y));
+                    for (int i = 0; i < 3; i++)
+                    {
+                        buttons[i].onClick.Invoke(); fixture.Layout();
+                        check(menu.Profile.selectedCharacter == menu.Characters.characters[i].id, "Actual restored card click selects " + i);
+                        check(BeachProfileStore.Load().selectedCharacter == menu.Characters.characters[i].id, "Restored selection survives reload " + i);
+                        check(BeachSaveRepository.Encode(menu.Progress) == wallet, "Selection preserves wallet and ownership bits " + i);
+                        check(buttons[i].transform.Find("Portrait").GetComponent<Image>().sprite == menu.Characters.characters[i].portrait, "Restored portrait " + i);
+                        var text = buttons[i].GetComponentInChildren<TextMeshProUGUI>(); text.ForceMeshUpdate();
+                        check(!text.isTextOverflowing, "Card text fits " + i + "/" + size);
+                        fixture.Root.GetComponent<BeachCharacterProfileUI>().Open(menu.Characters.characters[i]); fixture.Layout();
+                        foreach (var label in fixture.Safe.Find("CharacterProfilePanel").GetComponentsInChildren<TextMeshProUGUI>(false))
+                        { label.ForceMeshUpdate(); check(!label.isTextOverflowing, "Dossier text fits: " + label.text); }
+                        BeachUITransition.Set(fixture.Safe.Find("CharacterProfilePanel").gameObject, false, true);
+                    }
+                }
+            }
+            return checks + " restored roster selection/persistence/portrait/typography checks; isolated storage only";
+        });
+    }
     public static string CharacterTypographyReport()
     {
         return BeachValidationStorageScope.Run(() =>

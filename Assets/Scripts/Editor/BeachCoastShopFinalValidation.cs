@@ -18,7 +18,7 @@ public static class CoastFinalProbe
             var scene=EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity",OpenSceneMode.Additive);
             try
             {
-                var models=Enumerable.Range(0,5).Select(i=>AssetDatabase.LoadAssetAtPath<GameObject>(BeachStylizedGunSetup.ModelPath(i))).ToArray();
+                var models=Enumerable.Range(0,BeachWeaponCatalog.Count).Select(i=>AssetDatabase.LoadAssetAtPath<GameObject>(BeachStylizedGunSetup.ModelPath(i))).ToArray();
                 foreach(var player in scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<PlayerController>(true)))BeachStylizedGunSetup.Bind(player.gameObject,models);
                 var view=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<BeachRunUI>(true)).Single();var so=new SerializedObject(view);
                 foreach(string field in new[]{"pauseMenuButton","resultMenuButton"})
@@ -35,7 +35,7 @@ public static class CoastFinalProbe
             {
                 string path=AssetDatabase.GUIDToAssetPath(guid);var gun=AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if(gun.transform.Find("Muzzle")==null||gun.transform.Find("LeftHandGrip")==null||gun.GetComponentsInChildren<Collider>(true).Length>0)throw new InvalidOperationException("Invalid gun anchors/colliders: "+path);
-                if(!AssetDatabase.GetDependencies(path).Any(p=>p.StartsWith("Assets/Low Poly Stylized Gun Demo/")))throw new InvalidOperationException("Imported gun source missing: "+path);
+                if(!AssetDatabase.GetDependencies(path).Any(p=>p.StartsWith("Assets/Low Poly Stylized Gun Demo/")||p.StartsWith("Assets/SciFiWarriorPBRHPPolyart/")))throw new InvalidOperationException("Imported gun source missing: "+path);
                 log.Add("Native imported model anchors and dependency valid: "+path);
             }
             var main=original.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<BeachMainMenu>(true)).Single();

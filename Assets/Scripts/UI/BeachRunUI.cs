@@ -14,6 +14,7 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI checkpointHint, stageHint;
     [SerializeField] private GameObject supplyPanel;
     [SerializeField] private UnityEngine.UI.Button[] supplyButtons;
+    [SerializeField] private UnityEngine.UI.Button supplyAdButton;
     [SerializeField] private TextMeshProUGUI[] supplyLabels;
     [SerializeField] private TextMeshProUGUI supplyDetail, supplyHint, saveStatus, adDetail;
     [SerializeField] private GameObject interactionBackdrop;
@@ -170,6 +171,7 @@ public sealed class BeachRunUI : MonoBehaviour
         }
         if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
         { int index = i; supplyButtons[i].onClick.AddListener(() => owner.ChooseSupply(index)); }
+        if (supplyAdButton != null) supplyAdButton.onClick.AddListener(owner.RequestAmmoReward);
         for (int i = 0; i < upgradeButtons.Length; i++)
         {
             int index = i;
@@ -197,7 +199,8 @@ public sealed class BeachRunUI : MonoBehaviour
         BeachUITransition.Set(healthRecoveryPanel, false);
         if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
         shownProgress = progress; UpdateWallet(run);
-        menuDetail.text = BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress)) + " · 熟练度 " + progress.Mastery(BeachEconomy.SelectedWeapon(progress)) + "/3"
+        int shownWeapon = controller != null ? controller.EquippedWeapon : BeachEconomy.SelectedWeapon(progress);
+        menuDetail.text = BeachWeaponCatalog.Title(shownWeapon) + " · 熟练度 " + progress.Mastery(shownWeapon) + "/3"
             + "\n金币强化装备 · 海晶解锁收藏 · 构筑仅本局生效";
         SetUpgradeButton(menuUpgradeButton, progress);
         SetUpgradeButton(resultUpgradeButton, progress);
@@ -255,12 +258,13 @@ public sealed class BeachRunUI : MonoBehaviour
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
     }
 
-    private static void SetUpgradeButton(UnityEngine.UI.Button button, BeachProgress progress)
+    private void SetUpgradeButton(UnityEngine.UI.Button button, BeachProgress progress)
     {
         var label = button.GetComponentInChildren<TextMeshProUGUI>();
-        int selected = BeachEconomy.SelectedWeapon(progress);
-        label.text = !progress.OwnsWeapon(selected) ? "测试武器 · 解锁后可强化" : progress.Mastery(selected) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + BeachEconomy.UpgradeCost(progress) + " 金币";
-        button.interactable = BeachEconomy.CanUpgrade(progress);
+        int selected = controller != null ? controller.EquippedWeapon : BeachEconomy.SelectedWeapon(progress);
+        int cost = BeachEconomy.MasteryCost(progress.Mastery(selected));
+        label.text = !progress.OwnsWeapon(selected) ? "测试武器 · 解锁后可强化" : progress.Mastery(selected) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + cost + " 金币";
+        button.interactable = progress.OwnsWeapon(selected) && progress.Mastery(selected) < BeachProgress.MaxMastery && progress.Coins >= cost;
     }
 
     private void UpdateWallet(BeachRunModel run)
@@ -505,8 +509,16 @@ public sealed class BeachRunUI : MonoBehaviour
             if (needed) count++;
         }
         BeachUILayout.Row(supplyButtons, new Rect(0.07f, 0.22f, 0.86f, 0.35f));
+        bool showAd = ammoOnly && !prototype && supplyButtons[0].gameObject.activeSelf;
+        if (supplyAdButton != null)
+        {
+            supplyAdButton.gameObject.SetActive(showAd);
+            supplyAdButton.interactable = showAd && controller != null && controller.CanRequestAmmoReward;
+            supplyAdButton.GetComponentInChildren<TextMeshProUGUI>().text = "看广告\n<size=80%>免费备弹 +" + BeachEconomy.AmmoRefillAmount + "</size>";
+            BeachUILayout.Region((RectTransform)supplyAdButton.transform, new Vector2(.52f, .22f), new Vector2(.93f, .57f));
+        }
         if (ammoOnly && supplyButtons[0].gameObject.activeSelf)
-            BeachUILayout.Region((RectTransform)supplyButtons[0].transform, new Vector2(0.26f, 0.22f), new Vector2(0.74f, 0.57f));
+            BeachUILayout.Region((RectTransform)supplyButtons[0].transform, new Vector2(showAd && supplyAdButton != null ? .07f : .26f, .22f), new Vector2(showAd && supplyAdButton != null ? .48f : .74f, .57f));
         if (count == 0) supplyDetail.text = "状态良好 · 暂时不需要补给 · 可以继续战斗";
     }
     public void ConfirmCrystalPurchase(string title, int cost, int crystals, System.Action confirmed, System.Action cancelled = null)

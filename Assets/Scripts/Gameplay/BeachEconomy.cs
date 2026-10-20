@@ -24,6 +24,10 @@ public static class BeachEconomy
     public static bool OwnsWeapon(BeachProgress wallet, int index) => OwnsWeapon(wallet,index,BeachRuntimeCapabilities.DeveloperVersion);
     public static bool OwnsWeapon(BeachProgress wallet, int index, bool developer) => index >= 0 && index < BeachWeaponCatalog.Count && (developer || wallet != null && wallet.OwnsWeapon(index));
     public static int SelectedWeapon(BeachProgress wallet) => BeachRuntimeCapabilities.DeveloperVersion && BeachRuntimeCapabilities.TestWeapon >= 0 ? BeachRuntimeCapabilities.TestWeapon : wallet.SelectedWeapon;
+    public static int SelectedWeapon(BeachProgress wallet, string character) => BeachWeaponCatalog.ForCharacter(character, SelectedWeapon(wallet));
+    public static int UpgradeCost(BeachProgress wallet, string character) => MasteryCost(wallet.Mastery(SelectedWeapon(wallet,character)));
+    public static bool CanUpgrade(BeachProgress wallet, string character) => wallet.OwnsWeapon(SelectedWeapon(wallet,character)) && wallet.Mastery(SelectedWeapon(wallet,character)) < BeachProgress.MaxMastery && wallet.Coins >= UpgradeCost(wallet,character);
+    public static bool SelectWeapon(BeachProgress wallet, int index, string character) => BeachWeaponCatalog.CanUse(character,index) && (index != BeachWeaponCatalog.IronGuard || OwnsCharacter(wallet,4)) && SelectWeapon(wallet,index);
     public static int UpgradeCost(BeachProgress wallet) => MasteryCost(wallet.Mastery(SelectedWeapon(wallet)));
     public static bool CanUpgrade(BeachProgress wallet) => wallet.OwnsWeapon(SelectedWeapon(wallet)) && wallet.Mastery(SelectedWeapon(wallet)) < BeachProgress.MaxMastery && wallet.Coins >= UpgradeCost(wallet);
     public static bool SelectWeapon(BeachProgress wallet, int index) => BeachRuntimeCapabilities.DeveloperVersion ? BeachRuntimeCapabilities.SelectTestWeapon(index) : wallet.SelectWeapon(index);

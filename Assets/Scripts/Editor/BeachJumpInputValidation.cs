@@ -33,13 +33,14 @@ public static class BeachJumpInputValidation
                     var animator = actor.GetComponent<Animator>();
                     actor.GetComponent<Health>().ResetHealth();
                     Call(actor.GetComponent<PlayerCombat>(), "Awake"); Call(movement, "Awake"); Call(animation, "Awake");
-                    animator.Rebind(); animator.Update(0f);
+                    animation.ResetForRun();
                     var kind = typeof(PlayerController).GetNestedType("MovementState", BindingFlags.NonPublic);
                     Action<string> state = name => Set(movement, "movementState", Enum.Parse(kind, name));
                     Action<PlayerMovementAnimation, string> expect = (expected, label) =>
                     {
                         Call(movement, "UpdateAnimation");
-                        check(Get<string[]>(animation, "currentAnimations")[0] == animation.MovementStateName(expected), source.slug + " " + label);
+                        for(int i = 0; i < 16; i++) { animation.StepLayerWeights(.02f); animator.Update(.02f); }
+                        check(animator.GetCurrentAnimatorStateInfo(0).IsName(animation.MovementStateName(expected)), source.slug + " " + label);
                     };
                     movement.ResetForRun(actor.transform.position, actor.transform.rotation);
                     expect(PlayerMovementAnimation.Idle, "spawn settling stays idle");

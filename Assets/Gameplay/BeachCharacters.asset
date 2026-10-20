@@ -18,15 +18,15 @@ MonoBehaviour:
     portrait: {fileID: 0}
     playerPrefab: {fileID: 0}
     isDefault: 0
-    specialty: "\u8F7B\u76C8 \xB7 \u51B2\u523A\u51B7\u5374 2.8 \u79D2"
+    specialty: "\u751F\u547D+40 \xB7 \u53CB\u65B9\u8BBE\u65BD\u4FEE\u590D"
     healthMultiplier: 1
     movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 2.8
-    novaCooldown: 10
+    novaCooldown: 15
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u5E94\u6025\u6551\u62A4"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
@@ -36,15 +36,15 @@ MonoBehaviour:
     portrait: {fileID: 0}
     playerPrefab: {fileID: 0}
     isDefault: 0
-    specialty: "\u6F6E\u6D8C \xB7 \u6F6E\u6C50\u51B7\u5374 7.5 \u79D2"
+    specialty: "\u8FD1\u8EAB\u4F24\u5BB335 \xB7 \u77ED\u6682\u4FDD\u62A4"
     healthMultiplier: 1
     movementMultiplier: 1
     reloadMultiplier: 1
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 7.5
+    novaCooldown: 10
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u6D77\u6D6A\u8109\u51B2"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
@@ -54,22 +54,22 @@ MonoBehaviour:
     portrait: {fileID: 0}
     playerPrefab: {fileID: 0}
     isDefault: 0
-    specialty: "\u719F\u7EC3 \xB7 \u6362\u5F39\u65F6\u95F4 -22%"
+    specialty: "\u5C04\u901F+35% \xB7 \u540E\u5750\u529B-40%"
     healthMultiplier: 1
     movementMultiplier: 1
     reloadMultiplier: 0.78
     recoilMultiplier: 1
     dashCooldown: 3.5
-    novaCooldown: 10
+    novaCooldown: 12
     dashTitle: "\u51B2\u523A"
-    novaTitle: "\u6F6E\u6C50"
+    novaTitle: "\u6B66\u5668\u8D85\u8F7D"
     novaRadius: 8
     novaDamageMultiplier: 1
     novaProtection: 0.4
     bonusCoins: 0
   - id: pirate
     title: Elle
-    portrait: {fileID: 21300000, guid: 0bfabadc2d554bb45930880f8a314fed, type: 3}
+    portrait: {fileID: 21300000, guid: 6ccbedceefaf041448cf3fba0c669689, type: 3}
     playerPrefab: {fileID: 7765699824091191657, guid: 1ed593c74f45f0245bca06149c7e9097,
       type: 3}
     isDefault: 0
@@ -89,12 +89,12 @@ MonoBehaviour:
     bonusCoins: 0
   - id: polyart
     title: "\u94C1\u536B \xB7 Polyart"
-    portrait: {fileID: 21300000, guid: eee2c0a5f2c3fef418431ec5b9802505, type: 3}
+    portrait: {fileID: 21300000, guid: 6b67ac4ac1b6a1c40a2f3542ec0a35b9, type: 3}
     playerPrefab: {fileID: 5303183392134375052, guid: a7baa44a4cbd3e94db1afbd709ad3c4b,
       type: 3}
     isDefault: 0
-    specialty: "\u5438\u6536 60 \u4F24\u5BB3 \xB7 \u6700\u591A\u6301\u7EED 6 \u79D2
-      \xB7 30 \u80FD\u91CF / 16 \u79D2"
+    specialty: "\u5438\u6536 90 \u4F24\u5BB3 \xB7 8 \u79D2 \xB7 \u4E3A\u9644\u8FD1\u53CB\u65B9\u8BBE\u65BD\u63D0\u4F9B\u62A4\u76FE
+      \xB7 25 \u80FD\u91CF / 16 \u79D2"
     healthMultiplier: 1.3
     movementMultiplier: 0.9
     reloadMultiplier: 1
@@ -109,7 +109,7 @@ MonoBehaviour:
     bonusCoins: 0
   - id: casual
     title: Futaba
-    portrait: {fileID: 21300000, guid: 43c34235238e69343b2b0546e8fec8c4, type: 3}
+    portrait: {fileID: 21300000, guid: fdb5249efcf5feb4ca925b2db67f33da, type: 3}
     playerPrefab: {fileID: 5444713484999439445, guid: 9c886e5fd076df64da937fcdc90a81a7,
       type: 3}
     isDefault: 1
@@ -129,7 +129,7 @@ MonoBehaviour:
     bonusCoins: 0
   - id: baka
     title: Baka
-    portrait: {fileID: 21300000, guid: 1fb9ca5b398bdf14e8dee9ed87226036, type: 3}
+    portrait: {fileID: 21300000, guid: af94c5282f317d840840769dd8a3efbb, type: 3}
     playerPrefab: {fileID: 5074808196453888955, guid: ae69d181ea05803419443ce6ef44b05b,
       type: 3}
     isDefault: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
     bonusCoins: 0
   - id: mike
     title: Mike
-    portrait: {fileID: 21300000, guid: eae94e5a1618f434a85c90efa60ee84c, type: 3}
+    portrait: {fileID: 21300000, guid: 968d8d49f0d08de4eaeb5bf41c2fcd8a, type: 3}
     playerPrefab: {fileID: 5511302612574448028, guid: 482f6bf5898357d44b32a8d90c9f14d0,
       type: 3}
     isDefault: 0
@@ -169,7 +169,7 @@ MonoBehaviour:
     bonusCoins: 0
   - id: mona
     title: Mona
-    portrait: {fileID: 21300000, guid: 47caf0e7d88b8944497bcd69d4368a6b, type: 3}
+    portrait: {fileID: 21300000, guid: 1cb207c8a1dfbc440b128bc0ca73055c, type: 3}
     playerPrefab: {fileID: 5441023655554799796, guid: c5b602300e1b2c244a2a3eb05de8a4c6,
       type: 3}
     isDefault: 0
@@ -189,7 +189,7 @@ MonoBehaviour:
     bonusCoins: 0
   - id: ryan
     title: Ryan
-    portrait: {fileID: 21300000, guid: f0d2d89f97d43bc4e82f33f71f308d2d, type: 3}
+    portrait: {fileID: 21300000, guid: bb4cd4212b9ba5949aa7c67e9c8eb54c, type: 3}
     playerPrefab: {fileID: 1219957251763272703, guid: f6ecc2afdf3f9174ba59918a217b57a7,
       type: 3}
     isDefault: 0
@@ -209,7 +209,7 @@ MonoBehaviour:
     bonusCoins: 0
   - id: stylized
     title: Aoi
-    portrait: {fileID: 21300000, guid: c888a70a07533694c975ef2b74878823, type: 3}
+    portrait: {fileID: 21300000, guid: 7439472fca45448449436822d2691b3b, type: 3}
     playerPrefab: {fileID: 6395272319033498329, guid: 0222ab063e59e8b48b5b451067adbbdf,
       type: 3}
     isDefault: 0
@@ -229,7 +229,7 @@ MonoBehaviour:
     bonusCoins: 0
   - id: tactical
     title: Tactical
-    portrait: {fileID: 21300000, guid: 248329e05c827e942aa0751bb37849c6, type: 3}
+    portrait: {fileID: 21300000, guid: 456d83aa6c4c3f945be946c3302c96ab, type: 3}
     playerPrefab: {fileID: 6400558502032795472, guid: 588a6112d6db3e943b0dfc5f09087509,
       type: 3}
     isDefault: 0

@@ -18,13 +18,14 @@ MonoBehaviour:
   jumpState: Jump
   fallState: Fall
   crouchState: Crouch
-  idle: {fileID: 7400000, guid: 22e03045112d0d64bab38bcde65e7699, type: 2}
-  walk: {fileID: 7400000, guid: 77bc1cd5e62d0704aae8a0bea76b6032, type: 2}
-  walkBack: {fileID: 7400000, guid: e5b94d26846654c43b0b07b0cda5707e, type: 2}
-  run: {fileID: 7400000, guid: e4e0cc5fecb55cf4da41b9c41f49d101, type: 2}
-  jump: {fileID: 7400000, guid: 602c1e79a7828dc45a2113743802d690, type: 2}
-  fall: {fileID: 7400000, guid: d903fe1ac4657e44eb4dd2139086927e, type: 2}
-  crouch: {fileID: 7400000, guid: 45af5d9568674e84a8077563d1288de7, type: 2}
+  idle: {fileID: 7400000, guid: 21a805ef27ad7ef42904fff42be01ba6, type: 3}
+  walk: {fileID: 7400000, guid: 54e270c40b1cdf54893566b8b88d4b7a, type: 2}
+  walkBack: {fileID: 7400000, guid: 17253d33eb00cec43b03528c9cb1e282, type: 2}
+  run: {fileID: 7400000, guid: e48f35cb17dbb3d40aef2f60e33bfcec, type: 2}
+  jump: {fileID: 7400000, guid: c09541f4236345c4fa4e4745793a59f3, type: 3}
+  fall: {fileID: 7400000, guid: ac527db8b445012449f9df51c54ff555, type: 2}
+  crouch: {fileID: 7400000, guid: 3ad7c5979f6586d4a9532a55492a0ebe, type: 3}
+  armsOnlyFire: 1
   singleShotStart: 0.1
   burstShotStart: 0.1
   autoShotStart: 0.1

@@ -1,5 +1,63 @@
 # Unity Project Context
 
+## 2026-10-20 无枪主界面、缺弹广告、玩家 Animator 参数连线
+
+九个可玩角色主界面改用自身 Idle 渲染的无枪 PNG，`Assets/UI/Beach/Portraits/`，目录和场景引用已绑定，战斗枪械不变。两个战斗场景缺弹弹窗并排 100 金币与看广告，均补原有120备弹；零金币仍可看广告。复用现有SDK和RewardService，AmmoRefill枚举追加，完整核验回调才发，取消/重复/旧令牌/旧章节/死亡不发，不扣钱包或其他广告额度。
+
+现有 PlayerGameplay / IronGuard 控制器迁为参数+连线，分别16/17参数、13/7条Base与19/14条Upper连线，保留原clip/avatar/mask/Override；铁卫有原生四向行走BlendTree，静止上半身朝向补偿保留。PlayerAnimation不再调用Animator.Play/CrossFade，只发布Movement/Firing/FireMode/Reloading等意图和触发器，连线决定实际状态及过渡时长。物理、弹药、受击计时、IK、层权重、铁卫骨骼补偿仍由组件管理。GraphEnabled资产默认false用于Editor单片段采样，Awake/Reset自动true；单片段验证需显式false，图验证必须true。旧currentAnimations缓存已移除，跳跃验证改查实际状态。
+
+377图流转、44主界面/弹窗/实际奖励回调、209输入跳跃、590铁卫上半身、3993普通角色握持及26实际场景初始化检查通过；16248组件/30728引用无缺失脚本/破损引用。图驱动的实际射击和UI预览已查看。编译无错误，2条既有CS0414；未PlayMode/构建/提交，真实广告SDK手机播放未测。未新增Assets下Editor脚本。证据 `Docs/Testing/MenuAmmoGraph-20261020/README.md`，备份 `.utmp/menu-ammo-graph-before/`，配置 `.utmp/menu-ammo-setup.cs` / `.utmp/player-graph-setup.cs`。
+
+## 2026-10-20 修复铁卫静止开火整体向左偏转
+
+用户实玩截图指出静止开火仍向左、走路开火正确。此前仅替换上层 WalkFront_Shoot_AR 漏掉了根参考系：原静止/走路 RootQ 约差48°，UpperBody mask Root=false，实际上半身继承了静止髋部朝向。现在按铁卫实际 Avatar 采样走路髋旋转为121相位四曲线，绑定 Polyart_Player 和两个战斗场景；PlayerCombat 原生 LateUpdate 俯仰前调用 PlayerAnimation.AlignNativeIdleUpperBody，仅补偿 Spine 和原装枪辅助骨骼，髋和双腿不动，并按射击层/退出过渡权重淡出。不是转角色根节点或修改弹道，其他原生动作和普通角色不应用。
+
+新增590项最终姿势与正确走路对照（原约48°差降至0.15°阈值内），含三种角色朝向、非采样相位、实际抬枪、240连续帧无漂移和下半身保护；3646原生/专武、370状态切换再次通过，实际场景检查26项含曲线绑定。相同背面相机 Before/After/WalkingReference 预览已查看，旧 Idle-Walking-Upper 预览已更新。编译无错误，未PlayMode或实玩；无新增Assets下Editor脚本/控制器/动画。证据 `Docs/Testing/IronNative-20261020/README.md`，备份 `.utmp/iron-heading-before/`，配置 `.utmp/iron-heading-setup.cs`。旧370项只证明状态及遮罩，不能单独作为最终朝向正确的证据。
+
+## 2026-10-20 铁卫独立原生动画、解锁送专武、静止射击上半身
+
+覆盖下方“铁卫原装步枪、双手持枪与六枪商店”的通用 IK / 共用武器方案。铁卫恢复原装 AssaultRifle 蒙皮和辅助骨骼，移除 PlayerWeaponPose、BeachWeaponVisuals 与静态换枪挂点；使用独立 IronGuard.controller / IronGuardUpperBody.mask，保留 SciFiWarrior 自身移动、射击、跳跃、换弹和死亡。枪口绑定 ArmPosition_Right，胸部与辅助骨骼同步俯仰。最后按用户指定新增 IdleFire_WalkUpper_AR，上层引用原 WalkFront_Shoot_AR，仅铁卫静止开火使用，底层待机和双腿不变；开火走停自动切换，普通角色动画不变。
+
+专武索引5只供 polyart 使用，其他角色保持前五枪，铁卫自动装备；购买/装备/试用/开发测试/战斗配置均限制。解锁铁卫赠送，已有所有权旧存档自动补送；钱包v10保留货币、原选择与熟练度。基础16伤害、60发、45米、0.1s；震荡压制每3命中追加100%并打断普通敌人0.6s，首领免控；满熟练度72发、换弹-15%、每2命中触发。
+
+370静止射击、3646原生动画/专武/赠送/商店、3993普通角色持枪及24实际场景初始化检查通过；16218组件/30662引用无缺失脚本或破损引用。编译无错误，两条既有CS0414。全程Edit Mode，真实存档未改；未构建/提交/推送，实玩手感未测。预览已查看，证据 `Docs/Testing/IronNative-20261020/README.md`。未新增Assets下Editor脚本；之前IronWeapon文档为历史记录，不要用其六枪共享/铁卫通用IK验证覆盖当前方案。
+
+## 2026-10-20 铁卫原装步枪、双手持枪与六枪商店
+
+铁卫之前没有 PlayerWeaponPose，通用换枪隐藏了原装枪，旧挂点缺少约 14cm 握点补偿，旧验证循环也漏了铁卫。现接入公共双手 IK 并校准，保留原铁卫动画；原装 AssaultRifle 按蒙皮权重派生成 IronGuard.prefab/mesh，第六武器稳定索引 5，700 金币或 4 海晶。专属“震荡压制”连续命中4发额外75%伤害并打断普通敌人0.6秒，首领免控；熟练度 +12 弹匣、换弹 -15%、3发触发。铁卫原有电磁护盾保留，目录说明同步90吸收/8秒/25能量/16秒冷却。
+
+冲锋/霰弹/精确枪恢复现有 Styloo 对应模型，六枪图与实装一致；12个玩家预制体接六枪，两个实际战斗场景默认铁卫显示原装枪，局内仍按商店装备。清理被替换隐藏的旧枪渲染器/LOD引用；场景只剩玩家手上一把可见枪，没有额外游离武器。商店十项改四行，四尺寸无重叠/裁字。钱包v9兼容旧v8五槽，原货币/所有权/选择/熟练度保留。
+
+5220项含铁卫左右手六枪姿势、130项技能/伤害/存档/商店、14867组件/29997引用检查通过，准星600+原Hitscan27及场景启动40回归通过；编译无错，两条既有CS0414。未PlayMode/构建/提交，未新增Editor脚本。持枪及商店图已查看，实玩/真机未验收。证据 `Docs/Testing/IronWeapon-20261020/README.md`，备份 `.utmp/iron-weapon-before-20261020/`。
+
+## 2026-10-20 准星近景视差与当前场景启动
+
+PlayerCombat 相机中心目标查询先投影到枪口深度，再按至少 1m/实际横向视差前移，避免相机前景及略在枪口前的侧面碰撞体把武器拉向后方或横向；原枪口弹道和防穿墙检查保留。BeachEditorStartup 清空 PlayMode 启动覆盖，BeachRunController 在 UNITY_EDITOR 无菜单请求时直接开始当前地图首章（SampleScene=1、KingdomBattle=13），明确章节请求仍优先，发布版菜单流程不改。
+
+555 项准星/五枪伤害/遮挡、27 项原 Hitscan、40 项实际场景初始化、3993 项原持枪瞄准检查通过；编译无错误、两条既有 CS0414。旧 CLI 的持枪检查回执曾 5s 超时，Editor 已完成并写出完整成功报告，Console 留有工具超时日志。全程 Edit Mode，未 PlayMode/构建/提交，未新增 Editor 脚本，未保存场景或修改真实存档。证据和复核步骤：`Docs/Testing/AimStartup-20261020/README.md`。
+
+## 2026-10-20 再次移除 Character0/1/2，指定 Rifle 跳跃
+
+用户最新要求移除前三角色并改用 Rifle_01_v25 的跳跃，覆盖下节“保留当时跳跃”的要求。Arisa/default、Souta/summer、Yong/tide 恢复 Retired，目录 prefab/portrait 清空，菜单卡隐藏禁用；双版本禁选，槽位/库存位保留，旧选择经原入口逻辑回退 Futaba。九个可玩角色的 Jump/Fall 改为 Stand_Aim_Jump 源 0.70～0.96s 的起跳收腿与 0.96s 腾空保持派生片段 PlayerRifleJump/PlayerRifleFall；起跳 .3464102s，不循环，物理根不随动画移动。共享控制器仅两条 Motion 引用变动，PlayerController 源码哈希一致，站立完整射击和持枪方案保留。396 跳跃采样、114 规则、48 实际章节回退、13256 状态、2967 IK、3993 五枪、12576 引用检查通过；Console 无错误/警告。未新增 Editor 脚本，未 PlayMode/构建/提交推送。备份 `.utmp/roster-rifle-jump-20261020-104348/`；证据 `Docs/Testing/RosterRifleJump-20261020/README.md`。
+
+## 2026-10-20 恢复本聊天 10 月 10 日最终动画（覆盖下方 Rifle/双臂方案）
+
+用户要求全部现有角色（含新恢复的 Arisa/Souta/Yong）回到本聊天最后确认的动画，仅保留当前跳跃。已将十一名人类实际 prefab 重新绑定原 UserCharacters/AnimationProfiles 和原 PlayerGameplay/各自 overrideController，校准原持枪 IK 与现有五枪接触；铁卫本已使用原方案未改。站立完整 Shoot_Autoshot_AR、原待机/移动持枪、左右行走/奔跑、蹲下、下落、换弹与移动射击均恢复。十二个角色当前跳跃 GUID/local ID、依赖哈希、速度、循环偏移与参数完全一致；运行时动画、移动物理源码及跳跃资源未改。仅调整验证脚本中 arms-only 测试的适用 profile，完整射击验证覆盖十二角色。17,684 动画状态、2,967 IK、366 发弹、3,993 五枪及 14,934 引用检查通过，Console 无错误/警告。备份 `.utmp/animation-restore-20261020-102841/`；证据 `Docs/Testing/AnimationRestore-20261020/README.md`。未 PlayMode、构建、提交或推送。下方后来 Rifle/双臂资源与手动工具保留，当前角色已不引用；角色、关卡、地图、经济等其他现有修改保留。
+
+## 2026-10-20 双臂射击，恢复独立身体动画（覆盖下节全身 Rifle 配置）
+
+用户反馈歪头/前倾，要求仅用射击手部，身体用角色自身或其他合适动作。11 个人类的 Rifle profile 新增 armsOnlyFire=true，静止射击不再切换 Base StandingFire；专用 RifleArmsOnly.mask 仅含双臂/手指/手 IK。每人独立 overrideController 使用自己的身体 Idle/走跑/跳跃等；无原生走跑的角色复用已有较直立的 NewWalk/NewRun，侧向步伐保留。铁卫、原 PlayerGameplay 和原共享 mask 不改。
+
+BeachArmOnlyAnimationSetup.Apply 已绑定实际预制体并重新校准握枪；Rifle 原生成入口也接此配置以免重建回退。52,715 身体/头/髋骨保护、1,448 铁卫原行为、366 发弹、2,967 IK、3,993 五枪检查通过；16,899 组件引用检查通过。编译成功，Console 检查时 0 errors/0 warnings。全程 Edit Mode，未构建、提交或推送；真机手感未测。证据与预览：`Docs/Testing/ArmsOnly-20261020/README.md`。
+
+## 2026-10-20 恢复三角色、明显射击与小镇疏减
+
+CLI 已连通，当前本机实际安装 `C:/Users/Test/AppData/Local/Unity/bin/unity.exe` 1.0.0-beta.6。显式工程定位使用 Windows 反斜杠，正斜杠会令旧版 status 错判无实例。全程 Edit Mode，未构建、提交或推送。
+
+Character0/1/2 恢复 Arisa/Souta/Yong（稳定 ID default/summer/tide，原槽位 0/1/2），作为现有零价格基础角色直接可选；钱包和库存位不改写，Futaba 仍为默认。分别使用救护/脉冲/超载。11 个人类全部接入 Rifle 控制器和 profile、据枪慢跑及新版持枪待机，站立/移动射击换为更明显的 Rifle 派生后坐片段。铁卫和原 PlayerGameplay 未改。
+
+KingdomBattle 删除 141 个重复小装饰，1975→1834 实例，保留实例数据逐一比较变化为 0；导航重新烘焙。备份 `.utmp/town-before-thinning-20261020.unity`。动画/握枪/即时发弹/五枪/经济/技能/收藏/实际角色章节入口/35 导航点/39 阶段配置检查通过；16899 组件未发现丢失或跨场景引用。Console 当前 0 errors / 3 warnings（25章三个阶段护甲供能物件四周通行空间需设备复核），未实玩或测真机手感。详见 `Docs/Testing/CharacterTown-20261020/README.md`。
+
 ## 2026-10-19 护送岸边查询热点与失效敌人引用
 
 用户本轮任务顺序为2卡顿/内存→1清理→3恢复Character0/1/2，明确只做Edit Mode。已将 EnemyHabitat.TryProject 回退循环的距离筛选前置：实际护送坐标投影约77ms→0.24ms，完整寻路158ms→4.4ms，保持合法落点一致、热查询零分配。护送扫描移除死亡/禁用/已销毁攻击者引用，EnemyDirector Tick 剔除已销毁 ownedEnemies。262项落点/完整护送/反复创建销毁/引用清理检查通过，覆盖9/13/16/24章，预热后对象、材质、网格数量稳定。未做PlayMode帧率或运行堆采样，不能宣称实战问题已全部排除。详情 [EscortStall-20261019.md](EscortStall-20261019.md)，证据 `Docs/Testing/EscortStall-20261019/`。

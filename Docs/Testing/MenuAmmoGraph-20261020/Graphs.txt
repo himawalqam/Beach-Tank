@@ -1,0 +1,378 @@
+377 actual Animator graph checks passed.
+PASS pirate actual graph enabled
+PASS pirate movement Idle: expected Idle, actual hash 2081823275
+PASS pirate movement Walk: expected Walk, actual hash 765711723
+PASS pirate movement Run: expected Run, actual hash 1748754976
+PASS pirate movement Jump: expected Jump, actual hash 125937960
+PASS pirate movement Fall: expected Fall, actual hash 1533177906
+PASS pirate movement Crouch: expected Crouch, actual hash -2015693266
+PASS pirate stationary base Single: expected StandingFire_AR, actual hash -1498433035
+PASS pirate stationary upper Single: expected StandingFire_AR, actual hash -1498433035
+PASS pirate firing status Single
+PASS pirate repeated shot restarts through trigger Single
+PASS pirate firing walk base Single: expected Walk, actual hash 765711723
+PASS pirate firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS pirate firing stop walk Single: expected StandingFire_AR, actual hash -1498433035
+PASS pirate release restores base Single: expected Idle, actual hash 2081823275
+PASS pirate release restores upper Single: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS pirate stationary base Burst: expected StandingFire_AR, actual hash -1498433035
+PASS pirate stationary upper Burst: expected StandingFire_AR, actual hash -1498433035
+PASS pirate firing status Burst
+PASS pirate repeated shot restarts through trigger Burst
+PASS pirate firing walk base Burst: expected Walk, actual hash 765711723
+PASS pirate firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS pirate firing stop walk Burst: expected StandingFire_AR, actual hash -1498433035
+PASS pirate release restores base Burst: expected Idle, actual hash 2081823275
+PASS pirate release restores upper Burst: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS pirate stationary base Auto: expected StandingFire_AR, actual hash -1498433035
+PASS pirate stationary upper Auto: expected StandingFire_AR, actual hash -1498433035
+PASS pirate firing status Auto
+PASS pirate repeated shot restarts through trigger Auto
+PASS pirate firing walk base Auto: expected Walk, actual hash 765711723
+PASS pirate firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS pirate firing stop walk Auto: expected StandingFire_AR, actual hash -1498433035
+PASS pirate release restores base Auto: expected Idle, actual hash 2081823275
+PASS pirate release restores upper Auto: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS pirate reload connection: expected Reload, actual hash -1525363869
+PASS pirate hit interrupt: expected GetHit, actual hash -1949373134
+PASS pirate hit recovery connection: expected Idle, actual hash 2081823275
+PASS pirate death interrupts fire: expected Die, actual hash 20298039
+PASS pirate death clears upper: expected Empty, actual hash -1459219776
+PASS pirate reset after death: expected Idle, actual hash 2081823275
+PASS pirate graph responds directly to Movement parameter: expected Run, actual hash 1748754976
+PASS pirate graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS polyart actual graph enabled
+PASS polyart movement Idle: expected Idle_Guard_AR, actual hash -1128082505
+PASS polyart movement Walk: expected DirectionalWalk, actual hash 1478333448
+PASS polyart movement Run: expected Run_guard_AR, actual hash -582862830
+PASS polyart movement Jump: expected Jump, actual hash 125937960
+PASS polyart movement Fall: expected Jump, actual hash 125937960
+PASS polyart movement Crouch: expected Idle_Ducking_AR, actual hash 1871372170
+PASS polyart stationary base Single: expected Idle_Guard_AR, actual hash -1128082505
+PASS polyart stationary upper Single: expected IdleFire_WalkUpper_AR, actual hash -576875219
+PASS polyart firing status Single
+PASS polyart repeated shot restarts through trigger Single
+PASS polyart firing walk base Single: expected DirectionalWalk, actual hash 1478333448
+PASS polyart firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS polyart firing stop walk Single: expected IdleFire_WalkUpper_AR, actual hash -576875219
+PASS polyart release restores base Single: expected Idle_Guard_AR, actual hash -1128082505
+PASS polyart release restores upper Single: expected Empty, actual hash -1459219776
+PASS polyart stationary base Burst: expected Idle_Guard_AR, actual hash -1128082505
+PASS polyart stationary upper Burst: expected IdleFire_WalkUpper_AR, actual hash -576875219
+PASS polyart firing status Burst
+PASS polyart repeated shot restarts through trigger Burst
+PASS polyart firing walk base Burst: expected DirectionalWalk, actual hash 1478333448
+PASS polyart firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS polyart firing stop walk Burst: expected IdleFire_WalkUpper_AR, actual hash -576875219
+PASS polyart release restores base Burst: expected Idle_Guard_AR, actual hash -1128082505
+PASS polyart release restores upper Burst: expected Empty, actual hash -1459219776
+PASS polyart stationary base Auto: expected Idle_Guard_AR, actual hash -1128082505
+PASS polyart stationary upper Auto: expected IdleFire_WalkUpper_AR, actual hash -576875219
+PASS polyart firing status Auto
+PASS polyart repeated shot restarts through trigger Auto
+PASS polyart firing walk base Auto: expected DirectionalWalk, actual hash 1478333448
+PASS polyart firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS polyart firing stop walk Auto: expected IdleFire_WalkUpper_AR, actual hash -576875219
+PASS polyart release restores base Auto: expected Idle_Guard_AR, actual hash -1128082505
+PASS polyart release restores upper Auto: expected Empty, actual hash -1459219776
+PASS polyart reload connection: expected Reload, actual hash -1525363869
+PASS polyart death interrupts fire: expected Die, actual hash 20298039
+PASS polyart death clears upper: expected Empty, actual hash -1459219776
+PASS polyart reset after death: expected Idle_Guard_AR, actual hash -1128082505
+PASS polyart graph responds directly to Movement parameter: expected Run_guard_AR, actual hash -582862830
+PASS polyart graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS casual actual graph enabled
+PASS casual movement Idle: expected Idle, actual hash 2081823275
+PASS casual movement Walk: expected Walk, actual hash 765711723
+PASS casual movement Run: expected Run, actual hash 1748754976
+PASS casual movement Jump: expected Jump, actual hash 125937960
+PASS casual movement Fall: expected Fall, actual hash 1533177906
+PASS casual movement Crouch: expected Crouch, actual hash -2015693266
+PASS casual stationary base Single: expected StandingFire_AR, actual hash -1498433035
+PASS casual stationary upper Single: expected StandingFire_AR, actual hash -1498433035
+PASS casual firing status Single
+PASS casual repeated shot restarts through trigger Single
+PASS casual firing walk base Single: expected Walk, actual hash 765711723
+PASS casual firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS casual firing stop walk Single: expected StandingFire_AR, actual hash -1498433035
+PASS casual release restores base Single: expected Idle, actual hash 2081823275
+PASS casual release restores upper Single: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS casual stationary base Burst: expected StandingFire_AR, actual hash -1498433035
+PASS casual stationary upper Burst: expected StandingFire_AR, actual hash -1498433035
+PASS casual firing status Burst
+PASS casual repeated shot restarts through trigger Burst
+PASS casual firing walk base Burst: expected Walk, actual hash 765711723
+PASS casual firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS casual firing stop walk Burst: expected StandingFire_AR, actual hash -1498433035
+PASS casual release restores base Burst: expected Idle, actual hash 2081823275
+PASS casual release restores upper Burst: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS casual stationary base Auto: expected StandingFire_AR, actual hash -1498433035
+PASS casual stationary upper Auto: expected StandingFire_AR, actual hash -1498433035
+PASS casual firing status Auto
+PASS casual repeated shot restarts through trigger Auto
+PASS casual firing walk base Auto: expected Walk, actual hash 765711723
+PASS casual firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS casual firing stop walk Auto: expected StandingFire_AR, actual hash -1498433035
+PASS casual release restores base Auto: expected Idle, actual hash 2081823275
+PASS casual release restores upper Auto: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS casual reload connection: expected Reload, actual hash -1525363869
+PASS casual hit interrupt: expected GetHit, actual hash -1949373134
+PASS casual hit recovery connection: expected Idle, actual hash 2081823275
+PASS casual death interrupts fire: expected Die, actual hash 20298039
+PASS casual death clears upper: expected Empty, actual hash -1459219776
+PASS casual reset after death: expected Idle, actual hash 2081823275
+PASS casual graph responds directly to Movement parameter: expected Run, actual hash 1748754976
+PASS casual graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS baka actual graph enabled
+PASS baka movement Idle: expected Idle, actual hash 2081823275
+PASS baka movement Walk: expected Walk, actual hash 765711723
+PASS baka movement Run: expected Run, actual hash 1748754976
+PASS baka movement Jump: expected Jump, actual hash 125937960
+PASS baka movement Fall: expected Fall, actual hash 1533177906
+PASS baka movement Crouch: expected Crouch, actual hash -2015693266
+PASS baka stationary base Single: expected StandingFire_AR, actual hash -1498433035
+PASS baka stationary upper Single: expected StandingFire_AR, actual hash -1498433035
+PASS baka firing status Single
+PASS baka repeated shot restarts through trigger Single
+PASS baka firing walk base Single: expected Walk, actual hash 765711723
+PASS baka firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS baka firing stop walk Single: expected StandingFire_AR, actual hash -1498433035
+PASS baka release restores base Single: expected Idle, actual hash 2081823275
+PASS baka release restores upper Single: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS baka stationary base Burst: expected StandingFire_AR, actual hash -1498433035
+PASS baka stationary upper Burst: expected StandingFire_AR, actual hash -1498433035
+PASS baka firing status Burst
+PASS baka repeated shot restarts through trigger Burst
+PASS baka firing walk base Burst: expected Walk, actual hash 765711723
+PASS baka firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS baka firing stop walk Burst: expected StandingFire_AR, actual hash -1498433035
+PASS baka release restores base Burst: expected Idle, actual hash 2081823275
+PASS baka release restores upper Burst: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS baka stationary base Auto: expected StandingFire_AR, actual hash -1498433035
+PASS baka stationary upper Auto: expected StandingFire_AR, actual hash -1498433035
+PASS baka firing status Auto
+PASS baka repeated shot restarts through trigger Auto
+PASS baka firing walk base Auto: expected Walk, actual hash 765711723
+PASS baka firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS baka firing stop walk Auto: expected StandingFire_AR, actual hash -1498433035
+PASS baka release restores base Auto: expected Idle, actual hash 2081823275
+PASS baka release restores upper Auto: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS baka reload connection: expected Reload, actual hash -1525363869
+PASS baka hit interrupt: expected GetHit, actual hash -1949373134
+PASS baka hit recovery connection: expected Idle, actual hash 2081823275
+PASS baka death interrupts fire: expected Die, actual hash 20298039
+PASS baka death clears upper: expected Empty, actual hash -1459219776
+PASS baka reset after death: expected Idle, actual hash 2081823275
+PASS baka graph responds directly to Movement parameter: expected Run, actual hash 1748754976
+PASS baka graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS mike actual graph enabled
+PASS mike movement Idle: expected Idle, actual hash 2081823275
+PASS mike movement Walk: expected Walk, actual hash 765711723
+PASS mike movement Run: expected Run, actual hash 1748754976
+PASS mike movement Jump: expected Jump, actual hash 125937960
+PASS mike movement Fall: expected Fall, actual hash 1533177906
+PASS mike movement Crouch: expected Crouch, actual hash -2015693266
+PASS mike stationary base Single: expected StandingFire_AR, actual hash -1498433035
+PASS mike stationary upper Single: expected StandingFire_AR, actual hash -1498433035
+PASS mike firing status Single
+PASS mike repeated shot restarts through trigger Single
+PASS mike firing walk base Single: expected Walk, actual hash 765711723
+PASS mike firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS mike firing stop walk Single: expected StandingFire_AR, actual hash -1498433035
+PASS mike release restores base Single: expected Idle, actual hash 2081823275
+PASS mike release restores upper Single: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS mike stationary base Burst: expected StandingFire_AR, actual hash -1498433035
+PASS mike stationary upper Burst: expected StandingFire_AR, actual hash -1498433035
+PASS mike firing status Burst
+PASS mike repeated shot restarts through trigger Burst
+PASS mike firing walk base Burst: expected Walk, actual hash 765711723
+PASS mike firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS mike firing stop walk Burst: expected StandingFire_AR, actual hash -1498433035
+PASS mike release restores base Burst: expected Idle, actual hash 2081823275
+PASS mike release restores upper Burst: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS mike stationary base Auto: expected StandingFire_AR, actual hash -1498433035
+PASS mike stationary upper Auto: expected StandingFire_AR, actual hash -1498433035
+PASS mike firing status Auto
+PASS mike repeated shot restarts through trigger Auto
+PASS mike firing walk base Auto: expected Walk, actual hash 765711723
+PASS mike firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS mike firing stop walk Auto: expected StandingFire_AR, actual hash -1498433035
+PASS mike release restores base Auto: expected Idle, actual hash 2081823275
+PASS mike release restores upper Auto: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS mike reload connection: expected Reload, actual hash -1525363869
+PASS mike hit interrupt: expected GetHit, actual hash -1949373134
+PASS mike hit recovery connection: expected Idle, actual hash 2081823275
+PASS mike death interrupts fire: expected Die, actual hash 20298039
+PASS mike death clears upper: expected Empty, actual hash -1459219776
+PASS mike reset after death: expected Idle, actual hash 2081823275
+PASS mike graph responds directly to Movement parameter: expected Run, actual hash 1748754976
+PASS mike graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS mona actual graph enabled
+PASS mona movement Idle: expected Idle, actual hash 2081823275
+PASS mona movement Walk: expected Walk, actual hash 765711723
+PASS mona movement Run: expected Run, actual hash 1748754976
+PASS mona movement Jump: expected Jump, actual hash 125937960
+PASS mona movement Fall: expected Fall, actual hash 1533177906
+PASS mona movement Crouch: expected Crouch, actual hash -2015693266
+PASS mona stationary base Single: expected StandingFire_AR, actual hash -1498433035
+PASS mona stationary upper Single: expected StandingFire_AR, actual hash -1498433035
+PASS mona firing status Single
+PASS mona repeated shot restarts through trigger Single
+PASS mona firing walk base Single: expected Walk, actual hash 765711723
+PASS mona firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS mona firing stop walk Single: expected StandingFire_AR, actual hash -1498433035
+PASS mona release restores base Single: expected Idle, actual hash 2081823275
+PASS mona release restores upper Single: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS mona stationary base Burst: expected StandingFire_AR, actual hash -1498433035
+PASS mona stationary upper Burst: expected StandingFire_AR, actual hash -1498433035
+PASS mona firing status Burst
+PASS mona repeated shot restarts through trigger Burst
+PASS mona firing walk base Burst: expected Walk, actual hash 765711723
+PASS mona firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS mona firing stop walk Burst: expected StandingFire_AR, actual hash -1498433035
+PASS mona release restores base Burst: expected Idle, actual hash 2081823275
+PASS mona release restores upper Burst: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS mona stationary base Auto: expected StandingFire_AR, actual hash -1498433035
+PASS mona stationary upper Auto: expected StandingFire_AR, actual hash -1498433035
+PASS mona firing status Auto
+PASS mona repeated shot restarts through trigger Auto
+PASS mona firing walk base Auto: expected Walk, actual hash 765711723
+PASS mona firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS mona firing stop walk Auto: expected StandingFire_AR, actual hash -1498433035
+PASS mona release restores base Auto: expected Idle, actual hash 2081823275
+PASS mona release restores upper Auto: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS mona reload connection: expected Reload, actual hash -1525363869
+PASS mona hit interrupt: expected GetHit, actual hash -1949373134
+PASS mona hit recovery connection: expected Idle, actual hash 2081823275
+PASS mona death interrupts fire: expected Die, actual hash 20298039
+PASS mona death clears upper: expected Empty, actual hash -1459219776
+PASS mona reset after death: expected Idle, actual hash 2081823275
+PASS mona graph responds directly to Movement parameter: expected Run, actual hash 1748754976
+PASS mona graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS ryan actual graph enabled
+PASS ryan movement Idle: expected Idle, actual hash 2081823275
+PASS ryan movement Walk: expected Walk, actual hash 765711723
+PASS ryan movement Run: expected Run, actual hash 1748754976
+PASS ryan movement Jump: expected Jump, actual hash 125937960
+PASS ryan movement Fall: expected Fall, actual hash 1533177906
+PASS ryan movement Crouch: expected Crouch, actual hash -2015693266
+PASS ryan stationary base Single: expected StandingFire_AR, actual hash -1498433035
+PASS ryan stationary upper Single: expected StandingFire_AR, actual hash -1498433035
+PASS ryan firing status Single
+PASS ryan repeated shot restarts through trigger Single
+PASS ryan firing walk base Single: expected Walk, actual hash 765711723
+PASS ryan firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS ryan firing stop walk Single: expected StandingFire_AR, actual hash -1498433035
+PASS ryan release restores base Single: expected Idle, actual hash 2081823275
+PASS ryan release restores upper Single: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS ryan stationary base Burst: expected StandingFire_AR, actual hash -1498433035
+PASS ryan stationary upper Burst: expected StandingFire_AR, actual hash -1498433035
+PASS ryan firing status Burst
+PASS ryan repeated shot restarts through trigger Burst
+PASS ryan firing walk base Burst: expected Walk, actual hash 765711723
+PASS ryan firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS ryan firing stop walk Burst: expected StandingFire_AR, actual hash -1498433035
+PASS ryan release restores base Burst: expected Idle, actual hash 2081823275
+PASS ryan release restores upper Burst: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS ryan stationary base Auto: expected StandingFire_AR, actual hash -1498433035
+PASS ryan stationary upper Auto: expected StandingFire_AR, actual hash -1498433035
+PASS ryan firing status Auto
+PASS ryan repeated shot restarts through trigger Auto
+PASS ryan firing walk base Auto: expected Walk, actual hash 765711723
+PASS ryan firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS ryan firing stop walk Auto: expected StandingFire_AR, actual hash -1498433035
+PASS ryan release restores base Auto: expected Idle, actual hash 2081823275
+PASS ryan release restores upper Auto: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS ryan reload connection: expected Reload, actual hash -1525363869
+PASS ryan hit interrupt: expected GetHit, actual hash -1949373134
+PASS ryan hit recovery connection: expected Idle, actual hash 2081823275
+PASS ryan death interrupts fire: expected Die, actual hash 20298039
+PASS ryan death clears upper: expected Empty, actual hash -1459219776
+PASS ryan reset after death: expected Idle, actual hash 2081823275
+PASS ryan graph responds directly to Movement parameter: expected Run, actual hash 1748754976
+PASS ryan graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS stylized actual graph enabled
+PASS stylized movement Idle: expected Idle, actual hash 2081823275
+PASS stylized movement Walk: expected Walk, actual hash 765711723
+PASS stylized movement Run: expected Run, actual hash 1748754976
+PASS stylized movement Jump: expected Jump, actual hash 125937960
+PASS stylized movement Fall: expected Fall, actual hash 1533177906
+PASS stylized movement Crouch: expected Crouch, actual hash -2015693266
+PASS stylized stationary base Single: expected StandingFire_AR, actual hash -1498433035
+PASS stylized stationary upper Single: expected StandingFire_AR, actual hash -1498433035
+PASS stylized firing status Single
+PASS stylized repeated shot restarts through trigger Single
+PASS stylized firing walk base Single: expected Walk, actual hash 765711723
+PASS stylized firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS stylized firing stop walk Single: expected StandingFire_AR, actual hash -1498433035
+PASS stylized release restores base Single: expected Idle, actual hash 2081823275
+PASS stylized release restores upper Single: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS stylized stationary base Burst: expected StandingFire_AR, actual hash -1498433035
+PASS stylized stationary upper Burst: expected StandingFire_AR, actual hash -1498433035
+PASS stylized firing status Burst
+PASS stylized repeated shot restarts through trigger Burst
+PASS stylized firing walk base Burst: expected Walk, actual hash 765711723
+PASS stylized firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS stylized firing stop walk Burst: expected StandingFire_AR, actual hash -1498433035
+PASS stylized release restores base Burst: expected Idle, actual hash 2081823275
+PASS stylized release restores upper Burst: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS stylized stationary base Auto: expected StandingFire_AR, actual hash -1498433035
+PASS stylized stationary upper Auto: expected StandingFire_AR, actual hash -1498433035
+PASS stylized firing status Auto
+PASS stylized repeated shot restarts through trigger Auto
+PASS stylized firing walk base Auto: expected Walk, actual hash 765711723
+PASS stylized firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS stylized firing stop walk Auto: expected StandingFire_AR, actual hash -1498433035
+PASS stylized release restores base Auto: expected Idle, actual hash 2081823275
+PASS stylized release restores upper Auto: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS stylized reload connection: expected Reload, actual hash -1525363869
+PASS stylized hit interrupt: expected GetHit, actual hash -1949373134
+PASS stylized hit recovery connection: expected Idle, actual hash 2081823275
+PASS stylized death interrupts fire: expected Die, actual hash 20298039
+PASS stylized death clears upper: expected Empty, actual hash -1459219776
+PASS stylized reset after death: expected Idle, actual hash 2081823275
+PASS stylized graph responds directly to Movement parameter: expected Run, actual hash 1748754976
+PASS stylized graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS tactical actual graph enabled
+PASS tactical movement Idle: expected Idle, actual hash 2081823275
+PASS tactical movement Walk: expected Walk, actual hash 765711723
+PASS tactical movement Run: expected Run, actual hash 1748754976
+PASS tactical movement Jump: expected Jump, actual hash 125937960
+PASS tactical movement Fall: expected Fall, actual hash 1533177906
+PASS tactical movement Crouch: expected Crouch, actual hash -2015693266
+PASS tactical stationary base Single: expected StandingFire_AR, actual hash -1498433035
+PASS tactical stationary upper Single: expected StandingFire_AR, actual hash -1498433035
+PASS tactical firing status Single
+PASS tactical repeated shot restarts through trigger Single
+PASS tactical firing walk base Single: expected Walk, actual hash 765711723
+PASS tactical firing walk upper Single: expected Shoot_SingleShot_AR, actual hash 952192351
+PASS tactical firing stop walk Single: expected StandingFire_AR, actual hash -1498433035
+PASS tactical release restores base Single: expected Idle, actual hash 2081823275
+PASS tactical release restores upper Single: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS tactical stationary base Burst: expected StandingFire_AR, actual hash -1498433035
+PASS tactical stationary upper Burst: expected StandingFire_AR, actual hash -1498433035
+PASS tactical firing status Burst
+PASS tactical repeated shot restarts through trigger Burst
+PASS tactical firing walk base Burst: expected Walk, actual hash 765711723
+PASS tactical firing walk upper Burst: expected Shoot_BurstShot_AR, actual hash -1299843004
+PASS tactical firing stop walk Burst: expected StandingFire_AR, actual hash -1498433035
+PASS tactical release restores base Burst: expected Idle, actual hash 2081823275
+PASS tactical release restores upper Burst: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS tactical stationary base Auto: expected StandingFire_AR, actual hash -1498433035
+PASS tactical stationary upper Auto: expected StandingFire_AR, actual hash -1498433035
+PASS tactical firing status Auto
+PASS tactical repeated shot restarts through trigger Auto
+PASS tactical firing walk base Auto: expected Walk, actual hash 765711723
+PASS tactical firing walk upper Auto: expected Shoot_Autoshot_AR, actual hash 212874572
+PASS tactical firing stop walk Auto: expected StandingFire_AR, actual hash -1498433035
+PASS tactical release restores base Auto: expected Idle, actual hash 2081823275
+PASS tactical release restores upper Auto: expected Idle_Shoot_Ar, actual hash -1959308164
+PASS tactical reload connection: expected Reload, actual hash -1525363869
+PASS tactical hit interrupt: expected GetHit, actual hash -1949373134
+PASS tactical hit recovery connection: expected Idle, actual hash 2081823275
+PASS tactical death interrupts fire: expected Die, actual hash 20298039
+PASS tactical death clears upper: expected Empty, actual hash -1459219776
+PASS tactical reset after death: expected Idle, actual hash 2081823275
+PASS tactical graph responds directly to Movement parameter: expected Run, actual hash 1748754976
+PASS tactical graph responds directly to Dead parameter: expected Die, actual hash 20298039
+PASS Runtime adapter never directly plays or crossfades Animator states

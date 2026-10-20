@@ -111,7 +111,7 @@ public static class BeachCoastShopPresentationSetup
         var close=(Button)so.FindProperty("close").objectReferenceValue;BackArrow(close);
         var upgrade=(Button)so.FindProperty("upgrade").objectReferenceValue;var upgradeOutline=upgrade.GetComponent<Outline>()??upgrade.gameObject.AddComponent<Outline>();upgradeOutline.effectColor=new Color(.25f,.8f,1f,.7f);upgradeOutline.effectDistance=new Vector2(2,-2);
         var presentation=shop.GetComponent<BeachShopPresentation>()??shop.gameObject.AddComponent<BeachShopPresentation>();
-        Array(presentation,"weaponPictures",Enumerable.Range(0,5).Select(i=>(Object)AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/UI/Beach/Shop/Weapon"+i+".png")).ToArray());
+        Array(presentation,"weaponPictures",Enumerable.Range(0,BeachWeaponCatalog.Count).Select(i=>(Object)AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/UI/Beach/Shop/Weapon"+i+".png")).ToArray());
         Set(presentation,"equipmentAtlas",atlas);Array(presentation,"entryArt",entryArt);Set(presentation,"detailArt",art);
         Array(presentation,"entryBackgrounds",entries.Select(b=>(Object)b.GetComponent<Image>()).ToArray());Array(presentation,"tabBackgrounds",tabs.Select(b=>(Object)b.GetComponent<Image>()).ToArray());
         Set(presentation,"paperButton",paper);Set(presentation,"tealButton",teal);Set(presentation,"coinAmount",wallet);Set(presentation,"crystalAmount",crystal);Set(presentation,"version",version);

@@ -1,0 +1,462 @@
+[
+  {
+    "path": "META-INF/com/android/build/gradle/app-metadata.properties",
+    "raw": 56,
+    "compressed": 52
+  },
+  {
+    "path": "classes.dex",
+    "raw": 1877524,
+    "compressed": 794684
+  },
+  {
+    "path": "lib/arm64-v8a/lib_burst_generated.so",
+    "raw": 62896,
+    "compressed": 27050
+  },
+  {
+    "path": "lib/arm64-v8a/libdirichlet.so",
+    "raw": 956168,
+    "compressed": 505350
+  },
+  {
+    "path": "lib/arm64-v8a/libil2cpp.so",
+    "raw": 36886224,
+    "compressed": 10137583
+  },
+  {
+    "path": "lib/arm64-v8a/libmain.so",
+    "raw": 6736,
+    "compressed": 2551
+  },
+  {
+    "path": "lib/arm64-v8a/libunity.so",
+    "raw": 18195600,
+    "compressed": 7981243
+  },
+  {
+    "path": "lib/armeabi-v7a/lib_burst_generated.so",
+    "raw": 60108,
+    "compressed": 28038
+  },
+  {
+    "path": "lib/armeabi-v7a/libdirichlet.so",
+    "raw": 786536,
+    "compressed": 452450
+  },
+  {
+    "path": "lib/armeabi-v7a/libil2cpp.so",
+    "raw": 31551268,
+    "compressed": 10150604
+  },
+  {
+    "path": "lib/armeabi-v7a/libmain.so",
+    "raw": 8592,
+    "compressed": 4837
+  },
+  {
+    "path": "lib/armeabi-v7a/libunity.so",
+    "raw": 13765916,
+    "compressed": 7416460
+  },
+  {
+    "path": "assets/Licenses/BoatAttack-License.md",
+    "raw": 477,
+    "compressed": 477
+  },
+  {
+    "path": "assets/Licenses/ChillRound-OFL.txt",
+    "raw": 4468,
+    "compressed": 4468
+  },
+  {
+    "path": "assets/Licenses/CoastalOperations-AudioCredits.txt",
+    "raw": 788,
+    "compressed": 788
+  },
+  {
+    "path": "assets/Licenses/Kenney-impact-CC0.txt",
+    "raw": 608,
+    "compressed": 608
+  },
+  {
+    "path": "assets/Licenses/Kenney-interface-CC0.txt",
+    "raw": 574,
+    "compressed": 574
+  },
+  {
+    "path": "assets/Licenses/Kenney-sci-fi-CC0.txt",
+    "raw": 571,
+    "compressed": 571
+  },
+  {
+    "path": "assets/Licenses/KenneyParticles-License.txt",
+    "raw": 651,
+    "compressed": 651
+  },
+  {
+    "path": "assets/Licenses/NotoSansCJK-OFL.txt",
+    "raw": 4440,
+    "compressed": 4440
+  },
+  {
+    "path": "assets/Licenses/UnityChan/Dark_Silhouette.jpg",
+    "raw": 13704,
+    "compressed": 13704
+  },
+  {
+    "path": "assets/Licenses/UnityChan/Dark_Silhouette.png",
+    "raw": 9251,
+    "compressed": 9251
+  },
+  {
+    "path": "assets/Licenses/UnityChan/Dark_Silhouette.svg",
+    "raw": 15223,
+    "compressed": 15223
+  },
+  {
+    "path": "assets/Licenses/UnityChan/EN_Unity-Chan License Terms and Condition_UCL3.0.pdf",
+    "raw": 110315,
+    "compressed": 110315
+  },
+  {
+    "path": "assets/Licenses/UnityChan/JP_Unity-Chan License Terms and Condition_UCL3.0.pdf",
+    "raw": 328227,
+    "compressed": 328227
+  },
+  {
+    "path": "assets/Licenses/UnityChan/Light_Frame.png",
+    "raw": 12620,
+    "compressed": 12620
+  },
+  {
+    "path": "assets/Licenses/UnityChan/Light_Frame.svg",
+    "raw": 15249,
+    "compressed": 15249
+  },
+  {
+    "path": "assets/Licenses/UnityChan/Light_Silhouette.jpg",
+    "raw": 13700,
+    "compressed": 13700
+  },
+  {
+    "path": "assets/Licenses/UnityChan/Light_Silhouette.png",
+    "raw": 9102,
+    "compressed": 9102
+  },
+  {
+    "path": "assets/Licenses/UnityChan/Light_Silhouette.svg",
+    "raw": 14334,
+    "compressed": 14334
+  },
+  {
+    "path": "assets/Licenses/UserCharacters.txt",
+    "raw": 512,
+    "compressed": 512
+  },
+  {
+    "path": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "raw": 6368124,
+    "compressed": 1764378
+  },
+  {
+    "path": "assets/bin/Data/Managed/Resources/mscorlib.dll-resources.dat",
+    "raw": 337563,
+    "compressed": 126076
+  },
+  {
+    "path": "assets/bin/Data/RuntimeInitializeOnLoads.json",
+    "raw": 3313,
+    "compressed": 563
+  },
+  {
+    "path": "assets/bin/Data/ScriptingAssemblies.json",
+    "raw": 3358,
+    "compressed": 738
+  },
+  {
+    "path": "assets/bin/Data/boot.config",
+    "raw": 171,
+    "compressed": 140
+  },
+  {
+    "path": "assets/bin/Data/data.unity3d",
+    "raw": 442280090,
+    "compressed": 442280090
+  },
+  {
+    "path": "assets/bin/Data/sharedassets0.resource",
+    "raw": 867968,
+    "compressed": 867968
+  },
+  {
+    "path": "assets/bin/Data/sharedassets1.resource",
+    "raw": 1267456,
+    "compressed": 1267456
+  },
+  {
+    "path": "assets/bin/Data/unity default resources",
+    "raw": 1121184,
+    "compressed": 291714
+  },
+  {
+    "path": "assets/bin/Data/unity_app_guid",
+    "raw": 36,
+    "compressed": 38
+  },
+  {
+    "path": "assets/dirichlet/bundles/core.drch",
+    "raw": 1387126,
+    "compressed": 1349637
+  },
+  {
+    "path": "assets/dirichlet/compatibility/android-host.json",
+    "raw": 965,
+    "compressed": 514
+  },
+  {
+    "path": "assets/dirichlet/security/ionia_dex_v1.dat",
+    "raw": 74612,
+    "compressed": 74637
+  },
+  {
+    "path": "assets/dirichlet/security/ionia_v1.dat",
+    "raw": 115796,
+    "compressed": 114908
+  },
+  {
+    "path": "META-INF/com.android.games.engine.build_fingerprint",
+    "raw": 70,
+    "compressed": 70
+  },
+  {
+    "path": "okhttp3/internal/publicsuffix/publicsuffixes.gz",
+    "raw": 34000,
+    "compressed": 34000
+  },
+  {
+    "path": "AndroidManifest.xml",
+    "raw": 8836,
+    "compressed": 2298
+  },
+  {
+    "path": "res/5Q.xml",
+    "raw": 408,
+    "compressed": 230
+  },
+  {
+    "path": "res/5x.png",
+    "raw": 3557,
+    "compressed": 3557
+  },
+  {
+    "path": "res/6O.png",
+    "raw": 56248,
+    "compressed": 56248
+  },
+  {
+    "path": "res/84.png",
+    "raw": 12888,
+    "compressed": 12888
+  },
+  {
+    "path": "res/9C.xml",
+    "raw": 1992,
+    "compressed": 712
+  },
+  {
+    "path": "res/CA.xml",
+    "raw": 1760,
+    "compressed": 638
+  },
+  {
+    "path": "res/CM.png",
+    "raw": 21907,
+    "compressed": 21907
+  },
+  {
+    "path": "res/Cb.xml",
+    "raw": 2808,
+    "compressed": 840
+  },
+  {
+    "path": "res/DJ.webp",
+    "raw": 198,
+    "compressed": 198
+  },
+  {
+    "path": "res/EJ.png",
+    "raw": 6072,
+    "compressed": 6072
+  },
+  {
+    "path": "res/Fg.xml",
+    "raw": 1640,
+    "compressed": 602
+  },
+  {
+    "path": "res/G1.xml",
+    "raw": 448,
+    "compressed": 220
+  },
+  {
+    "path": "res/Hj.png",
+    "raw": 316812,
+    "compressed": 316812
+  },
+  {
+    "path": "res/Hx.png",
+    "raw": 76242,
+    "compressed": 76242
+  },
+  {
+    "path": "res/Jo.webp",
+    "raw": 3500,
+    "compressed": 3500
+  },
+  {
+    "path": "res/Kd.png",
+    "raw": 45566,
+    "compressed": 45566
+  },
+  {
+    "path": "res/Kr.png",
+    "raw": 45566,
+    "compressed": 45566
+  },
+  {
+    "path": "res/LV.png",
+    "raw": 16077,
+    "compressed": 16077
+  },
+  {
+    "path": "res/Lm.webp",
+    "raw": 196,
+    "compressed": 196
+  },
+  {
+    "path": "res/Mt.png",
+    "raw": 16077,
+    "compressed": 16077
+  },
+  {
+    "path": "res/Nx.png",
+    "raw": 192245,
+    "compressed": 192245
+  },
+  {
+    "path": "res/P3.png",
+    "raw": 21907,
+    "compressed": 21907
+  },
+  {
+    "path": "res/R0.webp",
+    "raw": 96,
+    "compressed": 96
+  },
+  {
+    "path": "res/RQ.webp",
+    "raw": 148,
+    "compressed": 148
+  },
+  {
+    "path": "res/TT.xml",
+    "raw": 1232,
+    "compressed": 459
+  },
+  {
+    "path": "res/VH.png",
+    "raw": 3557,
+    "compressed": 3557
+  },
+  {
+    "path": "res/Wp.png",
+    "raw": 316812,
+    "compressed": 316812
+  },
+  {
+    "path": "res/X0.png",
+    "raw": 56248,
+    "compressed": 56248
+  },
+  {
+    "path": "res/ZC.webp",
+    "raw": 178,
+    "compressed": 178
+  },
+  {
+    "path": "res/_H.webp",
+    "raw": 196,
+    "compressed": 196
+  },
+  {
+    "path": "res/aB.png",
+    "raw": 27112,
+    "compressed": 27112
+  },
+  {
+    "path": "res/dr.png",
+    "raw": 6072,
+    "compressed": 6072
+  },
+  {
+    "path": "res/iM.png",
+    "raw": 27112,
+    "compressed": 27112
+  },
+  {
+    "path": "res/ip.png",
+    "raw": 192245,
+    "compressed": 192245
+  },
+  {
+    "path": "res/k9.xml",
+    "raw": 612,
+    "compressed": 269
+  },
+  {
+    "path": "res/t3.png",
+    "raw": 94043,
+    "compressed": 94043
+  },
+  {
+    "path": "res/uC.png",
+    "raw": 94043,
+    "compressed": 94043
+  },
+  {
+    "path": "res/w-.png",
+    "raw": 76242,
+    "compressed": 76242
+  },
+  {
+    "path": "res/w-1.png",
+    "raw": 12888,
+    "compressed": 12888
+  },
+  {
+    "path": "res/wQ.xml",
+    "raw": 448,
+    "compressed": 220
+  },
+  {
+    "path": "resources.arsc",
+    "raw": 8500,
+    "compressed": 8500
+  },
+  {
+    "path": "META-INF/CERT.SF",
+    "raw": 8884,
+    "compressed": 4240
+  },
+  {
+    "path": "META-INF/CERT.RSA",
+    "raw": 1167,
+    "compressed": 1019
+  },
+  {
+    "path": "META-INF/MANIFEST.MF",
+    "raw": 8810,
+    "compressed": 3720
+  }
+]

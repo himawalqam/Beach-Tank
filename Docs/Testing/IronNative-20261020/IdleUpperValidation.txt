@@ -1,0 +1,371 @@
+370 stationary shooting checks passed.
+PASS Stationary upper state uses native walking-shoot clip
+PASS Native mask applies arms while preserving lower-body animation
+PASS Walking upper/idle lower sample 0: Arm1
+PASS Walking upper/idle lower sample 0: Backpack1
+PASS Walking upper/idle lower sample 0: Body1
+PASS Walking upper/idle lower sample 0: head1
+PASS Walking upper/idle lower sample 0: Hips
+PASS Walking upper/idle lower sample 0: ArmPosition_Left
+PASS Walking upper/idle lower sample 0: ArmPosition_Right
+PASS Walking upper/idle lower sample 0: magazine_Right
+PASS Walking upper/idle lower sample 0: Trigger_Right
+PASS Walking upper/idle lower sample 0: NativeFirePoint
+PASS Walking upper/idle lower sample 0: Spine
+PASS Walking upper/idle lower sample 0: Chest
+PASS Walking upper/idle lower sample 0: BackPack
+PASS Walking upper/idle lower sample 0: ArmPlacement_Left
+PASS Walking upper/idle lower sample 0: ArmPlacement_Right
+PASS Walking upper/idle lower sample 0: ArmPlacement_Upper
+PASS Walking upper/idle lower sample 0: Neck
+PASS Walking upper/idle lower sample 0: Head
+PASS Walking upper/idle lower sample 0: Headgear_Left
+PASS Walking upper/idle lower sample 0: Headgear_Right
+PASS Walking upper/idle lower sample 0: Shoulder_Left
+PASS Walking upper/idle lower sample 0: ShoulderPadCTRL_Left
+PASS Walking upper/idle lower sample 0: ShoulderPadBlade_Left
+PASS Walking upper/idle lower sample 0: ShoulderPadBody_Left
+PASS Walking upper/idle lower sample 0: UpperArm_Left
+PASS Walking upper/idle lower sample 0: LowerArm_Left
+PASS Walking upper/idle lower sample 0: Hand_Left
+PASS Walking upper/idle lower sample 0: Index_Proximal_Left
+PASS Walking upper/idle lower sample 0: Index_Intermediate_Left
+PASS Walking upper/idle lower sample 0: Index_Distal_Left
+PASS Walking upper/idle lower sample 0: RestOfFingers_Proximal_Left
+PASS Walking upper/idle lower sample 0: RestOfFingers_Intermediate_Left
+PASS Walking upper/idle lower sample 0: RestOfFingers_Distal_Left
+PASS Walking upper/idle lower sample 0: Thumb_Proximal_Left
+PASS Walking upper/idle lower sample 0: Thumb_Intermediate_Left
+PASS Walking upper/idle lower sample 0: Thumb_Distal_Left
+PASS Walking upper/idle lower sample 0: Shoulder_Right
+PASS Walking upper/idle lower sample 0: ShoulderPadCTRL_Right
+PASS Walking upper/idle lower sample 0: ShoulderPadBlade_Right
+PASS Walking upper/idle lower sample 0: ShoulderPadBody_Right
+PASS Walking upper/idle lower sample 0: UpperArm_Right
+PASS Walking upper/idle lower sample 0: LowerArm_Right
+PASS Walking upper/idle lower sample 0: Hand_Right
+PASS Walking upper/idle lower sample 0: Index_Proximal_Right
+PASS Walking upper/idle lower sample 0: Index_Intermediate_Right
+PASS Walking upper/idle lower sample 0: Index_Distal_Right
+PASS Walking upper/idle lower sample 0: RestOfFingers_Proximal_Right
+PASS Walking upper/idle lower sample 0: RestOfFingers_Intermediate_Right
+PASS Walking upper/idle lower sample 0: RestOfFingers_Distal_Right
+PASS Walking upper/idle lower sample 0: Thumb_Proximal_Right
+PASS Walking upper/idle lower sample 0: Thumb_Intermediate_Right
+PASS Walking upper/idle lower sample 0: Thumb_Distal_Right
+PASS Walking upper/idle lower sample 0: UpperLeg_Left
+PASS Walking upper/idle lower sample 0: LowerLeg_Left
+PASS Walking upper/idle lower sample 0: Foot_Left
+PASS Walking upper/idle lower sample 0: Toe_Left
+PASS Walking upper/idle lower sample 0: Toetip_Left
+PASS Walking upper/idle lower sample 0: UpperLeg_Right
+PASS Walking upper/idle lower sample 0: LowerLeg_Right
+PASS Walking upper/idle lower sample 0: Foot_Right
+PASS Walking upper/idle lower sample 0: Toe_Right
+PASS Walking upper/idle lower sample 0: Toetip_Right
+PASS Walking upper/idle lower sample 0: Leg1
+PASS Walking upper/idle lower sample 0: AssaultRifle
+PASS Leg remains idle 0: LeftUpperLeg
+PASS Leg remains idle 0: RightUpperLeg
+PASS Leg remains idle 0: LeftLowerLeg
+PASS Leg remains idle 0: RightLowerLeg
+PASS Leg remains idle 0: LeftFoot
+PASS Leg remains idle 0: RightFoot
+PASS Walking upper/idle lower sample 0.25: Arm1
+PASS Walking upper/idle lower sample 0.25: Backpack1
+PASS Walking upper/idle lower sample 0.25: Body1
+PASS Walking upper/idle lower sample 0.25: head1
+PASS Walking upper/idle lower sample 0.25: Hips
+PASS Walking upper/idle lower sample 0.25: ArmPosition_Left
+PASS Walking upper/idle lower sample 0.25: ArmPosition_Right
+PASS Walking upper/idle lower sample 0.25: magazine_Right
+PASS Walking upper/idle lower sample 0.25: Trigger_Right
+PASS Walking upper/idle lower sample 0.25: NativeFirePoint
+PASS Walking upper/idle lower sample 0.25: Spine
+PASS Walking upper/idle lower sample 0.25: Chest
+PASS Walking upper/idle lower sample 0.25: BackPack
+PASS Walking upper/idle lower sample 0.25: ArmPlacement_Left
+PASS Walking upper/idle lower sample 0.25: ArmPlacement_Right
+PASS Walking upper/idle lower sample 0.25: ArmPlacement_Upper
+PASS Walking upper/idle lower sample 0.25: Neck
+PASS Walking upper/idle lower sample 0.25: Head
+PASS Walking upper/idle lower sample 0.25: Headgear_Left
+PASS Walking upper/idle lower sample 0.25: Headgear_Right
+PASS Walking upper/idle lower sample 0.25: Shoulder_Left
+PASS Walking upper/idle lower sample 0.25: ShoulderPadCTRL_Left
+PASS Walking upper/idle lower sample 0.25: ShoulderPadBlade_Left
+PASS Walking upper/idle lower sample 0.25: ShoulderPadBody_Left
+PASS Walking upper/idle lower sample 0.25: UpperArm_Left
+PASS Walking upper/idle lower sample 0.25: LowerArm_Left
+PASS Walking upper/idle lower sample 0.25: Hand_Left
+PASS Walking upper/idle lower sample 0.25: Index_Proximal_Left
+PASS Walking upper/idle lower sample 0.25: Index_Intermediate_Left
+PASS Walking upper/idle lower sample 0.25: Index_Distal_Left
+PASS Walking upper/idle lower sample 0.25: RestOfFingers_Proximal_Left
+PASS Walking upper/idle lower sample 0.25: RestOfFingers_Intermediate_Left
+PASS Walking upper/idle lower sample 0.25: RestOfFingers_Distal_Left
+PASS Walking upper/idle lower sample 0.25: Thumb_Proximal_Left
+PASS Walking upper/idle lower sample 0.25: Thumb_Intermediate_Left
+PASS Walking upper/idle lower sample 0.25: Thumb_Distal_Left
+PASS Walking upper/idle lower sample 0.25: Shoulder_Right
+PASS Walking upper/idle lower sample 0.25: ShoulderPadCTRL_Right
+PASS Walking upper/idle lower sample 0.25: ShoulderPadBlade_Right
+PASS Walking upper/idle lower sample 0.25: ShoulderPadBody_Right
+PASS Walking upper/idle lower sample 0.25: UpperArm_Right
+PASS Walking upper/idle lower sample 0.25: LowerArm_Right
+PASS Walking upper/idle lower sample 0.25: Hand_Right
+PASS Walking upper/idle lower sample 0.25: Index_Proximal_Right
+PASS Walking upper/idle lower sample 0.25: Index_Intermediate_Right
+PASS Walking upper/idle lower sample 0.25: Index_Distal_Right
+PASS Walking upper/idle lower sample 0.25: RestOfFingers_Proximal_Right
+PASS Walking upper/idle lower sample 0.25: RestOfFingers_Intermediate_Right
+PASS Walking upper/idle lower sample 0.25: RestOfFingers_Distal_Right
+PASS Walking upper/idle lower sample 0.25: Thumb_Proximal_Right
+PASS Walking upper/idle lower sample 0.25: Thumb_Intermediate_Right
+PASS Walking upper/idle lower sample 0.25: Thumb_Distal_Right
+PASS Walking upper/idle lower sample 0.25: UpperLeg_Left
+PASS Walking upper/idle lower sample 0.25: LowerLeg_Left
+PASS Walking upper/idle lower sample 0.25: Foot_Left
+PASS Walking upper/idle lower sample 0.25: Toe_Left
+PASS Walking upper/idle lower sample 0.25: Toetip_Left
+PASS Walking upper/idle lower sample 0.25: UpperLeg_Right
+PASS Walking upper/idle lower sample 0.25: LowerLeg_Right
+PASS Walking upper/idle lower sample 0.25: Foot_Right
+PASS Walking upper/idle lower sample 0.25: Toe_Right
+PASS Walking upper/idle lower sample 0.25: Toetip_Right
+PASS Walking upper/idle lower sample 0.25: Leg1
+PASS Walking upper/idle lower sample 0.25: AssaultRifle
+PASS Leg remains idle 0.25: LeftUpperLeg
+PASS Leg remains idle 0.25: RightUpperLeg
+PASS Leg remains idle 0.25: LeftLowerLeg
+PASS Leg remains idle 0.25: RightLowerLeg
+PASS Leg remains idle 0.25: LeftFoot
+PASS Leg remains idle 0.25: RightFoot
+PASS Walking upper/idle lower sample 0.5: Arm1
+PASS Walking upper/idle lower sample 0.5: Backpack1
+PASS Walking upper/idle lower sample 0.5: Body1
+PASS Walking upper/idle lower sample 0.5: head1
+PASS Walking upper/idle lower sample 0.5: Hips
+PASS Walking upper/idle lower sample 0.5: ArmPosition_Left
+PASS Walking upper/idle lower sample 0.5: ArmPosition_Right
+PASS Walking upper/idle lower sample 0.5: magazine_Right
+PASS Walking upper/idle lower sample 0.5: Trigger_Right
+PASS Walking upper/idle lower sample 0.5: NativeFirePoint
+PASS Walking upper/idle lower sample 0.5: Spine
+PASS Walking upper/idle lower sample 0.5: Chest
+PASS Walking upper/idle lower sample 0.5: BackPack
+PASS Walking upper/idle lower sample 0.5: ArmPlacement_Left
+PASS Walking upper/idle lower sample 0.5: ArmPlacement_Right
+PASS Walking upper/idle lower sample 0.5: ArmPlacement_Upper
+PASS Walking upper/idle lower sample 0.5: Neck
+PASS Walking upper/idle lower sample 0.5: Head
+PASS Walking upper/idle lower sample 0.5: Headgear_Left
+PASS Walking upper/idle lower sample 0.5: Headgear_Right
+PASS Walking upper/idle lower sample 0.5: Shoulder_Left
+PASS Walking upper/idle lower sample 0.5: ShoulderPadCTRL_Left
+PASS Walking upper/idle lower sample 0.5: ShoulderPadBlade_Left
+PASS Walking upper/idle lower sample 0.5: ShoulderPadBody_Left
+PASS Walking upper/idle lower sample 0.5: UpperArm_Left
+PASS Walking upper/idle lower sample 0.5: LowerArm_Left
+PASS Walking upper/idle lower sample 0.5: Hand_Left
+PASS Walking upper/idle lower sample 0.5: Index_Proximal_Left
+PASS Walking upper/idle lower sample 0.5: Index_Intermediate_Left
+PASS Walking upper/idle lower sample 0.5: Index_Distal_Left
+PASS Walking upper/idle lower sample 0.5: RestOfFingers_Proximal_Left
+PASS Walking upper/idle lower sample 0.5: RestOfFingers_Intermediate_Left
+PASS Walking upper/idle lower sample 0.5: RestOfFingers_Distal_Left
+PASS Walking upper/idle lower sample 0.5: Thumb_Proximal_Left
+PASS Walking upper/idle lower sample 0.5: Thumb_Intermediate_Left
+PASS Walking upper/idle lower sample 0.5: Thumb_Distal_Left
+PASS Walking upper/idle lower sample 0.5: Shoulder_Right
+PASS Walking upper/idle lower sample 0.5: ShoulderPadCTRL_Right
+PASS Walking upper/idle lower sample 0.5: ShoulderPadBlade_Right
+PASS Walking upper/idle lower sample 0.5: ShoulderPadBody_Right
+PASS Walking upper/idle lower sample 0.5: UpperArm_Right
+PASS Walking upper/idle lower sample 0.5: LowerArm_Right
+PASS Walking upper/idle lower sample 0.5: Hand_Right
+PASS Walking upper/idle lower sample 0.5: Index_Proximal_Right
+PASS Walking upper/idle lower sample 0.5: Index_Intermediate_Right
+PASS Walking upper/idle lower sample 0.5: Index_Distal_Right
+PASS Walking upper/idle lower sample 0.5: RestOfFingers_Proximal_Right
+PASS Walking upper/idle lower sample 0.5: RestOfFingers_Intermediate_Right
+PASS Walking upper/idle lower sample 0.5: RestOfFingers_Distal_Right
+PASS Walking upper/idle lower sample 0.5: Thumb_Proximal_Right
+PASS Walking upper/idle lower sample 0.5: Thumb_Intermediate_Right
+PASS Walking upper/idle lower sample 0.5: Thumb_Distal_Right
+PASS Walking upper/idle lower sample 0.5: UpperLeg_Left
+PASS Walking upper/idle lower sample 0.5: LowerLeg_Left
+PASS Walking upper/idle lower sample 0.5: Foot_Left
+PASS Walking upper/idle lower sample 0.5: Toe_Left
+PASS Walking upper/idle lower sample 0.5: Toetip_Left
+PASS Walking upper/idle lower sample 0.5: UpperLeg_Right
+PASS Walking upper/idle lower sample 0.5: LowerLeg_Right
+PASS Walking upper/idle lower sample 0.5: Foot_Right
+PASS Walking upper/idle lower sample 0.5: Toe_Right
+PASS Walking upper/idle lower sample 0.5: Toetip_Right
+PASS Walking upper/idle lower sample 0.5: Leg1
+PASS Walking upper/idle lower sample 0.5: AssaultRifle
+PASS Leg remains idle 0.5: LeftUpperLeg
+PASS Leg remains idle 0.5: RightUpperLeg
+PASS Leg remains idle 0.5: LeftLowerLeg
+PASS Leg remains idle 0.5: RightLowerLeg
+PASS Leg remains idle 0.5: LeftFoot
+PASS Leg remains idle 0.5: RightFoot
+PASS Walking upper/idle lower sample 0.75: Arm1
+PASS Walking upper/idle lower sample 0.75: Backpack1
+PASS Walking upper/idle lower sample 0.75: Body1
+PASS Walking upper/idle lower sample 0.75: head1
+PASS Walking upper/idle lower sample 0.75: Hips
+PASS Walking upper/idle lower sample 0.75: ArmPosition_Left
+PASS Walking upper/idle lower sample 0.75: ArmPosition_Right
+PASS Walking upper/idle lower sample 0.75: magazine_Right
+PASS Walking upper/idle lower sample 0.75: Trigger_Right
+PASS Walking upper/idle lower sample 0.75: NativeFirePoint
+PASS Walking upper/idle lower sample 0.75: Spine
+PASS Walking upper/idle lower sample 0.75: Chest
+PASS Walking upper/idle lower sample 0.75: BackPack
+PASS Walking upper/idle lower sample 0.75: ArmPlacement_Left
+PASS Walking upper/idle lower sample 0.75: ArmPlacement_Right
+PASS Walking upper/idle lower sample 0.75: ArmPlacement_Upper
+PASS Walking upper/idle lower sample 0.75: Neck
+PASS Walking upper/idle lower sample 0.75: Head
+PASS Walking upper/idle lower sample 0.75: Headgear_Left
+PASS Walking upper/idle lower sample 0.75: Headgear_Right
+PASS Walking upper/idle lower sample 0.75: Shoulder_Left
+PASS Walking upper/idle lower sample 0.75: ShoulderPadCTRL_Left
+PASS Walking upper/idle lower sample 0.75: ShoulderPadBlade_Left
+PASS Walking upper/idle lower sample 0.75: ShoulderPadBody_Left
+PASS Walking upper/idle lower sample 0.75: UpperArm_Left
+PASS Walking upper/idle lower sample 0.75: LowerArm_Left
+PASS Walking upper/idle lower sample 0.75: Hand_Left
+PASS Walking upper/idle lower sample 0.75: Index_Proximal_Left
+PASS Walking upper/idle lower sample 0.75: Index_Intermediate_Left
+PASS Walking upper/idle lower sample 0.75: Index_Distal_Left
+PASS Walking upper/idle lower sample 0.75: RestOfFingers_Proximal_Left
+PASS Walking upper/idle lower sample 0.75: RestOfFingers_Intermediate_Left
+PASS Walking upper/idle lower sample 0.75: RestOfFingers_Distal_Left
+PASS Walking upper/idle lower sample 0.75: Thumb_Proximal_Left
+PASS Walking upper/idle lower sample 0.75: Thumb_Intermediate_Left
+PASS Walking upper/idle lower sample 0.75: Thumb_Distal_Left
+PASS Walking upper/idle lower sample 0.75: Shoulder_Right
+PASS Walking upper/idle lower sample 0.75: ShoulderPadCTRL_Right
+PASS Walking upper/idle lower sample 0.75: ShoulderPadBlade_Right
+PASS Walking upper/idle lower sample 0.75: ShoulderPadBody_Right
+PASS Walking upper/idle lower sample 0.75: UpperArm_Right
+PASS Walking upper/idle lower sample 0.75: LowerArm_Right
+PASS Walking upper/idle lower sample 0.75: Hand_Right
+PASS Walking upper/idle lower sample 0.75: Index_Proximal_Right
+PASS Walking upper/idle lower sample 0.75: Index_Intermediate_Right
+PASS Walking upper/idle lower sample 0.75: Index_Distal_Right
+PASS Walking upper/idle lower sample 0.75: RestOfFingers_Proximal_Right
+PASS Walking upper/idle lower sample 0.75: RestOfFingers_Intermediate_Right
+PASS Walking upper/idle lower sample 0.75: RestOfFingers_Distal_Right
+PASS Walking upper/idle lower sample 0.75: Thumb_Proximal_Right
+PASS Walking upper/idle lower sample 0.75: Thumb_Intermediate_Right
+PASS Walking upper/idle lower sample 0.75: Thumb_Distal_Right
+PASS Walking upper/idle lower sample 0.75: UpperLeg_Left
+PASS Walking upper/idle lower sample 0.75: LowerLeg_Left
+PASS Walking upper/idle lower sample 0.75: Foot_Left
+PASS Walking upper/idle lower sample 0.75: Toe_Left
+PASS Walking upper/idle lower sample 0.75: Toetip_Left
+PASS Walking upper/idle lower sample 0.75: UpperLeg_Right
+PASS Walking upper/idle lower sample 0.75: LowerLeg_Right
+PASS Walking upper/idle lower sample 0.75: Foot_Right
+PASS Walking upper/idle lower sample 0.75: Toe_Right
+PASS Walking upper/idle lower sample 0.75: Toetip_Right
+PASS Walking upper/idle lower sample 0.75: Leg1
+PASS Walking upper/idle lower sample 0.75: AssaultRifle
+PASS Leg remains idle 0.75: LeftUpperLeg
+PASS Leg remains idle 0.75: RightUpperLeg
+PASS Leg remains idle 0.75: LeftLowerLeg
+PASS Leg remains idle 0.75: RightLowerLeg
+PASS Leg remains idle 0.75: LeftFoot
+PASS Leg remains idle 0.75: RightFoot
+PASS Walking upper/idle lower sample 0.99: Arm1
+PASS Walking upper/idle lower sample 0.99: Backpack1
+PASS Walking upper/idle lower sample 0.99: Body1
+PASS Walking upper/idle lower sample 0.99: head1
+PASS Walking upper/idle lower sample 0.99: Hips
+PASS Walking upper/idle lower sample 0.99: ArmPosition_Left
+PASS Walking upper/idle lower sample 0.99: ArmPosition_Right
+PASS Walking upper/idle lower sample 0.99: magazine_Right
+PASS Walking upper/idle lower sample 0.99: Trigger_Right
+PASS Walking upper/idle lower sample 0.99: NativeFirePoint
+PASS Walking upper/idle lower sample 0.99: Spine
+PASS Walking upper/idle lower sample 0.99: Chest
+PASS Walking upper/idle lower sample 0.99: BackPack
+PASS Walking upper/idle lower sample 0.99: ArmPlacement_Left
+PASS Walking upper/idle lower sample 0.99: ArmPlacement_Right
+PASS Walking upper/idle lower sample 0.99: ArmPlacement_Upper
+PASS Walking upper/idle lower sample 0.99: Neck
+PASS Walking upper/idle lower sample 0.99: Head
+PASS Walking upper/idle lower sample 0.99: Headgear_Left
+PASS Walking upper/idle lower sample 0.99: Headgear_Right
+PASS Walking upper/idle lower sample 0.99: Shoulder_Left
+PASS Walking upper/idle lower sample 0.99: ShoulderPadCTRL_Left
+PASS Walking upper/idle lower sample 0.99: ShoulderPadBlade_Left
+PASS Walking upper/idle lower sample 0.99: ShoulderPadBody_Left
+PASS Walking upper/idle lower sample 0.99: UpperArm_Left
+PASS Walking upper/idle lower sample 0.99: LowerArm_Left
+PASS Walking upper/idle lower sample 0.99: Hand_Left
+PASS Walking upper/idle lower sample 0.99: Index_Proximal_Left
+PASS Walking upper/idle lower sample 0.99: Index_Intermediate_Left
+PASS Walking upper/idle lower sample 0.99: Index_Distal_Left
+PASS Walking upper/idle lower sample 0.99: RestOfFingers_Proximal_Left
+PASS Walking upper/idle lower sample 0.99: RestOfFingers_Intermediate_Left
+PASS Walking upper/idle lower sample 0.99: RestOfFingers_Distal_Left
+PASS Walking upper/idle lower sample 0.99: Thumb_Proximal_Left
+PASS Walking upper/idle lower sample 0.99: Thumb_Intermediate_Left
+PASS Walking upper/idle lower sample 0.99: Thumb_Distal_Left
+PASS Walking upper/idle lower sample 0.99: Shoulder_Right
+PASS Walking upper/idle lower sample 0.99: ShoulderPadCTRL_Right
+PASS Walking upper/idle lower sample 0.99: ShoulderPadBlade_Right
+PASS Walking upper/idle lower sample 0.99: ShoulderPadBody_Right
+PASS Walking upper/idle lower sample 0.99: UpperArm_Right
+PASS Walking upper/idle lower sample 0.99: LowerArm_Right
+PASS Walking upper/idle lower sample 0.99: Hand_Right
+PASS Walking upper/idle lower sample 0.99: Index_Proximal_Right
+PASS Walking upper/idle lower sample 0.99: Index_Intermediate_Right
+PASS Walking upper/idle lower sample 0.99: Index_Distal_Right
+PASS Walking upper/idle lower sample 0.99: RestOfFingers_Proximal_Right
+PASS Walking upper/idle lower sample 0.99: RestOfFingers_Intermediate_Right
+PASS Walking upper/idle lower sample 0.99: RestOfFingers_Distal_Right
+PASS Walking upper/idle lower sample 0.99: Thumb_Proximal_Right
+PASS Walking upper/idle lower sample 0.99: Thumb_Intermediate_Right
+PASS Walking upper/idle lower sample 0.99: Thumb_Distal_Right
+PASS Walking upper/idle lower sample 0.99: UpperLeg_Left
+PASS Walking upper/idle lower sample 0.99: LowerLeg_Left
+PASS Walking upper/idle lower sample 0.99: Foot_Left
+PASS Walking upper/idle lower sample 0.99: Toe_Left
+PASS Walking upper/idle lower sample 0.99: Toetip_Left
+PASS Walking upper/idle lower sample 0.99: UpperLeg_Right
+PASS Walking upper/idle lower sample 0.99: LowerLeg_Right
+PASS Walking upper/idle lower sample 0.99: Foot_Right
+PASS Walking upper/idle lower sample 0.99: Toe_Right
+PASS Walking upper/idle lower sample 0.99: Toetip_Right
+PASS Walking upper/idle lower sample 0.99: Leg1
+PASS Walking upper/idle lower sample 0.99: AssaultRifle
+PASS Leg remains idle 0.99: LeftUpperLeg
+PASS Leg remains idle 0.99: RightUpperLeg
+PASS Leg remains idle 0.99: LeftLowerLeg
+PASS Leg remains idle 0.99: RightLowerLeg
+PASS Leg remains idle 0.99: LeftFoot
+PASS Leg remains idle 0.99: RightFoot
+PASS Idle Single uses walking upper and keeps firing status
+PASS Idle update does not restart Single animation
+PASS Starting to walk restores native moving Single
+PASS Stopping walk restores walking upper over idle lower: Single
+PASS Release Single returns to idle
+PASS Idle Burst uses walking upper and keeps firing status
+PASS Idle update does not restart Burst animation
+PASS Starting to walk restores native moving Burst
+PASS Stopping walk restores walking upper over idle lower: Burst
+PASS Release Burst returns to idle
+PASS Idle Auto uses walking upper and keeps firing status
+PASS Idle update does not restart Auto animation
+PASS Starting to walk restores native moving Auto
+PASS Stopping walk restores walking upper over idle lower: Auto
+PASS Release Auto returns to idle
+PASS Native reload remains separate
+PASS Native death disables shooting upper
+PASS Native skinned rifle retained without generic IK

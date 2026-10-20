@@ -1,0 +1,366 @@
+{
+  "textures": 45,
+  "passed": true,
+  "checks": [
+    {
+      "path": "Assets\\UI\\Beach\\Abilities\\AbilityIcons-v1.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Abilities\\EnergyBars-v1.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Mobile\\CoastChart0.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Mobile\\CoastChart1.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Mobile\\CoastChart2.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Mobile\\CoastChart3.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Mobile\\CoastChart4.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Mobile\\CooldownRing.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Mobile\\HeroHalo.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\Mobile\\SkillShell.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\WaterRecovery\\WaterLocked.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\UI\\Beach\\WaterRecovery\\WaterUnlocked.png.meta",
+      "group": "ui",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "48"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_bag_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_bag_tex_Height.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_bag_tex_MetallicSmoothness.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_bag_tex_Normal.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_bag_Waves_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_bag_Waves_tex_Height.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_bag_Waves_tex_MetallicSmoothness.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_bag_Waves_tex_Normal.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_Ball_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_Ball_tex_Height.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_Ball_tex_MetallicSmoothness.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Beach_Ball_tex_Normal.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\BigWaveGun_Flowers_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\BigWaveGun_Lightning_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\BigWaveGun_Lightning_tex_AO.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\BigWaveGun_Old_mask_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\BigWaveGun_Rainbow_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\LongBoard_Arrow_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\LongBoard_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\LongBoard_tex_Normal.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\LongBoard_Vintage_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\LongBoard_Vintage_tex_AO.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Slap_Sandal_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Slap_Sandal_tex_Height.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Slap_Sandal_tex_Normal.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Toys_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Toys_tex_AO.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Toys_tex_Height.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Toys_tex_Normal.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Ukulele_tex_AlbedoTransparency.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Ukulele_tex_Height.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Ukulele_tex_MetallicSmoothness.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    },
+    {
+      "path": "Assets\\Beach - resort\\Models\\Textures\\Ukulele_tex_Normal.png.meta",
+      "group": "props",
+      "sourceAndSlicesUnchanged": true,
+      "sourceImageBytesAndTimeUnchanged": true,
+      "androidOverride": true,
+      "androidFormat": "50"
+    }
+  ]
+}

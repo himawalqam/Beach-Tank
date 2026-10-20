@@ -1060,8 +1060,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4588616600538222451}
-  - component: {fileID: 6060499893835497848}
-  - component: {fileID: 7703849465527499132}
   m_Layer: 0
   m_Name: BeachRifle
   m_TagString: Untagged
@@ -1084,59 +1082,9 @@ Transform:
   m_Children:
   - {fileID: 8754747122668898517}
   - {fileID: 2162283649906459703}
-  - {fileID: 926500664623954129}
+  - {fileID: 3441826983647925525}
   m_Father: {fileID: 2536687082841781860}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6060499893835497848
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3025598422962279154}
-  m_Mesh: {fileID: 4300000, guid: 40b46e7ed82e70445890c1924ea462f0, type: 2}
---- !u!23 &7703849465527499132
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3025598422962279154}
-  m_Enabled: 0
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: de5c96a03b0576842accde811e51979c, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &3131012515441210921
 GameObject:
   m_ObjectHideFlags: 0
@@ -1706,7 +1654,10 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
-  m_WarningMessage: 
+  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
+    are already bound by a Humanoid avatar. These transforms can only be changed
+    by Humanoid clips.\n\tTransform 'Left arm'\n\tTransform 'Left elbow'\n\tTransform
+    'Left shoulder'\n\tFrom animation clip 'HumanF@Rifle_Aim01'"
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -1754,6 +1705,7 @@ MonoBehaviour:
   layerFadeSpeed: 5
   airborneUpperBodyWeight: 0.5
   profile: {fileID: 11400000, guid: 705f4d967a9bb6246ad4d4021ac5f030, type: 2}
+  nativeWeaponAnimations: 0
 --- !u!114 &6927978561653587592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1915,8 +1867,8 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4328566049903781867}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.00042378902, y: 0.77124095, z: -0.00090646744}
-  m_Size: 2.500184
+  m_LocalReferencePoint: {x: -0.045611262, y: 0.76225436, z: 0.054619074}
+  m_Size: 2.5276024
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
@@ -1971,15 +1923,16 @@ MonoBehaviour:
   weaponRoot: {fileID: 4588616600538222451}
   firePoint: {fileID: 8754747122668898517}
   leftHandGrip: {fileID: 2162283649906459703}
-  originalRenderer: {fileID: 7703849465527499132}
+  originalRenderer: {fileID: 0}
   models:
   - {fileID: 3822721352435058876, guid: 269ce7574919a4a43ae6975541ff1b26, type: 3}
-  - {fileID: 3828704350036484592, guid: e746f73ffc36721458e1198aeec6772a, type: 3}
-  - {fileID: 6748978575368425858, guid: 5db75bbaf413f2c41995b7f29d3c8a79, type: 3}
-  - {fileID: 4171624621334490647, guid: ca67e99349acc3c45bef8993dddc13e4, type: 3}
+  - {fileID: 4789292115953376506, guid: bc1e0de90d27aa241872a831be670e54, type: 3}
+  - {fileID: 7029215721926385246, guid: cd15818eba557064e8787e967a528ffa, type: 3}
+  - {fileID: 4198705084344855113, guid: 50e16f59426d2b14fb1165f882a4db9c, type: 3}
   - {fileID: 7559546943921192459, guid: 7317777ab9dff3c49823d98a4d7ed784, type: 3}
-  authoredPreview: {fileID: 8606772448554909567}
+  authoredPreview: {fileID: 6082430039693546171}
   normalizeModelScale: 1
+  leftGripContactOffset: {x: -0.032276303, y: -0.027202887, z: -0.10762307}
 --- !u!1 &4357862485940253361
 GameObject:
   m_ObjectHideFlags: 0
@@ -2807,7 +2760,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6827679416496265546}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2520072, y: 0.009950382, z: -0.06171772, w: 0.9657041}
+  m_LocalRotation: {x: 0.17608368, y: 0.021888549, z: 0.029443659, w: 0.9836913}
   m_LocalPosition: {x: 3.5527137e-15, y: 0.24230868, z: -0.000000007450581}
   m_LocalScale: {x: 1, y: 1, z: 0.99999994}
   m_ConstrainProportionsScale: 0
@@ -3580,7 +3533,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8414928641061046552}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.039101038, y: -0.33310348, z: -0.07180891, w: 0.93933845}
+  m_LocalRotation: {x: -0.045194503, y: 0.02789357, z: 0.023683455, w: 0.9983078}
   m_LocalPosition: {x: -5.551115e-16, y: 0.07341513, z: -0.0000000027939682}
   m_LocalScale: {x: 1, y: 1, z: 0.99999994}
   m_ConstrainProportionsScale: 0
@@ -3824,7 +3777,7 @@ Transform:
   - {fileID: 3928033458006442767}
   m_Father: {fileID: 1268452687240486826}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &4790824087914723267
+--- !u!1001 &7017779430720805383
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -3907,15 +3860,15 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 269ce7574919a4a43ae6975541ff1b26, type: 3}
---- !u!4 &926500664623954129 stripped
+--- !u!4 &3441826983647925525 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5667773886475292434, guid: 269ce7574919a4a43ae6975541ff1b26,
     type: 3}
-  m_PrefabInstance: {fileID: 4790824087914723267}
+  m_PrefabInstance: {fileID: 7017779430720805383}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8606772448554909567 stripped
+--- !u!1 &6082430039693546171 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3822721352435058876, guid: 269ce7574919a4a43ae6975541ff1b26,
     type: 3}
-  m_PrefabInstance: {fileID: 4790824087914723267}
+  m_PrefabInstance: {fileID: 7017779430720805383}
   m_PrefabAsset: {fileID: 0}

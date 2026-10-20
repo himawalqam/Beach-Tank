@@ -1,0 +1,159 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    xmlns:tools="http://schemas.android.com/tools"
+4    package="com.unity3d.player" >
+5
+6    <uses-sdk android:minSdkVersion="22" />
+6-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml
+7
+8    <uses-permission android:name="android.permission.INTERNET" />
+8-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:3:3-65
+8-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:3:20-62
+9    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+9-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:4:3-77
+9-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:4:20-74
+10    <uses-permission
+10-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:5:3-95
+11        android:name="android.permission.QUERY_ALL_PACKAGES"
+11-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:5:20-72
+12        tools:node="remove" />
+12-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:5:73-92
+13    <uses-permission
+13-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:6:3-93
+14        android:name="android.permission.READ_PHONE_STATE"
+14-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:6:20-70
+15        tools:node="remove" />
+15-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:6:71-90
+16    <uses-permission
+16-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:7:3-97
+17        android:name="android.permission.ACCESS_FINE_LOCATION"
+17-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:7:20-74
+18        tools:node="remove" />
+18-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:7:75-94
+19    <uses-permission
+19-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:8:3-99
+20        android:name="android.permission.ACCESS_COARSE_LOCATION"
+20-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:8:20-76
+21        tools:node="remove" />
+21-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:8:77-96
+22
+23    <uses-feature android:glEsVersion="0x00030000" />
+23-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:9:3-52
+23-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:9:17-49
+24    <uses-feature
+24-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:10:3-91
+25        android:name="android.hardware.vulkan.version"
+25-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:10:17-63
+26        android:required="false" />
+26-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:10:64-88
+27    <uses-feature
+27-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:11:3-88
+28        android:name="android.hardware.touchscreen"
+28-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:11:17-60
+29        android:required="false" />
+29-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:11:61-85
+30    <uses-feature
+30-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:12:3-99
+31        android:name="android.hardware.touchscreen.multitouch"
+31-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:12:17-71
+32        android:required="false" />
+32-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:12:72-96
+33    <uses-feature
+33-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:13:3-108
+34        android:name="android.hardware.touchscreen.multitouch.distinct"
+34-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:13:17-80
+35        android:required="false" />
+35-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:13:81-105
+36
+37    <application
+37-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:14:3-29:17
+38        android:allowBackup="false"
+38-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:14:16-43
+39        android:enableOnBackInvokedCallback="true"
+39-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:14:80-122
+40        android:extractNativeLibs="true"
+40-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:14:123-155
+41        tools:replace="android:allowBackup" >
+41-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:14:44-79
+42        <meta-data
+42-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:15:5-69
+43            android:name="unity.splash-mode"
+43-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:15:16-48
+44            android:value="0" />
+44-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:15:49-66
+45        <meta-data
+45-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:16:5-74
+46            android:name="unity.splash-enable"
+46-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:16:16-50
+47            android:value="True" />
+47-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:16:51-71
+48        <meta-data
+48-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:17:5-78
+49            android:name="unity.launch-fullscreen"
+49-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:17:16-54
+50            android:value="True" />
+50-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:17:55-75
+51        <meta-data
+51-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:18:5-84
+52            android:name="unity.render-outside-safearea"
+52-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:18:16-60
+53            android:value="True" />
+53-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:18:61-81
+54        <meta-data
+54-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:19:5-81
+55            android:name="notch.config"
+55-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:19:16-43
+56            android:value="portrait|landscape" />
+56-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:19:44-78
+57        <meta-data
+57-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:20:5-84
+58            android:name="unity.auto-report-fully-drawn"
+58-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:20:16-60
+59            android:value="true" />
+59-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:20:61-81
+60
+61        <activity
+61-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:5-28:16
+62            android:name="com.unity3d.player.UnityPlayerActivity"
+62-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:15-68
+63            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
+63-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:209-390
+64            android:exported="true"
+64-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:69-92
+65            android:hardwareAccelerated="false"
+65-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:426-461
+66            android:launchMode="singleTask"
+66-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:177-208
+67            android:resizeableActivity="false"
+67-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:391-425
+68            android:screenOrientation="userLandscape"
+68-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:135-176
+69            android:theme="@style/UnityThemeSelector" >
+69-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:21:93-134
+70            <intent-filter>
+70-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:22:7-25:23
+71                <category android:name="android.intent.category.LAUNCHER" />
+71-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:23:9-69
+71-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:23:19-66
+72
+73                <action android:name="android.intent.action.MAIN" />
+73-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:24:9-61
+73-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:24:17-58
+74            </intent-filter>
+75
+76            <meta-data
+76-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:26:7-82
+77                android:name="unityplayer.UnityActivity"
+77-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:26:18-58
+78                android:value="true" />
+78-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:26:59-79
+79            <meta-data
+79-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:27:7-70
+80                android:name="notch_support"
+80-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:27:18-46
+81                android:value="true" />
+81-->E:\PrivateFile\UnityProject\Beach Tank\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\AndroidManifest.xml:27:47-67
+82        </activity>
+83    </application>
+84
+85</manifest>

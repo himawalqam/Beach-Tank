@@ -1,0 +1,17 @@
+default | Arisa | 应急救护 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+summer | Souta | 海浪脉冲 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+tide | Yong | 武器超载 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+pirate | Elle | 海市诱饵 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+polyart | 铁卫 · Polyart | 电磁护盾 | Assets/Animations/PlayerGameplay.controller
+casual | Futaba | 海浪脉冲 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+baka | Baka | 武器超载 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+mike | Mike | 爆破榴弹 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+mona | Mona | 应急救护 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+ryan | Ryan | 猎杀标记 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+stylized | Aoi | 寒潮领域 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+tactical | Tactical | 部署哨戒炮 | Assets/Gameplay/RifleAnimations/RifleGameplay.controller
+PASS references Assets/Scenes/BeachMainMenu.unity
+PASS references Assets/Scenes/SampleScene.unity
+PASS references Assets/Scenes/KingdomBattle.unity
+PASS 16899 components / 31366 serialized object-reference fields; no missing or cross-scene references
+isPlaying=False; compiling=False; activeScene=Assets/Scenes/BeachMainMenu.unity

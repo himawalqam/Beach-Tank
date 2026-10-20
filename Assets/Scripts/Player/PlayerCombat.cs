@@ -38,7 +38,8 @@ public class PlayerCombat : MonoBehaviour
     public int MaxAmmo => maxAmmo;
     public string WeaponTitle => BeachWeaponCatalog.Title(equippedWeapon);
     public FireMode CurrentFireMode => currentFireMode;
-    public float ReloadProgress => IsReloading ? Mathf.Clamp01((Time.time - reloadStartedAt) / Mathf.Max(0.01f, reloadTime)) : 0f;
+    public float ReloadDuration => reloadTime * (Time.time < precisionBuffUntil ? .7f : 1f) * (OverclockRemaining > 0f ? .75f : 1f);
+    public float ReloadProgress => IsReloading ? Mathf.Clamp01((Time.time - reloadStartedAt) / Mathf.Max(0.01f, ReloadDuration)) : 0f;
     [Header("Burst (三连发) 参数")]
     [SerializeField] private int burstCount = 3;
     [SerializeField] private float burstInterval = 0.2f;
@@ -120,6 +121,9 @@ public class PlayerCombat : MonoBehaviour
     { characterReload = Mathf.Clamp(reload, 0.6f, 1.2f); characterRecoil = Mathf.Clamp(recoil, 0.5f, 1.2f); }
     public void ConfigureAdventure(int weapon, int level)
     {
+        var animation = playerAnimation != null ? playerAnimation : GetComponent<PlayerAnimation>();
+        weapon = BeachWeaponCatalog.ForCharacter(animation != null && animation.UsesNativeWeaponAnimations ? "polyart" : "", weapon);
+        if (equippedWeapon != weapon) { consecutiveHits = aimedHits = 0; streakTarget = null; }
         equippedWeapon = Mathf.Clamp(weapon, 0, BeachWeaponCatalog.Count - 1);
         currentFireMode = EquippedMode;
         var visuals = GetComponent<BeachWeaponVisuals>();
@@ -205,6 +209,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void HandleSpineBending()
     {
+        if (playerAnimation != null && playerAnimation.UsesNativeWeaponAnimations) { HandleNativeWeaponAim(); return; }
         // Humanoid weapons are aimed and gripped in the Animator IK pass, before solving both arms.
         // Rotating the gun here afterwards would detach the solved left hand from its grip.
         if (weaponPose != null && weaponPose.HasGrip) return;
@@ -233,6 +238,21 @@ public class PlayerCombat : MonoBehaviour
 
             AlignWeaponToAim(spineBendWeight);
         }
+    }
+
+    private void HandleNativeWeaponAim()
+    {
+        playerAnimation.AlignNativeIdleUpperBody(rightArmBone, leftArmBone);
+        if (aimCamera == null) aimCamera = Camera.main;
+        if (aimCamera == null || spineBone == null) return;
+        bool aiming = IsShooting || playerController != null && playerController.IsAiming;
+        spineBendWeight = Mathf.Lerp(spineBendWeight, aiming ? 1f : 0f, Time.deltaTime * 15f);
+        float pitch = Mathf.DeltaAngle(0f, aimCamera.transform.eulerAngles.x) * spineBendWeight;
+        // Native weapon helpers are siblings of the chest, not children of its animated hand bones.
+        Vector3 pivot = spineBone.position;
+        spineBone.Rotate(transform.right, pitch, Space.World);
+        if (rightArmBone != null) rightArmBone.RotateAround(pivot, transform.right, pitch);
+        if (leftArmBone != null) leftArmBone.RotateAround(pivot, transform.right, pitch);
     }
 
     private void AlignWeaponToAim(float weight)
@@ -275,7 +295,7 @@ public class PlayerCombat : MonoBehaviour
         reloadStartedAt = Time.time;
         shootActionTimer = 0f;
         playerAnimation.PlayForce("Reload", 1);
-        Invoke(nameof(FinishReload), reloadTime * (Time.time < precisionBuffUntil ? .7f : 1f) * (OverclockRemaining > 0f ? .75f : 1f));
+        Invoke(nameof(FinishReload), ReloadDuration);
     }
 
     private void FinishReload()
@@ -370,6 +390,11 @@ public class PlayerCombat : MonoBehaviour
             return origin.position + origin.forward * shotRange;
         }
         Ray camRay = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        // Ignore camera-side foreground and extreme close-range parallax; muzzle traces still block nearby cover.
+        Vector3 aimOrigin = firePoint != null ? firePoint.position : transform.position + Vector3.up;
+        float startDistance = Mathf.Max(0f, Vector3.Dot(aimOrigin - camRay.origin, camRay.direction));
+        startDistance += Mathf.Max(1f, Vector3.Distance(aimOrigin, camRay.GetPoint(startDistance)));
+        camRay.origin = camRay.GetPoint(startDistance);
         if (hitscan.TryGetHit(camRay, shotRange, hitMask, transform, out RaycastHit hit)) return hit.point;
         return camRay.GetPoint(shotRange);
     }
@@ -486,6 +511,12 @@ public class PlayerCombat : MonoBehaviour
             DischargeElectric(hp,hit.point,electricPower);
         }
         if (streakTarget == hp) consecutiveHits++; else { streakTarget = hp; consecutiveHits = 1; aimedHits = 0; }
+        if (equippedWeapon == BeachWeaponCatalog.IronGuard && consecutiveHits % (mastery >= 3 ? 2 : 3) == 0 && !hp.IsDead)
+        {
+            hp.TakeDamage(damage);
+            if (!hp.IsDead && boss == null) hp.GetComponent<EnemyAI>().InterruptAttack(.6f);
+            BeachVfx.Play(BeachVfx.Cue.Impact, hit.point, hit.normal);
+        }
         if (pelletTarget == hp) pelletHits++; else if (pelletTarget == null) { pelletTarget = hp; pelletHits = 1; }
         if (equippedWeapon == 1 && mastery >= 3 && consecutiveHits % 8 == 0 && !hp.IsDead) hp.TakeDamage(damage * .5f);
         if (equippedWeapon == 0 && mastery >= 3 && shotAiming) { aimedHits++; if (aimedHits >= 4) precisionBuffUntil = Time.time + 4f; }
@@ -627,8 +658,8 @@ public class PlayerCombat : MonoBehaviour
         fireRateAuto = runFireRate;
         fireRateSingle = runFireRate;
         burstInterval = runFireRate;
-        maxAmmo = Mathf.Max(1, weapon.Magazine + (equippedWeapon==1 && mastery>=1 ? 8 : 0) + (equippedWeapon==4 && mastery>=1 ? 4 : 0) + run.Level(BeachUpgrade.Magazine)*6 - (loadout != null && loadout.Module(1) ? 6 : 0));
-        reloadTime = weapon.Reload * (1f-run.Level(BeachUpgrade.Reload)*.15f) * characterReload * (equippedWeapon==2 && mastery>=2 ? .8f : 1f) * (equippedWeapon==4 && mastery>=2 ? .85f : 1f);
+        maxAmmo = Mathf.Max(1, weapon.Magazine + (equippedWeapon==1 && mastery>=1 ? 8 : 0) + (equippedWeapon==4 && mastery>=1 ? 4 : 0) + (equippedWeapon==BeachWeaponCatalog.IronGuard && mastery>=1 ? 12 : 0) + run.Level(BeachUpgrade.Magazine)*6 - (loadout != null && loadout.Module(1) ? 6 : 0));
+        reloadTime = weapon.Reload * (1f-run.Level(BeachUpgrade.Reload)*.15f) * characterReload * (equippedWeapon==2 && mastery>=2 ? .8f : 1f) * ((equippedWeapon==4 || equippedWeapon==BeachWeaponCatalog.IronGuard) && mastery>=2 ? .85f : 1f);
         runRecoilMultiplier = (1f-run.Level(BeachUpgrade.Recoil)*.2f) * characterRecoil * (equippedWeapon==0 && mastery>=1 ? .75f : 1f);
         ammo.SetCapacity(maxAmmo); // No free wave-end refill; finite supply persists throughout this run.
         nextFireTime = Time.time;

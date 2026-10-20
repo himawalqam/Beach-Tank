@@ -32,17 +32,17 @@ public sealed class BeachShopPresentation : MonoBehaviour
             var outline = image.GetComponent<Outline>(); if (outline != null) outline.enabled = false;
         }
     }
-    public void Layout(Transform card)
+    public void Layout(Transform card, bool compact = false)
     {
         Region(card.Find("DetailArtSlot"),.705f,.545f,.949f,.762f);
         Region(card.Find("DetailMark"),.681f,.793f,.698f,.824f);
         for (int i=0;i<entryArt.Length;i++)
         {
             if (entryArt[i] == null) continue;
-            Region(entryArt[i].transform.parent,.07f,.41f,.93f,.95f);
+            Region(entryArt[i].transform.parent,.07f,compact?.53f:.41f,.93f,.95f);
             var title=entryBackgrounds[i].GetComponentInChildren<TextMeshProUGUI>(true);
-            Region(title.transform,.055f,.075f,.945f,.37f);
-            title.fontSizeMax=23;title.fontSizeMin=17;title.fontSize=23;
+            Region(title.transform,.055f,compact?.08f:.075f,.945f,compact?.49f:.37f);
+            title.fontSizeMax=compact?21:23;title.fontSizeMin=compact?15:17;title.fontSize=title.fontSizeMax;
             title.alignment=TextAlignmentOptions.Center;
         }
         for (int i=0;i<tabBackgrounds.Length;i++)

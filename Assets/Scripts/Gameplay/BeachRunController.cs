@@ -63,12 +63,15 @@ public sealed class BeachRunController : MonoBehaviour
     public bool CanDash => chapterMission == null || !chapterMission.IsExplosiveCargo;
     public BeachProgress Progress => progress;
     public BeachLoadoutState LoadoutForRun => BeachSceneFlow.Practice != null ? BeachSceneFlow.Practice.Loadout : progress != null ? BeachLoadoutAccess.Current(progress) : new BeachLoadoutState();
-    public int EquippedWeapon => BeachSceneFlow.Practice != null ? BeachSceneFlow.Practice.Weapon : BeachEconomy.SelectedWeapon(progress);
+    public int EquippedWeapon => BeachWeaponCatalog.ForCharacter(CharacterId, BeachSceneFlow.Practice != null ? BeachSceneFlow.Practice.Weapon : BeachEconomy.SelectedWeapon(progress,CharacterId));
     public BeachCharacterCatalog Characters => characters;
     public string CharacterId => profile != null ? profile.selectedCharacter : "default";
     public bool AdPlaceholderOpen => view != null && view.AdPlaceholderOpen;
     public bool CrystalConfirmationOpen => view != null && view.CrystalConfirmationOpen;
     public bool AmmoRefillAvailable => initialized && combat != null && combat.TotalAmmo == 0 && run.Phase == BeachRunPhase.Combat;
+    public bool CanRequestAmmoReward => initialized && run.Phase == BeachRunPhase.Supply && ammoOnlySupply && !run.IsTacticalPrototype
+        && combat != null && combat.TotalAmmo == 0 && playerHealth != null && !playerHealth.IsDead && !AdPlaceholderOpen && !CrystalConfirmationOpen
+        && ads != null && ads.CanShow && rewards != null && rewards.CanOffer(BeachRewardPlacement.AmmoRefill, BeachRewardService.UtcDay);
     public BeachChapterMission InteractionMission => chapterMission;
     public bool InteractionInputEnabled => run.Phase == BeachRunPhase.Combat && input != null && input.GameplayEnabled && playerHealth != null && !playerHealth.IsDead && !AdPlaceholderOpen && !CrystalConfirmationOpen;
     public bool CanHoldInteraction => InteractionInputEnabled && chapterMission != null && chapterMission.HoldInteractionAvailable;
@@ -170,6 +173,14 @@ public sealed class BeachRunController : MonoBehaviour
         if (BeachSceneFlow.Consume(out chapter, out resumeRequested)) { selectedChapter = chapter; tacticalPrototypeRequested = BeachSceneFlow.TacticalPrototype; StartRun(); }
         else
         {
+#if UNITY_EDITOR
+            if (useStandaloneHub)
+            {
+                selectedChapter = gameObject.scene.name == BeachSceneFlow.KingdomScene ? 13 : 1;
+                StartRun();
+                return;
+            }
+#endif
             Present();
             if (useStandaloneHub) { view.gameObject.SetActive(false); BeachSceneFlow.ReturnToHub(); }
             else selectedChapter = 1;
@@ -317,7 +328,7 @@ public sealed class BeachRunController : MonoBehaviour
     {
         playerHealth.SetStageSafe(false);
         onboarding.Skip();
-        combat.ApplyRunStats(run, progress.Mastery(BeachEconomy.SelectedWeapon(progress)));
+        combat.ApplyRunStats(run, progress.Mastery(EquippedWeapon));
         player.SetRunMovementBonus(run.Level(BeachUpgrade.Movement));
         lastLiving = lastPending = -1;
         director.SetStage(run.Chapter,run.Wave);
@@ -417,7 +428,7 @@ public sealed class BeachRunController : MonoBehaviour
     private void FinishBuild()
     {
         bool midWave = run.MidWaveBuild; if (!run.CompleteBuild()) return;
-        if (midWave) { combat.ApplyRunStats(run, progress.Mastery(BeachEconomy.SelectedWeapon(progress))); Present(); } else StartWave();
+        if (midWave) { combat.ApplyRunStats(run, progress.Mastery(EquippedWeapon)); Present(); } else StartWave();
         SaveCheckpoint();
     }
     public void RequestBuildReroll()
@@ -586,7 +597,7 @@ public sealed class BeachRunController : MonoBehaviour
     {
         if (run.IsTacticalPrototype) return;
         if (AdPlaceholderOpen || (run.Phase != BeachRunPhase.Menu && run.Phase != BeachRunPhase.Victory && run.Phase != BeachRunPhase.Defeat)) return;
-        if (progress.BuyMastery(BeachEconomy.SelectedWeapon(progress)))
+        if (progress.BuyMastery(EquippedWeapon))
         {
             if (!BeachProgressStore.Save(progress)) progress.CopyFrom(BeachProgressStore.Load());
             else if (soundscape != null) soundscape.Play(BeachAudioCue.Collect);
@@ -632,6 +643,28 @@ public sealed class BeachRunController : MonoBehaviour
         FinishSupply();
     }
     public void ReopenAmmoRefill() { if (AmmoRefillAvailable) OpenSupply(); }
+    public void RequestAmmoReward()
+    {
+        if (!isActiveAndEnabled || !CanRequestAmmoReward) return;
+        int chapter = run.Chapter, wave = run.Wave;
+        int token = rewards.TryBegin(BeachRewardPlacement.AmmoRefill, BeachRewardService.UtcDay); if (token == 0) return;
+        view.ShowRewardAd(ads, "完整观看视频 · 免费补充备弹 +" + BeachEconomy.AmmoRefillAmount);
+        ads.Request(watched => CompleteAmmoReward(token, chapter, wave, watched));
+    }
+    private void CompleteAmmoReward(int token, int chapter, int wave, bool watched)
+    {
+        if (this == null || !isActiveAndEnabled || run.Phase != BeachRunPhase.Supply || !ammoOnlySupply || run.Chapter != chapter || run.Wave != wave
+            || playerHealth == null || playerHealth.IsDead || combat == null) return;
+        bool granted = rewards.Complete(token, watched, BeachRewardService.UtcDay, p => combat.TotalAmmo == 0 && combat.AddReserveAmmo(BeachEconomy.AmmoRefillAmount) > 0);
+        if (!watched && !string.IsNullOrEmpty(ads.LastError)) { view.ShowAdError(ads.LastError); return; }
+        view.HideAdPlaceholder();
+        if (granted)
+        {
+            if (soundscape != null) soundscape.Play(BeachAudioCue.Collect);
+            FinishSupply(); SaveCheckpoint();
+        }
+        else view.ShowSupply(combat, playerHealth, waterRefuge, "视频未完整观看 · 未补充弹药 · 可重试或使用金币", ammoOnlySupply, progress.Coins, progress.Crystals);
+    }
     public bool TryRepairBoat(BeachEscortMission escort)
     {
         if (run.Phase != BeachRunPhase.Combat || escort == null || !escort.CanRepair || !TryPay(BeachEconomy.BoatRepairCost)) return false;

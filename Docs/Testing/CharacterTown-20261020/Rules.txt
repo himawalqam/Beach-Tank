@@ -1,0 +1,121 @@
+120 character/resource/save checks passed.
+PASS Chapter dash use 1
+PASS Chapter dash use 2
+PASS Chapter dash use 3
+PASS Chapter dash use 4
+PASS Chapter dash use 5
+PASS Five-dash hard limit applies with energy still available
+PASS Shield budget use 0
+PASS Shield budget use 1
+PASS Shield budget use 2
+PASS Three-skill hard limit applies regardless of affordable cost
+PASS Crystal refill restores half of exhausted counts rounded upward
+PASS Insufficient energy permits refill without consuming a failed activation
+PASS Dash refill adds 50 and rejects an unnecessary second purchase
+PASS Skill refill adds 50 and rejects an unnecessary second purchase
+PASS Restored counts never exceed their chapter capacity
+PASS Previously used ads do not block a paid crystal refill
+PASS New chapter resets energy, use counts and ad quotas
+PASS Invalid cost cannot generate energy or consume uses
+PASS Recovery offered only alive below 50 percent
+PASS Recovery is a free one-shot choice, not a permanent build slot
+PASS Arisa restored skill
+PASS Arisa is freely available in developer builds
+PASS Arisa restored starter access
+PASS Souta restored skill
+PASS Souta is freely available in developer builds
+PASS Souta restored starter access
+PASS Yong restored skill
+PASS Yong is freely available in developer builds
+PASS Yong restored starter access
+PASS Elle retains its distinct skill
+PASS Elle is freely available in developer builds
+PASS Elle charges crystals only
+PASS Elle cannot be charged twice
+PASS 铁卫 · Polyart retains its distinct skill
+PASS 铁卫 · Polyart is freely available in developer builds
+PASS 铁卫 · Polyart charges crystals only
+PASS 铁卫 · Polyart cannot be charged twice
+PASS Futaba retains its distinct skill
+PASS Futaba is freely available in developer builds
+PASS Starter has baseline traits
+PASS Baka retains its distinct skill
+PASS Baka is freely available in developer builds
+PASS Baka charges crystals only
+PASS Baka cannot be charged twice
+PASS Mike retains its distinct skill
+PASS Mike is freely available in developer builds
+PASS Mike charges crystals only
+PASS Mike cannot be charged twice
+PASS Mona retains its distinct skill
+PASS Mona is freely available in developer builds
+PASS Mona charges crystals only
+PASS Mona cannot be charged twice
+PASS Ryan retains its distinct skill
+PASS Ryan is freely available in developer builds
+PASS Ryan charges crystals only
+PASS Ryan cannot be charged twice
+PASS Aoi retains its distinct skill
+PASS Aoi is freely available in developer builds
+PASS Aoi charges crystals only
+PASS Aoi cannot be charged twice
+PASS Tactical retains its distinct skill
+PASS Tactical is freely available in developer builds
+PASS Tactical charges crystals only
+PASS Tactical cannot be charged twice
+PASS Twelve active characters, nine skill behaviors
+PASS Purchase rejects caller-supplied discount
+PASS Chapter 1 milestone eligibility and repeat protection
+PASS Chapter 2 milestone eligibility and repeat protection
+PASS Chapter 3 milestone eligibility and repeat protection
+PASS Chapter 4 milestone eligibility and repeat protection
+PASS Chapter 5 milestone eligibility and repeat protection
+PASS Chapter 6 milestone eligibility and repeat protection
+PASS Chapter 7 milestone eligibility and repeat protection
+PASS Chapter 8 milestone eligibility and repeat protection
+PASS Chapter 9 milestone eligibility and repeat protection
+PASS Chapter 10 milestone eligibility and repeat protection
+PASS Chapter 11 milestone eligibility and repeat protection
+PASS Chapter 12 milestone eligibility and repeat protection
+PASS Chapter 13 milestone eligibility and repeat protection
+PASS Chapter 14 milestone eligibility and repeat protection
+PASS Chapter 15 milestone eligibility and repeat protection
+PASS Chapter 16 milestone eligibility and repeat protection
+PASS Chapter 17 milestone eligibility and repeat protection
+PASS Chapter 18 milestone eligibility and repeat protection
+PASS Chapter 19 milestone eligibility and repeat protection
+PASS Chapter 20 milestone eligibility and repeat protection
+PASS Chapter 21 milestone eligibility and repeat protection
+PASS Chapter 22 milestone eligibility and repeat protection
+PASS Chapter 23 milestone eligibility and repeat protection
+PASS Chapter 24 milestone eligibility and repeat protection
+PASS Chapter 25 milestone eligibility and repeat protection
+PASS Only five one-crystal first-clear rewards exist
+PASS Milestone receipt survives wallet reload
+PASS Failed milestone save leaves live wallet unchanged
+PASS Failed milestone can be retried
+PASS Retry commits one reward only
+PASS Independent version 6 wallet fixture preserved
+PASS Interrupted historic milestone migration survives version upgrade
+PASS Previously cleared milestones get no duplicate grants
+PASS Compact profile roundtrip
+PASS Chapter resources are not persisted in the profile
+PASS In-session resource capture remains available
+PASS Corrupt dash use count rejected
+PASS Negative skill use count rejected
+PASS Unknown activation schema rejected
+PASS No chapter world state is serialized
+PASS Invalid health rejected
+PASS Zero health cannot silently resume combat
+PASS Dead save retains revive requirement
+PASS Independent old JSON checkpoint omits additive usage fields
+PASS Old checkpoint derives activations from saved character cost
+PASS Migration is idempotent
+PASS Invalid legacy energy rejected before migration
+PASS Invalid history never becomes a valid usage schema
+PASS Legacy verified ad energy is included and partial costs round upward
+PASS Checkpoints predating resource history receive initial chapter use limits
+PASS Cancelled energy ad grants neither energy nor usage
+PASS Energy ads are unavailable after crystal refill replaces them
+PASS Duplicate energy callback rejected
+PASS Late verified ad callback cannot override the chapter use limit

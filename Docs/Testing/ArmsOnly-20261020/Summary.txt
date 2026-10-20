@@ -1,0 +1,5 @@
+PASS BodyOwnership: 52715 arms-only shooting/body/head/locomotion/IK checks passed; real Animator in Edit Mode.
+PASS StandingAndArms: 1448 retained full-body/idle holding/side running/IK/state transition checks passed; three modes; real Animator in Edit Mode.
+PASS ImmediateFire: 366 immediate-fire checks passed: all 11 Humanoids / three modes; real Animator and ammunition routine, no Play Mode.
+PASS Ownership: 2967 real Animator/IK checks in disposable Edit Mode fixtures; no Play Mode.
+PASS Aim: 3993 vertical look/fire/grip checks across five weapons, plus inventory compatibility; no Play Mode

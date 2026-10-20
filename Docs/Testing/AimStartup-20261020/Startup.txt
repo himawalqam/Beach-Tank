@@ -1,0 +1,40 @@
+PASS No forced start scene after compilation
+PASS Scene contains its run controller: SampleScene
+PASS Actual standalone scene configuration: SampleScene
+PASS Actual Start enters the expected chapter: SampleScene direct editor start 1
+PASS Gameplay and UI enabled: SampleScene direct editor start 1
+PASS No menu or other scene transition queued: SampleScene direct editor start 1
+PASS Active scene retained: SampleScene direct editor start 1
+PASS Editor configuration retains current-scene startup: SampleScene direct editor start 1
+PASS Selected player has no missing scripts: SampleScene direct editor start 1
+PASS Selected player has weapon and crosshair references: SampleScene direct editor start 1
+PASS Scene contains its run controller: SampleScene
+PASS Actual standalone scene configuration: SampleScene
+PASS Actual Start enters the expected chapter: SampleScene explicit chapter 2
+PASS Gameplay and UI enabled: SampleScene explicit chapter 2
+PASS No menu or other scene transition queued: SampleScene explicit chapter 2
+PASS Active scene retained: SampleScene explicit chapter 2
+PASS Editor configuration retains current-scene startup: SampleScene explicit chapter 2
+PASS Selected player has no missing scripts: SampleScene explicit chapter 2
+PASS Selected player has weapon and crosshair references: SampleScene explicit chapter 2
+PASS Scene contains its run controller: KingdomBattle
+PASS Actual standalone scene configuration: KingdomBattle
+PASS Actual Start enters the expected chapter: KingdomBattle direct editor start 13
+PASS Gameplay and UI enabled: KingdomBattle direct editor start 13
+PASS No menu or other scene transition queued: KingdomBattle direct editor start 13
+PASS Active scene retained: KingdomBattle direct editor start 13
+PASS Editor configuration retains current-scene startup: KingdomBattle direct editor start 13
+PASS Selected player has no missing scripts: KingdomBattle direct editor start 13
+PASS Selected player has weapon and crosshair references: KingdomBattle direct editor start 13
+PASS Scene contains its run controller: KingdomBattle
+PASS Actual standalone scene configuration: KingdomBattle
+PASS Actual Start enters the expected chapter: KingdomBattle explicit chapter 14
+PASS Gameplay and UI enabled: KingdomBattle explicit chapter 14
+PASS No menu or other scene transition queued: KingdomBattle explicit chapter 14
+PASS Active scene retained: KingdomBattle explicit chapter 14
+PASS Editor configuration retains current-scene startup: KingdomBattle explicit chapter 14
+PASS Selected player has no missing scripts: KingdomBattle explicit chapter 14
+PASS Selected player has weapon and crosshair references: KingdomBattle explicit chapter 14
+PASS Real user saves preserved
+PASS Original active scene restored
+PASS Never entered Play Mode

@@ -39,6 +39,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     private BeachCrystalConfirmation crystalConfirmation;
     public bool CrystalConfirmationOpen => crystalConfirmation != null && crystalConfirmation.IsOpen;
     public BeachProfile Profile => profile;
+    public string CharacterId => profile != null ? profile.selectedCharacter : BeachCharacterCatalog.DefaultId;
     public BeachProgress Progress => progress;
     public BeachCharacterCatalog Characters => characters;
     public void RefreshMenu() => Render();
@@ -118,7 +119,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         }
         var hero = characters.Find(profile.selectedCharacter);
         if (heroPortrait != null && hero != null) heroPortrait.sprite = hero.portrait;
-        if (heroName != null && hero != null) heroName.text = hero.title + "\n<size=80%>" + BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress)) + " · 已就绪</size>";
+        if (heroName != null && hero != null) heroName.text = hero.title + "\n<size=80%>" + BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress,CharacterId)) + " · 已就绪</size>";
         BeachChapterDefinition definition = BeachChapterCatalog.Get(chapter);
         chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title + "\n三阶段任务 · 通关后结算金币";
         if (chapterMenu != null)
@@ -181,7 +182,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     private void ClaimWeapon()
     {
-        if (busy || !BeachEconomy.CanUpgrade(progress)) return;
+        if (busy || !BeachEconomy.CanUpgrade(progress,CharacterId)) return;
         PurchaseUpgrade();
     }
     public static int CharacterCost(int index) => BeachEconomy.CharacterCost(index);
@@ -214,16 +215,16 @@ public sealed class BeachMainMenu : MonoBehaviour
     }
     public bool PurchaseWeapon(int index)
     {
-        if (busy) return false;
+        if (busy || !BeachWeaponCatalog.CanUse(CharacterId,index)) return false;
         if (BeachRuntimeCapabilities.DeveloperVersion)
         {
-            bool selected = BeachEconomy.SelectWeapon(progress,index); if (selected) Render(); return selected;
+            bool selected = BeachEconomy.SelectWeapon(progress,index,CharacterId); if (selected) Render(); return selected;
         }
         return CommitShop(p => p.OwnsWeapon(index) ? p.SelectWeapon(index) : p.BuyWeapon(index));
     }
     public bool PurchaseUpgrade()
     {
-        return CommitShop(p => p.BuyMastery(BeachEconomy.SelectedWeapon(p)));
+        return CommitShop(p => p.BuyMastery(BeachEconomy.SelectedWeapon(p,CharacterId)));
     }
     public bool CommitShop(System.Func<BeachProgress, bool> transaction)
     {

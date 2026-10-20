@@ -27,6 +27,7 @@ public sealed class BeachProgress
         Crystals = Math.Max(0, crystals);
         WeaponMask = (weapons & ((1 << BeachWeaponCatalog.Count) - 1)) | 1;
         CharacterMask = (characters & ((1 << CharacterCount) - 1)) | 1;
+        if (OwnsCharacter(4)) WeaponMask |= 1 << BeachWeaponCatalog.IronGuard;
         SelectedWeapon = Mathf.Clamp(selected, 0, BeachWeaponCatalog.Count - 1);
         if (!OwnsWeapon(SelectedWeapon)) SelectedWeapon = 0;
         if (mastery != null) for (int i = 0; i < Math.Min(mastery.Length, weaponMastery.Length); i++)
@@ -56,18 +57,20 @@ public sealed class BeachProgress
     public bool GrantCharacter(int index)
     {
         if (index < 0 || index >= CharacterCount || OwnsCharacter(index)) return false;
-        CharacterMask |= 1 << index; return true;
+        CharacterMask |= 1 << index;
+        if (index == 4) WeaponMask |= 1 << BeachWeaponCatalog.IronGuard;
+        return true;
     }
-    public bool SelectWeapon(int index) { if (!OwnsWeapon(index)) return false; SelectedWeapon = index; return true; }
+    public bool SelectWeapon(int index) { if (!OwnsWeapon(index) || index == BeachWeaponCatalog.IronGuard && !OwnsCharacter(4)) return false; SelectedWeapon = index; return true; }
     public bool BuyMastery() => BuyMastery(SelectedWeapon);
     public bool BuyMastery(int index)
     {
-        if (!OwnsWeapon(index) || Mastery(index) >= MaxMastery || !TrySpendCoins(BeachEconomy.MasteryCost(Mastery(index)))) return false;
+        if (!OwnsWeapon(index) || index == BeachWeaponCatalog.IronGuard && !OwnsCharacter(4) || Mastery(index) >= MaxMastery || !TrySpendCoins(BeachEconomy.MasteryCost(Mastery(index)))) return false;
         weaponMastery[index]++; return true;
     }
     public bool BuyWeapon(int index, bool coins = false)
     {
-        if (index < 1 || index >= BeachWeaponCatalog.Count || OwnsWeapon(index)) return false;
+        if (index < 1 || index >= BeachWeaponCatalog.Count || index == BeachWeaponCatalog.IronGuard || OwnsWeapon(index)) return false;
         if (coins || index == 4) { if (!TrySpendCoins(BeachWeaponCatalog.CoinCost(index))) return false; }
         else if (!TrySpendCrystals(BeachWeaponCatalog.Cost(index))) return false;
         WeaponMask |= 1 << index; SelectedWeapon = index; return true;
@@ -84,7 +87,7 @@ public sealed class BeachProgress
     {
         if (index < 3 || index >= CharacterCount || index == BeachCharacterCatalog.DefaultIndex || OwnsCharacter(index) || cost != BeachEconomy.CharacterCost(index)) return false;
         bool paid = BeachEconomy.CharacterUsesCrystals(index) ? TrySpendCrystals(cost) : TrySpendCoins(cost);
-        if (!paid) return false; CharacterMask |= 1 << index; return true;
+        if (!paid) return false; return GrantCharacter(index);
     }
     public bool ClaimMilestone(int chapter)
     {

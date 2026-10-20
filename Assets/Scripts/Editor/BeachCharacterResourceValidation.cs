@@ -37,9 +37,11 @@ public static class BeachCharacterResourceValidation
         {
             if (!entry.Available) continue;
             int index = Array.IndexOf(catalog.characters, entry); var definition = BeachCharacterAbilities.Get(entry.id); available++;
-            check(kinds.Add(definition.Skill), entry.title + " has a distinct skill");
+            if (index >= 3) check(kinds.Add(definition.Skill), entry.title + " retains its distinct skill");
+            else check(definition.Skill == (index == 0 ? BeachCharacterSkill.Medic : index == 1 ? BeachCharacterSkill.Pulse : BeachCharacterSkill.Overclock), entry.title + " restored skill");
             check(BeachEconomy.OwnsCharacter(new BeachProgress(), index, true), entry.title + " is freely available in developer builds");
             if (entry.isDefault) check(entry.healthMultiplier == 1f && entry.movementMultiplier == 1f && entry.reloadMultiplier == 1f && entry.recoilMultiplier == 1f, "Starter has baseline traits");
+            else if (index < 3) check(BeachEconomy.OwnsCharacter(new BeachProgress(), index, false) && BeachEconomy.CharacterCost(index) == 0, entry.title + " restored starter access");
             else
             {
                 var bank = new BeachProgress(coins: 10000, crystals: 100);
@@ -49,6 +51,9 @@ public static class BeachCharacterResourceValidation
             }
         }
         check(available == 9 && kinds.Count == 9, "Nine active characters, nine skill behaviors");
+        for (int i = 0; i < 3; i++)
+            check(catalog.characters[i].Retired && !catalog.characters[i].Available && catalog.Find(catalog.characters[i].id) == null
+                && !BeachEconomy.OwnsCharacter(new BeachProgress(), i, true) && !BeachEconomy.OwnsCharacter(new BeachProgress(), i, false), "Retired character cannot be selected in either build " + i);
         var wrongPrice = new BeachProgress(crystals: 100); check(!wrongPrice.BuyCharacter(3, 1) && wrongPrice.Crystals == 100, "Purchase rejects caller-supplied discount");
         var wallet = new BeachProgress(); int awards = 0;
         for (int chapter = 1; chapter <= 25; chapter++)
@@ -106,7 +111,7 @@ public static class BeachCharacterResourceValidation
     }
     private static string VersionSixWallet()
     {
-        var mastery = new int[BeachWeaponCatalog.Count];
+        var mastery = new int[4]; // Version 6 predates the fifth weapon.
         string values = "6:77:9:1:0:1:20261008:2:0"; foreach (int level in mastery) values += ":" + level;
         uint hash = 2166136261; foreach (char c in values) { hash ^= c; hash = unchecked(hash * 16777619); }
         return "{\"version\":6,\"coins\":77,\"crystals\":9,\"weaponMask\":1,\"selectedWeapon\":0,\"characterMask\":1,\"campRewardDay\":20261008,\"campRewardCount\":2,\"weaponMastery\":["
@@ -371,7 +376,7 @@ public static class BeachCharacterResourceValidation
         try
         {
             EditorUserBuildSettings.development = false;
-            foreach (string selected in new[] { "pirate", "polyart", "casual" })
+            foreach (string selected in new[] { "default", "summer", "tide", "pirate", "polyart", "casual" })
             {
                 var profile = new BeachProfile { tutorialCompleted = true, unlockedChapter = 3, selectedCharacter = selected };
                 var checkpoint = new BeachChapterCheckpoint { chapter = 2, wave = 2, resourceVersion = 1, characterId = selected == "polyart" ? "baka" : "polyart",
@@ -396,13 +401,18 @@ public static class BeachCharacterResourceValidation
                     avatar.GetComponent<Animator>().Rebind(); avatar.GetComponent<Animator>().Update(0); Invoke(hp,"Awake"); Invoke(avatar.GetComponent<PlayerAnimation>(),"Awake"); Invoke(avatar,"Awake"); Invoke(combat,"Awake"); Invoke(avatar,"Start"); Invoke(run,"OnEnable");
                     var view = (BeachRunUI)typeof(BeachRunController).GetField("view",Hidden).GetValue(run); view.Bind(run);
                     typeof(BeachRunController).GetField("selectedChapter",Hidden).SetValue(run,2); typeof(BeachRunController).GetField("resumeRequested",Hidden).SetValue(run,true); run.StartRun();
-                    var adventure = run.GetComponent<BeachAdventure>(); var entry = run.Characters.Find(selected);
-                    check(run.CharacterId == selected && avatar.name.StartsWith(entry.playerPrefab.name), "Current menu selection supplies actual avatar " + selected);
-                    check(adventure.Skill == BeachCharacterAbilities.Get(selected).Skill, "Current character supplies skill " + selected);
-                    check(run.Run.Wave == 2 && hp.CurrentHealth == 42 && adventure.Energy.Dash == 13 && adventure.Energy.Skill == 17 && adventure.Energy.DashAdUsed && adventure.Energy.SkillAdUsed, "Changed-character resume preserves chapter resources " + selected);
+                    var adventure = run.GetComponent<BeachAdventure>();
+                    string expected = run.Characters.Find(selected) != null ? selected : BeachCharacterCatalog.DefaultId;
+                    var entry = run.Characters.Find(expected);
+                    check(run.CharacterId == expected && avatar.name.StartsWith(entry.playerPrefab.name), "Current selection or retired-character fallback supplies actual avatar " + selected);
+                    check(adventure.Skill == BeachCharacterAbilities.Get(expected).Skill, "Current character supplies skill " + selected);
+                    check(run.Run.Wave == 1 && hp.CurrentHealth == hp.MaxHealth && adventure.Energy.Dash == 100 && adventure.Energy.Skill == 100
+                        && adventure.Energy.DashUses == 0 && adventure.Energy.SkillUses == 0, "Chapter entry starts fresh and ignores obsolete checkpoints " + selected);
+                    adventure.RestoreProgress(checkpoint);
+                    check(hp.CurrentHealth == 42 && adventure.Energy.Dash == 13 && adventure.Energy.Skill == 17 && adventure.Energy.DashAdUsed && adventure.Energy.SkillAdUsed, "In-session resource restoration preserves current character " + selected);
                     check(adventure.Energy.DashUses == 4 && adventure.Energy.SkillUses == 2 && adventure.Energy.SkillUsesRemaining == 1, "Changed character cannot reset shared chapter skill quota " + selected);
                     check(hp.Shield == 0 && hp.ReductionRemaining == 0 && combat.OverclockRemaining == 0, "Changed character does not inherit old skill buffs " + selected);
-                    check(combat.EquippedWeapon == 1 && combat.CurrentAmmo == 7 && combat.ReserveAmmo == 23 && run.CaptureCheckpoint().characterId == selected, "Resumed weapon/ammo and next checkpoint stay correct " + selected);
+                    check(combat.EquippedWeapon == 0 && run.CaptureCheckpoint().characterId == expected, "Current equipment and captured character remain authoritative " + selected);
                     var legacy = JsonUtility.FromJson<BeachChapterCheckpoint>(JsonUtility.ToJson(checkpoint));
                     legacy.abilityUsageVersion = legacy.dashUses = legacy.skillUses = 0; legacy.dashEnergy = 90;
                     legacy.skillEnergy = 100-BeachCharacterAbilities.Get(legacy.characterId).Cost*2; legacy.dashAdUsed = legacy.skillAdUsed = false;
@@ -415,7 +425,7 @@ public static class BeachCharacterResourceValidation
                     UnityEngine.SceneManagement.SceneManager.SetActiveScene(original); UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
                 }
             }
-            return checks + " actual current-character chapter resume checks passed; no Play Mode or player-save writes.";
+            return checks + " actual current-character chapter entry/resource checks passed; no Play Mode or player-save writes.";
         }
         finally
         {

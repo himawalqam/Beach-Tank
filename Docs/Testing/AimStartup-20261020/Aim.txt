@@ -1,0 +1,601 @@
+PASS Old camera ray selects foreground: distance=2.4 yaw=0 pitch=-50
+PASS Correct target in front of muzzle: distance=2.4 yaw=0 pitch=-50
+PASS Aim remains forward: distance=2.4 yaw=0 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=0 pitch=-50
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=0 pitch=-50
+PASS Miss uses forward range endpoint: distance=2.4 yaw=0 pitch=-50
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=0 pitch=-50
+PASS Old camera ray selects foreground: distance=2.4 yaw=0 pitch=-30
+PASS Correct target in front of muzzle: distance=2.4 yaw=0 pitch=-30
+PASS Aim remains forward: distance=2.4 yaw=0 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=0 pitch=-30
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=0 pitch=-30
+PASS Miss uses forward range endpoint: distance=2.4 yaw=0 pitch=-30
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=0 pitch=-30
+PASS Old camera ray selects foreground: distance=2.4 yaw=0 pitch=0
+PASS Correct target in front of muzzle: distance=2.4 yaw=0 pitch=0
+PASS Aim remains forward: distance=2.4 yaw=0 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=0 pitch=0
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=0 pitch=0
+PASS Miss uses forward range endpoint: distance=2.4 yaw=0 pitch=0
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=0 pitch=0
+PASS Old camera ray selects foreground: distance=2.4 yaw=0 pitch=45
+PASS Correct target in front of muzzle: distance=2.4 yaw=0 pitch=45
+PASS Aim remains forward: distance=2.4 yaw=0 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=0 pitch=45
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=0 pitch=45
+PASS Miss uses forward range endpoint: distance=2.4 yaw=0 pitch=45
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=0 pitch=45
+PASS Old camera ray selects foreground: distance=2.4 yaw=0 pitch=60
+PASS Correct target in front of muzzle: distance=2.4 yaw=0 pitch=60
+PASS Aim remains forward: distance=2.4 yaw=0 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=0 pitch=60
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=0 pitch=60
+PASS Miss uses forward range endpoint: distance=2.4 yaw=0 pitch=60
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=0 pitch=60
+PASS Old camera ray selects foreground: distance=2.4 yaw=90 pitch=-50
+PASS Correct target in front of muzzle: distance=2.4 yaw=90 pitch=-50
+PASS Aim remains forward: distance=2.4 yaw=90 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=90 pitch=-50
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=90 pitch=-50
+PASS Miss uses forward range endpoint: distance=2.4 yaw=90 pitch=-50
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=90 pitch=-50
+PASS Old camera ray selects foreground: distance=2.4 yaw=90 pitch=-30
+PASS Correct target in front of muzzle: distance=2.4 yaw=90 pitch=-30
+PASS Aim remains forward: distance=2.4 yaw=90 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=90 pitch=-30
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=90 pitch=-30
+PASS Miss uses forward range endpoint: distance=2.4 yaw=90 pitch=-30
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=90 pitch=-30
+PASS Old camera ray selects foreground: distance=2.4 yaw=90 pitch=0
+PASS Correct target in front of muzzle: distance=2.4 yaw=90 pitch=0
+PASS Aim remains forward: distance=2.4 yaw=90 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=90 pitch=0
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=90 pitch=0
+PASS Miss uses forward range endpoint: distance=2.4 yaw=90 pitch=0
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=90 pitch=0
+PASS Old camera ray selects foreground: distance=2.4 yaw=90 pitch=45
+PASS Correct target in front of muzzle: distance=2.4 yaw=90 pitch=45
+PASS Aim remains forward: distance=2.4 yaw=90 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=90 pitch=45
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=90 pitch=45
+PASS Miss uses forward range endpoint: distance=2.4 yaw=90 pitch=45
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=90 pitch=45
+PASS Old camera ray selects foreground: distance=2.4 yaw=90 pitch=60
+PASS Correct target in front of muzzle: distance=2.4 yaw=90 pitch=60
+PASS Aim remains forward: distance=2.4 yaw=90 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=90 pitch=60
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=90 pitch=60
+PASS Miss uses forward range endpoint: distance=2.4 yaw=90 pitch=60
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=90 pitch=60
+PASS Old camera ray selects foreground: distance=2.4 yaw=180 pitch=-50
+PASS Correct target in front of muzzle: distance=2.4 yaw=180 pitch=-50
+PASS Aim remains forward: distance=2.4 yaw=180 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=180 pitch=-50
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=180 pitch=-50
+PASS Miss uses forward range endpoint: distance=2.4 yaw=180 pitch=-50
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=180 pitch=-50
+PASS Old camera ray selects foreground: distance=2.4 yaw=180 pitch=-30
+PASS Correct target in front of muzzle: distance=2.4 yaw=180 pitch=-30
+PASS Aim remains forward: distance=2.4 yaw=180 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=180 pitch=-30
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=180 pitch=-30
+PASS Miss uses forward range endpoint: distance=2.4 yaw=180 pitch=-30
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=180 pitch=-30
+PASS Old camera ray selects foreground: distance=2.4 yaw=180 pitch=0
+PASS Correct target in front of muzzle: distance=2.4 yaw=180 pitch=0
+PASS Aim remains forward: distance=2.4 yaw=180 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=180 pitch=0
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=180 pitch=0
+PASS Miss uses forward range endpoint: distance=2.4 yaw=180 pitch=0
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=180 pitch=0
+PASS Old camera ray selects foreground: distance=2.4 yaw=180 pitch=45
+PASS Correct target in front of muzzle: distance=2.4 yaw=180 pitch=45
+PASS Aim remains forward: distance=2.4 yaw=180 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=180 pitch=45
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=180 pitch=45
+PASS Miss uses forward range endpoint: distance=2.4 yaw=180 pitch=45
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=180 pitch=45
+PASS Old camera ray selects foreground: distance=2.4 yaw=180 pitch=60
+PASS Correct target in front of muzzle: distance=2.4 yaw=180 pitch=60
+PASS Aim remains forward: distance=2.4 yaw=180 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=2.4 yaw=180 pitch=60
+PASS Camera-side collider cannot change aim: distance=2.4 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=2.4 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=2.4 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=2.4 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=2.4 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=2.4 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=2.4 yaw=180 pitch=60
+PASS Miss uses forward range endpoint: distance=2.4 yaw=180 pitch=60
+PASS Fallback stays on camera centre ray: distance=2.4 yaw=180 pitch=60
+PASS Old camera ray selects foreground: distance=6 yaw=0 pitch=-50
+PASS Correct target in front of muzzle: distance=6 yaw=0 pitch=-50
+PASS Aim remains forward: distance=6 yaw=0 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=0 pitch=-50
+PASS Camera-side collider cannot change aim: distance=6 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=0 pitch=-50
+PASS Miss uses forward range endpoint: distance=6 yaw=0 pitch=-50
+PASS Fallback stays on camera centre ray: distance=6 yaw=0 pitch=-50
+PASS Old camera ray selects foreground: distance=6 yaw=0 pitch=-30
+PASS Correct target in front of muzzle: distance=6 yaw=0 pitch=-30
+PASS Aim remains forward: distance=6 yaw=0 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=0 pitch=-30
+PASS Camera-side collider cannot change aim: distance=6 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=0 pitch=-30
+PASS Miss uses forward range endpoint: distance=6 yaw=0 pitch=-30
+PASS Fallback stays on camera centre ray: distance=6 yaw=0 pitch=-30
+PASS Old camera ray selects foreground: distance=6 yaw=0 pitch=0
+PASS Correct target in front of muzzle: distance=6 yaw=0 pitch=0
+PASS Aim remains forward: distance=6 yaw=0 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=0 pitch=0
+PASS Camera-side collider cannot change aim: distance=6 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=0 pitch=0
+PASS Miss uses forward range endpoint: distance=6 yaw=0 pitch=0
+PASS Fallback stays on camera centre ray: distance=6 yaw=0 pitch=0
+PASS Old camera ray selects foreground: distance=6 yaw=0 pitch=45
+PASS Correct target in front of muzzle: distance=6 yaw=0 pitch=45
+PASS Aim remains forward: distance=6 yaw=0 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=0 pitch=45
+PASS Camera-side collider cannot change aim: distance=6 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=0 pitch=45
+PASS Miss uses forward range endpoint: distance=6 yaw=0 pitch=45
+PASS Fallback stays on camera centre ray: distance=6 yaw=0 pitch=45
+PASS Old camera ray selects foreground: distance=6 yaw=0 pitch=60
+PASS Correct target in front of muzzle: distance=6 yaw=0 pitch=60
+PASS Aim remains forward: distance=6 yaw=0 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=0 pitch=60
+PASS Camera-side collider cannot change aim: distance=6 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=0 pitch=60
+PASS Miss uses forward range endpoint: distance=6 yaw=0 pitch=60
+PASS Fallback stays on camera centre ray: distance=6 yaw=0 pitch=60
+PASS Old camera ray selects foreground: distance=6 yaw=90 pitch=-50
+PASS Correct target in front of muzzle: distance=6 yaw=90 pitch=-50
+PASS Aim remains forward: distance=6 yaw=90 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=90 pitch=-50
+PASS Camera-side collider cannot change aim: distance=6 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=90 pitch=-50
+PASS Miss uses forward range endpoint: distance=6 yaw=90 pitch=-50
+PASS Fallback stays on camera centre ray: distance=6 yaw=90 pitch=-50
+PASS Old camera ray selects foreground: distance=6 yaw=90 pitch=-30
+PASS Correct target in front of muzzle: distance=6 yaw=90 pitch=-30
+PASS Aim remains forward: distance=6 yaw=90 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=90 pitch=-30
+PASS Camera-side collider cannot change aim: distance=6 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=90 pitch=-30
+PASS Miss uses forward range endpoint: distance=6 yaw=90 pitch=-30
+PASS Fallback stays on camera centre ray: distance=6 yaw=90 pitch=-30
+PASS Old camera ray selects foreground: distance=6 yaw=90 pitch=0
+PASS Correct target in front of muzzle: distance=6 yaw=90 pitch=0
+PASS Aim remains forward: distance=6 yaw=90 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=90 pitch=0
+PASS Camera-side collider cannot change aim: distance=6 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=90 pitch=0
+PASS Miss uses forward range endpoint: distance=6 yaw=90 pitch=0
+PASS Fallback stays on camera centre ray: distance=6 yaw=90 pitch=0
+PASS Old camera ray selects foreground: distance=6 yaw=90 pitch=45
+PASS Correct target in front of muzzle: distance=6 yaw=90 pitch=45
+PASS Aim remains forward: distance=6 yaw=90 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=90 pitch=45
+PASS Camera-side collider cannot change aim: distance=6 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=90 pitch=45
+PASS Miss uses forward range endpoint: distance=6 yaw=90 pitch=45
+PASS Fallback stays on camera centre ray: distance=6 yaw=90 pitch=45
+PASS Old camera ray selects foreground: distance=6 yaw=90 pitch=60
+PASS Correct target in front of muzzle: distance=6 yaw=90 pitch=60
+PASS Aim remains forward: distance=6 yaw=90 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=90 pitch=60
+PASS Camera-side collider cannot change aim: distance=6 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=90 pitch=60
+PASS Miss uses forward range endpoint: distance=6 yaw=90 pitch=60
+PASS Fallback stays on camera centre ray: distance=6 yaw=90 pitch=60
+PASS Old camera ray selects foreground: distance=6 yaw=180 pitch=-50
+PASS Correct target in front of muzzle: distance=6 yaw=180 pitch=-50
+PASS Aim remains forward: distance=6 yaw=180 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=180 pitch=-50
+PASS Camera-side collider cannot change aim: distance=6 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=180 pitch=-50
+PASS Miss uses forward range endpoint: distance=6 yaw=180 pitch=-50
+PASS Fallback stays on camera centre ray: distance=6 yaw=180 pitch=-50
+PASS Old camera ray selects foreground: distance=6 yaw=180 pitch=-30
+PASS Correct target in front of muzzle: distance=6 yaw=180 pitch=-30
+PASS Aim remains forward: distance=6 yaw=180 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=180 pitch=-30
+PASS Camera-side collider cannot change aim: distance=6 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=180 pitch=-30
+PASS Miss uses forward range endpoint: distance=6 yaw=180 pitch=-30
+PASS Fallback stays on camera centre ray: distance=6 yaw=180 pitch=-30
+PASS Old camera ray selects foreground: distance=6 yaw=180 pitch=0
+PASS Correct target in front of muzzle: distance=6 yaw=180 pitch=0
+PASS Aim remains forward: distance=6 yaw=180 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=180 pitch=0
+PASS Camera-side collider cannot change aim: distance=6 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=180 pitch=0
+PASS Miss uses forward range endpoint: distance=6 yaw=180 pitch=0
+PASS Fallback stays on camera centre ray: distance=6 yaw=180 pitch=0
+PASS Old camera ray selects foreground: distance=6 yaw=180 pitch=45
+PASS Correct target in front of muzzle: distance=6 yaw=180 pitch=45
+PASS Aim remains forward: distance=6 yaw=180 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=180 pitch=45
+PASS Camera-side collider cannot change aim: distance=6 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=180 pitch=45
+PASS Miss uses forward range endpoint: distance=6 yaw=180 pitch=45
+PASS Fallback stays on camera centre ray: distance=6 yaw=180 pitch=45
+PASS Old camera ray selects foreground: distance=6 yaw=180 pitch=60
+PASS Correct target in front of muzzle: distance=6 yaw=180 pitch=60
+PASS Aim remains forward: distance=6 yaw=180 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=6 yaw=180 pitch=60
+PASS Camera-side collider cannot change aim: distance=6 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=6 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=6 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=6 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=6 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=6 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=6 yaw=180 pitch=60
+PASS Miss uses forward range endpoint: distance=6 yaw=180 pitch=60
+PASS Fallback stays on camera centre ray: distance=6 yaw=180 pitch=60
+PASS Old camera ray selects foreground: distance=8 yaw=0 pitch=-50
+PASS Correct target in front of muzzle: distance=8 yaw=0 pitch=-50
+PASS Aim remains forward: distance=8 yaw=0 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=0 pitch=-50
+PASS Camera-side collider cannot change aim: distance=8 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=0 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=0 pitch=-50
+PASS Miss uses forward range endpoint: distance=8 yaw=0 pitch=-50
+PASS Fallback stays on camera centre ray: distance=8 yaw=0 pitch=-50
+PASS Old camera ray selects foreground: distance=8 yaw=0 pitch=-30
+PASS Correct target in front of muzzle: distance=8 yaw=0 pitch=-30
+PASS Aim remains forward: distance=8 yaw=0 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=0 pitch=-30
+PASS Camera-side collider cannot change aim: distance=8 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=0 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=0 pitch=-30
+PASS Miss uses forward range endpoint: distance=8 yaw=0 pitch=-30
+PASS Fallback stays on camera centre ray: distance=8 yaw=0 pitch=-30
+PASS Old camera ray selects foreground: distance=8 yaw=0 pitch=0
+PASS Correct target in front of muzzle: distance=8 yaw=0 pitch=0
+PASS Aim remains forward: distance=8 yaw=0 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=0 pitch=0
+PASS Camera-side collider cannot change aim: distance=8 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=0 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=0 pitch=0
+PASS Miss uses forward range endpoint: distance=8 yaw=0 pitch=0
+PASS Fallback stays on camera centre ray: distance=8 yaw=0 pitch=0
+PASS Old camera ray selects foreground: distance=8 yaw=0 pitch=45
+PASS Correct target in front of muzzle: distance=8 yaw=0 pitch=45
+PASS Aim remains forward: distance=8 yaw=0 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=0 pitch=45
+PASS Camera-side collider cannot change aim: distance=8 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=0 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=0 pitch=45
+PASS Miss uses forward range endpoint: distance=8 yaw=0 pitch=45
+PASS Fallback stays on camera centre ray: distance=8 yaw=0 pitch=45
+PASS Old camera ray selects foreground: distance=8 yaw=0 pitch=60
+PASS Correct target in front of muzzle: distance=8 yaw=0 pitch=60
+PASS Aim remains forward: distance=8 yaw=0 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=0 pitch=60
+PASS Camera-side collider cannot change aim: distance=8 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=0 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=0 pitch=60
+PASS Miss uses forward range endpoint: distance=8 yaw=0 pitch=60
+PASS Fallback stays on camera centre ray: distance=8 yaw=0 pitch=60
+PASS Old camera ray selects foreground: distance=8 yaw=90 pitch=-50
+PASS Correct target in front of muzzle: distance=8 yaw=90 pitch=-50
+PASS Aim remains forward: distance=8 yaw=90 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=90 pitch=-50
+PASS Camera-side collider cannot change aim: distance=8 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=90 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=90 pitch=-50
+PASS Miss uses forward range endpoint: distance=8 yaw=90 pitch=-50
+PASS Fallback stays on camera centre ray: distance=8 yaw=90 pitch=-50
+PASS Old camera ray selects foreground: distance=8 yaw=90 pitch=-30
+PASS Correct target in front of muzzle: distance=8 yaw=90 pitch=-30
+PASS Aim remains forward: distance=8 yaw=90 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=90 pitch=-30
+PASS Camera-side collider cannot change aim: distance=8 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=90 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=90 pitch=-30
+PASS Miss uses forward range endpoint: distance=8 yaw=90 pitch=-30
+PASS Fallback stays on camera centre ray: distance=8 yaw=90 pitch=-30
+PASS Old camera ray selects foreground: distance=8 yaw=90 pitch=0
+PASS Correct target in front of muzzle: distance=8 yaw=90 pitch=0
+PASS Aim remains forward: distance=8 yaw=90 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=90 pitch=0
+PASS Camera-side collider cannot change aim: distance=8 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=90 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=90 pitch=0
+PASS Miss uses forward range endpoint: distance=8 yaw=90 pitch=0
+PASS Fallback stays on camera centre ray: distance=8 yaw=90 pitch=0
+PASS Old camera ray selects foreground: distance=8 yaw=90 pitch=45
+PASS Correct target in front of muzzle: distance=8 yaw=90 pitch=45
+PASS Aim remains forward: distance=8 yaw=90 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=90 pitch=45
+PASS Camera-side collider cannot change aim: distance=8 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=90 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=90 pitch=45
+PASS Miss uses forward range endpoint: distance=8 yaw=90 pitch=45
+PASS Fallback stays on camera centre ray: distance=8 yaw=90 pitch=45
+PASS Old camera ray selects foreground: distance=8 yaw=90 pitch=60
+PASS Correct target in front of muzzle: distance=8 yaw=90 pitch=60
+PASS Aim remains forward: distance=8 yaw=90 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=90 pitch=60
+PASS Camera-side collider cannot change aim: distance=8 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=90 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=90 pitch=60
+PASS Miss uses forward range endpoint: distance=8 yaw=90 pitch=60
+PASS Fallback stays on camera centre ray: distance=8 yaw=90 pitch=60
+PASS Old camera ray selects foreground: distance=8 yaw=180 pitch=-50
+PASS Correct target in front of muzzle: distance=8 yaw=180 pitch=-50
+PASS Aim remains forward: distance=8 yaw=180 pitch=-50
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=180 pitch=-50
+PASS Camera-side collider cannot change aim: distance=8 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=180 pitch=-50
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=180 pitch=-50
+PASS Miss uses forward range endpoint: distance=8 yaw=180 pitch=-50
+PASS Fallback stays on camera centre ray: distance=8 yaw=180 pitch=-50
+PASS Old camera ray selects foreground: distance=8 yaw=180 pitch=-30
+PASS Correct target in front of muzzle: distance=8 yaw=180 pitch=-30
+PASS Aim remains forward: distance=8 yaw=180 pitch=-30
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=180 pitch=-30
+PASS Camera-side collider cannot change aim: distance=8 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=180 pitch=-30
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=180 pitch=-30
+PASS Miss uses forward range endpoint: distance=8 yaw=180 pitch=-30
+PASS Fallback stays on camera centre ray: distance=8 yaw=180 pitch=-30
+PASS Old camera ray selects foreground: distance=8 yaw=180 pitch=0
+PASS Correct target in front of muzzle: distance=8 yaw=180 pitch=0
+PASS Aim remains forward: distance=8 yaw=180 pitch=0
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=180 pitch=0
+PASS Camera-side collider cannot change aim: distance=8 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=180 pitch=0
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=180 pitch=0
+PASS Miss uses forward range endpoint: distance=8 yaw=180 pitch=0
+PASS Fallback stays on camera centre ray: distance=8 yaw=180 pitch=0
+PASS Old camera ray selects foreground: distance=8 yaw=180 pitch=45
+PASS Correct target in front of muzzle: distance=8 yaw=180 pitch=45
+PASS Aim remains forward: distance=8 yaw=180 pitch=45
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=180 pitch=45
+PASS Camera-side collider cannot change aim: distance=8 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=180 pitch=45
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=180 pitch=45
+PASS Miss uses forward range endpoint: distance=8 yaw=180 pitch=45
+PASS Fallback stays on camera centre ray: distance=8 yaw=180 pitch=45
+PASS Old camera ray selects foreground: distance=8 yaw=180 pitch=60
+PASS Correct target in front of muzzle: distance=8 yaw=180 pitch=60
+PASS Aim remains forward: distance=8 yaw=180 pitch=60
+PASS Convergence stays inside the weapon aiming cone: distance=8 yaw=180 pitch=60
+PASS Camera-side collider cannot change aim: distance=8 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=0 distance=8 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=1 distance=8 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=2 distance=8 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=3 distance=8 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=4 distance=8 yaw=180 pitch=60
+PASS Actual shot hits forward target only: weapon=5 distance=8 yaw=180 pitch=60
+PASS Miss uses forward range endpoint: distance=8 yaw=180 pitch=60
+PASS Fallback stays on camera centre ray: distance=8 yaw=180 pitch=60
+PASS Original camera ray selects a near side collider
+PASS Old backwards-only guard accepts an almost sideways shot
+PASS Near side collider cannot steal the forward target
+PASS Near parallax does not turn the weapon sideways
+PASS Actual shot hits ahead instead of the near side collider
+PASS A real forward wall remains the aim target
+PASS Forward wall prevents target damage
+PASS Own collider is ignored
+PASS Triggers cannot steal the aim target
+PASS Aim respects the configured layer mask
+PASS Muzzle-only obstruction does not move the camera aim
+PASS Muzzle-only obstruction blocks the real shot
+PASS A muzzle pushed through a wall cannot fire from the far side
+PASS Unbound muzzle has a stable forward fallback
+PASS Play Mode scene override cleared after domain reload
+Hitscan: 27 editor checks passed; no Play Mode.

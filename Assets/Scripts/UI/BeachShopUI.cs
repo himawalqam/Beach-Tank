@@ -45,10 +45,15 @@ public sealed class BeachShopUI : MonoBehaviour
         if (tab == 0) { for (int i = 0; i < BeachWeaponCatalog.Count; i++) keys.Add(i); for (int i = 0; i < 4; i++) keys.Add(100 + i); }
         else if (tab == 1) { for (int i = 4; i < BeachLoadoutCatalog.Count; i++) keys.Add(100 + i); }
         else { for (int i = 0; i < 5; i++) keys.Add(200 + i); }
-        selected = 0; message.text = ""; Render();
+        selected = 0; message.text = ""; Layout(); Render();
     }
     private void Select(int index) { if (index < 0 || index >= keys.Count) return; selected = index; message.text = ""; Render(); }
     private int Key => keys.Count == 0 ? 0 : keys[selected];
+    private bool CanUseItem(int key)
+    {
+        int weapon = key < 100 ? key : BeachLoadoutCatalog.Get(key >= 200 ? BeachLoadoutCatalog.ContractItem(key - 200) : key - 100).Weapon;
+        return weapon < 0 || BeachWeaponCatalog.CanUse(menu.CharacterId,weapon);
+    }
     private BeachLoadoutState Gear => BeachLoadoutAccess.Current(menu.Progress);
     private void Done(bool success)
     {
@@ -66,6 +71,7 @@ public sealed class BeachShopUI : MonoBehaviour
     private void Equip()
     {
         int key = Key;
+        if (!CanUseItem(key)) return;
         if (key < 100) { Done(menu.PurchaseWeapon(key)); return; }
         if (key >= 200) return;
         int id = key - 100, weapon = BeachLoadoutCatalog.Get(id).Weapon;
@@ -79,7 +85,8 @@ public sealed class BeachShopUI : MonoBehaviour
     }
     public BeachShopTrialSpec BuildTrial()
     {
-        int key = Key, weapon = BeachEconomy.SelectedWeapon(menu.Progress);
+        if (!CanUseItem(Key)) return null;
+        int key = Key, weapon = BeachEconomy.SelectedWeapon(menu.Progress,menu.CharacterId);
         var state = Gear.Copy();
         if (key < 100) weapon = key;
         else
@@ -92,14 +99,14 @@ public sealed class BeachShopUI : MonoBehaviour
     }
     private void Trial()
     {
-        if (!Application.isPlaying) return;
+        if (!Application.isPlaying || !CanUseItem(Key)) return;
         if (BeachSceneFlow.LaunchPractice(BuildTrial()) == null) message.text = "试用场加载失败，请稍后重试";
     }
     private string Title(int key) => key < 100 ? BeachWeaponCatalog.Title(key) : key < 200 ? BeachLoadoutCatalog.Get(key - 100).Title : BeachLoadoutCatalog.ContractTitle(key - 200);
     private void Render()
     {
         if (menu == null || keys.Count == 0) return;
-        var p = menu.Progress; int current = BeachEconomy.SelectedWeapon(p), key = Key;
+        var p = menu.Progress; int current = BeachEconomy.SelectedWeapon(p,menu.CharacterId), key = Key;
         wallet.text = "金币 " + p.Coins + "   ·   海晶 " + p.Crystals + (BeachRuntimeCapabilities.DeveloperVersion ? "   ·   开发测试配装" : "");
         for (int i = 0; i < tabs.Length; i++) BeachUIVariant.State(tabs[i], false, tab == i);
         for (int i = 0; i < entries.Length; i++)
@@ -110,20 +117,21 @@ public sealed class BeachShopUI : MonoBehaviour
             if (k < 100) status = current == k ? "当前武器" : owned ? "已解锁" : BeachWeaponCatalog.CoinCost(k) + " 金币" + (BeachWeaponCatalog.Cost(k) > 0 ? " / " + BeachWeaponCatalog.Cost(k) + " 海晶" : "");
             else if (k < 200) { var item = BeachLoadoutCatalog.Get(k - 100); status = Gear.Equipped(k - 100) ? "已装备" : owned ? "已解锁" : item.Coins > 0 ? item.Coins + " 金币" : item.Crystals + " 海晶"; }
             else status = owned ? "已领取" : p.Loadout.ContractReady(k - 200) ? "可领取" : "查看目标";
+            if (k == BeachWeaponCatalog.IronGuard) status = p.OwnsCharacter(4) ? "铁卫专属 · 已获赠" : "解锁铁卫赠送";
             entries[i].GetComponentInChildren<TextMeshProUGUI>().text = Title(k) + "\n<size=76%>" + status + "</size>";
             BeachUIVariant.State(entries[i], !owned, selected == i);
         }
         itemTitle.text = Title(key);
         coinPurchase.gameObject.SetActive(false); crystalPurchase.gameObject.SetActive(false); equip.gameObject.SetActive(key < 200);
-        trial.gameObject.SetActive(true); trial.interactable = true;
+        trial.gameObject.SetActive(true); trial.interactable = CanUseItem(key);
         string equipText = "装备";
         if (key < 100)
         {
-            bool owned = p.OwnsWeapon(key), allowed = BeachEconomy.OwnsWeapon(p, key);
+            bool owned = p.OwnsWeapon(key), allowed = BeachEconomy.OwnsWeapon(p, key) && CanUseItem(key);
             itemDetail.text = BeachWeaponCatalog.Description(key) + "\n" + BeachWeaponCatalog.MasteryDescription(key, p.Mastery(key));
             PurchaseButton(coinPurchase, "金币解锁", BeachWeaponCatalog.CoinCost(key), !owned && BeachWeaponCatalog.CoinCost(key) > 0, p.Coins);
             PurchaseButton(crystalPurchase, "海晶解锁", BeachWeaponCatalog.Cost(key), !owned && BeachWeaponCatalog.Cost(key) > 0, p.Crystals);
-            equip.interactable = allowed && current != key; equipText = current == key ? "正在使用" : "装备武器";
+            equip.interactable = allowed && current != key; equipText = current == key ? "正在使用" : !CanUseItem(key) ? key == BeachWeaponCatalog.IronGuard ? "铁卫专属" : "铁卫使用专武" : "装备武器";
         }
         else if (key < 200)
         {
@@ -131,7 +139,7 @@ public sealed class BeachShopUI : MonoBehaviour
             itemDetail.text = item.Description + (item.Weapon >= 0 ? "\n需先解锁：" + BeachWeaponCatalog.Title(item.Weapon) : "\n鞋子、工具各装备一件，可随时切换。") + (id == 0 ? "\n在石墙或金属掩体上借角度命中目标。" : "");
             PurchaseButton(coinPurchase, "金币解锁", item.Coins, !owned && item.Coins > 0, baseOwned ? p.Coins : -1);
             PurchaseButton(crystalPurchase, "海晶解锁", item.Crystals, !owned && item.Crystals > 0, baseOwned ? p.Crystals : -1);
-            equip.interactable = Gear.Owns(id) && (baseOwned || BeachRuntimeCapabilities.DeveloperVersion); equipText = Gear.Equipped(id) ? "卸下装备" : "装备";
+            equip.interactable = CanUseItem(key) && Gear.Owns(id) && (baseOwned || BeachRuntimeCapabilities.DeveloperVersion); equipText = Gear.Equipped(id) ? "卸下装备" : "装备";
         }
         else
         {
@@ -143,8 +151,8 @@ public sealed class BeachShopUI : MonoBehaviour
         equip.GetComponentInChildren<TextMeshProUGUI>().text = equipText;
         var gear = Gear; int module = current < 4 && gear.Module(current) ? current : -1;
         equippedLabel.text = "当前：" + BeachWeaponCatalog.Title(current) + (module >= 0 ? " · " + BeachLoadoutCatalog.Get(module).Title : "") + "\n" + (gear.Shoe >= 0 ? BeachLoadoutCatalog.Get(gear.Shoe).Title : "基础鞋 · 跳跃70%") + " / " + (gear.Tool >= 0 ? BeachLoadoutCatalog.Get(gear.Tool).Title : "未带工具");
-        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = p.Mastery(current) >= 3 ? "当前武器熟练度已满" : "强化当前武器 · " + BeachEconomy.UpgradeCost(p) + " 金币";
-        upgrade.interactable = BeachEconomy.CanUpgrade(p);
+        upgrade.GetComponentInChildren<TextMeshProUGUI>().text = p.Mastery(current) >= 3 ? "当前武器熟练度已满" : "强化当前武器 · " + BeachEconomy.UpgradeCost(p,menu.CharacterId) + " 金币";
+        upgrade.interactable = BeachEconomy.CanUpgrade(p,menu.CharacterId);
         LayoutClaim(key>=200);
         if (presentation != null) presentation.Render(p, keys, selected, tab);
     }
@@ -161,14 +169,15 @@ public sealed class BeachShopUI : MonoBehaviour
         Region(card.Find("Title"), .085f,.865f,.265f,.955f); Region(close.transform,.855f,.865f,.96f,.945f);
         Region(wallet.transform,.305f,.865f,.43f,.955f);
         for (int i = 0; i < tabs.Length; i++) { float x=.045f+i*.2f; Region(tabs[i].transform,x,.79f,x+.188f,.858f); }
-        for (int i = 0; i < entries.Length; i++) { float x=.045f+(i%3)*.2f, top=.77f-(i/3)*.182f; Region(entries[i].transform,x,top-.17f,x+.188f,top); }
+        bool fourRows = keys.Count > 9;
+        for (int i = 0; i < entries.Length; i++) { float x=.045f+(i%3)*.2f, top=.77f-(i/3)*(fourRows?.14f:.182f); Region(entries[i].transform,x,top-(fourRows?.128f:.17f),x+.188f,top); }
         Region(itemTitle.transform,.705f,.775f,.95f,.845f); Region(itemDetail.transform,.7f,.32f,.951f,.525f);
         LayoutClaim(keys.Count>0 && keys[Mathf.Clamp(selected,0,keys.Count-1)]>=200); Region(crystalPurchase.transform,.833f,.22f,.96f,.29f);
         Region(equip.transform,.69f,.11f,.817f,.19f); Region(trial.transform,.833f,.11f,.96f,.19f);
         Region(upgrade.transform,.06f,.062f,.36f,.127f); Region(equippedLabel.transform,.06f,.14f,.63f,.209f);
         Region(message.transform,.38f,.06f,.63f,.125f);
         if (presentation == null) presentation = GetComponent<BeachShopPresentation>();
-        if (presentation != null) presentation.Layout(card);
+        if (presentation != null) presentation.Layout(card, fourRows);
     }
     private static void Region(Transform rect, float x, float y, float x1, float y1)
     { if (rect != null) BeachUILayout.Region((RectTransform)rect, new Vector2(x,y), new Vector2(x1,y1)); }

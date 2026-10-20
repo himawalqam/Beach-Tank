@@ -14,14 +14,15 @@ public static class BeachStylizedGunSetup
     public static readonly string[] Slugs={"Assult Rifel 1 ","Assult Rifel 3 ","Assult Rifel 2 ","Sniper Rifel ","Assult Rifel 4 "};
     private static readonly string[] Names={"CoastalRifle","SurfSMG","CoralShotgun","CoastalPrecision","TidalElectric"};
     private static readonly float[] Lengths={.86f,.62f,.86f,1.1f,.76f};
-    public static string ModelPath(int index) => Output+Names[index]+".prefab";
+    public static string ModelPath(int index) => index==BeachWeaponCatalog.IronGuard ? Output+"IronGuard.prefab" : index==1 ? "Assets/Gameplay/Weapons/Styloo/mac10.prefab" : index==2 ? "Assets/Gameplay/Weapons/Styloo/shotgun.prefab" : index==3 ? "Assets/Gameplay/Weapons/Styloo/awp.prefab" : Output+Names[index]+".prefab";
     public static string Install()
     {
         if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Edit Mode required");
         Directory.CreateDirectory(Output);Directory.CreateDirectory("Assets/UI/Beach/Shop");AssetDatabase.Refresh();
-        var models=Enumerable.Range(0,5).Select(CreateModel).ToArray();
+        var models=Enumerable.Range(0,BeachWeaponCatalog.Count).Select(i=>i==BeachWeaponCatalog.IronGuard ? CreateIronModel() : i==0 || i==4 ? CreateModel(i) : AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath(i))).ToArray();
+        if(models.Any(m=>m==null))throw new InvalidOperationException("Every catalog weapon requires its own authored model.");
         var paths=AssetDatabase.FindAssets("t:Prefab",new[]{BeachUserCharactersSetup.Output}).Select(AssetDatabase.GUIDToAssetPath)
-            .Where(p=>AssetDatabase.LoadAssetAtPath<GameObject>(p).GetComponent<PlayerCombat>()!=null).Concat(new[]{"Assets/Gameplay/Adventure/Polyart_Player.prefab"}).Distinct().ToArray();
+            .Where(p=>AssetDatabase.LoadAssetAtPath<GameObject>(p).GetComponent<PlayerCombat>()!=null).Distinct().ToArray();
         foreach(string path in paths)
         {
             var actor=PrefabUtility.LoadPrefabContents(path);
@@ -29,7 +30,43 @@ public static class BeachStylizedGunSetup
             finally {PrefabUtility.UnloadPrefabContents(actor);}
         }
         RenderPictures(models);
-        return "Five imported stylized gun derivatives installed on "+paths.Length+" player prefabs; original assets preserved; five transparent catalog renders saved.";
+        return models.Length+" catalog weapon models installed on "+paths.Length+" player prefabs; native Iron Guard rifle and matching shop renders included.";
+    }
+    private static GameObject CreateIronModel()
+    {
+        var scene=EditorSceneManager.NewPreviewScene();
+        var actor=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/SciFiWarriorPBRHPPolyart/Prefabs/PolyartCharacter.prefab"),scene);
+        var root=new GameObject("IronGuard");
+        try
+        {
+            var a=actor.GetComponent<Animator>();a.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+            a.Rebind();a.Update(0);a.Play("Idle_Guard_AR",0,.3f);a.SetLayerWeight(1,1);a.Play("Idle_Shoot_Ar",1,.3f);a.Update(.01f);
+            var right=a.GetBoneTransform(HumanBodyBones.RightHand);var left=a.GetBoneTransform(HumanBodyBones.LeftHand);
+            var renderer=actor.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r=>r.name=="AssaultRifle");
+            var source=renderer.sharedMesh;var weights=source.boneWeights;var raw=source.vertices;
+            var matrices=renderer.bones.Select((bone,i)=>bone.localToWorldMatrix*source.bindposes[i]).ToArray();
+            // Freeze the original weapon skin in its authored hold pose, without the source renderer's import-scale offset.
+            var rotation=Quaternion.FromToRotation(left.position-right.position,Vector3.forward);
+            var vertices=raw.Select((v,i)=>rotation*(matrices[weights[i].boneIndex0].MultiplyPoint3x4(v)*weights[i].weight0
+                +matrices[weights[i].boneIndex1].MultiplyPoint3x4(v)*weights[i].weight1+matrices[weights[i].boneIndex2].MultiplyPoint3x4(v)*weights[i].weight2
+                +matrices[weights[i].boneIndex3].MultiplyPoint3x4(v)*weights[i].weight3-right.position)).ToArray();
+            float minimum=vertices.Min(v=>v.z),maximum=vertices.Max(v=>v.z),scale=.98f/(maximum-minimum);
+            var contact=new Vector3(0,-.035f,-.14f);
+            var mesh=Object.Instantiate(source);mesh.name="IronGuardRifle";mesh.vertices=vertices.Select(v=>v*scale+contact).ToArray();
+            mesh.boneWeights=Array.Empty<BoneWeight>();mesh.bindposes=Array.Empty<Matrix4x4>();mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();
+            string meshPath=Output+"IronGuardMesh.asset";var existing=AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);
+            if(existing==null)AssetDatabase.CreateAsset(mesh,meshPath);else{EditorUtility.CopySerialized(mesh,existing);Object.DestroyImmediate(mesh);mesh=existing;EditorUtility.SetDirty(mesh);}
+            var visual=new GameObject("Model",typeof(MeshFilter),typeof(MeshRenderer));visual.transform.SetParent(root.transform,false);
+            visual.GetComponent<MeshFilter>().sharedMesh=mesh;visual.GetComponent<MeshRenderer>().sharedMaterials=renderer.sharedMaterials;
+            var tip=vertices.Where(v=>v.z>maximum-(maximum-minimum)*.01f).ToArray();
+            var muzzle=new GameObject("Muzzle").transform;muzzle.SetParent(root.transform,false);muzzle.localPosition=tip.Aggregate(Vector3.zero,(sum,v)=>sum+v)/tip.Length*scale+contact+Vector3.forward*.005f;
+            var grip=new GameObject("LeftHandGrip").transform;grip.SetParent(root.transform,false);
+            Vector3 support=rotation*(left.position-right.position);
+            grip.localPosition=vertices.OrderBy(v=>(v-support).sqrMagnitude).First()*scale+contact;
+            var hand=new GameObject("RightHandContact").transform;hand.SetParent(root.transform,false);hand.localPosition=contact;
+            return PrefabUtility.SaveAsPrefabAsset(root,ModelPath(BeachWeaponCatalog.IronGuard));
+        }
+        finally{Object.DestroyImmediate(root);EditorSceneManager.ClosePreviewScene(scene);}
     }
     private static GameObject CreateModel(int index)
     {
@@ -55,6 +92,8 @@ public static class BeachStylizedGunSetup
     private static void Set(Object target,string field,Object value) {var so=new SerializedObject(target);so.FindProperty(field).objectReferenceValue=value;so.ApplyModifiedPropertiesWithoutUndo();}
     public static void Bind(GameObject actor,GameObject[] models)
     {
+        if(actor.GetComponent<Animator>().avatar.name=="Polyart_MeshAvatar")return;
+        models=models.Take(BeachWeaponCatalog.IronGuard).ToArray();
         var component=actor.GetComponent<BeachWeaponVisuals>();Transform weapon,muzzle,grip;Renderer renderer;
         if(component!=null)
         {
@@ -72,7 +111,6 @@ public static class BeachStylizedGunSetup
             renderer=actor.GetComponentsInChildren<Renderer>().FirstOrDefault(r=>r.name=="AssaultRifle");component=actor.AddComponent<BeachWeaponVisuals>();
             Set(component,"weaponRoot",weapon);Set(component,"firePoint",muzzle);Set(component,"leftHandGrip",grip);Set(component,"originalRenderer",renderer);
         }
-        if(weapon.name=="CoastalWeaponSocket") {weapon.rotation=muzzle.rotation;muzzle.localRotation=Quaternion.identity;}
         var so=new SerializedObject(component);var list=so.FindProperty("models");list.arraySize=models.Length;
         so.FindProperty("normalizeModelScale").boolValue=true;
         for(int i=0;i<models.Length;i++)list.GetArrayElementAtIndex(i).objectReferenceValue=models[i];so.ApplyModifiedPropertiesWithoutUndo();
@@ -80,6 +118,23 @@ public static class BeachStylizedGunSetup
         BeachWeaponVisuals.FitModel(child.transform,weapon);
         Set(component,"authoredPreview",child);if(renderer!=null)renderer.enabled=false;
         muzzle.position=child.transform.Find("Muzzle").position;grip.position=child.transform.Find("LeftHandGrip").position;
+        if(actor.GetComponent<PlayerWeaponPose>()==null)
+        {
+            weapon.name="IronWeaponMount";
+            var combat=actor.GetComponent<PlayerCombat>();Set(combat,"weaponVisual",weapon);Set(combat,"rightArmBone",null);Set(combat,"leftArmBone",null);
+            BeachCombatExperienceSetup.ConfigurePlayer(actor);
+            var calibrated=actor.GetComponent<PlayerWeaponPose>().LeftHandGrip;
+            Set(component,"leftHandGrip",calibrated);if(grip!=calibrated)Object.DestroyImmediate(grip.gameObject);grip=calibrated;
+            grip.position=child.transform.Find("LeftHandGrip").position;
+        }
+        if(renderer!=null && models.All(m=>m!=null))
+        {
+            Set(component,"originalRenderer",null);
+            if(renderer is SkinnedMeshRenderer)Object.DestroyImmediate(renderer.gameObject);
+            else{var filter=renderer.GetComponent<MeshFilter>();if(filter!=null)Object.DestroyImmediate(filter);Object.DestroyImmediate(renderer);}
+            foreach(var lod in actor.GetComponentsInChildren<LODGroup>(true))
+            {var levels=lod.GetLODs();for(int i=0;i<levels.Length;i++)levels[i].renderers=levels[i].renderers.Where(r=>r!=null).ToArray();lod.SetLODs(levels);lod.RecalculateBounds();}
+        }
     }
     private static void RenderPictures(GameObject[] models)
     {

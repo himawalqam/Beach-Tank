@@ -1,0 +1,79 @@
+No new build requested or started. Existing report predates the final 33 prop texture overrides.
+PASS Earlier build report has no errors (historical evidence only)
+PASS Release build
+PASS LZ4HC scene data compression
+PASS Detailed build report
+PASS Only three required gameplay scenes, including KingdomBattle
+PASS Chapter 1 destination is included
+PASS Chapter 2 destination is included
+PASS Chapter 3 destination is included
+PASS Chapter 4 destination is included
+PASS Chapter 5 destination is included
+PASS Chapter 6 destination is included
+PASS Chapter 7 destination is included
+PASS Chapter 8 destination is included
+PASS Chapter 9 destination is included
+PASS Chapter 10 destination is included
+PASS Chapter 11 destination is included
+PASS Chapter 12 destination is included
+PASS Chapter 13 destination is included
+PASS Chapter 14 destination is included
+PASS Chapter 15 destination is included
+PASS Chapter 16 destination is included
+PASS Chapter 17 destination is included
+PASS Chapter 18 destination is included
+PASS Chapter 19 destination is included
+PASS Chapter 20 destination is included
+PASS Chapter 21 destination is included
+PASS Chapter 22 destination is included
+PASS Chapter 23 destination is included
+PASS Chapter 24 destination is included
+PASS Chapter 25 destination is included
+PASS Editor design sources are excluded
+PASS Unused rifle animation source pack is excluded
+PASS Iron Guard native controller retained
+PASS Both Android architectures restored
+PASS APK output mode restored
+PASS 33 Android prop texture overrides
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_Ball_tex_MetallicSmoothness.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/BigWaveGun_Rainbow_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/LongBoard_tex_Normal.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/BigWaveGun_Lightning_tex_AO.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Ukulele_tex_MetallicSmoothness.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Slap_Sandal_tex_Height.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/BigWaveGun_Old_mask_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_bag_tex_MetallicSmoothness.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Toys_tex_Height.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_bag_tex_Normal.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_Ball_tex_Normal.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/LongBoard_Vintage_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_Ball_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_bag_Waves_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Toys_tex_AO.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Toys_tex_Normal.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_bag_Waves_tex_MetallicSmoothness.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Ukulele_tex_Height.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/BigWaveGun_Flowers_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Ukulele_tex_Normal.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_bag_Waves_tex_Normal.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/LongBoard_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_bag_Waves_tex_Height.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/LongBoard_Arrow_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Toys_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Slap_Sandal_tex_Normal.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Slap_Sandal_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_Ball_tex_Height.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/LongBoard_Vintage_tex_AO.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_bag_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Ukulele_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/BigWaveGun_Lightning_tex_AlbedoTransparency.png
+PASS Android prop import: Assets/Beach - resort/Models/Textures/Beach_bag_tex_Height.png
+PASS Assets/Scenes/BeachMainMenu.unity missing scripts=0, broken references=0
+PASS Assets/Scenes/SampleScene.unity missing scripts=0, broken references=0
+PASS Assets/Scenes/KingdomBattle.unity missing scripts=0, broken references=0
+Components=14877; object reference fields=106093
+BUILD Warning: Pipeline: No RuntimePipelineConfig asset found (Project Settings > Pipeline > Runtime). Pipeline will be disabled in Player builds.
+BUILD Warning: Main Object Name 'BeachRound' does not match filename 'BeachSans'
+BUILD Warning: You are building a player, but you have uncompiled code changes. This means that any post-processing or importing code you may have changed will not affect this player build.
+BUILD Warning: Assets\Scripts\Player\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used
+BUILD Warning: [DirichletAd] Could not find repositories block, adding one

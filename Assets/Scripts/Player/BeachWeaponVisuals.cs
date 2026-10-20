@@ -16,6 +16,7 @@ public sealed class BeachWeaponVisuals : MonoBehaviour
     public int Selected => selected;
     public void Select(int index)
     {
+        if (index == BeachWeaponCatalog.IronGuard) return;
         if (weaponRoot == null || models == null || index < 0 || index >= models.Length || selected == index) return;
         if (instances == null)
         {

@@ -1,0 +1,591 @@
+590 native idle/walking heading checks passed.
+PASS Gun matches actual walking upper: yaw=0 time=0.01 before=48.311 after=0.000
+PASS Idle lower body preserved: 0/0.01/Hips
+PASS Idle lower body preserved: 0/0.01/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.01/RightUpperLeg
+PASS Idle lower body preserved: 0/0.01/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.01/RightLowerLeg
+PASS Idle lower body preserved: 0/0.01/LeftFoot
+PASS Idle lower body preserved: 0/0.01/RightFoot
+PASS Upper matches walking: 0/0.01/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.01/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.01/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.01/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.01/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.01/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.01/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.15 before=48.201 after=0.000
+PASS Idle lower body preserved: 0/0.15/Hips
+PASS Idle lower body preserved: 0/0.15/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.15/RightUpperLeg
+PASS Idle lower body preserved: 0/0.15/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.15/RightLowerLeg
+PASS Idle lower body preserved: 0/0.15/LeftFoot
+PASS Idle lower body preserved: 0/0.15/RightFoot
+PASS Upper matches walking: 0/0.15/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.15/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.15/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.15/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.15/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.15/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.15/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.173 before=48.175 after=0.000
+PASS Idle lower body preserved: 0/0.173/Hips
+PASS Idle lower body preserved: 0/0.173/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.173/RightUpperLeg
+PASS Idle lower body preserved: 0/0.173/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.173/RightLowerLeg
+PASS Idle lower body preserved: 0/0.173/LeftFoot
+PASS Idle lower body preserved: 0/0.173/RightFoot
+PASS Upper matches walking: 0/0.173/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.173/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.173/Head angle=0.000 distance=0.00001
+PASS Upper matches walking: 0/0.173/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.173/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.173/LeftHand angle=0.000 distance=0.00001
+PASS Upper matches walking: 0/0.173/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.3 before=48.095 after=0.000
+PASS Idle lower body preserved: 0/0.3/Hips
+PASS Idle lower body preserved: 0/0.3/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.3/RightUpperLeg
+PASS Idle lower body preserved: 0/0.3/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.3/RightLowerLeg
+PASS Idle lower body preserved: 0/0.3/LeftFoot
+PASS Idle lower body preserved: 0/0.3/RightFoot
+PASS Upper matches walking: 0/0.3/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.3/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.3/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.3/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.3/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.3/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.3/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.5 before=48.569 after=0.000
+PASS Idle lower body preserved: 0/0.5/Hips
+PASS Idle lower body preserved: 0/0.5/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.5/RightUpperLeg
+PASS Idle lower body preserved: 0/0.5/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.5/RightLowerLeg
+PASS Idle lower body preserved: 0/0.5/LeftFoot
+PASS Idle lower body preserved: 0/0.5/RightFoot
+PASS Upper matches walking: 0/0.5/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.5139 before=48.580 after=0.000
+PASS Idle lower body preserved: 0/0.5139/Hips
+PASS Idle lower body preserved: 0/0.5139/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.5139/RightUpperLeg
+PASS Idle lower body preserved: 0/0.5139/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.5139/RightLowerLeg
+PASS Idle lower body preserved: 0/0.5139/LeftFoot
+PASS Idle lower body preserved: 0/0.5139/RightFoot
+PASS Upper matches walking: 0/0.5139/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5139/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5139/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5139/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5139/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5139/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.5139/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.7 before=48.208 after=0.000
+PASS Idle lower body preserved: 0/0.7/Hips
+PASS Idle lower body preserved: 0/0.7/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.7/RightUpperLeg
+PASS Idle lower body preserved: 0/0.7/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.7/RightLowerLeg
+PASS Idle lower body preserved: 0/0.7/LeftFoot
+PASS Idle lower body preserved: 0/0.7/RightFoot
+PASS Upper matches walking: 0/0.7/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.7/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.7/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.7/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.7/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.7/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.7/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.8123 before=48.154 after=0.000
+PASS Idle lower body preserved: 0/0.8123/Hips
+PASS Idle lower body preserved: 0/0.8123/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.8123/RightUpperLeg
+PASS Idle lower body preserved: 0/0.8123/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.8123/RightLowerLeg
+PASS Idle lower body preserved: 0/0.8123/LeftFoot
+PASS Idle lower body preserved: 0/0.8123/RightFoot
+PASS Upper matches walking: 0/0.8123/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.8123/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.8123/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.8123/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.8123/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.8123/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.8123/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.9 before=48.242 after=0.000
+PASS Idle lower body preserved: 0/0.9/Hips
+PASS Idle lower body preserved: 0/0.9/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.9/RightUpperLeg
+PASS Idle lower body preserved: 0/0.9/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.9/RightLowerLeg
+PASS Idle lower body preserved: 0/0.9/LeftFoot
+PASS Idle lower body preserved: 0/0.9/RightFoot
+PASS Upper matches walking: 0/0.9/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.9/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.9/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.9/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.9/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.9/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.9/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=0 time=0.99 before=48.312 after=0.000
+PASS Idle lower body preserved: 0/0.99/Hips
+PASS Idle lower body preserved: 0/0.99/LeftUpperLeg
+PASS Idle lower body preserved: 0/0.99/RightUpperLeg
+PASS Idle lower body preserved: 0/0.99/LeftLowerLeg
+PASS Idle lower body preserved: 0/0.99/RightLowerLeg
+PASS Idle lower body preserved: 0/0.99/LeftFoot
+PASS Idle lower body preserved: 0/0.99/RightFoot
+PASS Upper matches walking: 0/0.99/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.99/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.99/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.99/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.99/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.99/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 0/0.99/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.01 before=48.311 after=0.000
+PASS Idle lower body preserved: 90/0.01/Hips
+PASS Idle lower body preserved: 90/0.01/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.01/RightUpperLeg
+PASS Idle lower body preserved: 90/0.01/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.01/RightLowerLeg
+PASS Idle lower body preserved: 90/0.01/LeftFoot
+PASS Idle lower body preserved: 90/0.01/RightFoot
+PASS Upper matches walking: 90/0.01/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.01/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.01/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.01/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.01/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.01/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.01/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.15 before=48.201 after=0.000
+PASS Idle lower body preserved: 90/0.15/Hips
+PASS Idle lower body preserved: 90/0.15/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.15/RightUpperLeg
+PASS Idle lower body preserved: 90/0.15/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.15/RightLowerLeg
+PASS Idle lower body preserved: 90/0.15/LeftFoot
+PASS Idle lower body preserved: 90/0.15/RightFoot
+PASS Upper matches walking: 90/0.15/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.15/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.15/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.15/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.15/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.15/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.15/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.173 before=48.175 after=0.000
+PASS Idle lower body preserved: 90/0.173/Hips
+PASS Idle lower body preserved: 90/0.173/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.173/RightUpperLeg
+PASS Idle lower body preserved: 90/0.173/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.173/RightLowerLeg
+PASS Idle lower body preserved: 90/0.173/LeftFoot
+PASS Idle lower body preserved: 90/0.173/RightFoot
+PASS Upper matches walking: 90/0.173/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.173/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.173/Head angle=0.000 distance=0.00001
+PASS Upper matches walking: 90/0.173/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.173/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.173/LeftHand angle=0.000 distance=0.00001
+PASS Upper matches walking: 90/0.173/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.3 before=48.095 after=0.000
+PASS Idle lower body preserved: 90/0.3/Hips
+PASS Idle lower body preserved: 90/0.3/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.3/RightUpperLeg
+PASS Idle lower body preserved: 90/0.3/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.3/RightLowerLeg
+PASS Idle lower body preserved: 90/0.3/LeftFoot
+PASS Idle lower body preserved: 90/0.3/RightFoot
+PASS Upper matches walking: 90/0.3/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.3/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.3/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.3/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.3/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.3/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.3/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.5 before=48.569 after=0.000
+PASS Idle lower body preserved: 90/0.5/Hips
+PASS Idle lower body preserved: 90/0.5/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.5/RightUpperLeg
+PASS Idle lower body preserved: 90/0.5/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.5/RightLowerLeg
+PASS Idle lower body preserved: 90/0.5/LeftFoot
+PASS Idle lower body preserved: 90/0.5/RightFoot
+PASS Upper matches walking: 90/0.5/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.5139 before=48.580 after=0.000
+PASS Idle lower body preserved: 90/0.5139/Hips
+PASS Idle lower body preserved: 90/0.5139/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.5139/RightUpperLeg
+PASS Idle lower body preserved: 90/0.5139/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.5139/RightLowerLeg
+PASS Idle lower body preserved: 90/0.5139/LeftFoot
+PASS Idle lower body preserved: 90/0.5139/RightFoot
+PASS Upper matches walking: 90/0.5139/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5139/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5139/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5139/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5139/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5139/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.5139/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.7 before=48.208 after=0.000
+PASS Idle lower body preserved: 90/0.7/Hips
+PASS Idle lower body preserved: 90/0.7/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.7/RightUpperLeg
+PASS Idle lower body preserved: 90/0.7/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.7/RightLowerLeg
+PASS Idle lower body preserved: 90/0.7/LeftFoot
+PASS Idle lower body preserved: 90/0.7/RightFoot
+PASS Upper matches walking: 90/0.7/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.7/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.7/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.7/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.7/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.7/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.7/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.8123 before=48.154 after=0.000
+PASS Idle lower body preserved: 90/0.8123/Hips
+PASS Idle lower body preserved: 90/0.8123/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.8123/RightUpperLeg
+PASS Idle lower body preserved: 90/0.8123/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.8123/RightLowerLeg
+PASS Idle lower body preserved: 90/0.8123/LeftFoot
+PASS Idle lower body preserved: 90/0.8123/RightFoot
+PASS Upper matches walking: 90/0.8123/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.8123/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.8123/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.8123/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.8123/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.8123/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.8123/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.9 before=48.242 after=0.000
+PASS Idle lower body preserved: 90/0.9/Hips
+PASS Idle lower body preserved: 90/0.9/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.9/RightUpperLeg
+PASS Idle lower body preserved: 90/0.9/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.9/RightLowerLeg
+PASS Idle lower body preserved: 90/0.9/LeftFoot
+PASS Idle lower body preserved: 90/0.9/RightFoot
+PASS Upper matches walking: 90/0.9/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.9/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.9/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.9/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.9/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.9/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.9/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=90 time=0.99 before=48.312 after=0.000
+PASS Idle lower body preserved: 90/0.99/Hips
+PASS Idle lower body preserved: 90/0.99/LeftUpperLeg
+PASS Idle lower body preserved: 90/0.99/RightUpperLeg
+PASS Idle lower body preserved: 90/0.99/LeftLowerLeg
+PASS Idle lower body preserved: 90/0.99/RightLowerLeg
+PASS Idle lower body preserved: 90/0.99/LeftFoot
+PASS Idle lower body preserved: 90/0.99/RightFoot
+PASS Upper matches walking: 90/0.99/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.99/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.99/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.99/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.99/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.99/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: 90/0.99/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.01 before=48.311 after=0.000
+PASS Idle lower body preserved: -165/0.01/Hips
+PASS Idle lower body preserved: -165/0.01/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.01/RightUpperLeg
+PASS Idle lower body preserved: -165/0.01/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.01/RightLowerLeg
+PASS Idle lower body preserved: -165/0.01/LeftFoot
+PASS Idle lower body preserved: -165/0.01/RightFoot
+PASS Upper matches walking: -165/0.01/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.01/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.01/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.01/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.01/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.01/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.01/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.15 before=48.201 after=0.000
+PASS Idle lower body preserved: -165/0.15/Hips
+PASS Idle lower body preserved: -165/0.15/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.15/RightUpperLeg
+PASS Idle lower body preserved: -165/0.15/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.15/RightLowerLeg
+PASS Idle lower body preserved: -165/0.15/LeftFoot
+PASS Idle lower body preserved: -165/0.15/RightFoot
+PASS Upper matches walking: -165/0.15/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.15/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.15/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.15/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.15/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.15/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.15/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.173 before=48.175 after=0.000
+PASS Idle lower body preserved: -165/0.173/Hips
+PASS Idle lower body preserved: -165/0.173/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.173/RightUpperLeg
+PASS Idle lower body preserved: -165/0.173/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.173/RightLowerLeg
+PASS Idle lower body preserved: -165/0.173/LeftFoot
+PASS Idle lower body preserved: -165/0.173/RightFoot
+PASS Upper matches walking: -165/0.173/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.173/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.173/Head angle=0.000 distance=0.00001
+PASS Upper matches walking: -165/0.173/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.173/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.173/LeftHand angle=0.000 distance=0.00001
+PASS Upper matches walking: -165/0.173/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.3 before=48.095 after=0.000
+PASS Idle lower body preserved: -165/0.3/Hips
+PASS Idle lower body preserved: -165/0.3/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.3/RightUpperLeg
+PASS Idle lower body preserved: -165/0.3/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.3/RightLowerLeg
+PASS Idle lower body preserved: -165/0.3/LeftFoot
+PASS Idle lower body preserved: -165/0.3/RightFoot
+PASS Upper matches walking: -165/0.3/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.3/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.3/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.3/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.3/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.3/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.3/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.5 before=48.569 after=0.000
+PASS Idle lower body preserved: -165/0.5/Hips
+PASS Idle lower body preserved: -165/0.5/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.5/RightUpperLeg
+PASS Idle lower body preserved: -165/0.5/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.5/RightLowerLeg
+PASS Idle lower body preserved: -165/0.5/LeftFoot
+PASS Idle lower body preserved: -165/0.5/RightFoot
+PASS Upper matches walking: -165/0.5/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.5139 before=48.580 after=0.000
+PASS Idle lower body preserved: -165/0.5139/Hips
+PASS Idle lower body preserved: -165/0.5139/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.5139/RightUpperLeg
+PASS Idle lower body preserved: -165/0.5139/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.5139/RightLowerLeg
+PASS Idle lower body preserved: -165/0.5139/LeftFoot
+PASS Idle lower body preserved: -165/0.5139/RightFoot
+PASS Upper matches walking: -165/0.5139/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5139/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5139/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5139/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5139/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5139/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.5139/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.7 before=48.208 after=0.000
+PASS Idle lower body preserved: -165/0.7/Hips
+PASS Idle lower body preserved: -165/0.7/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.7/RightUpperLeg
+PASS Idle lower body preserved: -165/0.7/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.7/RightLowerLeg
+PASS Idle lower body preserved: -165/0.7/LeftFoot
+PASS Idle lower body preserved: -165/0.7/RightFoot
+PASS Upper matches walking: -165/0.7/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.7/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.7/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.7/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.7/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.7/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.7/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.8123 before=48.154 after=0.000
+PASS Idle lower body preserved: -165/0.8123/Hips
+PASS Idle lower body preserved: -165/0.8123/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.8123/RightUpperLeg
+PASS Idle lower body preserved: -165/0.8123/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.8123/RightLowerLeg
+PASS Idle lower body preserved: -165/0.8123/LeftFoot
+PASS Idle lower body preserved: -165/0.8123/RightFoot
+PASS Upper matches walking: -165/0.8123/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.8123/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.8123/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.8123/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.8123/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.8123/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.8123/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.9 before=48.242 after=0.000
+PASS Idle lower body preserved: -165/0.9/Hips
+PASS Idle lower body preserved: -165/0.9/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.9/RightUpperLeg
+PASS Idle lower body preserved: -165/0.9/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.9/RightLowerLeg
+PASS Idle lower body preserved: -165/0.9/LeftFoot
+PASS Idle lower body preserved: -165/0.9/RightFoot
+PASS Upper matches walking: -165/0.9/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.9/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.9/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.9/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.9/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.9/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.9/RightHand angle=0.000 distance=0.00000
+PASS Gun matches actual walking upper: yaw=-165 time=0.99 before=48.312 after=0.000
+PASS Idle lower body preserved: -165/0.99/Hips
+PASS Idle lower body preserved: -165/0.99/LeftUpperLeg
+PASS Idle lower body preserved: -165/0.99/RightUpperLeg
+PASS Idle lower body preserved: -165/0.99/LeftLowerLeg
+PASS Idle lower body preserved: -165/0.99/RightLowerLeg
+PASS Idle lower body preserved: -165/0.99/LeftFoot
+PASS Idle lower body preserved: -165/0.99/RightFoot
+PASS Upper matches walking: -165/0.99/Spine angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.99/Chest angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.99/Head angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.99/LeftUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.99/RightUpperArm angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.99/LeftHand angle=0.000 distance=0.00000
+PASS Upper matches walking: -165/0.99/RightHand angle=0.000 distance=0.00000
+PASS Continuous shooting upper does not drift: 0/Spine
+PASS Continuous shooting upper does not drift: 0/Chest
+PASS Continuous shooting upper does not drift: 0/Head
+PASS Continuous shooting upper does not drift: 0/LeftUpperArm
+PASS Continuous shooting upper does not drift: 0/RightUpperArm
+PASS Continuous shooting upper does not drift: 0/LeftHand
+PASS Continuous shooting upper does not drift: 0/RightHand
+PASS Continuous shooting upper does not drift: 15/Spine
+PASS Continuous shooting upper does not drift: 15/Chest
+PASS Continuous shooting upper does not drift: 15/Head
+PASS Continuous shooting upper does not drift: 15/LeftUpperArm
+PASS Continuous shooting upper does not drift: 15/RightUpperArm
+PASS Continuous shooting upper does not drift: 15/LeftHand
+PASS Continuous shooting upper does not drift: 15/RightHand
+PASS Continuous shooting upper does not drift: 30/Spine
+PASS Continuous shooting upper does not drift: 30/Chest
+PASS Continuous shooting upper does not drift: 30/Head
+PASS Continuous shooting upper does not drift: 30/LeftUpperArm
+PASS Continuous shooting upper does not drift: 30/RightUpperArm
+PASS Continuous shooting upper does not drift: 30/LeftHand
+PASS Continuous shooting upper does not drift: 30/RightHand
+PASS Continuous shooting upper does not drift: 45/Spine
+PASS Continuous shooting upper does not drift: 45/Chest
+PASS Continuous shooting upper does not drift: 45/Head
+PASS Continuous shooting upper does not drift: 45/LeftUpperArm
+PASS Continuous shooting upper does not drift: 45/RightUpperArm
+PASS Continuous shooting upper does not drift: 45/LeftHand
+PASS Continuous shooting upper does not drift: 45/RightHand
+PASS Continuous shooting upper does not drift: 60/Spine
+PASS Continuous shooting upper does not drift: 60/Chest
+PASS Continuous shooting upper does not drift: 60/Head
+PASS Continuous shooting upper does not drift: 60/LeftUpperArm
+PASS Continuous shooting upper does not drift: 60/RightUpperArm
+PASS Continuous shooting upper does not drift: 60/LeftHand
+PASS Continuous shooting upper does not drift: 60/RightHand
+PASS Continuous shooting upper does not drift: 75/Spine
+PASS Continuous shooting upper does not drift: 75/Chest
+PASS Continuous shooting upper does not drift: 75/Head
+PASS Continuous shooting upper does not drift: 75/LeftUpperArm
+PASS Continuous shooting upper does not drift: 75/RightUpperArm
+PASS Continuous shooting upper does not drift: 75/LeftHand
+PASS Continuous shooting upper does not drift: 75/RightHand
+PASS Continuous shooting upper does not drift: 90/Spine
+PASS Continuous shooting upper does not drift: 90/Chest
+PASS Continuous shooting upper does not drift: 90/Head
+PASS Continuous shooting upper does not drift: 90/LeftUpperArm
+PASS Continuous shooting upper does not drift: 90/RightUpperArm
+PASS Continuous shooting upper does not drift: 90/LeftHand
+PASS Continuous shooting upper does not drift: 90/RightHand
+PASS Continuous shooting upper does not drift: 105/Spine
+PASS Continuous shooting upper does not drift: 105/Chest
+PASS Continuous shooting upper does not drift: 105/Head
+PASS Continuous shooting upper does not drift: 105/LeftUpperArm
+PASS Continuous shooting upper does not drift: 105/RightUpperArm
+PASS Continuous shooting upper does not drift: 105/LeftHand
+PASS Continuous shooting upper does not drift: 105/RightHand
+PASS Continuous shooting upper does not drift: 120/Spine
+PASS Continuous shooting upper does not drift: 120/Chest
+PASS Continuous shooting upper does not drift: 120/Head
+PASS Continuous shooting upper does not drift: 120/LeftUpperArm
+PASS Continuous shooting upper does not drift: 120/RightUpperArm
+PASS Continuous shooting upper does not drift: 120/LeftHand
+PASS Continuous shooting upper does not drift: 120/RightHand
+PASS Continuous shooting upper does not drift: 135/Spine
+PASS Continuous shooting upper does not drift: 135/Chest
+PASS Continuous shooting upper does not drift: 135/Head
+PASS Continuous shooting upper does not drift: 135/LeftUpperArm
+PASS Continuous shooting upper does not drift: 135/RightUpperArm
+PASS Continuous shooting upper does not drift: 135/LeftHand
+PASS Continuous shooting upper does not drift: 135/RightHand
+PASS Continuous shooting upper does not drift: 150/Spine
+PASS Continuous shooting upper does not drift: 150/Chest
+PASS Continuous shooting upper does not drift: 150/Head
+PASS Continuous shooting upper does not drift: 150/LeftUpperArm
+PASS Continuous shooting upper does not drift: 150/RightUpperArm
+PASS Continuous shooting upper does not drift: 150/LeftHand
+PASS Continuous shooting upper does not drift: 150/RightHand
+PASS Continuous shooting upper does not drift: 165/Spine
+PASS Continuous shooting upper does not drift: 165/Chest
+PASS Continuous shooting upper does not drift: 165/Head
+PASS Continuous shooting upper does not drift: 165/LeftUpperArm
+PASS Continuous shooting upper does not drift: 165/RightUpperArm
+PASS Continuous shooting upper does not drift: 165/LeftHand
+PASS Continuous shooting upper does not drift: 165/RightHand
+PASS Continuous shooting upper does not drift: 180/Spine
+PASS Continuous shooting upper does not drift: 180/Chest
+PASS Continuous shooting upper does not drift: 180/Head
+PASS Continuous shooting upper does not drift: 180/LeftUpperArm
+PASS Continuous shooting upper does not drift: 180/RightUpperArm
+PASS Continuous shooting upper does not drift: 180/LeftHand
+PASS Continuous shooting upper does not drift: 180/RightHand
+PASS Continuous shooting upper does not drift: 195/Spine
+PASS Continuous shooting upper does not drift: 195/Chest
+PASS Continuous shooting upper does not drift: 195/Head
+PASS Continuous shooting upper does not drift: 195/LeftUpperArm
+PASS Continuous shooting upper does not drift: 195/RightUpperArm
+PASS Continuous shooting upper does not drift: 195/LeftHand
+PASS Continuous shooting upper does not drift: 195/RightHand
+PASS Continuous shooting upper does not drift: 210/Spine
+PASS Continuous shooting upper does not drift: 210/Chest
+PASS Continuous shooting upper does not drift: 210/Head
+PASS Continuous shooting upper does not drift: 210/LeftUpperArm
+PASS Continuous shooting upper does not drift: 210/RightUpperArm
+PASS Continuous shooting upper does not drift: 210/LeftHand
+PASS Continuous shooting upper does not drift: 210/RightHand
+PASS Continuous shooting upper does not drift: 225/Spine
+PASS Continuous shooting upper does not drift: 225/Chest
+PASS Continuous shooting upper does not drift: 225/Head
+PASS Continuous shooting upper does not drift: 225/LeftUpperArm
+PASS Continuous shooting upper does not drift: 225/RightUpperArm
+PASS Continuous shooting upper does not drift: 225/LeftHand
+PASS Continuous shooting upper does not drift: 225/RightHand
+PASS Combat aim keeps corrected gun aligned at pitch -45
+PASS Combat keeps native upper aligned at pitch -45: Spine
+PASS Combat keeps native upper aligned at pitch -45: Chest
+PASS Combat keeps native upper aligned at pitch -45: Head
+PASS Combat keeps native upper aligned at pitch -45: LeftUpperArm
+PASS Combat keeps native upper aligned at pitch -45: RightUpperArm
+PASS Combat keeps native upper aligned at pitch -45: LeftHand
+PASS Combat keeps native upper aligned at pitch -45: RightHand
+PASS Combat aim keeps corrected gun aligned at pitch 0
+PASS Combat keeps native upper aligned at pitch 0: Spine
+PASS Combat keeps native upper aligned at pitch 0: Chest
+PASS Combat keeps native upper aligned at pitch 0: Head
+PASS Combat keeps native upper aligned at pitch 0: LeftUpperArm
+PASS Combat keeps native upper aligned at pitch 0: RightUpperArm
+PASS Combat keeps native upper aligned at pitch 0: LeftHand
+PASS Combat keeps native upper aligned at pitch 0: RightHand
+PASS Combat aim keeps corrected gun aligned at pitch 55
+PASS Combat keeps native upper aligned at pitch 55: Spine
+PASS Combat keeps native upper aligned at pitch 55: Chest
+PASS Combat keeps native upper aligned at pitch 55: Head
+PASS Combat keeps native upper aligned at pitch 55: LeftUpperArm
+PASS Combat keeps native upper aligned at pitch 55: RightUpperArm
+PASS Combat keeps native upper aligned at pitch 55: LeftHand
+PASS Combat keeps native upper aligned at pitch 55: RightHand
+PASS Other native state unchanged: Shoot_Autoshot_AR
+PASS Other native state unchanged: Reload
+PASS Other native state unchanged: Empty
+PASS Rendered before/after poses differ

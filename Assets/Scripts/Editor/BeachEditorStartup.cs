@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
-/// <summary>Editor entry matches the build: one menu scene, followed by an explicit chapter launch.</summary>
+/// <summary>Play Mode starts from the scenes currently open in the Editor.</summary>
 [InitializeOnLoad]
 public static class BeachEditorStartup
 {
@@ -9,7 +9,6 @@ public static class BeachEditorStartup
     public static void Configure()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-        var menu = AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/BeachMainMenu.unity");
-        if (menu != null) EditorSceneManager.playModeStartScene = menu;
+        EditorSceneManager.playModeStartScene = null;
     }
 }

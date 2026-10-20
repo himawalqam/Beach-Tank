@@ -1,0 +1,43 @@
+CONTROLLER Assets/SciFiWarriorPBRHPPolyart/Animators/SciFiWarrior.controller
+LAYER Base Layer weight=0 mask= IK=True
+DEFAULT Base Layer=Idle_Guard_AR
+STATE Base Layer/Idle_Guard_AR motion=Idle_Guard_AR speed=1
+STATE Base Layer/Idle_gunMiddle_AR motion=Idle_gunMiddle_AR speed=1
+STATE Base Layer/Die motion=Die speed=1
+STATE Base Layer/Idle_Ducking_AR motion=Idle_Ducking_AR speed=1
+STATE Base Layer/Jump motion=Jump speed=1
+STATE Base Layer/Run_guard_AR motion=Run_guard_AR speed=1
+STATE Base Layer/WalkFront_Shoot_AR motion=WalkFront_Shoot_AR speed=1
+STATE Base Layer/WalkLeft_Shoot_AR motion=WalkLeft_Shoot_AR speed=1
+STATE Base Layer/WalkRight_Shoot_AR motion=WalkRight_Shoot_AR speed=1
+STATE Base Layer/WalkBack_Shoot_AR motion=WalkBack_Shoot_AR speed=1
+STATE Base Layer/Run_gunMiddle_AR motion=Run_gunMiddle_AR speed=1
+STATE Base Layer/Reload 0 motion=Reload speed=1
+LAYER UpperBody weight=1 mask=Assets/UpperBodyMask.mask IK=True
+DEFAULT UpperBody=Empty
+STATE UpperBody/Empty motion=null speed=1
+STATE UpperBody/Idle_Shoot_Ar motion=Idle_Shoot_Ar speed=1
+STATE UpperBody/Shoot_Autoshot_AR motion=Shoot_Autoshot_AR speed=1
+STATE UpperBody/Reload motion=Reload speed=1
+STATE UpperBody/Shoot_BurstShot_AR motion=Shoot_BurstShot_AR speed=1
+STATE UpperBody/Shoot_SingleShot_AR motion=Shoot_SingleShot_AR speed=1
+CLIP Idle_Guard_AR Assets/SciFiWarriorPBRHPPolyart/Animations/Idle_guard_ar.fbx human=True loop=True length=1.333333
+CLIP Idle_gunMiddle_AR Assets/SciFiWarriorPBRHPPolyart/Animations/Idle_gunMiddle_ar.fbx human=True loop=True length=1.333333
+CLIP Die Assets/SciFiWarriorPBRHPPolyart/Animations/Die.fbx human=True loop=False length=1.066667
+CLIP Idle_Ducking_AR Assets/SciFiWarriorPBRHPPolyart/Animations/Idle_Ducking_ar.fbx human=True loop=True length=1
+CLIP Jump Assets/SciFiWarriorPBRHPPolyart/Animations/Jump.fbx human=True loop=True length=1.2
+CLIP Run_guard_AR Assets/SciFiWarriorPBRHPPolyart/Animations/Run_guard_AR.fbx human=True loop=True length=0.6666667
+CLIP WalkFront_Shoot_AR Assets/SciFiWarriorPBRHPPolyart/Animations/WalkFront_Shoot_ar.fbx human=True loop=True length=1.333333
+CLIP WalkLeft_Shoot_AR Assets/SciFiWarriorPBRHPPolyart/Animations/WalkLeft_Shoot_ar.fbx human=True loop=True length=1.333333
+CLIP WalkRight_Shoot_AR Assets/SciFiWarriorPBRHPPolyart/Animations/WalkRight_Shoot_ar.fbx human=True loop=True length=1.333333
+CLIP WalkBack_Shoot_AR Assets/SciFiWarriorPBRHPPolyart/Animations/WalkBack_Shoot_ar.fbx human=True loop=True length=1.333333
+CLIP Run_gunMiddle_AR Assets/SciFiWarriorPBRHPPolyart/Animations/Run_gunMiddle_AR.fbx human=True loop=True length=0.6666667
+CLIP Reload Assets/SciFiWarriorPBRHPPolyart/Animations/Reload.fbx human=True loop=True length=2.666667
+CLIP Idle_Shoot_Ar Assets/SciFiWarriorPBRHPPolyart/Animations/Idle_Shoot_ar.fbx human=True loop=True length=1.333333
+CLIP Shoot_Autoshot_AR Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_AutoShot_AR.fbx human=True loop=True length=0.3333333
+CLIP Shoot_BurstShot_AR Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_BurstShot_AR.fbx human=True loop=True length=0.5
+CLIP Shoot_SingleShot_AR Assets/SciFiWarriorPBRHPPolyart/Animations/Shoot_SingleShot_AR.fbx human=True loop=True length=0.5
+BONE ArmPosition_Right parent=Hips local=(-2.42, -55.61, 120.53) euler=(359.86, 359.12, 303.52)
+BONE magazine_Right parent=ArmPosition_Right local=(0.00, -40.15, 0.04) euler=(272.84, 103.91, 346.68)
+BONE Trigger_Right parent=ArmPosition_Right local=(-9.91, -10.73, 9.28) euler=(359.35, 0.60, 47.26)
+BONE ArmPosition_Left parent=Hips local=(-2.42, -55.61, -120.53) euler=(0.14, 0.88, 123.52)

@@ -3,271 +3,200 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class PlayerAnimation : MonoBehaviour
 {
-    [Header("过渡设置")]
-    [SerializeField] private float defaultTransitionDuration = 0.2f;
-    [SerializeField] private float quickTransitionDuration = 0.1f;
+    [Header("动画层混合")]
     [SerializeField, Min(0.01f)] private float layerFadeSpeed = 5f;
     [SerializeField, Range(0f, 1f)] private float airborneUpperBodyWeight = 0.5f;
     [SerializeField] private PlayerAnimationProfile profile;
+    [SerializeField] private bool nativeWeaponAnimations;
+    [SerializeField] private AnimationCurve nativeIdleBodyX, nativeIdleBodyY, nativeIdleBodyZ, nativeIdleBodyW;
     public PlayerAnimationProfile Profile => profile;
-
+    public bool UsesNativeWeaponAnimations => nativeWeaponAnimations;
+    public bool UsesAnimatorGraph { get; private set; }
+    public const string StandingFireState = "StandingFire_AR", NativeIdleFireState = "IdleFire_WalkUpper_AR", GetHitState = "GetHit";
+    public const float GetHitDuration = .65f;
+    public bool IsGettingHit => hitRemaining > 0f;
+    public bool IsStandingFire { get; private set; }
     private Animator animator;
-    private bool hasDirectionalWalk;
     private PlayerCombat combat;
     private PlayerController controller;
     private Health health;
-    private const string WeaponPose = "Idle_Shoot_Ar";
-    public const string StandingFireState = "StandingFire_AR";
-    public const string GetHitState = "GetHit";
-    public const float GetHitDuration = .65f;
+    private Transform nativeSpine, nativeHips;
+    private bool hasDirectionalWalk, shotActive, reloadRequested, deadRequested;
     private float hitRemaining;
-    public bool IsGettingHit => hitRemaining > 0f;
-    public bool IsStandingFire { get; private set; }
-    private bool shotActive;
     private FireMode shotMode;
     private PlayerMovementAnimation movement = PlayerMovementAnimation.Idle;
-    private static readonly int MoveX = Animator.StringToHash("MoveX");
-    private static readonly int MoveZ = Animator.StringToHash("MoveZ");
-    private static readonly int SingleShot = Animator.StringToHash("Shoot_SingleShot_AR");
-    private static readonly int BurstShot = Animator.StringToHash("Shoot_BurstShot_AR");
-    private static readonly int AutoShot = Animator.StringToHash("Shoot_Autoshot_AR");
-    private static readonly int StandingShot = Animator.StringToHash(StandingFireState);
-    private string[] currentAnimations = new string[2] { "", "" };
-
-    // 记录每层目标权重的数组（Layer 0 永远是 1，Layer 1 默认是 0）
-    private float[] targetLayerWeights = new float[2] { 1f, 0f };
-
-    // 单发的发弹协程会先结束；右手必须等完整射击动作和退出过渡结束后再恢复 IK。
-    public bool IsWeaponFiring
-    {
-        get
-        {
-            if (IsGettingHit || animator == null || animator.layerCount < 2 || combat != null && combat.IsReloading
-                || health != null && health.IsDead) return false;
-            if (combat != null && combat.IsShooting) return true;
-            if (shotActive) return true;
-            if (targetLayerWeights[1] <= 0f && animator.GetLayerWeight(1) <= .001f) return false;
-            string requested = currentAnimations[1];
-            if (requested == "Shoot_SingleShot_AR" || requested == "Shoot_BurstShot_AR" || requested == "Shoot_Autoshot_AR") return true;
-            return IsShotState(animator.GetCurrentAnimatorStateInfo(1).shortNameHash)
-                || animator.IsInTransition(1) && IsShotState(animator.GetNextAnimatorStateInfo(1).shortNameHash);
-        }
-    }
-
-    private static bool IsShotState(int hash) => hash == SingleShot || hash == BurstShot || hash == AutoShot || hash == StandingShot;
+    private static readonly int MoveX = Animator.StringToHash("MoveX"), MoveZ = Animator.StringToHash("MoveZ"), Movement = Animator.StringToHash("Movement");
+    private static readonly int Firing = Animator.StringToHash("Firing"), Mode = Animator.StringToHash("FireMode"), Aiming = Animator.StringToHash("Aiming");
+    private static readonly int Reloading = Animator.StringToHash("Reloading"), Dead = Animator.StringToHash("Dead"), GettingHit = Animator.StringToHash("GettingHit");
+    private static readonly int HasWeapon = Animator.StringToHash("HasWeapon"), ArmsOnly = Animator.StringToHash("ArmsOnly"), ShotOffset = Animator.StringToHash("ShotOffset");
+    private static readonly int BaseShot = Animator.StringToHash("BaseShot"), UpperShot = Animator.StringToHash("UpperShot"), Hit = Animator.StringToHash("Hit");
+    private static readonly int NativeIdleShot = Animator.StringToHash(NativeIdleFireState), StandingShot = Animator.StringToHash(StandingFireState);
+    private static readonly int SingleShot = Animator.StringToHash("Shoot_SingleShot_AR"), BurstShot = Animator.StringToHash("Shoot_BurstShot_AR"), AutoShot = Animator.StringToHash("Shoot_Autoshot_AR");
+    private bool IsDead => deadRequested || health != null && health.IsDead;
+    private bool IsReloading => reloadRequested || combat != null && combat.IsReloading;
+    public bool IsWeaponFiring => animator != null && !IsGettingHit && !IsReloading && !IsDead
+        && (shotActive || combat != null && combat.IsShooting || animator.layerCount > 1 && animator.GetLayerWeight(1) > .001f
+        && (IsShotState(animator.GetCurrentAnimatorStateInfo(1).shortNameHash) || animator.IsInTransition(1) && IsShotState(animator.GetNextAnimatorStateInfo(1).shortNameHash)));
+    private static bool IsShotState(int hash) => hash == SingleShot || hash == BurstShot || hash == AutoShot || hash == StandingShot || hash == NativeIdleShot;
 
     private void Awake()
     {
-        animator = GetComponent<Animator>();
-        combat = GetComponent<PlayerCombat>();
-        controller = GetComponent<PlayerController>();
-        health = GetComponent<Health>();
-        hasDirectionalWalk = animator.HasState(0, Animator.StringToHash(profile != null ? profile.walkState : "DirectionalWalk"));
-        RestoreWeaponPose();
+        animator = GetComponent<Animator>(); combat = GetComponent<PlayerCombat>(); controller = GetComponent<PlayerController>(); health = GetComponent<Health>();
+        if (nativeWeaponAnimations) { nativeSpine = animator.GetBoneTransform(HumanBodyBones.Spine); nativeHips = animator.GetBoneTransform(HumanBodyBones.Hips); }
+        hasDirectionalWalk = animator.HasState(0, Animator.StringToHash(MovementStateName(PlayerMovementAnimation.Walk)));
+        UsesAnimatorGraph = false;
+        foreach(var parameter in animator.parameters) if (parameter.nameHash == Movement && parameter.type == AnimatorControllerParameterType.Int) { UsesAnimatorGraph = true; break; }
+        if (!UsesAnimatorGraph) { if (Application.isPlaying) Debug.LogError("Player Animator is missing its parameter-driven graph.", this); return; }
+        animator.SetBool("GraphEnabled", true);
+        PublishParameters();
     }
-
-    public string MovementStateName(PlayerMovementAnimation movement)
+    public string MovementStateName(PlayerMovementAnimation state)
     {
-        if (profile != null) return profile.State(movement);
-        switch (movement)
+        if (nativeWeaponAnimations && state == PlayerMovementAnimation.Fall) return "Jump";
+        if (profile != null) return profile.State(state);
+        switch(state)
         {
-            case PlayerMovementAnimation.Walk: return "DirectionalWalk";
-            case PlayerMovementAnimation.Run: return "Run_guard_AR";
+            case PlayerMovementAnimation.Walk: return nativeWeaponAnimations ? "DirectionalWalk" : "Walk";
+            case PlayerMovementAnimation.Run: return nativeWeaponAnimations ? "Run_guard_AR" : "Run";
             case PlayerMovementAnimation.Jump: return "Jump";
             case PlayerMovementAnimation.Fall: return "Fall";
-            case PlayerMovementAnimation.Crouch: return "Idle_Ducking_AR";
-            default: return "Idle_Guard_AR";
+            case PlayerMovementAnimation.Crouch: return nativeWeaponAnimations ? "Idle_Ducking_AR" : "Crouch";
+            default: return nativeWeaponAnimations ? "Idle_Guard_AR" : "Idle";
         }
     }
-    public void PlayMovement(PlayerMovementAnimation movement, bool force = false)
+    public void PlayMovement(PlayerMovementAnimation state, bool force = false)
     {
-        this.movement = movement;
-        if (IsGettingHit) return;
-        if (movement == PlayerMovementAnimation.Idle && shotActive && (controller == null || controller.IsStandingIdle))
-        {
-            PlayStandingShot(false);
-            return;
-        }
-        ResumeMovingShot();
-        string state = MovementStateName(movement);
-        if (force) PlayForce(state, 0);
-        else Play(state, 0, movement == PlayerMovementAnimation.Jump || movement == PlayerMovementAnimation.Fall
-            ? quickTransitionDuration : defaultTransitionDuration);
+        movement = state;
+        PublishParameters();
     }
-
     public void PlayLocomotion(Vector2 direction)
     {
         movement = PlayerMovementAnimation.Walk;
-        if (IsGettingHit) return;
-        ResumeMovingShot();
-        if (hasDirectionalWalk)
+        if (UsesAnimatorGraph && hasDirectionalWalk)
         {
-            animator.SetFloat(MoveX, direction.x, 0.08f, Time.deltaTime);
-            animator.SetFloat(MoveZ, direction.y, 0.08f, Time.deltaTime);
-            Play(profile != null ? profile.walkState : "DirectionalWalk", 0);
+            animator.SetFloat(MoveX, direction.x, .08f, Time.deltaTime);
+            animator.SetFloat(MoveZ, direction.y, .08f, Time.deltaTime);
         }
-        else if (Mathf.Abs(direction.y) >= Mathf.Abs(direction.x))
-            Play(direction.y >= 0f ? "WalkFront_Shoot_AR" : "WalkBack_Shoot_AR", 0);
-        else Play(direction.x >= 0f ? "WalkRight_Shoot_AR" : "WalkLeft_Shoot_AR", 0);
+        PublishParameters();
     }
-
     private void Update() => StepLayerWeights(Time.deltaTime);
-
     public void StepLayerWeights(float deltaTime)
     {
-        if (animator == null || animator.layerCount < 2) return;
-        if (health != null && health.IsDead) hitRemaining = 0f;
-        if (IsGettingHit)
-        {
-            hitRemaining = Mathf.Max(0f, hitRemaining - Mathf.Max(0f, deltaTime));
-            animator.SetLayerWeight(1, 0f);
-            if (IsGettingHit) return;
-            PlayMovement(movement, true); RestoreWeaponPose();
-        }
-        if (health != null && health.IsDead) targetLayerWeights[1] = 0f;
-        // Play/StopLayer 只决定武器层是否启用，不能把 Jump/Fall 的混合权重重新推回 1。
-        float targetWeight = targetLayerWeights[1] * (controller != null && controller.IsAirborne ? airborneUpperBodyWeight : 1f);
-        float currentWeight = animator.GetLayerWeight(1);
-        if (!Mathf.Approximately(currentWeight, targetWeight))
-        {
-            animator.SetLayerWeight(1, Mathf.MoveTowards(currentWeight, targetWeight, layerFadeSpeed * Mathf.Max(0f, deltaTime)));
-        }
+        if (animator == null) return;
+        hitRemaining = IsDead ? 0f : Mathf.Max(0f, hitRemaining - Mathf.Max(0f, deltaTime));
+        PublishParameters();
+        if (animator.layerCount < 2) return;
+        if (IsDead || IsGettingHit) { animator.SetLayerWeight(1, 0f); return; }
+        bool aiming = controller != null && controller.IsAiming;
+        float target = nativeWeaponAnimations ? (shotActive || IsReloading || aiming ? 1f : 0f) : combat != null && combat.HasEquippedWeapon ? 1f : 0f;
+        if (controller != null && controller.IsAirborne) target *= nativeWeaponAnimations ? (IsWeaponFiring ? 1f : 0f) : airborneUpperBodyWeight;
+        animator.SetLayerWeight(1, Mathf.MoveTowards(animator.GetLayerWeight(1), target, layerFadeSpeed * Mathf.Max(0f, deltaTime)));
     }
-
-    public void Play(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f)
+    private void PublishParameters()
     {
-        if (IsGettingHit && animationName != "Die") return;
-        // 启用该层；实际权重统一在 StepLayerWeights 中结合移动状态平滑求出。
-        if (layer > 0) targetLayerWeights[layer] = 1f;
-
-        int targetStateHash = Animator.StringToHash(animationName);
-        bool currentStateMatches = animator.GetCurrentAnimatorStateInfo(layer).shortNameHash == targetStateHash;
-        bool nextStateMatches = animator.IsInTransition(layer) && animator.GetNextAnimatorStateInfo(layer).shortNameHash == targetStateHash;
-        if (currentAnimations[layer] == animationName && (currentStateMatches || nextStateMatches)) return;
-        currentAnimations[layer] = animationName;
-
-        float duration = transitionDuration >= 0f ? transitionDuration : defaultTransitionDuration;
-        animator.CrossFadeInFixedTime(animationName, duration, layer, normalizedTime);
+        IsStandingFire = !nativeWeaponAnimations && (profile == null || !profile.armsOnlyFire) && shotActive && movement == PlayerMovementAnimation.Idle && !IsDead && !IsGettingHit && !IsReloading;
+        if (!UsesAnimatorGraph) return;
+        animator.SetInteger(Movement, (int)movement);
+        animator.SetInteger(Mode, (int)shotMode);
+        animator.SetBool(Firing, shotActive && !IsDead && !IsGettingHit && !IsReloading);
+        animator.SetBool(Aiming, controller != null && controller.IsAiming);
+        animator.SetBool(Reloading, IsReloading && !IsDead);
+        animator.SetBool(Dead, IsDead);
+        animator.SetBool(GettingHit, IsGettingHit && !IsDead);
+        animator.SetBool(HasWeapon, combat != null && combat.HasEquippedWeapon);
+        animator.SetBool(ArmsOnly, nativeWeaponAnimations || profile != null && profile.armsOnlyFire);
+        float offset = shotMode == FireMode.Single ? .5f : shotMode == FireMode.Burst ? .4f : .1f;
+        if (profile != null) offset = IsStandingFire ? profile.standingShotStart : shotMode == FireMode.Single ? profile.singleShotStart : shotMode == FireMode.Burst ? profile.burstShotStart : profile.autoShotStart;
+        else if (IsStandingFire) offset = .1f;
+        animator.SetFloat(ShotOffset, nativeWeaponAnimations ? 0f : offset);
     }
-
-    public void PlayForce(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f)
-    {
-        if (animationName == "Die") hitRemaining = 0f;
-        else if (IsGettingHit) return;
-        if (layer > 0) targetLayerWeights[layer] = 1f;
-        if (animationName == "Reload" || animationName == "Die")
-        {
-            shotActive = false;
-            if (IsStandingFire && animationName == "Reload") Play(MovementStateName(movement), 0, quickTransitionDuration);
-            IsStandingFire = false;
-        }
-
-        currentAnimations[layer] = animationName;
-        float duration = transitionDuration >= 0f ? transitionDuration : quickTransitionDuration;
-        animator.CrossFadeInFixedTime(animationName, duration, layer, normalizedTime);
-    }
-
     public void PlayShot(FireMode mode)
     {
-        if (IsGettingHit) return;
-        shotActive = true;
-        shotMode = mode;
-        if (controller != null ? controller.IsStandingIdle : movement == PlayerMovementAnimation.Idle)
-        {
-            PlayStandingShot(true);
-            return;
-        }
-        IsStandingFire = false;
-        PlayUpperBodyShot(mode);
+        if (IsGettingHit || IsDead || IsReloading) return;
+        shotActive = true; shotMode = mode;
+        PublishParameters();
+        if (!UsesAnimatorGraph) return;
+        animator.ResetTrigger(BaseShot); animator.ResetTrigger(UpperShot);
+        animator.SetTrigger(BaseShot); animator.SetTrigger(UpperShot);
+        if (animator.layerCount > 1) animator.SetLayerWeight(1, controller != null && controller.IsAirborne ? (nativeWeaponAnimations ? 1f : airborneUpperBodyWeight) : 1f);
     }
     public bool PlayGetHit()
     {
-        if (animator == null || health != null && (health.IsDead || health.CurrentHealth <= 0f) || !animator.HasState(0, Animator.StringToHash(GetHitState))) return false;
-        hitRemaining = GetHitDuration; shotActive = IsStandingFire = false;
-        currentAnimations[0] = GetHitState; currentAnimations[1] = "";
-        animator.SetLayerWeight(1, 0f);
-        animator.CrossFadeInFixedTime(GetHitState, .045f, 0, 0f);
+        if (animator == null || IsDead || health != null && health.CurrentHealth <= 0f || !animator.HasState(0, Animator.StringToHash(GetHitState))) return false;
+        hitRemaining = GetHitDuration; shotActive = false;
+        PublishParameters();
+        if (UsesAnimatorGraph) { animator.ResetTrigger(Hit); animator.SetTrigger(Hit); }
+        if (animator.layerCount > 1) animator.SetLayerWeight(1, 0f);
         return true;
     }
-    private void OnDisable() => hitRemaining = 0f;
-
-    private void PlayStandingShot(bool restart)
+    // Combat publishes intent; state selection and blend timing live in the Animator graph.
+    public void Play(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f) => RequestState(animationName, layer);
+    public void PlayForce(string animationName, int layer = 0, float transitionDuration = -1f, float normalizedTime = 0f) => RequestState(animationName, layer);
+    private void RequestState(string name, int layer)
     {
-        if (IsStandingFire && !restart) return;
-        IsStandingFire = true;
-        currentAnimations[0] = currentAnimations[1] = StandingFireState;
-        targetLayerWeights[1] = 1f;
-        // 全身使用原始射击片段；上层同步同一片段，仅沿用原有握枪 IK 执行方式。
-        animator.SetLayerWeight(1, 1f);
-        float start = profile != null ? profile.standingShotStart : .1f;
-        animator.Play(StandingFireState, 0, start);
-        animator.Play(StandingFireState, 1, start);
-    }
-
-    private void ResumeMovingShot()
-    {
-        if (!IsStandingFire) return;
-        IsStandingFire = false;
-        if (shotActive) PlayUpperBodyShot(shotMode);
-    }
-
-    private void PlayUpperBodyShot(FireMode mode)
-    {
-        // Sampled firing frames of the existing clips: Single .25s / .5s,
-        // Burst .20s / .5s, Auto 1/30s / (1/3)s. Skip the preparation pose.
-        string state = mode == FireMode.Single ? "Shoot_SingleShot_AR"
-            : mode == FireMode.Burst ? "Shoot_BurstShot_AR" : "Shoot_Autoshot_AR";
-        float normalizedTime = mode == FireMode.Single ? .5f : mode == FireMode.Burst ? .4f : .1f;
-        if (profile != null) normalizedTime = mode == FireMode.Single ? profile.singleShotStart : mode == FireMode.Burst ? profile.burstShotStart : profile.autoShotStart;
-        currentAnimations[1] = state;
-        targetLayerWeights[1] = 1f;
-        // The whole masked upper body owns the first firing frame, including the torso.
-        animator.SetLayerWeight(1, controller != null && controller.IsAirborne ? airborneUpperBodyWeight : 1f);
-        animator.Play(state, 1, normalizedTime);
-    }
-
-    // 【全新方法】：停止某一层（通过平滑降权重的方式，将控制权还给 Base Layer）
-    public void StopLayer(int layer)
-    {
+        if (name == "Die") { hitRemaining = 0f; deadRequested = true; shotActive = reloadRequested = false; PublishParameters(); return; }
+        if (IsGettingHit || IsDead) return;
+        if (name == GetHitState) { PlayGetHit(); return; }
         if (layer > 0)
         {
-            if (layer == 1)
+            if (name == "Reload")
             {
-                shotActive = false;
-                if (IsStandingFire) Play(MovementStateName(movement), 0, quickTransitionDuration);
-                IsStandingFire = false;
+                shotActive = false; reloadRequested = true;
+                if (nativeWeaponAnimations && UsesAnimatorGraph) animator.SetFloat("NativeReloadSpeed", 2.666667f / Mathf.Max(.01f, combat.ReloadDuration));
+                PublishParameters(); return;
             }
-            if (layer == 1 && combat != null && combat.HasEquippedWeapon && (health == null || !health.IsDead))
-                RestoreWeaponPose();
-            else { targetLayerWeights[layer] = 0f; currentAnimations[layer] = ""; }
+            if (name == "Empty" || name == "Idle_Shoot_Ar") { StopLayer(layer); return; }
+            PlayShot(name == "Shoot_SingleShot_AR" ? FireMode.Single : name == "Shoot_BurstShot_AR" ? FireMode.Burst : FireMode.Auto);
+            return;
         }
+        foreach(PlayerMovementAnimation state in System.Enum.GetValues(typeof(PlayerMovementAnimation)))
+            if (name == MovementStateName(state)) { PlayMovement(state); return; }
+        if (name.StartsWith("Walk")) PlayLocomotion(name.Contains("Left") ? Vector2.left : name.Contains("Right") ? Vector2.right : name.Contains("Back") ? Vector2.down : Vector2.up);
     }
-
-    private void RestoreWeaponPose()
+    public void StopLayer(int layer)
     {
-        if (animator != null && animator.layerCount > 1 && combat != null && combat.HasEquippedWeapon
-            && animator.HasState(1, Animator.StringToHash(WeaponPose))) Play(WeaponPose, 1);
+        if (layer != 1) return;
+        shotActive = reloadRequested = false;
+        if (UsesAnimatorGraph) { animator.ResetTrigger(BaseShot); animator.ResetTrigger(UpperShot); }
+        PublishParameters();
     }
-
+    private void OnDisable() => hitRemaining = 0f;
     public bool IsAnimationFinished(int layer = 0)
     {
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(layer);
-        return stateInfo.normalizedTime >= 1f && !animator.IsInTransition(layer);
+        var state = animator.GetCurrentAnimatorStateInfo(layer);
+        return state.normalizedTime >= 1f && !animator.IsInTransition(layer);
     }
-
     public void ResetForRun()
     {
-        hitRemaining = 0f;
-        shotActive = IsStandingFire = false;
-        movement = PlayerMovementAnimation.Idle;
-        currentAnimations[0] = currentAnimations[1] = "";
-        targetLayerWeights[0] = 1f;
-        targetLayerWeights[1] = 0f;
+        hitRemaining = 0f; shotActive = reloadRequested = deadRequested = IsStandingFire = false; movement = PlayerMovementAnimation.Idle;
         animator.Rebind();
-        animator.Update(0f);
+        if (UsesAnimatorGraph) { animator.SetBool("GraphEnabled", true); PublishParameters(); }
         animator.SetLayerWeight(0, 1f);
-        animator.SetLayerWeight(1, 0f);
-        PlayForce(MovementStateName(PlayerMovementAnimation.Idle), 0, 0f);
-        RestoreWeaponPose();
+        if (animator.layerCount > 1) animator.SetLayerWeight(1, 0f);
+        animator.Update(0f);
+    }
+    public void AlignNativeIdleUpperBody(Transform rightWeapon, Transform leftWeapon)
+    {
+        if (!nativeWeaponAnimations || nativeSpine == null || nativeHips == null || nativeIdleBodyW == null || nativeIdleBodyW.length == 0) return;
+        float weight = animator.GetLayerWeight(1);
+        var state = animator.GetCurrentAnimatorStateInfo(1);
+        if (animator.IsInTransition(1))
+        {
+            var next = animator.GetNextAnimatorStateInfo(1);
+            float blend = animator.GetAnimatorTransitionInfo(1).normalizedTime;
+            if (next.shortNameHash == NativeIdleShot) { state = next; weight *= blend; }
+            else if (state.shortNameHash == NativeIdleShot) weight *= 1f - blend;
+            else return;
+        }
+        else if (state.shortNameHash != NativeIdleShot) return;
+        if (weight <= .001f) return;
+        float time = Mathf.Repeat(state.normalizedTime, 1f);
+        Quaternion authoredHips = new Quaternion(nativeIdleBodyX.Evaluate(time), nativeIdleBodyY.Evaluate(time), nativeIdleBodyZ.Evaluate(time), nativeIdleBodyW.Evaluate(time)).normalized;
+        // The upper mask excludes root orientation. Restore the walking orientation above the idle hips only.
+        Quaternion correction = Quaternion.Slerp(Quaternion.identity, transform.rotation * authoredHips * Quaternion.Inverse(nativeHips.rotation), Mathf.Clamp01(weight));
+        Vector3 pivot = nativeHips.position;
+        nativeSpine.SetPositionAndRotation(pivot + correction * (nativeSpine.position - pivot), correction * nativeSpine.rotation);
+        if (rightWeapon != null) rightWeapon.SetPositionAndRotation(pivot + correction * (rightWeapon.position - pivot), correction * rightWeapon.rotation);
+        if (leftWeapon != null) leftWeapon.SetPositionAndRotation(pivot + correction * (leftWeapon.position - pivot), correction * leftWeapon.rotation);
     }
 }

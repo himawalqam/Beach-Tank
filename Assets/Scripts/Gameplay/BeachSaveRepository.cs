@@ -11,7 +11,7 @@ public interface IBeachStorage
 public sealed class BeachSaveRepository
 {
     public const string Key = "BeachTank.Progress.v2", BackupKey = Key + ".backup";
-    public const int Version = 8;
+    public const int Version = 10;
     [Serializable] private sealed class Snapshot
     {
         public int version, coins, weaponLevel, weaponMask, selectedWeapon, characterMask;
@@ -95,7 +95,7 @@ public sealed class BeachSaveRepository
                 if (s.checksum != LegacyChecksum(s.coins, s.weaponLevel)) return false;
                 progress = new BeachProgress(s.coins, s.weaponLevel); return true;
             }
-            int weaponCount = s.version < 5 ? 3 : s.version < 8 ? 4 : BeachWeaponCatalog.Count;
+            int weaponCount = s.version < 5 ? 3 : s.version < 8 ? 4 : s.version < 9 ? 5 : BeachWeaponCatalog.Count;
             int characterCount = s.version == 3 ? 4 : s.version == 4 ? 6 : BeachProgress.CharacterCount;
             if (s.weaponMask < 1 || s.weaponMask >= 1 << weaponCount || (s.weaponMask & 1) == 0 || s.selectedWeapon < 0
                 || s.selectedWeapon >= weaponCount || (s.weaponMask & 1 << s.selectedWeapon) == 0 || s.characterMask < 1

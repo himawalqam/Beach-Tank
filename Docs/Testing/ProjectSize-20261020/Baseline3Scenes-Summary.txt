@@ -1,0 +1,10 @@
+Result: Succeeded
+Output bytes: 488010707
+BuildReport bytes (includes build files): 1391323169
+Architectures: ARMv7, ARM64
+Options: CompressTextures, StripDebugSymbols, ForceOptimizeScriptCompilation, Il2CPP, CompressWithLz4HC, DetailedBuildReport
+Errors: 0; warnings: 5
+Scenes:
+Assets/Scenes/BeachMainMenu.unity
+Assets/Scenes/SampleScene.unity
+Assets/Scenes/KingdomBattle.unity

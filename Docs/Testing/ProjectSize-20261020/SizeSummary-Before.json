@@ -1,0 +1,549 @@
+{
+  "TotalBytes": 34014707397.0,
+  "Top": [
+    {
+      "Path": "Library",
+      "Bytes": 23131102279.0,
+      "Files": 61253
+    },
+    {
+      "Path": ".git",
+      "Bytes": 4895833678.0,
+      "Files": 6688
+    },
+    {
+      "Path": "Assets",
+      "Bytes": 2964366243.0,
+      "Files": 8280
+    },
+    {
+      "Path": "Docs",
+      "Bytes": 1923127423.0,
+      "Files": 946
+    },
+    {
+      "Path": "Builds",
+      "Bytes": 778285930.0,
+      "Files": 4
+    },
+    {
+      "Path": ".utmp",
+      "Bytes": 152697059.0,
+      "Files": 2991
+    },
+    {
+      "Path": "Captures",
+      "Bytes": 121415662.0,
+      "Files": 107
+    },
+    {
+      "Path": "Packages",
+      "Bytes": 16284098.0,
+      "Files": 1200
+    },
+    {
+      "Path": ".Captures",
+      "Bytes": 14206437.0,
+      "Files": 6
+    },
+    {
+      "Path": ".vs",
+      "Bytes": 10218554.0,
+      "Files": 11
+    },
+    {
+      "Path": "Logs",
+      "Bytes": 3433512.0,
+      "Files": 61
+    },
+    {
+      "Path": "obj",
+      "Bytes": 1689158.0,
+      "Files": 20
+    },
+    {
+      "Path": "Temp",
+      "Bytes": 1008775.0,
+      "Files": 8
+    },
+    {
+      "Path": "MCPForUnity.Editor.csproj",
+      "Bytes": 96004.0,
+      "Files": 1
+    },
+    {
+      "Path": "Assembly-CSharp.csproj",
+      "Bytes": 87147.0,
+      "Files": 1
+    },
+    {
+      "Path": "Assembly-CSharp-Editor.csproj",
+      "Bytes": 86503.0,
+      "Files": 1
+    },
+    {
+      "Path": "Unity.Pipeline.Editor.csproj",
+      "Bytes": 79378.0,
+      "Files": 1
+    },
+    {
+      "Path": "Assembly-CSharp-firstpass.csproj",
+      "Bytes": 71788.0,
+      "Files": 1
+    },
+    {
+      "Path": "Unity.Pipeline.csproj",
+      "Bytes": 69788.0,
+      "Files": 1
+    },
+    {
+      "Path": "UserSettings",
+      "Bytes": 67413.0,
+      "Files": 5
+    },
+    {
+      "Path": "MCPForUnity.Runtime.csproj",
+      "Bytes": 66472.0,
+      "Files": 1
+    },
+    {
+      "Path": "Unity.Pipeline.Attributes.csproj",
+      "Bytes": 66002.0,
+      "Files": 1
+    },
+    {
+      "Path": "Dirichlet.Ad.Runtime.csproj",
+      "Bytes": 65805.0,
+      "Files": 1
+    },
+    {
+      "Path": "Codex.PipelineCompatibilityProbe.csproj",
+      "Bytes": 64053.0,
+      "Files": 1
+    },
+    {
+      "Path": "Unity.Pipeline.IlInterpreter.csproj",
+      "Bytes": 63500.0,
+      "Files": 1
+    },
+    {
+      "Path": "ProjectSettings",
+      "Bytes": 62578.0,
+      "Files": 26
+    },
+    {
+      "Path": "Unity.Pipeline.CodeGen.csproj",
+      "Bytes": 42510.0,
+      "Files": 1
+    },
+    {
+      "Path": "Tools",
+      "Bytes": 34321.0,
+      "Files": 5
+    },
+    {
+      "Path": "Beach Tank.sln",
+      "Bytes": 5875.0,
+      "Files": 1
+    },
+    {
+      "Path": ".gitattributes",
+      "Bytes": 5084.0,
+      "Files": 1
+    },
+    {
+      "Path": ".gitignore",
+      "Bytes": 2994.0,
+      "Files": 1
+    },
+    {
+      "Path": "error_36049.log",
+      "Bytes": 834.0,
+      "Files": 1
+    },
+    {
+      "Path": "access_36049.log",
+      "Bytes": 398.0,
+      "Files": 1
+    },
+    {
+      "Path": ".vsconfig",
+      "Bytes": 96.0,
+      "Files": 1
+    },
+    {
+      "Path": ".vscode",
+      "Bytes": 46.0,
+      "Files": 1
+    }
+  ],
+  "Groups": [
+    {
+      "Path": "Library/Bee",
+      "Bytes": 15265978589.0,
+      "Files": 14560
+    },
+    {
+      "Path": ".git/lfs",
+      "Bytes": 4813941035.0,
+      "Files": 2964
+    },
+    {
+      "Path": "Library/Artifacts",
+      "Bytes": 4298216030.0,
+      "Files": 14793
+    },
+    {
+      "Path": "Library/PackageCache",
+      "Bytes": 1674856520.0,
+      "Files": 20045
+    },
+    {
+      "Path": "Docs/Video",
+      "Bytes": 1535753125.0,
+      "Files": 41
+    },
+    {
+      "Path": "Library/PlayerDataCache",
+      "Bytes": 1464882576.0,
+      "Files": 219
+    },
+    {
+      "Path": "Assets/ThirdParty",
+      "Bytes": 1133128985.0,
+      "Files": 1801
+    },
+    {
+      "Path": "Assets/Rifle_01_v25",
+      "Bytes": 887503922.0,
+      "Files": 1172
+    },
+    {
+      "Path": "Builds/Android",
+      "Bytes": 778285930.0,
+      "Files": 4
+    },
+    {
+      "Path": "Docs/Testing",
+      "Bytes": 335366115.0,
+      "Files": 743
+    },
+    {
+      "Path": "Assets/Beach - resort",
+      "Bytes": 277449992.0,
+      "Files": 362
+    },
+    {
+      "Path": "Library/ShaderCache",
+      "Bytes": 184412864.0,
+      "Files": 10636
+    },
+    {
+      "Path": "Assets/FourEvilDragonsHP",
+      "Bytes": 159832222.0,
+      "Files": 289
+    },
+    {
+      "Path": "Assets/Stylized Medieval Kingdom URP",
+      "Bytes": 157785697.0,
+      "Files": 994
+    },
+    {
+      "Path": "Library/BurstCache",
+      "Bytes": 114655680.0,
+      "Files": 457
+    },
+    {
+      "Path": "Assets/Kevin Iglesias",
+      "Bytes": 88459756.0,
+      "Files": 392
+    },
+    {
+      "Path": "Library",
+      "Bytes": 85652898.0,
+      "Files": 24
+    },
+    {
+      "Path": ".git/objects",
+      "Bytes": 80468346.0,
+      "Files": 3697
+    },
+    {
+      "Path": "Assets/Assets",
+      "Bytes": 68411379.0,
+      "Files": 597
+    },
+    {
+      "Path": "Assets/Gameplay",
+      "Bytes": 56457171.0,
+      "Files": 970
+    },
+    {
+      "Path": "Assets/UI",
+      "Bytes": 50459693.0,
+      "Files": 207
+    },
+    {
+      "Path": ".utmp/pipeline-2022-validation",
+      "Bytes": 43763464.0,
+      "Files": 2072
+    },
+    {
+      "Path": "Captures/ControlsRevision",
+      "Bytes": 36182800.0,
+      "Files": 15
+    },
+    {
+      "Path": "Docs/Release",
+      "Bytes": 26782262.0,
+      "Files": 31
+    },
+    {
+      "Path": "Library/ScriptAssemblies",
+      "Bytes": 25757720.0,
+      "Files": 112
+    },
+    {
+      "Path": ".utmp/animation-restore-20261020-102841",
+      "Bytes": 23446654.0,
+      "Files": 460
+    },
+    {
+      "Path": "Assets/SciFiWarriorPBRHPPolyart",
+      "Bytes": 21086586.0,
+      "Files": 52
+    },
+    {
+      "Path": "Docs/Design",
+      "Bytes": 18210518.0,
+      "Files": 50
+    },
+    {
+      "Path": "Captures/MobileComfort",
+      "Bytes": 15367548.0,
+      "Files": 13
+    },
+    {
+      "Path": "Captures",
+      "Bytes": 14317220.0,
+      "Files": 29
+    },
+    {
+      "Path": ".Captures/IdentityAudio",
+      "Bytes": 14206437.0,
+      "Files": 6
+    },
+    {
+      "Path": ".utmp/iron-weapon-before-20261020",
+      "Bytes": 13689694.0,
+      "Files": 43
+    },
+    {
+      "Path": "Packages/com.unity.pipeline",
+      "Bytes": 12703300.0,
+      "Files": 497
+    },
+    {
+      "Path": "Assets/Scenes",
+      "Bytes": 12075087.0,
+      "Files": 9
+    },
+    {
+      "Path": ".utmp/menu-ammo-graph-before",
+      "Bytes": 12059629.0,
+      "Files": 10
+    },
+    {
+      "Path": ".utmp/iron-native-before-20261020",
+      "Bytes": 11858394.0,
+      "Files": 28
+    },
+    {
+      "Path": "Captures/PhoneUI",
+      "Bytes": 11056684.0,
+      "Files": 7
+    },
+    {
+      "Path": ".utmp/iron-heading-before",
+      "Bytes": 10130029.0,
+      "Files": 5
+    },
+    {
+      "Path": ".vs/Beach Tank",
+      "Bytes": 10070235.0,
+      "Files": 9
+    },
+    {
+      "Path": ".utmp/roster-rifle-jump-20261020-104348",
+      "Bytes": 9270814.0,
+      "Files": 328
+    },
+    {
+      "Path": ".utmp",
+      "Bytes": 8693935.0,
+      "Files": 35
+    },
+    {
+      "Path": ".utmp/kingdom-before-demo-20261019-160547",
+      "Bytes": 8226248.0,
+      "Files": 2
+    },
+    {
+      "Path": "Assets/Resources",
+      "Bytes": 8213507.0,
+      "Files": 193
+    },
+    {
+      "Path": "Captures/UserCharacters",
+      "Bytes": 8130952.0,
+      "Files": 5
+    },
+    {
+      "Path": "Captures/Polish",
+      "Bytes": 7297935.0,
+      "Files": 6
+    }
+  ],
+  "Largest": [
+    {
+      "Path": "Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/local_aar_for_lint/release/out.aar",
+      "Bytes": 908951694
+    },
+    {
+      "Path": "Library/PlayerDataCache/Win64/Data/sharedassets1.assets.resS",
+      "Bytes": 612448080
+    },
+    {
+      "Path": "Library/PlayerDataCache/Android/Data/sharedassets1.assets",
+      "Bytes": 502480960
+    },
+    {
+      "Path": "Library/Bee/Android/Prj/IL2CPP/Gradle/launcher/build/outputs/apk/release/launcher-release.apk",
+      "Bytes": 389628217
+    },
+    {
+      "Path": "Builds/Android/海岸行动-正式版.apk",
+      "Bytes": 389628217
+    },
+    {
+      "Path": "Builds/Android/海岸行动-开发者测试版.apk",
+      "Bytes": 388641389
+    },
+    {
+      "Path": "Library/Bee/Android/Prj/IL2CPP/Gradle/launcher/build/outputs/apk/debug/launcher-debug.apk",
+      "Bytes": 388641389
+    },
+    {
+      "Path": ".git/lfs/objects/5f/f7/5ff70dfc65bdc7f2bdeacb6f0f45ff093ed7b1f54dc785ffb4d3818b1a66a419",
+      "Bytes": 366625403
+    },
+    {
+      "Path": "Docs/Video/海岸行动-本期进展-20261018-v3/海岸行动-本期进展-访谈口播版-1080p60.mp4",
+      "Bytes": 366625403
+    },
+    {
+      "Path": ".git/lfs/objects/fd/a0/fda05de58b8f339b1f5ad02078e8bab16acac67a79a7e3bcdc2a0a01d5fd4dce",
+      "Bytes": 366178304
+    },
+    {
+      "Path": "Docs/Video/海岸行动-本期进展-20261018-v2/海岸行动-本期进展-1080p60.mp4",
+      "Bytes": 366178304
+    },
+    {
+      "Path": "Library/Bee/artifacts/Android/il2cppOutput/build/arm64-v8a/libil2cpp.dbg.so",
+      "Bytes": 333745512
+    },
+    {
+      "Path": "Library/Bee/artifacts/Android/d8kzr/libil2cpp.so",
+      "Bytes": 333745512
+    },
+    {
+      "Path": "Library/Bee/artifacts/objcopy_5lmi/libil2cpp.dbg.so",
+      "Bytes": 333745512
+    },
+    {
+      "Path": ".git/lfs/objects/35/34/353436dc1cc21584ad9dcb66c2eb83e44e26df82570688251f3ebde47f3b3bb8",
+      "Bytes": 296367670
+    },
+    {
+      "Path": "Docs/Video/海岸行动-开发复盘/海岸行动-开发复盘-1080p.mp4",
+      "Bytes": 296367670
+    },
+    {
+      "Path": "Library/Bee/artifacts/Android/iz17e/libil2cpp.so",
+      "Bytes": 271507196
+    },
+    {
+      "Path": "Library/Bee/artifacts/Android/il2cppOutput/build/armeabi-v7a/libil2cpp.dbg.so",
+      "Bytes": 271507196
+    },
+    {
+      "Path": "Library/Bee/artifacts/objcopy_b9ry/libil2cpp.dbg.so",
+      "Bytes": 271507196
+    },
+    {
+      "Path": "Library/PlayerDataCache/Android/Data/sharedassets0.assets",
+      "Bytes": 246210784
+    },
+    {
+      "Path": "Library/Bee/artifacts/WinPlayerBuildProgram/il2cppOutput/build/GameAssembly.pdb",
+      "Bytes": 232468480
+    },
+    {
+      "Path": "Library/Bee/artifacts/WinPlayerBuildProgram/6h2wl/GameAssembly.pdb",
+      "Bytes": 232468480
+    },
+    {
+      "Path": "Docs/Video/海岸行动-本期进展-20261018/海岸行动-本期进展-1080p60.mp4",
+      "Bytes": 154426698
+    },
+    {
+      "Path": ".git/lfs/objects/07/0c/070c6f69b5436b55bb99507714d48f4f43bd98ca79424ba7a56a4aa352673e4c",
+      "Bytes": 154426698
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.burst@1.8.21/.Runtime/libburst-llvm-19.dylib",
+      "Bytes": 137702224
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.burst@1.8.21/.Runtime/libburst-llvm-18.dylib",
+      "Bytes": 133813984
+    },
+    {
+      "Path": ".git/lfs/objects/13/9d/139d4faaad894a557f54aa4c8cd9076e2862ed7dbcc5aa448d12df14aefd2658",
+      "Bytes": 103850017
+    },
+    {
+      "Path": "Docs/Video/海岸行动-开发复盘/海岸行动-开发复盘-成片.mp4",
+      "Bytes": 103850017
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.burst@1.8.21/.Runtime/libburst-llvm-10.dylib",
+      "Bytes": 78363520
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.burst@1.8.21/.Runtime/libburst-llvm-19.so",
+      "Bytes": 74018088
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.burst@1.8.21/.Runtime/libburst-llvm-18.so",
+      "Bytes": 71903048
+    },
+    {
+      "Path": "Library/PackageCache/com.unity.burst@1.8.21/.Runtime/hostmac/dsymutil",
+      "Bytes": 71878160
+    },
+    {
+      "Path": "Library/ArtifactDB",
+      "Bytes": 67108864
+    },
+    {
+      "Path": ".git/lfs/objects/ae/f7/aef7b66bdd9afaaefe3873a8a5914911db9d07fda2b5d421b2437aa5d867eef9",
+      "Bytes": 63264149
+    },
+    {
+      "Path": "Docs/Video/海岸行动-开发复盘/粗剪.mp4",
+      "Bytes": 63264149
+    }
+  ]
+}
