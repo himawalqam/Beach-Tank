@@ -186,9 +186,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         if (TaskActive) { TickTask(deltaTime); return; }
         if (operation != null) { TickOperation(deltaTime); if (ObjectiveComplete) RelievePressure(); return; }
         if (RequiresRegionVisit && !ObjectiveComplete && townLayout.Reached(player.position, RouteRegion)) ObjectiveComplete = true;
-        // Timed area missions advance in their combat area, rather than at the entrance.
-        if (townLayout == null || missionType != BeachMissionType.Survive && missionType != BeachMissionType.Defend
-            || townLayout.Reached(player.position, RouteRegion)) objectiveClock += deltaTime;
+        if (InTimedMissionArea()) objectiveClock += deltaTime;
         if(missionType==BeachMissionType.Recover || missionType==BeachMissionType.Deliver)
         {
             // CharacterController overlap callbacks vary when warping/restoring. Proximity owns pickup truth.
@@ -214,6 +212,16 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         if (stage.Has(BeachStageRule.Barrage)) TickHazard(deltaTime);
         if (stage.Has(BeachStageRule.HotGround)) TickHeat(deltaTime);
         RefreshStatus();
+    }
+
+    private bool InTimedMissionArea()
+    {
+        if (townLayout == null || !TimedHold) return true;
+        if (missionType != BeachMissionType.Defend || defenseHealth == null) return townLayout.Reached(player.position, RouteRegion);
+        // The relay marker and timer share the actual protected object's position.
+        Vector3 delta = player.position - defenseHealth.transform.position;
+        float radius = townLayout.Stage(RouteRegion).arrivalRadius;
+        return delta.x * delta.x + delta.z * delta.z <= radius * radius && Mathf.Abs(delta.y) < 5f;
     }
 
     public void End()
@@ -629,7 +637,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         else if (missionType == BeachMissionType.Defend)
         {
             ObjectivePosition = depotPosition; ObjectiveStatus = "保护中继 " + Mathf.CeilToInt(Mathf.Max(0,objectiveGoal-objectiveClock)) + " 秒 · 耐久 " + Mathf.CeilToInt(defenseHealth.CurrentHealth);
-            if (townLayout != null && !townLayout.Reached(player.position, RouteRegion)) ObjectiveStatus = "前往" + townLayout.Stage(RouteRegion).title + " · " + ObjectiveStatus;
+            if (!InTimedMissionArea()) ObjectiveStatus = "前往中继 · " + ObjectiveStatus;
         }
         if (stage.Deadline > 0f) ObjectiveStatus += " · 限时 " + Mathf.CeilToInt(Mathf.Max(0f,stage.Deadline-objectiveClock)) + "s";
         if (beacon != null) beacon.Show(ObjectivePosition, missionType == BeachMissionType.Secure ? "当前信标 " + (objectiveCount + 1) + "/" + objectiveGoal + "\n清敌后守圈 " + stage.Seconds + " 秒"

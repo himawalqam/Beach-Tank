@@ -1,0 +1,117 @@
+passed=106 failed=0
+PASS 2/3 creates all route points
+PASS 2/3 complete NavMesh route to Shore control point 1
+PASS [navigation] complete authored route to legal 2/3 Shore control point 1 from=(29.00, -9.67, 23.00) sampled=(29.00, -9.72, 23.00) destination=(15.42, -12.13, -23.56) status=PathComplete
+PASS [controller Move] walked route to 2/3 Shore control point 1 at (15.51, -12.19, -23.52) distance=0.09786447 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 2/3 complete NavMesh route to Shore control point 2
+PASS [navigation] complete authored route to legal 2/3 Shore control point 2 from=(15.51, -12.19, -23.52) sampled=(15.51, -12.13, -23.52) destination=(32.25, -12.13, -52.70) status=PathComplete
+PASS [controller Move] walked route to 2/3 Shore control point 2 at (32.17, -12.19, -52.56) distance=0.1576276 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 2/3 complete NavMesh route to Shore control point 3
+PASS [navigation] complete authored route to legal 2/3 Shore control point 3 from=(32.17, -12.19, -52.56) sampled=(32.17, -12.13, -52.56) destination=(14.50, -12.13, -52.04) status=PathComplete
+PASS [controller Move] walked route to 2/3 Shore control point 3 at (14.62, -12.19, -52.10) distance=0.1299032 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 2/3 actual controller arrivals finish all route objectives
+DETAIL 2/3 navLength=107.2 deadline=100 sourceWalk=2 sourceRun=6 movement0.9RunLowerBound=19.9 movement0.9WalkLowerBound=59.6 rules=None
+PASS 3/3 creates all route points
+PASS 3/3 complete NavMesh route to Shore control point 1
+PASS [navigation] complete authored route to legal 3/3 Shore control point 1 from=(27.00, -12.07, -40.00) sampled=(27.00, -12.13, -40.00) destination=(45.62, -9.69, 30.55) status=PathComplete
+PASS [controller Move] walked route to 3/3 Shore control point 1 at (45.52, -9.79, 30.38) distance=0.1940308 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 3/3 complete NavMesh route to Shore control point 2
+PASS [navigation] complete authored route to legal 3/3 Shore control point 2 from=(45.52, -9.79, 30.38) sampled=(45.52, -9.70, 30.38) destination=(26.06, -9.76, 11.06) status=PathComplete
+PASS [controller Move] walked route to 3/3 Shore control point 2 at (26.10, -9.82, 11.18) distance=0.1280644 nearby=Asian Coastal Town/Continuous stair ramp,Buildings, routes and cover/C · Courtyard entry gate,Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 3/3 actual controller arrivals finish all route objectives
+DETAIL 3/3 navLength=104.8 deadline=100 sourceWalk=2 sourceRun=6 movement0.9RunLowerBound=19.4 movement0.9WalkLowerBound=58.2 rules=None
+PASS 7/2 creates all route points
+PASS 7/2 complete NavMesh route to Shore control point 1
+PASS [navigation] complete authored route to legal 7/2 Shore control point 1 from=(29.00, -9.67, 23.00) sampled=(29.00, -9.72, 23.00) destination=(47.36, -8.83, 61.65) status=PathComplete
+PASS [controller Move] walked route to 7/2 Shore control point 1 at (47.33, -8.89, 61.55) distance=0.09590503 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 7/2 complete NavMesh route to Shore control point 2
+PASS [navigation] complete authored route to legal 7/2 Shore control point 2 from=(47.33, -8.89, 61.55) sampled=(47.33, -8.83, 61.55) destination=(54.87, -8.81, 54.99) status=PathComplete
+PASS [controller Move] walked route to 7/2 Shore control point 2 at (54.75, -8.89, 55.09) distance=0.1627885 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 7/2 complete NavMesh route to Shore control point 3
+PASS [navigation] complete authored route to legal 7/2 Shore control point 3 from=(54.75, -8.89, 55.09) sampled=(54.75, -8.81, 55.09) destination=(69.83, -8.83, 67.07) status=PathComplete
+PASS [controller Move] walked route to 7/2 Shore control point 3 at (69.69, -8.89, 66.96) distance=0.1758837 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 7/2 complete NavMesh route to Shore control point 4
+PASS [navigation] complete authored route to legal 7/2 Shore control point 4 from=(69.69, -8.89, 66.96) sampled=(69.69, -8.83, 66.96) destination=(62.86, -8.83, 76.77) status=PathComplete
+PASS [controller Move] walked route to 7/2 Shore control point 4 at (62.97, -8.89, 76.61) distance=0.1947467 nearby=Asian Coastal Town/Coastal terraces and tidal inlet
+PASS 7/2 actual controller arrivals finish all route objectives
+DETAIL 7/2 navLength=84.0 deadline=100 sourceWalk=2 sourceRun=6 movement0.9RunLowerBound=15.6 movement0.9WalkLowerBound=46.7 rules=None
+PASS 11/3 survival still waits for authored region
+PASS 11/3 survival advances in authored region
+PASS 11/3 survival timer can finish with hazards active and sufficient health
+DETAIL 11/3 duration=65 rules=Barrage barrageWarning=1.1 heatWarning=1.9
+PASS 13/3 creates all route points
+PASS 13/3 complete NavMesh route to Shore control point 1
+PASS [navigation] complete authored route to legal 13/3 Shore control point 1 from=(-4.00, 12.55, -35.00) sampled=(-4.00, 12.55, -35.00) destination=(-18.91, 12.73, -21.03) status=PathComplete
+PASS [controller Move] walked route to 13/3 Shore control point 1 at (-18.76, 12.64, -21.07) distance=0.1527039 nearby=Terrain
+PASS 13/3 complete NavMesh route to Shore control point 2
+PASS [navigation] complete authored route to legal 13/3 Shore control point 2 from=(-18.76, 12.64, -21.07) sampled=(-18.76, 12.73, -21.07) destination=(-38.52, 12.83, -18.21) status=PathComplete
+PASS [controller Move] walked route to 13/3 Shore control point 2 at (-38.33, 12.70, -18.25) distance=0.1881335 nearby=Terrain
+PASS 13/3 complete NavMesh route to Shore control point 3
+PASS [navigation] complete authored route to legal 13/3 Shore control point 3 from=(-38.33, 12.70, -18.25) sampled=(-38.33, 12.81, -18.25) destination=(26.62, 12.75, -10.20) status=PathComplete
+PASS [controller Move] walked route to 13/3 Shore control point 3 at (26.52, 12.66, -10.31) distance=0.1459521 nearby=House 2 (1)/Bag_3 Variant,House 2 (1)/Building_Addon_2 Variant,Terrain
+PASS 13/3 complete NavMesh route to Shore control point 4
+PASS [navigation] complete authored route to legal 13/3 Shore control point 4 from=(26.52, 12.66, -10.31) sampled=(26.52, 12.75, -10.31) destination=(1.49, 12.68, -8.55) status=PathComplete
+PASS [controller Move] walked route to 13/3 Shore control point 4 at (1.33, 12.59, -8.50) distance=0.1690611 nearby=Terrain
+PASS 13/3 actual controller arrivals finish all route objectives
+DETAIL 13/3 navLength=162.2 deadline=120 sourceWalk=2 sourceRun=6 movement0.9RunLowerBound=30.0 movement0.9WalkLowerBound=90.1 rules=HotGround
+PASS 14/3 creates all route points
+PASS 14/3 complete NavMesh route to Shore control point 1
+PASS [navigation] complete authored route to legal 14/3 Shore control point 1 from=(-4.00, 12.55, -35.00) sampled=(-4.00, 12.55, -35.00) destination=(-26.50, 12.75, -34.06) status=PathComplete
+PASS [controller Move] walked route to 14/3 Shore control point 1 at (-26.44, 12.66, -34.12) distance=0.08458352 nearby=Terrain
+PASS 14/3 complete NavMesh route to Shore control point 2
+PASS [navigation] complete authored route to legal 14/3 Shore control point 2 from=(-26.44, 12.66, -34.12) sampled=(-26.44, 12.75, -34.12) destination=(-13.50, 12.68, -35.70) status=PathComplete
+PASS [controller Move] walked route to 14/3 Shore control point 2 at (-13.56, 12.61, -35.75) distance=0.08368543 nearby=Smithy/Bucket_1 Variant,Smithy/Barrel_Open Variant (2),Terrain
+PASS 14/3 complete NavMesh route to Shore control point 3
+PASS [navigation] complete authored route to legal 14/3 Shore control point 3 from=(-13.56, 12.61, -35.75) sampled=(-13.56, 12.68, -35.75) destination=(-1.50, 12.53, -35.08) status=PathComplete
+PASS [controller Move] walked route to 14/3 Shore control point 3 at (-1.63, 12.43, -35.12) distance=0.1366966 nearby=Terrain,GameplayEnvironment/WaterSurfaceProbe
+PASS 14/3 complete NavMesh route to Shore control point 4
+PASS [navigation] complete authored route to legal 14/3 Shore control point 4 from=(-1.63, 12.43, -35.12) sampled=(-1.63, 12.54, -35.12) destination=(17.70, 12.72, -35.01) status=PathComplete
+PASS [controller Move] walked route to 14/3 Shore control point 4 at (17.72, 12.64, -34.85) distance=0.1564265 nearby=Inn/Bench_1 Variant,Inn/Table_1 Variant,Terrain
+PASS 14/3 actual controller arrivals finish all route objectives
+DETAIL 14/3 navLength=79.1 deadline=85 sourceWalk=2 sourceRun=6 movement0.9RunLowerBound=14.6 movement0.9WalkLowerBound=43.9 rules=None
+PASS 15/1 survival still waits for authored region
+PASS 15/1 survival advances in authored region
+PASS 15/1 survival timer can finish with hazards active and sufficient health
+DETAIL 15/1 duration=65 rules=Barrage, HotGround barrageWarning=1.1 heatWarning=1.9
+PASS 16/3 creates all route points
+PASS 16/3 complete NavMesh route to Shore control point 1
+PASS [navigation] complete authored route to legal 16/3 Shore control point 1 from=(-4.00, 12.55, -35.00) sampled=(-4.00, 12.55, -35.00) destination=(4.86, 12.46, -17.83) status=PathComplete
+PASS [controller Move] walked route to 16/3 Shore control point 1 at (4.81, 12.39, -17.94) distance=0.1237183 nearby=Other Prefabs/Barrel_1 Variant,Terrain,GameplayEnvironment/WaterSurfaceProbe
+PASS 16/3 complete NavMesh route to Shore control point 2
+PASS [navigation] complete authored route to legal 16/3 Shore control point 2 from=(4.81, 12.39, -17.94) sampled=(4.81, 12.47, -17.94) destination=(26.76, 12.75, -24.09) status=PathComplete
+PASS [controller Move] walked route to 16/3 Shore control point 2 at (26.61, 12.66, -23.95) distance=0.1985268 nearby=Terrain
+PASS 16/3 complete NavMesh route to Shore control point 3
+PASS [navigation] complete authored route to legal 16/3 Shore control point 3 from=(26.61, 12.66, -23.95) sampled=(26.61, 12.75, -23.95) destination=(-38.56, 13.44, -4.43) status=PathComplete
+PASS [controller Move] walked route to 16/3 Shore control point 3 at (-38.50, 13.30, -4.60) distance=0.1836775 nearby=Terrain
+PASS 16/3 actual controller arrivals finish all route objectives
+DETAIL 16/3 navLength=121.7 deadline=65 sourceWalk=2 sourceRun=6 movement0.9RunLowerBound=22.5 movement0.9WalkLowerBound=67.6 rules=HotGround
+PASS 19/2 creates all route points
+PASS 19/2 complete NavMesh route to Shore control point 1
+PASS [navigation] complete authored route to legal 19/2 Shore control point 1 from=(0.00, 12.77, -7.00) sampled=(0.00, 12.77, -7.00) destination=(-14.51, 12.75, -48.58) status=PathComplete
+PASS [controller Move] walked route to 19/2 Shore control point 1 at (-14.45, 12.66, -48.50) distance=0.09468029 nearby=Terrain
+PASS 19/2 complete NavMesh route to Shore control point 2
+PASS [navigation] complete authored route to legal 19/2 Shore control point 2 from=(-14.45, 12.66, -48.50) sampled=(-14.45, 12.75, -48.50) destination=(-30.15, 12.75, -49.55) status=PathComplete
+PASS [controller Move] walked route to 19/2 Shore control point 2 at (-30.08, 12.66, -49.45) distance=0.1291445 nearby=Terrain
+PASS 19/2 complete NavMesh route to Shore control point 3
+PASS [navigation] complete authored route to legal 19/2 Shore control point 3 from=(-30.08, 12.66, -49.45) sampled=(-30.08, 12.75, -49.45) destination=(17.76, 12.73, -35.42) status=PathComplete
+PASS [controller Move] walked route to 19/2 Shore control point 3 at (17.78, 12.65, -35.26) distance=0.1612918 nearby=Inn/Table_1 Variant,Terrain
+PASS 19/2 complete NavMesh route to Shore control point 4
+PASS [navigation] complete authored route to legal 19/2 Shore control point 4 from=(17.78, 12.65, -35.26) sampled=(17.78, 12.73, -35.26) destination=(1.50, 12.57, -35.02) status=PathComplete
+PASS [controller Move] walked route to 19/2 Shore control point 4 at (1.61, 12.42, -34.99) distance=0.1159169 nearby=Terrain,GameplayEnvironment/WaterSurfaceProbe
+PASS 19/2 actual controller arrivals finish all route objectives
+DETAIL 19/2 navLength=164.7 deadline=90 sourceWalk=2 sourceRun=6 movement0.9RunLowerBound=30.5 movement0.9WalkLowerBound=91.5 rules=None
+PASS 21/3 creates all route points
+PASS 21/3 complete NavMesh route to Shore control point 1
+PASS [navigation] complete authored route to legal 21/3 Shore control point 1 from=(-4.00, 12.55, -35.00) sampled=(-4.00, 12.55, -35.00) destination=(-18.91, 12.73, -21.03) status=PathComplete
+PASS [controller Move] walked route to 21/3 Shore control point 1 at (-18.76, 12.64, -21.07) distance=0.1527039 nearby=Terrain
+PASS 21/3 complete NavMesh route to Shore control point 2
+PASS [navigation] complete authored route to legal 21/3 Shore control point 2 from=(-18.76, 12.64, -21.07) sampled=(-18.76, 12.73, -21.07) destination=(-38.52, 12.83, -18.21) status=PathComplete
+PASS [controller Move] walked route to 21/3 Shore control point 2 at (-38.33, 12.70, -18.25) distance=0.1881335 nearby=Terrain
+PASS 21/3 complete NavMesh route to Shore control point 3
+PASS [navigation] complete authored route to legal 21/3 Shore control point 3 from=(-38.33, 12.70, -18.25) sampled=(-38.33, 12.81, -18.25) destination=(26.62, 12.75, -10.20) status=PathComplete
+PASS [controller Move] walked route to 21/3 Shore control point 3 at (26.52, 12.66, -10.31) distance=0.1459521 nearby=House 2 (1)/Bag_3 Variant,House 2 (1)/Building_Addon_2 Variant,Terrain
+PASS 21/3 complete NavMesh route to Shore control point 4
+PASS [navigation] complete authored route to legal 21/3 Shore control point 4 from=(26.52, 12.66, -10.31) sampled=(26.52, 12.75, -10.31) destination=(1.49, 12.68, -8.55) status=PathComplete
+PASS [controller Move] walked route to 21/3 Shore control point 4 at (1.33, 12.59, -8.50) distance=0.1690611 nearby=Terrain
+PASS 21/3 actual controller arrivals finish all route objectives
+DETAIL 21/3 navLength=162.2 deadline=80 sourceWalk=2 sourceRun=6 movement0.9RunLowerBound=30.0 movement0.9WalkLowerBound=90.1 rules=Barrage
