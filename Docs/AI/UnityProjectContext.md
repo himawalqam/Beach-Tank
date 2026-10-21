@@ -1,5 +1,13 @@
 # Unity Project Context
 
+## 2026-10-21 架构审查与 Baka 免耗弹超载
+
+用户要求只读检查维护性、不全面重构，并确认 Baka 售价最终设为5海晶。实际稳定库存槽位为6，原价3；其他角色价格不变。Baka 的8秒超载由 CharacterAbilities.Definition 的 UnlimitedAmmo 能力配置，经 SkillRuntime 传给 Combat；空弹可射、开技能取消换弹、期间不扣弹/不换弹，到期使用真实库存，不补弹。原+35%射速/-40%后坐力/20能量/12秒冷却保留，其他泛用超载仍有限弹药。HUD显示“不耗弹”，期间抑制缺弹邀请；自动射击保证每次循环让出一帧。只更新Baka目录说明，未改Prefab/场景、未新建Assets下Editor脚本。
+
+152项专项加190项现有回归通过，编译无错误、两条既有CS0414；旧Economy回归的库存掩码断言失败（期望15，现行铁卫赠专武为47），明确记录而未掩盖为全套通过。真实存档快照未变。未PlayMode/构建/真机/Profiler。独立变更审查无待修复发现。证据 `Docs/Testing/BakaOverclock-20261021/`，备份 `.utmp/baka-overclock-before/`。
+
+架构已有状态模型、仓储/存储接口、输入路由、组件组合和受限特效池；不需要另装大型框架。维护问题及陈旧验证、冗余代码候选见 `Docs/AI/CodeArchitectureAudit-20261021.md`。ObjectPoolManager仍用于敌人生成，不能误删；Bullet/ApplyWeaponBuff仅列清理候选。Microsoft.Unity.Analyzers已在本机IDE工程配置中，未下载分析器。此前触控第一阶段仅完成检查和计划，尚未实施。
+
 ## 2026-10-20 无枪主界面、缺弹广告、玩家 Animator 参数连线
 
 九个可玩角色主界面改用自身 Idle 渲染的无枪 PNG，`Assets/UI/Beach/Portraits/`，目录和场景引用已绑定，战斗枪械不变。两个战斗场景缺弹弹窗并排 100 金币与看广告，均补原有120备弹；零金币仍可看广告。复用现有SDK和RewardService，AmmoRefill枚举追加，完整核验回调才发，取消/重复/旧令牌/旧章节/死亡不发，不扣钱包或其他广告额度。

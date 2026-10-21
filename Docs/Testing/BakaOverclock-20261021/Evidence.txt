@@ -1,0 +1,69 @@
+2026-10-21 / Unity 2022.3.62f3c1 / Edit Mode only / Base d2b22fb7
+RED caveat: the initial fixed-slot price assertion used slot3, which was later corrected to resolve Baka from the catalog (slot6). Other RED failures demonstrate missing behavior. Actual original Baka price was3; final price is5.
+
+Initial RED:
+passed=8 failed=8
+PASS Baka activates existing Overclock entry
+PASS Duration and cadence remain unchanged
+FAIL Overclock fires past magazine size without spending rounds
+FAIL Empty magazine and reserve can fire during Overclock
+FAIL Manual and automatic reload are unavailable during Overclock
+FAIL Tactical reload cannot transfer rounds during Overclock
+FAIL Activating Overclock cancels an in-progress reload
+PASS Clearing skill restores ordinary finite ammunition
+PASS Expiry restores finite shots and reload eligibility without a refill
+PASS Empty weapon stops firing after expiry
+PASS Legacy non-Baka Overclock remains finite
+FAIL Baka costs exactly five sea crystals
+PASS Neighbouring character prices are unchanged
+FAIL Ability and collection summaries describe free ammunition
+FAIL HUD updates on free-ammo activation even when inventory values do not change
+PASS HUD restores finite display when free ammunition ends
+
+Final ability/ammo/HUD/price:
+passed=16 failed=0
+PASS Baka activates existing Overclock entry
+PASS Duration and cadence remain unchanged
+PASS Overclock fires past magazine size without spending rounds
+PASS Empty magazine and reserve can fire during Overclock
+PASS Manual and automatic reload are unavailable during Overclock
+PASS Tactical reload cannot transfer rounds during Overclock
+PASS Activating Overclock cancels an in-progress reload
+PASS Clearing skill restores ordinary finite ammunition
+PASS Expiry restores finite shots and reload eligibility without a refill
+PASS Empty weapon stops firing after expiry
+PASS Legacy non-Baka Overclock remains finite
+PASS Baka costs exactly five sea crystals at its actual catalog slot
+PASS Every other character price is unchanged
+PASS Ability and collection summaries describe free ammunition
+PASS HUD updates on free-ammo activation even when inventory values do not change
+PASS HUD restores finite display when free ammunition ends
+
+Shot/physics probes:
+136 real shot/physics checks passed across five Baka-compatible weapons and Single/Burst/Auto enumerators.
+Existing economy assertion diagnostic: decoded=True, selected=3, characterMask=4095, weaponMask=47 (legacy test expects15; owned IronGuard now grants bit32).
+
+Existing regressions:
+WeaponGameplay: 15 weapon ballistics checks passed; real Unity physics, temporary additive scene.
+CharacterRules: 114 character/resource/save checks passed.
+CharacterSkills: 34 real skill component/ray checks passed; Edit Mode.
+FAILED Economy: System.InvalidOperationException: All old inventory slots preserved
+  at BeachEconomyValidation+<>c__DisplayClass4_0.<Run>b__0 (System.Boolean ok, System.String name) [0x0001a] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachEconomyValidation.cs:34
+  at BeachEconomyValidation.Run () [0x000f4] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachEconomyValidation.cs:44
+  at MCPDynamicCode.Execute () [0x00157] in <53de3b2968674375af162e64bbec41b0>:0
+Hitscan: Hitscan: 27 editor checks passed; no Play Mode.
+Real player save snapshots unchanged=True
+
+Catalog and memory wallet:
+catalog Baka slot=6 cost=5 missingScripts=0; 8 秒不耗弹、无需换弹 · 射速 +35% · 后坐力 -40% · 20 能量 / 12 秒
+Memory-wallet purchase at5=True balance=0 owned=True; purchase at4 refused=True balance=4
+Real save snapshots unchanged=True
+
+Independent reviewer: no actionable findings. Did not run Editor or mutate files.
+
+Zero-interval RED: Runtime error: Automatic fire yields after one shot even with a zero interval.
+After adding a guaranteed yield between shots, final rerun:16 ability/HUD/price checks and136 shot/physics checks passed.
+Fresh existing regression rerun completed successfully: WeaponGameplay15, CharacterRules114, CharacterSkills34, Hitscan27.
+Final Console:0 errors,2 pre-existing CS0414 warnings (aimDamageBonus/nativeLoadTimeout).
+Follow-up independent review of guaranteed-yield change: no actionable findings.
+No Play Mode, Android build, device or profiler claims. Real player storage not written.

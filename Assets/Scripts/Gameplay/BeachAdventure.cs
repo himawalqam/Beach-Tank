@@ -60,7 +60,7 @@ public sealed class BeachAdventure : MonoBehaviour
         foreach (var label in new[]{dashLabel,novaLabel}) if (label != null)
         { label.fontSizeMax = label.fontSize; label.fontSizeMin = Mathf.Min(label.fontSizeMin,22f,label.fontSize); label.enableAutoSizing = true; label.enableWordWrapping = false; }
         skills = avatar.GetComponent<BeachCharacterSkillRuntime>(); if (skills == null) skills = avatar.gameObject.AddComponent<BeachCharacterSkillRuntime>();
-        skills.Configure(weapon, hp);
+        skills.Configure(weapon, hp, ability);
         equipment = avatar.GetComponent<BeachLoadoutRuntime>(); if (equipment == null) equipment = avatar.gameObject.AddComponent<BeachLoadoutRuntime>();
         equipment.Configure(run, avatar, weapon, hp);
         if (abilityHud != null) abilityHud.Bind(this,dashButton,novaButton);
@@ -128,7 +128,7 @@ public sealed class BeachAdventure : MonoBehaviour
             if (sameCharacter)
             {
                 health.GiveShield(checkpoint.shield, checkpoint.shieldRemaining); health.ReduceDamage(.65f, checkpoint.reductionRemaining);
-                combat.Overclock(checkpoint.overclockRemaining);
+                combat.Overclock(checkpoint.overclockRemaining, ability.UnlimitedAmmo);
             }
         }
         combat.ConfigureAdventure(owner.EquippedWeapon, Model.Level); skills.EnsureBuffVisuals(); Refresh();

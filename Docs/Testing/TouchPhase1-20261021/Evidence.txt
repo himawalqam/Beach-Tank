@@ -1,0 +1,53 @@
+2026-10-21 / Unity 2022.3.62f3c1 / Edit Mode only
+Baseline commit: d2b22fb7
+Method: MCP execute_code, in-memory CodeDom; disposable preview GameObjects using actual project components; no saved scenes or Assets Editor scripts.
+
+Project: E:/PrivateFile/UnityProject/Beach Tank
+Build target: Android
+URP: 14.0.12
+activeInputHandler: 0
+Open scene before checks: Assets/Scenes/BeachMainMenu.unity, dirty=False
+Live EventSystem: StandaloneInputModule, enabled=True
+Live EventSystem MonoImporter execution order: -1000
+
+Probe A (isolated 215-wide disk; event delta 80,-24):
+three_fingers move=(0.00, 1.00) run=True fire=True look=(11.85, -3.56)
+unrelated_release_preserves_move=True
+outside_move_region_preserves_move=True
+single_look=(11.85, -3.56) concurrent_look_plus_fire=(23.70, -7.11) ratio=2
+router_disabled_control_still_pressed=True
+fresh_finger_after_router_resume move=(0.00, 0.00) expected_right_but_blocked=True
+edge_move=(0.11, 0.00) base_center=(102.50, 0.00, 0.00) knob_world=(112.55, 0.00, 0.00) finger=(218.00, 0.00)
+Note: Probe A is a component fixture, not the authored scene geometry. Authored disk is 225, confirmed separately below.
+
+Probe B (actual math; 225-wide disk matching current defaults):
+one_short_edge_swipe 30fps=160
+one_short_edge_swipe 60fps=160
+one_short_edge_swipe 120fps=160
+before_layout_refresh pressed=True move=(0.00, 1.00)
+after_layout_refresh pressed=False move=(0.00, 0.00)
+configured_radius_120_after_refresh=93.75001
+Note: fps labels above represent mathematical subdivisions, not a running gameplay or device test.
+
+Read-only serialized scene reference checks (input/inputSource/stickKnob for Move/moveControl/dashButton/novaButton/target):
+Assets/Scenes/SampleScene.unity checkedReferences=15 broken=[]
+Assets/Scenes/KingdomBattle.unity checkedReferences=15 broken=[]
+
+Editor asset API checks (router exists / PlayerController inputSource is own router / missing scripts):
+Assets/Gameplay/UserCharacters/User_arisa_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_baka_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_elle_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_futaba_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_mike_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_mona_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_ryan_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_souta_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_stylized_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_tactical_Player.prefab True / True / 0
+Assets/Gameplay/UserCharacters/User_yong_Player.prefab True / True / 0
+Assets/Gameplay/Adventure/Polyart_Player.prefab True / True / 0
+checked=12 (includes retained retired character assets)
+joystick_size=(225.00, 225.00) scale=(1.00, 1.00, 1.00)
+
+Cleanup: fixture objects destroyed, preview scenes closed; EventSystem.current, cursor lock/visibility and Input.simulateMouseWithTouches restored in finally blocks.
+No PlayerPrefs write or gameplay initialization invoked by these probes.

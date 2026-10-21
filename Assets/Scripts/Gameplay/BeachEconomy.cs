@@ -15,7 +15,7 @@ public static class BeachEconomy
     public static int BuildCost(BeachBuild card) => card == BeachBuild.Recovery ? 0 : card == BeachBuild.ElectricEel || card == BeachBuild.PowderRounds || card == BeachBuild.PiercingRounds ? 20
         : card == BeachBuild.TacticalReload || card == BeachBuild.ShoreHunter || card == BeachBuild.HuntingInstinct || card == BeachBuild.LastStand ? 15 : 10;
     public static int SupplyCost(int index) => index == 0 ? AmmoCost : index == 1 ? HealingCost : WaterRecoveryCost;
-    public static int CharacterCost(int index) => index == 3 ? 2 : index == 4 ? 15 : index == 6 ? 3 : index == 7 ? 5
+    public static int CharacterCost(int index) => index == 3 ? 2 : index == 4 ? 15 : index == 6 ? 5 : index == 7 ? 5
         : index == 8 ? 6 : index == 9 ? 8 : index == 10 ? 9 : index == 11 ? 11 : 0;
     public static bool OwnsCharacter(BeachProgress wallet, int index) => OwnsCharacter(wallet, index, BeachRuntimeCapabilities.DeveloperVersion);
     // Development access is a build capability, never a permanent wallet grant.

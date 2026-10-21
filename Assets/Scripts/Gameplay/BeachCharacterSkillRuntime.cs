@@ -7,6 +7,7 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
     public const float MarkRange = 40f;
     private PlayerCombat combat;
     private Health health;
+    private BeachCharacterAbilities.Definition definition;
     private readonly HitscanWeapon query = new HitscanWeapon();
     private readonly BeachSkillGround ground = new BeachSkillGround();
     public string FailureMessage { get; private set; }
@@ -17,7 +18,7 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
     private Vector3 grenadeOrigin, grenadePoint;
     private float grenadeStarted;
     private readonly System.Collections.Generic.List<BeachSkillVisual> effects = new System.Collections.Generic.List<BeachSkillVisual>();
-    public void Configure(PlayerCombat weapon, Health hp) { combat = weapon; health = hp; }
+    public void Configure(PlayerCombat weapon, Health hp, BeachCharacterAbilities.Definition ability = null) { combat = weapon; health = hp; definition = ability; }
     public bool TryActivate(BeachCharacterSkill skill, Health selectedTarget = null)
     {
         if (combat == null || health == null || health.IsDead) return false;
@@ -51,7 +52,7 @@ public sealed class BeachCharacterSkillRuntime : MonoBehaviour
                     if (enemy != null && (enemy.transform.position - decoy.transform.position).sqrMagnitude <= 144f) enemy.TryDecoy(decoy.transform, decoyUntil);
                 }
                 break;
-            case BeachCharacterSkill.Overclock: combat.Overclock(8f); EnsureBuffVisuals(); break;
+            case BeachCharacterSkill.Overclock: combat.Overclock(8f, definition != null && definition.Skill == skill && definition.UnlimitedAmmo); EnsureBuffVisuals(); break;
             case BeachCharacterSkill.Grenade:
                 ClearObject(ref grenade); grenadeOrigin = transform.position + Vector3.up; grenadePoint = GroundPoint(12f); grenadeStarted = Time.time;
                 var shell = BeachSkillVisual.Create("爆破榴弹",null,grenadeOrigin,new Color(1f,.45f,.08f,.9f),1f);

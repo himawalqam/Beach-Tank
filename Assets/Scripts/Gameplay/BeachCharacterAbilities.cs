@@ -9,9 +9,11 @@ public static class BeachCharacterAbilities
         public readonly string Title, Detail;
         public readonly int Cost;
         public readonly float Cooldown;
-        public Definition(BeachCharacterSkill skill, string title, string detail, int cost, float cooldown)
-        { Skill = skill; Title = title; Detail = detail; Cost = cost; Cooldown = cooldown; }
+        public readonly bool UnlimitedAmmo;
+        public Definition(BeachCharacterSkill skill, string title, string detail, int cost, float cooldown, bool unlimitedAmmo = false)
+        { Skill = skill; Title = title; Detail = detail; Cost = cost; Cooldown = cooldown; UnlimitedAmmo = unlimitedAmmo; }
     }
+    private static readonly Definition bakaOverclock = new Definition(BeachCharacterSkill.Overclock, "武器超载", "8 秒不耗弹、无需换弹 · 射速 +35% · 后坐力 -40%", 20, 12f, true);
     private static readonly Definition[] entries = {
         new Definition(BeachCharacterSkill.Pulse, "海浪脉冲", "4.5 米伤害 35 · 短暂保护 · 不破甲", 18, 10f),
         new Definition(BeachCharacterSkill.Decoy, "海市诱饵", "诱敌 6 秒 · 持续吸引增援 · 爆炸伤害 40", 15, 12f),
@@ -25,7 +27,8 @@ public static class BeachCharacterAbilities
     };
     public static Definition Get(string id)
     {
-        int index = id == "pirate" ? 1 : id == "baka" || id == "tide" ? 2 : id == "mike" ? 3 : id == "mona" || id == "default" ? 4 : id == "ryan" ? 5
+        if (id == "baka") return bakaOverclock;
+        int index = id == "pirate" ? 1 : id == "tide" ? 2 : id == "mike" ? 3 : id == "mona" || id == "default" ? 4 : id == "ryan" ? 5
             : id == "stylized" ? 6 : id == "tactical" ? 7 : id == "polyart" ? 8 : 0;
         return entries[index];
     }
@@ -34,7 +37,7 @@ public static class BeachCharacterAbilities
         switch (Get(id).Skill)
         {
             case BeachCharacterSkill.Decoy: return "诱敌6秒 · 持续引开增援";
-            case BeachCharacterSkill.Overclock: return "射速+35% · 后坐力-40%";
+            case BeachCharacterSkill.Overclock: return Get(id).UnlimitedAmmo ? "8秒不耗弹 · 无需换弹" : "射速+35% · 后坐力-40%";
             case BeachCharacterSkill.Grenade: return "投掷榴弹 · 范围伤害90";
             case BeachCharacterSkill.Medic: return "生命+40 · 友方设施修复";
             case BeachCharacterSkill.Mark: return "打断攻击 · 枪伤+45%";
@@ -52,7 +55,7 @@ public static class BeachCharacterAbilities
         switch (Get(id).Skill)
         {
             case BeachCharacterSkill.Decoy: return new[] { "海岸向导 · 诱敌与脱身", "Elle 熟悉海岸小路，负责引开追兵。她的投影装置会留下自己的影像，为小队争取转移时间。", "在撤离或搬运时释放诱饵，把普通敌人从任务点引开；首领不会被诱导。" };
-            case BeachCharacterSkill.Overclock: return new[] { "装备技师 · 持续火力", "Baka 是小队的装备技师，习惯在现场调整枪械。短时间超载能提高射速，但弹药依然需要自己管理。", "优先在弹匣充足时超载，集中火力解决威胁较大的敌人。" };
+            case BeachCharacterSkill.Overclock: return new[] { "装备技师 · 持续火力", "Baka 是小队的装备技师，习惯在现场调整枪械。超载期间不消耗子弹，无需换弹，并能提高射速、减轻后坐力。", "空弹匣也能开启超载持续射击；结束后恢复原有弹药，提前规划下一次补给。" };
             case BeachCharacterSkill.Grenade: return new[] { "爆破手 · 区域清理", "Mike 曾参与港口抢险，擅长控制爆破范围。加入海岸小队后，他负责清理路障和密集的敌方阵地。", "瞄准敌人聚集的空地投掷，利用爆炸范围处理盾兵和任务设施。" };
             case BeachCharacterSkill.Medic: return new[] { "随队救护员 · 稳住战线", "Mona 是海岸救援站的救护员，随队巡查受损的补给路线。她携带急救包和短效防护装备。", "受伤后在掩体旁使用救护，利用短暂减伤安全离开交火区。" };
             case BeachCharacterSkill.Mark: return new[] { "侦察射手 · 重点击破", "Ryan 负责观察敌情和标记危险目标。他的追踪器能帮助自己集中火力，优先处理妨碍任务的敌人。", "按住技能进入慢动作，滑动调整瞄准；锁定可见敌人后松手标记。没有目标时松手取消，不消耗次数。" };

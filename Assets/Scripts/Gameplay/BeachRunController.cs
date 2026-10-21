@@ -68,7 +68,7 @@ public sealed class BeachRunController : MonoBehaviour
     public string CharacterId => profile != null ? profile.selectedCharacter : "default";
     public bool AdPlaceholderOpen => view != null && view.AdPlaceholderOpen;
     public bool CrystalConfirmationOpen => view != null && view.CrystalConfirmationOpen;
-    public bool AmmoRefillAvailable => initialized && combat != null && combat.TotalAmmo == 0 && run.Phase == BeachRunPhase.Combat;
+    public bool AmmoRefillAvailable => initialized && combat != null && !combat.HasUnlimitedAmmo && combat.TotalAmmo == 0 && run.Phase == BeachRunPhase.Combat;
     public bool CanRequestAmmoReward => initialized && run.Phase == BeachRunPhase.Supply && ammoOnlySupply && !run.IsTacticalPrototype
         && combat != null && combat.TotalAmmo == 0 && playerHealth != null && !playerHealth.IsDead && !AdPlaceholderOpen && !CrystalConfirmationOpen
         && ads != null && ads.CanShow && rewards != null && rewards.CanOffer(BeachRewardPlacement.AmmoRefill, BeachRewardService.UtcDay);
@@ -228,7 +228,7 @@ public sealed class BeachRunController : MonoBehaviour
         view.UpdateAmmoRefill(AmmoRefillAvailable);
         if (Input.GetKeyDown(KeyCode.E)) CollectNearbySupply();
         if (run.Phase != BeachRunPhase.Combat) return;
-        if (ammoInvitation.TryInvite(true, combat.TotalAmmo)) { OpenSupply(); return; }
+        if (ammoInvitation.TryInvite(!combat.HasUnlimitedAmmo, combat.TotalAmmo)) { OpenSupply(); return; }
         bool wet = waterRefuge != null && waterRefuge.IsInWater;
         if (lastLiving != director.LivingCount || lastPending != director.PendingCount || lastWet != wet || Time.unscaledTime >= nextHudRefresh)
         {

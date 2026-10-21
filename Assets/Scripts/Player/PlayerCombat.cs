@@ -34,7 +34,9 @@ public class PlayerCombat : MonoBehaviour
     public int CurrentAmmo => ammo.Loaded;
     public int ReserveAmmo => ammo.Reserve;
     public int TotalAmmo => ammo.Total;
-    public bool CanReload => ammo.CanReload;
+    public bool CanReload => !HasUnlimitedAmmo && ammo.CanReload;
+    public bool HasUnlimitedAmmo => overclockUnlimitedAmmo && OverclockRemaining > 0f;
+    private bool HasShotAmmo => HasUnlimitedAmmo || CurrentAmmo > 0;
     public int MaxAmmo => maxAmmo;
     public string WeaponTitle => BeachWeaponCatalog.Title(equippedWeapon);
     public FireMode CurrentFireMode => currentFireMode;
@@ -106,16 +108,25 @@ public class PlayerCombat : MonoBehaviour
     private FireMode EquippedMode => loadout != null && loadout.Module(2) ? FireMode.Single : BeachWeaponCatalog.Mode(equippedWeapon);
     public void BindLoadout(BeachLoadoutRuntime value) => loadout = value;
     public void BindBuild(BeachBuildCombat effects) => build = effects;
-    public int TacticalReload() => ammo.Reload(Mathf.CeilToInt(maxAmmo * .3f));
+    public int TacticalReload() => HasUnlimitedAmmo ? 0 : ammo.Reload(Mathf.CeilToInt(maxAmmo * .3f));
     private float characterReload = 1f, characterRecoil = 1f;
     private float overclockUntil;
+    private bool overclockUnlimitedAmmo;
     private Health markedTarget;
     private float markUntil;
     public float OverclockRemaining => Mathf.Max(0f, overclockUntil - Time.time);
     public float SkillIntervalFactor => OverclockRemaining > 0f ? 1f / 1.35f : 1f;
-    public void Overclock(float seconds) => overclockUntil = Time.time + Mathf.Clamp(seconds, 0f, 8f);
+    public void Overclock(float seconds, bool unlimitedAmmo = false)
+    {
+        overclockUntil = Time.time + Mathf.Clamp(seconds, 0f, 8f);
+        overclockUnlimitedAmmo = unlimitedAmmo;
+        if (!HasUnlimitedAmmo || !IsReloading) return;
+        CancelInvoke(nameof(FinishReload));
+        IsReloading = false;
+        playerAnimation.StopLayer(1);
+    }
     public void Mark(Health target, float seconds) { markedTarget = target; markUntil = Time.time + seconds; }
-    public void ClearCharacterSkills() { overclockUntil = markUntil = 0f; markedTarget = null; }
+    public void ClearCharacterSkills() { overclockUntil = markUntil = 0f; overclockUnlimitedAmmo = false; markedTarget = null; }
     public void RestoreAmmo(int loaded, int reserve) => ammo.Restore(loaded, reserve);
     public void SetCharacterTraits(float reload, float recoil)
     { characterReload = Mathf.Clamp(reload, 0.6f, 1.2f); characterRecoil = Mathf.Clamp(recoil, 0.5f, 1.2f); }
@@ -321,7 +332,7 @@ public class PlayerCombat : MonoBehaviour
         }
 
         bool autoHeld = currentFireMode == FireMode.Auto && inputSource != null && inputSource.FireHeld && !IsShooting;
-        if ((fireDown || autoHeld) && Time.time >= nextFireTime && CurrentAmmo > 0) Shoot();
+        if ((fireDown || autoHeld) && Time.time >= nextFireTime && HasShotAmmo) Shoot();
     }
 
     private void Shoot()
@@ -349,7 +360,7 @@ public class PlayerCombat : MonoBehaviour
                 break;
             case FireMode.Auto:
                 shootActionTimer = 999f;
-                shotsToFire = CurrentAmmo;
+                shotsToFire = int.MaxValue;
                 interval = fireRateAuto;
                 break;
         }
@@ -557,7 +568,7 @@ public class PlayerCombat : MonoBehaviour
 
         for (int i = 0; i < shotsToFire; i++)
         {
-            if (CurrentAmmo <= 0 || IsReloading || (health != null && health.CurrentHealth <= 0f)) break;
+            if (!HasShotAmmo || IsReloading || (health != null && health.CurrentHealth <= 0f)) break;
 
 
             if (currentFireMode == FireMode.Auto && !(inputSource != null ? inputSource.FireHeld : Input.GetKey(fireKey)))
@@ -565,9 +576,8 @@ public class PlayerCombat : MonoBehaviour
                 break;
             }
 
-            fanShot = loadout != null && loadout.TryFan(CurrentAmmo);
-            if (!ammo.SpendRound()) break;
-            if (fanShot) for (int extra = 0; extra < 4; extra++) ammo.SpendRound();
+            fanShot = loadout != null && loadout.TryFan(HasUnlimitedAmmo ? int.MaxValue : CurrentAmmo);
+            if (!TrySpendShotAmmo()) break;
             ShotsFired++;
             if (currentFireMode == FireMode.Auto)
                 nextFireTime = Time.time + interval * (build != null ? build.IntervalFactor : 1f) * SkillIntervalFactor;
@@ -578,7 +588,12 @@ public class PlayerCombat : MonoBehaviour
 
             FireHitscan(isAiming);
             fanShot = false;
-            if (i < shotsToFire - 1) { float ready = Time.time + interval * (build != null ? build.IntervalFactor : 1f) * SkillIntervalFactor; while (Time.time < ready) yield return null; }
+            if (i < shotsToFire - 1 && HasShotAmmo)
+            {
+                float ready = Time.time + interval * (build != null ? build.IntervalFactor : 1f) * SkillIntervalFactor;
+                // A zero interval must still yield instead of firing an unbounded loop in one frame.
+                do { yield return null; } while (Time.time < ready);
+            }
         }
 
         if (currentFireMode == FireMode.Auto) InterruptShooting();
@@ -587,6 +602,13 @@ public class PlayerCombat : MonoBehaviour
             IsShooting = false;
             activeFireCoroutine = null;
         }
+    }
+    private bool TrySpendShotAmmo()
+    {
+        if (HasUnlimitedAmmo) return true;
+        if (!ammo.SpendRound()) return false;
+        if (fanShot) for (int extra = 0; extra < 4; extra++) ammo.SpendRound();
+        return true;
     }
     /// <summary>
     /// 吃到强化道具，或者看完激励视频广告后调用此方法

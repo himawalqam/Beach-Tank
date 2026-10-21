@@ -17,6 +17,7 @@ public class CombatHUD : MonoBehaviour
     private int lastAmmo = -1;
     private int lastMaxAmmo = -1;
     private int lastReserve = -1;
+    private bool lastUnlimitedAmmo;
     private FireMode lastFireMode;
 
     private void Awake()
@@ -80,15 +81,17 @@ public class CombatHUD : MonoBehaviour
     private void UpdateAmmoLabel(bool force)
     {
         if (playerCombat == null || ammoLabel == null) return;
-        if (!force && playerCombat.CurrentAmmo == lastAmmo && playerCombat.MaxAmmo == lastMaxAmmo && playerCombat.ReserveAmmo == lastReserve) return;
+        bool unlimited = playerCombat.HasUnlimitedAmmo;
+        if (!force && playerCombat.CurrentAmmo == lastAmmo && playerCombat.MaxAmmo == lastMaxAmmo && playerCombat.ReserveAmmo == lastReserve && unlimited == lastUnlimitedAmmo) return;
 
         lastAmmo = playerCombat.CurrentAmmo;
         lastMaxAmmo = playerCombat.MaxAmmo;
         lastReserve = playerCombat.ReserveAmmo;
-        ammoLabel.text = reserveLabel != null ? string.Format("{0:00} / {1:00}", lastAmmo, lastMaxAmmo)
+        lastUnlimitedAmmo = unlimited;
+        ammoLabel.text = unlimited ? "不耗弹" : reserveLabel != null ? string.Format("{0:00} / {1:00}", lastAmmo, lastMaxAmmo)
             : string.Format("{0:00}<size=60%> / {1:00}  ·  备弹 {2:00}</size>", lastAmmo, lastMaxAmmo, lastReserve);
         if (reserveLabel != null) reserveLabel.text = "备弹 " + lastReserve.ToString("00");
-        ammoLabel.color = lastAmmo <= 5 ? new Color(1f, 0.65f, 0.45f) : new Color32(255, 247, 223, 255);
+        ammoLabel.color = !unlimited && lastAmmo <= 5 ? new Color(1f, 0.65f, 0.45f) : new Color32(255, 247, 223, 255);
     }
 
     private void UpdateReloadVisuals()
