@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// <summary>The URP three-finger double tap belongs to gameplay, including developer APKs.</summary>
+/// <summary>
+/// The URP three-finger double tap belongs to gameplay, including developer APKs.
+/// </summary>
 public static class BeachRuntimeDebugGuard
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

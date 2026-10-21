@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Subtle light-to-dark shading on existing UI geometry, without changing transforms.</summary>
+/// <summary>
+/// Subtle light-to-dark shading on existing UI geometry, without changing transforms.
+/// </summary>
 [DisallowMultipleComponent]
 public sealed class BeachPanelDepth : BaseMeshEffect
 {
@@ -16,7 +18,10 @@ public sealed class BeachPanelDepth : BaseMeshEffect
             float height = Mathf.InverseLerp(rect.yMin, rect.yMax, vertex.position.y);
             Color tint = vertex.color;
             float shade = Mathf.Lerp(0.72f, 1.18f, height);
-            tint.r *= shade; tint.g *= shade; tint.b *= shade; vertex.color = tint;
+            tint.r *= shade;
+            tint.g *= shade;
+            tint.b *= shade;
+            vertex.color = tint;
             vertices.SetUIVertex(vertex, i);
         }
     }

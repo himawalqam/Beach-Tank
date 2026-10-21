@@ -11,10 +11,18 @@ public static class BeachUILayout
         rect.anchoredPosition = Vector2.zero;
         rect.sizeDelta = Vector2.zero;
     }
+
     public static void Row(UnityEngine.UI.Button[] buttons, Rect region, float gap = 0.014f)
     {
         int count = 0;
-        foreach (var button in buttons) if (button != null && button.gameObject.activeSelf) count++;
+        foreach (var button in buttons)
+        {
+            if (button != null && button.gameObject.activeSelf)
+            {
+                count++;
+            }
+        }
+
         if (count == 0) return;
         float width = (region.width - gap * (count - 1)) / count;
         int slot = 0;

@@ -1,0 +1,2053 @@
+[
+  {
+    "path": "Assets/Editor/McpPythonDebug.cs",
+    "changed": false,
+    "originalHash": "7F9CCB926D7BC4C191D3B6A463ED628EE1F575A9A88EBE732B81F31570023C9C",
+    "formattedHash": "7F9CCB926D7BC4C191D3B6A463ED628EE1F575A9A88EBE732B81F31570023C9C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/\u63A5\u53E3/IDamageable.cs",
+    "changed": false,
+    "originalHash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "formattedHash": "7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Audio/BeachAudio.cs",
+    "changed": false,
+    "originalHash": "B992D6BE7353D0498258F4032177D0A39B7779A9B064DD902F14B083F3FEF44C",
+    "formattedHash": "B992D6BE7353D0498258F4032177D0A39B7779A9B064DD902F14B083F3FEF44C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Audio/BeachUIAudio.cs",
+    "changed": false,
+    "originalHash": "5703642CAB139F1E50ACB19EC96089FA1D202D8FA1CE5F0F279FD326C3AAB1B3",
+    "formattedHash": "5703642CAB139F1E50ACB19EC96089FA1D202D8FA1CE5F0F279FD326C3AAB1B3",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/AutoDespawn.cs",
+    "changed": false,
+    "originalHash": "CE6B0694533A19EB7A07DB45EC45BEEA8FF51D1B55E334B8428917464F6D04FB",
+    "formattedHash": "CE6B0694533A19EB7A07DB45EC45BEEA8FF51D1B55E334B8428917464F6D04FB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Camera/CameraFollow.cs",
+    "changed": false,
+    "originalHash": "2806DEEBE58A1F9824B33CA790B5E932D82609F8BCEFC375D607767032D32354",
+    "formattedHash": "2806DEEBE58A1F9824B33CA790B5E932D82609F8BCEFC375D607767032D32354",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAbilityUISetup.cs",
+    "changed": false,
+    "originalHash": "B06CADF0EAC666C983C59E199CF0D0207648849F075F1CCACB1F048BBF80E56A",
+    "formattedHash": "B06CADF0EAC666C983C59E199CF0D0207648849F075F1CCACB1F048BBF80E56A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAbilityUIValidation.cs",
+    "changed": false,
+    "originalHash": "B8A9069E244ED4DBDA7018F1FBD09A8E1295412828D6AA6AF31885E5A7CEEC5B",
+    "formattedHash": "B8A9069E244ED4DBDA7018F1FBD09A8E1295412828D6AA6AF31885E5A7CEEC5B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAdDiagnosticsWindow.cs",
+    "changed": false,
+    "originalHash": "C025F36F9F334FA51D5E67E7C5CE914937477BB17A0C0F8AA51FED4B64B196E5",
+    "formattedHash": "C025F36F9F334FA51D5E67E7C5CE914937477BB17A0C0F8AA51FED4B64B196E5",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAdventureSetup.cs",
+    "changed": false,
+    "originalHash": "66007B1AE6A1A5E6755C5BE0E456127812AE0F630B72735EFD26DCC016AA1494",
+    "formattedHash": "66007B1AE6A1A5E6755C5BE0E456127812AE0F630B72735EFD26DCC016AA1494",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAdventureValidation.cs",
+    "changed": false,
+    "originalHash": "D3017CBA46F051EFC50AB7AF712B3C7812D157BB46B6C96B46CF2DDD5337D957",
+    "formattedHash": "D3017CBA46F051EFC50AB7AF712B3C7812D157BB46B6C96B46CF2DDD5337D957",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAndroidBuild.cs",
+    "changed": false,
+    "originalHash": "A37F6EE5DCC7E7E991BC621CC698F40BDDE6C246600D0589FFFABB946F45B8A9",
+    "formattedHash": "A37F6EE5DCC7E7E991BC621CC698F40BDDE6C246600D0589FFFABB946F45B8A9",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAnimationOwnershipValidation.cs",
+    "changed": false,
+    "originalHash": "BB8E15C1ABB24DB4BA0195BBA8C6209AE7B1F02B02B3C77E15D40A36F089C5F8",
+    "formattedHash": "BB8E15C1ABB24DB4BA0195BBA8C6209AE7B1F02B02B3C77E15D40A36F089C5F8",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAnimeSetup.cs",
+    "changed": false,
+    "originalHash": "DB3E775B4F95AFA3AFF02D938AF2D160225C1248DC6715A28E26076FA03E77F5",
+    "formattedHash": "DB3E775B4F95AFA3AFF02D938AF2D160225C1248DC6715A28E26076FA03E77F5",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAnimeValidation.cs",
+    "changed": false,
+    "originalHash": "D71A8FB455753B19DAE13B9BE0D4248F3E1FB8C58538A56186C1DFBB6ECFDD25",
+    "formattedHash": "D71A8FB455753B19DAE13B9BE0D4248F3E1FB8C58538A56186C1DFBB6ECFDD25",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAnimeVfxSetup.cs",
+    "changed": false,
+    "originalHash": "66A82C814D72737EB353AC99514D6FF80DD2335113CF8D7176A3FD63BD635B3E",
+    "formattedHash": "66A82C814D72737EB353AC99514D6FF80DD2335113CF8D7176A3FD63BD635B3E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachArmOnlyAnimationSetup.cs",
+    "changed": false,
+    "originalHash": "C2B619E62FF4E235CAAA244E5CE42CC201DB3E8E1CFD370B3939F937F67E054A",
+    "formattedHash": "C2B619E62FF4E235CAAA244E5CE42CC201DB3E8E1CFD370B3939F937F67E054A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAsianTownSetup.cs",
+    "changed": false,
+    "originalHash": "1091F277A2E99AC0D1096B4A4A04B2138DBEBF5246FF0596CD203B622B35E191",
+    "formattedHash": "1091F277A2E99AC0D1096B4A4A04B2138DBEBF5246FF0596CD203B622B35E191",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachAsianTownValidation.cs",
+    "changed": false,
+    "originalHash": "2ABCF50A6445885AC8183CC6B3412DFAE6D78F3C6E0903D3DC7E63F44318BB35",
+    "formattedHash": "2ABCF50A6445885AC8183CC6B3412DFAE6D78F3C6E0903D3DC7E63F44318BB35",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachBossAmmoValidation.cs",
+    "changed": false,
+    "originalHash": "B3E8800D52E4D313F8E4A3A28811B70F86730EF6A1B405F008A5F0C634C7A26E",
+    "formattedHash": "B3E8800D52E4D313F8E4A3A28811B70F86730EF6A1B405F008A5F0C634C7A26E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachBossFeedbackSetup.cs",
+    "changed": false,
+    "originalHash": "98825C304D5C9C70D7F37677C0F4D0D6D363EC563DA29E9CD4897C485407AA41",
+    "formattedHash": "98825C304D5C9C70D7F37677C0F4D0D6D363EC563DA29E9CD4897C485407AA41",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachBossFeedbackValidation.cs",
+    "changed": false,
+    "originalHash": "A95D1CE12E8D9DEE5A828C1970905850DB8B1BA8E2CB178CF3F9D4324D238782",
+    "formattedHash": "A95D1CE12E8D9DEE5A828C1970905850DB8B1BA8E2CB178CF3F9D4324D238782",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachBossStunValidation.cs",
+    "changed": false,
+    "originalHash": "56EBBF8CF42B4A688652A63F8EC0F9CE8D3F97A00A5518220A69A9C602DFE79C",
+    "formattedHash": "56EBBF8CF42B4A688652A63F8EC0F9CE8D3F97A00A5518220A69A9C602DFE79C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachBreezeHUDValidation.cs",
+    "changed": false,
+    "originalHash": "E5E21BEA1D13244242259A75FACCBBC6EA984B14A10DABD0F19289C8C177D6C8",
+    "formattedHash": "E5E21BEA1D13244242259A75FACCBBC6EA984B14A10DABD0F19289C8C177D6C8",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachBuildValidation.cs",
+    "changed": false,
+    "originalHash": "677434D5154BE98103BDF47FE58EC9F1409ADDAA4517DF369B8B94510A3BF4D7",
+    "formattedHash": "677434D5154BE98103BDF47FE58EC9F1409ADDAA4517DF369B8B94510A3BF4D7",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachButtonLayoutWindow.cs",
+    "changed": false,
+    "originalHash": "0926DB6AF345305ED7BAEF092B8E32A867C9955AE2E7D264FD963567933EB06B",
+    "formattedHash": "0926DB6AF345305ED7BAEF092B8E32A867C9955AE2E7D264FD963567933EB06B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCampaignOperationsValidation.cs",
+    "changed": false,
+    "originalHash": "F94771C527415EA3B4F3B6791C27D06CCA672635F9CB231D7DEF3BAF0C04BD58",
+    "formattedHash": "F94771C527415EA3B4F3B6791C27D06CCA672635F9CB231D7DEF3BAF0C04BD58",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCampaignPacingValidation.cs",
+    "changed": false,
+    "originalHash": "28738F216274E390495457B2566D04A5156B1AF4ECCB8EBE30BF66E85CCDB260",
+    "formattedHash": "28738F216274E390495457B2566D04A5156B1AF4ECCB8EBE30BF66E85CCDB260",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCampaignPilotValidation.cs",
+    "changed": false,
+    "originalHash": "48245953F4911E38F25ED7721AC90BDC3A19D89D38D122FE3C5267D7C60C68D8",
+    "formattedHash": "48245953F4911E38F25ED7721AC90BDC3A19D89D38D122FE3C5267D7C60C68D8",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachChapterMenuSetup.cs",
+    "changed": false,
+    "originalHash": "39DFF579DE773ADC9CF5340F36DED855F79FF1D3D54A2B009AAB953D97B6029E",
+    "formattedHash": "39DFF579DE773ADC9CF5340F36DED855F79FF1D3D54A2B009AAB953D97B6029E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachChapterOperationValidation.cs",
+    "changed": false,
+    "originalHash": "0331F0040E4652B1EB8D7F461DE681DD3BFFFF6DCA2F23E1392CD14086FADB85",
+    "formattedHash": "0331F0040E4652B1EB8D7F461DE681DD3BFFFF6DCA2F23E1392CD14086FADB85",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachChapterRetryValidation.cs",
+    "changed": false,
+    "originalHash": "EF194F21D5F45F4F9F7301AF5ECC6C56543FDB705D81EB946CD5DEE3E60C627D",
+    "formattedHash": "EF194F21D5F45F4F9F7301AF5ECC6C56543FDB705D81EB946CD5DEE3E60C627D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCharacterResourceValidation.cs",
+    "changed": false,
+    "originalHash": "30C85241118D45318B4482F68A5DA2BEE671B792A0B6D697FE6962DA9DC75045",
+    "formattedHash": "30C85241118D45318B4482F68A5DA2BEE671B792A0B6D697FE6962DA9DC75045",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCharacterRevisionSetup.cs",
+    "changed": false,
+    "originalHash": "53F775E025153F2B86EB39C01C0D05A44C81DB2245C5B17960ABEC3D3FB15197",
+    "formattedHash": "53F775E025153F2B86EB39C01C0D05A44C81DB2245C5B17960ABEC3D3FB15197",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCharacterTownRevisionSetup.cs",
+    "changed": false,
+    "originalHash": "4CC9D375C51AF338BC7B4EFBA559DA0777EC80FADAB6A5B044788064182111E7",
+    "formattedHash": "4CC9D375C51AF338BC7B4EFBA559DA0777EC80FADAB6A5B044788064182111E7",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachChargeImpactValidation.cs",
+    "changed": false,
+    "originalHash": "C4752F10E4FBF6A2D69DDE3CB56785795F1FDFAB44CA2CC5DA75AE14B037E2F7",
+    "formattedHash": "C4752F10E4FBF6A2D69DDE3CB56785795F1FDFAB44CA2CC5DA75AE14B037E2F7",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachChineseFontRepair.cs",
+    "changed": false,
+    "originalHash": "BE4C0A5EDB753BD4FD6472ADBB129A7D404264689AD856729E94B896A2D02DA2",
+    "formattedHash": "BE4C0A5EDB753BD4FD6472ADBB129A7D404264689AD856729E94B896A2D02DA2",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCoastShopFinalValidation.cs",
+    "changed": false,
+    "originalHash": "BF8028FEB15E5DBC8FADAA85AB2C26EAA4A07D34BC026643642F203B27CE7987",
+    "formattedHash": "BF8028FEB15E5DBC8FADAA85AB2C26EAA4A07D34BC026643642F203B27CE7987",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCoastShopPresentationSetup.cs",
+    "changed": false,
+    "originalHash": "4AD0F76792A6996466ED6171F3314BE7B693FE31EE9116E7F0BA7B8D8D532DC4",
+    "formattedHash": "4AD0F76792A6996466ED6171F3314BE7B693FE31EE9116E7F0BA7B8D8D532DC4",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCombatExperienceSetup.cs",
+    "changed": false,
+    "originalHash": "143A42585AECA952C41114023AF6FD13ECD783DF930B9FB192C07AB5E7BE6581",
+    "formattedHash": "143A42585AECA952C41114023AF6FD13ECD783DF930B9FB192C07AB5E7BE6581",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCombatExperienceValidation.cs",
+    "changed": false,
+    "originalHash": "0CB5B81958D111118308B9899C3C15D2B769789A74572B90D0F22924CE2FADBB",
+    "formattedHash": "0CB5B81958D111118308B9899C3C15D2B769789A74572B90D0F22924CE2FADBB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCombatRevisionSetup.cs",
+    "changed": false,
+    "originalHash": "41C2D2A7A1726623732FE5D9E5B8FD346CE6D8AF42F61AD7D3968D15B45D20B0",
+    "formattedHash": "41C2D2A7A1726623732FE5D9E5B8FD346CE6D8AF42F61AD7D3968D15B45D20B0",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachControlsRevisionSetup.cs",
+    "changed": false,
+    "originalHash": "6C49F55110CBA3107AA46948BF3B26CCBDE55FDB869CC4D781837A373FBD07DE",
+    "formattedHash": "6C49F55110CBA3107AA46948BF3B26CCBDE55FDB869CC4D781837A373FBD07DE",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCrabLoadingSetup.cs",
+    "changed": false,
+    "originalHash": "1955529A0DA27F1221293AF174EA9E5030D6E9AAC8D993B2F7C7FB2E72B2768E",
+    "formattedHash": "1955529A0DA27F1221293AF174EA9E5030D6E9AAC8D993B2F7C7FB2E72B2768E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCrabLoadingValidation.cs",
+    "changed": false,
+    "originalHash": "9073EB6B8E4690F689A4ED5249201ADDA3D02689388A02CAF1EA92AA6324F87B",
+    "formattedHash": "9073EB6B8E4690F689A4ED5249201ADDA3D02689388A02CAF1EA92AA6324F87B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCurrentCombatRepairSetup.cs",
+    "changed": false,
+    "originalHash": "FB07A5109F0891346C4A38176F3083963570C11A9750FC28C8205218DEE640F0",
+    "formattedHash": "FB07A5109F0891346C4A38176F3083963570C11A9750FC28C8205218DEE640F0",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachCurrentCombatRepairValidation.cs",
+    "changed": false,
+    "originalHash": "0C252B67A98715C0F66470EF61BA9C7F2DB49F34FA39FE672A9FA49748DDF822",
+    "formattedHash": "0C252B67A98715C0F66470EF61BA9C7F2DB49F34FA39FE672A9FA49748DDF822",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachEconomyValidation.cs",
+    "changed": false,
+    "originalHash": "13FDDB0F0567EA210E2ABEE1C7F8FDBBC8CC3F01CB39A954C8D1A4E0AFF8AF46",
+    "formattedHash": "13FDDB0F0567EA210E2ABEE1C7F8FDBBC8CC3F01CB39A954C8D1A4E0AFF8AF46",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachEditorStartup.cs",
+    "changed": false,
+    "originalHash": "21769EB7C017BB29FE4E4765C60A70E80B5A7B777E6B9115A9C7D3A881E86330",
+    "formattedHash": "21769EB7C017BB29FE4E4765C60A70E80B5A7B777E6B9115A9C7D3A881E86330",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachElectricModalCrowdValidation.cs",
+    "changed": false,
+    "originalHash": "BA765B1A52C9AC54919BFAABA80184D54E1E4CBA9D0B70F9EEBACDE9323A7750",
+    "formattedHash": "BA765B1A52C9AC54919BFAABA80184D54E1E4CBA9D0B70F9EEBACDE9323A7750",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachEnemyLocomotionValidation.cs",
+    "changed": false,
+    "originalHash": "162203DCDFAE2FAE886598B9E44018576B3A0C8C55712BD3862135F0C6EAE39D",
+    "formattedHash": "162203DCDFAE2FAE886598B9E44018576B3A0C8C55712BD3862135F0C6EAE39D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachEnemyWaterSetup.cs",
+    "changed": false,
+    "originalHash": "731E1B08D6F57C8B1C55128899721EEC2031341E784838211D74CD369CBBCA4A",
+    "formattedHash": "731E1B08D6F57C8B1C55128899721EEC2031341E784838211D74CD369CBBCA4A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachEnemyWaterValidation.cs",
+    "changed": false,
+    "originalHash": "CE1977DA517C103026E8F699F0627F41853E9ED3D578A336B1297435C6CF6F70",
+    "formattedHash": "CE1977DA517C103026E8F699F0627F41853E9ED3D578A336B1297435C6CF6F70",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachEscortPerformanceValidation.cs",
+    "changed": false,
+    "originalHash": "C3DC0A34015B024927D757CF7AB919EE9E1F5F801BF317A799A82E48B9F10BB4",
+    "formattedHash": "C3DC0A34015B024927D757CF7AB919EE9E1F5F801BF317A799A82E48B9F10BB4",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachEscortRevisionSetup.cs",
+    "changed": false,
+    "originalHash": "99E91B02BE9FE41981E111753604E12AEBD7264D23E7D17525C22775479E5F5C",
+    "formattedHash": "99E91B02BE9FE41981E111753604E12AEBD7264D23E7D17525C22775479E5F5C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachFrameRateSetup.cs",
+    "changed": false,
+    "originalHash": "633217D09A8FD082E90A4689727E53C6ACF4B134F399ED71B3E58E50F5E1C416",
+    "formattedHash": "633217D09A8FD082E90A4689727E53C6ACF4B134F399ED71B3E58E50F5E1C416",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachFrameRateValidation.cs",
+    "changed": false,
+    "originalHash": "A70EDC362BD2905EACF4F65F073E9F5F8926692D8EA5D08C4749F95C6D0B4AAE",
+    "formattedHash": "A70EDC362BD2905EACF4F65F073E9F5F8926692D8EA5D08C4749F95C6D0B4AAE",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachFreeArtValidation.cs",
+    "changed": false,
+    "originalHash": "00EFACCB402FA07ABD62FE85D4FA949C7D814C01AC869BA10712D49FF0231C48",
+    "formattedHash": "00EFACCB402FA07ABD62FE85D4FA949C7D814C01AC869BA10712D49FF0231C48",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachFreeAssetsSetup.cs",
+    "changed": false,
+    "originalHash": "0799E0AA6DCDFB12F1742F00A94DD998A2C79D3F701B2F4002E142528B0257EE",
+    "formattedHash": "0799E0AA6DCDFB12F1742F00A94DD998A2C79D3F701B2F4002E142528B0257EE",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachGameSetup.cs",
+    "changed": false,
+    "originalHash": "C3E3417E49C1383C5A75F9C823FA8B6D9E1CEB708F5193B9DF9C4D07F73640C3",
+    "formattedHash": "C3E3417E49C1383C5A75F9C823FA8B6D9E1CEB708F5193B9DF9C4D07F73640C3",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachHarborSetup.cs",
+    "changed": false,
+    "originalHash": "C440345264837FD7DC863211A0FC0410291FAE589F8D4CF6A517E30340FFE377",
+    "formattedHash": "C440345264837FD7DC863211A0FC0410291FAE589F8D4CF6A517E30340FFE377",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachHealthRecoveryValidation.cs",
+    "changed": false,
+    "originalHash": "F6DC4A7137BE85813FF0C8BC9770753775C9000B65D19065C60798CE4EAA4023",
+    "formattedHash": "F6DC4A7137BE85813FF0C8BC9770753775C9000B65D19065C60798CE4EAA4023",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachHubSetup.cs",
+    "changed": false,
+    "originalHash": "0A0D92A9AD7AEAFE4D9C7AC4F1A78AA710A19C19DC47113D0113899ACFB7562E",
+    "formattedHash": "0A0D92A9AD7AEAFE4D9C7AC4F1A78AA710A19C19DC47113D0113899ACFB7562E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachHubValidation.cs",
+    "changed": false,
+    "originalHash": "2E0BEF1532676A332C6E8C0DD53162C58C704ABBA6746392200410C1B7998212",
+    "formattedHash": "2E0BEF1532676A332C6E8C0DD53162C58C704ABBA6746392200410C1B7998212",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachIdentityAudioSetup.cs",
+    "changed": false,
+    "originalHash": "86AE36E9F76B239D6DBE61AD68C287CB962F27E007478A335C6DF8294F46F4D6",
+    "formattedHash": "86AE36E9F76B239D6DBE61AD68C287CB962F27E007478A335C6DF8294F46F4D6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachIdentityAudioValidation.cs",
+    "changed": false,
+    "originalHash": "57F0CBF4FCDC3D569FB49CC364FD3F52D85C790F2C22242E56E2AFBE4A79D78C",
+    "formattedHash": "57F0CBF4FCDC3D569FB49CC364FD3F52D85C790F2C22242E56E2AFBE4A79D78C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachInstallationValidation.cs",
+    "changed": false,
+    "originalHash": "0172F21E68794B2663E89F1FC968B78A8BC15AB57E36CF5DDBE869037A38C111",
+    "formattedHash": "0172F21E68794B2663E89F1FC968B78A8BC15AB57E36CF5DDBE869037A38C111",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachJumpInputValidation.cs",
+    "changed": false,
+    "originalHash": "C59EA2FFA965641F0B6FE822564D74EDB792EED88F2FD84385DB49A008B843CB",
+    "formattedHash": "C59EA2FFA965641F0B6FE822564D74EDB792EED88F2FD84385DB49A008B843CB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachKingdomTownSetup.cs",
+    "changed": false,
+    "originalHash": "67AECA77796B44C8206364E3B15ED98E76BA8E1914D43811AC32A24ECE9C4C6C",
+    "formattedHash": "67AECA77796B44C8206364E3B15ED98E76BA8E1914D43811AC32A24ECE9C4C6C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachLoadoutGameplayValidation.cs",
+    "changed": false,
+    "originalHash": "9107335C1C4394D788BBE271B380948A4FA4969476B1E745F2D5F58C767EED2F",
+    "formattedHash": "9107335C1C4394D788BBE271B380948A4FA4969476B1E745F2D5F58C767EED2F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachLoopValidation.cs",
+    "changed": false,
+    "originalHash": "027423382E6CD8FDA6689E5D5F0D6C60B8287CC6CBFD48231F91E0FEDDB4D484",
+    "formattedHash": "027423382E6CD8FDA6689E5D5F0D6C60B8287CC6CBFD48231F91E0FEDDB4D484",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMarkTargetingValidation.cs",
+    "changed": false,
+    "originalHash": "A28951E55EE02AD7CA8C2C5F368284947192B2BC1A8F012B92ED524DCDB4361C",
+    "formattedHash": "A28951E55EE02AD7CA8C2C5F368284947192B2BC1A8F012B92ED524DCDB4361C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMechanicChapterValidation.cs",
+    "changed": false,
+    "originalHash": "C99268D9FE21D7934C59171006F0858B5C0B74C6442ABB18E41544B213FC47EA",
+    "formattedHash": "C99268D9FE21D7934C59171006F0858B5C0B74C6442ABB18E41544B213FC47EA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMissionFlowSetup.cs",
+    "changed": false,
+    "originalHash": "BB9F17831308C5D7C967B327B6CF00227D7F0CA90654D9BA6E8A3401714CF9FD",
+    "formattedHash": "BB9F17831308C5D7C967B327B6CF00227D7F0CA90654D9BA6E8A3401714CF9FD",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMissionFlowValidation.cs",
+    "changed": false,
+    "originalHash": "F24819421E05252780572E99086BA93520B3275C0D17E2D8604495845C8DBB30",
+    "formattedHash": "F24819421E05252780572E99086BA93520B3275C0D17E2D8604495845C8DBB30",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMissionPressureValidation.cs",
+    "changed": false,
+    "originalHash": "FB58E0405D0EE4A587F3A5CE84C8D75B4A948E80364ABA94308A53BF45E67BD7",
+    "formattedHash": "FB58E0405D0EE4A587F3A5CE84C8D75B4A948E80364ABA94308A53BF45E67BD7",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMobileComfortSetup.cs",
+    "changed": false,
+    "originalHash": "5F05F5B29E556ED379062AB769CA7EA5A5583FC5688C425CECF5A145633D2A83",
+    "formattedHash": "5F05F5B29E556ED379062AB769CA7EA5A5583FC5688C425CECF5A145633D2A83",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMobileComfortValidation.cs",
+    "changed": false,
+    "originalHash": "66D10BE49705FE8EFB770E54C93BFF272F61D5E3E4167D4D21F8550DE9E1236E",
+    "formattedHash": "66D10BE49705FE8EFB770E54C93BFF272F61D5E3E4167D4D21F8550DE9E1236E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMobileReleaseSetup.cs",
+    "changed": false,
+    "originalHash": "BF8AF11DAED94F97E94262EB596D67D6544626593C1C4C12F0A0CE2AF9BF0CFF",
+    "formattedHash": "BF8AF11DAED94F97E94262EB596D67D6544626593C1C4C12F0A0CE2AF9BF0CFF",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMobileReleaseValidation.cs",
+    "changed": false,
+    "originalHash": "EF16E16E04926049934B20A3D6AA3EDE519AE210F292A2C010F28420124258FD",
+    "formattedHash": "EF16E16E04926049934B20A3D6AA3EDE519AE210F292A2C010F28420124258FD",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMobileUISetup.cs",
+    "changed": false,
+    "originalHash": "F98AF4AA6BEF5E946638FF4A545EEB8BADE51BBD11639EAFB65E90D463D9A08D",
+    "formattedHash": "F98AF4AA6BEF5E946638FF4A545EEB8BADE51BBD11639EAFB65E90D463D9A08D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachMobileUIValidation.cs",
+    "changed": false,
+    "originalHash": "5044999801042989BC4A6C474BA7B0B4510510A0CAE0F5F3EE5B984365624946",
+    "formattedHash": "5044999801042989BC4A6C474BA7B0B4510510A0CAE0F5F3EE5B984365624946",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachNativeAnimationRepair.cs",
+    "changed": false,
+    "originalHash": "CB11ED4F889ECD7A8AD18064420AA72BFE31E02CB7DCEB7EF010E669FA1F1844",
+    "formattedHash": "CB11ED4F889ECD7A8AD18064420AA72BFE31E02CB7DCEB7EF010E669FA1F1844",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachOpeningThreatValidation.cs",
+    "changed": false,
+    "originalHash": "86F85FA264A7980C2678C90B8D8BD64A633A5F30A2A7ED79E278ED51039895BA",
+    "formattedHash": "86F85FA264A7980C2678C90B8D8BD64A633A5F30A2A7ED79E278ED51039895BA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachOperationPreview.cs",
+    "changed": false,
+    "originalHash": "B0A0C10295F19B8025E82AEACC7576DE32B4E11948768ED617D5887C70C5A3BE",
+    "formattedHash": "B0A0C10295F19B8025E82AEACC7576DE32B4E11948768ED617D5887C70C5A3BE",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachOperationV2Validation.cs",
+    "changed": false,
+    "originalHash": "AA2694F0341A384AFE58C696B4940D8FE645879A4D473FF825FC6F1A0E52156F",
+    "formattedHash": "AA2694F0341A384AFE58C696B4940D8FE645879A4D473FF825FC6F1A0E52156F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachOverhaulSetup.cs",
+    "changed": false,
+    "originalHash": "778CF4D0F83712CC8B9DCDEF0C249912B75241B2B2A1FFDF2598BCF2DDED519F",
+    "formattedHash": "778CF4D0F83712CC8B9DCDEF0C249912B75241B2B2A1FFDF2598BCF2DDED519F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachOverhaulValidation.cs",
+    "changed": false,
+    "originalHash": "4BB545826A19E12BB4C62524A649186DF8255ED4A03529F5C6CEDFC68E8F931B",
+    "formattedHash": "4BB545826A19E12BB4C62524A649186DF8255ED4A03529F5C6CEDFC68E8F931B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachPhoneUISetup.cs",
+    "changed": false,
+    "originalHash": "6F1E99A9C4D0C1D5D98F702AA39B107B062ED657ACC81CBC0FF2632CB04938CA",
+    "formattedHash": "6F1E99A9C4D0C1D5D98F702AA39B107B062ED657ACC81CBC0FF2632CB04938CA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachPhoneUIValidation.cs",
+    "changed": false,
+    "originalHash": "E97D270BDFA51269FED0D9147C11E66512C442CA89D6D21C912E8CFB5D90E14A",
+    "formattedHash": "E97D270BDFA51269FED0D9147C11E66512C442CA89D6D21C912E8CFB5D90E14A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachPolishSetup.cs",
+    "changed": false,
+    "originalHash": "9D0671DDC6BF8E3D2A359B411800A5B900FDB36DB515CDF5014BED42591CCD64",
+    "formattedHash": "9D0671DDC6BF8E3D2A359B411800A5B900FDB36DB515CDF5014BED42591CCD64",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachPolishValidation.cs",
+    "changed": false,
+    "originalHash": "3DD9D6776EA5EE09A55903FD9D2267AFEA43B267AA73F5F0ADD5E6F1C083C514",
+    "formattedHash": "3DD9D6776EA5EE09A55903FD9D2267AFEA43B267AA73F5F0ADD5E6F1C083C514",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachReconstructionValidation.cs",
+    "changed": false,
+    "originalHash": "054DA79AD9B3F9AEF81BD89C3EE2C8FF9DD800736FAFE5C76B2C171EFCCDDB44",
+    "formattedHash": "054DA79AD9B3F9AEF81BD89C3EE2C8FF9DD800736FAFE5C76B2C171EFCCDDB44",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachRifleAnimationSetup.cs",
+    "changed": false,
+    "originalHash": "91FF7341359F430FAE55454838D6617566AB2C238EA1DD75B72DD7636A0C4E8F",
+    "formattedHash": "91FF7341359F430FAE55454838D6617566AB2C238EA1DD75B72DD7636A0C4E8F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachRifleKingdomValidation.cs",
+    "changed": false,
+    "originalHash": "11A61836858B303CFEAD6EEC69F88E1B913161107BA177FA1A0E75FBDD177487",
+    "formattedHash": "11A61836858B303CFEAD6EEC69F88E1B913161107BA177FA1A0E75FBDD177487",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachSemanticVfxSetup.cs",
+    "changed": false,
+    "originalHash": "0A1B8AE5B0390AEC5C8AAF69C4E2C16838065D665BA28267C3B7C2D8A32FBB8E",
+    "formattedHash": "0A1B8AE5B0390AEC5C8AAF69C4E2C16838065D665BA28267C3B7C2D8A32FBB8E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachShopSceneValidation.cs",
+    "changed": false,
+    "originalHash": "6B6B75FC97F28EA0C0D893319200A4861E97ECE14823557C19649758CF391085",
+    "formattedHash": "6B6B75FC97F28EA0C0D893319200A4861E97ECE14823557C19649758CF391085",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachShopValidation.cs",
+    "changed": false,
+    "originalHash": "7AE354EA056835DCA807BA78176BCA3CA02EFAACB7F7176A455A0990E7FB772C",
+    "formattedHash": "7AE354EA056835DCA807BA78176BCA3CA02EFAACB7F7176A455A0990E7FB772C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachSkyVfxSetup.cs",
+    "changed": false,
+    "originalHash": "870E6D3ECA525B219BD7716C8B56A06B0A460B3CB9D099BB96ECBBB4A3E7C4C2",
+    "formattedHash": "870E6D3ECA525B219BD7716C8B56A06B0A460B3CB9D099BB96ECBBB4A3E7C4C2",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachSkyVfxValidation.cs",
+    "changed": false,
+    "originalHash": "0699125703DCDF0DB862DEB5C2D469D607199009825914C1C8EDC06F087A8D63",
+    "formattedHash": "0699125703DCDF0DB862DEB5C2D469D607199009825914C1C8EDC06F087A8D63",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachStylizedGunSetup.cs",
+    "changed": false,
+    "originalHash": "06641673E07C502A604ADEF0E7ED64DEE37286A6EF63EB50A824FA2B083262C6",
+    "formattedHash": "06641673E07C502A604ADEF0E7ED64DEE37286A6EF63EB50A824FA2B083262C6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachSupplySetup.cs",
+    "changed": false,
+    "originalHash": "02E09BC45A73D72AA56BD1FDC01DD8A23A27C9647E405CE0E50EFFAF8193E072",
+    "formattedHash": "02E09BC45A73D72AA56BD1FDC01DD8A23A27C9647E405CE0E50EFFAF8193E072",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachSupplyValidation.cs",
+    "changed": false,
+    "originalHash": "BB0372E7E8E6BD89DB1B8C65E6530E14FDB042564D7E479C4BAB212E60142134",
+    "formattedHash": "BB0372E7E8E6BD89DB1B8C65E6530E14FDB042564D7E479C4BAB212E60142134",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachTacticalEnemySetup.cs",
+    "changed": false,
+    "originalHash": "390AC9A424423F0FB8BA6BF4C49972C8DA154783456B1299448E4972AC9C1302",
+    "formattedHash": "390AC9A424423F0FB8BA6BF4C49972C8DA154783456B1299448E4972AC9C1302",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachTacticalPrototypeValidation.cs",
+    "changed": false,
+    "originalHash": "7432E5D60F5B40DECCABE3E209B5BD3BC16E985306717A26AA5B8BE9203B6BFB",
+    "formattedHash": "7432E5D60F5B40DECCABE3E209B5BD3BC16E985306717A26AA5B8BE9203B6BFB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachThreatValidation.cs",
+    "changed": false,
+    "originalHash": "1BE1A1217BC5F7FC49FE34A3E16213EF476856D4B07F2CFCF1F24257AC15C802",
+    "formattedHash": "1BE1A1217BC5F7FC49FE34A3E16213EF476856D4B07F2CFCF1F24257AC15C802",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachUIRepair.cs",
+    "changed": false,
+    "originalHash": "A6BFA349AC964CAA9FC27C5912A53907D4A8EF0A57339DFBDDFE137F00D7A1FB",
+    "formattedHash": "A6BFA349AC964CAA9FC27C5912A53907D4A8EF0A57339DFBDDFE137F00D7A1FB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachUIVariantSetup.cs",
+    "changed": false,
+    "originalHash": "B962412B36AD2C11D02C9C6F0F6C9ECC745F8577EC45DC55ABB98022B51F5C68",
+    "formattedHash": "B962412B36AD2C11D02C9C6F0F6C9ECC745F8577EC45DC55ABB98022B51F5C68",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachUserCharactersSetup.cs",
+    "changed": false,
+    "originalHash": "22FB6FA3D8AF98A9B9BDC1196F2B559CB23ED9CC9CCA78C3E72D00B6861EDB0F",
+    "formattedHash": "22FB6FA3D8AF98A9B9BDC1196F2B559CB23ED9CC9CCA78C3E72D00B6861EDB0F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachUserCharactersValidation.cs",
+    "changed": false,
+    "originalHash": "4911C6FC1311F3BB4683199A292C84D2DC62AE21926BDC0BC5B4C479CE52657A",
+    "formattedHash": "4911C6FC1311F3BB4683199A292C84D2DC62AE21926BDC0BC5B4C479CE52657A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachValidationStorageScope.cs",
+    "changed": false,
+    "originalHash": "9AAABDD56D6EE4BCEE29052C6E3264B26386AD88CEF90DE6ACBB186167589B87",
+    "formattedHash": "9AAABDD56D6EE4BCEE29052C6E3264B26386AD88CEF90DE6ACBB186167589B87",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachWeaponAimValidation.cs",
+    "changed": false,
+    "originalHash": "ED90025EC2106DDB0C0F10EAF3C1D81542B0DAB2C35550FB12740803CD99DB1D",
+    "formattedHash": "ED90025EC2106DDB0C0F10EAF3C1D81542B0DAB2C35550FB12740803CD99DB1D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachWeaponGameplayValidation.cs",
+    "changed": false,
+    "originalHash": "07F0092D8DEAD5A66A4533709409EE32136B6A5F04BBD3A565728F150B297933",
+    "formattedHash": "07F0092D8DEAD5A66A4533709409EE32136B6A5F04BBD3A565728F150B297933",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/BeachWeaponModelSetup.cs",
+    "changed": false,
+    "originalHash": "6FD9955BAD923CF0E84DEE23246E5CA7888B9247C108F7F6BE7685979FAC4EFB",
+    "formattedHash": "6FD9955BAD923CF0E84DEE23246E5CA7888B9247C108F7F6BE7685979FAC4EFB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/CombatRevisionValidation.cs",
+    "changed": false,
+    "originalHash": "7541F91CB1DA88152B07D5A91503C8FA10A3FF73A69BFB25232238572D1224D8",
+    "formattedHash": "7541F91CB1DA88152B07D5A91503C8FA10A3FF73A69BFB25232238572D1224D8",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/HitscanValidation.cs",
+    "changed": false,
+    "originalHash": "B36CED48B69036CB3847AB0E076C3B132BAAC79FA6B740934C7F30CE19F20281",
+    "formattedHash": "B36CED48B69036CB3847AB0E076C3B132BAAC79FA6B740934C7F30CE19F20281",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Editor/IslandGameplayValidation.cs",
+    "changed": false,
+    "originalHash": "C01466014F9DAA0C44D86A56B89A5F6FBC1E6AD0FB6A6BE153A8B0F17567E439",
+    "formattedHash": "C01466014F9DAA0C44D86A56B89A5F6FBC1E6AD0FB6A6BE153A8B0F17567E439",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachBossArmor.cs",
+    "changed": false,
+    "originalHash": "6AC581DE9E6B310441C3D9B327BD5B03F115E98963E3F2076CCE3F6F6A1D9B80",
+    "formattedHash": "6AC581DE9E6B310441C3D9B327BD5B03F115E98963E3F2076CCE3F6F6A1D9B80",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachBossController.cs",
+    "changed": false,
+    "originalHash": "4812F0814B972C20F7E32B5884A8B2A536CE94F3DA9E5E90E218A34F259A74DB",
+    "formattedHash": "4812F0814B972C20F7E32B5884A8B2A536CE94F3DA9E5E90E218A34F259A74DB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachBossDragon.cs",
+    "changed": false,
+    "originalHash": "0712C4DC91C51308A41555C5112CD5D0154B9DBAA16C2099156BB020773AB790",
+    "formattedHash": "0712C4DC91C51308A41555C5112CD5D0154B9DBAA16C2099156BB020773AB790",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachBossFeedback.cs",
+    "changed": false,
+    "originalHash": "D1DF36B9AD6E2FA82C389B3998913ECB26A12DEB2F7C45B04CCEA326F8B3CB55",
+    "formattedHash": "D1DF36B9AD6E2FA82C389B3998913ECB26A12DEB2F7C45B04CCEA326F8B3CB55",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachBossOpenings.cs",
+    "changed": false,
+    "originalHash": "04819A9CBA855E658CF5D122D1AC55A7F062BECE56EC8DB81DBCF652F4096666",
+    "formattedHash": "04819A9CBA855E658CF5D122D1AC55A7F062BECE56EC8DB81DBCF652F4096666",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachBossVariants.cs",
+    "changed": false,
+    "originalHash": "5A518A9979D1CFE4C535092A054EBF7CBD3014E41446EACCBAFBF93A7990232E",
+    "formattedHash": "5A518A9979D1CFE4C535092A054EBF7CBD3014E41446EACCBAFBF93A7990232E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachEnemyArchetype.cs",
+    "changed": false,
+    "originalHash": "27317405F5D12695A8A64057D84BD3800C1B160E4BCF390CA7E361A785706DB2",
+    "formattedHash": "27317405F5D12695A8A64057D84BD3800C1B160E4BCF390CA7E361A785706DB2",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachEnemyBolt.cs",
+    "changed": false,
+    "originalHash": "774A68E1054D99765579E5CF68E5559ABA5F1C2EEEA281BA3D683DC698EE344A",
+    "formattedHash": "774A68E1054D99765579E5CF68E5559ABA5F1C2EEEA281BA3D683DC698EE344A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachEnemyExitReason.cs",
+    "changed": false,
+    "originalHash": "C1CAEB912924E6CC608A472A99AEDC0DDE9AA6FDF6DE880343E35F68DED4331D",
+    "formattedHash": "C1CAEB912924E6CC608A472A99AEDC0DDE9AA6FDF6DE880343E35F68DED4331D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachEnemyReward.cs",
+    "changed": false,
+    "originalHash": "481EB2AA8D3CADA7089E2B15FCAA19EE594653273123B86E30B30E7B6303C912",
+    "formattedHash": "481EB2AA8D3CADA7089E2B15FCAA19EE594653273123B86E30B30E7B6303C912",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachEnemyStatus.cs",
+    "changed": false,
+    "originalHash": "0345C862A1BBFF244B8C6E0B6BFEC002AA0D27E8697DB8F7E2B42F3F1F938FF6",
+    "formattedHash": "0345C862A1BBFF244B8C6E0B6BFEC002AA0D27E8697DB8F7E2B42F3F1F938FF6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachOperationEnemy.cs",
+    "changed": false,
+    "originalHash": "C6F7382834509DE067DF85CC39642130A373847BCD3DC158DEC89554567A07A4",
+    "formattedHash": "C6F7382834509DE067DF85CC39642130A373847BCD3DC158DEC89554567A07A4",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachReinforcementCrowd.cs",
+    "changed": false,
+    "originalHash": "B0603C353ED3D7A002C7FD4DF3E8C421B9F7860735E148FFA23803D8225039C1",
+    "formattedHash": "B0603C353ED3D7A002C7FD4DF3E8C421B9F7860735E148FFA23803D8225039C1",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachSpawnGate.cs",
+    "changed": false,
+    "originalHash": "E8EEFF7103B8144E17C54F29A0BD33BE0859518B6C71F2363B234FE5516DF311",
+    "formattedHash": "E8EEFF7103B8144E17C54F29A0BD33BE0859518B6C71F2363B234FE5516DF311",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/BeachThreatPlan.cs",
+    "changed": false,
+    "originalHash": "4F98A925C46E2AEE0AE7249DC8AAA5A5E72C39DB94CB698B79F6D3EF30FC1A2D",
+    "formattedHash": "4F98A925C46E2AEE0AE7249DC8AAA5A5E72C39DB94CB698B79F6D3EF30FC1A2D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/EnemyAI.cs",
+    "changed": false,
+    "originalHash": "C2BC17DF1D56F99F251D053A202F0A16172B3DDE7ACC643A96EA86679946964B",
+    "formattedHash": "C2BC17DF1D56F99F251D053A202F0A16172B3DDE7ACC643A96EA86679946964B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/EnemyDirector.cs",
+    "changed": false,
+    "originalHash": "C701D30D6A6E6291CD38E7B57D753C8E2CB5D5E59B63F66E1D0560DE4162C2DA",
+    "formattedHash": "C701D30D6A6E6291CD38E7B57D753C8E2CB5D5E59B63F66E1D0560DE4162C2DA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/EnemyHabitat.cs",
+    "changed": false,
+    "originalHash": "10C36D0D6D4B17B7179FBE65B3B7D1ACF5EA7E4BA4175B322F7AA1342EF5F64E",
+    "formattedHash": "10C36D0D6D4B17B7179FBE65B3B7D1ACF5EA7E4BA4175B322F7AA1342EF5F64E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/EnemyShotSchedule.cs",
+    "changed": false,
+    "originalHash": "B7D98E35A8220F593261F3302B71F8A8F2388263739557981DD6557BF614FE73",
+    "formattedHash": "B7D98E35A8220F593261F3302B71F8A8F2388263739557981DD6557BF614FE73",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/EnemySquadCoordinator.cs",
+    "changed": false,
+    "originalHash": "D9710A6690105BDF6169F65F64E77292CB5B180D1275EF0DCB01E95AC4D07FE1",
+    "formattedHash": "D9710A6690105BDF6169F65F64E77292CB5B180D1275EF0DCB01E95AC4D07FE1",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Enemy/EnemyTactics.cs",
+    "changed": false,
+    "originalHash": "C441723FD321482C81461A72F6DBF542DE10A29A15FA0464FE150A5F76AA57D4",
+    "formattedHash": "C441723FD321482C81461A72F6DBF542DE10A29A15FA0464FE150A5F76AA57D4",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Environment/ArenaBoundary.cs",
+    "changed": false,
+    "originalHash": "5709D9403F233D3A895558BF8E139792FABD83A36B37E9B8959BF765055458C1",
+    "formattedHash": "5709D9403F233D3A895558BF8E139792FABD83A36B37E9B8959BF765055458C1",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Environment/BeachPalmTint.cs",
+    "changed": false,
+    "originalHash": "EE8E4B5D1F82DB2EF5C1EC80436E318CDFA2F9703EDF0C0002881942323F4389",
+    "formattedHash": "EE8E4B5D1F82DB2EF5C1EC80436E318CDFA2F9703EDF0C0002881942323F4389",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Environment/BeachTownLayout.cs",
+    "changed": false,
+    "originalHash": "47B348F46B234210AD13D0A03AE92938399B8130BA14B4597AA9A7AA426C1ABD",
+    "formattedHash": "47B348F46B234210AD13D0A03AE92938399B8130BA14B4597AA9A7AA426C1ABD",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Environment/WaterRefugeZone.cs",
+    "changed": false,
+    "originalHash": "3D9043AE5BBD49381801F3C4358B9C0FB2A9B78AC8564D1AB0A2A4D96E4CB9C3",
+    "formattedHash": "3D9043AE5BBD49381801F3C4358B9C0FB2A9B78AC8564D1AB0A2A4D96E4CB9C3",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachAbilityEnergy.cs",
+    "changed": false,
+    "originalHash": "CCD8992C82213269244337B2B974ABEDEB690C8F74B2026C93E3197C7BFBEF65",
+    "formattedHash": "CCD8992C82213269244337B2B974ABEDEB690C8F74B2026C93E3197C7BFBEF65",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachAbilityRing.cs",
+    "changed": false,
+    "originalHash": "7E7C0084D5553157822012DA2D3F0543E17EA30941ADE81019C6174B9717DB05",
+    "formattedHash": "7E7C0084D5553157822012DA2D3F0543E17EA30941ADE81019C6174B9717DB05",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachAdventure.cs",
+    "changed": false,
+    "originalHash": "A7E43DAC9542241F9AAF98C2B9D4B0E3C498F06472F220C61EDA3D9D3B544A6C",
+    "formattedHash": "A7E43DAC9542241F9AAF98C2B9D4B0E3C498F06472F220C61EDA3D9D3B544A6C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachAdventureModel.cs",
+    "changed": false,
+    "originalHash": "B4D4F23435EEB5BF85581CB460F8A9D5C881F2AA179A34EE9E56AC86C15497F8",
+    "formattedHash": "B4D4F23435EEB5BF85581CB460F8A9D5C881F2AA179A34EE9E56AC86C15497F8",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachAmmoPickup.cs",
+    "changed": false,
+    "originalHash": "93BFE5AE20A814D955AA4DAB1DD5A4E7CEA790253A3DAA63EA16A66888ED0149",
+    "formattedHash": "93BFE5AE20A814D955AA4DAB1DD5A4E7CEA790253A3DAA63EA16A66888ED0149",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachAttackWarning.cs",
+    "changed": false,
+    "originalHash": "4CCF645BB861CBAB787C35CDC56CB621DB1806509B1737DFFFD0D43096D8FAE9",
+    "formattedHash": "4CCF645BB861CBAB787C35CDC56CB621DB1806509B1737DFFFD0D43096D8FAE9",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachBarrageSchedule.cs",
+    "changed": false,
+    "originalHash": "29A04A5F64D511DAF3C7806D94D3C5E401E2660B053FEE495337355A971DE65F",
+    "formattedHash": "29A04A5F64D511DAF3C7806D94D3C5E401E2660B053FEE495337355A971DE65F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachBossSupplies.cs",
+    "changed": false,
+    "originalHash": "7DC27B28B54D59C72BA8199D8A36FEFEF2A9FF84132DD3158CCEACCAB4F4F65E",
+    "formattedHash": "7DC27B28B54D59C72BA8199D8A36FEFEF2A9FF84132DD3158CCEACCAB4F4F65E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachBuildCombat.cs",
+    "changed": false,
+    "originalHash": "E7A4B16BA3D17028BB15FA3904D4B9228D59FB9E2A14EF9C71463C07EACAB3D2",
+    "formattedHash": "E7A4B16BA3D17028BB15FA3904D4B9228D59FB9E2A14EF9C71463C07EACAB3D2",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachBuildState.cs",
+    "changed": false,
+    "originalHash": "E16ED6A73A358EE6592757E100CDE7C0FE715F168614E931D6050978DD66C079",
+    "formattedHash": "E16ED6A73A358EE6592757E100CDE7C0FE715F168614E931D6050978DD66C079",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachCampaignTactics.cs",
+    "changed": false,
+    "originalHash": "5E3070AFAABDFAC65BF284FA3464D518ADA9DD972850E1CA25364E5637D79392",
+    "formattedHash": "5E3070AFAABDFAC65BF284FA3464D518ADA9DD972850E1CA25364E5637D79392",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachChapterCatalog.cs",
+    "changed": false,
+    "originalHash": "2BC31CEEB1DD8C440CA5A39A418E76DE557403BB2AEBE1858A8AD2B98FB663FC",
+    "formattedHash": "2BC31CEEB1DD8C440CA5A39A418E76DE557403BB2AEBE1858A8AD2B98FB663FC",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachChapterCheckpoint.cs",
+    "changed": false,
+    "originalHash": "6123E323CBAE4FB3560E628F617F16B36C54D3BB5EEDD321F4BCB830E9DAD917",
+    "formattedHash": "6123E323CBAE4FB3560E628F617F16B36C54D3BB5EEDD321F4BCB830E9DAD917",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachChapterMission.cs",
+    "changed": false,
+    "originalHash": "1510F0E1E78E8AFB7231A29E775E9820EE1669D95B8A51DD9C1065DC251F514D",
+    "formattedHash": "1510F0E1E78E8AFB7231A29E775E9820EE1669D95B8A51DD9C1065DC251F514D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachChapterOperation.cs",
+    "changed": false,
+    "originalHash": "C7FDDDEC99EDC28D938BCF23224C9FB8F5015F197F3B772ADED14C4C23FD38AE",
+    "formattedHash": "C7FDDDEC99EDC28D938BCF23224C9FB8F5015F197F3B772ADED14C4C23FD38AE",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachCharacterAbilities.cs",
+    "changed": false,
+    "originalHash": "59B0303AA4A3A83BB3961495976B19B3971BB67BCB04A7FEF35239EF7A25918E",
+    "formattedHash": "59B0303AA4A3A83BB3961495976B19B3971BB67BCB04A7FEF35239EF7A25918E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachCharacterBinding.cs",
+    "changed": false,
+    "originalHash": "EB19E8A131A557971E4E6A27471FFF7452F6958CAA91F5712C3D36515B621EDD",
+    "formattedHash": "EB19E8A131A557971E4E6A27471FFF7452F6958CAA91F5712C3D36515B621EDD",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachCharacterCatalog.cs",
+    "changed": false,
+    "originalHash": "18700C49607E2337EA32421CBBE27D4AAF740648F13779DCBA87E3ECBC22DC3D",
+    "formattedHash": "18700C49607E2337EA32421CBBE27D4AAF740648F13779DCBA87E3ECBC22DC3D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachCharacterSkillRuntime.cs",
+    "changed": false,
+    "originalHash": "A6C27D59A1D1400DCE26B89BCFFF342B0B0976EF0A4658699DEFA69117570254",
+    "formattedHash": "A6C27D59A1D1400DCE26B89BCFFF342B0B0976EF0A4658699DEFA69117570254",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachCollisionGeometry.cs",
+    "changed": false,
+    "originalHash": "89D674D2A4D72F9C68406FD8E669275BACB884A590B71AA61EEA4A6B973DC5E0",
+    "formattedHash": "89D674D2A4D72F9C68406FD8E669275BACB884A590B71AA61EEA4A6B973DC5E0",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachCombatBeam.cs",
+    "changed": false,
+    "originalHash": "FC04F8D8396C95B2301D0CCA70DD03D21499F775008F0C31C6278ACF1F35BBA4",
+    "formattedHash": "FC04F8D8396C95B2301D0CCA70DD03D21499F775008F0C31C6278ACF1F35BBA4",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachEconomy.cs",
+    "changed": false,
+    "originalHash": "4199BB99B3B49898FD2FE2717047F0B5514A5C3C48A1F27D1AAF8D746B4A6253",
+    "formattedHash": "4199BB99B3B49898FD2FE2717047F0B5514A5C3C48A1F27D1AAF8D746B4A6253",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachEscortMission.cs",
+    "changed": false,
+    "originalHash": "B10F371A52A8CE909D655BD1F5B99F63F1B9FFFE3B188DF369372DEE884B37C0",
+    "formattedHash": "B10F371A52A8CE909D655BD1F5B99F63F1B9FFFE3B188DF369372DEE884B37C0",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachEscortRoutes.cs",
+    "changed": false,
+    "originalHash": "18EFEE7088FD89EAE48A5DACA2F11F794969F7F8E183CE8D5100CE2F64901FAE",
+    "formattedHash": "18EFEE7088FD89EAE48A5DACA2F11F794969F7F8E183CE8D5100CE2F64901FAE",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachGuidedStrike.cs",
+    "changed": false,
+    "originalHash": "76BC64A245EF75C78BB70A5B99089323CC79FEFFBBF8EEA140865E75933A5098",
+    "formattedHash": "76BC64A245EF75C78BB70A5B99089323CC79FEFFBBF8EEA140865E75933A5098",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachInteractiveProp.cs",
+    "changed": false,
+    "originalHash": "2F49B95F94F4294B0C2102BC5B48492209458E7EED72D8E7121B318BED563E2F",
+    "formattedHash": "2F49B95F94F4294B0C2102BC5B48492209458E7EED72D8E7121B318BED563E2F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachLoadoutCatalog.cs",
+    "changed": false,
+    "originalHash": "E52DFAAFF223043F1B344ACB56625E753B6201293319E02F60920B3DBFA1E614",
+    "formattedHash": "E52DFAAFF223043F1B344ACB56625E753B6201293319E02F60920B3DBFA1E614",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachLoadoutRuntime.cs",
+    "changed": false,
+    "originalHash": "1C5EA7036080C446EF07394DA18786D625776C8458BA63EB6E241179B13D637C",
+    "formattedHash": "1C5EA7036080C446EF07394DA18786D625776C8458BA63EB6E241179B13D637C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachMarkTargeting.cs",
+    "changed": false,
+    "originalHash": "613856B08E683E0A10F4C0B3F87CC42222279B212FD1C01677B38DFC8C27FE78",
+    "formattedHash": "613856B08E683E0A10F4C0B3F87CC42222279B212FD1C01677B38DFC8C27FE78",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachMissionPacing.cs",
+    "changed": false,
+    "originalHash": "70087E4AE5FE1DE62B30F842FF73D3C8EFF970084E0E16814B5DC7E05003060A",
+    "formattedHash": "70087E4AE5FE1DE62B30F842FF73D3C8EFF970084E0E16814B5DC7E05003060A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachMissionTask.cs",
+    "changed": false,
+    "originalHash": "0546C473DD64E1186554FC029F5A56103DFD94977DC40933718FD49A0D481A77",
+    "formattedHash": "0546C473DD64E1186554FC029F5A56103DFD94977DC40933718FD49A0D481A77",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachMissionTaskVariants.cs",
+    "changed": false,
+    "originalHash": "F5E5D28ABCE640A8C4046A057C9FE8042D8420444A148A751BFF2D21D6DD3782",
+    "formattedHash": "F5E5D28ABCE640A8C4046A057C9FE8042D8420444A148A751BFF2D21D6DD3782",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachObjectiveBeacon.cs",
+    "changed": false,
+    "originalHash": "D14301E8F281C5EAA01F95DC9C7A9F624FCAB0011BA6BDF689B7709350BFBD26",
+    "formattedHash": "D14301E8F281C5EAA01F95DC9C7A9F624FCAB0011BA6BDF689B7709350BFBD26",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachOnboarding.cs",
+    "changed": false,
+    "originalHash": "21190D18CAA67DFE6DEBB0D6E0A5163D9ECCF9025B4A5AA3A73F9F5BE93B095B",
+    "formattedHash": "21190D18CAA67DFE6DEBB0D6E0A5163D9ECCF9025B4A5AA3A73F9F5BE93B095B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachOperationLabel.cs",
+    "changed": false,
+    "originalHash": "B6AC4B476C25A17950224FC3CAB0AE927EC2907070A7451E19187DDC39D446F9",
+    "formattedHash": "B6AC4B476C25A17950224FC3CAB0AE927EC2907070A7451E19187DDC39D446F9",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachOperationPlan.cs",
+    "changed": false,
+    "originalHash": "1BD4CAE9D93F74850E86BB6E518070975FC91ECCAD69A41D060CCBE16D18968A",
+    "formattedHash": "1BD4CAE9D93F74850E86BB6E518070975FC91ECCAD69A41D060CCBE16D18968A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachOperationState.cs",
+    "changed": false,
+    "originalHash": "6E8AEAA60102B87D7DF9EDA9FF0239653FF1624E284BA2C6D4715D8D1BBB4C7D",
+    "formattedHash": "6E8AEAA60102B87D7DF9EDA9FF0239653FF1624E284BA2C6D4715D8D1BBB4C7D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachOperationTarget.cs",
+    "changed": false,
+    "originalHash": "0BE1162124A74190C9662D809248C26B1C148127649E8049BE934B70C835357C",
+    "formattedHash": "0BE1162124A74190C9662D809248C26B1C148127649E8049BE934B70C835357C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachProfileStore.cs",
+    "changed": false,
+    "originalHash": "F2DF68CC439AD02028315EB996EFD0875D0119D5C7ADB6E593BA8FF42224E728",
+    "formattedHash": "F2DF68CC439AD02028315EB996EFD0875D0119D5C7ADB6E593BA8FF42224E728",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachProgressStore.cs",
+    "changed": false,
+    "originalHash": "A2D4DCD03C8107C1869A80FB429FCDB237810378275F91AC28C33D935F08595B",
+    "formattedHash": "A2D4DCD03C8107C1869A80FB429FCDB237810378275F91AC28C33D935F08595B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachPropBurst.cs",
+    "changed": false,
+    "originalHash": "068FCBBE7036EAB0772BA41E550DDAEE763F65409729CDBD322F9596B4BFC0AA",
+    "formattedHash": "068FCBBE7036EAB0772BA41E550DDAEE763F65409729CDBD322F9596B4BFC0AA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachReflectiveSurface.cs",
+    "changed": false,
+    "originalHash": "2AB5BB623198B5516E24EEB8CA417291A5BB846D733F0761A4E45DE55EAC0A62",
+    "formattedHash": "2AB5BB623198B5516E24EEB8CA417291A5BB846D733F0761A4E45DE55EAC0A62",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachRewardService.cs",
+    "changed": false,
+    "originalHash": "AA54C70BFFBE03471222889C7E2DAAB0F1F97D07ABAB6A991644358D6BA909B5",
+    "formattedHash": "AA54C70BFFBE03471222889C7E2DAAB0F1F97D07ABAB6A991644358D6BA909B5",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachRunController.cs",
+    "changed": false,
+    "originalHash": "6EE74C8452C7CD1D79F28991967D21DDDFBBE838116BA11C188073B0CDB5DFB0",
+    "formattedHash": "6EE74C8452C7CD1D79F28991967D21DDDFBBE838116BA11C188073B0CDB5DFB0",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachRunModel.cs",
+    "changed": false,
+    "originalHash": "AEDFA1F8456AA4197F882FB3E32E8AC55D846FAB226BCEFFDF57884AD470F8C5",
+    "formattedHash": "AEDFA1F8456AA4197F882FB3E32E8AC55D846FAB226BCEFFDF57884AD470F8C5",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachSaveRepository.cs",
+    "changed": false,
+    "originalHash": "F3B35EFCCA875CAD901041D8BD9C2D1763B6C2C0CC9B6DED51B43C06CFB5370F",
+    "formattedHash": "F3B35EFCCA875CAD901041D8BD9C2D1763B6C2C0CC9B6DED51B43C06CFB5370F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachSceneFlow.cs",
+    "changed": false,
+    "originalHash": "4BEF72AE182A5CFD6F8CE5EDFB52C4C59D55312A45C810B21E31A6C1D4726983",
+    "formattedHash": "4BEF72AE182A5CFD6F8CE5EDFB52C4C59D55312A45C810B21E31A6C1D4726983",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachShopPractice.cs",
+    "changed": false,
+    "originalHash": "36FC74809D6AF65FAF13721E752DE6B4B0A462AB7C15BA7168C9C1759B9F8E44",
+    "formattedHash": "36FC74809D6AF65FAF13721E752DE6B4B0A462AB7C15BA7168C9C1759B9F8E44",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachShopTrialSpec.cs",
+    "changed": false,
+    "originalHash": "5DDCE990D3F0BCC1FDCBED00D475C1AE55BC9ABEE516A2FE0FE39DAB50E5B859",
+    "formattedHash": "5DDCE990D3F0BCC1FDCBED00D475C1AE55BC9ABEE516A2FE0FE39DAB50E5B859",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachSkillGround.cs",
+    "changed": false,
+    "originalHash": "32FE2C91EFB5F1E4226775379209195072D981929E886FAFA7E08D70FBF8624D",
+    "formattedHash": "32FE2C91EFB5F1E4226775379209195072D981929E886FAFA7E08D70FBF8624D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachSkillSurface.cs",
+    "changed": false,
+    "originalHash": "FBEB4101A5F18A26D534FE6FB63880E8DDB1ED264D8A3675B5BADAF8E03B7CEF",
+    "formattedHash": "FBEB4101A5F18A26D534FE6FB63880E8DDB1ED264D8A3675B5BADAF8E03B7CEF",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachSkillVisual.cs",
+    "changed": false,
+    "originalHash": "B3B25D46F3F440CA131D0B748EAE1251AB4290480A3D119983DD17BE23E69DBE",
+    "formattedHash": "B3B25D46F3F440CA131D0B748EAE1251AB4290480A3D119983DD17BE23E69DBE",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachStageCatalog.cs",
+    "changed": false,
+    "originalHash": "08E531199B752EB563AD30E424C17D77CAB276DE401F519880F82504667FB24A",
+    "formattedHash": "08E531199B752EB563AD30E424C17D77CAB276DE401F519880F82504667FB24A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachSupplyDirector.cs",
+    "changed": false,
+    "originalHash": "566CF26CF511081A23C11DE272BFAD6E5C9C7DD30297B7698186E539931812C0",
+    "formattedHash": "566CF26CF511081A23C11DE272BFAD6E5C9C7DD30297B7698186E539931812C0",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachSupplyRules.cs",
+    "changed": false,
+    "originalHash": "E4200663B10AA6BB4AAC01DAFC8261735BB6D9AB254F81D33876AB96A11447A4",
+    "formattedHash": "E4200663B10AA6BB4AAC01DAFC8261735BB6D9AB254F81D33876AB96A11447A4",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachTacticalMedicine.cs",
+    "changed": false,
+    "originalHash": "09E8F93B0531C9B408DF48B0773B38F5C03B8005E8FB50CA3C43EF1746B8AB72",
+    "formattedHash": "09E8F93B0531C9B408DF48B0773B38F5C03B8005E8FB50CA3C43EF1746B8AB72",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachTacticalPlan.cs",
+    "changed": false,
+    "originalHash": "D7BB1198A4A69B8F502889B1498B7AC1980DD9360271CD5F8F1084A1FAF559AA",
+    "formattedHash": "D7BB1198A4A69B8F502889B1498B7AC1980DD9360271CD5F8F1084A1FAF559AA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachVfx.cs",
+    "changed": false,
+    "originalHash": "138CAFEFEF8BF38E01DE6984762A53D22B9EDDD10FF74419F2C6EF8560DE95B2",
+    "formattedHash": "138CAFEFEF8BF38E01DE6984762A53D22B9EDDD10FF74419F2C6EF8560DE95B2",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Gameplay/BeachWeaponCatalog.cs",
+    "changed": false,
+    "originalHash": "92974C19921EDC42FD649D70541578041DC5038681ECF23984BA80056C57C10B",
+    "formattedHash": "92974C19921EDC42FD649D70541578041DC5038681ECF23984BA80056C57C10B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Health.cs",
+    "changed": false,
+    "originalHash": "512EA52F59A26ABB9F0980A2EEFB70BE33FA8D1B95E9377FF5368333A46BA67A",
+    "formattedHash": "512EA52F59A26ABB9F0980A2EEFB70BE33FA8D1B95E9377FF5368333A46BA67A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Managers/ObjectPoolManager.cs",
+    "changed": false,
+    "originalHash": "148B12AC77537B65DF7F4174E560C347FCDDF5A9423B2027FFC12B08AFEE3DAC",
+    "formattedHash": "148B12AC77537B65DF7F4174E560C347FCDDF5A9423B2027FFC12B08AFEE3DAC",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Managers/UIManager.cs",
+    "changed": false,
+    "originalHash": "066D0B88F2C29F0AA4BBEFE57F9312411070BA405457B0BBCFAF15115345574D",
+    "formattedHash": "066D0B88F2C29F0AA4BBEFE57F9312411070BA405457B0BBCFAF15115345574D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Platform/BeachAdConfiguration.cs",
+    "changed": false,
+    "originalHash": "201129886181CDCE6623945DD67B2C209AC9D7776718CC540E304603611E5FDA",
+    "formattedHash": "201129886181CDCE6623945DD67B2C209AC9D7776718CC540E304603611E5FDA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Platform/BeachAdDiagnostics.cs",
+    "changed": false,
+    "originalHash": "31E18589219FCF739683C28085A76A7D6D5DF4001FB8BA3D876BCBFEE9A2F606",
+    "formattedHash": "31E18589219FCF739683C28085A76A7D6D5DF4001FB8BA3D876BCBFEE9A2F606",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Platform/BeachAndroidRefreshRate.cs",
+    "changed": false,
+    "originalHash": "006339F293714391C33DCBF578D5CC73411B90C1BCB1F26C7A01C622DD61F169",
+    "formattedHash": "006339F293714391C33DCBF578D5CC73411B90C1BCB1F26C7A01C622DD61F169",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Platform/BeachPerformance.cs",
+    "changed": false,
+    "originalHash": "7D8C3B39999753F42ED0156E3385BB19155D3D7EA96CCDFCD1D4851D6A40C209",
+    "formattedHash": "7D8C3B39999753F42ED0156E3385BB19155D3D7EA96CCDFCD1D4851D6A40C209",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Platform/BeachPlatformStorage.cs",
+    "changed": false,
+    "originalHash": "92E99B0F5FBCEE70AC23C82E6E19E28FA15449F166E1170F85AC27448D873AFA",
+    "formattedHash": "92E99B0F5FBCEE70AC23C82E6E19E28FA15449F166E1170F85AC27448D873AFA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Platform/BeachRewardedAds.cs",
+    "changed": false,
+    "originalHash": "D1E918B24E26C596EBAD7D265C7DCC08669ADA2F87EB76DF418CC0269DD4B42C",
+    "formattedHash": "D1E918B24E26C596EBAD7D265C7DCC08669ADA2F87EB76DF418CC0269DD4B42C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Platform/BeachRuntimeCapabilities.cs",
+    "changed": false,
+    "originalHash": "BF0E95BAF0B1AD3DE2595F82B956930E2D1B5F1CF3DD852D33EED4A613E62898",
+    "formattedHash": "BF0E95BAF0B1AD3DE2595F82B956930E2D1B5F1CF3DD852D33EED4A613E62898",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Platform/BeachRuntimeDebugGuard.cs",
+    "changed": false,
+    "originalHash": "984C173A62FA76FCEFD8E65006DB69813B0A0BC3E2FCDCB762BF0CD1855D03C5",
+    "formattedHash": "984C173A62FA76FCEFD8E65006DB69813B0A0BC3E2FCDCB762BF0CD1855D03C5",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/BeachLookSettings.cs",
+    "changed": false,
+    "originalHash": "838856B4DF09DAAF26D211140E63398783AE55D53A6AAD0AE5913303E2A6D985",
+    "formattedHash": "838856B4DF09DAAF26D211140E63398783AE55D53A6AAD0AE5913303E2A6D985",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/BeachWeaponVisuals.cs",
+    "changed": false,
+    "originalHash": "673BF30CBB31874FD6B4CE43C2F46C3BB02EB31FDFCFE19BA530A397B5179824",
+    "formattedHash": "673BF30CBB31874FD6B4CE43C2F46C3BB02EB31FDFCFE19BA530A397B5179824",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/PlayerAnimation.cs",
+    "changed": false,
+    "originalHash": "283C42C162466551C1E80D9554702196D13A6A03712C66748030E8B323A3249D",
+    "formattedHash": "283C42C162466551C1E80D9554702196D13A6A03712C66748030E8B323A3249D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/PlayerAnimationProfile.cs",
+    "changed": false,
+    "originalHash": "F1DC5EE249516FA9191F5B18BFE12A255E95E74842C0CEDF34E903F2BFCB66BC",
+    "formattedHash": "F1DC5EE249516FA9191F5B18BFE12A255E95E74842C0CEDF34E903F2BFCB66BC",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/PlayerCombat.cs",
+    "changed": false,
+    "originalHash": "75F734FAE828C8D6B9AD45C3CC290360668FB8B494216EA71220739B91214128",
+    "formattedHash": "75F734FAE828C8D6B9AD45C3CC290360668FB8B494216EA71220739B91214128",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/PlayerController.cs",
+    "changed": false,
+    "originalHash": "F2AF637D7958FC11BABDE87E1989AF1A39A48F817A0F4568B072FDA16F7C356F",
+    "formattedHash": "F2AF637D7958FC11BABDE87E1989AF1A39A48F817A0F4568B072FDA16F7C356F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/PlayerInputRouter.cs",
+    "changed": false,
+    "originalHash": "73CE9001C1A4E13342F64322C1425555E13FAF02CED63BC325BE8F2EDA075684",
+    "formattedHash": "73CE9001C1A4E13342F64322C1425555E13FAF02CED63BC325BE8F2EDA075684",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/PlayerMovementMath.cs",
+    "changed": false,
+    "originalHash": "B18AD12FAE513BE321E5CD11E015E55C0ABEDCA70240EA4094ACEDA55218755B",
+    "formattedHash": "B18AD12FAE513BE321E5CD11E015E55C0ABEDCA70240EA4094ACEDA55218755B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Player/PlayerWeaponPose.cs",
+    "changed": false,
+    "originalHash": "AE5D0F5D53738177691822D30318963685D64148E43488A8BE03C51ED9ACA375",
+    "formattedHash": "AE5D0F5D53738177691822D30318963685D64148E43488A8BE03C51ED9ACA375",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/PlayerWaterRefuge.cs",
+    "changed": false,
+    "originalHash": "A4ED374A50BC421F37A577E208728F323ADC504037FFAB10294EAF9CB70DC5CD",
+    "formattedHash": "A4ED374A50BC421F37A577E208728F323ADC504037FFAB10294EAF9CB70DC5CD",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/RegenerationFeedback.cs",
+    "changed": false,
+    "originalHash": "4A248A33DE9158B2B7AE9C4FAF6975C13D34C82B3E5837E5828604AAD84695A0",
+    "formattedHash": "4A248A33DE9158B2B7AE9C4FAF6975C13D34C82B3E5837E5828604AAD84695A0",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachAbilityHUD.cs",
+    "changed": false,
+    "originalHash": "FB5C67216402507D86132E8580B6AF90CA52B2D96819D2B28A97AEC2435F17B6",
+    "formattedHash": "FB5C67216402507D86132E8580B6AF90CA52B2D96819D2B28A97AEC2435F17B6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachAdErrorText.cs",
+    "changed": false,
+    "originalHash": "391BB466764256590F887E59ADB035888D00C8D97E0E02CC95D011083C2CBC89",
+    "formattedHash": "391BB466764256590F887E59ADB035888D00C8D97E0E02CC95D011083C2CBC89",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachAdPrivacyLinks.cs",
+    "changed": false,
+    "originalHash": "16EEDB437884FDD5BB413607EE03F89D0D78178AA588C43003DB432E7A8CD9FD",
+    "formattedHash": "16EEDB437884FDD5BB413607EE03F89D0D78178AA588C43003DB432E7A8CD9FD",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachBackArrowGraphic.cs",
+    "changed": false,
+    "originalHash": "6FA9736CA31B2403D061ECBAEEE55117367F504414F0FB56FC50A0DB02E43220",
+    "formattedHash": "6FA9736CA31B2403D061ECBAEEE55117367F504414F0FB56FC50A0DB02E43220",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachBreezeSkin.cs",
+    "changed": false,
+    "originalHash": "B2DED64CE6651B1C851F96431053507BDF98B53AFF9F36D67EB3BC211D12690B",
+    "formattedHash": "B2DED64CE6651B1C851F96431053507BDF98B53AFF9F36D67EB3BC211D12690B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachButtonMotion.cs",
+    "changed": false,
+    "originalHash": "011DE45A7CCD49E3B2166FC87EB95BBA8D0162D51017183F45E7FF847A1EA275",
+    "formattedHash": "011DE45A7CCD49E3B2166FC87EB95BBA8D0162D51017183F45E7FF847A1EA275",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachChapterMenu.cs",
+    "changed": false,
+    "originalHash": "E6680995B0A0E4E8FDE74D98BD2EA8608522BB03C9B22B9F9A2985B1044DE760",
+    "formattedHash": "E6680995B0A0E4E8FDE74D98BD2EA8608522BB03C9B22B9F9A2985B1044DE760",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachChapterScroll.cs",
+    "changed": false,
+    "originalHash": "99EBFC9B10D038CF72311E501261EF1CD0EC127377F6A3A318E12461512DFC47",
+    "formattedHash": "99EBFC9B10D038CF72311E501261EF1CD0EC127377F6A3A318E12461512DFC47",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachCharacterProfileUI.cs",
+    "changed": false,
+    "originalHash": "4CC1E5512F10388211645DAEB591D15F0185394D55ABD9F0398474F728C7EB03",
+    "formattedHash": "4CC1E5512F10388211645DAEB591D15F0185394D55ABD9F0398474F728C7EB03",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachControlDefaults.cs",
+    "changed": false,
+    "originalHash": "7A2CFF70591C5CF810FEAA615EB4AFB76F65D3C9860E7429F887E800A975298E",
+    "formattedHash": "7A2CFF70591C5CF810FEAA615EB4AFB76F65D3C9860E7429F887E800A975298E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachControlDrag.cs",
+    "changed": false,
+    "originalHash": "2ECBDC7EBD8908E2448D7E03ADAEED5524B65F7E10773690C1489DE03FA9D27C",
+    "formattedHash": "2ECBDC7EBD8908E2448D7E03ADAEED5524B65F7E10773690C1489DE03FA9D27C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachControlLayout.cs",
+    "changed": false,
+    "originalHash": "178A8825C9BFD5FB7BAF29F09F702BBE99F2D735B4DFB53ECEF54840E6CE1B1E",
+    "formattedHash": "178A8825C9BFD5FB7BAF29F09F702BBE99F2D735B4DFB53ECEF54840E6CE1B1E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachCrystalConfirmation.cs",
+    "changed": false,
+    "originalHash": "094C3405BA9E5506E3DE6BB7996682C8DC7E703050FF52A50FE3A57239360D02",
+    "formattedHash": "094C3405BA9E5506E3DE6BB7996682C8DC7E703050FF52A50FE3A57239360D02",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachEnemyBars.cs",
+    "changed": false,
+    "originalHash": "2C6967591D8F920B0D107807B17CC894D890DEAB9B01D1621083E560AA59B3C6",
+    "formattedHash": "2C6967591D8F920B0D107807B17CC894D890DEAB9B01D1621083E560AA59B3C6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachFullScreenModal.cs",
+    "changed": false,
+    "originalHash": "B2B368C05F732AA6FCED304BB33B0650675B8FC627BAE53A81244CD636771C0A",
+    "formattedHash": "B2B368C05F732AA6FCED304BB33B0650675B8FC627BAE53A81244CD636771C0A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachHUDLayout.cs",
+    "changed": false,
+    "originalHash": "A088C103954EB63E3706593408DC8E0A3889B6F4530ED9DCD0915586A462862B",
+    "formattedHash": "A088C103954EB63E3706593408DC8E0A3889B6F4530ED9DCD0915586A462862B",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachInteractionHold.cs",
+    "changed": false,
+    "originalHash": "85B8EAB597C5DBAA7C119432C0D552AE2F70C5907D39064880CDB65E3074A0D5",
+    "formattedHash": "85B8EAB597C5DBAA7C119432C0D552AE2F70C5907D39064880CDB65E3074A0D5",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachLayoutEditor.cs",
+    "changed": false,
+    "originalHash": "8A3F06039D007D158DF397B798E4AAA2CFEFB43F091DA2CC2A8CA6DA5060A1F4",
+    "formattedHash": "8A3F06039D007D158DF397B798E4AAA2CFEFB43F091DA2CC2A8CA6DA5060A1F4",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachMainMenu.cs",
+    "changed": false,
+    "originalHash": "805F0D9BBA6069002F5923BE08A3E78CE72422F1BF8C4ACE03B492A173F5E9B0",
+    "formattedHash": "805F0D9BBA6069002F5923BE08A3E78CE72422F1BF8C4ACE03B492A173F5E9B0",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachMobilePanelLayout.cs",
+    "changed": false,
+    "originalHash": "DAF98294BCDE077053FDA1538D662CF4FEEA9CEBF86C5AF8A4CDC86EE919756C",
+    "formattedHash": "DAF98294BCDE077053FDA1538D662CF4FEEA9CEBF86C5AF8A4CDC86EE919756C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachObjectiveGuide.cs",
+    "changed": false,
+    "originalHash": "8D783CD8D586A1728916142087F554DFA9F7C8201E73D6D29BDE8134A09F2EF6",
+    "formattedHash": "8D783CD8D586A1728916142087F554DFA9F7C8201E73D6D29BDE8134A09F2EF6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachPanelDepth.cs",
+    "changed": false,
+    "originalHash": "B23373B91C138FD758D9721337377FC2F6D1D41CAD85F7BBF7E1F42C4E059009",
+    "formattedHash": "B23373B91C138FD758D9721337377FC2F6D1D41CAD85F7BBF7E1F42C4E059009",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachRosterStrip.cs",
+    "changed": false,
+    "originalHash": "121FFB309EB387C4C75C4B6FABCBF67745792905DE635DA63075FC3317415416",
+    "formattedHash": "121FFB309EB387C4C75C4B6FABCBF67745792905DE635DA63075FC3317415416",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachRunUI.cs",
+    "changed": false,
+    "originalHash": "73B73BBDB31BC9E32215CB7853DA88CE8984C1694D7687A249C3AF364348FCEB",
+    "formattedHash": "73B73BBDB31BC9E32215CB7853DA88CE8984C1694D7687A249C3AF364348FCEB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachSafeArea.cs",
+    "changed": false,
+    "originalHash": "18CBA5773688339BED0B13DA91F365B1DC22DDA3A7EF090C4E5BC120E35FB712",
+    "formattedHash": "18CBA5773688339BED0B13DA91F365B1DC22DDA3A7EF090C4E5BC120E35FB712",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachSceneLoader.cs",
+    "changed": false,
+    "originalHash": "0B9F7AAE9107C0C343C3A6D72B41E312343608107BECB0DFF257C83B337C4B85",
+    "formattedHash": "0B9F7AAE9107C0C343C3A6D72B41E312343608107BECB0DFF257C83B337C4B85",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachShopPresentation.cs",
+    "changed": false,
+    "originalHash": "0F48288131387E82EE3392044A2474704150FC04E0F7DA313A07818CB00C3751",
+    "formattedHash": "0F48288131387E82EE3392044A2474704150FC04E0F7DA313A07818CB00C3751",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachShopUI.cs",
+    "changed": false,
+    "originalHash": "39BA60CC858D318DA682B886C0DCB2B576B15765FF3CBBE1870681DF5031DAC6",
+    "formattedHash": "39BA60CC858D318DA682B886C0DCB2B576B15765FF3CBBE1870681DF5031DAC6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachTouchControl.cs",
+    "changed": false,
+    "originalHash": "46AEBECF9E4B85D68A43110EB8FC248D701E0BA8EA633D5ACD6019ADC1B86789",
+    "formattedHash": "46AEBECF9E4B85D68A43110EB8FC248D701E0BA8EA633D5ACD6019ADC1B86789",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachTouchHitArea.cs",
+    "changed": false,
+    "originalHash": "F85888A2867306F6DDD9A6F1BD8FE1710543E745919EA428689259E7C3C69153",
+    "formattedHash": "F85888A2867306F6DDD9A6F1BD8FE1710543E745919EA428689259E7C3C69153",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachTouchMath.cs",
+    "changed": false,
+    "originalHash": "017F115D9B3BA5F19AF99EFE356E3C125B6A0AFC8E4283A046323A4445CE76B1",
+    "formattedHash": "017F115D9B3BA5F19AF99EFE356E3C125B6A0AFC8E4283A046323A4445CE76B1",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachUILayout.cs",
+    "changed": false,
+    "originalHash": "1D5BEDF16F43DB1D49521EFC42B0F4AE410AE7E38FA650E47B46379EE844213E",
+    "formattedHash": "1D5BEDF16F43DB1D49521EFC42B0F4AE410AE7E38FA650E47B46379EE844213E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachUIRewardDecoration.cs",
+    "changed": false,
+    "originalHash": "D8FD78B2152EE1CD25CB69441F175BD01D5BD638E2082E709A0C7DF59332F7A9",
+    "formattedHash": "D8FD78B2152EE1CD25CB69441F175BD01D5BD638E2082E709A0C7DF59332F7A9",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachUITransition.cs",
+    "changed": false,
+    "originalHash": "C4D7CC60796E7272880674DA6168C5B4FDBE6A884253F298112E3FC1780F5AAF",
+    "formattedHash": "C4D7CC60796E7272880674DA6168C5B4FDBE6A884253F298112E3FC1780F5AAF",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachUIVariant.cs",
+    "changed": false,
+    "originalHash": "C11C58E616137D92EADA8A912C96945CAD6E12475DFC6B92E83BE5B3B65FCAE6",
+    "formattedHash": "C11C58E616137D92EADA8A912C96945CAD6E12475DFC6B92E83BE5B3B65FCAE6",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/BeachVideoIcon.cs",
+    "changed": false,
+    "originalHash": "77E3B2CDBC41DAEE7B2CF120960B0F6A0A2081DADE2E1C0A9225D7EA7B8724AB",
+    "formattedHash": "77E3B2CDBC41DAEE7B2CF120960B0F6A0A2081DADE2E1C0A9225D7EA7B8724AB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/UI/CombatHUD.cs",
+    "changed": false,
+    "originalHash": "E66F830F9A777A33ECD57F9692DAF7554E70C68BFF942879B8B04BC50746E947",
+    "formattedHash": "E66F830F9A777A33ECD57F9692DAF7554E70C68BFF942879B8B04BC50746E947",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Weapon/BeachWeaponBallistics.cs",
+    "changed": false,
+    "originalHash": "6F0D081108C2D46BD24A9FDD4B9A644956BF16E469D5652F2AD4426BACF7F05C",
+    "formattedHash": "6F0D081108C2D46BD24A9FDD4B9A644956BF16E469D5652F2AD4426BACF7F05C",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Weapon/Bullet.cs",
+    "changed": false,
+    "originalHash": "13C504CEEBCF481C12EE3D4A4DB338B95CE969CDABD260508D87AD7A727F2310",
+    "formattedHash": "13C504CEEBCF481C12EE3D4A4DB338B95CE969CDABD260508D87AD7A727F2310",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Weapon/HitscanWeapon.cs",
+    "changed": false,
+    "originalHash": "FEF3EE55D3DFB93675E08D6202BA5932B19E7C1EF8C06D37D63341AB908C49A2",
+    "formattedHash": "FEF3EE55D3DFB93675E08D6202BA5932B19E7C1EF8C06D37D63341AB908C49A2",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Weapon/ShotFeedback.cs",
+    "changed": false,
+    "originalHash": "BC7FCB97DED0273513617F9B0D84E08DCEED1C76B21EAD12071E5600DC79A8DA",
+    "formattedHash": "BC7FCB97DED0273513617F9B0D84E08DCEED1C76B21EAD12071E5600DC79A8DA",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Assets/Scripts/Weapon/WeaponAmmo.cs",
+    "changed": false,
+    "originalHash": "3D26FF7CD1720D7DD1BD327F6A58538C2EA9D2C6B10BAF82B2B9DEA92A8F5217",
+    "formattedHash": "3D26FF7CD1720D7DD1BD327F6A58538C2EA9D2C6B10BAF82B2B9DEA92A8F5217",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Design/HUD-20261016/Capture.cs",
+    "changed": false,
+    "originalHash": "69FBB59ADDB99399309C04722B5245B24D590F094FF7BF84F6DC076397EBD8CD",
+    "formattedHash": "69FBB59ADDB99399309C04722B5245B24D590F094FF7BF84F6DC076397EBD8CD",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/AimStartup-20261020/ValidateAim.cs",
+    "changed": false,
+    "originalHash": "47927DE98461143AAC39A6D670D35E15C7DE2E8B544F23CE5753DDC80D5C5312",
+    "formattedHash": "47927DE98461143AAC39A6D670D35E15C7DE2E8B544F23CE5753DDC80D5C5312",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/AimStartup-20261020/ValidateStartup.cs",
+    "changed": false,
+    "originalHash": "D4B13663E33574C610C35C79435E648288A45E91BB9F5ADF4B6D256CFDAE9DFC",
+    "formattedHash": "D4B13663E33574C610C35C79435E648288A45E91BB9F5ADF4B6D256CFDAE9DFC",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/BakaOverclock-20261021/ValidateAmmo.cs",
+    "changed": false,
+    "originalHash": "89B7CE2CE5C28489C67B386A691AB83B8662D45FF47313A26D60A78C7D61BA90",
+    "formattedHash": "89B7CE2CE5C28489C67B386A691AB83B8662D45FF47313A26D60A78C7D61BA90",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/BakaOverclock-20261021/ValidateWeapons.cs",
+    "changed": false,
+    "originalHash": "EF84938404C9FAE008B1EA6DECFEA6E23C63EC3FA2D1B5464CB802CCAF3B6455",
+    "formattedHash": "EF84938404C9FAE008B1EA6DECFEA6E23C63EC3FA2D1B5464CB802CCAF3B6455",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/BossAmmo-20261016/NavProbe.cs",
+    "changed": false,
+    "originalHash": "ED33C7E5B668B642A07E4B32904B1593515E9AF3F9B16069D9747A464450B5EB",
+    "formattedHash": "ED33C7E5B668B642A07E4B32904B1593515E9AF3F9B16069D9747A464450B5EB",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/BossStun-20261016/InspectPoses.cs",
+    "changed": false,
+    "originalHash": "F165BAD42F290029222A0AE45CEFEAFF8473471A1C91212C259FC184DE67417E",
+    "formattedHash": "F165BAD42F290029222A0AE45CEFEAFF8473471A1C91212C259FC184DE67417E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/BossStun-20261016/ProbeHeldPose.cs",
+    "changed": false,
+    "originalHash": "EBD22D30C7686F733BEE45CBC58FB1639BF677E2B04097E6AB1C4450C19C1BA9",
+    "formattedHash": "EBD22D30C7686F733BEE45CBC58FB1639BF677E2B04097E6AB1C4450C19C1BA9",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/BreezeHUD-20261016/Inspect.cs",
+    "changed": false,
+    "originalHash": "60DF0DAB60CFD134F1C402125DCAB396F02EFF69CF6AAF08B9F9D2628DD1EAD5",
+    "formattedHash": "60DF0DAB60CFD134F1C402125DCAB396F02EFF69CF6AAF08B9F9D2628DD1EAD5",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/BreezeHUD-20261016/Setup.cs",
+    "changed": false,
+    "originalHash": "A016DBE31B09585984D7A68C7892B9B1757A25C193A758B6FADEE1CE68520F9D",
+    "formattedHash": "A016DBE31B09585984D7A68C7892B9B1757A25C193A758B6FADEE1CE68520F9D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CampaignBalance-20261021/InspectLaterChapters.cs",
+    "changed": false,
+    "originalHash": "776F822E9DCB9D1D3572B086BEAD1EFCEAD1F4D118077B618D4FDB6B7B1BEFB1",
+    "formattedHash": "776F822E9DCB9D1D3572B086BEAD1EFCEAD1F4D118077B618D4FDB6B7B1BEFB1",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CampaignBalance-20261021/MeasurePressure.cs",
+    "changed": false,
+    "originalHash": "06609F5D8A13CB89D9B1923BC596AF255AA9C9B8CF316755DE3B28CD2E40390D",
+    "formattedHash": "06609F5D8A13CB89D9B1923BC596AF255AA9C9B8CF316755DE3B28CD2E40390D",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CampaignBalance-20261021/ValidateCatalog.cs",
+    "changed": false,
+    "originalHash": "675F4E7A39556F9811C288ED6597A5948A44F92F120324A4A84049C48395E120",
+    "formattedHash": "675F4E7A39556F9811C288ED6597A5948A44F92F120324A4A84049C48395E120",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CampaignBalance-20261021/ValidateDefense.cs",
+    "changed": false,
+    "originalHash": "A5D175E118B8603155E959D7DF8291AD9C7B72B90929917C6C3F36F053C7D243",
+    "formattedHash": "A5D175E118B8603155E959D7DF8291AD9C7B72B90929917C6C3F36F053C7D243",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CampaignDifficulty-20261021/MeasurePressure.cs",
+    "changed": false,
+    "originalHash": "F41976C0459A02F89C86C6C27F7279F7DF0AE2C4A4AD740E95F8A84EA9F67D80",
+    "formattedHash": "F41976C0459A02F89C86C6C27F7279F7DF0AE2C4A4AD740E95F8A84EA9F67D80",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CampaignDifficulty-20261021/ValidateCatalog.cs",
+    "changed": false,
+    "originalHash": "5827DAC64DDE5098CD391696216702CDBA86FA1AE93057FC961AAA8BB2F5C480",
+    "formattedHash": "5827DAC64DDE5098CD391696216702CDBA86FA1AE93057FC961AAA8BB2F5C480",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CampaignDifficulty-20261021/ValidateDefense.cs",
+    "changed": false,
+    "originalHash": "BE1218FD8F0D1F070E65C772895A188E6C9287A3F64A20E25C85501E2D5C9E99",
+    "formattedHash": "BE1218FD8F0D1F070E65C772895A188E6C9287A3F64A20E25C85501E2D5C9E99",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CoastShop-20261016/ActorPreviewProbe.cs",
+    "changed": false,
+    "originalHash": "075E29BF8234E6C411A2F27DF530D14A1571E99A4887BA91842748F382C8F3F9",
+    "formattedHash": "075E29BF8234E6C411A2F27DF530D14A1571E99A4887BA91842748F382C8F3F9",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CoastShop-20261016/ApplyAuthoredControlsProfile.cs",
+    "changed": false,
+    "originalHash": "BCB63042554EEE7DCAFE1B8542A834E901266A5392F72A831359EE1F35AE140F",
+    "formattedHash": "BCB63042554EEE7DCAFE1B8542A834E901266A5392F72A831359EE1F35AE140F",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/CoastShop-20261016/TraversalProbe.cs",
+    "changed": false,
+    "originalHash": "28627B39F1A11370473172457E2942C90F604DA8FC3B11610D86395D0A699FC7",
+    "formattedHash": "28627B39F1A11370473172457E2942C90F604DA8FC3B11610D86395D0A699FC7",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/InstallationHold-20261016/Setup.cs",
+    "changed": false,
+    "originalHash": "4D78F51B38508A8C3AE4C3C6B55B1CAEF523EDF57F7806B40509518483F576E4",
+    "formattedHash": "4D78F51B38508A8C3AE4C3C6B55B1CAEF523EDF57F7806B40509518483F576E4",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/IronNative-20261020/ValidateIdleUpper.cs",
+    "changed": false,
+    "originalHash": "58D1009173AEF674FE61081928280D429B88BCB49CA7B72F9C158A1CE56E0F01",
+    "formattedHash": "58D1009173AEF674FE61081928280D429B88BCB49CA7B72F9C158A1CE56E0F01",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/IronNative-20261020/ValidateNative.cs",
+    "changed": false,
+    "originalHash": "B92EB7E58482CD4454FAEC78E35A0687881688FE9681E32DA716FD3457B19D5A",
+    "formattedHash": "B92EB7E58482CD4454FAEC78E35A0687881688FE9681E32DA716FD3457B19D5A",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/IronNative-20261020/ValidateUpperHeading.cs",
+    "changed": false,
+    "originalHash": "3C750DB2E1FC7CEB6F8F11D04968006B7023B596C350097DA7DB103D20839333",
+    "formattedHash": "3C750DB2E1FC7CEB6F8F11D04968006B7023B596C350097DA7DB103D20839333",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/IronWeapon-20261020/ValidateIronWeapon.cs",
+    "changed": false,
+    "originalHash": "44E9BF385FCB7142E55E7B7327ED1DED0C538F03C84AA98DFA890A03336DF556",
+    "formattedHash": "44E9BF385FCB7142E55E7B7327ED1DED0C538F03C84AA98DFA890A03336DF556",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/MenuAmmoGraph-20261020/ValidateGraphs.cs",
+    "changed": false,
+    "originalHash": "EA0FA714A41E50B950B079E1D32B12E656A4884DB5C871DBD71C4B237C52F777",
+    "formattedHash": "EA0FA714A41E50B950B079E1D32B12E656A4884DB5C871DBD71C4B237C52F777",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/MenuAmmoGraph-20261020/ValidateMenuAmmo.cs",
+    "changed": false,
+    "originalHash": "0CFDD43C7F8CD4B23992AE5AC0EF92454787124D1B18F19F17D16BB2F11CE27E",
+    "formattedHash": "0CFDD43C7F8CD4B23992AE5AC0EF92454787124D1B18F19F17D16BB2F11CE27E",
+    "conditionalConfigurations": 4
+  },
+  {
+    "path": "Docs/Testing/RyanLockOn-20261015/AuthoredProbe.cs",
+    "changed": false,
+    "originalHash": "65A661012B016E78C3BC439F517F5E303F19177D8BC56D3CF29E2CCB19C4A30B",
+    "formattedHash": "65A661012B016E78C3BC439F517F5E303F19177D8BC56D3CF29E2CCB19C4A30B",
+    "conditionalConfigurations": 4
+  }
+]

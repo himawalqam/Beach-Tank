@@ -1,13 +1,19 @@
 using UnityEngine;
 
-/// <summary>Preserves painted tree tint on mesh instances without duplicating their shared material.</summary>
+/// <summary>
+/// Preserves painted tree tint on mesh instances without duplicating their shared material.
+/// </summary>
 [ExecuteAlways, DisallowMultipleComponent]
 public sealed class BeachPalmTint : MonoBehaviour
 {
-    [SerializeField] private Color tint = Color.white;
+    [SerializeField]
+    private Color tint = Color.white;
     private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+
     private void OnEnable() => Apply();
+
     private void OnValidate() => Apply();
+
     public void Apply()
     {
         var block = new MaterialPropertyBlock();

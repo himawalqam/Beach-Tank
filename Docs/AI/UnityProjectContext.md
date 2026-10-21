@@ -1,5 +1,13 @@
 # Unity Project Context
 
+## 2026-10-21 按新版 AGENTS 统一自有代码格式
+
+用户明确要求全量规范格式。处理 Assets/Scripts 264份、Assets/Editor 1份、Docs 28份 C#，及 Assets/Shaders 6份 Shader；第三方、生成文件、场景/Prefab/meta和Packages未改。统一Allman、独立声明/语句单行、空格/缩进/前导零和合理长行，加入根目录.editorconfig。保留本轮前关卡与商店改动，没有业务重构或下载依赖；关卡变更与格式整理分开提交。
+
+原始备份在.utmp/source-format-before；四组符号1172次规范化语法等价检查通过，最终格式预览0变化；6Shader共2681规范化Token一致且Unity0编译消息。688项EditMode武器/技能/存档/Baka/关卡回归通过，Unity编译0错误、原有2条CS0414；独立源码复查无剩余发现。未PlayMode/构建/真机/Profiler。证据Docs/Testing/CodeStyle-20261021/README.md。
+
+格式化开始前尚未交付的难度变更仍在：7/3为33秒350耐久、9/3为45秒375、17/2为55秒450；Defend计时与HUD区域统一以实际中继位置为中心，修复17/2站在中继旁不计时。对应90项防守、150项75阶段配置对比、106项后续路径/计时检查通过；这不代表真机通关率。原始探针在Docs/Testing/CampaignBalance-20261021，最终回归输出也保存在上述CodeStyle验证记录。
+
 ## 2026-10-21 第七关防守容错与75阶段配置检查
 
 用户确认7/3从55秒、275中继耐久改为40秒、350；其他阶段先评估。StageDefinition增加可选DefenseHealth（0沿用240+chapter*5），Guard配置并在补全Region的定义复制中保留，SpawnDefense读取；只改StageCatalog/ChapterMission两份业务脚本。未改AI、敌人、增援、地面预警、场景或Prefab；压力分段仍按完成比例缩放，因此切换时刻变为16/30秒。

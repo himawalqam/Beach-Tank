@@ -1,16 +1,23 @@
 using UnityEngine;
 
-/// <summary>Reusable ray query: ignore the shooter, but never skip a wall or the nearest target.</summary>
+/// <summary>
+/// Reusable ray query: ignore the shooter, but never skip a wall or the nearest target.
+/// </summary>
 public sealed class HitscanWeapon
 {
     private RaycastHit[] hits = new RaycastHit[32];
 
-    public bool TryGetHit(Ray ray, float range, int layerMask, Transform owner, out RaycastHit nearest,
-        System.Predicate<Collider> ignoreForPerception = null)
+    public bool TryGetHit(
+        Ray ray,
+        float range,
+        int layerMask,
+        Transform owner,
+        out RaycastHit nearest,
+        System.Predicate<Collider> ignoreForPerception = null
+    )
     {
         nearest = default;
         if (range <= 0f || ray.direction.sqrMagnitude < 0.0001f) return false;
-
         int count;
         // NonAlloc results are unordered. A full buffer can omit the closest hit,
         // so grow and retry; retain the buffer for subsequent shots.
@@ -33,6 +40,7 @@ public sealed class HitscanWeapon
             nearest = hits[i];
             found = true;
         }
+
         return found;
     }
 
@@ -49,6 +57,7 @@ public sealed class HitscanWeapon
             Component component = target as Component;
             if (component == null || !component.transform.IsChildOf(requiredTarget)) return false;
         }
+
         target.TakeDamage(damage);
         return true;
     }

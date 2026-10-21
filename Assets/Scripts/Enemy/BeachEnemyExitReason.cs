@@ -1,1 +1,5 @@
-public enum BeachEnemyExitReason { Sabotage, MissionReset }
+public enum BeachEnemyExitReason
+{
+    Sabotage,
+    MissionReset
+}

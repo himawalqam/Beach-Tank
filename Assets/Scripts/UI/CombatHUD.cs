@@ -3,17 +3,28 @@ using UnityEngine;
 
 public class CombatHUD : MonoBehaviour
 {
-    public void BindPlayer(PlayerCombat weapon) { playerCombat = weapon; lastAmmo = lastMaxAmmo = lastReserve = -1; }
-    [Header("References")]
-    [SerializeField] private PlayerCombat playerCombat;
+    public void BindPlayer(PlayerCombat weapon)
+    {
+        playerCombat = weapon;
+        lastAmmo = lastMaxAmmo = lastReserve = -1;
+    }
 
+    [Header("References")]
+    [SerializeField]
+    private PlayerCombat playerCombat;
     [Header("Visuals")]
-    [SerializeField] private UnityEngine.UI.Image spinnerImage;
-    [SerializeField] private UnityEngine.UI.Image reloadFill;
-    [SerializeField] private TextMeshProUGUI ammoLabel;
-    [SerializeField] private TextMeshProUGUI reserveLabel;
-    [SerializeField] private TextMeshProUGUI modeLabel;
-    [SerializeField] private TextMeshProUGUI weaponLabel;
+    [SerializeField]
+    private UnityEngine.UI.Image spinnerImage;
+    [SerializeField]
+    private UnityEngine.UI.Image reloadFill;
+    [SerializeField]
+    private TextMeshProUGUI ammoLabel;
+    [SerializeField]
+    private TextMeshProUGUI reserveLabel;
+    [SerializeField]
+    private TextMeshProUGUI modeLabel;
+    [SerializeField]
+    private TextMeshProUGUI weaponLabel;
     private int lastAmmo = -1;
     private int lastMaxAmmo = -1;
     private int lastReserve = -1;
@@ -36,7 +47,10 @@ public class CombatHUD : MonoBehaviour
 
         UpdateAmmoLabel(false);
         UpdateReloadVisuals();
-        if (weaponLabel != null && weaponLabel.text != playerCombat.WeaponTitle) weaponLabel.text = playerCombat.WeaponTitle;
+        if (weaponLabel != null && weaponLabel.text != playerCombat.WeaponTitle)
+        {
+            weaponLabel.text = playerCombat.WeaponTitle;
+        }
 
         if (playerCombat.CurrentFireMode != lastFireMode)
         {
@@ -46,11 +60,31 @@ public class CombatHUD : MonoBehaviour
 
     private void CacheReferences()
     {
-        if (spinnerImage == null) spinnerImage = FindChild<UnityEngine.UI.Image>("WeaponSpinner");
-        if (ammoLabel == null) ammoLabel = FindChild<TextMeshProUGUI>("AmmoValue");
-        if (reserveLabel == null) reserveLabel = FindChild<TextMeshProUGUI>("ReserveValue");
-        if (modeLabel == null) modeLabel = FindChild<TextMeshProUGUI>("FireMode");
-        if (weaponLabel == null) weaponLabel = FindChild<TextMeshProUGUI>("WeaponTitle");
+        if (spinnerImage == null)
+        {
+            spinnerImage = FindChild<UnityEngine.UI.Image>("WeaponSpinner");
+        }
+
+        if (ammoLabel == null)
+        {
+            ammoLabel = FindChild<TextMeshProUGUI>("AmmoValue");
+        }
+
+        if (reserveLabel == null)
+        {
+            reserveLabel = FindChild<TextMeshProUGUI>("ReserveValue");
+        }
+
+        if (modeLabel == null)
+        {
+            modeLabel = FindChild<TextMeshProUGUI>("FireMode");
+        }
+
+        if (weaponLabel == null)
+        {
+            weaponLabel = FindChild<TextMeshProUGUI>("WeaponTitle");
+        }
+
         if (reloadFill != null)
         {
             reloadFill.type = UnityEngine.UI.Image.Type.Filled;
@@ -72,25 +106,32 @@ public class CombatHUD : MonoBehaviour
     private void UpdateStaticLabels()
     {
         if (playerCombat == null) return;
-
         lastFireMode = playerCombat.CurrentFireMode;
-        if (modeLabel != null) modeLabel.text = playerCombat.CurrentFireMode == FireMode.Auto ? "全自动"
-            : playerCombat.CurrentFireMode == FireMode.Burst ? "三连发" : "单发";
+        if (modeLabel != null)
+        {
+            modeLabel.text = playerCombat.CurrentFireMode == FireMode.Auto ? "全自动" : playerCombat.CurrentFireMode == FireMode.Burst ? "三连发" : "单发";
+        }
     }
 
     private void UpdateAmmoLabel(bool force)
     {
         if (playerCombat == null || ammoLabel == null) return;
         bool unlimited = playerCombat.HasUnlimitedAmmo;
-        if (!force && playerCombat.CurrentAmmo == lastAmmo && playerCombat.MaxAmmo == lastMaxAmmo && playerCombat.ReserveAmmo == lastReserve && unlimited == lastUnlimitedAmmo) return;
+        if (!force && playerCombat.CurrentAmmo == lastAmmo && playerCombat.MaxAmmo == lastMaxAmmo && playerCombat.ReserveAmmo == lastReserve && unlimited == lastUnlimitedAmmo)
+        {
+            return;
+        }
 
         lastAmmo = playerCombat.CurrentAmmo;
         lastMaxAmmo = playerCombat.MaxAmmo;
         lastReserve = playerCombat.ReserveAmmo;
         lastUnlimitedAmmo = unlimited;
-        ammoLabel.text = unlimited ? "不耗弹" : reserveLabel != null ? string.Format("{0:00} / {1:00}", lastAmmo, lastMaxAmmo)
-            : string.Format("{0:00}<size=60%> / {1:00}  ·  备弹 {2:00}</size>", lastAmmo, lastMaxAmmo, lastReserve);
-        if (reserveLabel != null) reserveLabel.text = "备弹 " + lastReserve.ToString("00");
+        ammoLabel.text = unlimited ? "不耗弹" : reserveLabel != null ? string.Format("{0:00} / {1:00}", lastAmmo, lastMaxAmmo) : string.Format("{0:00}<size=60%> / {1:00}  ·  备弹 {2:00}</size>", lastAmmo, lastMaxAmmo, lastReserve);
+        if (reserveLabel != null)
+        {
+            reserveLabel.text = "备弹 " + lastReserve.ToString("00");
+        }
+
         ammoLabel.color = !unlimited && lastAmmo <= 5 ? new Color(1f, 0.65f, 0.45f) : new Color32(255, 247, 223, 255);
     }
 
@@ -104,6 +145,9 @@ public class CombatHUD : MonoBehaviour
 
     private void OnDisable()
     {
-        if (reloadFill != null) reloadFill.enabled = false;
+        if (reloadFill != null)
+        {
+            reloadFill.enabled = false;
+        }
     }
 }

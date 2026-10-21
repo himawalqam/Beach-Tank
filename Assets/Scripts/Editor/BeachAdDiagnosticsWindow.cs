@@ -29,7 +29,11 @@ public sealed class BeachAdDiagnosticsWindow : EditorWindow
         AddButton("检查实际 SDK 参数", CheckConfiguration);
         AddButton("尝试观看激励广告（检查平台）", TryWatch);
         AddButton("查看已采集的 400 日志（历史记录）", ReadCapturedFailure);
-        output = new TextField { multiline = true, isReadOnly = true, value = lastReport };
+        output = new TextField {
+            multiline = true,
+            isReadOnly = true,
+            value = lastReport
+        };
         output.style.flexGrow = 1;
         var scroll = new ScrollView();
         scroll.style.flexGrow = 1;
@@ -40,7 +44,9 @@ public sealed class BeachAdDiagnosticsWindow : EditorWindow
 
     private void AddButton(string title, Action action)
     {
-        var button = new Button(action) { text = title };
+        var button = new Button(action) {
+            text = title
+        };
         button.style.height = 34;
         button.style.marginTop = 6;
         rootVisualElement.Add(button);
@@ -54,10 +60,15 @@ public sealed class BeachAdDiagnosticsWindow : EditorWindow
         report.AppendLine(BeachAdDiagnostics.ConfigurationSummary(configuration));
         report.AppendLine("SDK bridge/version=" + DirichletAdSdk.GetVersion());
         if (configuration == null) return report.AppendLine("ERROR: 配置不存在").ToString();
-        if (!configuration.Valid) report.AppendLine("ERROR: 配置不完整或 Android 广告开关关闭");
-        if (configuration.mediaKey != (configuration.mediaKey ?? "").Trim())
-            report.AppendLine("ERROR: 媒体密钥含首尾空白，请核对后台原值");
+        if (!configuration.Valid)
+        {
+            report.AppendLine("ERROR: 配置不完整或 Android 广告开关关闭");
+        }
 
+        if (configuration.mediaKey != (configuration.mediaKey ?? "").Trim())
+        {
+            report.AppendLine("ERROR: 媒体密钥含首尾空白，请核对后台原值");
+        }
         // 使用运行时同一份 Builder，检查 SDK 实际映射对象，不另写一份请求示例。
         var config = BeachAdDiagnostics.CreateSdkConfiguration(configuration);
         var optionsMethod = typeof(DirichletAdConfig).GetMethod("ToPlatformOptions", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -69,9 +80,7 @@ public sealed class BeachAdDiagnosticsWindow : EditorWindow
         string key = (string)type.GetProperty("MediaKey").GetValue(options);
         report.AppendLine("实际 initialize appId(string)=" + appId + "; nativeMediaId(long)=" + nativeMediaId);
         report.AppendLine("native mediaKey 与配置相同=" + string.Equals(key, configuration.mediaKey, StringComparison.Ordinal));
-        report.AppendLine("mediaName=" + config.MediaName + "; mediaVersion=" + config.MediaVersion
-            + "; channel=" + config.GameChannel + "; SDK 全局调试=" + config.DebugEnabled);
-
+        report.AppendLine("mediaName=" + config.MediaName + "; mediaVersion=" + config.MediaVersion + "; channel=" + config.GameChannel + "; SDK 全局调试=" + config.DebugEnabled);
         var request = BeachAdDiagnostics.CreateRewardRequest(configuration);
         var payloadMethod = typeof(DirichletAdRequest).GetMethod("ToBridgePayload", BindingFlags.Instance | BindingFlags.NonPublic);
         if (payloadMethod == null) throw new MissingMethodException("SDK ToBridgePayload 不存在，请重新核对 SDK 版本");
@@ -83,8 +92,8 @@ public sealed class BeachAdDiagnosticsWindow : EditorWindow
             if ((string)field.Key != "space_id" && (string)field.Key != "reward_name" && (string)field.Key != "reward_amount") continue;
             report.AppendLine("  " + field.Key + " (" + field.Value.GetType().Name + ") = " + field.Value);
         }
-        bool matches = nativeMediaId.Equals(configuration.mediaId) && appId == configuration.mediaId.ToString(System.Globalization.CultureInfo.InvariantCulture)
-            && Equals(payload["space_id"], configuration.rewardedSpaceId) && string.Equals(key, configuration.mediaKey, StringComparison.Ordinal);
+
+        bool matches = nativeMediaId.Equals(configuration.mediaId) && appId == configuration.mediaId.ToString(System.Globalization.CultureInfo.InvariantCulture) && Equals(payload["space_id"], configuration.rewardedSpaceId) && string.Equals(key, configuration.mediaKey, StringComparison.Ordinal);
         report.AppendLine("参数映射一致=" + matches + "（不代表服务端接受）");
         return BeachAdDiagnostics.Sanitize(report.ToString(), configuration.mediaKey);
     }
@@ -97,8 +106,10 @@ public sealed class BeachAdDiagnosticsWindow : EditorWindow
     public void TryWatch()
     {
         // 即使 SDK Noop 的 Init/Show 返回 true，也没有原生广告，不能当成真实加载成功。
-        Run(() => BuildParameterReport() + "\n本地平台检查 Code=" + BeachAdDiagnostics.EditorErrorCode
-            + "\nMessage=" + BeachAdDiagnostics.EditorErrorMessage, true);
+        Run(
+            () => BuildParameterReport() + "\n本地平台检查 Code=" + BeachAdDiagnostics.EditorErrorCode + "\nMessage=" + BeachAdDiagnostics.EditorErrorMessage,
+            true
+        );
     }
 
     private void ReadCapturedFailure()
@@ -116,21 +127,46 @@ public sealed class BeachAdDiagnosticsWindow : EditorWindow
                 if (!text.Contains("GlobalConfig HTTP error")) continue;
                 report.AppendLine(Path.GetFileName(files[i]));
                 foreach (string line in text.Split('\n'))
+                {
                     if (line.Contains("GlobalConfig HTTP error") || line.Contains("[Beach-Tank/TapADN]") || line.Contains("HTTP error: status="))
+                    {
                         report.AppendLine(line.TrimEnd());
+                    }
+                }
+
                 return report.ToString();
             }
+
             return report.AppendLine("未找到包含 GlobalConfig 失败的已采集日志").ToString();
-        }, false);
+            }, false);
     }
 
     private void Run(Func<string> action, bool warning)
     {
         var configuration = AssetDatabase.LoadAssetAtPath<BeachAdConfiguration>(ConfigurationPath);
-        try { lastReport = action(); }
-        catch (Exception ex) { lastReport = "诊断工具异常：" + ex.GetBaseException().GetType().Name + "\n" + ex.GetBaseException().Message; warning = true; }
+        try
+        {
+            lastReport = action();
+        }
+        catch (Exception ex)
+        {
+            lastReport = "诊断工具异常：" + ex.GetBaseException().GetType().Name + "\n" + ex.GetBaseException().Message;
+            warning = true;
+        }
+
         lastReport = BeachAdDiagnostics.Sanitize(lastReport, configuration == null ? "" : configuration.mediaKey);
-        if (output != null) output.value = lastReport;
-        if (warning) Debug.LogWarning(lastReport); else Debug.Log(lastReport);
+        if (output != null)
+        {
+            output.value = lastReport;
+        }
+
+        if (warning)
+        {
+            Debug.LogWarning(lastReport);
+        }
+        else
+        {
+            Debug.Log(lastReport);
+        }
     }
 }

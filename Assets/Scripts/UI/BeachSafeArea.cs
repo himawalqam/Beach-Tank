@@ -6,11 +6,21 @@ public sealed class BeachSafeArea : MonoBehaviour
     private RectTransform rect;
     private Rect previous;
     private Vector2Int previousSize;
-    private void Awake() { rect = (RectTransform)transform; Apply(); }
+
+    private void Awake()
+    {
+        rect = (RectTransform)transform;
+        Apply();
+    }
+
     private void Update()
     {
-        if (previous != Screen.safeArea || previousSize.x != Screen.width || previousSize.y != Screen.height) Apply();
+        if (previous != Screen.safeArea || previousSize.x != Screen.width || previousSize.y != Screen.height)
+        {
+            Apply();
+        }
     }
+
     private void Apply()
     {
         previous = Screen.safeArea;

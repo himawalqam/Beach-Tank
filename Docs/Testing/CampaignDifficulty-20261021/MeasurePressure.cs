@@ -1,5 +1,9 @@
 // MCP execute_code method body. Exposure envelope, not an autonomous playthrough or a measured win rate.
-if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.InvalidOperationException("Edit Mode required");
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
+{
+    throw new System.InvalidOperationException("Edit Mode required");
+}
+
 var preview = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
 var objects = new System.Collections.Generic.List<GameObject>();
 var sb = new System.Text.StringBuilder("chapter\twave\tseconds\trelayHP\tfps\tinterceptPercent\tincomingDamage\tappliedDamage\tfirstDestructionSecond\tremainingHP\n");
@@ -12,8 +16,10 @@ try
         var ais = new EnemyAI[4];
         for (int i = 0; i < ais.Length; i++)
         {
-            var go = new GameObject("Inactive pressure probe"); go.SetActive(false);
-            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, preview); objects.Add(go);
+            var go = new GameObject("Inactive pressure probe");
+            go.SetActive(false);
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, preview);
+            objects.Add(go);
             var ai = go.AddComponent<EnemyAI>();
             var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Gameplay/TacticalEnemies/Shooter.prefab");
             UnityEditor.EditorUtility.CopySerialized(prefab.GetComponent<EnemyAI>(), ai);
@@ -21,49 +27,94 @@ try
             var serialized = new UnityEditor.SerializedObject(archetype);
             serialized.FindProperty("kind").enumValueIndex = (int)BeachEnemyKind.Shooter;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-            ai.ConfigureStagePressure(chapter, wave); ais[i] = ai;
+            ai.ConfigureStagePressure(chapter, wave);
+            ais[i] = ai;
         }
+
         foreach (int fps in new[] { 30, 60 })
-        foreach (int version in chapter == 7 ? new[] { 0, 1 } : new[] { 1 })
-        foreach (int intercept in new[] { 0, 25, 50 })
         {
-            float duration = version == 0 ? 55f : stage.Seconds;
-            float maximum = version == 0 ? 275f : stage.DefenseHealth > 0f ? stage.DefenseHealth : 240f + chapter * 5f;
-            var health = objects[objects.Count - 1].GetComponent<Health>(); health.SetEncounterMaxHealth(maximum);
-            var squad = new EnemySquadCoordinator(chapter);
-            var schedules = new EnemyShotSchedule[4];
-            for (int i = 0; i < ais.Length; i++) { squad.Register(ais[i]); schedules[i] = new EnemyShotSchedule(); schedules[i].Reset(0f); }
-            float incoming = 0f, applied = 0f, destroyed = -1f; int hits = 0;
-            for (int frame = 0; frame < Mathf.CeilToInt(duration * fps); frame++)
+            foreach (int version in chapter == 7 ? new[] { 0, 1 } : new[] { 1 })
             {
-                float now = frame / (float)fps;
-                int targets = 2 + BeachMissionPacing.Band(now, duration);
-                for (int i = 0; i < ais.Length; i++)
+                foreach (int intercept in new[] { 0, 25, 50 })
                 {
-                    if (i >= targets) { schedules[i].CancelPending(); continue; }
-                    Vector3 aim;
-                    if (schedules[i].TryRelease(now, out aim))
+                    float duration = version == 0 ? 55f : stage.Seconds;
+                    float maximum = version == 0 ? 275f : stage.DefenseHealth > 0f ? stage.DefenseHealth : 240f + chapter * 5f;
+                    var health = objects[objects.Count - 1].GetComponent<Health>();
+                    health.SetEncounterMaxHealth(maximum);
+                    var squad = new EnemySquadCoordinator(chapter);
+                    var schedules = new EnemyShotSchedule[4];
+                    for (int i = 0; i < ais.Length; i++)
                     {
-                        float damage = new UnityEditor.SerializedObject(ais[i]).FindProperty("shotDamage").floatValue;
-                        incoming += damage; hits++;
-                        bool blocked = intercept == 25 ? hits % 4 == 0 : intercept == 50 && hits % 2 == 0;
-                        if (!blocked)
+                        squad.Register(ais[i]);
+                        schedules[i] = new EnemyShotSchedule();
+                        schedules[i].Reset(0f);
+                    }
+
+                    float incoming = 0f;
+                    float applied = 0f;
+                    float destroyed = -1f;
+                    int hits = 0;
+                    for (int frame = 0; frame < Mathf.CeilToInt(duration * fps); frame++)
+                    {
+                        float now = frame / (float)fps;
+                        int targets = 2 + BeachMissionPacing.Band(now, duration);
+                        for (int i = 0; i < ais.Length; i++)
                         {
-                            health.TakeDamage(damage); applied += damage;
-                            if (health.IsDead && destroyed < 0f) destroyed = now;
+                            if (i >= targets)
+                            {
+                                schedules[i].CancelPending();
+                                continue;
+                            }
+
+                            Vector3 aim;
+                            if (schedules[i].TryRelease(now, out aim))
+                            {
+                                float damage = new UnityEditor.SerializedObject(ais[i]).FindProperty("shotDamage").floatValue;
+                                incoming += damage;
+                                hits++;
+                                bool blocked = intercept == 25 ? hits % 4 == 0 : intercept == 50 && hits % 2 == 0;
+                                if (!blocked)
+                                {
+                                    health.TakeDamage(damage);
+                                    applied += damage;
+                                    if (health.IsDead && destroyed < 0f)
+                                    {
+                                        destroyed = now;
+                                    }
+                                }
+                            }
+
+                            if (now >= schedules[i].NextAttackTime && squad.TryFire(ais[i], now))
+                            {
+                                schedules[i].TryBegin(
+                                    now,
+                                    ais[i].EffectiveFireInterval,
+                                    ais[i].EffectiveWindup,
+                                    Vector3.zero,
+                                    ais[i].EffectiveBurstCount,
+                                    0.22f
+                                );
+                            }
                         }
                     }
-                    if (now >= schedules[i].NextAttackTime && squad.TryFire(ais[i], now))
-                        schedules[i].TryBegin(now, ais[i].EffectiveFireInterval, ais[i].EffectiveWindup, Vector3.zero, ais[i].EffectiveBurstCount, .22f);
+
+                    sb.AppendLine(chapter + "\t" + wave + "\t" + duration + "\t" + maximum + "\t" + fps + "\t" + intercept + "\t" + incoming + "\t" + applied + "\t" + destroyed.ToString("F2") + "\t" + health.CurrentHealth);
                 }
             }
-            sb.AppendLine(chapter + "\t" + wave + "\t" + duration + "\t" + maximum + "\t" + fps + "\t" + intercept + "\t" + incoming + "\t" + applied + "\t" + destroyed.ToString("F2") + "\t" + health.CurrentHealth);
         }
     }
+
     return sb.ToString();
 }
 finally
 {
-    foreach (var go in objects) if (go != null) UnityEngine.Object.DestroyImmediate(go);
+    foreach (var go in objects)
+    {
+        if (go != null)
+        {
+            UnityEngine.Object.DestroyImmediate(go);
+        }
+    }
+
     UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);
 }

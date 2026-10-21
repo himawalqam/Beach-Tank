@@ -3,7 +3,8 @@ using UnityEngine;
 public class AutoDespawn : MonoBehaviour
 {
     [Tooltip("特效存活时间，通常粒子播放完就回收，比如 1 秒或 2 秒")]
-    [SerializeField] private float lifeTime = 1f;
+    [SerializeField]
+    private float lifeTime = 1f;
 
     private void OnEnable()
     {

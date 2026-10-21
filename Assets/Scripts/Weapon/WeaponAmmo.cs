@@ -1,13 +1,18 @@
 using System;
 
-/// <summary>One finite ammunition ledger. Reload transfers bullets; it never creates them.</summary>
+/// <summary>
+/// One finite ammunition ledger. Reload transfers bullets; it never creates them.
+/// </summary>
 public sealed class WeaponAmmo
 {
     public const int ReserveLimit = 900;
+
     public int Capacity { get; private set; }
     public int Loaded { get; private set; }
     public int Reserve { get; private set; }
+
     public int Total => Loaded + Reserve;
+
     public bool CanReload => Loaded < Capacity && Reserve > 0;
 
     public void Reset(int capacity, int reserve)
@@ -21,11 +26,16 @@ public sealed class WeaponAmmo
     {
         Capacity = Math.Max(1, capacity);
         if (Loaded <= Capacity) return;
-        Reserve += Loaded - Capacity; // Existing rounds are retained, never discarded by a stat reset.
+        Reserve += Loaded - Capacity;
+        // Existing rounds are retained, never discarded by a stat reset.
         Loaded = Capacity;
     }
+
     public void Restore(int loaded, int reserve)
-    { Loaded = Math.Max(0, Math.Min(Capacity, loaded)); Reserve = Math.Max(0, Math.Min(ReserveLimit, reserve)); }
+    {
+        Loaded = Math.Max(0, Math.Min(Capacity, loaded));
+        Reserve = Math.Max(0, Math.Min(ReserveLimit, reserve));
+    }
 
     public bool SpendRound()
     {

@@ -3,70 +3,184 @@ using UnityEngine;
 
 public sealed class BeachRunUI : MonoBehaviour
 {
-    [SerializeField] private GameObject gameplayHud, menuPanel, upgradePanel, pausePanel, resultPanel, adPanel;
-    [SerializeField] private TextMeshProUGUI walletLabel, waveLabel, encounterLabel, resultTitle, resultDetail, menuDetail;
-    [SerializeField] private UnityEngine.UI.Button startButton, pauseButton, resumeButton, pauseRestartButton, pauseMenuButton;
-    [SerializeField] private UnityEngine.UI.Button restartButton, resultMenuButton, menuUpgradeButton, resultUpgradeButton, menuAdButton, resultAdButton, closeAdButton;
-    [SerializeField] private UnityEngine.UI.Button[] upgradeButtons;
-    [SerializeField] private TextMeshProUGUI[] upgradeLabels;
-    [SerializeField] private GameObject editorHint;
-    [SerializeField] private BeachObjectiveGuide objectiveGuide;
-    [SerializeField] private TextMeshProUGUI checkpointHint, stageHint;
-    [SerializeField] private GameObject supplyPanel;
-    [SerializeField] private UnityEngine.UI.Button[] supplyButtons;
-    [SerializeField] private UnityEngine.UI.Button supplyAdButton;
-    [SerializeField] private TextMeshProUGUI[] supplyLabels;
-    [SerializeField] private TextMeshProUGUI supplyDetail, supplyHint, saveStatus, adDetail;
-    [SerializeField] private GameObject interactionBackdrop;
-    [SerializeField] private UnityEngine.UI.Button simulateAdButton;
-    [SerializeField] private UnityEngine.UI.Button skipSupplyButton;
-    [SerializeField] private UnityEngine.UI.Button skipUpgradeButton;
-    [SerializeField] private UnityEngine.UI.Button collectSupplyButton;
-    [SerializeField] private GameObject installationProgress;
-    [SerializeField] private UnityEngine.UI.Image installationFill;
-    [SerializeField] private TextMeshProUGUI installationCaption, installationPercent;
+    [SerializeField]
+    private GameObject gameplayHud;
+    [SerializeField]
+    private GameObject menuPanel;
+    [SerializeField]
+    private GameObject upgradePanel;
+    [SerializeField]
+    private GameObject pausePanel;
+    [SerializeField]
+    private GameObject resultPanel;
+    [SerializeField]
+    private GameObject adPanel;
+    [SerializeField]
+    private TextMeshProUGUI walletLabel;
+    [SerializeField]
+    private TextMeshProUGUI waveLabel;
+    [SerializeField]
+    private TextMeshProUGUI encounterLabel;
+    [SerializeField]
+    private TextMeshProUGUI resultTitle;
+    [SerializeField]
+    private TextMeshProUGUI resultDetail;
+    [SerializeField]
+    private TextMeshProUGUI menuDetail;
+    [SerializeField]
+    private UnityEngine.UI.Button startButton;
+    [SerializeField]
+    private UnityEngine.UI.Button pauseButton;
+    [SerializeField]
+    private UnityEngine.UI.Button resumeButton;
+    [SerializeField]
+    private UnityEngine.UI.Button pauseRestartButton;
+    [SerializeField]
+    private UnityEngine.UI.Button pauseMenuButton;
+    [SerializeField]
+    private UnityEngine.UI.Button restartButton;
+    [SerializeField]
+    private UnityEngine.UI.Button resultMenuButton;
+    [SerializeField]
+    private UnityEngine.UI.Button menuUpgradeButton;
+    [SerializeField]
+    private UnityEngine.UI.Button resultUpgradeButton;
+    [SerializeField]
+    private UnityEngine.UI.Button menuAdButton;
+    [SerializeField]
+    private UnityEngine.UI.Button resultAdButton;
+    [SerializeField]
+    private UnityEngine.UI.Button closeAdButton;
+    [SerializeField]
+    private UnityEngine.UI.Button[] upgradeButtons;
+    [SerializeField]
+    private TextMeshProUGUI[] upgradeLabels;
+    [SerializeField]
+    private GameObject editorHint;
+    [SerializeField]
+    private BeachObjectiveGuide objectiveGuide;
+    [SerializeField]
+    private TextMeshProUGUI checkpointHint;
+    [SerializeField]
+    private TextMeshProUGUI stageHint;
+    [SerializeField]
+    private GameObject supplyPanel;
+    [SerializeField]
+    private UnityEngine.UI.Button[] supplyButtons;
+    [SerializeField]
+    private UnityEngine.UI.Button supplyAdButton;
+    [SerializeField]
+    private TextMeshProUGUI[] supplyLabels;
+    [SerializeField]
+    private TextMeshProUGUI supplyDetail;
+    [SerializeField]
+    private TextMeshProUGUI supplyHint;
+    [SerializeField]
+    private TextMeshProUGUI saveStatus;
+    [SerializeField]
+    private TextMeshProUGUI adDetail;
+    [SerializeField]
+    private GameObject interactionBackdrop;
+    [SerializeField]
+    private UnityEngine.UI.Button simulateAdButton;
+    [SerializeField]
+    private UnityEngine.UI.Button skipSupplyButton;
+    [SerializeField]
+    private UnityEngine.UI.Button skipUpgradeButton;
+    [SerializeField]
+    private UnityEngine.UI.Button collectSupplyButton;
+    [SerializeField]
+    private GameObject installationProgress;
+    [SerializeField]
+    private UnityEngine.UI.Image installationFill;
+    [SerializeField]
+    private TextMeshProUGUI installationCaption;
+    [SerializeField]
+    private TextMeshProUGUI installationPercent;
     private BeachInteractionHold interactionHold;
     private int shownInstallationPercent = -1;
     private string shownInstallationCaption;
-    [SerializeField] private GameObject bossHud;
-    [SerializeField] private TextMeshProUGUI bossTitle;
-    [SerializeField] private UnityEngine.UI.Image bossFill;
-    [SerializeField] private GameObject escortHud;
-    [SerializeField] private TextMeshProUGUI escortTitle;
-    [SerializeField] private UnityEngine.UI.Image escortFill;
+    [SerializeField]
+    private GameObject bossHud;
+    [SerializeField]
+    private TextMeshProUGUI bossTitle;
+    [SerializeField]
+    private UnityEngine.UI.Image bossFill;
+    [SerializeField]
+    private GameObject escortHud;
+    [SerializeField]
+    private TextMeshProUGUI escortTitle;
+    [SerializeField]
+    private UnityEngine.UI.Image escortFill;
     private BeachEscortMission trackedEscort;
-    [SerializeField] private UnityEngine.UI.Image waterRecoveryIcon;
-    [SerializeField] private Sprite waterLockedSprite, waterUnlockedSprite;
-    [SerializeField] private GameObject revivePanel;
-    [SerializeField] private TextMeshProUGUI reviveCountdown, reviveDetail;
-    [SerializeField] private UnityEngine.UI.Button reviveButton, declineReviveButton;
+    [SerializeField]
+    private UnityEngine.UI.Image waterRecoveryIcon;
+    [SerializeField]
+    private Sprite waterLockedSprite;
+    [SerializeField]
+    private Sprite waterUnlockedSprite;
+    [SerializeField]
+    private GameObject revivePanel;
+    [SerializeField]
+    private TextMeshProUGUI reviveCountdown;
+    [SerializeField]
+    private TextMeshProUGUI reviveDetail;
+    [SerializeField]
+    private UnityEngine.UI.Button reviveButton;
+    [SerializeField]
+    private UnityEngine.UI.Button declineReviveButton;
     private BeachBossController trackedBoss;
     private int lastReviveSecond = -1;
-    [SerializeField] private BeachLayoutEditor controlsEditor;
-    [SerializeField] private UnityEngine.UI.Button controlsButton;
+    [SerializeField]
+    private BeachLayoutEditor controlsEditor;
+    [SerializeField]
+    private UnityEngine.UI.Button controlsButton;
+
     public BeachLayoutEditor ControlsEditor => controlsEditor;
+
     private BeachRunController controller;
     private BeachRewardedAds activeRewardAds;
     private UnityEngine.UI.Button adReviveButton;
     private UnityEngine.UI.Button rerollButton;
     private UnityEngine.UI.Button ammoRefillButton;
     private BeachCrystalConfirmation crystalConfirmation;
+
     public bool CrystalConfirmationOpen => crystalConfirmation != null && crystalConfirmation.IsOpen;
+
     private GameObject healthRecoveryPanel;
-    private TextMeshProUGUI healthRecoveryDetail, healthRecoveryTitle;
-    private UnityEngine.UI.Button watchHealthRecoveryButton, skipHealthRecoveryButton;
-    private Vector2[] cardMin, cardMax;
+    private TextMeshProUGUI healthRecoveryDetail;
+    private TextMeshProUGUI healthRecoveryTitle;
+    private UnityEngine.UI.Button watchHealthRecoveryButton;
+    private UnityEngine.UI.Button skipHealthRecoveryButton;
+    private Vector2[] cardMin;
+    private Vector2[] cardMax;
     private string missionHeading = "";
-    private int headingChapter = -1, headingWave = -1;
-    private string objectiveText, compactObjective, writtenObjective, writtenDirection;
-    private int objectiveLiving = -1, objectivePending = -1, objectiveTotal = -1, objectiveBoss = -1, writtenDistance = -1;
+    private int headingChapter = -1;
+    private int headingWave = -1;
+    private string objectiveText;
+    private string compactObjective;
+    private string writtenObjective;
+    private string writtenDirection;
+    private int objectiveLiving = -1;
+    private int objectivePending = -1;
+    private int objectiveTotal = -1;
+    private int objectiveBoss = -1;
+    private int writtenDistance = -1;
     private bool objectiveNeedsShore;
-    private string headingHint = "", writtenHeading, writtenHint;
-    private int escortCurrent = -1, escortMaximum = -1;
+    private string headingHint = "";
+    private string writtenHeading;
+    private string writtenHint;
+    private int escortCurrent = -1;
+    private int escortMaximum = -1;
     private BeachProgress shownProgress;
-    private int shownCoins = -1, shownEarnedCoins = -1, shownCrystals = -1;
+    private int shownCoins = -1;
+    private int shownEarnedCoins = -1;
+    private int shownCrystals = -1;
+
     public bool AdPlaceholderOpen => adPanel != null && adPanel.activeSelf;
+
     public bool AmmoOnlySupply { get; private set; }
+
     private static readonly string[] Titles = { "威力强化", "扩容弹匣", "快速换弹", "高速射击", "轻快步伐", "稳定握持" };
     private static readonly string[] Descriptions = { "射击伤害 +10%", "弹匣容量 +6", "换弹时间 -15%", "射击频率 +15%", "移动速度 +12%", "后坐反馈 -20%" };
 
@@ -83,16 +197,32 @@ public sealed class BeachRunUI : MonoBehaviour
         controller = owner;
         if (upgradeButtons.Length == 3 && upgradeLabels.Length == 3)
         {
-            cardMin = new Vector2[3]; cardMax = new Vector2[3];
-            for (int i = 0; i < 3; i++) { var rect = (RectTransform)upgradeButtons[i].transform; cardMin[i] = rect.anchorMin; cardMax[i] = rect.anchorMax; }
-            var recovery = Instantiate(upgradeButtons[2], upgradeButtons[2].transform.parent); recovery.name = "RecoveryCard";
+            cardMin = new Vector2[3];
+            cardMax = new Vector2[3];
+            for (int i = 0; i < 3; i++)
+            {
+                var rect = (RectTransform)upgradeButtons[i].transform;
+                cardMin[i] = rect.anchorMin;
+                cardMax[i] = rect.anchorMax;
+            }
+
+            var recovery = Instantiate(upgradeButtons[2], upgradeButtons[2].transform.parent);
+            recovery.name = "RecoveryCard";
             recovery.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
-            System.Array.Resize(ref upgradeButtons, 4); System.Array.Resize(ref upgradeLabels, 4);
-            upgradeButtons[3] = recovery; upgradeLabels[3] = recovery.GetComponentInChildren<TextMeshProUGUI>(); recovery.gameObject.SetActive(false);
+            System.Array.Resize(ref upgradeButtons, 4);
+            System.Array.Resize(ref upgradeLabels, 4);
+            upgradeButtons[3] = recovery;
+            upgradeLabels[3] = recovery.GetComponentInChildren<TextMeshProUGUI>();
+            recovery.gameObject.SetActive(false);
         }
+
         startButton.onClick.AddListener(owner.StartRun);
         pauseButton.onClick.AddListener(owner.Pause);
-        if (controlsButton != null) controlsButton.onClick.AddListener(owner.OpenControls);
+        if (controlsButton != null)
+        {
+            controlsButton.onClick.AddListener(owner.OpenControls);
+        }
+
         resumeButton.onClick.AddListener(owner.Resume);
         pauseRestartButton.onClick.AddListener(owner.StartRun);
         pauseMenuButton.onClick.AddListener(owner.ReturnToMenu);
@@ -103,89 +233,192 @@ public sealed class BeachRunUI : MonoBehaviour
         menuAdButton.gameObject.SetActive(false);
         resultAdButton.onClick.AddListener(owner.RequestResultBonus);
         closeAdButton.onClick.AddListener(owner.CloseAd);
-        if (simulateAdButton != null) simulateAdButton.onClick.AddListener(owner.SimulateRewardAd);
-        if (skipSupplyButton != null) skipSupplyButton.onClick.AddListener(owner.SkipSupply);
-        if (skipUpgradeButton != null) skipUpgradeButton.onClick.AddListener(owner.SkipUpgrade);
+        if (simulateAdButton != null)
+        {
+            simulateAdButton.onClick.AddListener(owner.SimulateRewardAd);
+        }
+
+        if (skipSupplyButton != null)
+        {
+            skipSupplyButton.onClick.AddListener(owner.SkipSupply);
+        }
+
         if (skipUpgradeButton != null)
         {
-            rerollButton = Instantiate(skipUpgradeButton, skipUpgradeButton.transform.parent); rerollButton.name = "BuildReroll";
-            rerollButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent(); rerollButton.onClick.AddListener(owner.RequestBuildReroll);
-            var rect = (RectTransform)skipUpgradeButton.transform; var clone = (RectTransform)rerollButton.transform;
-            float middle = (rect.anchorMin.x + rect.anchorMax.x) * .5f;
-            BeachUILayout.Region(clone, new Vector2(middle + .015f, rect.anchorMin.y), rect.anchorMax);
-            BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - .015f, rect.anchorMax.y));
+            skipUpgradeButton.onClick.AddListener(owner.SkipUpgrade);
+        }
+
+        if (skipUpgradeButton != null)
+        {
+            rerollButton = Instantiate(skipUpgradeButton, skipUpgradeButton.transform.parent);
+            rerollButton.name = "BuildReroll";
+            rerollButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            rerollButton.onClick.AddListener(owner.RequestBuildReroll);
+            var rect = (RectTransform)skipUpgradeButton.transform;
+            var clone = (RectTransform)rerollButton.transform;
+            float middle = (rect.anchorMin.x + rect.anchorMax.x) * 0.5f;
+            BeachUILayout.Region(clone, new Vector2(middle + 0.015f, rect.anchorMin.y), rect.anchorMax);
+            BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - 0.015f, rect.anchorMax.y));
             BeachUIRewardDecoration.Apply(rerollButton);
             rerollButton.GetComponentInChildren<TextMeshProUGUI>().fontSize = 24f;
         }
-        if (collectSupplyButton != null) collectSupplyButton.onClick.AddListener(CollectInteraction);
-        if (reviveButton != null) reviveButton.onClick.AddListener(owner.RequestRevive);
+
+        if (collectSupplyButton != null)
+        {
+            collectSupplyButton.onClick.AddListener(CollectInteraction);
+        }
+
+        if (reviveButton != null)
+        {
+            reviveButton.onClick.AddListener(owner.RequestRevive);
+        }
+
         if (reviveButton != null)
         {
             adReviveButton = Instantiate(reviveButton, reviveButton.transform.parent);
-            adReviveButton.name = "AdRevive"; adReviveButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            adReviveButton.name = "AdRevive";
+            adReviveButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
             adReviveButton.onClick.AddListener(owner.RequestAdRevive);
             var rect = (RectTransform)reviveButton.transform;
-            float middle = (rect.anchorMin.x + rect.anchorMax.x) * .5f;
+            float middle = (rect.anchorMin.x + rect.anchorMax.x) * 0.5f;
             var adRect = (RectTransform)adReviveButton.transform;
-            BeachUILayout.Region(adRect, new Vector2(middle + .015f, rect.anchorMin.y), rect.anchorMax);
-            BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - .015f, rect.anchorMax.y));
+            BeachUILayout.Region(adRect, new Vector2(middle + 0.015f, rect.anchorMin.y), rect.anchorMax);
+            BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - 0.015f, rect.anchorMax.y));
             BeachUIRewardDecoration.Apply(adReviveButton);
         }
-        if (declineReviveButton != null) declineReviveButton.onClick.AddListener(owner.DeclineRevive);
+
+        if (declineReviveButton != null)
+        {
+            declineReviveButton.onClick.AddListener(owner.DeclineRevive);
+        }
+
         BindHealthRecovery(owner);
         crystalConfirmation = new BeachCrystalConfirmation(revivePanel, reviveDetail, reviveButton, declineReviveButton);
         if (collectSupplyButton != null)
         {
-            ammoRefillButton = Instantiate(collectSupplyButton, collectSupplyButton.transform.parent); ammoRefillButton.name = "RefillAmmo";
-            var inheritedHold = ammoRefillButton.GetComponent<BeachInteractionHold>(); if (inheritedHold != null) inheritedHold.enabled = false;
-            ammoRefillButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent(); ammoRefillButton.onClick.AddListener(owner.ReopenAmmoRefill);
+            ammoRefillButton = Instantiate(collectSupplyButton, collectSupplyButton.transform.parent);
+            ammoRefillButton.name = "RefillAmmo";
+            var inheritedHold = ammoRefillButton.GetComponent<BeachInteractionHold>();
+            if (inheritedHold != null)
+            {
+                inheritedHold.enabled = false;
+            }
+
+            ammoRefillButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+            ammoRefillButton.onClick.AddListener(owner.ReopenAmmoRefill);
             var rect = (RectTransform)ammoRefillButton.transform;
-            rect.localScale = Vector3.one; ammoRefillButton.GetComponent<BeachButtonMotion>().SetBaseScale(Vector3.one);
-            rect.anchorMin = rect.anchorMax = Vector2.zero; rect.pivot = new Vector2(.5f,.5f);
-            rect.anchoredPosition = new Vector2(322f,70f); rect.sizeDelta = new Vector2(108f,96f);
+            rect.localScale = Vector3.one;
+            ammoRefillButton.GetComponent<BeachButtonMotion>().SetBaseScale(Vector3.one);
+            rect.anchorMin = rect.anchorMax = Vector2.zero;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = new Vector2(322f, 70f);
+            rect.sizeDelta = new Vector2(108f, 96f);
             var frame = collectSupplyButton.transform.parent.Find("AbilityEnergy/DashEnergy/Refill").GetComponent<UnityEngine.UI.Image>();
-            ammoRefillButton.image.sprite = frame.sprite; ammoRefillButton.image.type = UnityEngine.UI.Image.Type.Sliced; ammoRefillButton.image.pixelsPerUnitMultiplier = 2f;
-            var inheritedIcon = ammoRefillButton.transform.Find("IdentityIcon"); if (inheritedIcon != null) inheritedIcon.gameObject.SetActive(false);
+            ammoRefillButton.image.sprite = frame.sprite;
+            ammoRefillButton.image.type = UnityEngine.UI.Image.Type.Sliced;
+            ammoRefillButton.image.pixelsPerUnitMultiplier = 2f;
+            var inheritedIcon = ammoRefillButton.transform.Find("IdentityIcon");
+            if (inheritedIcon != null)
+            {
+                inheritedIcon.gameObject.SetActive(false);
+            }
+
             UnityEngine.UI.Image sourceIcon = null;
             foreach (var image in collectSupplyButton.transform.parent.Find("Reload").GetComponentsInChildren<UnityEngine.UI.Image>(true))
-                if (image.name == "ActionIcon") { sourceIcon = image; break; }
-            var icon = Instantiate(sourceIcon,ammoRefillButton.transform);
-            icon.name = "ActionIcon"; icon.raycastTarget = false; icon.preserveAspect = true;
-            BeachUILayout.Region((RectTransform)icon.transform,new Vector2(.30f,.52f),new Vector2(.70f,.86f));
+            {
+                if (image.name == "ActionIcon")
+                {
+                    sourceIcon = image;
+                    break;
+                }
+            }
+
+            var icon = Instantiate(sourceIcon, ammoRefillButton.transform);
+            icon.name = "ActionIcon";
+            icon.raycastTarget = false;
+            icon.preserveAspect = true;
+            BeachUILayout.Region((RectTransform)icon.transform, new Vector2(0.30f, 0.52f), new Vector2(0.70f, 0.86f));
             var label = ammoRefillButton.GetComponentInChildren<TextMeshProUGUI>();
-            label.text = "补充弹药\n<size=80%>" + BeachEconomy.AmmoCost + " 金币</size>"; label.enableAutoSizing = true; label.fontSize = label.fontSizeMax = 16f; label.fontSizeMin = 14f;
-            label.color = new Color(1f,.96f,.87f); label.margin = Vector4.zero; label.enableWordWrapping = false;
-            BeachUILayout.Region(label.rectTransform,new Vector2(.04f,.04f),new Vector2(.96f,.49f));
+            label.text = "补充弹药\n<size=80%>" + BeachEconomy.AmmoCost + " 金币</size>";
+            label.enableAutoSizing = true;
+            label.fontSize = label.fontSizeMax = 16f;
+            label.fontSizeMin = 14f;
+            label.color = new Color(1f, 0.96f, 0.87f);
+            label.margin = Vector4.zero;
+            label.enableWordWrapping = false;
+            BeachUILayout.Region(label.rectTransform, new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.49f));
             ammoRefillButton.gameObject.SetActive(false);
             GetComponent<BeachHUDLayout>().Refresh();
         }
+
         if (collectSupplyButton != null)
         {
             interactionHold = collectSupplyButton.GetComponent<BeachInteractionHold>();
-            if (interactionHold != null) interactionHold.Bind(owner);
+            if (interactionHold != null)
+            {
+                interactionHold.Bind(owner);
+            }
         }
+
         foreach (var label in new[] { waveLabel, encounterLabel })
         {
-            label.enableAutoSizing = true; label.fontSizeMax = label.fontSize; label.fontSizeMin = Mathf.Min(label.fontSizeMin,18f);
-            label.enableWordWrapping = true; label.overflowMode = TextOverflowModes.Ellipsis;
+            label.enableAutoSizing = true;
+            label.fontSizeMax = label.fontSize;
+            label.fontSizeMin = Mathf.Min(label.fontSizeMin, 18f);
+            label.enableWordWrapping = true;
+            label.overflowMode = TextOverflowModes.Ellipsis;
         }
-        if (supplyButtons != null) for (int i = 0; i < supplyButtons.Length; i++)
-        { int index = i; supplyButtons[i].onClick.AddListener(() => owner.ChooseSupply(index)); }
-        if (supplyAdButton != null) supplyAdButton.onClick.AddListener(owner.RequestAmmoReward);
+
+        if (supplyButtons != null)
+        {
+            for (int i = 0; i < supplyButtons.Length; i++)
+            {
+                int index = i;
+                supplyButtons[i].onClick.AddListener(() => owner.ChooseSupply(index));
+            }
+        }
+
+        if (supplyAdButton != null)
+        {
+            supplyAdButton.onClick.AddListener(owner.RequestAmmoReward);
+        }
+
         for (int i = 0; i < upgradeButtons.Length; i++)
         {
             int index = i;
             upgradeButtons[i].onClick.AddListener(() => owner.ChooseUpgrade(index));
         }
-        var skin = GetComponent<BeachBreezeSkin>(); if (skin != null) skin.ApplyRuntimeButtons();
+
+        var skin = GetComponent<BeachBreezeSkin>();
+        if (skin != null)
+        {
+            skin.ApplyRuntimeButtons();
+        }
     }
 
     public void Show(BeachRunModel run, BeachProgress progress, BeachUpgrade[] legacy)
-    { var cards = new BeachBuild[legacy.Length]; for (int i = 0; i < cards.Length; i++) cards[i] = (BeachBuild)(int)legacy[i]; Show(run,progress,cards); }
+    {
+        var cards = new BeachBuild[legacy.Length];
+        for (int i = 0; i < cards.Length; i++)
+        {
+            cards[i] = (BeachBuild)(int)legacy[i];
+        }
+
+        Show(run, progress, cards);
+    }
+
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
     {
-        if(run.Phase!=BeachRunPhase.Paused && controlsEditor!=null && controlsEditor.IsOpen)controlsEditor.Close();
-        if (run.Phase != BeachRunPhase.Combat && interactionHold != null) interactionHold.Cancel();
+        if (run.Phase != BeachRunPhase.Paused && controlsEditor != null && controlsEditor.IsOpen)
+        {
+            controlsEditor.Close();
+        }
+
+        if (run.Phase != BeachRunPhase.Combat && interactionHold != null)
+        {
+            interactionHold.Cancel();
+        }
+
         BeachUITransition.Set(gameplayHud, run.Phase == BeachRunPhase.Combat);
         BeachUITransition.Set(menuPanel, run.Phase == BeachRunPhase.Menu);
         BeachUITransition.Set(upgradePanel, run.Phase == BeachRunPhase.Upgrade);
@@ -197,29 +430,46 @@ public sealed class BeachRunUI : MonoBehaviour
         BeachUITransition.Set(supplyPanel, run.Phase == BeachRunPhase.Supply);
         BeachUITransition.Set(revivePanel, run.Phase == BeachRunPhase.Revive);
         BeachUITransition.Set(healthRecoveryPanel, false);
-        if (saveStatus != null) saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
-        shownProgress = progress; UpdateWallet(run);
+        if (saveStatus != null)
+        {
+            saveStatus.text = BeachProgressStore.Status + (string.IsNullOrEmpty(BeachProfileStore.Status) ? "" : "\n" + BeachProfileStore.Status);
+        }
+
+        shownProgress = progress;
+        UpdateWallet(run);
         int shownWeapon = controller != null ? controller.EquippedWeapon : BeachEconomy.SelectedWeapon(progress);
-        menuDetail.text = BeachWeaponCatalog.Title(shownWeapon) + " · 熟练度 " + progress.Mastery(shownWeapon) + "/3"
-            + "\n金币强化装备 · 海晶解锁收藏 · 构筑仅本局生效";
+        menuDetail.text = BeachWeaponCatalog.Title(shownWeapon) + " · 熟练度 " + progress.Mastery(shownWeapon) + "/3" + "\n金币强化装备 · 海晶解锁收藏 · 构筑仅本局生效";
         SetUpgradeButton(menuUpgradeButton, progress);
         SetUpgradeButton(resultUpgradeButton, progress);
         resultUpgradeButton.gameObject.SetActive(!run.IsTacticalPrototype);
         if (run.Phase == BeachRunPhase.Upgrade)
         {
-            if (stageHint != null) stageHint.text = "阶段 " + run.Wave + "/3 完成 · 本阶段仅选一次\n可用金币 " + progress.Coins + " · 可购买一张或跳过";
-            if (stageHint != null && run.IsTacticalPrototype) stageHint.text = "战术试玩 · 构筑免费\n仅本次试玩生效 · 可选一张或跳过";
+            if (stageHint != null)
+            {
+                stageHint.text = "阶段 " + run.Wave + "/3 完成 · 本阶段仅选一次\n可用金币 " + progress.Coins + " · 可购买一张或跳过";
+            }
+
+            if (stageHint != null && run.IsTacticalPrototype)
+            {
+                stageHint.text = "战术试玩 · 构筑免费\n仅本次试玩生效 · 可选一张或跳过";
+            }
+
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
                 bool recovery = i == choices.Length;
-                if (recovery && (controller == null || !controller.OffersRecovery)) { upgradeButtons[i].gameObject.SetActive(false); continue; }
+                if (recovery && (controller == null || !controller.OffersRecovery))
+                {
+                    upgradeButtons[i].gameObject.SetActive(false);
+                    continue;
+                }
+
                 upgradeButtons[i].gameObject.SetActive(true);
                 BeachBuild choice = recovery ? BeachBuild.Recovery : choices[i];
                 BeachUIVariant.Build(upgradeButtons[i], choice);
-                upgradeLabels[i].text = "<b>" + BeachBuildState.Title(choice) + "</b>\n<size=80%>" + BeachBuildState.Description(choice)
-                    + "\n" + (recovery ? "免费 · 立即恢复" : run.IsTacticalPrototype ? "试玩免费 · 本局有效" : BeachEconomy.BuildCost(choice) + " 金币 · 本局有效") + "</size>";
+                upgradeLabels[i].text = "<b>" + BeachBuildState.Title(choice) + "</b>\n<size=80%>" + BeachBuildState.Description(choice) + "\n" + (recovery ? "免费 · 立即恢复" : run.IsTacticalPrototype ? "试玩免费 · 本局有效" : BeachEconomy.BuildCost(choice) + " 金币 · 本局有效") + "</size>";
                 upgradeButtons[i].interactable = run.IsTacticalPrototype || progress.Coins >= BeachEconomy.BuildCost(choice);
             }
+
             LayoutBuildCards(controller != null && controller.OffersRecovery);
             if (rerollButton != null)
             {
@@ -229,8 +479,17 @@ public sealed class BeachRunUI : MonoBehaviour
                 rerollButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
             }
         }
-        if (checkpointHint != null) checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 退出后从本章开始\n未完成本章，获取的金币不会入账";
-        if (checkpointHint != null && run.IsTacticalPrototype) checkpointHint.text = "战术试玩 · 返回营地后重新开始";
+
+        if (checkpointHint != null)
+        {
+            checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 退出后从本章开始\n未完成本章，获取的金币不会入账";
+        }
+
+        if (checkpointHint != null && run.IsTacticalPrototype)
+        {
+            checkpointHint.text = "战术试玩 · 返回营地后重新开始";
+        }
+
         if (run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
         {
             LayoutResultActions();
@@ -238,10 +497,12 @@ public sealed class BeachRunUI : MonoBehaviour
             bool final = run.Chapter == BeachChapterCatalog.ChapterCount;
             resultTitle.text = victory ? (final ? "海岸远征全部完成！" : "本章挑战完成！") : "任务失败";
             restartButton.GetComponentInChildren<TextMeshProUGUI>().text = victory ? (final ? "返回营地" : "下一章 · " + (run.Chapter + 1)) : "重新挑战本章";
-            resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n"
-                + (victory ? "本章金币 +" + run.EarnedCoins + " · " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示") : "本局获得的金币不予结算\n金币余额已恢复为 " + progress.Coins)
-                + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
-            if (victory && controller != null && controller.MilestoneReward > 0) resultDetail.text += "\n里程碑首通 · 海晶 +1";
+            resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n" + (victory ? "本章金币 +" + run.EarnedCoins + " · " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示") : "本局获得的金币不予结算\n金币余额已恢复为 " + progress.Coins) + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
+            if (victory && controller != null && controller.MilestoneReward > 0)
+            {
+                resultDetail.text += "\n里程碑首通 · 海晶 +1";
+            }
+
             resultAdButton.gameObject.SetActive(victory);
             resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "额外金币 +50%\n<size=75%>视频 · +" + run.EarnedCoins / 2 + " 金币</size>";
             resultAdButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
@@ -255,7 +516,9 @@ public sealed class BeachRunUI : MonoBehaviour
         }
         // Remove stale selection so holding Enter cannot activate a hidden menu button.
         if (UnityEngine.EventSystems.EventSystem.current != null)
+        {
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+        }
     }
 
     private void SetUpgradeButton(UnityEngine.UI.Button button, BeachProgress progress)
@@ -271,104 +534,175 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         if (shownProgress == null || walletLabel == null) return;
         bool pending = run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Upgrade || run.Phase == BeachRunPhase.Paused || run.Phase == BeachRunPhase.Supply;
-        int earned = pending && !run.IsTacticalPrototype ? run.EarnedCoins : 0, coins = shownProgress.Coins + earned;
+        int earned = pending && !run.IsTacticalPrototype ? run.EarnedCoins : 0;
+        int coins = shownProgress.Coins + earned;
         if (shownCoins == coins && shownEarnedCoins == earned && shownCrystals == shownProgress.Crystals) return;
-        shownCoins = coins; shownEarnedCoins = earned; shownCrystals = shownProgress.Crystals;
+        shownCoins = coins;
+        shownEarnedCoins = earned;
+        shownCrystals = shownProgress.Crystals;
         walletLabel.enableAutoSizing = true;
         walletLabel.text = "金币 " + coins + " · 海晶 " + shownCrystals + (earned > 0 ? "\n<size=75%>本局 +" + earned + "</size>" : "");
     }
+
     public void ShowPracticeHint(int training)
     {
         waveLabel.text = "工坊试用 · 暂停可返回营地";
-        if (encounterLabel != null) encounterLabel.text = "免费试射 / 跳台 / 借墙折射 · " + ((training & 1) != 0 ? "折浪完成 " : "") + ((training & 2) != 0 ? "跃浪完成" : "空中命中3次");
+        if (encounterLabel != null)
+        {
+            encounterLabel.text = "免费试射 / 跳台 / 借墙折射 · " + ((training & 1) != 0 ? "折浪完成 " : "") + ((training & 2) != 0 ? "跃浪完成" : "空中命中3次");
+        }
     }
-    public void UpdateEncounter(BeachRunModel run, string objectiveStatus, Vector3 objectivePosition, bool hasObjectiveMarker,
-        int living, int pending, bool needsShore,
-        Transform nearest = null, Transform player = null, Quaternion facing = default(Quaternion))
+
+    public void UpdateEncounter(
+        BeachRunModel run,
+        string objectiveStatus,
+        Vector3 objectivePosition,
+        bool hasObjectiveMarker,
+        int living,
+        int pending,
+        bool needsShore,
+        Transform nearest = null,
+        Transform player = null,
+        Quaternion facing = default(Quaternion)
+    )
     {
         UpdateWallet(run);
         if (headingChapter != run.Chapter || headingWave != run.Wave)
         {
-            headingChapter = run.Chapter; headingWave = run.Wave;
-            string title = BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave); int divider = title.IndexOf('·');
-            if (divider >= 0) title = title.Substring(0,divider).Trim();
+            headingChapter = run.Chapter;
+            headingWave = run.Wave;
+            string title = BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave);
+            int divider = title.IndexOf('·');
+            if (divider >= 0)
+            {
+                title = title.Substring(0, divider).Trim();
+            }
+
             missionHeading = title + " · 阶段 " + run.Wave + "/3";
-            if (run.IsTacticalPrototype) missionHeading = "战术试玩 · 港口夺药";
+            if (run.IsTacticalPrototype)
+            {
+                missionHeading = "战术试玩 · 港口夺药";
+            }
+
             RefreshHeading();
         }
+
         int total = run.LandCount + run.WaterCount;
-        if (objectiveText != objectiveStatus || objectiveLiving != living || objectivePending != pending
-            || objectiveTotal != total || objectiveBoss != run.BossTier || objectiveNeedsShore != needsShore)
+        if (objectiveText != objectiveStatus || objectiveLiving != living || objectivePending != pending || objectiveTotal != total || objectiveBoss != run.BossTier || objectiveNeedsShore != needsShore)
         {
-        objectiveText = objectiveStatus; objectiveLiving = living; objectivePending = pending;
-        objectiveTotal = total; objectiveBoss = run.BossTier; objectiveNeedsShore = needsShore;
-        string compact = objectiveStatus.Replace("站进蓝色大圈守住信标", "蓝圈守点")
-            .Replace(" · 靠近光圈完成占领", "").Replace(" · 跟随蓝色岸线标记", "")
-            .Replace("走近蓝光补给箱 · 回收", "走近蓝箱 · 回收").Replace("射击蓝光设施 · 摧毁", "射击蓝设施 · 摧毁")
-            .Replace("蓝圈内守住 ", "蓝圈守").Replace("先清除圈内敌人", "圈内先清敌")
-            .Replace(" · 蓝圈守", " 蓝圈守").Replace(" · 圈内先清敌", " 圈内先清敌")
-            .Replace("走近蓝箱搬运物资", "走近搬运").Replace("走近蓝箱回收补给", "走近回收")
-            .Replace("射击摧毁敌方设施", "射击摧毁设施").Replace("前往蓝圈撤离点", "穿过蓝圈")
-            .Replace("跟随蓝色岸线 · ", "").Replace("继续护航 · 前往蓝色标记", "沿蓝色岸线跟船")
-            .Replace("重创减速 · 请维修", "靠近维修船只")
-            .Replace("在区域内生存", "区域生存").Replace("目标完成 · 选择强化后进入下一阶段", "目标完成 · 下一步选择强化")
-            .Replace(" · 限时 ", " · 限时").Replace(" 秒", "秒").Replace(" / ", "/");
-        if (run.BossTier > 0) compact = "击败区域 Boss";
-        else if (objectiveStatus == "清除本阶段全部敌人") compact = "击败敌人 " + Mathf.Clamp(total - living - pending, 0, total) + " / " + total;
-        compactObjective = "当前目标 · " + (needsShore ? "回岸 · " : "") + compact;
+            objectiveText = objectiveStatus;
+            objectiveLiving = living;
+            objectivePending = pending;
+            objectiveTotal = total;
+            objectiveBoss = run.BossTier;
+            objectiveNeedsShore = needsShore;
+            string compact = objectiveStatus.Replace("站进蓝色大圈守住信标", "蓝圈守点").Replace(" · 靠近光圈完成占领", "").Replace(" · 跟随蓝色岸线标记", "").Replace("走近蓝光补给箱 · 回收", "走近蓝箱 · 回收").Replace("射击蓝光设施 · 摧毁", "射击蓝设施 · 摧毁").Replace("蓝圈内守住 ", "蓝圈守").Replace("先清除圈内敌人", "圈内先清敌").Replace(" · 蓝圈守", " 蓝圈守").Replace(" · 圈内先清敌", " 圈内先清敌").Replace("走近蓝箱搬运物资", "走近搬运").Replace("走近蓝箱回收补给", "走近回收").Replace("射击摧毁敌方设施", "射击摧毁设施").Replace("前往蓝圈撤离点", "穿过蓝圈").Replace("跟随蓝色岸线 · ", "").Replace("继续护航 · 前往蓝色标记", "沿蓝色岸线跟船").Replace("重创减速 · 请维修", "靠近维修船只").Replace("在区域内生存", "区域生存").Replace("目标完成 · 选择强化后进入下一阶段", "目标完成 · 下一步选择强化").Replace(" · 限时 ", " · 限时").Replace(" 秒", "秒").Replace(" / ", "/");
+            if (run.BossTier > 0)
+            {
+                compact = "击败区域 Boss";
+            }
+            else if (objectiveStatus == "清除本阶段全部敌人")
+            {
+                compact = "击败敌人 " + Mathf.Clamp(total - living - pending, 0, total) + " / " + total;
+            }
+
+            compactObjective = "当前目标 · " + (needsShore ? "回岸 · " : "") + compact;
         }
-        if (objectiveGuide != null) objectiveGuide.Track(hasObjectiveMarker, objectivePosition, player);
-        string direction = ""; int distance = -1;
+
+        if (objectiveGuide != null)
+        {
+            objectiveGuide.Track(hasObjectiveMarker, objectivePosition, player);
+        }
+
+        string direction = "";
+        int distance = -1;
         bool showDirection = player != null && (hasObjectiveMarker || !needsShore && nearest != null);
         if (showDirection)
         {
-            Vector3 delta = (hasObjectiveMarker ? objectivePosition : nearest.position) - player.position; delta.y = 0f;
+            Vector3 delta = (hasObjectiveMarker ? objectivePosition : nearest.position) - player.position;
+            delta.y = 0f;
             float angle = Vector3.SignedAngle(facing * Vector3.forward, delta, Vector3.up);
             direction = Mathf.Abs(angle) > 120f ? "身后" : angle > 35f ? "右侧" : angle < -35f ? "左侧" : "前方";
             distance = Mathf.CeilToInt(delta.magnitude);
         }
+
         if (writtenObjective != compactObjective || writtenDirection != direction || writtenDistance != distance)
         {
-            writtenObjective = compactObjective; writtenDirection = direction; writtenDistance = distance;
+            writtenObjective = compactObjective;
+            writtenDirection = direction;
+            writtenDistance = distance;
             encounterLabel.text = compactObjective + (showDirection ? " · " + direction + distance + "m" : "");
         }
     }
 
-    public void UpdateEncounter(BeachRunModel run, int living, int pending, bool needsShore,
-        Transform nearest = null, Transform player = null, Quaternion facing = default(Quaternion))
+    public void UpdateEncounter(
+        BeachRunModel run,
+        int living,
+        int pending,
+        bool needsShore,
+        Transform nearest = null,
+        Transform player = null,
+        Quaternion facing = default(Quaternion)
+    )
     {
         UpdateEncounter(run, "清除本阶段全部敌人", Vector3.zero, false, living, pending, needsShore, nearest, player, facing);
     }
 
     private void LayoutResultActions()
     {
-        BeachUILayout.Region((RectTransform)restartButton.transform, new Vector2(.08f,.27f), new Vector2(.47f,.43f));
-        BeachUILayout.Region((RectTransform)resultAdButton.transform, new Vector2(.53f,.27f), new Vector2(.92f,.43f));
-        BeachUILayout.Region((RectTransform)resultMenuButton.transform, new Vector2(.08f,.07f), new Vector2(.47f,.21f));
-        BeachUILayout.Region((RectTransform)resultUpgradeButton.transform, new Vector2(.53f,.07f), new Vector2(.92f,.21f));
+        BeachUILayout.Region((RectTransform)restartButton.transform, new Vector2(0.08f, 0.27f), new Vector2(0.47f, 0.43f));
+        BeachUILayout.Region((RectTransform)resultAdButton.transform, new Vector2(0.53f, 0.27f), new Vector2(0.92f, 0.43f));
+        BeachUILayout.Region((RectTransform)resultMenuButton.transform, new Vector2(0.08f, 0.07f), new Vector2(0.47f, 0.21f));
+        BeachUILayout.Region((RectTransform)resultUpgradeButton.transform, new Vector2(0.53f, 0.07f), new Vector2(0.92f, 0.21f));
     }
+
     private void LayoutBuildCards(bool recovery)
     {
         if (cardMin == null) return;
         if (!recovery)
         {
-            for (int i = 0; i < 3; i++) BeachUILayout.Region((RectTransform)upgradeButtons[i].transform, cardMin[i], cardMax[i]);
+            for (int i = 0; i < 3; i++)
+            {
+                BeachUILayout.Region((RectTransform)upgradeButtons[i].transform, cardMin[i], cardMax[i]);
+            }
+
             return;
         }
-        float left = cardMin[0].x, right = cardMax[2].x, gap = .015f, width = (right - left - gap * 3f) / 4f;
-        for (int i = 0; i < 4; i++) BeachUILayout.Region((RectTransform)upgradeButtons[i].transform,
-            new Vector2(left + i * (width + gap), cardMin[0].y), new Vector2(left + i * (width + gap) + width, cardMax[0].y));
+
+        float left = cardMin[0].x;
+        float right = cardMax[2].x;
+        float gap = 0.015f;
+        float width = (right - left - gap * 3f) / 4f;
+        for (int i = 0; i < 4; i++)
+        {
+            BeachUILayout.Region(
+                (RectTransform)upgradeButtons[i].transform,
+                new Vector2(left + i * (width + gap), cardMin[0].y),
+                new Vector2(left + i * (width + gap) + width, cardMax[0].y)
+            );
+        }
     }
+
     public void ShowBuildPaymentError()
-    { if (stageHint != null) stageHint.text = "金币不足或保存失败 · 未购买卡片\n可重新选择或跳过"; }
+    {
+        if (stageHint != null)
+        {
+            stageHint.text = "金币不足或保存失败 · 未购买卡片\n可重新选择或跳过";
+        }
+    }
 
     private void BindHealthRecovery(BeachRunController owner)
     {
         if (revivePanel == null || adReviveButton == null || declineReviveButton == null) return;
-        healthRecoveryPanel = Instantiate(revivePanel, revivePanel.transform.parent); healthRecoveryPanel.name = "HealthRecoveryPanel";
+        healthRecoveryPanel = Instantiate(revivePanel, revivePanel.transform.parent);
+        healthRecoveryPanel.name = "HealthRecoveryPanel";
         healthRecoveryPanel.SetActive(false);
         var heading = healthRecoveryPanel.transform.Find("Card/Title");
-        if (heading != null) heading.GetComponent<TextMeshProUGUI>().text = "生命恢复";
+        if (heading != null)
+        {
+            heading.GetComponent<TextMeshProUGUI>().text = "生命恢复";
+        }
+
         healthRecoveryTitle = CloneReference(healthRecoveryPanel, reviveCountdown);
         healthRecoveryDetail = CloneReference(healthRecoveryPanel, reviveDetail);
         watchHealthRecoveryButton = CloneReference(healthRecoveryPanel, adReviveButton);
@@ -378,83 +712,138 @@ public sealed class BeachRunUI : MonoBehaviour
             button.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
             button.gameObject.SetActive(button == watchHealthRecoveryButton || button == skipHealthRecoveryButton);
         }
-        watchHealthRecoveryButton.name = "WatchHealthRecovery"; skipHealthRecoveryButton.name = "SkipHealthRecovery";
-        watchHealthRecoveryButton.onClick.AddListener(owner.RequestHealthRecovery); skipHealthRecoveryButton.onClick.AddListener(owner.DismissHealthRecovery);
-        BeachUILayout.Region((RectTransform)watchHealthRecoveryButton.transform, new Vector2(.08f,.08f), new Vector2(.48f,.27f));
-        BeachUILayout.Region((RectTransform)skipHealthRecoveryButton.transform, new Vector2(.52f,.08f), new Vector2(.92f,.27f));
+
+        watchHealthRecoveryButton.name = "WatchHealthRecovery";
+        skipHealthRecoveryButton.name = "SkipHealthRecovery";
+        watchHealthRecoveryButton.onClick.AddListener(owner.RequestHealthRecovery);
+        skipHealthRecoveryButton.onClick.AddListener(owner.DismissHealthRecovery);
+        BeachUILayout.Region((RectTransform)watchHealthRecoveryButton.transform, new Vector2(0.08f, 0.08f), new Vector2(0.48f, 0.27f));
+        BeachUILayout.Region((RectTransform)skipHealthRecoveryButton.transform, new Vector2(0.52f, 0.08f), new Vector2(0.92f, 0.27f));
         watchHealthRecoveryButton.GetComponentInChildren<TextMeshProUGUI>().text = "观看广告\n<size=75%>恢复至满血</size>";
         skipHealthRecoveryButton.GetComponentInChildren<TextMeshProUGUI>().text = "暂不恢复";
     }
+
     private static T CloneReference<T>(GameObject clone, T original) where T : Component
     {
         if (original == null) return null;
-        foreach (var component in clone.GetComponentsInChildren<T>(true)) if (component.name == original.name) return component;
+        foreach (var component in clone.GetComponentsInChildren<T>(true))
+        {
+            if (component.name == original.name) return component;
+        }
+
         return null;
     }
+
     public void ShowHealthRecovery(bool canWatch, string message = null)
     {
         if (healthRecoveryPanel == null) return;
         BeachUITransition.Set(pausePanel, false);
-        healthRecoveryPanel.transform.SetAsLastSibling(); BeachUITransition.Set(healthRecoveryPanel, true);
-        if (healthRecoveryTitle != null) healthRecoveryTitle.text = "生命危急";
-        if (healthRecoveryDetail != null) healthRecoveryDetail.text = "生命低于 20 · 每阶段提示一次\n完整观看广告后恢复至满血\n" + (string.IsNullOrEmpty(message) ? canWatch ? "可关闭继续战斗" : "视频暂不可用 · 可关闭继续战斗" : message);
+        healthRecoveryPanel.transform.SetAsLastSibling();
+        BeachUITransition.Set(healthRecoveryPanel, true);
+        if (healthRecoveryTitle != null)
+        {
+            healthRecoveryTitle.text = "生命危急";
+        }
+
+        if (healthRecoveryDetail != null)
+        {
+            healthRecoveryDetail.text = "生命低于 20 · 每阶段提示一次\n完整观看广告后恢复至满血\n" + (string.IsNullOrEmpty(message) ? canWatch ? "可关闭继续战斗" : "视频暂不可用 · 可关闭继续战斗" : message);
+        }
+
         watchHealthRecoveryButton.interactable = canWatch;
     }
 
     private void Update()
     {
-        if (!AdPlaceholderOpen || activeRewardAds == null || !activeRewardAds.Pending || BeachRuntimeCapabilities.DesktopTesting || activeRewardAds.NeedsConsent) return;
-        if (adDetail != null && adDetail.text != activeRewardAds.StatusMessage) adDetail.text = activeRewardAds.StatusMessage;
-        if (simulateAdButton != null && simulateAdButton.gameObject.activeSelf) simulateAdButton.gameObject.SetActive(false);
+        if (!AdPlaceholderOpen || activeRewardAds == null || !activeRewardAds.Pending || BeachRuntimeCapabilities.DesktopTesting || activeRewardAds.NeedsConsent)
+        {
+            return;
+        }
+
+        if (adDetail != null && adDetail.text != activeRewardAds.StatusMessage)
+        {
+            adDetail.text = activeRewardAds.StatusMessage;
+        }
+
+        if (simulateAdButton != null && simulateAdButton.gameObject.activeSelf)
+        {
+            simulateAdButton.gameObject.SetActive(false);
+        }
     }
 
-    public void UpdateGuidance(string tutorial,string arrival)
+    public void UpdateGuidance(string tutorial, string arrival)
     {
         // Guidance must never erase the mission or its progress.
-        headingHint = !string.IsNullOrEmpty(tutorial) ? tutorial.Contains("摇杆") ? "移动摇杆" : tutorial.Contains("视角") ? "转动镜头"
-            : tutorial.Contains("光圈") ? "移动躲避" : "点击开火" : arrival;
+        headingHint = !string.IsNullOrEmpty(tutorial) ? tutorial.Contains("摇杆") ? "移动摇杆" : tutorial.Contains("视角") ? "转动镜头" : tutorial.Contains("光圈") ? "移动躲避" : "点击开火" : arrival;
         RefreshHeading();
     }
+
     private void RefreshHeading()
     {
         if (writtenHeading == missionHeading && writtenHint == headingHint) return;
-        writtenHeading = missionHeading; writtenHint = headingHint;
+        writtenHeading = missionHeading;
+        writtenHint = headingHint;
         waveLabel.text = missionHeading + (string.IsNullOrEmpty(headingHint) ? "" : " · " + headingHint);
     }
 
     public void ShowAdPlaceholder()
     {
         BeachAdErrorText.Restore(adDetail);
-        if (adDetail != null) adDetail.text = "广告暂未开放，请稍后再来\n可以继续自由游玩";
-        if (simulateAdButton != null) simulateAdButton.gameObject.SetActive(false);
+        if (adDetail != null)
+        {
+            adDetail.text = "广告暂未开放，请稍后再来\n可以继续自由游玩";
+        }
+
+        if (simulateAdButton != null)
+        {
+            simulateAdButton.gameObject.SetActive(false);
+        }
+
         BeachUITransition.Set(adPanel, true);
         if (UnityEngine.EventSystems.EventSystem.current != null)
+        {
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+        }
     }
+
     public void HideAdPlaceholder()
     {
         activeRewardAds = null;
         BeachUITransition.Set(adPanel, false);
     }
+
     public void SetReviveOffer(bool first, bool configured, int crystals = int.MaxValue)
     {
         bool affordable = crystals >= BeachEconomy.ReviveCrystalCost;
-        if (reviveDetail != null) reviveDetail.text = "2 海晶或观看视频 · 分别限本章一次\n恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒\n当前 " + crystals + " 海晶\n任务失败时，本局获得的金币不予结算";
+        if (reviveDetail != null)
+        {
+            reviveDetail.text = "2 海晶或观看视频 · 分别限本章一次\n恢复 50% 生命 · 保留本次战斗进度 · 保护 3 秒\n当前 " + crystals + " 海晶\n任务失败时，本局获得的金币不予结算";
+        }
+
         if (reviveButton != null)
         {
             reviveButton.interactable = first && affordable;
             reviveButton.GetComponentInChildren<TextMeshProUGUI>().text = first ? "2 海晶复活\n<size=75%>恢复 50% 生命</size>" : "海晶救援已使用";
         }
+
         if (adReviveButton != null)
         {
             adReviveButton.interactable = configured;
             adReviveButton.GetComponentInChildren<TextMeshProUGUI>().text = configured ? "视频复活\n<size=75%>50% 生命 · 1 次</size>" : "视频救援不可用";
             adReviveButton.gameObject.SetActive(controller == null || !controller.Run.IsTacticalPrototype);
         }
+
         if (controller != null && controller.Run.IsTacticalPrototype)
         {
-            if (reviveDetail != null) reviveDetail.text = "试玩可免费复活一次 · 恢复 50% 生命\n保留任务进度 · 保护 3 秒";
-            if (reviveButton != null) reviveButton.GetComponentInChildren<TextMeshProUGUI>().text = first ? "试玩免费复活" : "试玩救援已使用";
+            if (reviveDetail != null)
+            {
+                reviveDetail.text = "试玩可免费复活一次 · 恢复 50% 生命\n保留任务进度 · 保护 3 秒";
+            }
+
+            if (reviveButton != null)
+            {
+                reviveButton.GetComponentInChildren<TextMeshProUGUI>().text = first ? "试玩免费复活" : "试玩救援已使用";
+            }
         }
     }
 
@@ -462,52 +851,99 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         BeachAdErrorText.Restore(adDetail);
         activeRewardAds = ads;
-        if (adPanel != null) adPanel.transform.SetAsLastSibling();
+        if (adPanel != null)
+        {
+            adPanel.transform.SetAsLastSibling();
+        }
+
         BeachUITransition.Set(adPanel, true);
-        if (adDetail != null) adDetail.text = BeachRuntimeCapabilities.DesktopTesting
-            ? "编辑器广告测试\n模拟完整观看才发奖 · 取消不发奖"
-            : reward + "\n正在准备激励视频 · 取消不发奖";
+        if (adDetail != null)
+        {
+            adDetail.text = BeachRuntimeCapabilities.DesktopTesting ? "编辑器广告测试\n模拟完整观看才发奖 · 取消不发奖" : reward + "\n正在准备激励视频 · 取消不发奖";
+        }
+
         bool consent = ads != null && ads.NeedsConsent;
-        if (consent && adDetail != null) adDetail.text = ads.ConsentNotice;
+        if (consent && adDetail != null)
+        {
+            adDetail.text = ads.ConsentNotice;
+        }
+
         if (simulateAdButton != null)
         {
             simulateAdButton.gameObject.SetActive(BeachRuntimeCapabilities.DesktopTesting || consent);
             simulateAdButton.GetComponentInChildren<TextMeshProUGUI>().text = consent ? "同意并观看" : "模拟完整观看";
         }
     }
+
     public void ShowAdError(string message)
     {
         activeRewardAds = null;
-        if (adPanel != null) adPanel.transform.SetAsLastSibling();
+        if (adPanel != null)
+        {
+            adPanel.transform.SetAsLastSibling();
+        }
+
         BeachUITransition.Set(adPanel, true);
-        if (simulateAdButton != null) simulateAdButton.gameObject.SetActive(false);
+        if (simulateAdButton != null)
+        {
+            simulateAdButton.gameObject.SetActive(false);
+        }
+
         BeachAdErrorText.Show(adDetail, message);
     }
-    public void ShowSupply(PlayerCombat combat, Health health, PlayerWaterRefuge refuge, string message, bool ammoOnly = false, int coins = int.MaxValue, int crystals = int.MaxValue)
+
+    public void ShowSupply(
+        PlayerCombat combat,
+        Health health,
+        PlayerWaterRefuge refuge,
+        string message,
+        bool ammoOnly = false,
+        int coins = int.MaxValue,
+        int crystals = int.MaxValue
+    )
     {
         if (supplyPanel == null) return;
         AmmoOnlySupply = ammoOnly;
         BeachUITransition.Set(supplyPanel, true);
         var card = (RectTransform)supplyPanel.transform.Find("Card");
         Vector2 available = ((RectTransform)supplyPanel.transform.parent).rect.size;
-        card.sizeDelta = new Vector2(Mathf.Min(ammoOnly ? 580f : 860f, available.x * 0.84f), Mathf.Min(ammoOnly ? 420f : 560f, available.y * 0.80f));
+        card.sizeDelta = new Vector2(
+            Mathf.Min(ammoOnly ? 580f : 860f, available.x * 0.84f),
+            Mathf.Min(ammoOnly ? 420f : 560f, available.y * 0.80f)
+        );
         card.Find("Title").GetComponent<TextMeshProUGUI>().text = ammoOnly ? "弹药已用尽" : "海岸补给站";
         supplyDetail.text = message;
         bool prototype = controller != null && controller.Run.IsTacticalPrototype;
-        if (prototype) { supplyDetail.text = "试玩补给免费 · 不扣正式钱包"; coins = crystals = int.MaxValue; }
+        if (prototype)
+        {
+            supplyDetail.text = "试玩补给免费 · 不扣正式钱包";
+            coins = crystals = int.MaxValue;
+        }
+
         supplyLabels[0].text = "弹药补给\n<size=80%>备弹 +" + BeachEconomy.AmmoRefillAmount + "\n当前备弹 " + combat.ReserveAmmo + "\n" + (prototype ? "试玩免费" : BeachEconomy.AmmoCost + " 金币") + "</size>";
         supplyLabels[1].text = "清凉急救\n<size=80%>生命 +" + Mathf.CeilToInt(Mathf.Min(30f, health.MaxHealth - health.CurrentHealth)) + "\n当前生命 " + Mathf.CeilToInt(health.CurrentHealth) + " / " + Mathf.CeilToInt(health.MaxHealth) + "\n" + BeachEconomy.HealingCost + " 金币</size>";
         bool unlocked = refuge != null && refuge.RecoveryUnlocked;
         supplyLabels[2].text = "海水疗愈\n<size=80%>水中慢速回血\n仅本局生效\n" + (unlocked ? "本局已获得" : BeachEconomy.WaterRecoveryCost + " 金币") + "</size>";
-        if (prototype) for (int i = 0; i < supplyLabels.Length; i++) supplyLabels[i].text = supplyLabels[i].text.Replace(BeachEconomy.SupplyCost(i) + " 金币", "试玩免费");
+        if (prototype)
+        {
+            for (int i = 0; i < supplyLabels.Length; i++)
+            {
+                supplyLabels[i].text = supplyLabels[i].text.Replace(BeachEconomy.SupplyCost(i) + " 金币", "试玩免费");
+            }
+        }
+
         int count = 0;
         for (int i = 0; i < supplyButtons.Length; i++)
         {
             bool needed = (!ammoOnly || i == 0) && BeachSupplyRules.CanOffer(i, combat, health, refuge);
             supplyButtons[i].gameObject.SetActive(needed);
             supplyButtons[i].interactable = needed && coins >= BeachEconomy.SupplyCost(i);
-            if (needed) count++;
+            if (needed)
+            {
+                count++;
+            }
         }
+
         BeachUILayout.Row(supplyButtons, new Rect(0.07f, 0.22f, 0.86f, 0.35f));
         bool showAd = ammoOnly && !prototype && supplyButtons[0].gameObject.activeSelf;
         if (supplyAdButton != null)
@@ -515,24 +951,53 @@ public sealed class BeachRunUI : MonoBehaviour
             supplyAdButton.gameObject.SetActive(showAd);
             supplyAdButton.interactable = showAd && controller != null && controller.CanRequestAmmoReward;
             supplyAdButton.GetComponentInChildren<TextMeshProUGUI>().text = "看广告\n<size=80%>免费备弹 +" + BeachEconomy.AmmoRefillAmount + "</size>";
-            BeachUILayout.Region((RectTransform)supplyAdButton.transform, new Vector2(.52f, .22f), new Vector2(.93f, .57f));
+            BeachUILayout.Region((RectTransform)supplyAdButton.transform, new Vector2(0.52f, 0.22f), new Vector2(0.93f, 0.57f));
         }
+
         if (ammoOnly && supplyButtons[0].gameObject.activeSelf)
-            BeachUILayout.Region((RectTransform)supplyButtons[0].transform, new Vector2(showAd && supplyAdButton != null ? .07f : .26f, .22f), new Vector2(showAd && supplyAdButton != null ? .48f : .74f, .57f));
-        if (count == 0) supplyDetail.text = "状态良好 · 暂时不需要补给 · 可以继续战斗";
+        {
+            BeachUILayout.Region(
+                (RectTransform)supplyButtons[0].transform,
+                new Vector2(showAd && supplyAdButton != null ? 0.07f : 0.26f, 0.22f),
+                new Vector2(showAd && supplyAdButton != null ? 0.48f : 0.74f, 0.57f)
+            );
+        }
+
+        if (count == 0)
+        {
+            supplyDetail.text = "状态良好 · 暂时不需要补给 · 可以继续战斗";
+        }
     }
+
     public void ConfirmCrystalPurchase(string title, int cost, int crystals, System.Action confirmed, System.Action cancelled = null)
-    { crystalConfirmation.Open(title, cost, crystals, confirmed, cancelled); }
+    {
+        crystalConfirmation.Open(title, cost, crystals, confirmed, cancelled);
+    }
+
     public void CloseCrystalConfirmation() => crystalConfirmation.Close();
+
     public void UpdateAmmoRefill(bool available)
-    { if (ammoRefillButton != null) BeachUITransition.Set(ammoRefillButton.gameObject, available); }
+    {
+        if (ammoRefillButton != null)
+        {
+            BeachUITransition.Set(ammoRefillButton.gameObject, available);
+        }
+    }
+
     public void UpdateSupplyHint(BeachSupplyDirector supplies, Transform player, PlayerWaterRefuge refuge, Quaternion facing)
     {
         if (waterRecoveryIcon == null) return;
         waterRecoveryIcon.sprite = refuge != null && refuge.RecoveryUnlocked ? waterUnlockedSprite : waterLockedSprite;
         waterRecoveryIcon.color = refuge != null && refuge.IsHealing ? new Color(0.65f, 1f, 0.85f) : Color.white;
     }
-    public void UpdateInteraction(BeachInteractiveProp prop, BeachSupplyDirector supplies, BeachEscortMission escort = null, string operationAction = null, string operationHint = null)
+
+    public void UpdateInteraction(
+        BeachInteractiveProp prop,
+        BeachSupplyDirector supplies,
+        BeachEscortMission escort = null,
+        string operationAction = null,
+        string operationHint = null
+    )
     {
         bool repair = escort != null && escort.CanRepair;
         bool nearby = operationAction != null || repair || prop != null || (supplies != null && supplies.CanCollect);
@@ -540,57 +1005,99 @@ public sealed class BeachRunUI : MonoBehaviour
         if (collectSupplyButton != null)
         {
             BeachUITransition.Set(collectSupplyButton.gameObject, nearby);
-            if (nearby) collectSupplyButton.GetComponentInChildren<TextMeshProUGUI>().text = (operationAction ?? (repair ? "维修护送船" : prop != null ? prop.ActionTitle : "领取补给"))
-                + (BeachRuntimeCapabilities.DesktopTesting ? " [E]" : "");
+            if (nearby)
+            {
+                collectSupplyButton.GetComponentInChildren<TextMeshProUGUI>().text = (operationAction ?? (repair ? "维修护送船" : prop != null ? prop.ActionTitle : "领取补给")) + (BeachRuntimeCapabilities.DesktopTesting ? " [E]" : "");
+            }
         }
+
         if (supplyHint != null)
         {
             BeachUITransition.Set(supplyHint.gameObject, nearby);
             supplyHint.text = operationAction != null ? operationHint : repair ? escort.RepairHint : prop != null ? prop.Hint : "靠近光束打开补给 · 选择需要的物资";
         }
     }
+
     private void CollectInteraction()
     {
         if (interactionHold != null && interactionHold.ConsumeClick()) return;
         controller.CollectNearbySupply();
     }
+
     public void UpdateInstallationProgress()
     {
         if (installationProgress == null) return;
         var mission = controller != null ? controller.InteractionMission : null;
         bool visible = controller != null && controller.InteractionInputEnabled && mission != null && mission.InteractionInProgress && mission.InteractionProgress > 0f;
-        if (installationProgress.activeSelf != visible) installationProgress.SetActive(visible);
+        if (installationProgress.activeSelf != visible)
+        {
+            installationProgress.SetActive(visible);
+        }
+
         if (!visible) return;
         installationFill.fillAmount = mission.InteractionProgress;
         installationFill.color = mission.InteractionAdvancing ? new Color32(96, 228, 237, 255) : new Color32(255, 197, 108, 255);
         int percent = Mathf.FloorToInt(mission.InteractionProgress * 100f);
-        if (percent != shownInstallationPercent) { shownInstallationPercent = percent; installationPercent.SetText("{0}%", percent); }
+        if (percent != shownInstallationPercent)
+        {
+            shownInstallationPercent = percent;
+            installationPercent.SetText("{0}%", percent);
+        }
+
         string caption = mission.InteractionCaption;
-        if (caption != shownInstallationCaption) { shownInstallationCaption = caption; installationCaption.text = caption; }
+        if (caption != shownInstallationCaption)
+        {
+            shownInstallationCaption = caption;
+            installationCaption.text = caption;
+        }
     }
+
     public void UpdateRevive(float remaining, string message = null)
     {
         int seconds = Mathf.CeilToInt(remaining);
         if (reviveCountdown != null && seconds != lastReviveSecond)
-        { lastReviveSecond = seconds; reviveCountdown.text = seconds + " 秒"; }
-        if (reviveDetail != null && message != null) reviveDetail.text = message;
+        {
+            lastReviveSecond = seconds;
+            reviveCountdown.text = seconds + " 秒";
+        }
+
+        if (reviveDetail != null && message != null)
+        {
+            reviveDetail.text = message;
+        }
         // Offer text is owned by SetReviveOffer; the countdown must not overwrite it.
     }
+
     public void UpdateBoss(BeachBossController boss)
     {
         trackedBoss = boss;
         PositionBossHUD();
     }
+
     public void ShowMissionFailure(string reason)
     {
-        resultTitle.text = "任务失败"; resultDetail.text = reason + "\n本局获得的金币不予结算\n金币余额已恢复为 " + (shownProgress != null ? shownProgress.Coins : 0);
+        resultTitle.text = "任务失败";
+        resultDetail.text = reason + "\n本局获得的金币不予结算\n金币余额已恢复为 " + (shownProgress != null ? shownProgress.Coins : 0);
     }
+
     public void UpdateEscort(BeachEscortMission escort)
     {
-        if (trackedEscort != escort) escortCurrent = escortMaximum = -1;
-        trackedEscort = escort; PositionEscortHUD();
+        if (trackedEscort != escort)
+        {
+            escortCurrent = escortMaximum = -1;
+        }
+
+        trackedEscort = escort;
+        PositionEscortHUD();
     }
-    private void LateUpdate() { PositionBossHUD(); PositionEscortHUD(); UpdateInstallationProgress(); }
+
+    private void LateUpdate()
+    {
+        PositionBossHUD();
+        PositionEscortHUD();
+        UpdateInstallationProgress();
+    }
+
     private void PositionEscortHUD()
     {
         if (escortHud == null) return;
@@ -598,12 +1105,19 @@ public sealed class BeachRunUI : MonoBehaviour
         bool visible = gameplayHud.activeInHierarchy && escort != null && !escort.Failed;
         BeachUITransition.Set(escortHud, visible);
         if (!visible) return;
-        int hp = Mathf.CeilToInt(escort.Hull.CurrentHealth), maximum = Mathf.CeilToInt(escort.Hull.MaxHealth);
+        int hp = Mathf.CeilToInt(escort.Hull.CurrentHealth);
+        int maximum = Mathf.CeilToInt(escort.Hull.MaxHealth);
         if (escortCurrent != hp || escortMaximum != maximum)
-        { escortCurrent = hp; escortMaximum = maximum; escortTitle.text = "船体 " + hp + "/" + maximum; }
+        {
+            escortCurrent = hp;
+            escortMaximum = maximum;
+            escortTitle.text = "船体 " + hp + "/" + maximum;
+        }
+
         escortFill.fillAmount = escort.Hull.CurrentHealth / escort.Hull.MaxHealth;
         escortFill.color = escortFill.fillAmount < 0.3f ? new Color(1f, 0.35f, 0.2f) : new Color(0.3f, 0.9f, 0.75f);
     }
+
     private void PositionBossHUD()
     {
         if (bossHud == null) return;
@@ -611,7 +1125,12 @@ public sealed class BeachRunUI : MonoBehaviour
         bool visible = gameplayHud.activeInHierarchy && boss != null && boss.Health != null && !boss.Health.IsDead;
         BeachUITransition.Set(bossHud, visible);
         if (!visible) return;
-        if (bossTitle != null) { bossTitle.gameObject.SetActive(true); bossTitle.text = boss.Title + " · " + Mathf.CeilToInt(boss.Health.CurrentHealth / boss.Health.MaxHealth * 100f) + "%" + (boss.UsesHealthArmor ? " · " + boss.ArmorStatus : ""); }
+        if (bossTitle != null)
+        {
+            bossTitle.gameObject.SetActive(true);
+            bossTitle.text = boss.Title + " · " + Mathf.CeilToInt(boss.Health.CurrentHealth / boss.Health.MaxHealth * 100f) + "%" + (boss.UsesHealthArmor ? " · " + boss.ArmorStatus : "");
+        }
+
         bossFill.fillAmount = boss.Health.CurrentHealth / boss.Health.MaxHealth;
     }
 }

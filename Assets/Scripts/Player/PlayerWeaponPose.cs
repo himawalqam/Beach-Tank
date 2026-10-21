@@ -1,47 +1,86 @@
 using UnityEngine;
 
-/// <summary>Shared Humanoid hand rig. Only socket/grip offsets belong to each character prefab.</summary>
+/// <summary>
+/// Shared Humanoid hand rig. Only socket/grip offsets belong to each character prefab.
+/// </summary>
 [RequireComponent(typeof(Animator), typeof(PlayerCombat))]
 [ExecuteAlways]
 public sealed class PlayerWeaponPose : MonoBehaviour
 {
-    [SerializeField] private Transform weaponSocket, leftHandGrip;
-    [SerializeField] private Vector3 weaponPositionOffset, weaponRotationOffset;
-    [SerializeField] private Vector3 leftHandGripOffset;
-    [SerializeField] private Vector3 rightHandPositionOffset, animatedHandReference, chestPositionReference;
-    [SerializeField] private Vector3 rightHandRotationOffset;
-    [SerializeField, Min(.01f)] private float gripBlendTime = .18f;
-    [SerializeField, Min(.01f)] private float aimBlendTime = .16f;
-    [SerializeField, Range(10f, 80f)] private float maxAimCorrection = 55f;
+    [SerializeField]
+    private Transform weaponSocket;
+    [SerializeField]
+    private Transform leftHandGrip;
+    [SerializeField]
+    private Vector3 weaponPositionOffset;
+    [SerializeField]
+    private Vector3 weaponRotationOffset;
+    [SerializeField]
+    private Vector3 leftHandGripOffset;
+    [SerializeField]
+    private Vector3 rightHandPositionOffset;
+    [SerializeField]
+    private Vector3 animatedHandReference;
+    [SerializeField]
+    private Vector3 chestPositionReference;
+    [SerializeField]
+    private Vector3 rightHandRotationOffset;
+    [SerializeField, Min(0.01f)]
+    private float gripBlendTime = 0.18f;
+    [SerializeField, Min(0.01f)]
+    private float aimBlendTime = 0.16f;
+    [SerializeField, Range(10f, 80f)]
+    private float maxAimCorrection = 55f;
     [Header("动画与 IK 控制权")]
-    [SerializeField, Range(0f, 1f)] private float shootingRightHandWeight = .1f;
-    [SerializeField, Range(0f, 1f)] private float airborneRightHandWeight = .5f;
-    [SerializeField, Min(.01f)] private float recoilReleaseTime = .06f;
-    [SerializeField, Range(5f, 60f)] private float maxWeaponAnimationAngle = 10f;
+    [SerializeField, Range(0f, 1f)]
+    private float shootingRightHandWeight = 0.1f;
+    [SerializeField, Range(0f, 1f)]
+    private float airborneRightHandWeight = 0.5f;
+    [SerializeField, Min(0.01f)]
+    private float recoilReleaseTime = 0.06f;
+    [SerializeField, Range(5f, 60f)]
+    private float maxWeaponAnimationAngle = 10f;
     private Animator animator;
     private PlayerCombat combat;
     private PlayerAnimation playerAnimation;
     private PlayerController controller;
     private Health health;
-    private Transform rightHand, leftHand, chest, leftUpperArm, rightUpperArm;
-    private float leftReach, rightReach;
-    private float gripWeight, aimWeight;
+    private Transform rightHand;
+    private Transform leftHand;
+    private Transform chest;
+    private Transform leftUpperArm;
+    private Transform rightUpperArm;
+    private float leftReach;
+    private float rightReach;
+    private float gripWeight;
+    private float aimWeight;
     private float rightHandWeight = 1f;
-    [SerializeField] private Quaternion rightGoalOffset = Quaternion.identity, leftGoalOffset = Quaternion.identity;
+    [SerializeField]
+    private Quaternion rightGoalOffset = Quaternion.identity;
+    [SerializeField]
+    private Quaternion leftGoalOffset = Quaternion.identity;
     private bool calibratingGoalAxes;
+
     public bool HasGrip => leftHandGrip != null && weaponSocket != null;
+
     public Transform LeftHandGrip => leftHandGrip;
+
     public float GripWeight => gripWeight;
+
     public float RightHandIKWeight => gripWeight * rightHandWeight;
+
     public float LeftHandIKWeight => gripWeight;
 
     private void Awake() => Initialize();
+
     private void Initialize()
     {
         if (animator != null) return;
-        animator = GetComponent<Animator>(); combat = GetComponent<PlayerCombat>();
+        animator = GetComponent<Animator>();
+        combat = GetComponent<PlayerCombat>();
         playerAnimation = GetComponent<PlayerAnimation>();
-        controller = GetComponent<PlayerController>(); health = GetComponent<Health>();
+        controller = GetComponent<PlayerController>();
+        health = GetComponent<Health>();
         if (!animator.isHuman) return;
         rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
         leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
@@ -49,8 +88,8 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         rightUpperArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
         var leftForearm = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
         var rightForearm = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
-        leftReach = (Vector3.Distance(leftUpperArm.position, leftForearm.position) + Vector3.Distance(leftForearm.position, leftHand.position)) * .94f;
-        rightReach = (Vector3.Distance(rightUpperArm.position, rightForearm.position) + Vector3.Distance(rightForearm.position, rightHand.position)) * .94f;
+        leftReach = (Vector3.Distance(leftUpperArm.position, leftForearm.position) + Vector3.Distance(leftForearm.position, leftHand.position)) * 0.94f;
+        rightReach = (Vector3.Distance(rightUpperArm.position, rightForearm.position) + Vector3.Distance(rightForearm.position, rightHand.position)) * 0.94f;
         chest = animator.GetBoneTransform(HumanBodyBones.Chest) ?? animator.GetBoneTransform(HumanBodyBones.Spine);
         if (weaponSocket != null)
         {
@@ -58,34 +97,57 @@ public sealed class PlayerWeaponPose : MonoBehaviour
             weaponSocket.localRotation = Quaternion.Euler(weaponRotationOffset);
         }
     }
-    private void Update() { if (Application.isPlaying) StepPose(Time.deltaTime); }
+
+    private void Update()
+    {
+        if (Application.isPlaying)
+        {
+            StepPose(Time.deltaTime);
+        }
+    }
+
     public void ReleaseShotPose()
     {
         Initialize();
-        if (playerAnimation != null && playerAnimation.IsStandingFire && HasGrip && combat.HasEquippedWeapon) gripWeight = 1f;
+        if (playerAnimation != null && playerAnimation.IsStandingFire && HasGrip && combat.HasEquippedWeapon)
+        {
+            gripWeight = 1f;
+        }
         // Release before this frame's IK pass so the firing pose is not blended back to idle.
-        rightHandWeight = Mathf.Min(shootingRightHandWeight,
-            controller != null && controller.IsAirborne ? airborneRightHandWeight : 1f);
+        rightHandWeight = Mathf.Min(shootingRightHandWeight, controller != null && controller.IsAirborne ? airborneRightHandWeight : 1f);
     }
+
     public void StepPose(float deltaTime)
     {
         Initialize();
-        if (playerAnimation != null && playerAnimation.IsGettingHit) { gripWeight = aimWeight = 0f; return; }
+        if (playerAnimation != null && playerAnimation.IsGettingHit)
+        {
+            gripWeight = aimWeight = 0f;
+            return;
+        }
+
         bool equipped = HasGrip && combat.HasEquippedWeapon && (health == null || !health.IsDead);
         bool holding = equipped && !combat.IsReloading;
         bool firing = holding && (playerAnimation != null ? playerAnimation.IsWeaponFiring : combat.IsShooting);
         bool airborne = controller != null && controller.IsAirborne;
         float rightTarget = airborne ? airborneRightHandWeight : 1f;
-        if (firing) rightTarget = Mathf.Min(rightTarget, shootingRightHandWeight);
+        if (firing)
+        {
+            rightTarget = Mathf.Min(rightTarget, shootingRightHandWeight);
+        }
+
         float step = Mathf.Max(0f, deltaTime);
         // 后坐阶段快速放权，结束后使用原有握枪淡入时间恢复；连射不会逐枪重新锁住右手。
-        rightHandWeight = Mathf.MoveTowards(rightHandWeight, rightTarget,
-            step / (firing && rightTarget < rightHandWeight ? recoilReleaseTime : gripBlendTime));
+        rightHandWeight = Mathf.MoveTowards(
+            rightHandWeight,
+            rightTarget,
+            step / (firing && rightTarget < rightHandWeight ? recoilReleaseTime : gripBlendTime)
+        );
         gripWeight = Mathf.MoveTowards(gripWeight, holding ? 1f : 0f, Mathf.Max(0f, deltaTime) / gripBlendTime);
         // 装备持枪时也跟随上下观察；瞄准控制权独立于后坐/空中的右手校准权重。
-        aimWeight = Mathf.MoveTowards(aimWeight, holding ? 1f : 0f,
-            Mathf.Max(0f, deltaTime) / aimBlendTime);
+        aimWeight = Mathf.MoveTowards(aimWeight, holding ? 1f : 0f, Mathf.Max(0f, deltaTime) / aimBlendTime);
     }
+
     private void OnAnimatorIK(int layerIndex)
     {
         Initialize();
@@ -93,10 +155,13 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         if (layerIndex != 1 || !animator.isHuman || rightHand == null || !HasGrip) return;
         if (playerAnimation != null && playerAnimation.IsGettingHit)
         {
-            animator.SetIKPositionWeight(AvatarIKGoal.RightHand, 0f); animator.SetIKRotationWeight(AvatarIKGoal.RightHand, 0f);
-            animator.SetIKPositionWeight(AvatarIKGoal.LeftHand, 0f); animator.SetIKRotationWeight(AvatarIKGoal.LeftHand, 0f);
+            animator.SetIKPositionWeight(AvatarIKGoal.RightHand, 0f);
+            animator.SetIKRotationWeight(AvatarIKGoal.RightHand, 0f);
+            animator.SetIKPositionWeight(AvatarIKGoal.LeftHand, 0f);
+            animator.SetIKRotationWeight(AvatarIKGoal.LeftHand, 0f);
             return;
         }
+
         if (calibratingGoalAxes)
         {
             animator.SetIKPositionWeight(AvatarIKGoal.RightHand, 0f);
@@ -107,12 +172,12 @@ public sealed class PlayerWeaponPose : MonoBehaviour
             animator.SetIKRotation(AvatarIKGoal.LeftHand, Quaternion.identity);
             return;
         }
+
         Vector3 rightPosition = rightHand.position;
         Quaternion rightRotation = rightHand.rotation;
         // 站立采样只提供不同骨骼比例的校准差值，不能拿它重新构建每个姿势。
         // 用本帧 UpperBody 混合后的右腕作基准，保留蹲下的身体位移和原始射击后坐。
-        Vector3 targetRightPosition = rightPosition
-            + transform.rotation * (rightHandPositionOffset - animatedHandReference);
+        Vector3 targetRightPosition = rightPosition + transform.rotation * (rightHandPositionOffset - animatedHandReference);
         Quaternion targetRightRotation = transform.rotation * Quaternion.Euler(rightHandRotationOffset);
         Vector3 wristToGrip = leftHandGrip.TransformPoint(leftHandGripOffset) - rightPosition;
         Quaternion targetCorrection = targetRightRotation * Quaternion.Inverse(rightRotation);
@@ -120,8 +185,7 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         // 只限制相对校准持枪方向的过大摆角；按武器几何处理，不分角色或蹲姿特例。
         Vector3 animatedForward = leftHandGrip.parent.forward;
         Vector3 calibratedForward = targetCorrection * animatedForward;
-        Vector3 boundedForward = Vector3.RotateTowards(calibratedForward, animatedForward,
-            maxWeaponAnimationAngle * Mathf.Deg2Rad, 0f);
+        Vector3 boundedForward = Vector3.RotateTowards(calibratedForward, animatedForward, maxWeaponAnimationAngle * Mathf.Deg2Rad, 0f);
         Quaternion animatedRightRotation = Quaternion.FromToRotation(animatedForward, boundedForward) * rightRotation;
         // 左手目标必须按本帧右手的实际 IK 权重预测；不能继续按旧的满权重枪姿势计算。
         Vector3 solvedRight = Vector3.Lerp(rightPosition, targetRightPosition, RightHandIKWeight);
@@ -131,15 +195,19 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         if (aimWeight > 0f && chest != null)
         {
             Vector3 direction = combat.WeaponAimTarget - solvedRight;
-            if (direction.sqrMagnitude > .001f && Vector3.Dot(direction, transform.forward) > 0f)
+            if (direction.sqrMagnitude > 0.001f && Vector3.Dot(direction, transform.forward) > 0f)
             {
-                Quaternion correction = Quaternion.RotateTowards(Quaternion.identity,
-                    Quaternion.FromToRotation(transform.forward, direction.normalized), maxAimCorrection);
+                Quaternion correction = Quaternion.RotateTowards(
+                    Quaternion.identity,
+                    Quaternion.FromToRotation(transform.forward, direction.normalized),
+                    maxAimCorrection
+                );
                 correction = Quaternion.Slerp(Quaternion.identity, correction, aimWeight);
                 solvedRight = chest.position + correction * (solvedRight - chest.position);
                 solvedRotation = correction * solvedRotation;
             }
         }
+
         Quaternion handCorrection = solvedRotation * Quaternion.Inverse(rightRotation);
         // 臂长约束必须作用于混合后的实际枪姿势，否则低右手权重会丢掉可达性修正。
         // 只补偿超出两臂可达范围的部分，不能把左手目标从枪上移走掩盖脱握。
@@ -150,6 +218,7 @@ public sealed class PlayerWeaponPose : MonoBehaviour
             reach = solvedRight - rightUpperArm.position;
             solvedRight = rightUpperArm.position + Vector3.ClampMagnitude(reach, rightReach);
         }
+
         Vector3 gripPosition = solvedRight + handCorrection * wristToGrip;
         Quaternion gripRotation = handCorrection * leftHandGrip.rotation;
         // 原 FBX 自带 HandT/HandQ。直接给求解器低权重会混入那些源骨架的手部目标，
@@ -166,6 +235,7 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         animator.SetIKPosition(AvatarIKGoal.LeftHand, Vector3.Lerp(leftHand.position, gripPosition, LeftHandIKWeight));
         animator.SetIKRotation(AvatarIKGoal.LeftHand, Quaternion.Slerp(leftHand.rotation, gripRotation, LeftHandIKWeight) * leftGoalOffset);
     }
+
 #if UNITY_EDITOR
     public void CalibrateGoalAxes()
     {
@@ -178,8 +248,16 @@ public sealed class PlayerWeaponPose : MonoBehaviour
             rightGoalOffset = Quaternion.Inverse(rightHand.rotation);
             leftGoalOffset = Quaternion.Inverse(leftHand.rotation);
         }
-        finally { calibratingGoalAxes = false; }
+        finally
+        {
+            calibratingGoalAxes = false;
+        }
     }
+
 #endif
-    private void OnDisable() { gripWeight = aimWeight = 0f; rightHandWeight = 1f; }
+    private void OnDisable()
+    {
+        gripWeight = aimWeight = 0f;
+        rightHandWeight = 1f;
+    }
 }
