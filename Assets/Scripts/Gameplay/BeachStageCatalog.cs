@@ -10,14 +10,14 @@ public sealed class BeachStageDefinition
     public readonly BeachMissionType Mission;
     public readonly string Title;
     public readonly int Count;
-    public readonly float Seconds, Deadline, Radius, PressureInterval;
+    public readonly float Seconds, Deadline, Radius, PressureInterval, DefenseHealth;
     public readonly BeachStageRule Rules;
     public readonly BeachOperationKind Operation;
     public readonly int Region;
     public readonly BeachTaskKind Task;
     public BeachStageDefinition(BeachMissionType mission, string title, int count = 2, float seconds = 6f,
-        float deadline = 0f, BeachStageRule rules = BeachStageRule.None, float radius = 5f, float pressure = 0f, BeachOperationKind operation = BeachOperationKind.None, int region = 0, BeachTaskKind task = BeachTaskKind.None)
-    { Mission = mission; Title = title; Count = count; Seconds = seconds; Deadline = deadline; Rules = rules; Radius = radius; PressureInterval = pressure; Operation = operation; Region = region; Task = task; }
+        float deadline = 0f, BeachStageRule rules = BeachStageRule.None, float radius = 5f, float pressure = 0f, BeachOperationKind operation = BeachOperationKind.None, int region = 0, BeachTaskKind task = BeachTaskKind.None, float defenseHealth = 0f)
+    { Mission = mission; Title = title; Count = count; Seconds = seconds; Deadline = deadline; Rules = rules; Radius = radius; PressureInterval = pressure; Operation = operation; Region = region; Task = task; DefenseHealth = defenseHealth; }
     public bool Has(BeachStageRule rule) => (Rules & rule) != 0;
 }
 
@@ -30,7 +30,7 @@ public static class BeachStageCatalog
     private static BeachStageDefinition Collect(string title, int count, float deadline = 0f) => new BeachStageDefinition(BeachMissionType.Recover, title, count, deadline: deadline, pressure: 12f);
     private static BeachStageDefinition Break(string title, int count, BeachStageRule rule = Chain) => new BeachStageDefinition(BeachMissionType.Demolish, title, count, rules: rule, pressure: 12f);
     private static BeachStageDefinition Carry(string title, int count, float deadline, BeachStageRule rule = BeachStageRule.None) => new BeachStageDefinition(BeachMissionType.Deliver, title, count, deadline: deadline, rules: rule, pressure: 13f);
-    private static BeachStageDefinition Guard(string title, float seconds, BeachStageRule rule = BeachStageRule.None) => new BeachStageDefinition(BeachMissionType.Defend, title, 1, Math.Min(seconds,60f), rules: rule, pressure: 8f);
+    private static BeachStageDefinition Guard(string title, float seconds, BeachStageRule rule = BeachStageRule.None, float defenseHealth = 0f) => new BeachStageDefinition(BeachMissionType.Defend, title, 1, Math.Min(seconds,60f), rules: rule, pressure: 8f, defenseHealth: defenseHealth);
     private static BeachStageDefinition Route(string title, int count, float deadline, BeachStageRule rule = BeachStageRule.None) => new BeachStageDefinition(BeachMissionType.Sprint, title, count, deadline: deadline, rules: rule, radius: 3f, pressure: 15f);
     private static BeachStageDefinition Live(string title, float seconds, BeachStageRule rule) => new BeachStageDefinition(BeachMissionType.Survive, title, 0, Math.Min(seconds,65f), rules: rule, pressure: 8f);
     private static BeachStageDefinition Ship(string title) => new BeachStageDefinition(BeachMissionType.Escort, title);
@@ -43,7 +43,7 @@ public static class BeachStageCatalog
         new[]{Break("教学 · 引爆火药桶摧毁炮位",2), Carry("组合 · 搬运炸药时无法 Dash",2,120,Chain), Kill("考试 · 击败破湾梦魇龙",Chain)},
         new[]{BeachOperationPlan.Stage(BeachOperationKind.BeamLesson,"击毁第一座光束炮台",1), BeachOperationPlan.Stage(BeachOperationKind.Capacitor,"击毁第二座光束炮台",2), BeachOperationPlan.Stage(BeachOperationKind.Commander,"击败炮击指挥官",2)},
         new[]{BeachOperationPlan.Stage(BeachOperationKind.TacticalMedicine,"港口夺药 · 强攻、落掩体或断通信",1), BeachOperationPlan.Stage(BeachOperationKind.Intercept,"救援拦截 · 先断支援还是先堵路",1), BeachOperationPlan.Stage(BeachOperationKind.RescueSignal,"守住救护站 · 解决最后破坏者",1)},
-        new[]{Task("灯塔方向 · 联动两处设备",BeachTaskKind.LinkedGates,2), Route("信号接力跑",4,100), Guard("最后的光 · 等待接应",55,Heat)},
+        new[]{Task("灯塔方向 · 联动两处设备",BeachTaskKind.LinkedGates,2), Route("信号接力跑",4,100), Guard("最后的光 · 等待接应",40,Heat,defenseHealth:350f)},
         new[]{BeachOperationPlan.Stage(BeachOperationKind.TowerChoice,"单份干扰 · 关闭一条离岸主网",2), BeachOperationPlan.Stage(BeachOperationKind.RemainingTower,"街口突破 · 应对保留的风险",1), BeachOperationPlan.Stage(BeachOperationKind.InstallationCore,"据点核心 · 利用断网结果",1)},
         new[]{Ship("补给渡航"), Carry("卸船转运",2,100), Guard("守住卸货码头",125)},
         new[]{Break("船长的炮阵",2), Hold("夺取船长据点",2,6), Kill("海盗梦魇龙")},
@@ -73,7 +73,7 @@ public static class BeachStageCatalog
         for (int chapter = 0; chapter < stages.Length; chapter++) for (int wave = 0; wave < 3; wave++)
         {
             var stage = stages[chapter][wave]; if (stage.Region > 0) continue;
-            stages[chapter][wave] = new BeachStageDefinition(stage.Mission,stage.Title,stage.Count,stage.Seconds,stage.Deadline,stage.Rules,stage.Radius,stage.PressureInterval,stage.Operation,routes[chapter][wave],stage.Task);
+            stages[chapter][wave] = new BeachStageDefinition(stage.Mission,stage.Title,stage.Count,stage.Seconds,stage.Deadline,stage.Rules,stage.Radius,stage.PressureInterval,stage.Operation,routes[chapter][wave],stage.Task,stage.DefenseHealth);
         }
     }
     public static BeachStageDefinition Get(int chapter, int wave) => stages[Math.Max(1,Math.Min(25,chapter))-1][Math.Max(1,Math.Min(3,wave))-1];

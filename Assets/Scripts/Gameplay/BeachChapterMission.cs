@@ -679,7 +679,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         depot = SpawnModel("relay-terminal",depotPosition,Quaternion.identity);
         if (depot == null) { FailureReason = "中继资源缺失"; return; }
         var box = depot.AddComponent<BoxCollider>(); BeachCollisionGeometry.FitBox(depot,box);
-        defenseHealth = depot.AddComponent<Health>(); defenseHealth.SetEncounterMaxHealth(240f + chapter.Id * 5f);
+        defenseHealth = depot.AddComponent<Health>(); defenseHealth.SetEncounterMaxHealth(stage.DefenseHealth > 0f ? stage.DefenseHealth : 240f + chapter.Id * 5f);
         defenseHealth.OnDeath += () => FailureReason = "中继被摧毁 · 优先拦截攻击中继的敌人";
     }
     private void TickDelivery()

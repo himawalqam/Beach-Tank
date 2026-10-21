@@ -1,0 +1,3 @@
+Unity compilation completed; 0 errors. Existing warnings:
+Assets\Scripts\Player\PlayerCombat.cs(32,36): warning CS0414: The field 'PlayerCombat.aimDamageBonus' is assigned but its value is never used
+Assets\Scripts\Platform\BeachRewardedAds.cs(35,45): warning CS0414: The field 'BeachRewardedAds.nativeLoadTimeout' is assigned but its value is never used

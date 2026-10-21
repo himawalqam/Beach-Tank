@@ -1,0 +1,76 @@
+chapter	wave	mission	title	count	seconds	deadline	radius	pressure	rules	operation	region	task	normalThreatBudget	normalThreatPlan	relayHP
+1	1	Secure	登陆开路 · 夺取通路信标	1	6	0	5	8	None	None	1	PreparedRoute	3	Shooter,Shooter,Shooter	
+1	2	Deliver	巡线补给 · 沿已开通路交付	1	6	120	5	13	None	None	1	None	6	Charge,Shooter,Shooter,Shooter	
+1	3	Sprint	岸线撤离 · 启动后抵达出口	1	36	0	5	8	None	None	1	AutomaticExit	8	Charge,Shooter,Shooter,Shooter,Shooter	
+2	1	Secure	浮标供电 · 搬移电池接通两站	2	6	0	5	8	None	None	1	RelayTransfer	8	Charge,Shooter,Shooter,Shooter,Shooter	
+2	2	Defend	保护回波中继	1	45	0	5	8	None	None	2	None	10	Charge,Shooter,Shooter,Shooter,Shooter,Shooter,Shooter	250
+2	3	Sprint	携带供电情报撤离	3	6	100	3	15	None	None	1	None	12	Charge,Shooter,Shooter,Shooter,Shooter,Shooter,Shooter,Shooter	
+3	1	Demolish	盾墙换线 · 绕侧或引爆破开设施	1	6	0	5	12	ChainReaction	None	1	None	8	Shield,Shooter,Charge,Shooter,Shooter	
+3	2	Secure	补给窗口 · 清路取货，可暂放货物	1	6	0	5	8	None	None	1	CargoWindow	10	Shield,Shooter,Charge,Shield,Shooter,Shooter	
+3	3	Sprint	侧口撤离 · 绕过盾卫截击	2	6	100	3	15	None	None	2	None	12	Shield,Shooter,Charge,Shield,Shooter,Shooter,Shield	
+4	1	Demolish	教学 · 引爆火药桶摧毁炮位	2	6	0	5	12	ChainReaction	None	1	None	8	Shield,Shooter,Charge,Shooter,Shield	
+4	2	Deliver	组合 · 搬运炸药时无法 Dash	2	6	120	5	13	ChainReaction	None	2	None	10	Shooter,Charge,Shooter,Shield,Shooter,Charge,Shooter	
+4	3	Eliminate	考试 · 击败破湾梦魇龙	0	6	0	5	0	ChainReaction	None	3	None	12	Charge,Shooter,Shield,Shooter,Charge,Shooter,Shield,Shooter	
+5	1	Secure	击毁第一座光束炮台	2	6	0	5	0	None	BeamLesson	1	None	8	Shooter,Charge,Shooter,Shield,Shooter,Shooter	
+5	2	Secure	击毁第二座光束炮台	2	6	0	5	0	None	Capacitor	2	None	10	Charge,Shooter,Shield,Shooter,Charge,Shooter,Shooter	
+5	3	Secure	击败炮击指挥官	2	6	0	5	0	None	Commander	2	None	12	Shooter,Shield,Shooter,Charge,Shooter,Shield,Shooter,Charge	
+6	1	Secure	港口夺药 · 强攻、落掩体或断通信	2	6	0	5	0	None	TacticalMedicine	1	None	10	Shooter,Healer,Shield,Charge,Shooter,Shooter	
+6	2	Secure	救援拦截 · 先断支援还是先堵路	2	6	0	5	0	None	Intercept	1	None	12	Healer,Shield,Charge,Shooter,Healer,Shooter	
+6	3	Secure	守住救护站 · 解决最后破坏者	2	6	0	5	0	None	RescueSignal	1	None	14	Shield,Charge,Shooter,Healer,Shield,Charge,Shooter,Shooter	
+7	1	Secure	灯塔方向 · 联动两处设备	2	6	0	5	8	None	None	2	LinkedGates	10	Charge,Shooter,Shield,Shooter,Healer,Shooter	
+7	2	Sprint	信号接力跑	4	6	100	3	15	None	None	3	None	12	Charge,Shooter,Shield,Shooter,Healer,Charge,Shooter	
+7	3	Defend	最后的光 · 等待接应	1	55	0	5	8	HotGround	None	2	None	14	Shield,Shooter,Healer,Charge,Shooter,Shield,Shooter,Shooter	275
+8	1	Secure	单份干扰 · 关闭一条离岸主网	2	6	0	5	0	None	TowerChoice	2	None	10	Shield,Scout,Shooter,Charge,Healer,Shooter	
+8	2	Secure	街口突破 · 应对保留的风险	2	6	0	5	0	None	RemainingTower	1	None	12	Scout,Shooter,Charge,Healer,Shield,Scout,Shooter,Shooter	
+8	3	Secure	据点核心 · 利用断网结果	2	6	0	5	0	None	InstallationCore	1	None	14	Shooter,Charge,Healer,Shield,Scout,Shooter,Charge,Shooter	
+9	1	Escort	补给渡航	2	6	0	5	0	None	None	1	None	10	Charge,Shooter,Shield,Shooter,Scout,Charge,Shooter	
+9	2	Deliver	卸船转运	2	6	100	5	13	None	None	1	None	12	Scout,Charge,Shooter,Shield,Shooter,Scout,Charge,Shooter	
+9	3	Defend	守住卸货码头	1	60	0	5	8	None	None	2	None	14	Shield,Shooter,Scout,Charge,Shooter,Shield,Shooter,Scout	285
+10	1	Demolish	船长的炮阵	2	6	0	5	12	ChainReaction	None	2	None	10	Shield,Charge,Scout,Shooter,Healer,Shooter	
+10	2	Secure	夺取船长据点	2	6	0	5	11	Contested	None	1	None	12	Charge,Scout,Shooter,Healer,Shield,Charge,Scout	
+10	3	Eliminate	海盗梦魇龙	0	6	0	5	0	None	None	3	None	14	Scout,Shooter,Healer,Shield,Charge,Scout,Shooter,Healer	
+11	1	Secure	涨潮双区	3	6	0	5	11	Contested, Barrage	None	1	None	12	Artillery,Shooter,Charge,Scout,Artillery,Shooter,Shooter	
+11	2	Secure	潮汐岔路 · 主桥或海侧桥	2	6	0	5	8	None	None	2	TidalFork	14	Shooter,Charge,Scout,Artillery,Shooter,Charge,Scout,Artillery	
+11	3	Survive	潮头生存	0	65	0	5	8	Barrage	None	1	None	16	Charge,Scout,Artillery,Shooter,Charge,Scout,Artillery,Shooter	
+12	1	Recover	密舱钥匙	3	6	0	5	12	None	None	2	None	12	Scout,Charge,Shooter,Shield,Artillery,Scout,Charge	
+12	2	Secure	打开密舱 · 警报后的返程	2	6	0	5	8	None	None	3	AlarmReturn	14	Charge,Shooter,Shield,Artillery,Scout,Charge,Shooter,Shield	
+12	3	Eliminate	密舱噬魂龙	0	6	0	5	0	None	None	2	None	16	Shooter,Shield,Artillery,Scout,Charge,Shooter,Shield,Artillery	
+13	1	Escort	旧港登陆 · 护送接应船	2	6	0	5	0	None	None	1	None	12	Charge,Shooter,Healer,Leaper,Scout,Charge	
+13	2	Secure	诱饵引流 · 趁守卫转向进入小镇	2	6	0	5	8	None	None	2	LureCrossing	14	Scout,Charge,Shooter,Healer,Leaper,Scout,Charge,Shooter	
+13	3	Sprint	城门侧路 · 带着密舱情报入城	4	6	120	3	15	HotGround	None	1	None	16	Charge,Shooter,Healer,Leaper,Scout,Charge,Shooter,Healer	
+14	1	Demolish	拆除城门报警终端	4	6	0	5	12	ChainReaction	None	2	None	12	Scout,Shield,Leaper,Shooter,Scout,Shield,Shooter,Shooter	
+14	2	Secure	截住传令敌人 · 回收通讯情报	2	6	0	5	0	None	Courier	2	None	14	Shield,Leaper,Shooter,Scout,Shield,Leaper,Shooter,Scout	
+14	3	Sprint	恢复镇内通讯	4	6	85	3	15	None	None	2	None	16	Scout,Shield,Leaper,Shooter,Scout,Shield,Leaper,Shooter	
+15	1	Survive	风墙围城 · 穿过城门封锁	0	65	0	5	8	Barrage, HotGround	None	2	None	12	Artillery,Leaper,Shooter,Scout,Artillery,Shooter	
+15	2	Demolish	拆除城防风墙发生器	2	6	0	5	12	Barrage	None	3	None	14	Leaper,Shooter,Scout,Artillery,Leaper,Shooter,Scout,Shooter	
+15	3	Eliminate	广场灾厄龙	0	6	0	5	0	Barrage	None	3	None	16	Shooter,Scout,Artillery,Leaper,Shooter,Scout,Artillery,Leaper	
+16	1	Escort	旧港接应伤员	2	6	0	5	0	None	None	1	None	14	Leaper,Shooter,Explosive,Shield,Leaper,Shooter,Explosive	
+16	2	Deliver	旅馆救护点 · 运送物资	3	6	115	5	13	HotGround	None	2	None	16	Shooter,Explosive,Shield,Leaper,Shooter,Explosive,Shield,Leaper	
+16	3	Sprint	打开居民回港通道	3	6	65	3	15	HotGround	None	1	None	18	Leaper,Shooter,Explosive,Shield,Leaper,Shooter,Explosive,Shield	
+17	1	Secure	夺回集市制高点	4	5	0	4	11	Contested	None	2	None	14	Shield,Healer,Artillery,Shooter,Scout,Shield,Shooter,Shooter	
+17	2	Defend	守住居民街口	1	60	0	5	8	None	None	2	None	16	Shield,Healer,Artillery,Shooter,Scout,Shield,Healer,Shooter	325
+17	3	Secure	稳住撤离防线	2	8	0	4	11	Contested	None	3	None	18	Artillery,Shooter,Scout,Shield,Healer,Artillery,Shooter,Scout	
+18	1	Demolish	拆除内门压力锁	5	6	0	5	12	Barrage, ChainReaction	None	2	None	14	Explosive,Artillery,Shield,Leaper,Shooter,Explosive,Shooter	
+18	2	Deliver	回收内城通行芯片	2	6	95	5	13	Barrage	None	1	None	16	Artillery,Shield,Leaper,Shooter,Explosive,Artillery,Shield	
+18	3	Eliminate	内门梦魇龙	0	6	0	5	0	ChainReaction	None	2	None	18	Shield,Leaper,Shooter,Explosive,Artillery,Shield,Leaper,Shooter	
+19	1	Deliver	找回商队物资	4	6	145	5	13	None	None	1	None	14	Scout,Leaper,Shooter,Charge,Scout,Leaper,Shooter,Charge	
+19	2	Sprint	追踪失散商队信号	4	6	90	3	15	None	None	2	None	16	Charge,Scout,Leaper,Shooter,Charge,Scout,Leaper,Shooter	
+19	3	Secure	额外物资或战术支援 · 选择后撤回	2	6	0	5	8	None	None	1	SupportChoice	18	Shooter,Charge,Scout,Leaper,Shooter,Charge,Scout,Leaper	
+20	1	Secure	夺取龙巢供能点	2	8	0	5	11	Contested, HotGround	None	2	None	14	Healer,Shield,Healer,Shooter,Artillery,Shooter,Shooter	
+20	2	Secure	弹药补给或切断治疗支援	2	6	0	5	8	None	None	3	SupportChoice	16	Shield,Healer,Shooter,Artillery,Healer,Shield,Shooter,Shooter	
+20	3	Eliminate	遗迹噬魂龙	0	6	0	5	0	HotGround	None	3	None	18	Healer,Shooter,Artillery,Healer,Shield,Healer,Shooter,Shooter	
+21	1	Secure	引导光束 · 断开遗迹连接	2	6	0	5	8	None	None	1	BeamCircuit	16	Shield,Artillery,Scout,Shooter,Explosive,Shield,Artillery,Scout	
+21	2	Demolish	摧毁遗迹供能核心	3	6	0	5	12	Barrage, ChainReaction	None	2	None	18	Artillery,Scout,Shooter,Explosive,Shield,Artillery,Scout,Shooter	
+21	3	Sprint	沿打开的通道撤离	4	6	80	3	15	Barrage	None	1	None	20	Shield,Artillery,Scout,Shooter,Explosive,Shield,Artillery,Scout	
+22	1	Secure	抢修通路 · 启动两处控制装置	2	6	0	5	6	None	None	1	RepairRoute	16	Shooter,Charge,Shield,Scout,Leaper,Shooter,Charge,Shield	
+22	2	Sprint	被追赶的突围 · 穿过潮汐桥	5	6	0	5	5	None	None	2	BridgeEscape	18	Charge,Leaper,Shooter,Scout,Charge,Charge,Leaper,Shooter	
+22	3	Defend	最后的撤离 · 启动装置并抵达出口	1	18	0	5	6	None	None	3	Evacuation	20	Shield,Scout,Leaper,Shooter,Charge,Shield,Scout,Leaper	
+23	1	Demolish	拆除军械库炮位	5	6	0	5	12	Barrage, ChainReaction	None	2	None	16	Explosive,Shield,Artillery,Shooter,Scout,Explosive,Shield,Artillery	
+23	2	Secure	军械库警报 · 回收供能图突围	2	6	0	5	8	None	None	3	AlarmReturn	18	Shield,Artillery,Shooter,Scout,Explosive,Shield,Artillery,Shooter	
+23	3	Eliminate	军械库灾厄龙	0	6	0	5	0	Barrage	None	2	None	20	Artillery,Shooter,Scout,Explosive,Shield,Artillery,Shooter,Scout	
+24	1	Escort	护送最后一批居民	2	6	0	5	0	None	None	1	None	16	Charge,Artillery,Scout,Leaper,Shooter,Charge,Artillery,Scout	
+24	2	Defend	开启登船路线并撤离	1	22	0	5	7	None	None	2	Evacuation	18	Leaper,Shooter,Charge,Artillery,Scout,Leaper,Shooter,Charge	
+24	3	Eliminate	救援灾厄龙 · 引离救援船	0	6	0	5	0	None	None	3	None	20	Charge,Artillery,Scout,Leaper,Shooter,Charge,Artillery,Scout	
+25	1	Secure	击败岛心巨龙	2	6	0	5	0	None	FinalChoice	3	None	16	Shield,Scout,Leaper,Shooter,Healer,Artillery,Explosive,Shooter	
+25	2	Secure	巨龙横向轰击	2	6	0	5	0	None	DragonAnchors	3	None	18	Scout,Leaper,Shooter,Healer,Artillery,Explosive,Charge,Shield	
+25	3	Secure	巨龙最终反击	2	6	0	5	0	None	DragonEscape	3	None	20	Leaper,Shooter,Healer,Artillery,Explosive,Charge,Shield,Scout	

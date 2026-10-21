@@ -1,0 +1,33 @@
+passed=30 failed=1
+PASS C7/3 configured duration is 40 seconds
+PASS 2/2 creates actual relay without resource failure
+PASS 2/2 actual relay max/current HP = 250
+PASS 2/2 actual relay has damage collider
+PASS 2/2 relay is inside countdown region
+PASS 7/3 creates actual relay without resource failure
+PASS 7/3 actual relay max/current HP = 350
+PASS 7/3 actual relay has damage collider
+PASS 7/3 relay is inside countdown region
+PASS Actual Health takes unreduced damage
+PASS Existing outside-region timer pause is preserved
+PASS One HP remains eligible for defense at 30 FPS steps
+PASS Does not finish early at 30 FPS steps
+PASS Finishes after 40 seconds at 30 FPS steps
+PASS Completion applies existing stage safety at 30 FPS steps
+PASS One HP remains eligible for defense at 60 FPS steps
+PASS Does not finish early at 60 FPS steps
+PASS Finishes after 40 seconds at 60 FPS steps
+PASS Completion applies existing stage safety at 60 FPS steps
+PASS Destroyed relay fails and cannot win by waiting
+PASS Restart creates full 350 HP relay and clears previous failure
+PASS HUD status uses real duration and relay HP
+PASS 9/3 creates actual relay without resource failure
+PASS 9/3 actual relay max/current HP = 285
+PASS 9/3 actual relay has damage collider
+PASS 9/3 relay is inside countdown region
+PASS 17/2 creates actual relay without resource failure
+PASS 17/2 actual relay max/current HP = 325
+PASS 17/2 actual relay has damage collider
+FAIL 17/2 relay is inside countdown region
+DETAIL C17/2 relay=(28.00, 12.75, -50.00) regionCenter=(-4.00, 12.55, -35.00) arrivalRadius=18 clockAfter1sAtRelay=0 clockAfter1sAtCenter=1
+PASS Stayed in Edit Mode
