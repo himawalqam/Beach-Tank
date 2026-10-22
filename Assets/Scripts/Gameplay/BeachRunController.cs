@@ -73,6 +73,8 @@ public sealed class BeachRunController : MonoBehaviour
 
     public string TacticalPrototypeResult { get; private set; }
 
+    public int CampaignCleared => BeachCampaignCatalog.HighestCleared(profile, progress);
+
     private bool energyAdOpen;
     private readonly BeachHealthRecovery healthRecovery = new BeachHealthRecovery();
     private bool healthRecoveryOpen;
@@ -512,6 +514,7 @@ public sealed class BeachRunController : MonoBehaviour
         }
 
         TacticalPrototypeResult = "";
+        view.ResetStageGuidance();
         MilestoneReward = 0;
         energyAdOpen = healthRecoveryOpen = healthRecoveryAdOpen = false;
         healthRecovery.Reset();

@@ -16,6 +16,12 @@ public sealed class BeachBreezeSkin : MonoBehaviour
     private Sprite option;
     [SerializeField]
     private Sprite circle;
+    [SerializeField]
+    private RectTransform raisedPauseCard;
+    [SerializeField]
+    private Sprite raisedPausePrimary;
+    [SerializeField]
+    private Sprite raisedPauseSecondary;
     public static readonly Color Text = new Color32(248, 244, 231, 255);
     public static readonly Color Ink = new Color32(21, 61, 73, 255);
 
@@ -23,12 +29,20 @@ public sealed class BeachBreezeSkin : MonoBehaviour
     {
         if (button == null) return;
         if (button.GetComponent<BeachTouchControl>() != null || button.name == "Dash" || button.name == "Nova") return;
+        bool raised = raisedPauseCard != null && button.transform.IsChildOf(raisedPauseCard);
         var image = button.GetComponent<UnityEngine.UI.Image>();
         if (image != null)
         {
-            image.sprite = button.name == "Pause" ? circle : emphasized ? primary : button.name.StartsWith("Choice") || button.name.StartsWith("Supply") ? option : panel;
+            if (raised)
+            {
+                image.sprite = emphasized ? raisedPausePrimary : raisedPauseSecondary;
+            }
+            else
+            {
+                image.sprite = button.name == "Pause" ? circle : emphasized ? primary : button.name.StartsWith("Choice") || button.name.StartsWith("Supply") ? option : panel;
+            }
             image.type = button.name == "Pause" ? UnityEngine.UI.Image.Type.Simple : UnityEngine.UI.Image.Type.Sliced;
-            image.pixelsPerUnitMultiplier = 1f;
+            image.pixelsPerUnitMultiplier = raised ? 2f : 1f;
             image.color = Color.white;
         }
 
@@ -39,7 +53,7 @@ public sealed class BeachBreezeSkin : MonoBehaviour
 
         foreach (var shadow in button.GetComponents<UnityEngine.UI.Shadow>())
         {
-            shadow.enabled = false;
+            shadow.enabled = raised;
         }
 
         var colors = button.colors;

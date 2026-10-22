@@ -100,6 +100,7 @@ public sealed class BeachMainMenu : MonoBehaviour
     private CanvasGroup homeInteraction;
     private BeachShopUI shop;
     private BeachCrystalConfirmation crystalConfirmation;
+    private BeachCampaignPresentation campaignUI;
 
     public bool CrystalConfirmationOpen => crystalConfirmation != null && crystalConfirmation.IsOpen;
 
@@ -126,6 +127,7 @@ public sealed class BeachMainMenu : MonoBehaviour
 
         profile = BeachProfileStore.Load();
         progress = BeachProgressStore.Load(profile, characters);
+        campaignUI = GetComponent<BeachCampaignPresentation>();
         chapter = profile.unlockedChapter;
         rewards = new BeachRewardService(progress, BeachProgressStore.Save);
         crystalConfirmation = new BeachCrystalConfirmation(exitPanel, exitDetail, confirmExit, cancelExit);
@@ -214,12 +216,12 @@ public sealed class BeachMainMenu : MonoBehaviour
 
         if (continueChapter != null)
         {
-            continueChapter.onClick.AddListener(() => LaunchChapter(true));
+            continueChapter.onClick.AddListener(Launch);
         }
 
         if (restartChapter != null)
         {
-            restartChapter.onClick.AddListener(() => LaunchChapter(false));
+            restartChapter.onClick.AddListener(Launch);
         }
 
         if (cancelContinue != null)
@@ -251,10 +253,21 @@ public sealed class BeachMainMenu : MonoBehaviour
         Render();
         BeachUITransition.Set(home, false, true);
         BeachUITransition.Set(home, true);
+        if (campaignUI != null)
+        {
+            campaignUI.InitializeHub(profile, Application.isPlaying);
+        }
     }
 
     private void Update()
     {
+        if (campaignUI != null && campaignUI.IsOpen)
+        {
+            if (homeInteraction != null) homeInteraction.interactable = false;
+            if (Input.GetKeyDown(KeyCode.Escape)) campaignUI.CloseBriefing();
+            return;
+        }
+
         if (CrystalConfirmationOpen)
         {
             if (Input.GetKeyDown(KeyCode.Escape))
@@ -318,6 +331,11 @@ public sealed class BeachMainMenu : MonoBehaviour
 
     private void Render()
     {
+        if (campaignUI != null)
+        {
+            campaignUI.RefreshHub(profile, progress);
+        }
+
         if (buildVersionLabel != null)
         {
             bool developer = BeachRuntimeCapabilities.DeveloperVersion;
@@ -347,13 +365,13 @@ public sealed class BeachMainMenu : MonoBehaviour
         }
 
         BeachChapterDefinition definition = BeachChapterCatalog.Get(chapter);
-        chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title + "\n三阶段任务 · 通关后结算金币";
+        chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title + "\n<size=78%>" + definition.Memory + "</size>";
         if (chapterMenu != null)
         {
             var entry = chapterMenu.Find(chapter);
             if (entry != null)
             {
-                chapterDetail.text = "第 " + entry.id + " 章 · " + entry.title + "\n三阶段任务 · 通关后结算金币";
+                chapterDetail.text = "第 " + entry.id + " 章 · " + entry.title + "\n<size=78%>" + definition.Memory + "</size>";
             }
 
             startButton.GetComponentInChildren<TextMeshProUGUI>().text = "出击\n<size=75%>第 " + chapter.ToString("00") + " 章</size>";
@@ -657,7 +675,14 @@ public sealed class BeachMainMenu : MonoBehaviour
             return;
         }
 
-        LaunchChapter(false);
+        if (campaignUI != null)
+        {
+            campaignUI.ShowBriefing(chapter, () => LaunchChapter(false));
+        }
+        else
+        {
+            LaunchChapter(false);
+        }
     }
 
     private void LaunchChapter(bool resume)

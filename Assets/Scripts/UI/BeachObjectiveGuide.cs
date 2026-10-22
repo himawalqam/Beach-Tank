@@ -12,6 +12,9 @@ public sealed class BeachObjectiveGuide : MonoBehaviour
     private RectTransform arrow;
     [SerializeField]
     private TextMeshProUGUI distanceLabel;
+    [SerializeField]
+    private RectTransform[] upperPanels;
+    private readonly Vector3[] panelCorners = new Vector3[4];
     private Camera view;
     private Transform player;
     private Vector3 target;
@@ -45,6 +48,7 @@ public sealed class BeachObjectiveGuide : MonoBehaviour
         }
 
         Vector2 anchor = new Vector2(Mathf.Clamp(0.5f + direction.x, 0.1f, 0.9f), Mathf.Clamp(0.5f + direction.y, 0.24f, 0.75f));
+        anchor = AvoidUpperPanels(anchor);
         pointer.anchorMin = pointer.anchorMax = anchor;
         pointer.anchoredPosition = Vector2.zero;
         if (arrow != null)
@@ -53,5 +57,35 @@ public sealed class BeachObjectiveGuide : MonoBehaviour
         }
 
         distanceLabel.text = "任务目标\n" + Mathf.CeilToInt(Vector3.Distance(player.position, target)) + "m";
+    }
+
+    private Vector2 AvoidUpperPanels(Vector2 anchor)
+    {
+        RectTransform parent = pointer.parent as RectTransform;
+        if (parent == null || upperPanels == null) return anchor;
+        Rect bounds = parent.rect;
+        if (bounds.width <= 0f || bounds.height <= 0f) return anchor;
+
+        float width = pointer.rect.width * Mathf.Abs(pointer.localScale.x) / bounds.width;
+        float height = pointer.rect.height * Mathf.Abs(pointer.localScale.y) / bounds.height;
+        float left = anchor.x - width * pointer.pivot.x;
+        float right = anchor.x + width * (1f - pointer.pivot.x);
+        foreach (RectTransform panel in upperPanels)
+        {
+            if (panel == null || !panel.gameObject.activeInHierarchy) continue;
+            panel.GetWorldCorners(panelCorners);
+            Vector3 lower = parent.InverseTransformPoint(panelCorners[0]);
+            Vector3 upper = parent.InverseTransformPoint(panelCorners[2]);
+            float panelLeft = (lower.x - bounds.xMin) / bounds.width;
+            float panelRight = (upper.x - bounds.xMin) / bounds.width;
+            float panelBottom = (lower.y - bounds.yMin) / bounds.height;
+            float panelTop = (upper.y - bounds.yMin) / bounds.height;
+            float bottom = anchor.y - height * pointer.pivot.y;
+            float top = anchor.y + height * (1f - pointer.pivot.y);
+            if (right <= panelLeft || left >= panelRight || top <= panelBottom || bottom >= panelTop) continue;
+
+            anchor.y = Mathf.Max(0.24f, panelBottom - height * (1f - pointer.pivot.y) - 12f / bounds.height);
+        }
+        return anchor;
     }
 }

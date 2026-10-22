@@ -279,7 +279,10 @@ public sealed class BeachChapterMenu : MonoBehaviour
             bool unlocked = entry.id <= unlockedId;
             // Locked cards still receive drags; their click callback refuses selection.
             cards[i].interactable = true;
-            cardLabels[i].text = "<size=80%>CHAPTER " + entry.id.ToString("00") + "</size>\n" + entry.title + "\n<size=80%>" + (!unlocked ? "通关上一章开启" : entry.id == selectedId ? "已选择 · 准备出击" : "点击选择航线") + "</size>";
+            cardLabels[i].text = "<size=65%>" + BeachCampaignCatalog.ActForChapter(entry.id).Tag + " · "
+                + entry.id.ToString("00") + "</size>\n<b>" + entry.title + "</b>\n<size=70%>"
+                + BeachChapterCatalog.Get(entry.id).Memory.Replace("，", "，\n") + "</size>\n<size=60%>"
+                + (!unlocked ? "通关上一章开启" : entry.id == selectedId ? "已选择 · 准备出击" : "点击选择航线") + "</size>";
             cards[i].image.color = !unlocked ? new Color32(135, 153, 161, 255) : entry.id == selectedId ? new Color32(255, 222, 151, 255) : Color.white;
             var art = cards[i].transform.Find("Chart");
             if (art != null)
@@ -289,7 +292,8 @@ public sealed class BeachChapterMenu : MonoBehaviour
         }
 
         var chosen = Find(selectedId);
-        detailLabel.text = chosen == null ? "选择出击章节" : "第 " + chosen.id + " 章 · " + chosen.title + "\n三阶段任务 · 通关后结算金币";
+        detailLabel.text = chosen == null ? "选择出击章节" : "第 " + chosen.id + " 章 · " + chosen.title
+            + "\n<size=75%>" + BeachChapterCatalog.Get(chosen.id).Briefing + "</size>";
         if (confirmButton != null)
         {
             confirmButton.interactable = chosen != null && chosen.id <= unlockedId;

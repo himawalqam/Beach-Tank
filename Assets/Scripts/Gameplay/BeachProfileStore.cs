@@ -45,6 +45,7 @@ public sealed class BeachProfile
 
     // Missing in older saves: one fire button remains the default.
     public bool tutorialCompleted;
+    public bool campaignIntroSeen;
     public float musicVolume = 0.55f;
     public float effectsVolume = 0.8f;
     public int targetFrameRate = 60;

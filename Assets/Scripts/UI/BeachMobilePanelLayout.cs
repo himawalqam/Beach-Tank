@@ -68,8 +68,8 @@ public sealed class BeachMobilePanelLayout : MonoBehaviour
                 height = 620;
                 if (panel.name == "PausePanel")
                 {
-                    width = 880;
-                    height = 520;
+                    width = 960;
+                    height = 640;
                 }
 
                 if (panel.name == "RevivePanel" || panel.name == "CrystalConfirmation")

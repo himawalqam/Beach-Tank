@@ -1,0 +1,91 @@
+passed=90 failed=0
+PASS 2/2 configured seconds = 45
+PASS 2/2 real relay exists
+PASS 2/2 actual max/current HP = 250
+PASS 2/2 real damage remains unreduced
+PASS 2/2 standing at actual relay advances timer
+PASS 2/2 HUD does not send relay defender to old region
+PASS 2/2 leaving actual relay radius pauses timer
+PASS 2/2 HUD directs outside player to actual relay
+PASS 2/2 unrelated floor does not advance timer
+PASS 2/2 world-horizontal relay radius advances timer
+PASS 2/2 not early at 30 FPS steps
+PASS 2/2 completes on time with 1 HP at 30 FPS steps
+PASS 2/2 completion protects relay
+PASS 2/2 not early at 60 FPS steps
+PASS 2/2 completes on time with 1 HP at 60 FPS steps
+PASS 2/2 completion protects relay
+PASS 2/2 destroyed relay cannot win by waiting
+PASS 2/2 restart resets full HP/failure
+PASS 2/2 actual Medic facility support heals 45
+PASS 2/2 actual Shield facility support absorbs 60
+PASS 7/3 configured seconds = 38
+PASS 7/3 real relay exists
+PASS 7/3 actual max/current HP = 300
+PASS 7/3 real damage remains unreduced
+PASS 7/3 standing at actual relay advances timer
+PASS 7/3 HUD does not send relay defender to old region
+PASS 7/3 leaving actual relay radius pauses timer
+PASS 7/3 HUD directs outside player to actual relay
+PASS 7/3 unrelated floor does not advance timer
+PASS 7/3 world-horizontal relay radius advances timer
+PASS 7/3 not early at 30 FPS steps
+PASS 7/3 completes on time with 1 HP at 30 FPS steps
+PASS 7/3 completion protects relay
+PASS 7/3 not early at 60 FPS steps
+PASS 7/3 completes on time with 1 HP at 60 FPS steps
+PASS 7/3 completion protects relay
+PASS 7/3 destroyed relay cannot win by waiting
+PASS 7/3 restart resets full HP/failure
+PASS 7/3 actual Medic facility support heals 45
+PASS 7/3 actual Shield facility support absorbs 60
+PASS 9/3 configured seconds = 45
+PASS 9/3 real relay exists
+PASS 9/3 actual max/current HP = 375
+PASS 9/3 real damage remains unreduced
+PASS 9/3 standing at actual relay advances timer
+PASS 9/3 HUD does not send relay defender to old region
+PASS 9/3 leaving actual relay radius pauses timer
+PASS 9/3 HUD directs outside player to actual relay
+PASS 9/3 unrelated floor does not advance timer
+PASS 9/3 world-horizontal relay radius advances timer
+PASS 9/3 not early at 30 FPS steps
+PASS 9/3 completes on time with 1 HP at 30 FPS steps
+PASS 9/3 completion protects relay
+PASS 9/3 not early at 60 FPS steps
+PASS 9/3 completes on time with 1 HP at 60 FPS steps
+PASS 9/3 completion protects relay
+PASS 9/3 destroyed relay cannot win by waiting
+PASS 9/3 restart resets full HP/failure
+PASS 9/3 actual Medic facility support heals 45
+PASS 9/3 actual Shield facility support absorbs 60
+PASS 17/2 configured seconds = 55
+PASS 17/2 real relay exists
+PASS 17/2 actual max/current HP = 450
+PASS 17/2 real damage remains unreduced
+PASS 17/2 standing at actual relay advances timer
+PASS 17/2 HUD does not send relay defender to old region
+PASS 17/2 leaving actual relay radius pauses timer
+PASS 17/2 HUD directs outside player to actual relay
+PASS 17/2 unrelated floor does not advance timer
+PASS 17/2 world-horizontal relay radius advances timer
+PASS 17/2 not early at 30 FPS steps
+PASS 17/2 completes on time with 1 HP at 30 FPS steps
+PASS 17/2 completion protects relay
+PASS 17/2 not early at 60 FPS steps
+PASS 17/2 completes on time with 1 HP at 60 FPS steps
+PASS 17/2 completion protects relay
+PASS 17/2 destroyed relay cannot win by waiting
+PASS 17/2 restart resets full HP/failure
+PASS 17/2 actual Medic facility support heals 45
+PASS 17/2 actual Shield facility support absorbs 60
+PASS pirate two prior uses leave exactly one skill use, regardless of price
+PASS polyart two prior uses leave exactly one skill use, regardless of price
+PASS casual two prior uses leave exactly one skill use, regardless of price
+PASS baka two prior uses leave exactly one skill use, regardless of price
+PASS mike two prior uses leave exactly one skill use, regardless of price
+PASS mona two prior uses leave exactly one skill use, regardless of price
+PASS ryan two prior uses leave exactly one skill use, regardless of price
+PASS stylized two prior uses leave exactly one skill use, regardless of price
+PASS tactical two prior uses leave exactly one skill use, regardless of price
+PASS Stayed in Edit Mode

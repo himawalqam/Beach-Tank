@@ -137,8 +137,8 @@ public static class BeachPhoneUIValidation
                     "Mission text remains at the top " + tag
                 );
                 check(
-                    fixture.Pixels((RectTransform)hud.Find("WaveBackdrop")).height >= resolution.y * 0.14f && fixture.Pixels((RectTransform)hud.Find("WaveBackdrop")).height < resolution.y * 0.16f,
-                    "Mission card has two roomy rows " + tag
+                    fixture.Pixels((RectTransform)hud.Find("WaveBackdrop")).height >= resolution.y * 0.09f && fixture.Pixels((RectTransform)hud.Find("WaveBackdrop")).height < resolution.y * 0.18f,
+                    "Mission card stays compact when optional hints are absent " + tag
                 );
                 foreach (string label in new[] { "Wave", "Encounter" })
                 {

@@ -1,5 +1,23 @@
 # Unity Project Context
 
+## 2026-10-22 提示区自动收起与选定主界面背景
+
+HUD从固定190改为按可见行布局：常态92，指导+34，阶段记忆+26；普通说明6秒后收起，同文案不反复重置，新机制或新阶段重开，教学提示保留至完成。收起使用unscaledDeltaTime缓出，展开立即留空间；首领/护送信息随下缘移动。StartRun显式ResetStageGuidance，修复同阶段重开时过期说明不再显示；Resume不重置。大厅CampaignGoal改为蓝绿TealButton、OceanFrame待完成徽记与浅色文字，进行中保留金色。无新增Editor脚本。
+
+已查看SampleScene、KingdomBattle并用内置图片工具生成五张背景。用户确认1“青瓦海岸·晨光出发”；正式Sprite Assets/UI/Beach/BeachLobbyCoastalTown.png已绑定BeachMainMenu/BeachBackground，原背景保留。五张原图、提示词和菜单预览在Docs/Art/BackgroundCandidates-20261022/。59项时序/动画/配色、1501项战役专项、15101组件/30644引用与75阶段基线通过。未PlayMode/构建/真机，动画只做数值步进与静态Canvas检查。说明Docs/Design/CompactHUDAndBackground-20261022.md，证据Docs/Testing/CompactHUD-20261022/。
+
+## 2026-10-22 玩家截图反馈：立体方牌、暂停页与HUD修整
+
+战役进度胶囊过扁，九宫格边框占满内部，现改为有内边距和阴影的双行方牌，复用PaperFrame/GoldButton/TealButton，三种状态按sprite呈现。大厅和暂停页使用沙色纸框；暂停960×640，Breeze运行时换肤保留Gold/Teal按钮。HUD阶段标题、当前目标、指导、短时记忆独立分行，保留充能/本区设施区别，指导不再拼进标题；任务指引标记避开顶部任务板与展开的首领/护送信息。通过MCP更新三场景，无新增Editor脚本或图片。
+
+用户明确要求7/3保护时间+5s、中继耐久-50：最终38秒/300HP，覆盖前文33秒/350HP。1501项专项、90真实防守任务、75阶段差异和15101组件/30644引用通过；未PlayMode/构建。证据Docs/Testing/CampaignUIPolish-20261022/，说明Docs/Design/CampaignUIPolish-20261022.md。字体按本轮开始备份保留用户原始修改；旧回归失败仍记录于上一轮文档。
+
+## 2026-10-22 战役目标、五幕进度和章节记忆UI
+
+新增BeachCampaignCatalog/BeachCampaignPresentation，复用现有纸框、海蓝/金色按钮和字体，在大厅、章节卡、出击简报、HUD、暂停、强化及结算表达25章战役目标。五幕按1–5/6–12/13–18/19–22/23–25；徽记从已有解锁、ChapterMask和终章里程碑推导，不把开发者开放当通关。Profile v6只追加campaignIntroSeen；正常出击需一次可返回简报。75阶段非标题字段完全一致，文案按实际机制收实，未补造原建议中的开关、可携诱饵、炸药暂放等动作。
+
+1328项专项、75阶段配置、15071组件/30575引用通过；标题33、构筑34、低血113、帧率411项通过。旧Hub/金币/PhoneUI/Operations/MissionFlow/Retry验证仍有陈旧断言或布局失败，不能声称全绿。编译无错误，两条原有CS0414；未PlayMode/构建/真机。没有新增Assets下Editor脚本，三场景通过MCP绑定。原有BeachSans脏改动按本轮起点快照完整保留。实施差异与清单见Docs/Design/CampaignGoalAndUI-20261021.md，证据Docs/Testing/CampaignGoal-20261022/。
+
 ## 2026-10-21 按新版 AGENTS 统一自有代码格式
 
 用户明确要求全量规范格式。处理 Assets/Scripts 264份、Assets/Editor 1份、Docs 28份 C#，及 Assets/Shaders 6份 Shader；第三方、生成文件、场景/Prefab/meta和Packages未改。统一Allman、独立声明/语句单行、空格/缩进/前导零和合理长行，加入根目录.editorconfig。保留本轮前关卡与商店改动，没有业务重构或下载依赖；关卡变更与格式整理分开提交。

@@ -1,0 +1,296 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Shared campaign copy and progress on the existing lobby and battle canvases.
+/// </summary>
+[DisallowMultipleComponent]
+public sealed class BeachCampaignPresentation : MonoBehaviour
+{
+    [SerializeField] private TextMeshProUGUI goalTitle;
+    [SerializeField] private TextMeshProUGUI actHint;
+    [SerializeField] private TextMeshProUGUI[] hubChips;
+    [SerializeField] private GameObject dialog;
+    [SerializeField] private TextMeshProUGUI dialogTitle;
+    [SerializeField] private TextMeshProUGUI dialogDetail;
+    [SerializeField] private Button acceptButton;
+    [SerializeField] private Button backButton;
+
+    [SerializeField] private TextMeshProUGUI memoryLabel;
+    [SerializeField] private TextMeshProUGUI stageToast;
+    [SerializeField] private GameObject memoryBackdrop;
+    [SerializeField] private GameObject stageBackdrop;
+    [SerializeField] private TextMeshProUGUI pauseDetail;
+    [SerializeField] private TextMeshProUGUI[] pauseChips;
+    [SerializeField] private TextMeshProUGUI upgradeMemory;
+    [SerializeField] private TextMeshProUGUI resultSummary;
+    [SerializeField] private GameObject finale;
+    [SerializeField] private TextMeshProUGUI[] finaleChips;
+    [SerializeField] private Sprite[] progressFrames;
+
+    private static readonly string[] ChipNames = { "航路", "居民", "岛心" };
+    private static readonly string[] ChipStates = { "待完成", "进行中", "已完成" };
+    private BeachProfile profile;
+    private Action sortie;
+    private bool intro;
+    private bool bound;
+    private int stageChapter = -1;
+    private int stageWave = -1;
+    private float memoryUntil;
+    private float toastUntil;
+    private bool stageHintsActive;
+
+    public bool IsOpen => dialog != null && dialog.activeSelf;
+
+    public void InitializeHub(BeachProfile currentProfile, bool showIntro)
+    {
+        profile = currentProfile;
+        if (!bound && acceptButton != null && backButton != null)
+        {
+            acceptButton.onClick.AddListener(ConfirmDialog);
+            backButton.onClick.AddListener(CloseBriefing);
+            bound = true;
+        }
+
+        if (dialog != null)
+        {
+            BeachUITransition.Set(dialog, false, true);
+        }
+
+        if (showIntro && profile != null && !profile.campaignIntroSeen)
+        {
+            ShowIntro();
+        }
+    }
+
+    public void RefreshHub(BeachProfile currentProfile, BeachProgress progress)
+    {
+        int cleared = BeachCampaignCatalog.HighestCleared(currentProfile, progress);
+        if (goalTitle != null)
+        {
+            goalTitle.text = "战役目标\n<size=80%>" + BeachCampaignCatalog.Goal + "</size>";
+        }
+
+        if (actHint != null)
+        {
+            actHint.text = cleared >= 25 ? "五幕航程已完成 · 海岸暂时平静" : BeachCampaignCatalog.ActHint(cleared + 1);
+        }
+
+        RefreshChips(hubChips, cleared);
+    }
+
+    public void ShowIntro()
+    {
+        if (dialog == null || profile == null) return;
+        intro = true;
+        sortie = null;
+        dialogTitle.text = "海岸小队 · 行动简报";
+        dialogDetail.text = BeachCampaignCatalog.Introduction;
+        acceptButton.GetComponentInChildren<TextMeshProUGUI>().text = "开始行动";
+        backButton.gameObject.SetActive(false);
+        OpenDialog();
+    }
+
+    public void ShowBriefing(int chapter, Action confirmed)
+    {
+        if (dialog == null || IsOpen) return;
+        intro = false;
+        sortie = confirmed;
+        dialogTitle.text = "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title;
+        dialogDetail.text = BeachCampaignCatalog.Briefing(chapter);
+        acceptButton.GetComponentInChildren<TextMeshProUGUI>().text = "出击";
+        backButton.GetComponentInChildren<TextMeshProUGUI>().text = "返回";
+        backButton.gameObject.SetActive(true);
+        OpenDialog();
+    }
+
+    private void OpenDialog()
+    {
+        dialog.transform.SetAsLastSibling();
+        BeachUITransition.Set(dialog, true, true);
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+        {
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+        }
+    }
+
+    private void ConfirmDialog()
+    {
+        if (!IsOpen) return;
+        if (intro)
+        {
+            profile.campaignIntroSeen = true;
+            if (!BeachProfileStore.Save(profile))
+            {
+                // Keep this session usable; the next load may repeat the intro if storage is unavailable.
+                Debug.LogWarning("战役说明标记未保存：" + BeachProfileStore.Status);
+            }
+        }
+
+        var confirmed = sortie;
+        sortie = null;
+        BeachUITransition.Set(dialog, false, true);
+        confirmed?.Invoke();
+    }
+
+    public void CloseBriefing()
+    {
+        if (!IsOpen || intro) return;
+        sortie = null;
+        BeachUITransition.Set(dialog, false, true);
+    }
+
+    public void ShowRun(BeachRunModel run, int cleared)
+    {
+        bool campaign = !run.IsTacticalPrototype && !run.IsShopTrial;
+        var definition = BeachChapterCatalog.Get(run.Chapter);
+        if (pauseDetail != null)
+        {
+            pauseDetail.text = campaign ? "第 " + run.Chapter + " 章 · " + definition.Title + " · 阶段 " + run.Wave
+                + "/3\n" + BeachCampaignCatalog.ActForChapter(run.Chapter).Tag + "\n" + definition.Memory : "";
+        }
+
+        RefreshChips(pauseChips, cleared);
+        SetChipParents(pauseChips, campaign);
+        if (upgradeMemory != null)
+        {
+            upgradeMemory.text = campaign ? "记住本关目标：" + definition.Memory : "";
+        }
+
+        bool victory = run.Phase == BeachRunPhase.Victory;
+        if (resultSummary != null)
+        {
+            string completion = BeachCampaignCatalog.Completion(run.Chapter);
+            resultSummary.text = !campaign ? "" : victory
+                ? (string.IsNullOrEmpty(completion) ? "" : completion + "\n") + "本关关键：" + definition.Memory
+                : "本关关键：" + definition.Memory;
+        }
+
+        if (finale != null)
+        {
+            finale.SetActive(campaign && victory && run.Chapter == 25);
+            if (finale.activeSelf)
+            {
+                RefreshChips(finaleChips, 25, false);
+            }
+        }
+
+        if (!campaign || run.Phase != BeachRunPhase.Combat)
+        {
+            HideStageHints();
+        }
+
+        if (run.Phase == BeachRunPhase.Menu || run.Phase == BeachRunPhase.Paused
+            || run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
+        {
+            stageChapter = -1;
+            stageWave = -1;
+        }
+    }
+
+    public void BeginStage(BeachRunModel run)
+    {
+        if (run.IsTacticalPrototype || run.IsShopTrial)
+        {
+            HideStageHints();
+            return;
+        }
+
+        if (stageChapter == run.Chapter && stageWave == run.Wave) return;
+        bool advancing = stageChapter == run.Chapter && stageWave > 0 && run.Wave > stageWave;
+        stageChapter = run.Chapter;
+        stageWave = run.Wave;
+        stageHintsActive = true;
+        if (memoryLabel != null)
+        {
+            memoryLabel.text = BeachChapterCatalog.Get(run.Chapter).Memory;
+            memoryLabel.gameObject.SetActive(!advancing);
+            if (memoryBackdrop != null) memoryBackdrop.SetActive(!advancing);
+            memoryUntil = Time.unscaledTime + 4f;
+        }
+
+        if (stageToast != null)
+        {
+            stageToast.text = "阶段推进：" + BeachStageCatalog.Get(run.Chapter, run.Wave).Title;
+            stageToast.gameObject.SetActive(advancing);
+            if (stageBackdrop != null) stageBackdrop.SetActive(advancing);
+            toastUntil = Time.unscaledTime + 2f;
+        }
+    }
+
+    private void Update()
+    {
+        if (!stageHintsActive) return;
+        if (memoryLabel != null && memoryLabel.gameObject.activeSelf && Time.unscaledTime >= memoryUntil)
+        {
+            memoryLabel.gameObject.SetActive(false);
+            if (memoryBackdrop != null) memoryBackdrop.SetActive(false);
+        }
+
+        if (stageToast != null && stageToast.gameObject.activeSelf && Time.unscaledTime >= toastUntil)
+        {
+            stageToast.gameObject.SetActive(false);
+            if (stageBackdrop != null) stageBackdrop.SetActive(false);
+            if (memoryLabel != null && Time.unscaledTime < memoryUntil)
+            {
+                memoryLabel.gameObject.SetActive(true);
+                if (memoryBackdrop != null) memoryBackdrop.SetActive(true);
+            }
+        }
+    }
+
+    private void HideStageHints()
+    {
+        stageHintsActive = false;
+        if (memoryLabel != null) memoryLabel.gameObject.SetActive(false);
+        if (stageToast != null) stageToast.gameObject.SetActive(false);
+        if (memoryBackdrop != null) memoryBackdrop.SetActive(false);
+        if (stageBackdrop != null) stageBackdrop.SetActive(false);
+    }
+
+    private static void SetChipParents(TextMeshProUGUI[] chips, bool visible)
+    {
+        if (chips == null) return;
+        foreach (var chip in chips)
+        {
+            if (chip != null) chip.transform.parent.gameObject.SetActive(visible);
+        }
+    }
+
+    private void RefreshChips(TextMeshProUGUI[] chips, int cleared, bool stacked = true)
+    {
+        if (chips == null) return;
+        for (int i = 0; i < chips.Length && i < ChipNames.Length; i++)
+        {
+            if (chips[i] == null) continue;
+            int state = BeachCampaignCatalog.ChipState(i, cleared);
+            chips[i].text = stacked ? "<b>" + ChipNames[i] + "</b>\n<size=72%>" + ChipStates[state] + "</size>"
+                : ChipNames[i] + " · " + ChipStates[state];
+            chips[i].color = state == 2 || chips == hubChips && state == 0 ? BeachBreezeSkin.Text : BeachBreezeSkin.Ink;
+            var background = chips[i].transform.parent.GetComponent<Image>();
+            if (background != null)
+            {
+                if (progressFrames != null && state < progressFrames.Length && progressFrames[state] != null)
+                {
+                    background.sprite = progressFrames[state];
+                }
+
+                background.color = Color.white;
+            }
+        }
+    }
+
+    private void OnDisable()
+    {
+        sortie = null;
+    }
+
+    private void OnDestroy()
+    {
+        if (!bound) return;
+        acceptButton.onClick.RemoveListener(ConfirmDialog);
+        backButton.onClick.RemoveListener(CloseBriefing);
+    }
+}

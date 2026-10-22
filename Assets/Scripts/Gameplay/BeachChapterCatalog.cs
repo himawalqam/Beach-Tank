@@ -19,7 +19,9 @@ public sealed class BeachChapterDefinition
     public readonly string Title;
     public readonly string Story;
 
-    public string Briefing => ObjectiveTitle(1) + " → " + ObjectiveTitle(2) + " → " + ObjectiveTitle(3);
+    public string Memory => BeachCampaignCatalog.Memory(Id);
+
+    public string Briefing => StageTitle(1) + " → " + StageTitle(2) + " → " + StageTitle(3);
 
     public readonly BeachMissionType Mission;
     public readonly string Setpiece;
@@ -74,36 +76,7 @@ public sealed class BeachChapterDefinition
 
     public string StageTitle(int wave) => BeachStageCatalog.Get(Id, wave).Title;
 
-    public string ObjectiveTitle(int wave)
-    {
-        if (BeachStageCatalog.Get(Id, wave).Operation != BeachOperationKind.None || BeachStageCatalog.Get(Id, wave).Task != BeachTaskKind.None)
-        {
-            return StageTitle(wave);
-        }
-
-        if (wave == BeachRunModel.WaveCount && BossTier > 0) return StageTitle(wave);
-        switch (MissionForWave(wave))
-        {
-            case BeachMissionType.Eliminate:
-                return "清除敌人";
-            case BeachMissionType.Secure:
-                return "夺取信标";
-            case BeachMissionType.Recover:
-                return "回收补给";
-            case BeachMissionType.Demolish:
-                return "拆除敌方设施";
-            case BeachMissionType.Escort:
-                return "护送补给船";
-            case BeachMissionType.Survive:
-                return "守住区域";
-            case BeachMissionType.Deliver:
-                return "物资转运";
-            case BeachMissionType.Defend:
-                return "补给点防守";
-            default:
-                return "前往撤离点";
-        }
-    }
+    public string ObjectiveTitle(int wave) => StageTitle(wave);
 }
 
 /// <summary>

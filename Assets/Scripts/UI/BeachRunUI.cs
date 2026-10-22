@@ -22,6 +22,8 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI encounterLabel;
     [SerializeField]
+    private TextMeshProUGUI guidanceLabel;
+    [SerializeField]
     private TextMeshProUGUI resultTitle;
     [SerializeField]
     private TextMeshProUGUI resultDetail;
@@ -144,6 +146,8 @@ public sealed class BeachRunUI : MonoBehaviour
     private UnityEngine.UI.Button rerollButton;
     private UnityEngine.UI.Button ammoRefillButton;
     private BeachCrystalConfirmation crystalConfirmation;
+    private BeachCampaignPresentation campaignUI;
+    private string missionFailure = "";
 
     public bool CrystalConfirmationOpen => crystalConfirmation != null && crystalConfirmation.IsOpen;
 
@@ -168,6 +172,9 @@ public sealed class BeachRunUI : MonoBehaviour
     private int writtenDistance = -1;
     private bool objectiveNeedsShore;
     private string headingHint = "";
+    private string guidanceSource;
+    private string tutorialSource;
+    private float guidanceUntil;
     private string writtenHeading;
     private string writtenHint;
     private int escortCurrent = -1;
@@ -409,6 +416,17 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
     {
+        if (campaignUI == null) campaignUI = GetComponent<BeachCampaignPresentation>();
+        if (campaignUI != null)
+        {
+            campaignUI.ShowRun(run, controller != null ? controller.CampaignCleared : BeachCampaignCatalog.HighestCleared(null, progress));
+        }
+
+        if (run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Menu)
+        {
+            missionFailure = "";
+        }
+
         if (run.Phase != BeachRunPhase.Paused && controlsEditor != null && controlsEditor.IsOpen)
         {
             controlsEditor.Close();
@@ -495,12 +513,17 @@ public sealed class BeachRunUI : MonoBehaviour
             LayoutResultActions();
             bool victory = run.Phase == BeachRunPhase.Victory;
             bool final = run.Chapter == BeachChapterCatalog.ChapterCount;
-            resultTitle.text = victory ? (final ? "海岸远征全部完成！" : "本章挑战完成！") : "任务失败";
+            resultTitle.text = victory ? "行动完成" : "任务失败";
             restartButton.GetComponentInChildren<TextMeshProUGUI>().text = victory ? (final ? "返回营地" : "下一章 · " + (run.Chapter + 1)) : "重新挑战本章";
             resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n" + (victory ? "本章金币 +" + run.EarnedCoins + " · " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示") : "本局获得的金币不予结算\n金币余额已恢复为 " + progress.Coins) + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
             if (victory && controller != null && controller.MilestoneReward > 0)
             {
                 resultDetail.text += "\n里程碑首通 · 海晶 +1";
+            }
+
+            if (!victory && !string.IsNullOrEmpty(missionFailure))
+            {
+                resultDetail.text = missionFailure + "\n" + resultDetail.text;
             }
 
             resultAdButton.gameObject.SetActive(victory);
@@ -567,18 +590,20 @@ public sealed class BeachRunUI : MonoBehaviour
     )
     {
         UpdateWallet(run);
+        if (campaignUI != null)
+        {
+            campaignUI.BeginStage(run);
+        }
+
         if (headingChapter != run.Chapter || headingWave != run.Wave)
         {
             headingChapter = run.Chapter;
             headingWave = run.Wave;
-            string title = BeachChapterCatalog.Get(run.Chapter).ObjectiveTitle(run.Wave);
-            int divider = title.IndexOf('·');
-            if (divider >= 0)
-            {
-                title = title.Substring(0, divider).Trim();
-            }
-
-            missionHeading = title + " · 阶段 " + run.Wave + "/3";
+            tutorialSource = null;
+            guidanceSource = null;
+            headingHint = "";
+            string title = BeachChapterCatalog.Get(run.Chapter).StageTitle(run.Wave);
+            missionHeading = "阶段" + run.Wave + "/3 · " + title;
             if (run.IsTacticalPrototype)
             {
                 missionHeading = "战术试玩 · 港口夺药";
@@ -597,6 +622,7 @@ public sealed class BeachRunUI : MonoBehaviour
             objectiveBoss = run.BossTier;
             objectiveNeedsShore = needsShore;
             string compact = objectiveStatus.Replace("站进蓝色大圈守住信标", "蓝圈守点").Replace(" · 靠近光圈完成占领", "").Replace(" · 跟随蓝色岸线标记", "").Replace("走近蓝光补给箱 · 回收", "走近蓝箱 · 回收").Replace("射击蓝光设施 · 摧毁", "射击蓝设施 · 摧毁").Replace("蓝圈内守住 ", "蓝圈守").Replace("先清除圈内敌人", "圈内先清敌").Replace(" · 蓝圈守", " 蓝圈守").Replace(" · 圈内先清敌", " 圈内先清敌").Replace("走近蓝箱搬运物资", "走近搬运").Replace("走近蓝箱回收补给", "走近回收").Replace("射击摧毁敌方设施", "射击摧毁设施").Replace("前往蓝圈撤离点", "穿过蓝圈").Replace("跟随蓝色岸线 · ", "").Replace("继续护航 · 前往蓝色标记", "沿蓝色岸线跟船").Replace("重创减速 · 请维修", "靠近维修船只").Replace("在区域内生存", "区域生存").Replace("目标完成 · 选择强化后进入下一阶段", "目标完成 · 下一步选择强化").Replace(" · 限时 ", " · 限时").Replace(" 秒", "秒").Replace(" / ", "/");
+            compact = compact.Replace("一份充能 · 靠近炮击或增援接口互动 · 射毁本地设备只停本区", "一份充能 · 靠近主网接口互动");
             if (run.BossTier > 0)
             {
                 compact = "击败区域 Boss";
@@ -650,10 +676,10 @@ public sealed class BeachRunUI : MonoBehaviour
 
     private void LayoutResultActions()
     {
-        BeachUILayout.Region((RectTransform)restartButton.transform, new Vector2(0.08f, 0.27f), new Vector2(0.47f, 0.43f));
-        BeachUILayout.Region((RectTransform)resultAdButton.transform, new Vector2(0.53f, 0.27f), new Vector2(0.92f, 0.43f));
-        BeachUILayout.Region((RectTransform)resultMenuButton.transform, new Vector2(0.08f, 0.07f), new Vector2(0.47f, 0.21f));
-        BeachUILayout.Region((RectTransform)resultUpgradeButton.transform, new Vector2(0.53f, 0.07f), new Vector2(0.92f, 0.21f));
+        BeachUILayout.Region((RectTransform)restartButton.transform, new Vector2(0.08f, 0.20f), new Vector2(0.47f, 0.32f));
+        BeachUILayout.Region((RectTransform)resultAdButton.transform, new Vector2(0.53f, 0.20f), new Vector2(0.92f, 0.32f));
+        BeachUILayout.Region((RectTransform)resultMenuButton.transform, new Vector2(0.08f, 0.04f), new Vector2(0.47f, 0.16f));
+        BeachUILayout.Region((RectTransform)resultUpgradeButton.transform, new Vector2(0.53f, 0.04f), new Vector2(0.92f, 0.16f));
     }
 
     private void LayoutBuildCards(bool recovery)
@@ -755,6 +781,12 @@ public sealed class BeachRunUI : MonoBehaviour
 
     private void Update()
     {
+        if (!string.IsNullOrEmpty(headingHint) && Time.unscaledTime >= guidanceUntil)
+        {
+            headingHint = "";
+            RefreshHeading();
+        }
+
         if (!AdPlaceholderOpen || activeRewardAds == null || !activeRewardAds.Pending || BeachRuntimeCapabilities.DesktopTesting || activeRewardAds.NeedsConsent)
         {
             return;
@@ -771,11 +803,31 @@ public sealed class BeachRunUI : MonoBehaviour
         }
     }
 
+    public void ResetStageGuidance()
+    {
+        tutorialSource = null;
+        guidanceSource = null;
+        headingHint = "";
+        RefreshHeading();
+    }
+
     public void UpdateGuidance(string tutorial, string arrival)
     {
+        if (tutorialSource == tutorial && guidanceSource == arrival) return;
+        tutorialSource = tutorial;
+        guidanceSource = arrival;
+        guidanceUntil = !string.IsNullOrEmpty(tutorial) ? float.PositiveInfinity : Time.unscaledTime + 6f;
         // Guidance must never erase the mission or its progress.
-        headingHint = !string.IsNullOrEmpty(tutorial) ? tutorial.Contains("摇杆") ? "移动摇杆" : tutorial.Contains("视角") ? "转动镜头" : tutorial.Contains("光圈") ? "移动躲避" : "点击开火" : arrival;
+        headingHint = !string.IsNullOrEmpty(tutorial) ? tutorial.Contains("摇杆") ? "移动摇杆" : tutorial.Contains("视角") ? "转动镜头" : tutorial.Contains("光圈") ? "移动躲避" : "点击开火" : CompactGuidance(arrival);
         RefreshHeading();
+    }
+
+    private static string CompactGuidance(string hint)
+    {
+        if (string.IsNullOrEmpty(hint)) return "";
+        return hint.Replace("射毁本地设备只解除本区威胁 · 主网需使用唯一充能", "射击设施只影响本区 · 关闭主网需消耗充能")
+            .Replace("炮击主网已关闭 · 普通守军与精英仍会补充", "炮击已停止 · 守军与精英仍会增援")
+            .Replace("增援主网已干扰 · 普通守军继续，炮击仍在", "精英增援受限 · 守军与炮击仍在");
     }
 
     private void RefreshHeading()
@@ -783,7 +835,11 @@ public sealed class BeachRunUI : MonoBehaviour
         if (writtenHeading == missionHeading && writtenHint == headingHint) return;
         writtenHeading = missionHeading;
         writtenHint = headingHint;
-        waveLabel.text = missionHeading + (string.IsNullOrEmpty(headingHint) ? "" : " · " + headingHint);
+        waveLabel.text = missionHeading;
+        if (guidanceLabel != null)
+        {
+            guidanceLabel.text = string.IsNullOrEmpty(headingHint) ? "" : "提示 · " + headingHint;
+        }
     }
 
     public void ShowAdPlaceholder()
@@ -1076,6 +1132,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void ShowMissionFailure(string reason)
     {
+        missionFailure = reason;
         resultTitle.text = "任务失败";
         resultDetail.text = reason + "\n本局获得的金币不予结算\n金币余额已恢复为 " + (shownProgress != null ? shownProgress.Coins : 0);
     }

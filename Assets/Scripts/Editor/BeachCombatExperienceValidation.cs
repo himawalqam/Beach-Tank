@@ -60,7 +60,7 @@ public static class BeachCombatExperienceValidation
                     var stage = BeachStageCatalog.Get(chapter, wave);
                     if (stage.Operation != BeachOperationKind.None || stage.Mission != BeachMissionType.Eliminate) continue;
                     string title = definition.ObjectiveTitle(wave);
-                    if (!title.Contains(wave == 3 && definition.BossTier > 0 ? "击败首领" : "清除敌人"))
+                    if (title != stage.Title || string.IsNullOrWhiteSpace(title))
                     {
                         throw new InvalidOperationException("Wrong kill-task title: " + chapter + "/" + wave);
                     }

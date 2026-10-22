@@ -1,0 +1,1329 @@
+PASS 25 distinct memories
+PASS Deliver does not advertise an unsupported drop action
+PASS Tidal fork does not advertise an absent switch item
+PASS Fixed lure tells the player to activate its terminal
+PASS Act boundary 5
+PASS Act completion 5
+PASS Act boundary 12
+PASS Act completion 12
+PASS Act boundary 18
+PASS Act completion 18
+PASS Act boundary 22
+PASS Act completion 22
+PASS Act boundary 25
+PASS Act completion 25
+PASS Chapter chain 1
+PASS Chapter chain 2
+PASS Chapter chain 3
+PASS Chapter chain 4
+PASS Chapter chain 5
+PASS Chapter chain 6
+PASS Chapter chain 7
+PASS Chapter chain 8
+PASS Chapter chain 9
+PASS Chapter chain 10
+PASS Chapter chain 11
+PASS Chapter chain 12
+PASS Chapter chain 13
+PASS Chapter chain 14
+PASS Chapter chain 15
+PASS Chapter chain 16
+PASS Chapter chain 17
+PASS Chapter chain 18
+PASS Chapter chain 19
+PASS Chapter chain 20
+PASS Chapter chain 21
+PASS Chapter chain 22
+PASS Chapter chain 23
+PASS Chapter chain 24
+PASS Chapter chain 25
+PASS Fresh profile has zero clears despite developer unlocks
+PASS Unlocked finale is not completed finale
+PASS Finale chapter record persists completion
+PASS Legacy finale milestone survives
+PASS Seaway chip 0
+PASS Residents chip 0
+PASS Heart chip 0
+PASS Seaway chip 4
+PASS Residents chip 4
+PASS Heart chip 4
+PASS Seaway chip 5
+PASS Residents chip 5
+PASS Heart chip 5
+PASS Seaway chip 11
+PASS Residents chip 11
+PASS Heart chip 11
+PASS Seaway chip 12
+PASS Residents chip 12
+PASS Heart chip 12
+PASS Seaway chip 17
+PASS Residents chip 17
+PASS Heart chip 17
+PASS Seaway chip 18
+PASS Residents chip 18
+PASS Heart chip 18
+PASS Seaway chip 23
+PASS Residents chip 23
+PASS Heart chip 23
+PASS Seaway chip 24
+PASS Residents chip 24
+PASS Heart chip 24
+PASS Seaway chip 25
+PASS Residents chip 25
+PASS Heart chip 25
+PASS Old profile keeps progress/settings and defaults intro flag
+PASS Edit Mode layout does not auto-open intro
+PASS Intro opens before acknowledgment
+PASS Intro acknowledged and saved
+PASS Intro does not repeat on next hub visit
+PASS Real sortie button opens briefing without loading
+PASS Returning from briefing leaves hub ready
+PASS Briefing confirms exactly once
+PASS Hub (1600, 900) text fits: VoyageTitle / 航程任务  /  25
+PASS Hub (1600, 900) text fits: ChapterDetail / 第 6 章 · 海龟保育湾 <size=78%>标记破坏者要提前截</size>
+PASS Hub (1600, 900) text fits: Label / 出击 <size=75%>第 06 章</size>
+PASS Hub (1600, 900) text fits: Label / 选择章节
+PASS Hub (1600, 900) text fits: Label / 战术试玩 <size=75%>港口夺药</size>
+PASS Hub (1600, 900) text fits: Goal / 战役目标 <size=80%>护送居民离岛 · 关闭岛屿之心</size>
+PASS Hub (1600, 900) text fits: Act / 当前：航路开通 · 第6–12章
+PASS Hub (1600, 900) text fits: Caption / 航路 进行中
+PASS Hub (1600, 900) text fits: Caption / 居民 待完成
+PASS Hub (1600, 900) text fits: Caption / 岛心 待完成
+PASS Chapter 1 briefing (1600, 900) text fits: Title / 第 1 章 · 海玻璃巡线
+PASS Chapter 1 briefing (1600, 900) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 先把路打开，返程更轻松  阶段1 · 登陆夺口 · 打开返程路 阶段2 · 运送补给 · 兑现开路成果 阶段3 · 沿开出通路撤离
+PASS Chapter 1 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 1 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 2 briefing (1600, 900) text fits: Title / 第 2 章 · 浮标回波
+PASS Chapter 2 briefing (1600, 900) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 搬移电池接通两站，守住中继再撤离  阶段1 · 搬移电池 · 接通两站 阶段2 · 守住当前供电中继 阶段3 · 携供电情报撤离
+PASS Chapter 2 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 2 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 3 briefing (1600, 900) text fits: Title / 第 3 章 · 沉船拾荒
+PASS Chapter 3 briefing (1600, 900) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 先破开设施，再抓住取货窗口撤离  阶段1 · 侧击设施 · 破开盾墙 阶段2 · 抓住补给窗口取货 阶段3 · 带补给从侧口撤离
+PASS Chapter 3 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 3 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 4 briefing (1600, 900) text fits: Title / 第 4 章 · 火药湾
+PASS Chapter 4 briefing (1600, 900) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 位置与爆破打开破甲窗口  阶段1 · 引爆火药桶 · 拆炮位 阶段2 · 搬运炸药 · 送往转运仓库 阶段3 · 爆破破甲 · 迎战梦魇龙
+PASS Chapter 4 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 4 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 5 briefing (1600, 900) text fits: Title / 第 5 章 · 黑雨守望
+PASS Chapter 5 briefing (1600, 900) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 用敌人光束打装置  阶段1 · 躲单发光束 · 拆炮台 阶段2 · 诱导光束 · 击破电容 阶段3 · 抓住停火窗口 · 截指挥官
+PASS Chapter 5 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 5 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 6 briefing (1600, 900) text fits: Title / 第 6 章 · 海龟保育湾
+PASS Chapter 6 briefing (1600, 900) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 标记破坏者要提前截  阶段1 · 取药送站 · 选择突破方式 阶段2 · 标记破坏者 · 提前拦截 阶段3 · 截住最后破坏者 · 发出信号
+PASS Chapter 6 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 6 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 7 briefing (1600, 900) text fits: Title / 第 7 章 · 灯塔接力
+PASS Chapter 7 briefing (1600, 900) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先联动设备，再接力跑回守最后的光  阶段1 · 联动设备 · 接通灯塔 阶段2 · 信号接力 · 穿过岸线 阶段3 · 守住最后的光 · 等待接应
+PASS Chapter 7 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 7 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 8 briefing (1600, 900) text fits: Title / 第 8 章 · 炮列沉默
+PASS Chapter 8 briefing (1600, 900) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先拆炮击还是先拆增援，立刻见效  阶段1 · 选择先断炮击或增援主网 阶段2 · 突破街口 · 应对剩余威胁 阶段3 · 利用断网成果 · 拆核心
+PASS Chapter 8 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 8 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 9 briefing (1600, 900) text fits: Title / 第 9 章 · 补给渡航
+PASS Chapter 9 briefing (1600, 900) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 船会走：护航、运货后守住终点  阶段1 · 接应补给船 · 沿岸护航 阶段2 · 靠岸卸货 · 转运补给 阶段3 · 守住卸货终点
+PASS Chapter 9 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 9 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 10 briefing (1600, 900) text fits: Title / 第 10 章 · 海盗梦魇
+PASS Chapter 10 briefing (1600, 900) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 诱导冲撞破甲，再抓住输出窗口  阶段1 · 拆封锁炮阵 · 打开入口 阶段2 · 占据据点 · 准备迎战 阶段3 · 诱导撞击 · 迎战梦魇龙
+PASS Chapter 10 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 10 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 11 briefing (1600, 900) text fits: Title / 第 11 章 · 涨潮时钟
+PASS Chapter 11 briefing (1600, 900) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 看准潮位，选路后稳住生存节奏  阶段1 · 夺回潮位控制点 阶段2 · 看准潮位 · 选择岔路 阶段3 · 避开潮头 · 稳住岸线
+PASS Chapter 11 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 11 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 12 briefing (1600, 900) text fits: Title / 第 12 章 · 海底密舱
+PASS Chapter 12 briefing (1600, 900) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先找钥匙再开舱，警报响后准备返程  阶段1 · 找到密舱钥匙 阶段2 · 主动开舱 · 警报后返程 阶段3 · 迎战密舱守卫 · 带回线索
+PASS Chapter 12 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 12 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 13 briefing (1600, 900) text fits: Title / 第 13 章 · 旧港来信
+PASS Chapter 13 briefing (1600, 900) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 诱饵决定敌人追谁  阶段1 · 接应船登陆 · 打开进城路 阶段2 · 启动诱敌信号 · 引开守卫 阶段3 · 带密舱情报 · 从侧门入城
+PASS Chapter 13 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 13 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 14 briefing (1600, 900) text fits: Title / 第 14 章 · 城门失联
+PASS Chapter 14 briefing (1600, 900) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先拆警报，再截住会撤退的通信官  阶段1 · 拆除警报 · 减少支援 阶段2 · 追截撤退的通信官 阶段3 · 带回信号 · 恢复通讯
+PASS Chapter 14 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 14 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 15 briefing (1600, 900) text fits: Title / 第 15 章 · 风墙围城
+PASS Chapter 15 briefing (1600, 900) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 找安全口袋再输出  阶段1 · 读炮击预警 · 找安全口袋 阶段2 · 穿过安全区 · 关发生器 阶段3 · 抓间歇输出 · 击退灾厄龙
+PASS Chapter 15 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 15 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 16 briefing (1600, 900) text fits: Title / 第 16 章 · 伤员转运
+PASS Chapter 16 briefing (1600, 900) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先护船送物资，再打开居民回港通道  阶段1 · 护送伤员船 · 接应救援 阶段2 · 运送物资 · 补给旅馆救护点 阶段3 · 穿过封锁 · 打开回港通道
+PASS Chapter 16 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 16 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 17 briefing (1600, 900) text fits: Title / 第 17 章 · 集市反守
+PASS Chapter 17 briefing (1600, 900) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 夺下集市转为防守，再稳住撤离防线  阶段1 · 夺回集市制高点 阶段2 · 转攻为守 · 守住居民街口 阶段3 · 再占信标 · 稳住撤离防线
+PASS Chapter 17 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 17 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 18 briefing (1600, 900) text fits: Title / 第 18 章 · 内门压力
+PASS Chapter 18 briefing (1600, 900) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先破压力锁，再运芯片打开内门  阶段1 · 拆压力锁 · 打开外门 阶段2 · 运通行芯片 · 接通内庭 阶段3 · 击退梦魇龙 · 打开内门
+PASS Chapter 18 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 18 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 19 briefing (1600, 900) text fits: Title / 第 19 章 · 失散商队
+PASS Chapter 19 briefing (1600, 900) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先找回商队，再选额外物资或战术支援  阶段1 · 找回失散商队物资 阶段2 · 沿信号 · 追踪幸存者 阶段3 · 选择补给或支援 · 安全撤回
+PASS Chapter 19 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 19 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 20 briefing (1600, 900) text fits: Title / 第 20 章 · 龙巢暗流
+PASS Chapter 20 briefing (1600, 900) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先断治疗链，再抓住首领输出窗口  阶段1 · 夺供能点 · 接近龙巢 阶段2 · 选择补给或切断治疗链 阶段3 · 迎战噬魂龙 · 把握窗口
+PASS Chapter 20 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 20 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 21 briefing (1600, 900) text fits: Title / 第 21 章 · 遗迹锁链
+PASS Chapter 21 briefing (1600, 900) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 引光束断连接，再拆核心沿通路撤离  阶段1 · 引光束 · 断开遗迹连接 阶段2 · 拆供能核心 · 打开通路 阶段3 · 沿新通道 · 撤出遗迹
+PASS Chapter 21 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 21 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 22 briefing (1600, 900) text fits: Title / 第 22 章 · 窄街突围
+PASS Chapter 22 briefing (1600, 900) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先修通路，再穿桥启动出口撤离  阶段1 · 修复装置 · 开通路线 阶段2 · 穿过潮汐桥 · 突破追击 阶段3 · 启动出口 · 越过封锁
+PASS Chapter 22 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 22 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 23 briefing (1600, 900) text fits: Title / 第 23 章 · 军械库警报
+PASS Chapter 23 briefing (1600, 900) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 连爆清炮位，开舱取供能图后迎战守卫  阶段1 · 连爆炮位 · 解除外层封锁 阶段2 · 开舱取供能图 · 警报后突围 阶段3 · 击退军械库守卫 · 带回情报
+PASS Chapter 23 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 23 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 24 briefing (1600, 900) text fits: Title / 第 24 章 · 最后一船
+PASS Chapter 24 briefing (1600, 900) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 把轰炸引离救援船与登船口  阶段1 · 清靠岸航路 · 护送居民船 阶段2 · 守登船口 · 启动撤离 阶段3 · 引离轰炸 · 击退救援灾厄龙
+PASS Chapter 24 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 24 briefing (1600, 900) text fits: Label / 返回
+PASS Chapter 25 briefing (1600, 900) text fits: Title / 第 25 章 · 岛屿之心
+PASS Chapter 25 briefing (1600, 900) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 射供能器破甲停支援，关闭岛屿之心  阶段1 · 选择供能器 · 破甲停支援 阶段2 · 避横向轰击 · 重新占位 阶段3 · 终战击杀 · 关闭岛屿之心
+PASS Chapter 25 briefing (1600, 900) text fits: Label / 出击
+PASS Chapter 25 briefing (1600, 900) text fits: Label / 返回
+PASS Briefing (1600, 900) text fits: Title / 第 25 章 · 岛屿之心
+PASS Briefing (1600, 900) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 射供能器破甲停支援，关闭岛屿之心  阶段1 · 选择供能器 · 破甲停支援 阶段2 · 避横向轰击 · 重新占位 阶段3 · 终战击杀 · 关闭岛屿之心
+PASS Briefing (1600, 900) text fits: Label / 出击
+PASS Briefing (1600, 900) text fits: Label / 返回
+PASS Locked/open card memory 1 (1600, 900)
+PASS Chapter card fits 1 (1600, 900)
+PASS Act tag and memory avoid card artwork 1 (1600, 900)
+PASS Locked/open card memory 2 (1600, 900)
+PASS Chapter card fits 2 (1600, 900)
+PASS Act tag and memory avoid card artwork 2 (1600, 900)
+PASS Locked/open card memory 3 (1600, 900)
+PASS Chapter card fits 3 (1600, 900)
+PASS Act tag and memory avoid card artwork 3 (1600, 900)
+PASS Locked/open card memory 4 (1600, 900)
+PASS Chapter card fits 4 (1600, 900)
+PASS Act tag and memory avoid card artwork 4 (1600, 900)
+PASS Locked/open card memory 5 (1600, 900)
+PASS Chapter card fits 5 (1600, 900)
+PASS Act tag and memory avoid card artwork 5 (1600, 900)
+PASS Locked/open card memory 6 (1600, 900)
+PASS Chapter card fits 6 (1600, 900)
+PASS Act tag and memory avoid card artwork 6 (1600, 900)
+PASS Locked/open card memory 7 (1600, 900)
+PASS Chapter card fits 7 (1600, 900)
+PASS Act tag and memory avoid card artwork 7 (1600, 900)
+PASS Locked/open card memory 8 (1600, 900)
+PASS Chapter card fits 8 (1600, 900)
+PASS Act tag and memory avoid card artwork 8 (1600, 900)
+PASS Locked/open card memory 9 (1600, 900)
+PASS Chapter card fits 9 (1600, 900)
+PASS Act tag and memory avoid card artwork 9 (1600, 900)
+PASS Locked/open card memory 10 (1600, 900)
+PASS Chapter card fits 10 (1600, 900)
+PASS Act tag and memory avoid card artwork 10 (1600, 900)
+PASS Locked/open card memory 11 (1600, 900)
+PASS Chapter card fits 11 (1600, 900)
+PASS Act tag and memory avoid card artwork 11 (1600, 900)
+PASS Locked/open card memory 12 (1600, 900)
+PASS Chapter card fits 12 (1600, 900)
+PASS Act tag and memory avoid card artwork 12 (1600, 900)
+PASS Locked/open card memory 13 (1600, 900)
+PASS Chapter card fits 13 (1600, 900)
+PASS Act tag and memory avoid card artwork 13 (1600, 900)
+PASS Locked/open card memory 14 (1600, 900)
+PASS Chapter card fits 14 (1600, 900)
+PASS Act tag and memory avoid card artwork 14 (1600, 900)
+PASS Locked/open card memory 15 (1600, 900)
+PASS Chapter card fits 15 (1600, 900)
+PASS Act tag and memory avoid card artwork 15 (1600, 900)
+PASS Locked/open card memory 16 (1600, 900)
+PASS Chapter card fits 16 (1600, 900)
+PASS Act tag and memory avoid card artwork 16 (1600, 900)
+PASS Locked/open card memory 17 (1600, 900)
+PASS Chapter card fits 17 (1600, 900)
+PASS Act tag and memory avoid card artwork 17 (1600, 900)
+PASS Locked/open card memory 18 (1600, 900)
+PASS Chapter card fits 18 (1600, 900)
+PASS Act tag and memory avoid card artwork 18 (1600, 900)
+PASS Locked/open card memory 19 (1600, 900)
+PASS Chapter card fits 19 (1600, 900)
+PASS Act tag and memory avoid card artwork 19 (1600, 900)
+PASS Locked/open card memory 20 (1600, 900)
+PASS Chapter card fits 20 (1600, 900)
+PASS Act tag and memory avoid card artwork 20 (1600, 900)
+PASS Locked/open card memory 21 (1600, 900)
+PASS Chapter card fits 21 (1600, 900)
+PASS Act tag and memory avoid card artwork 21 (1600, 900)
+PASS Locked/open card memory 22 (1600, 900)
+PASS Chapter card fits 22 (1600, 900)
+PASS Act tag and memory avoid card artwork 22 (1600, 900)
+PASS Locked/open card memory 23 (1600, 900)
+PASS Chapter card fits 23 (1600, 900)
+PASS Act tag and memory avoid card artwork 23 (1600, 900)
+PASS Locked/open card memory 24 (1600, 900)
+PASS Chapter card fits 24 (1600, 900)
+PASS Act tag and memory avoid card artwork 24 (1600, 900)
+PASS Locked/open card memory 25 (1600, 900)
+PASS Chapter card fits 25 (1600, 900)
+PASS Act tag and memory avoid card artwork 25 (1600, 900)
+PASS Hub (2400, 1080) text fits: VoyageTitle / 航程任务  /  25
+PASS Hub (2400, 1080) text fits: ChapterDetail / 第 6 章 · 海龟保育湾 <size=78%>标记破坏者要提前截</size>
+PASS Hub (2400, 1080) text fits: Label / 出击 <size=75%>第 06 章</size>
+PASS Hub (2400, 1080) text fits: Label / 选择章节
+PASS Hub (2400, 1080) text fits: Label / 战术试玩 <size=75%>港口夺药</size>
+PASS Hub (2400, 1080) text fits: Goal / 战役目标 <size=80%>护送居民离岛 · 关闭岛屿之心</size>
+PASS Hub (2400, 1080) text fits: Act / 当前：航路开通 · 第6–12章
+PASS Hub (2400, 1080) text fits: Caption / 航路 进行中
+PASS Hub (2400, 1080) text fits: Caption / 居民 待完成
+PASS Hub (2400, 1080) text fits: Caption / 岛心 待完成
+PASS Chapter 1 briefing (2400, 1080) text fits: Title / 第 1 章 · 海玻璃巡线
+PASS Chapter 1 briefing (2400, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 先把路打开，返程更轻松  阶段1 · 登陆夺口 · 打开返程路 阶段2 · 运送补给 · 兑现开路成果 阶段3 · 沿开出通路撤离
+PASS Chapter 1 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 1 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 2 briefing (2400, 1080) text fits: Title / 第 2 章 · 浮标回波
+PASS Chapter 2 briefing (2400, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 搬移电池接通两站，守住中继再撤离  阶段1 · 搬移电池 · 接通两站 阶段2 · 守住当前供电中继 阶段3 · 携供电情报撤离
+PASS Chapter 2 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 2 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 3 briefing (2400, 1080) text fits: Title / 第 3 章 · 沉船拾荒
+PASS Chapter 3 briefing (2400, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 先破开设施，再抓住取货窗口撤离  阶段1 · 侧击设施 · 破开盾墙 阶段2 · 抓住补给窗口取货 阶段3 · 带补给从侧口撤离
+PASS Chapter 3 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 3 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 4 briefing (2400, 1080) text fits: Title / 第 4 章 · 火药湾
+PASS Chapter 4 briefing (2400, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 位置与爆破打开破甲窗口  阶段1 · 引爆火药桶 · 拆炮位 阶段2 · 搬运炸药 · 送往转运仓库 阶段3 · 爆破破甲 · 迎战梦魇龙
+PASS Chapter 4 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 4 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 5 briefing (2400, 1080) text fits: Title / 第 5 章 · 黑雨守望
+PASS Chapter 5 briefing (2400, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 用敌人光束打装置  阶段1 · 躲单发光束 · 拆炮台 阶段2 · 诱导光束 · 击破电容 阶段3 · 抓住停火窗口 · 截指挥官
+PASS Chapter 5 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 5 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 6 briefing (2400, 1080) text fits: Title / 第 6 章 · 海龟保育湾
+PASS Chapter 6 briefing (2400, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 标记破坏者要提前截  阶段1 · 取药送站 · 选择突破方式 阶段2 · 标记破坏者 · 提前拦截 阶段3 · 截住最后破坏者 · 发出信号
+PASS Chapter 6 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 6 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 7 briefing (2400, 1080) text fits: Title / 第 7 章 · 灯塔接力
+PASS Chapter 7 briefing (2400, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先联动设备，再接力跑回守最后的光  阶段1 · 联动设备 · 接通灯塔 阶段2 · 信号接力 · 穿过岸线 阶段3 · 守住最后的光 · 等待接应
+PASS Chapter 7 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 7 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 8 briefing (2400, 1080) text fits: Title / 第 8 章 · 炮列沉默
+PASS Chapter 8 briefing (2400, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先拆炮击还是先拆增援，立刻见效  阶段1 · 选择先断炮击或增援主网 阶段2 · 突破街口 · 应对剩余威胁 阶段3 · 利用断网成果 · 拆核心
+PASS Chapter 8 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 8 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 9 briefing (2400, 1080) text fits: Title / 第 9 章 · 补给渡航
+PASS Chapter 9 briefing (2400, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 船会走：护航、运货后守住终点  阶段1 · 接应补给船 · 沿岸护航 阶段2 · 靠岸卸货 · 转运补给 阶段3 · 守住卸货终点
+PASS Chapter 9 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 9 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 10 briefing (2400, 1080) text fits: Title / 第 10 章 · 海盗梦魇
+PASS Chapter 10 briefing (2400, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 诱导冲撞破甲，再抓住输出窗口  阶段1 · 拆封锁炮阵 · 打开入口 阶段2 · 占据据点 · 准备迎战 阶段3 · 诱导撞击 · 迎战梦魇龙
+PASS Chapter 10 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 10 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 11 briefing (2400, 1080) text fits: Title / 第 11 章 · 涨潮时钟
+PASS Chapter 11 briefing (2400, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 看准潮位，选路后稳住生存节奏  阶段1 · 夺回潮位控制点 阶段2 · 看准潮位 · 选择岔路 阶段3 · 避开潮头 · 稳住岸线
+PASS Chapter 11 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 11 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 12 briefing (2400, 1080) text fits: Title / 第 12 章 · 海底密舱
+PASS Chapter 12 briefing (2400, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先找钥匙再开舱，警报响后准备返程  阶段1 · 找到密舱钥匙 阶段2 · 主动开舱 · 警报后返程 阶段3 · 迎战密舱守卫 · 带回线索
+PASS Chapter 12 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 12 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 13 briefing (2400, 1080) text fits: Title / 第 13 章 · 旧港来信
+PASS Chapter 13 briefing (2400, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 诱饵决定敌人追谁  阶段1 · 接应船登陆 · 打开进城路 阶段2 · 启动诱敌信号 · 引开守卫 阶段3 · 带密舱情报 · 从侧门入城
+PASS Chapter 13 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 13 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 14 briefing (2400, 1080) text fits: Title / 第 14 章 · 城门失联
+PASS Chapter 14 briefing (2400, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先拆警报，再截住会撤退的通信官  阶段1 · 拆除警报 · 减少支援 阶段2 · 追截撤退的通信官 阶段3 · 带回信号 · 恢复通讯
+PASS Chapter 14 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 14 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 15 briefing (2400, 1080) text fits: Title / 第 15 章 · 风墙围城
+PASS Chapter 15 briefing (2400, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 找安全口袋再输出  阶段1 · 读炮击预警 · 找安全口袋 阶段2 · 穿过安全区 · 关发生器 阶段3 · 抓间歇输出 · 击退灾厄龙
+PASS Chapter 15 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 15 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 16 briefing (2400, 1080) text fits: Title / 第 16 章 · 伤员转运
+PASS Chapter 16 briefing (2400, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先护船送物资，再打开居民回港通道  阶段1 · 护送伤员船 · 接应救援 阶段2 · 运送物资 · 补给旅馆救护点 阶段3 · 穿过封锁 · 打开回港通道
+PASS Chapter 16 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 16 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 17 briefing (2400, 1080) text fits: Title / 第 17 章 · 集市反守
+PASS Chapter 17 briefing (2400, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 夺下集市转为防守，再稳住撤离防线  阶段1 · 夺回集市制高点 阶段2 · 转攻为守 · 守住居民街口 阶段3 · 再占信标 · 稳住撤离防线
+PASS Chapter 17 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 17 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 18 briefing (2400, 1080) text fits: Title / 第 18 章 · 内门压力
+PASS Chapter 18 briefing (2400, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先破压力锁，再运芯片打开内门  阶段1 · 拆压力锁 · 打开外门 阶段2 · 运通行芯片 · 接通内庭 阶段3 · 击退梦魇龙 · 打开内门
+PASS Chapter 18 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 18 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 19 briefing (2400, 1080) text fits: Title / 第 19 章 · 失散商队
+PASS Chapter 19 briefing (2400, 1080) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先找回商队，再选额外物资或战术支援  阶段1 · 找回失散商队物资 阶段2 · 沿信号 · 追踪幸存者 阶段3 · 选择补给或支援 · 安全撤回
+PASS Chapter 19 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 19 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 20 briefing (2400, 1080) text fits: Title / 第 20 章 · 龙巢暗流
+PASS Chapter 20 briefing (2400, 1080) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先断治疗链，再抓住首领输出窗口  阶段1 · 夺供能点 · 接近龙巢 阶段2 · 选择补给或切断治疗链 阶段3 · 迎战噬魂龙 · 把握窗口
+PASS Chapter 20 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 20 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 21 briefing (2400, 1080) text fits: Title / 第 21 章 · 遗迹锁链
+PASS Chapter 21 briefing (2400, 1080) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 引光束断连接，再拆核心沿通路撤离  阶段1 · 引光束 · 断开遗迹连接 阶段2 · 拆供能核心 · 打开通路 阶段3 · 沿新通道 · 撤出遗迹
+PASS Chapter 21 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 21 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 22 briefing (2400, 1080) text fits: Title / 第 22 章 · 窄街突围
+PASS Chapter 22 briefing (2400, 1080) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先修通路，再穿桥启动出口撤离  阶段1 · 修复装置 · 开通路线 阶段2 · 穿过潮汐桥 · 突破追击 阶段3 · 启动出口 · 越过封锁
+PASS Chapter 22 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 22 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 23 briefing (2400, 1080) text fits: Title / 第 23 章 · 军械库警报
+PASS Chapter 23 briefing (2400, 1080) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 连爆清炮位，开舱取供能图后迎战守卫  阶段1 · 连爆炮位 · 解除外层封锁 阶段2 · 开舱取供能图 · 警报后突围 阶段3 · 击退军械库守卫 · 带回情报
+PASS Chapter 23 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 23 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 24 briefing (2400, 1080) text fits: Title / 第 24 章 · 最后一船
+PASS Chapter 24 briefing (2400, 1080) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 把轰炸引离救援船与登船口  阶段1 · 清靠岸航路 · 护送居民船 阶段2 · 守登船口 · 启动撤离 阶段3 · 引离轰炸 · 击退救援灾厄龙
+PASS Chapter 24 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 24 briefing (2400, 1080) text fits: Label / 返回
+PASS Chapter 25 briefing (2400, 1080) text fits: Title / 第 25 章 · 岛屿之心
+PASS Chapter 25 briefing (2400, 1080) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 射供能器破甲停支援，关闭岛屿之心  阶段1 · 选择供能器 · 破甲停支援 阶段2 · 避横向轰击 · 重新占位 阶段3 · 终战击杀 · 关闭岛屿之心
+PASS Chapter 25 briefing (2400, 1080) text fits: Label / 出击
+PASS Chapter 25 briefing (2400, 1080) text fits: Label / 返回
+PASS Briefing (2400, 1080) text fits: Title / 第 25 章 · 岛屿之心
+PASS Briefing (2400, 1080) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 射供能器破甲停支援，关闭岛屿之心  阶段1 · 选择供能器 · 破甲停支援 阶段2 · 避横向轰击 · 重新占位 阶段3 · 终战击杀 · 关闭岛屿之心
+PASS Briefing (2400, 1080) text fits: Label / 出击
+PASS Briefing (2400, 1080) text fits: Label / 返回
+PASS Locked/open card memory 1 (2400, 1080)
+PASS Chapter card fits 1 (2400, 1080)
+PASS Act tag and memory avoid card artwork 1 (2400, 1080)
+PASS Locked/open card memory 2 (2400, 1080)
+PASS Chapter card fits 2 (2400, 1080)
+PASS Act tag and memory avoid card artwork 2 (2400, 1080)
+PASS Locked/open card memory 3 (2400, 1080)
+PASS Chapter card fits 3 (2400, 1080)
+PASS Act tag and memory avoid card artwork 3 (2400, 1080)
+PASS Locked/open card memory 4 (2400, 1080)
+PASS Chapter card fits 4 (2400, 1080)
+PASS Act tag and memory avoid card artwork 4 (2400, 1080)
+PASS Locked/open card memory 5 (2400, 1080)
+PASS Chapter card fits 5 (2400, 1080)
+PASS Act tag and memory avoid card artwork 5 (2400, 1080)
+PASS Locked/open card memory 6 (2400, 1080)
+PASS Chapter card fits 6 (2400, 1080)
+PASS Act tag and memory avoid card artwork 6 (2400, 1080)
+PASS Locked/open card memory 7 (2400, 1080)
+PASS Chapter card fits 7 (2400, 1080)
+PASS Act tag and memory avoid card artwork 7 (2400, 1080)
+PASS Locked/open card memory 8 (2400, 1080)
+PASS Chapter card fits 8 (2400, 1080)
+PASS Act tag and memory avoid card artwork 8 (2400, 1080)
+PASS Locked/open card memory 9 (2400, 1080)
+PASS Chapter card fits 9 (2400, 1080)
+PASS Act tag and memory avoid card artwork 9 (2400, 1080)
+PASS Locked/open card memory 10 (2400, 1080)
+PASS Chapter card fits 10 (2400, 1080)
+PASS Act tag and memory avoid card artwork 10 (2400, 1080)
+PASS Locked/open card memory 11 (2400, 1080)
+PASS Chapter card fits 11 (2400, 1080)
+PASS Act tag and memory avoid card artwork 11 (2400, 1080)
+PASS Locked/open card memory 12 (2400, 1080)
+PASS Chapter card fits 12 (2400, 1080)
+PASS Act tag and memory avoid card artwork 12 (2400, 1080)
+PASS Locked/open card memory 13 (2400, 1080)
+PASS Chapter card fits 13 (2400, 1080)
+PASS Act tag and memory avoid card artwork 13 (2400, 1080)
+PASS Locked/open card memory 14 (2400, 1080)
+PASS Chapter card fits 14 (2400, 1080)
+PASS Act tag and memory avoid card artwork 14 (2400, 1080)
+PASS Locked/open card memory 15 (2400, 1080)
+PASS Chapter card fits 15 (2400, 1080)
+PASS Act tag and memory avoid card artwork 15 (2400, 1080)
+PASS Locked/open card memory 16 (2400, 1080)
+PASS Chapter card fits 16 (2400, 1080)
+PASS Act tag and memory avoid card artwork 16 (2400, 1080)
+PASS Locked/open card memory 17 (2400, 1080)
+PASS Chapter card fits 17 (2400, 1080)
+PASS Act tag and memory avoid card artwork 17 (2400, 1080)
+PASS Locked/open card memory 18 (2400, 1080)
+PASS Chapter card fits 18 (2400, 1080)
+PASS Act tag and memory avoid card artwork 18 (2400, 1080)
+PASS Locked/open card memory 19 (2400, 1080)
+PASS Chapter card fits 19 (2400, 1080)
+PASS Act tag and memory avoid card artwork 19 (2400, 1080)
+PASS Locked/open card memory 20 (2400, 1080)
+PASS Chapter card fits 20 (2400, 1080)
+PASS Act tag and memory avoid card artwork 20 (2400, 1080)
+PASS Locked/open card memory 21 (2400, 1080)
+PASS Chapter card fits 21 (2400, 1080)
+PASS Act tag and memory avoid card artwork 21 (2400, 1080)
+PASS Locked/open card memory 22 (2400, 1080)
+PASS Chapter card fits 22 (2400, 1080)
+PASS Act tag and memory avoid card artwork 22 (2400, 1080)
+PASS Locked/open card memory 23 (2400, 1080)
+PASS Chapter card fits 23 (2400, 1080)
+PASS Act tag and memory avoid card artwork 23 (2400, 1080)
+PASS Locked/open card memory 24 (2400, 1080)
+PASS Chapter card fits 24 (2400, 1080)
+PASS Act tag and memory avoid card artwork 24 (2400, 1080)
+PASS Locked/open card memory 25 (2400, 1080)
+PASS Chapter card fits 25 (2400, 1080)
+PASS Act tag and memory avoid card artwork 25 (2400, 1080)
+PASS Hub (1440, 1080) text fits: VoyageTitle / 航程任务  /  25
+PASS Hub (1440, 1080) text fits: ChapterDetail / 第 6 章 · 海龟保育湾 <size=78%>标记破坏者要提前截</size>
+PASS Hub (1440, 1080) text fits: Label / 出击 <size=75%>第 06 章</size>
+PASS Hub (1440, 1080) text fits: Label / 选择章节
+PASS Hub (1440, 1080) text fits: Label / 战术试玩 <size=75%>港口夺药</size>
+PASS Hub (1440, 1080) text fits: Goal / 战役目标 <size=80%>护送居民离岛 · 关闭岛屿之心</size>
+PASS Hub (1440, 1080) text fits: Act / 当前：航路开通 · 第6–12章
+PASS Hub (1440, 1080) text fits: Caption / 航路 进行中
+PASS Hub (1440, 1080) text fits: Caption / 居民 待完成
+PASS Hub (1440, 1080) text fits: Caption / 岛心 待完成
+PASS Chapter 1 briefing (1440, 1080) text fits: Title / 第 1 章 · 海玻璃巡线
+PASS Chapter 1 briefing (1440, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 先把路打开，返程更轻松  阶段1 · 登陆夺口 · 打开返程路 阶段2 · 运送补给 · 兑现开路成果 阶段3 · 沿开出通路撤离
+PASS Chapter 1 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 1 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 2 briefing (1440, 1080) text fits: Title / 第 2 章 · 浮标回波
+PASS Chapter 2 briefing (1440, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 搬移电池接通两站，守住中继再撤离  阶段1 · 搬移电池 · 接通两站 阶段2 · 守住当前供电中继 阶段3 · 携供电情报撤离
+PASS Chapter 2 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 2 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 3 briefing (1440, 1080) text fits: Title / 第 3 章 · 沉船拾荒
+PASS Chapter 3 briefing (1440, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 先破开设施，再抓住取货窗口撤离  阶段1 · 侧击设施 · 破开盾墙 阶段2 · 抓住补给窗口取货 阶段3 · 带补给从侧口撤离
+PASS Chapter 3 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 3 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 4 briefing (1440, 1080) text fits: Title / 第 4 章 · 火药湾
+PASS Chapter 4 briefing (1440, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 位置与爆破打开破甲窗口  阶段1 · 引爆火药桶 · 拆炮位 阶段2 · 搬运炸药 · 送往转运仓库 阶段3 · 爆破破甲 · 迎战梦魇龙
+PASS Chapter 4 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 4 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 5 briefing (1440, 1080) text fits: Title / 第 5 章 · 黑雨守望
+PASS Chapter 5 briefing (1440, 1080) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 用敌人光束打装置  阶段1 · 躲单发光束 · 拆炮台 阶段2 · 诱导光束 · 击破电容 阶段3 · 抓住停火窗口 · 截指挥官
+PASS Chapter 5 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 5 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 6 briefing (1440, 1080) text fits: Title / 第 6 章 · 海龟保育湾
+PASS Chapter 6 briefing (1440, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 标记破坏者要提前截  阶段1 · 取药送站 · 选择突破方式 阶段2 · 标记破坏者 · 提前拦截 阶段3 · 截住最后破坏者 · 发出信号
+PASS Chapter 6 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 6 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 7 briefing (1440, 1080) text fits: Title / 第 7 章 · 灯塔接力
+PASS Chapter 7 briefing (1440, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先联动设备，再接力跑回守最后的光  阶段1 · 联动设备 · 接通灯塔 阶段2 · 信号接力 · 穿过岸线 阶段3 · 守住最后的光 · 等待接应
+PASS Chapter 7 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 7 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 8 briefing (1440, 1080) text fits: Title / 第 8 章 · 炮列沉默
+PASS Chapter 8 briefing (1440, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先拆炮击还是先拆增援，立刻见效  阶段1 · 选择先断炮击或增援主网 阶段2 · 突破街口 · 应对剩余威胁 阶段3 · 利用断网成果 · 拆核心
+PASS Chapter 8 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 8 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 9 briefing (1440, 1080) text fits: Title / 第 9 章 · 补给渡航
+PASS Chapter 9 briefing (1440, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 船会走：护航、运货后守住终点  阶段1 · 接应补给船 · 沿岸护航 阶段2 · 靠岸卸货 · 转运补给 阶段3 · 守住卸货终点
+PASS Chapter 9 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 9 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 10 briefing (1440, 1080) text fits: Title / 第 10 章 · 海盗梦魇
+PASS Chapter 10 briefing (1440, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 诱导冲撞破甲，再抓住输出窗口  阶段1 · 拆封锁炮阵 · 打开入口 阶段2 · 占据据点 · 准备迎战 阶段3 · 诱导撞击 · 迎战梦魇龙
+PASS Chapter 10 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 10 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 11 briefing (1440, 1080) text fits: Title / 第 11 章 · 涨潮时钟
+PASS Chapter 11 briefing (1440, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 看准潮位，选路后稳住生存节奏  阶段1 · 夺回潮位控制点 阶段2 · 看准潮位 · 选择岔路 阶段3 · 避开潮头 · 稳住岸线
+PASS Chapter 11 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 11 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 12 briefing (1440, 1080) text fits: Title / 第 12 章 · 海底密舱
+PASS Chapter 12 briefing (1440, 1080) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先找钥匙再开舱，警报响后准备返程  阶段1 · 找到密舱钥匙 阶段2 · 主动开舱 · 警报后返程 阶段3 · 迎战密舱守卫 · 带回线索
+PASS Chapter 12 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 12 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 13 briefing (1440, 1080) text fits: Title / 第 13 章 · 旧港来信
+PASS Chapter 13 briefing (1440, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 诱饵决定敌人追谁  阶段1 · 接应船登陆 · 打开进城路 阶段2 · 启动诱敌信号 · 引开守卫 阶段3 · 带密舱情报 · 从侧门入城
+PASS Chapter 13 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 13 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 14 briefing (1440, 1080) text fits: Title / 第 14 章 · 城门失联
+PASS Chapter 14 briefing (1440, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先拆警报，再截住会撤退的通信官  阶段1 · 拆除警报 · 减少支援 阶段2 · 追截撤退的通信官 阶段3 · 带回信号 · 恢复通讯
+PASS Chapter 14 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 14 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 15 briefing (1440, 1080) text fits: Title / 第 15 章 · 风墙围城
+PASS Chapter 15 briefing (1440, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 找安全口袋再输出  阶段1 · 读炮击预警 · 找安全口袋 阶段2 · 穿过安全区 · 关发生器 阶段3 · 抓间歇输出 · 击退灾厄龙
+PASS Chapter 15 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 15 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 16 briefing (1440, 1080) text fits: Title / 第 16 章 · 伤员转运
+PASS Chapter 16 briefing (1440, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先护船送物资，再打开居民回港通道  阶段1 · 护送伤员船 · 接应救援 阶段2 · 运送物资 · 补给旅馆救护点 阶段3 · 穿过封锁 · 打开回港通道
+PASS Chapter 16 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 16 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 17 briefing (1440, 1080) text fits: Title / 第 17 章 · 集市反守
+PASS Chapter 17 briefing (1440, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 夺下集市转为防守，再稳住撤离防线  阶段1 · 夺回集市制高点 阶段2 · 转攻为守 · 守住居民街口 阶段3 · 再占信标 · 稳住撤离防线
+PASS Chapter 17 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 17 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 18 briefing (1440, 1080) text fits: Title / 第 18 章 · 内门压力
+PASS Chapter 18 briefing (1440, 1080) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先破压力锁，再运芯片打开内门  阶段1 · 拆压力锁 · 打开外门 阶段2 · 运通行芯片 · 接通内庭 阶段3 · 击退梦魇龙 · 打开内门
+PASS Chapter 18 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 18 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 19 briefing (1440, 1080) text fits: Title / 第 19 章 · 失散商队
+PASS Chapter 19 briefing (1440, 1080) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先找回商队，再选额外物资或战术支援  阶段1 · 找回失散商队物资 阶段2 · 沿信号 · 追踪幸存者 阶段3 · 选择补给或支援 · 安全撤回
+PASS Chapter 19 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 19 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 20 briefing (1440, 1080) text fits: Title / 第 20 章 · 龙巢暗流
+PASS Chapter 20 briefing (1440, 1080) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先断治疗链，再抓住首领输出窗口  阶段1 · 夺供能点 · 接近龙巢 阶段2 · 选择补给或切断治疗链 阶段3 · 迎战噬魂龙 · 把握窗口
+PASS Chapter 20 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 20 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 21 briefing (1440, 1080) text fits: Title / 第 21 章 · 遗迹锁链
+PASS Chapter 21 briefing (1440, 1080) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 引光束断连接，再拆核心沿通路撤离  阶段1 · 引光束 · 断开遗迹连接 阶段2 · 拆供能核心 · 打开通路 阶段3 · 沿新通道 · 撤出遗迹
+PASS Chapter 21 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 21 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 22 briefing (1440, 1080) text fits: Title / 第 22 章 · 窄街突围
+PASS Chapter 22 briefing (1440, 1080) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先修通路，再穿桥启动出口撤离  阶段1 · 修复装置 · 开通路线 阶段2 · 穿过潮汐桥 · 突破追击 阶段3 · 启动出口 · 越过封锁
+PASS Chapter 22 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 22 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 23 briefing (1440, 1080) text fits: Title / 第 23 章 · 军械库警报
+PASS Chapter 23 briefing (1440, 1080) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 连爆清炮位，开舱取供能图后迎战守卫  阶段1 · 连爆炮位 · 解除外层封锁 阶段2 · 开舱取供能图 · 警报后突围 阶段3 · 击退军械库守卫 · 带回情报
+PASS Chapter 23 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 23 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 24 briefing (1440, 1080) text fits: Title / 第 24 章 · 最后一船
+PASS Chapter 24 briefing (1440, 1080) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 把轰炸引离救援船与登船口  阶段1 · 清靠岸航路 · 护送居民船 阶段2 · 守登船口 · 启动撤离 阶段3 · 引离轰炸 · 击退救援灾厄龙
+PASS Chapter 24 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 24 briefing (1440, 1080) text fits: Label / 返回
+PASS Chapter 25 briefing (1440, 1080) text fits: Title / 第 25 章 · 岛屿之心
+PASS Chapter 25 briefing (1440, 1080) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 射供能器破甲停支援，关闭岛屿之心  阶段1 · 选择供能器 · 破甲停支援 阶段2 · 避横向轰击 · 重新占位 阶段3 · 终战击杀 · 关闭岛屿之心
+PASS Chapter 25 briefing (1440, 1080) text fits: Label / 出击
+PASS Chapter 25 briefing (1440, 1080) text fits: Label / 返回
+PASS Briefing (1440, 1080) text fits: Title / 第 25 章 · 岛屿之心
+PASS Briefing (1440, 1080) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 射供能器破甲停支援，关闭岛屿之心  阶段1 · 选择供能器 · 破甲停支援 阶段2 · 避横向轰击 · 重新占位 阶段3 · 终战击杀 · 关闭岛屿之心
+PASS Briefing (1440, 1080) text fits: Label / 出击
+PASS Briefing (1440, 1080) text fits: Label / 返回
+PASS Locked/open card memory 1 (1440, 1080)
+PASS Chapter card fits 1 (1440, 1080)
+PASS Act tag and memory avoid card artwork 1 (1440, 1080)
+PASS Locked/open card memory 2 (1440, 1080)
+PASS Chapter card fits 2 (1440, 1080)
+PASS Act tag and memory avoid card artwork 2 (1440, 1080)
+PASS Locked/open card memory 3 (1440, 1080)
+PASS Chapter card fits 3 (1440, 1080)
+PASS Act tag and memory avoid card artwork 3 (1440, 1080)
+PASS Locked/open card memory 4 (1440, 1080)
+PASS Chapter card fits 4 (1440, 1080)
+PASS Act tag and memory avoid card artwork 4 (1440, 1080)
+PASS Locked/open card memory 5 (1440, 1080)
+PASS Chapter card fits 5 (1440, 1080)
+PASS Act tag and memory avoid card artwork 5 (1440, 1080)
+PASS Locked/open card memory 6 (1440, 1080)
+PASS Chapter card fits 6 (1440, 1080)
+PASS Act tag and memory avoid card artwork 6 (1440, 1080)
+PASS Locked/open card memory 7 (1440, 1080)
+PASS Chapter card fits 7 (1440, 1080)
+PASS Act tag and memory avoid card artwork 7 (1440, 1080)
+PASS Locked/open card memory 8 (1440, 1080)
+PASS Chapter card fits 8 (1440, 1080)
+PASS Act tag and memory avoid card artwork 8 (1440, 1080)
+PASS Locked/open card memory 9 (1440, 1080)
+PASS Chapter card fits 9 (1440, 1080)
+PASS Act tag and memory avoid card artwork 9 (1440, 1080)
+PASS Locked/open card memory 10 (1440, 1080)
+PASS Chapter card fits 10 (1440, 1080)
+PASS Act tag and memory avoid card artwork 10 (1440, 1080)
+PASS Locked/open card memory 11 (1440, 1080)
+PASS Chapter card fits 11 (1440, 1080)
+PASS Act tag and memory avoid card artwork 11 (1440, 1080)
+PASS Locked/open card memory 12 (1440, 1080)
+PASS Chapter card fits 12 (1440, 1080)
+PASS Act tag and memory avoid card artwork 12 (1440, 1080)
+PASS Locked/open card memory 13 (1440, 1080)
+PASS Chapter card fits 13 (1440, 1080)
+PASS Act tag and memory avoid card artwork 13 (1440, 1080)
+PASS Locked/open card memory 14 (1440, 1080)
+PASS Chapter card fits 14 (1440, 1080)
+PASS Act tag and memory avoid card artwork 14 (1440, 1080)
+PASS Locked/open card memory 15 (1440, 1080)
+PASS Chapter card fits 15 (1440, 1080)
+PASS Act tag and memory avoid card artwork 15 (1440, 1080)
+PASS Locked/open card memory 16 (1440, 1080)
+PASS Chapter card fits 16 (1440, 1080)
+PASS Act tag and memory avoid card artwork 16 (1440, 1080)
+PASS Locked/open card memory 17 (1440, 1080)
+PASS Chapter card fits 17 (1440, 1080)
+PASS Act tag and memory avoid card artwork 17 (1440, 1080)
+PASS Locked/open card memory 18 (1440, 1080)
+PASS Chapter card fits 18 (1440, 1080)
+PASS Act tag and memory avoid card artwork 18 (1440, 1080)
+PASS Locked/open card memory 19 (1440, 1080)
+PASS Chapter card fits 19 (1440, 1080)
+PASS Act tag and memory avoid card artwork 19 (1440, 1080)
+PASS Locked/open card memory 20 (1440, 1080)
+PASS Chapter card fits 20 (1440, 1080)
+PASS Act tag and memory avoid card artwork 20 (1440, 1080)
+PASS Locked/open card memory 21 (1440, 1080)
+PASS Chapter card fits 21 (1440, 1080)
+PASS Act tag and memory avoid card artwork 21 (1440, 1080)
+PASS Locked/open card memory 22 (1440, 1080)
+PASS Chapter card fits 22 (1440, 1080)
+PASS Act tag and memory avoid card artwork 22 (1440, 1080)
+PASS Locked/open card memory 23 (1440, 1080)
+PASS Chapter card fits 23 (1440, 1080)
+PASS Act tag and memory avoid card artwork 23 (1440, 1080)
+PASS Locked/open card memory 24 (1440, 1080)
+PASS Chapter card fits 24 (1440, 1080)
+PASS Act tag and memory avoid card artwork 24 (1440, 1080)
+PASS Locked/open card memory 25 (1440, 1080)
+PASS Chapter card fits 25 (1440, 1080)
+PASS Act tag and memory avoid card artwork 25 (1440, 1080)
+PASS Hub (960, 540) text fits: VoyageTitle / 航程任务  /  25
+PASS Hub (960, 540) text fits: ChapterDetail / 第 6 章 · 海龟保育湾 <size=78%>标记破坏者要提前截</size>
+PASS Hub (960, 540) text fits: Label / 出击 <size=75%>第 06 章</size>
+PASS Hub (960, 540) text fits: Label / 选择章节
+PASS Hub (960, 540) text fits: Label / 战术试玩 <size=75%>港口夺药</size>
+PASS Hub (960, 540) text fits: Goal / 战役目标 <size=80%>护送居民离岛 · 关闭岛屿之心</size>
+PASS Hub (960, 540) text fits: Act / 当前：航路开通 · 第6–12章
+PASS Hub (960, 540) text fits: Caption / 航路 进行中
+PASS Hub (960, 540) text fits: Caption / 居民 待完成
+PASS Hub (960, 540) text fits: Caption / 岛心 待完成
+PASS Chapter 1 briefing (960, 540) text fits: Title / 第 1 章 · 海玻璃巡线
+PASS Chapter 1 briefing (960, 540) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 先把路打开，返程更轻松  阶段1 · 登陆夺口 · 打开返程路 阶段2 · 运送补给 · 兑现开路成果 阶段3 · 沿开出通路撤离
+PASS Chapter 1 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 1 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 2 briefing (960, 540) text fits: Title / 第 2 章 · 浮标回波
+PASS Chapter 2 briefing (960, 540) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 搬移电池接通两站，守住中继再撤离  阶段1 · 搬移电池 · 接通两站 阶段2 · 守住当前供电中继 阶段3 · 携供电情报撤离
+PASS Chapter 2 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 2 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 3 briefing (960, 540) text fits: Title / 第 3 章 · 沉船拾荒
+PASS Chapter 3 briefing (960, 540) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 先破开设施，再抓住取货窗口撤离  阶段1 · 侧击设施 · 破开盾墙 阶段2 · 抓住补给窗口取货 阶段3 · 带补给从侧口撤离
+PASS Chapter 3 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 3 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 4 briefing (960, 540) text fits: Title / 第 4 章 · 火药湾
+PASS Chapter 4 briefing (960, 540) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 位置与爆破打开破甲窗口  阶段1 · 引爆火药桶 · 拆炮位 阶段2 · 搬运炸药 · 送往转运仓库 阶段3 · 爆破破甲 · 迎战梦魇龙
+PASS Chapter 4 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 4 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 5 briefing (960, 540) text fits: Title / 第 5 章 · 黑雨守望
+PASS Chapter 5 briefing (960, 540) text fits: Detail / 幕1 · 岸线教学 本关你要做的决定： 用敌人光束打装置  阶段1 · 躲单发光束 · 拆炮台 阶段2 · 诱导光束 · 击破电容 阶段3 · 抓住停火窗口 · 截指挥官
+PASS Chapter 5 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 5 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 6 briefing (960, 540) text fits: Title / 第 6 章 · 海龟保育湾
+PASS Chapter 6 briefing (960, 540) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 标记破坏者要提前截  阶段1 · 取药送站 · 选择突破方式 阶段2 · 标记破坏者 · 提前拦截 阶段3 · 截住最后破坏者 · 发出信号
+PASS Chapter 6 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 6 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 7 briefing (960, 540) text fits: Title / 第 7 章 · 灯塔接力
+PASS Chapter 7 briefing (960, 540) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先联动设备，再接力跑回守最后的光  阶段1 · 联动设备 · 接通灯塔 阶段2 · 信号接力 · 穿过岸线 阶段3 · 守住最后的光 · 等待接应
+PASS Chapter 7 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 7 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 8 briefing (960, 540) text fits: Title / 第 8 章 · 炮列沉默
+PASS Chapter 8 briefing (960, 540) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先拆炮击还是先拆增援，立刻见效  阶段1 · 选择先断炮击或增援主网 阶段2 · 突破街口 · 应对剩余威胁 阶段3 · 利用断网成果 · 拆核心
+PASS Chapter 8 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 8 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 9 briefing (960, 540) text fits: Title / 第 9 章 · 补给渡航
+PASS Chapter 9 briefing (960, 540) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 船会走：护航、运货后守住终点  阶段1 · 接应补给船 · 沿岸护航 阶段2 · 靠岸卸货 · 转运补给 阶段3 · 守住卸货终点
+PASS Chapter 9 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 9 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 10 briefing (960, 540) text fits: Title / 第 10 章 · 海盗梦魇
+PASS Chapter 10 briefing (960, 540) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 诱导冲撞破甲，再抓住输出窗口  阶段1 · 拆封锁炮阵 · 打开入口 阶段2 · 占据据点 · 准备迎战 阶段3 · 诱导撞击 · 迎战梦魇龙
+PASS Chapter 10 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 10 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 11 briefing (960, 540) text fits: Title / 第 11 章 · 涨潮时钟
+PASS Chapter 11 briefing (960, 540) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 看准潮位，选路后稳住生存节奏  阶段1 · 夺回潮位控制点 阶段2 · 看准潮位 · 选择岔路 阶段3 · 避开潮头 · 稳住岸线
+PASS Chapter 11 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 11 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 12 briefing (960, 540) text fits: Title / 第 12 章 · 海底密舱
+PASS Chapter 12 briefing (960, 540) text fits: Detail / 幕2 · 航路开通 本关你要做的决定： 先找钥匙再开舱，警报响后准备返程  阶段1 · 找到密舱钥匙 阶段2 · 主动开舱 · 警报后返程 阶段3 · 迎战密舱守卫 · 带回线索
+PASS Chapter 12 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 12 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 13 briefing (960, 540) text fits: Title / 第 13 章 · 旧港来信
+PASS Chapter 13 briefing (960, 540) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 诱饵决定敌人追谁  阶段1 · 接应船登陆 · 打开进城路 阶段2 · 启动诱敌信号 · 引开守卫 阶段3 · 带密舱情报 · 从侧门入城
+PASS Chapter 13 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 13 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 14 briefing (960, 540) text fits: Title / 第 14 章 · 城门失联
+PASS Chapter 14 briefing (960, 540) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先拆警报，再截住会撤退的通信官  阶段1 · 拆除警报 · 减少支援 阶段2 · 追截撤退的通信官 阶段3 · 带回信号 · 恢复通讯
+PASS Chapter 14 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 14 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 15 briefing (960, 540) text fits: Title / 第 15 章 · 风墙围城
+PASS Chapter 15 briefing (960, 540) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 找安全口袋再输出  阶段1 · 读炮击预警 · 找安全口袋 阶段2 · 穿过安全区 · 关发生器 阶段3 · 抓间歇输出 · 击退灾厄龙
+PASS Chapter 15 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 15 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 16 briefing (960, 540) text fits: Title / 第 16 章 · 伤员转运
+PASS Chapter 16 briefing (960, 540) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先护船送物资，再打开居民回港通道  阶段1 · 护送伤员船 · 接应救援 阶段2 · 运送物资 · 补给旅馆救护点 阶段3 · 穿过封锁 · 打开回港通道
+PASS Chapter 16 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 16 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 17 briefing (960, 540) text fits: Title / 第 17 章 · 集市反守
+PASS Chapter 17 briefing (960, 540) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 夺下集市转为防守，再稳住撤离防线  阶段1 · 夺回集市制高点 阶段2 · 转攻为守 · 守住居民街口 阶段3 · 再占信标 · 稳住撤离防线
+PASS Chapter 17 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 17 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 18 briefing (960, 540) text fits: Title / 第 18 章 · 内门压力
+PASS Chapter 18 briefing (960, 540) text fits: Detail / 幕3 · 围城突进 本关你要做的决定： 先破压力锁，再运芯片打开内门  阶段1 · 拆压力锁 · 打开外门 阶段2 · 运通行芯片 · 接通内庭 阶段3 · 击退梦魇龙 · 打开内门
+PASS Chapter 18 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 18 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 19 briefing (960, 540) text fits: Title / 第 19 章 · 失散商队
+PASS Chapter 19 briefing (960, 540) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先找回商队，再选额外物资或战术支援  阶段1 · 找回失散商队物资 阶段2 · 沿信号 · 追踪幸存者 阶段3 · 选择补给或支援 · 安全撤回
+PASS Chapter 19 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 19 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 20 briefing (960, 540) text fits: Title / 第 20 章 · 龙巢暗流
+PASS Chapter 20 briefing (960, 540) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先断治疗链，再抓住首领输出窗口  阶段1 · 夺供能点 · 接近龙巢 阶段2 · 选择补给或切断治疗链 阶段3 · 迎战噬魂龙 · 把握窗口
+PASS Chapter 20 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 20 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 21 briefing (960, 540) text fits: Title / 第 21 章 · 遗迹锁链
+PASS Chapter 21 briefing (960, 540) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 引光束断连接，再拆核心沿通路撤离  阶段1 · 引光束 · 断开遗迹连接 阶段2 · 拆供能核心 · 打开通路 阶段3 · 沿新通道 · 撤出遗迹
+PASS Chapter 21 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 21 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 22 briefing (960, 540) text fits: Title / 第 22 章 · 窄街突围
+PASS Chapter 22 briefing (960, 540) text fits: Detail / 幕4 · 遗迹抉择 本关你要做的决定： 先修通路，再穿桥启动出口撤离  阶段1 · 修复装置 · 开通路线 阶段2 · 穿过潮汐桥 · 突破追击 阶段3 · 启动出口 · 越过封锁
+PASS Chapter 22 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 22 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 23 briefing (960, 540) text fits: Title / 第 23 章 · 军械库警报
+PASS Chapter 23 briefing (960, 540) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 连爆清炮位，开舱取供能图后迎战守卫  阶段1 · 连爆炮位 · 解除外层封锁 阶段2 · 开舱取供能图 · 警报后突围 阶段3 · 击退军械库守卫 · 带回情报
+PASS Chapter 23 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 23 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 24 briefing (960, 540) text fits: Title / 第 24 章 · 最后一船
+PASS Chapter 24 briefing (960, 540) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 把轰炸引离救援船与登船口  阶段1 · 清靠岸航路 · 护送居民船 阶段2 · 守登船口 · 启动撤离 阶段3 · 引离轰炸 · 击退救援灾厄龙
+PASS Chapter 24 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 24 briefing (960, 540) text fits: Label / 返回
+PASS Chapter 25 briefing (960, 540) text fits: Title / 第 25 章 · 岛屿之心
+PASS Chapter 25 briefing (960, 540) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 射供能器破甲停支援，关闭岛屿之心  阶段1 · 选择供能器 · 破甲停支援 阶段2 · 避横向轰击 · 重新占位 阶段3 · 终战击杀 · 关闭岛屿之心
+PASS Chapter 25 briefing (960, 540) text fits: Label / 出击
+PASS Chapter 25 briefing (960, 540) text fits: Label / 返回
+PASS Briefing (960, 540) text fits: Title / 第 25 章 · 岛屿之心
+PASS Briefing (960, 540) text fits: Detail / 幕5 · 撤离终局 本关你要做的决定： 射供能器破甲停支援，关闭岛屿之心  阶段1 · 选择供能器 · 破甲停支援 阶段2 · 避横向轰击 · 重新占位 阶段3 · 终战击杀 · 关闭岛屿之心
+PASS Briefing (960, 540) text fits: Label / 出击
+PASS Briefing (960, 540) text fits: Label / 返回
+PASS Locked/open card memory 1 (960, 540)
+PASS Chapter card fits 1 (960, 540)
+PASS Act tag and memory avoid card artwork 1 (960, 540)
+PASS Locked/open card memory 2 (960, 540)
+PASS Chapter card fits 2 (960, 540)
+PASS Act tag and memory avoid card artwork 2 (960, 540)
+PASS Locked/open card memory 3 (960, 540)
+PASS Chapter card fits 3 (960, 540)
+PASS Act tag and memory avoid card artwork 3 (960, 540)
+PASS Locked/open card memory 4 (960, 540)
+PASS Chapter card fits 4 (960, 540)
+PASS Act tag and memory avoid card artwork 4 (960, 540)
+PASS Locked/open card memory 5 (960, 540)
+PASS Chapter card fits 5 (960, 540)
+PASS Act tag and memory avoid card artwork 5 (960, 540)
+PASS Locked/open card memory 6 (960, 540)
+PASS Chapter card fits 6 (960, 540)
+PASS Act tag and memory avoid card artwork 6 (960, 540)
+PASS Locked/open card memory 7 (960, 540)
+PASS Chapter card fits 7 (960, 540)
+PASS Act tag and memory avoid card artwork 7 (960, 540)
+PASS Locked/open card memory 8 (960, 540)
+PASS Chapter card fits 8 (960, 540)
+PASS Act tag and memory avoid card artwork 8 (960, 540)
+PASS Locked/open card memory 9 (960, 540)
+PASS Chapter card fits 9 (960, 540)
+PASS Act tag and memory avoid card artwork 9 (960, 540)
+PASS Locked/open card memory 10 (960, 540)
+PASS Chapter card fits 10 (960, 540)
+PASS Act tag and memory avoid card artwork 10 (960, 540)
+PASS Locked/open card memory 11 (960, 540)
+PASS Chapter card fits 11 (960, 540)
+PASS Act tag and memory avoid card artwork 11 (960, 540)
+PASS Locked/open card memory 12 (960, 540)
+PASS Chapter card fits 12 (960, 540)
+PASS Act tag and memory avoid card artwork 12 (960, 540)
+PASS Locked/open card memory 13 (960, 540)
+PASS Chapter card fits 13 (960, 540)
+PASS Act tag and memory avoid card artwork 13 (960, 540)
+PASS Locked/open card memory 14 (960, 540)
+PASS Chapter card fits 14 (960, 540)
+PASS Act tag and memory avoid card artwork 14 (960, 540)
+PASS Locked/open card memory 15 (960, 540)
+PASS Chapter card fits 15 (960, 540)
+PASS Act tag and memory avoid card artwork 15 (960, 540)
+PASS Locked/open card memory 16 (960, 540)
+PASS Chapter card fits 16 (960, 540)
+PASS Act tag and memory avoid card artwork 16 (960, 540)
+PASS Locked/open card memory 17 (960, 540)
+PASS Chapter card fits 17 (960, 540)
+PASS Act tag and memory avoid card artwork 17 (960, 540)
+PASS Locked/open card memory 18 (960, 540)
+PASS Chapter card fits 18 (960, 540)
+PASS Act tag and memory avoid card artwork 18 (960, 540)
+PASS Locked/open card memory 19 (960, 540)
+PASS Chapter card fits 19 (960, 540)
+PASS Act tag and memory avoid card artwork 19 (960, 540)
+PASS Locked/open card memory 20 (960, 540)
+PASS Chapter card fits 20 (960, 540)
+PASS Act tag and memory avoid card artwork 20 (960, 540)
+PASS Locked/open card memory 21 (960, 540)
+PASS Chapter card fits 21 (960, 540)
+PASS Act tag and memory avoid card artwork 21 (960, 540)
+PASS Locked/open card memory 22 (960, 540)
+PASS Chapter card fits 22 (960, 540)
+PASS Act tag and memory avoid card artwork 22 (960, 540)
+PASS Locked/open card memory 23 (960, 540)
+PASS Chapter card fits 23 (960, 540)
+PASS Act tag and memory avoid card artwork 23 (960, 540)
+PASS Locked/open card memory 24 (960, 540)
+PASS Chapter card fits 24 (960, 540)
+PASS Act tag and memory avoid card artwork 24 (960, 540)
+PASS Locked/open card memory 25 (960, 540)
+PASS Chapter card fits 25 (960, 540)
+PASS Act tag and memory avoid card artwork 25 (960, 540)
+PASS Full objective heading (1600, 900)
+PASS Stage memory visible (1600, 900)
+PASS Upgrade (1600, 900) text fits: Title / 本局构筑
+PASS Upgrade (1600, 900) text fits: Label / <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Upgrade (1600, 900) text fits: Label / <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Upgrade (1600, 900) text fits: Label / <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Upgrade (1600, 900) text fits: Label / 跳过强化
+PASS Upgrade (1600, 900) text fits: CampaignReminder / 记住本关目标：射供能器破甲停支援，关闭岛屿之心
+PASS Stage toast without pause (1600, 900)
+PASS Toast leaves combat running (1600, 900)
+PASS HUD memory (1600, 900) text fits: CampaignMemory / 射供能器破甲停支援，关闭岛屿之心
+PASS HUD toast (1600, 900) text fits: CampaignStageToast / 阶段推进：避横向轰击 · 重新占位
+PASS HUD heading (1600, 900) text fits: Wave / 阶段2/3 · 避横向轰击 · 重新占位
+PASS Memory avoids boss HUD (1600, 900)
+PASS Stage banner avoids stacked escort HUD (1600, 900)
+PASS Toast yields to memory after two seconds (1600, 900)
+PASS Memory and backdrop expire together (1600, 900)
+PASS Pause (1600, 900) text fits: Title / 海风休息站
+PASS Pause (1600, 900) text fits: Label / 继续游戏
+PASS Pause (1600, 900) text fits: Label / 重新开始
+PASS Pause (1600, 900) text fits: Label / 返回营地
+PASS Pause (1600, 900) text fits: Label / 操作设置 / 按键布局
+PASS Pause (1600, 900) text fits: CampaignPause / 第 25 章 · 岛屿之心 · 阶段 2/3 幕5 · 撤离终局 射供能器破甲停支援，关闭岛屿之心
+PASS Pause (1600, 900) text fits: Caption / 航路 待完成
+PASS Pause (1600, 900) text fits: Caption / 居民 待完成
+PASS Pause (1600, 900) text fits: Caption / 岛心 待完成
+PASS Pause memory (1600, 900)
+PASS Finale summary shown (1600, 900)
+PASS Final success copy (1600, 900)
+PASS All finale chips full (1600, 900)
+PASS Finale (1600, 900) text fits: Title / 行动完成
+PASS Finale (1600, 900) text fits: ResultDetail / 第 25 章 · 完成 3 / 3 阶段 本章金币 +40 · 已存入钱包 永久升级与角色收藏保留
+PASS Finale (1600, 900) text fits: Label / 返回营地
+PASS Finale (1600, 900) text fits: Label / 返回营地
+PASS Finale (1600, 900) text fits: Label / 本枪熟练度 +1 · 100 金币
+PASS Finale (1600, 900) text fits: Label / 额外金币 +50% <size=75%>视频 · +20 金币</size>
+PASS Finale (1600, 900) text fits: CampaignResult / 居民已撤离 · 岛屿之心已关闭 本关关键：射供能器破甲停支援，关闭岛屿之心
+PASS Finale (1600, 900) text fits: Caption / 航路 已完成
+PASS Finale (1600, 900) text fits: Caption / 居民 已完成
+PASS Finale (1600, 900) text fits: Caption / 岛心 已完成
+PASS Finale (1600, 900) text fits: Closing / 海岸暂时平静
+PASS Failure reason survives redraw (1600, 900)
+PASS Failure memory retained (1600, 900)
+PASS No finale after loss (1600, 900)
+PASS Heading 1/1 (1600, 900) text fits: Wave / 阶段1/3 · 登陆夺口 · 打开返程路
+PASS Heading 1/2 (1600, 900) text fits: Wave / 阶段2/3 · 运送补给 · 兑现开路成果
+PASS Heading 1/3 (1600, 900) text fits: Wave / 阶段3/3 · 沿开出通路撤离
+PASS Heading 2/1 (1600, 900) text fits: Wave / 阶段1/3 · 搬移电池 · 接通两站
+PASS Heading 2/2 (1600, 900) text fits: Wave / 阶段2/3 · 守住当前供电中继
+PASS Heading 2/3 (1600, 900) text fits: Wave / 阶段3/3 · 携供电情报撤离
+PASS Heading 3/1 (1600, 900) text fits: Wave / 阶段1/3 · 侧击设施 · 破开盾墙
+PASS Heading 3/2 (1600, 900) text fits: Wave / 阶段2/3 · 抓住补给窗口取货
+PASS Heading 3/3 (1600, 900) text fits: Wave / 阶段3/3 · 带补给从侧口撤离
+PASS Heading 4/1 (1600, 900) text fits: Wave / 阶段1/3 · 引爆火药桶 · 拆炮位
+PASS Heading 4/2 (1600, 900) text fits: Wave / 阶段2/3 · 搬运炸药 · 送往转运仓库
+PASS Heading 4/3 (1600, 900) text fits: Wave / 阶段3/3 · 爆破破甲 · 迎战梦魇龙
+PASS Heading 5/1 (1600, 900) text fits: Wave / 阶段1/3 · 躲单发光束 · 拆炮台
+PASS Heading 5/2 (1600, 900) text fits: Wave / 阶段2/3 · 诱导光束 · 击破电容
+PASS Heading 5/3 (1600, 900) text fits: Wave / 阶段3/3 · 抓住停火窗口 · 截指挥官
+PASS Heading 6/1 (1600, 900) text fits: Wave / 阶段1/3 · 取药送站 · 选择突破方式
+PASS Heading 6/2 (1600, 900) text fits: Wave / 阶段2/3 · 标记破坏者 · 提前拦截
+PASS Heading 6/3 (1600, 900) text fits: Wave / 阶段3/3 · 截住最后破坏者 · 发出信号
+PASS Heading 7/1 (1600, 900) text fits: Wave / 阶段1/3 · 联动设备 · 接通灯塔
+PASS Heading 7/2 (1600, 900) text fits: Wave / 阶段2/3 · 信号接力 · 穿过岸线
+PASS Heading 7/3 (1600, 900) text fits: Wave / 阶段3/3 · 守住最后的光 · 等待接应
+PASS Heading 8/1 (1600, 900) text fits: Wave / 阶段1/3 · 选择先断炮击或增援主网
+PASS Heading 8/2 (1600, 900) text fits: Wave / 阶段2/3 · 突破街口 · 应对剩余威胁
+PASS Heading 8/3 (1600, 900) text fits: Wave / 阶段3/3 · 利用断网成果 · 拆核心
+PASS Heading 9/1 (1600, 900) text fits: Wave / 阶段1/3 · 接应补给船 · 沿岸护航
+PASS Heading 9/2 (1600, 900) text fits: Wave / 阶段2/3 · 靠岸卸货 · 转运补给
+PASS Heading 9/3 (1600, 900) text fits: Wave / 阶段3/3 · 守住卸货终点
+PASS Heading 10/1 (1600, 900) text fits: Wave / 阶段1/3 · 拆封锁炮阵 · 打开入口
+PASS Heading 10/2 (1600, 900) text fits: Wave / 阶段2/3 · 占据据点 · 准备迎战
+PASS Heading 10/3 (1600, 900) text fits: Wave / 阶段3/3 · 诱导撞击 · 迎战梦魇龙
+PASS Heading 11/1 (1600, 900) text fits: Wave / 阶段1/3 · 夺回潮位控制点
+PASS Heading 11/2 (1600, 900) text fits: Wave / 阶段2/3 · 看准潮位 · 选择岔路
+PASS Heading 11/3 (1600, 900) text fits: Wave / 阶段3/3 · 避开潮头 · 稳住岸线
+PASS Heading 12/1 (1600, 900) text fits: Wave / 阶段1/3 · 找到密舱钥匙
+PASS Heading 12/2 (1600, 900) text fits: Wave / 阶段2/3 · 主动开舱 · 警报后返程
+PASS Heading 12/3 (1600, 900) text fits: Wave / 阶段3/3 · 迎战密舱守卫 · 带回线索
+PASS Heading 13/1 (1600, 900) text fits: Wave / 阶段1/3 · 接应船登陆 · 打开进城路
+PASS Heading 13/2 (1600, 900) text fits: Wave / 阶段2/3 · 启动诱敌信号 · 引开守卫
+PASS Heading 13/3 (1600, 900) text fits: Wave / 阶段3/3 · 带密舱情报 · 从侧门入城
+PASS Heading 14/1 (1600, 900) text fits: Wave / 阶段1/3 · 拆除警报 · 减少支援
+PASS Heading 14/2 (1600, 900) text fits: Wave / 阶段2/3 · 追截撤退的通信官
+PASS Heading 14/3 (1600, 900) text fits: Wave / 阶段3/3 · 带回信号 · 恢复通讯
+PASS Heading 15/1 (1600, 900) text fits: Wave / 阶段1/3 · 读炮击预警 · 找安全口袋
+PASS Heading 15/2 (1600, 900) text fits: Wave / 阶段2/3 · 穿过安全区 · 关发生器
+PASS Heading 15/3 (1600, 900) text fits: Wave / 阶段3/3 · 抓间歇输出 · 击退灾厄龙
+PASS Heading 16/1 (1600, 900) text fits: Wave / 阶段1/3 · 护送伤员船 · 接应救援
+PASS Heading 16/2 (1600, 900) text fits: Wave / 阶段2/3 · 运送物资 · 补给旅馆救护点
+PASS Heading 16/3 (1600, 900) text fits: Wave / 阶段3/3 · 穿过封锁 · 打开回港通道
+PASS Heading 17/1 (1600, 900) text fits: Wave / 阶段1/3 · 夺回集市制高点
+PASS Heading 17/2 (1600, 900) text fits: Wave / 阶段2/3 · 转攻为守 · 守住居民街口
+PASS Heading 17/3 (1600, 900) text fits: Wave / 阶段3/3 · 再占信标 · 稳住撤离防线
+PASS Heading 18/1 (1600, 900) text fits: Wave / 阶段1/3 · 拆压力锁 · 打开外门
+PASS Heading 18/2 (1600, 900) text fits: Wave / 阶段2/3 · 运通行芯片 · 接通内庭
+PASS Heading 18/3 (1600, 900) text fits: Wave / 阶段3/3 · 击退梦魇龙 · 打开内门
+PASS Heading 19/1 (1600, 900) text fits: Wave / 阶段1/3 · 找回失散商队物资
+PASS Heading 19/2 (1600, 900) text fits: Wave / 阶段2/3 · 沿信号 · 追踪幸存者
+PASS Heading 19/3 (1600, 900) text fits: Wave / 阶段3/3 · 选择补给或支援 · 安全撤回
+PASS Heading 20/1 (1600, 900) text fits: Wave / 阶段1/3 · 夺供能点 · 接近龙巢
+PASS Heading 20/2 (1600, 900) text fits: Wave / 阶段2/3 · 选择补给或切断治疗链
+PASS Heading 20/3 (1600, 900) text fits: Wave / 阶段3/3 · 迎战噬魂龙 · 把握窗口
+PASS Heading 21/1 (1600, 900) text fits: Wave / 阶段1/3 · 引光束 · 断开遗迹连接
+PASS Heading 21/2 (1600, 900) text fits: Wave / 阶段2/3 · 拆供能核心 · 打开通路
+PASS Heading 21/3 (1600, 900) text fits: Wave / 阶段3/3 · 沿新通道 · 撤出遗迹
+PASS Heading 22/1 (1600, 900) text fits: Wave / 阶段1/3 · 修复装置 · 开通路线
+PASS Heading 22/2 (1600, 900) text fits: Wave / 阶段2/3 · 穿过潮汐桥 · 突破追击
+PASS Heading 22/3 (1600, 900) text fits: Wave / 阶段3/3 · 启动出口 · 越过封锁
+PASS Heading 23/1 (1600, 900) text fits: Wave / 阶段1/3 · 连爆炮位 · 解除外层封锁
+PASS Heading 23/2 (1600, 900) text fits: Wave / 阶段2/3 · 开舱取供能图 · 警报后突围
+PASS Heading 23/3 (1600, 900) text fits: Wave / 阶段3/3 · 击退军械库守卫 · 带回情报
+PASS Heading 24/1 (1600, 900) text fits: Wave / 阶段1/3 · 清靠岸航路 · 护送居民船
+PASS Heading 24/2 (1600, 900) text fits: Wave / 阶段2/3 · 守登船口 · 启动撤离
+PASS Heading 24/3 (1600, 900) text fits: Wave / 阶段3/3 · 引离轰炸 · 击退救援灾厄龙
+PASS Heading 25/1 (1600, 900) text fits: Wave / 阶段1/3 · 选择供能器 · 破甲停支援
+PASS Heading 25/2 (1600, 900) text fits: Wave / 阶段2/3 · 避横向轰击 · 重新占位
+PASS Heading 25/3 (1600, 900) text fits: Wave / 阶段3/3 · 终战击杀 · 关闭岛屿之心
+PASS Full objective heading (2400, 1080)
+PASS Stage memory visible (2400, 1080)
+PASS Upgrade (2400, 1080) text fits: Title / 本局构筑
+PASS Upgrade (2400, 1080) text fits: Label / <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Upgrade (2400, 1080) text fits: Label / <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Upgrade (2400, 1080) text fits: Label / <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Upgrade (2400, 1080) text fits: Label / 跳过强化
+PASS Upgrade (2400, 1080) text fits: CampaignReminder / 记住本关目标：射供能器破甲停支援，关闭岛屿之心
+PASS Stage toast without pause (2400, 1080)
+PASS Toast leaves combat running (2400, 1080)
+PASS HUD memory (2400, 1080) text fits: CampaignMemory / 射供能器破甲停支援，关闭岛屿之心
+PASS HUD toast (2400, 1080) text fits: CampaignStageToast / 阶段推进：避横向轰击 · 重新占位
+PASS HUD heading (2400, 1080) text fits: Wave / 阶段2/3 · 避横向轰击 · 重新占位
+PASS Memory avoids boss HUD (2400, 1080)
+PASS Stage banner avoids stacked escort HUD (2400, 1080)
+PASS Toast yields to memory after two seconds (2400, 1080)
+PASS Memory and backdrop expire together (2400, 1080)
+PASS Pause (2400, 1080) text fits: Title / 海风休息站
+PASS Pause (2400, 1080) text fits: Label / 继续游戏
+PASS Pause (2400, 1080) text fits: Label / 重新开始
+PASS Pause (2400, 1080) text fits: Label / 返回营地
+PASS Pause (2400, 1080) text fits: Label / 操作设置 / 按键布局
+PASS Pause (2400, 1080) text fits: CampaignPause / 第 25 章 · 岛屿之心 · 阶段 2/3 幕5 · 撤离终局 射供能器破甲停支援，关闭岛屿之心
+PASS Pause (2400, 1080) text fits: Caption / 航路 待完成
+PASS Pause (2400, 1080) text fits: Caption / 居民 待完成
+PASS Pause (2400, 1080) text fits: Caption / 岛心 待完成
+PASS Pause memory (2400, 1080)
+PASS Finale summary shown (2400, 1080)
+PASS Final success copy (2400, 1080)
+PASS All finale chips full (2400, 1080)
+PASS Finale (2400, 1080) text fits: Title / 行动完成
+PASS Finale (2400, 1080) text fits: ResultDetail / 第 25 章 · 完成 3 / 3 阶段 本章金币 +40 · 已存入钱包 永久升级与角色收藏保留
+PASS Finale (2400, 1080) text fits: Label / 返回营地
+PASS Finale (2400, 1080) text fits: Label / 返回营地
+PASS Finale (2400, 1080) text fits: Label / 本枪熟练度 +1 · 100 金币
+PASS Finale (2400, 1080) text fits: Label / 额外金币 +50% <size=75%>视频 · +20 金币</size>
+PASS Finale (2400, 1080) text fits: CampaignResult / 居民已撤离 · 岛屿之心已关闭 本关关键：射供能器破甲停支援，关闭岛屿之心
+PASS Finale (2400, 1080) text fits: Caption / 航路 已完成
+PASS Finale (2400, 1080) text fits: Caption / 居民 已完成
+PASS Finale (2400, 1080) text fits: Caption / 岛心 已完成
+PASS Finale (2400, 1080) text fits: Closing / 海岸暂时平静
+PASS Failure reason survives redraw (2400, 1080)
+PASS Failure memory retained (2400, 1080)
+PASS No finale after loss (2400, 1080)
+PASS Heading 1/1 (2400, 1080) text fits: Wave / 阶段1/3 · 登陆夺口 · 打开返程路
+PASS Heading 1/2 (2400, 1080) text fits: Wave / 阶段2/3 · 运送补给 · 兑现开路成果
+PASS Heading 1/3 (2400, 1080) text fits: Wave / 阶段3/3 · 沿开出通路撤离
+PASS Heading 2/1 (2400, 1080) text fits: Wave / 阶段1/3 · 搬移电池 · 接通两站
+PASS Heading 2/2 (2400, 1080) text fits: Wave / 阶段2/3 · 守住当前供电中继
+PASS Heading 2/3 (2400, 1080) text fits: Wave / 阶段3/3 · 携供电情报撤离
+PASS Heading 3/1 (2400, 1080) text fits: Wave / 阶段1/3 · 侧击设施 · 破开盾墙
+PASS Heading 3/2 (2400, 1080) text fits: Wave / 阶段2/3 · 抓住补给窗口取货
+PASS Heading 3/3 (2400, 1080) text fits: Wave / 阶段3/3 · 带补给从侧口撤离
+PASS Heading 4/1 (2400, 1080) text fits: Wave / 阶段1/3 · 引爆火药桶 · 拆炮位
+PASS Heading 4/2 (2400, 1080) text fits: Wave / 阶段2/3 · 搬运炸药 · 送往转运仓库
+PASS Heading 4/3 (2400, 1080) text fits: Wave / 阶段3/3 · 爆破破甲 · 迎战梦魇龙
+PASS Heading 5/1 (2400, 1080) text fits: Wave / 阶段1/3 · 躲单发光束 · 拆炮台
+PASS Heading 5/2 (2400, 1080) text fits: Wave / 阶段2/3 · 诱导光束 · 击破电容
+PASS Heading 5/3 (2400, 1080) text fits: Wave / 阶段3/3 · 抓住停火窗口 · 截指挥官
+PASS Heading 6/1 (2400, 1080) text fits: Wave / 阶段1/3 · 取药送站 · 选择突破方式
+PASS Heading 6/2 (2400, 1080) text fits: Wave / 阶段2/3 · 标记破坏者 · 提前拦截
+PASS Heading 6/3 (2400, 1080) text fits: Wave / 阶段3/3 · 截住最后破坏者 · 发出信号
+PASS Heading 7/1 (2400, 1080) text fits: Wave / 阶段1/3 · 联动设备 · 接通灯塔
+PASS Heading 7/2 (2400, 1080) text fits: Wave / 阶段2/3 · 信号接力 · 穿过岸线
+PASS Heading 7/3 (2400, 1080) text fits: Wave / 阶段3/3 · 守住最后的光 · 等待接应
+PASS Heading 8/1 (2400, 1080) text fits: Wave / 阶段1/3 · 选择先断炮击或增援主网
+PASS Heading 8/2 (2400, 1080) text fits: Wave / 阶段2/3 · 突破街口 · 应对剩余威胁
+PASS Heading 8/3 (2400, 1080) text fits: Wave / 阶段3/3 · 利用断网成果 · 拆核心
+PASS Heading 9/1 (2400, 1080) text fits: Wave / 阶段1/3 · 接应补给船 · 沿岸护航
+PASS Heading 9/2 (2400, 1080) text fits: Wave / 阶段2/3 · 靠岸卸货 · 转运补给
+PASS Heading 9/3 (2400, 1080) text fits: Wave / 阶段3/3 · 守住卸货终点
+PASS Heading 10/1 (2400, 1080) text fits: Wave / 阶段1/3 · 拆封锁炮阵 · 打开入口
+PASS Heading 10/2 (2400, 1080) text fits: Wave / 阶段2/3 · 占据据点 · 准备迎战
+PASS Heading 10/3 (2400, 1080) text fits: Wave / 阶段3/3 · 诱导撞击 · 迎战梦魇龙
+PASS Heading 11/1 (2400, 1080) text fits: Wave / 阶段1/3 · 夺回潮位控制点
+PASS Heading 11/2 (2400, 1080) text fits: Wave / 阶段2/3 · 看准潮位 · 选择岔路
+PASS Heading 11/3 (2400, 1080) text fits: Wave / 阶段3/3 · 避开潮头 · 稳住岸线
+PASS Heading 12/1 (2400, 1080) text fits: Wave / 阶段1/3 · 找到密舱钥匙
+PASS Heading 12/2 (2400, 1080) text fits: Wave / 阶段2/3 · 主动开舱 · 警报后返程
+PASS Heading 12/3 (2400, 1080) text fits: Wave / 阶段3/3 · 迎战密舱守卫 · 带回线索
+PASS Heading 13/1 (2400, 1080) text fits: Wave / 阶段1/3 · 接应船登陆 · 打开进城路
+PASS Heading 13/2 (2400, 1080) text fits: Wave / 阶段2/3 · 启动诱敌信号 · 引开守卫
+PASS Heading 13/3 (2400, 1080) text fits: Wave / 阶段3/3 · 带密舱情报 · 从侧门入城
+PASS Heading 14/1 (2400, 1080) text fits: Wave / 阶段1/3 · 拆除警报 · 减少支援
+PASS Heading 14/2 (2400, 1080) text fits: Wave / 阶段2/3 · 追截撤退的通信官
+PASS Heading 14/3 (2400, 1080) text fits: Wave / 阶段3/3 · 带回信号 · 恢复通讯
+PASS Heading 15/1 (2400, 1080) text fits: Wave / 阶段1/3 · 读炮击预警 · 找安全口袋
+PASS Heading 15/2 (2400, 1080) text fits: Wave / 阶段2/3 · 穿过安全区 · 关发生器
+PASS Heading 15/3 (2400, 1080) text fits: Wave / 阶段3/3 · 抓间歇输出 · 击退灾厄龙
+PASS Heading 16/1 (2400, 1080) text fits: Wave / 阶段1/3 · 护送伤员船 · 接应救援
+PASS Heading 16/2 (2400, 1080) text fits: Wave / 阶段2/3 · 运送物资 · 补给旅馆救护点
+PASS Heading 16/3 (2400, 1080) text fits: Wave / 阶段3/3 · 穿过封锁 · 打开回港通道
+PASS Heading 17/1 (2400, 1080) text fits: Wave / 阶段1/3 · 夺回集市制高点
+PASS Heading 17/2 (2400, 1080) text fits: Wave / 阶段2/3 · 转攻为守 · 守住居民街口
+PASS Heading 17/3 (2400, 1080) text fits: Wave / 阶段3/3 · 再占信标 · 稳住撤离防线
+PASS Heading 18/1 (2400, 1080) text fits: Wave / 阶段1/3 · 拆压力锁 · 打开外门
+PASS Heading 18/2 (2400, 1080) text fits: Wave / 阶段2/3 · 运通行芯片 · 接通内庭
+PASS Heading 18/3 (2400, 1080) text fits: Wave / 阶段3/3 · 击退梦魇龙 · 打开内门
+PASS Heading 19/1 (2400, 1080) text fits: Wave / 阶段1/3 · 找回失散商队物资
+PASS Heading 19/2 (2400, 1080) text fits: Wave / 阶段2/3 · 沿信号 · 追踪幸存者
+PASS Heading 19/3 (2400, 1080) text fits: Wave / 阶段3/3 · 选择补给或支援 · 安全撤回
+PASS Heading 20/1 (2400, 1080) text fits: Wave / 阶段1/3 · 夺供能点 · 接近龙巢
+PASS Heading 20/2 (2400, 1080) text fits: Wave / 阶段2/3 · 选择补给或切断治疗链
+PASS Heading 20/3 (2400, 1080) text fits: Wave / 阶段3/3 · 迎战噬魂龙 · 把握窗口
+PASS Heading 21/1 (2400, 1080) text fits: Wave / 阶段1/3 · 引光束 · 断开遗迹连接
+PASS Heading 21/2 (2400, 1080) text fits: Wave / 阶段2/3 · 拆供能核心 · 打开通路
+PASS Heading 21/3 (2400, 1080) text fits: Wave / 阶段3/3 · 沿新通道 · 撤出遗迹
+PASS Heading 22/1 (2400, 1080) text fits: Wave / 阶段1/3 · 修复装置 · 开通路线
+PASS Heading 22/2 (2400, 1080) text fits: Wave / 阶段2/3 · 穿过潮汐桥 · 突破追击
+PASS Heading 22/3 (2400, 1080) text fits: Wave / 阶段3/3 · 启动出口 · 越过封锁
+PASS Heading 23/1 (2400, 1080) text fits: Wave / 阶段1/3 · 连爆炮位 · 解除外层封锁
+PASS Heading 23/2 (2400, 1080) text fits: Wave / 阶段2/3 · 开舱取供能图 · 警报后突围
+PASS Heading 23/3 (2400, 1080) text fits: Wave / 阶段3/3 · 击退军械库守卫 · 带回情报
+PASS Heading 24/1 (2400, 1080) text fits: Wave / 阶段1/3 · 清靠岸航路 · 护送居民船
+PASS Heading 24/2 (2400, 1080) text fits: Wave / 阶段2/3 · 守登船口 · 启动撤离
+PASS Heading 24/3 (2400, 1080) text fits: Wave / 阶段3/3 · 引离轰炸 · 击退救援灾厄龙
+PASS Heading 25/1 (2400, 1080) text fits: Wave / 阶段1/3 · 选择供能器 · 破甲停支援
+PASS Heading 25/2 (2400, 1080) text fits: Wave / 阶段2/3 · 避横向轰击 · 重新占位
+PASS Heading 25/3 (2400, 1080) text fits: Wave / 阶段3/3 · 终战击杀 · 关闭岛屿之心
+PASS Full objective heading (1440, 1080)
+PASS Stage memory visible (1440, 1080)
+PASS Upgrade (1440, 1080) text fits: Title / 本局构筑
+PASS Upgrade (1440, 1080) text fits: Label / <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Upgrade (1440, 1080) text fits: Label / <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Upgrade (1440, 1080) text fits: Label / <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Upgrade (1440, 1080) text fits: Label / 跳过强化
+PASS Upgrade (1440, 1080) text fits: CampaignReminder / 记住本关目标：射供能器破甲停支援，关闭岛屿之心
+PASS Stage toast without pause (1440, 1080)
+PASS Toast leaves combat running (1440, 1080)
+PASS HUD memory (1440, 1080) text fits: CampaignMemory / 射供能器破甲停支援，关闭岛屿之心
+PASS HUD toast (1440, 1080) text fits: CampaignStageToast / 阶段推进：避横向轰击 · 重新占位
+PASS HUD heading (1440, 1080) text fits: Wave / 阶段2/3 · 避横向轰击 · 重新占位
+PASS Memory avoids boss HUD (1440, 1080)
+PASS Stage banner avoids stacked escort HUD (1440, 1080)
+PASS Toast yields to memory after two seconds (1440, 1080)
+PASS Memory and backdrop expire together (1440, 1080)
+PASS Pause (1440, 1080) text fits: Title / 海风休息站
+PASS Pause (1440, 1080) text fits: Label / 继续游戏
+PASS Pause (1440, 1080) text fits: Label / 重新开始
+PASS Pause (1440, 1080) text fits: Label / 返回营地
+PASS Pause (1440, 1080) text fits: Label / 操作设置 / 按键布局
+PASS Pause (1440, 1080) text fits: CampaignPause / 第 25 章 · 岛屿之心 · 阶段 2/3 幕5 · 撤离终局 射供能器破甲停支援，关闭岛屿之心
+PASS Pause (1440, 1080) text fits: Caption / 航路 待完成
+PASS Pause (1440, 1080) text fits: Caption / 居民 待完成
+PASS Pause (1440, 1080) text fits: Caption / 岛心 待完成
+PASS Pause memory (1440, 1080)
+PASS Finale summary shown (1440, 1080)
+PASS Final success copy (1440, 1080)
+PASS All finale chips full (1440, 1080)
+PASS Finale (1440, 1080) text fits: Title / 行动完成
+PASS Finale (1440, 1080) text fits: ResultDetail / 第 25 章 · 完成 3 / 3 阶段 本章金币 +40 · 已存入钱包 永久升级与角色收藏保留
+PASS Finale (1440, 1080) text fits: Label / 返回营地
+PASS Finale (1440, 1080) text fits: Label / 返回营地
+PASS Finale (1440, 1080) text fits: Label / 本枪熟练度 +1 · 100 金币
+PASS Finale (1440, 1080) text fits: Label / 额外金币 +50% <size=75%>视频 · +20 金币</size>
+PASS Finale (1440, 1080) text fits: CampaignResult / 居民已撤离 · 岛屿之心已关闭 本关关键：射供能器破甲停支援，关闭岛屿之心
+PASS Finale (1440, 1080) text fits: Caption / 航路 已完成
+PASS Finale (1440, 1080) text fits: Caption / 居民 已完成
+PASS Finale (1440, 1080) text fits: Caption / 岛心 已完成
+PASS Finale (1440, 1080) text fits: Closing / 海岸暂时平静
+PASS Failure reason survives redraw (1440, 1080)
+PASS Failure memory retained (1440, 1080)
+PASS No finale after loss (1440, 1080)
+PASS Heading 1/1 (1440, 1080) text fits: Wave / 阶段1/3 · 登陆夺口 · 打开返程路
+PASS Heading 1/2 (1440, 1080) text fits: Wave / 阶段2/3 · 运送补给 · 兑现开路成果
+PASS Heading 1/3 (1440, 1080) text fits: Wave / 阶段3/3 · 沿开出通路撤离
+PASS Heading 2/1 (1440, 1080) text fits: Wave / 阶段1/3 · 搬移电池 · 接通两站
+PASS Heading 2/2 (1440, 1080) text fits: Wave / 阶段2/3 · 守住当前供电中继
+PASS Heading 2/3 (1440, 1080) text fits: Wave / 阶段3/3 · 携供电情报撤离
+PASS Heading 3/1 (1440, 1080) text fits: Wave / 阶段1/3 · 侧击设施 · 破开盾墙
+PASS Heading 3/2 (1440, 1080) text fits: Wave / 阶段2/3 · 抓住补给窗口取货
+PASS Heading 3/3 (1440, 1080) text fits: Wave / 阶段3/3 · 带补给从侧口撤离
+PASS Heading 4/1 (1440, 1080) text fits: Wave / 阶段1/3 · 引爆火药桶 · 拆炮位
+PASS Heading 4/2 (1440, 1080) text fits: Wave / 阶段2/3 · 搬运炸药 · 送往转运仓库
+PASS Heading 4/3 (1440, 1080) text fits: Wave / 阶段3/3 · 爆破破甲 · 迎战梦魇龙
+PASS Heading 5/1 (1440, 1080) text fits: Wave / 阶段1/3 · 躲单发光束 · 拆炮台
+PASS Heading 5/2 (1440, 1080) text fits: Wave / 阶段2/3 · 诱导光束 · 击破电容
+PASS Heading 5/3 (1440, 1080) text fits: Wave / 阶段3/3 · 抓住停火窗口 · 截指挥官
+PASS Heading 6/1 (1440, 1080) text fits: Wave / 阶段1/3 · 取药送站 · 选择突破方式
+PASS Heading 6/2 (1440, 1080) text fits: Wave / 阶段2/3 · 标记破坏者 · 提前拦截
+PASS Heading 6/3 (1440, 1080) text fits: Wave / 阶段3/3 · 截住最后破坏者 · 发出信号
+PASS Heading 7/1 (1440, 1080) text fits: Wave / 阶段1/3 · 联动设备 · 接通灯塔
+PASS Heading 7/2 (1440, 1080) text fits: Wave / 阶段2/3 · 信号接力 · 穿过岸线
+PASS Heading 7/3 (1440, 1080) text fits: Wave / 阶段3/3 · 守住最后的光 · 等待接应
+PASS Heading 8/1 (1440, 1080) text fits: Wave / 阶段1/3 · 选择先断炮击或增援主网
+PASS Heading 8/2 (1440, 1080) text fits: Wave / 阶段2/3 · 突破街口 · 应对剩余威胁
+PASS Heading 8/3 (1440, 1080) text fits: Wave / 阶段3/3 · 利用断网成果 · 拆核心
+PASS Heading 9/1 (1440, 1080) text fits: Wave / 阶段1/3 · 接应补给船 · 沿岸护航
+PASS Heading 9/2 (1440, 1080) text fits: Wave / 阶段2/3 · 靠岸卸货 · 转运补给
+PASS Heading 9/3 (1440, 1080) text fits: Wave / 阶段3/3 · 守住卸货终点
+PASS Heading 10/1 (1440, 1080) text fits: Wave / 阶段1/3 · 拆封锁炮阵 · 打开入口
+PASS Heading 10/2 (1440, 1080) text fits: Wave / 阶段2/3 · 占据据点 · 准备迎战
+PASS Heading 10/3 (1440, 1080) text fits: Wave / 阶段3/3 · 诱导撞击 · 迎战梦魇龙
+PASS Heading 11/1 (1440, 1080) text fits: Wave / 阶段1/3 · 夺回潮位控制点
+PASS Heading 11/2 (1440, 1080) text fits: Wave / 阶段2/3 · 看准潮位 · 选择岔路
+PASS Heading 11/3 (1440, 1080) text fits: Wave / 阶段3/3 · 避开潮头 · 稳住岸线
+PASS Heading 12/1 (1440, 1080) text fits: Wave / 阶段1/3 · 找到密舱钥匙
+PASS Heading 12/2 (1440, 1080) text fits: Wave / 阶段2/3 · 主动开舱 · 警报后返程
+PASS Heading 12/3 (1440, 1080) text fits: Wave / 阶段3/3 · 迎战密舱守卫 · 带回线索
+PASS Heading 13/1 (1440, 1080) text fits: Wave / 阶段1/3 · 接应船登陆 · 打开进城路
+PASS Heading 13/2 (1440, 1080) text fits: Wave / 阶段2/3 · 启动诱敌信号 · 引开守卫
+PASS Heading 13/3 (1440, 1080) text fits: Wave / 阶段3/3 · 带密舱情报 · 从侧门入城
+PASS Heading 14/1 (1440, 1080) text fits: Wave / 阶段1/3 · 拆除警报 · 减少支援
+PASS Heading 14/2 (1440, 1080) text fits: Wave / 阶段2/3 · 追截撤退的通信官
+PASS Heading 14/3 (1440, 1080) text fits: Wave / 阶段3/3 · 带回信号 · 恢复通讯
+PASS Heading 15/1 (1440, 1080) text fits: Wave / 阶段1/3 · 读炮击预警 · 找安全口袋
+PASS Heading 15/2 (1440, 1080) text fits: Wave / 阶段2/3 · 穿过安全区 · 关发生器
+PASS Heading 15/3 (1440, 1080) text fits: Wave / 阶段3/3 · 抓间歇输出 · 击退灾厄龙
+PASS Heading 16/1 (1440, 1080) text fits: Wave / 阶段1/3 · 护送伤员船 · 接应救援
+PASS Heading 16/2 (1440, 1080) text fits: Wave / 阶段2/3 · 运送物资 · 补给旅馆救护点
+PASS Heading 16/3 (1440, 1080) text fits: Wave / 阶段3/3 · 穿过封锁 · 打开回港通道
+PASS Heading 17/1 (1440, 1080) text fits: Wave / 阶段1/3 · 夺回集市制高点
+PASS Heading 17/2 (1440, 1080) text fits: Wave / 阶段2/3 · 转攻为守 · 守住居民街口
+PASS Heading 17/3 (1440, 1080) text fits: Wave / 阶段3/3 · 再占信标 · 稳住撤离防线
+PASS Heading 18/1 (1440, 1080) text fits: Wave / 阶段1/3 · 拆压力锁 · 打开外门
+PASS Heading 18/2 (1440, 1080) text fits: Wave / 阶段2/3 · 运通行芯片 · 接通内庭
+PASS Heading 18/3 (1440, 1080) text fits: Wave / 阶段3/3 · 击退梦魇龙 · 打开内门
+PASS Heading 19/1 (1440, 1080) text fits: Wave / 阶段1/3 · 找回失散商队物资
+PASS Heading 19/2 (1440, 1080) text fits: Wave / 阶段2/3 · 沿信号 · 追踪幸存者
+PASS Heading 19/3 (1440, 1080) text fits: Wave / 阶段3/3 · 选择补给或支援 · 安全撤回
+PASS Heading 20/1 (1440, 1080) text fits: Wave / 阶段1/3 · 夺供能点 · 接近龙巢
+PASS Heading 20/2 (1440, 1080) text fits: Wave / 阶段2/3 · 选择补给或切断治疗链
+PASS Heading 20/3 (1440, 1080) text fits: Wave / 阶段3/3 · 迎战噬魂龙 · 把握窗口
+PASS Heading 21/1 (1440, 1080) text fits: Wave / 阶段1/3 · 引光束 · 断开遗迹连接
+PASS Heading 21/2 (1440, 1080) text fits: Wave / 阶段2/3 · 拆供能核心 · 打开通路
+PASS Heading 21/3 (1440, 1080) text fits: Wave / 阶段3/3 · 沿新通道 · 撤出遗迹
+PASS Heading 22/1 (1440, 1080) text fits: Wave / 阶段1/3 · 修复装置 · 开通路线
+PASS Heading 22/2 (1440, 1080) text fits: Wave / 阶段2/3 · 穿过潮汐桥 · 突破追击
+PASS Heading 22/3 (1440, 1080) text fits: Wave / 阶段3/3 · 启动出口 · 越过封锁
+PASS Heading 23/1 (1440, 1080) text fits: Wave / 阶段1/3 · 连爆炮位 · 解除外层封锁
+PASS Heading 23/2 (1440, 1080) text fits: Wave / 阶段2/3 · 开舱取供能图 · 警报后突围
+PASS Heading 23/3 (1440, 1080) text fits: Wave / 阶段3/3 · 击退军械库守卫 · 带回情报
+PASS Heading 24/1 (1440, 1080) text fits: Wave / 阶段1/3 · 清靠岸航路 · 护送居民船
+PASS Heading 24/2 (1440, 1080) text fits: Wave / 阶段2/3 · 守登船口 · 启动撤离
+PASS Heading 24/3 (1440, 1080) text fits: Wave / 阶段3/3 · 引离轰炸 · 击退救援灾厄龙
+PASS Heading 25/1 (1440, 1080) text fits: Wave / 阶段1/3 · 选择供能器 · 破甲停支援
+PASS Heading 25/2 (1440, 1080) text fits: Wave / 阶段2/3 · 避横向轰击 · 重新占位
+PASS Heading 25/3 (1440, 1080) text fits: Wave / 阶段3/3 · 终战击杀 · 关闭岛屿之心
+PASS Full objective heading (960, 540)
+PASS Stage memory visible (960, 540)
+PASS Upgrade (960, 540) text fits: Title / 本局构筑
+PASS Upgrade (960, 540) text fits: Label / <b>潮汐弹</b> <size=80%>同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。 10 金币 · 本局有效</size>
+PASS Upgrade (960, 540) text fits: Label / <b>电鳗</b> <size=80%>命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。 20 金币 · 本局有效</size>
+PASS Upgrade (960, 540) text fits: Label / <b>战术装填</b> <size=80%>Dash 从备弹装入 30% 弹匣；贴近或撤退时继续输出。 15 金币 · 本局有效</size>
+PASS Upgrade (960, 540) text fits: Label / 跳过强化
+PASS Upgrade (960, 540) text fits: CampaignReminder / 记住本关目标：射供能器破甲停支援，关闭岛屿之心
+PASS Stage toast without pause (960, 540)
+PASS Toast leaves combat running (960, 540)
+PASS HUD memory (960, 540) text fits: CampaignMemory / 射供能器破甲停支援，关闭岛屿之心
+PASS HUD toast (960, 540) text fits: CampaignStageToast / 阶段推进：避横向轰击 · 重新占位
+PASS HUD heading (960, 540) text fits: Wave / 阶段2/3 · 避横向轰击 · 重新占位
+PASS Memory avoids boss HUD (960, 540)
+PASS Stage banner avoids stacked escort HUD (960, 540)
+PASS Toast yields to memory after two seconds (960, 540)
+PASS Memory and backdrop expire together (960, 540)
+PASS Pause (960, 540) text fits: Title / 海风休息站
+PASS Pause (960, 540) text fits: Label / 继续游戏
+PASS Pause (960, 540) text fits: Label / 重新开始
+PASS Pause (960, 540) text fits: Label / 返回营地
+PASS Pause (960, 540) text fits: Label / 操作设置 / 按键布局
+PASS Pause (960, 540) text fits: CampaignPause / 第 25 章 · 岛屿之心 · 阶段 2/3 幕5 · 撤离终局 射供能器破甲停支援，关闭岛屿之心
+PASS Pause (960, 540) text fits: Caption / 航路 待完成
+PASS Pause (960, 540) text fits: Caption / 居民 待完成
+PASS Pause (960, 540) text fits: Caption / 岛心 待完成
+PASS Pause memory (960, 540)
+PASS Finale summary shown (960, 540)
+PASS Final success copy (960, 540)
+PASS All finale chips full (960, 540)
+PASS Finale (960, 540) text fits: Title / 行动完成
+PASS Finale (960, 540) text fits: ResultDetail / 第 25 章 · 完成 3 / 3 阶段 本章金币 +40 · 已存入钱包 永久升级与角色收藏保留
+PASS Finale (960, 540) text fits: Label / 返回营地
+PASS Finale (960, 540) text fits: Label / 返回营地
+PASS Finale (960, 540) text fits: Label / 本枪熟练度 +1 · 100 金币
+PASS Finale (960, 540) text fits: Label / 额外金币 +50% <size=75%>视频 · +20 金币</size>
+PASS Finale (960, 540) text fits: CampaignResult / 居民已撤离 · 岛屿之心已关闭 本关关键：射供能器破甲停支援，关闭岛屿之心
+PASS Finale (960, 540) text fits: Caption / 航路 已完成
+PASS Finale (960, 540) text fits: Caption / 居民 已完成
+PASS Finale (960, 540) text fits: Caption / 岛心 已完成
+PASS Finale (960, 540) text fits: Closing / 海岸暂时平静
+PASS Failure reason survives redraw (960, 540)
+PASS Failure memory retained (960, 540)
+PASS No finale after loss (960, 540)
+PASS Heading 1/1 (960, 540) text fits: Wave / 阶段1/3 · 登陆夺口 · 打开返程路
+PASS Heading 1/2 (960, 540) text fits: Wave / 阶段2/3 · 运送补给 · 兑现开路成果
+PASS Heading 1/3 (960, 540) text fits: Wave / 阶段3/3 · 沿开出通路撤离
+PASS Heading 2/1 (960, 540) text fits: Wave / 阶段1/3 · 搬移电池 · 接通两站
+PASS Heading 2/2 (960, 540) text fits: Wave / 阶段2/3 · 守住当前供电中继
+PASS Heading 2/3 (960, 540) text fits: Wave / 阶段3/3 · 携供电情报撤离
+PASS Heading 3/1 (960, 540) text fits: Wave / 阶段1/3 · 侧击设施 · 破开盾墙
+PASS Heading 3/2 (960, 540) text fits: Wave / 阶段2/3 · 抓住补给窗口取货
+PASS Heading 3/3 (960, 540) text fits: Wave / 阶段3/3 · 带补给从侧口撤离
+PASS Heading 4/1 (960, 540) text fits: Wave / 阶段1/3 · 引爆火药桶 · 拆炮位
+PASS Heading 4/2 (960, 540) text fits: Wave / 阶段2/3 · 搬运炸药 · 送往转运仓库
+PASS Heading 4/3 (960, 540) text fits: Wave / 阶段3/3 · 爆破破甲 · 迎战梦魇龙
+PASS Heading 5/1 (960, 540) text fits: Wave / 阶段1/3 · 躲单发光束 · 拆炮台
+PASS Heading 5/2 (960, 540) text fits: Wave / 阶段2/3 · 诱导光束 · 击破电容
+PASS Heading 5/3 (960, 540) text fits: Wave / 阶段3/3 · 抓住停火窗口 · 截指挥官
+PASS Heading 6/1 (960, 540) text fits: Wave / 阶段1/3 · 取药送站 · 选择突破方式
+PASS Heading 6/2 (960, 540) text fits: Wave / 阶段2/3 · 标记破坏者 · 提前拦截
+PASS Heading 6/3 (960, 540) text fits: Wave / 阶段3/3 · 截住最后破坏者 · 发出信号
+PASS Heading 7/1 (960, 540) text fits: Wave / 阶段1/3 · 联动设备 · 接通灯塔
+PASS Heading 7/2 (960, 540) text fits: Wave / 阶段2/3 · 信号接力 · 穿过岸线
+PASS Heading 7/3 (960, 540) text fits: Wave / 阶段3/3 · 守住最后的光 · 等待接应
+PASS Heading 8/1 (960, 540) text fits: Wave / 阶段1/3 · 选择先断炮击或增援主网
+PASS Heading 8/2 (960, 540) text fits: Wave / 阶段2/3 · 突破街口 · 应对剩余威胁
+PASS Heading 8/3 (960, 540) text fits: Wave / 阶段3/3 · 利用断网成果 · 拆核心
+PASS Heading 9/1 (960, 540) text fits: Wave / 阶段1/3 · 接应补给船 · 沿岸护航
+PASS Heading 9/2 (960, 540) text fits: Wave / 阶段2/3 · 靠岸卸货 · 转运补给
+PASS Heading 9/3 (960, 540) text fits: Wave / 阶段3/3 · 守住卸货终点
+PASS Heading 10/1 (960, 540) text fits: Wave / 阶段1/3 · 拆封锁炮阵 · 打开入口
+PASS Heading 10/2 (960, 540) text fits: Wave / 阶段2/3 · 占据据点 · 准备迎战
+PASS Heading 10/3 (960, 540) text fits: Wave / 阶段3/3 · 诱导撞击 · 迎战梦魇龙
+PASS Heading 11/1 (960, 540) text fits: Wave / 阶段1/3 · 夺回潮位控制点
+PASS Heading 11/2 (960, 540) text fits: Wave / 阶段2/3 · 看准潮位 · 选择岔路
+PASS Heading 11/3 (960, 540) text fits: Wave / 阶段3/3 · 避开潮头 · 稳住岸线
+PASS Heading 12/1 (960, 540) text fits: Wave / 阶段1/3 · 找到密舱钥匙
+PASS Heading 12/2 (960, 540) text fits: Wave / 阶段2/3 · 主动开舱 · 警报后返程
+PASS Heading 12/3 (960, 540) text fits: Wave / 阶段3/3 · 迎战密舱守卫 · 带回线索
+PASS Heading 13/1 (960, 540) text fits: Wave / 阶段1/3 · 接应船登陆 · 打开进城路
+PASS Heading 13/2 (960, 540) text fits: Wave / 阶段2/3 · 启动诱敌信号 · 引开守卫
+PASS Heading 13/3 (960, 540) text fits: Wave / 阶段3/3 · 带密舱情报 · 从侧门入城
+PASS Heading 14/1 (960, 540) text fits: Wave / 阶段1/3 · 拆除警报 · 减少支援
+PASS Heading 14/2 (960, 540) text fits: Wave / 阶段2/3 · 追截撤退的通信官
+PASS Heading 14/3 (960, 540) text fits: Wave / 阶段3/3 · 带回信号 · 恢复通讯
+PASS Heading 15/1 (960, 540) text fits: Wave / 阶段1/3 · 读炮击预警 · 找安全口袋
+PASS Heading 15/2 (960, 540) text fits: Wave / 阶段2/3 · 穿过安全区 · 关发生器
+PASS Heading 15/3 (960, 540) text fits: Wave / 阶段3/3 · 抓间歇输出 · 击退灾厄龙
+PASS Heading 16/1 (960, 540) text fits: Wave / 阶段1/3 · 护送伤员船 · 接应救援
+PASS Heading 16/2 (960, 540) text fits: Wave / 阶段2/3 · 运送物资 · 补给旅馆救护点
+PASS Heading 16/3 (960, 540) text fits: Wave / 阶段3/3 · 穿过封锁 · 打开回港通道
+PASS Heading 17/1 (960, 540) text fits: Wave / 阶段1/3 · 夺回集市制高点
+PASS Heading 17/2 (960, 540) text fits: Wave / 阶段2/3 · 转攻为守 · 守住居民街口
+PASS Heading 17/3 (960, 540) text fits: Wave / 阶段3/3 · 再占信标 · 稳住撤离防线
+PASS Heading 18/1 (960, 540) text fits: Wave / 阶段1/3 · 拆压力锁 · 打开外门
+PASS Heading 18/2 (960, 540) text fits: Wave / 阶段2/3 · 运通行芯片 · 接通内庭
+PASS Heading 18/3 (960, 540) text fits: Wave / 阶段3/3 · 击退梦魇龙 · 打开内门
+PASS Heading 19/1 (960, 540) text fits: Wave / 阶段1/3 · 找回失散商队物资
+PASS Heading 19/2 (960, 540) text fits: Wave / 阶段2/3 · 沿信号 · 追踪幸存者
+PASS Heading 19/3 (960, 540) text fits: Wave / 阶段3/3 · 选择补给或支援 · 安全撤回
+PASS Heading 20/1 (960, 540) text fits: Wave / 阶段1/3 · 夺供能点 · 接近龙巢
+PASS Heading 20/2 (960, 540) text fits: Wave / 阶段2/3 · 选择补给或切断治疗链
+PASS Heading 20/3 (960, 540) text fits: Wave / 阶段3/3 · 迎战噬魂龙 · 把握窗口
+PASS Heading 21/1 (960, 540) text fits: Wave / 阶段1/3 · 引光束 · 断开遗迹连接
+PASS Heading 21/2 (960, 540) text fits: Wave / 阶段2/3 · 拆供能核心 · 打开通路
+PASS Heading 21/3 (960, 540) text fits: Wave / 阶段3/3 · 沿新通道 · 撤出遗迹
+PASS Heading 22/1 (960, 540) text fits: Wave / 阶段1/3 · 修复装置 · 开通路线
+PASS Heading 22/2 (960, 540) text fits: Wave / 阶段2/3 · 穿过潮汐桥 · 突破追击
+PASS Heading 22/3 (960, 540) text fits: Wave / 阶段3/3 · 启动出口 · 越过封锁
+PASS Heading 23/1 (960, 540) text fits: Wave / 阶段1/3 · 连爆炮位 · 解除外层封锁
+PASS Heading 23/2 (960, 540) text fits: Wave / 阶段2/3 · 开舱取供能图 · 警报后突围
+PASS Heading 23/3 (960, 540) text fits: Wave / 阶段3/3 · 击退军械库守卫 · 带回情报
+PASS Heading 24/1 (960, 540) text fits: Wave / 阶段1/3 · 清靠岸航路 · 护送居民船
+PASS Heading 24/2 (960, 540) text fits: Wave / 阶段2/3 · 守登船口 · 启动撤离
+PASS Heading 24/3 (960, 540) text fits: Wave / 阶段3/3 · 引离轰炸 · 击退救援灾厄龙
+PASS Heading 25/1 (960, 540) text fits: Wave / 阶段1/3 · 选择供能器 · 破甲停支援
+PASS Heading 25/2 (960, 540) text fits: Wave / 阶段2/3 · 避横向轰击 · 重新占位
+PASS Heading 25/3 (960, 540) text fits: Wave / 阶段3/3 · 终战击杀 · 关闭岛屿之心
+PASS Restarting stage one after pause restores its memory hint
+PASS Actual act/evacuation result 1
+PASS Actual victory title 1
+PASS Actual act/evacuation result 5
+PASS Actual victory title 5
+PASS Actual act/evacuation result 12
+PASS Actual victory title 12
+PASS Actual act/evacuation result 18
+PASS Actual victory title 18
+PASS Actual act/evacuation result 22
+PASS Actual victory title 22
+PASS Actual act/evacuation result 24
+PASS Actual victory title 24
+PASS Actual act/evacuation result 25
+PASS Actual victory title 25
+PASS Four real save snapshots unchanged

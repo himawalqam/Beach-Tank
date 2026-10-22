@@ -107,14 +107,16 @@ public static class BeachBreezeHUDValidation
                         Rect mission = f.Pixels((RectTransform)hud.Find("WaveBackdrop"));
                         Rect wallet = f.Pixels((RectTransform)f.Safe.Find("WalletBackdrop"));
                         check(
-                            Mathf.Abs(mission.center.x - safe.center.x) < 1 && mission.width / mission.height > 3,
-                            "Centered thin mission banner " + tag
+                            Contains(safe, mission) && mission.width / mission.height >= 3f
+                                && mission.height >= f.Canvas.scaleFactor * 92f
+                                && mission.height <= f.Canvas.scaleFactor * 152f,
+                            "Mission card fits only its visible rows inside the safe area " + tag
                         );
                         check(
                             !mission.Overlaps(wallet) && !mission.Overlaps(f.Pixels((RectTransform)hud.Find("Pause"))),
                             "Mission clears wallet and pause " + tag
                         );
-                        foreach (string name in new[] { "Wave", "Encounter" })
+                        foreach (string name in new[] { "Wave", "Encounter", "Guidance" })
                         {
                             CheckText(hud.Find(name), check, tag);
                         }

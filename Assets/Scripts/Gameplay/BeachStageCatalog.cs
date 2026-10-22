@@ -128,11 +128,11 @@ public static class BeachStageCatalog
 
     private static readonly BeachStageDefinition[][] stages = {
         new[] {
-            Task("登陆开路 · 夺取通路信标", BeachTaskKind.PreparedRoute, 1, 1),
-            Carry("巡线补给 · 沿已开通路交付", 1, 120),
+            Task("登陆夺口 · 打开返程路", BeachTaskKind.PreparedRoute, 1, 1),
+            Carry("运送补给 · 兑现开路成果", 1, 120),
             new BeachStageDefinition(
                 BeachMissionType.Sprint,
-                "岸线撤离 · 启动后抵达出口",
+                "沿开出通路撤离",
                 1,
                 36f,
                 region: 1,
@@ -141,109 +141,109 @@ public static class BeachStageCatalog
             )
         },
         new[] {
-            Task("浮标供电 · 搬移电池接通两站", BeachTaskKind.RelayTransfer, 1),
-            Guard("保护回波中继", 45),
-            Route("携带供电情报撤离", 3, 100)
+            Task("搬移电池 · 接通两站", BeachTaskKind.RelayTransfer, 1),
+            Guard("守住当前供电中继", 45),
+            Route("携供电情报撤离", 3, 100)
         },
         new[] {
-            Break("盾墙换线 · 绕侧或引爆破开设施", 1),
-            Task("补给窗口 · 清路取货，可暂放货物", BeachTaskKind.CargoWindow, 1, 1),
-            Route("侧口撤离 · 绕过盾卫截击", 2, 100)
+            Break("侧击设施 · 破开盾墙", 1),
+            Task("抓住补给窗口取货", BeachTaskKind.CargoWindow, 1, 1),
+            Route("带补给从侧口撤离", 2, 100)
         },
         new[] {
-            Break("教学 · 引爆火药桶摧毁炮位", 2),
-            Carry("组合 · 搬运炸药时无法 Dash", 2, 120, Chain),
-            Kill("考试 · 击败破湾梦魇龙", Chain)
+            Break("引爆火药桶 · 拆炮位", 2),
+            Carry("搬运炸药 · 送往转运仓库", 2, 120, Chain),
+            Kill("爆破破甲 · 迎战梦魇龙", Chain)
         },
         new[] {
-            BeachOperationPlan.Stage(BeachOperationKind.BeamLesson, "击毁第一座光束炮台", 1),
-            BeachOperationPlan.Stage(BeachOperationKind.Capacitor, "击毁第二座光束炮台", 2),
-            BeachOperationPlan.Stage(BeachOperationKind.Commander, "击败炮击指挥官", 2)
+            BeachOperationPlan.Stage(BeachOperationKind.BeamLesson, "躲单发光束 · 拆炮台", 1),
+            BeachOperationPlan.Stage(BeachOperationKind.Capacitor, "诱导光束 · 击破电容", 2),
+            BeachOperationPlan.Stage(BeachOperationKind.Commander, "抓住停火窗口 · 截指挥官", 2)
         },
         new[] {
-            BeachOperationPlan.Stage(BeachOperationKind.TacticalMedicine, "港口夺药 · 强攻、落掩体或断通信", 1),
-            BeachOperationPlan.Stage(BeachOperationKind.Intercept, "救援拦截 · 先断支援还是先堵路", 1),
-            BeachOperationPlan.Stage(BeachOperationKind.RescueSignal, "守住救护站 · 解决最后破坏者", 1)
+            BeachOperationPlan.Stage(BeachOperationKind.TacticalMedicine, "取药送站 · 选择突破方式", 1),
+            BeachOperationPlan.Stage(BeachOperationKind.Intercept, "标记破坏者 · 提前拦截", 1),
+            BeachOperationPlan.Stage(BeachOperationKind.RescueSignal, "截住最后破坏者 · 发出信号", 1)
         },
         new[] {
-            Task("灯塔方向 · 联动两处设备", BeachTaskKind.LinkedGates, 2),
-            Route("信号接力跑", 4, 100),
-            Guard("最后的光 · 等待接应", 33, Heat, defenseHealth: 350f)
+            Task("联动设备 · 接通灯塔", BeachTaskKind.LinkedGates, 2),
+            Route("信号接力 · 穿过岸线", 4, 100),
+            Guard("守住最后的光 · 等待接应", 38, Heat, defenseHealth: 300f)
         },
         new[] {
-            BeachOperationPlan.Stage(BeachOperationKind.TowerChoice, "单份干扰 · 关闭一条离岸主网", 2),
-            BeachOperationPlan.Stage(BeachOperationKind.RemainingTower, "街口突破 · 应对保留的风险", 1),
-            BeachOperationPlan.Stage(BeachOperationKind.InstallationCore, "据点核心 · 利用断网结果", 1)
+            BeachOperationPlan.Stage(BeachOperationKind.TowerChoice, "选择先断炮击或增援主网", 2),
+            BeachOperationPlan.Stage(BeachOperationKind.RemainingTower, "突破街口 · 应对剩余威胁", 1),
+            BeachOperationPlan.Stage(BeachOperationKind.InstallationCore, "利用断网成果 · 拆核心", 1)
         },
         new[] {
-            Ship("补给渡航"),
-            Carry("卸船转运", 2, 100),
-            Guard("守住卸货码头", 45, defenseHealth: 375f)
+            Ship("接应补给船 · 沿岸护航"),
+            Carry("靠岸卸货 · 转运补给", 2, 100),
+            Guard("守住卸货终点", 45, defenseHealth: 375f)
         },
         new[] {
-            Break("船长的炮阵", 2),
-            Hold("夺取船长据点", 2, 6),
-            Kill("海盗梦魇龙")
+            Break("拆封锁炮阵 · 打开入口", 2),
+            Hold("占据据点 · 准备迎战", 2, 6),
+            Kill("诱导撞击 · 迎战梦魇龙")
         },
         new[] {
-            Hold("涨潮双区", 3, 6, Rain | Contest),
-            Task("潮汐岔路 · 主桥或海侧桥", BeachTaskKind.TidalFork, 2),
-            Live("潮头生存", 135, Rain)
+            Hold("夺回潮位控制点", 3, 6, Rain | Contest),
+            Task("看准潮位 · 选择岔路", BeachTaskKind.TidalFork, 2),
+            Live("避开潮头 · 稳住岸线", 135, Rain)
         },
         new[] {
-            Collect("密舱钥匙", 3),
-            Task("打开密舱 · 警报后的返程", BeachTaskKind.AlarmReturn, 3),
-            Kill("密舱噬魂龙")
+            Collect("找到密舱钥匙", 3),
+            Task("主动开舱 · 警报后返程", BeachTaskKind.AlarmReturn, 3),
+            Kill("迎战密舱守卫 · 带回线索")
         },
         new[] {
-            Ship("旧港登陆 · 护送接应船"),
-            Task("诱饵引流 · 趁守卫转向进入小镇", BeachTaskKind.LureCrossing, 2),
-            Route("城门侧路 · 带着密舱情报入城", 4, 120, Heat)
+            Ship("接应船登陆 · 打开进城路"),
+            Task("启动诱敌信号 · 引开守卫", BeachTaskKind.LureCrossing, 2),
+            Route("带密舱情报 · 从侧门入城", 4, 120, Heat)
         },
         new[] {
-            Break("拆除城门报警终端", 4),
-            BeachOperationPlan.Stage(BeachOperationKind.Courier, "截住传令敌人 · 回收通讯情报", 2),
-            Route("恢复镇内通讯", 4, 85)
+            Break("拆除警报 · 减少支援", 4),
+            BeachOperationPlan.Stage(BeachOperationKind.Courier, "追截撤退的通信官", 2),
+            Route("带回信号 · 恢复通讯", 4, 85)
         },
         new[] {
-            Live("风墙围城 · 穿过城门封锁", 155, Rain | Heat),
-            Break("拆除城防风墙发生器", 2, Rain),
-            Kill("广场灾厄龙", Rain)
+            Live("读炮击预警 · 找安全口袋", 155, Rain | Heat),
+            Break("穿过安全区 · 关发生器", 2, Rain),
+            Kill("抓间歇输出 · 击退灾厄龙", Rain)
         },
         new[] {
-            Ship("旧港接应伤员"),
-            Carry("旅馆救护点 · 运送物资", 3, 115, Heat),
-            Route("打开居民回港通道", 3, 65, Heat)
+            Ship("护送伤员船 · 接应救援"),
+            Carry("运送物资 · 补给旅馆救护点", 3, 115, Heat),
+            Route("穿过封锁 · 打开回港通道", 3, 65, Heat)
         },
         new[] {
             Hold("夺回集市制高点", 4, 5, Contest, 4),
-            Guard("守住居民街口", 55, defenseHealth: 450f),
-            Hold("稳住撤离防线", 2, 8, Contest, 4)
+            Guard("转攻为守 · 守住居民街口", 55, defenseHealth: 450f),
+            Hold("再占信标 · 稳住撤离防线", 2, 8, Contest, 4)
         },
         new[] {
-            Break("拆除内门压力锁", 5, Rain | Chain),
-            Carry("回收内城通行芯片", 2, 95, Rain),
-            Kill("内门梦魇龙", Chain)
+            Break("拆压力锁 · 打开外门", 5, Rain | Chain),
+            Carry("运通行芯片 · 接通内庭", 2, 95, Rain),
+            Kill("击退梦魇龙 · 打开内门", Chain)
         },
         new[] {
-            Carry("找回商队物资", 4, 145),
-            Route("追踪失散商队信号", 4, 90),
-            Task("额外物资或战术支援 · 选择后撤回", BeachTaskKind.SupportChoice, 1)
+            Carry("找回失散商队物资", 4, 145),
+            Route("沿信号 · 追踪幸存者", 4, 90),
+            Task("选择补给或支援 · 安全撤回", BeachTaskKind.SupportChoice, 1)
         },
         new[] {
-            Hold("夺取龙巢供能点", 2, 8, Heat | Contest),
-            Task("弹药补给或切断治疗支援", BeachTaskKind.SupportChoice, 3),
-            Kill("遗迹噬魂龙", Heat)
+            Hold("夺供能点 · 接近龙巢", 2, 8, Heat | Contest),
+            Task("选择补给或切断治疗链", BeachTaskKind.SupportChoice, 3),
+            Kill("迎战噬魂龙 · 把握窗口", Heat)
         },
         new[] {
-            Task("引导光束 · 断开遗迹连接", BeachTaskKind.BeamCircuit, 1),
-            Break("摧毁遗迹供能核心", 3, Rain | Chain),
-            Route("沿打开的通道撤离", 4, 80, Rain)
+            Task("引光束 · 断开遗迹连接", BeachTaskKind.BeamCircuit, 1),
+            Break("拆供能核心 · 打开通路", 3, Rain | Chain),
+            Route("沿新通道 · 撤出遗迹", 4, 80, Rain)
         },
         new[] {
             new BeachStageDefinition(
                 BeachMissionType.Secure,
-                "抢修通路 · 启动两处控制装置",
+                "修复装置 · 开通路线",
                 2,
                 region: 1,
                 pressure: 6f,
@@ -251,7 +251,7 @@ public static class BeachStageCatalog
             ),
             new BeachStageDefinition(
                 BeachMissionType.Sprint,
-                "被追赶的突围 · 穿过潮汐桥",
+                "穿过潮汐桥 · 突破追击",
                 5,
                 region: 2,
                 pressure: 5f,
@@ -259,7 +259,7 @@ public static class BeachStageCatalog
             ),
             new BeachStageDefinition(
                 BeachMissionType.Defend,
-                "最后的撤离 · 启动装置并抵达出口",
+                "启动出口 · 越过封锁",
                 1,
                 18f,
                 region: 3,
@@ -268,19 +268,19 @@ public static class BeachStageCatalog
             )
         },
         new[] {
-            Break("拆除军械库炮位", 5, Chain | Rain),
-            Task("军械库警报 · 回收供能图突围", BeachTaskKind.AlarmReturn, 3),
-            Kill("军械库灾厄龙", Rain)
+            Break("连爆炮位 · 解除外层封锁", 5, Chain | Rain),
+            Task("开舱取供能图 · 警报后突围", BeachTaskKind.AlarmReturn, 3),
+            Kill("击退军械库守卫 · 带回情报", Rain)
         },
         new[] {
-            Ship("护送最后一批居民"),
-            new BeachStageDefinition(BeachMissionType.Defend, "开启登船路线并撤离", 1, 22f, region: 2, pressure: 7f, task: BeachTaskKind.Evacuation),
-            Kill("救援灾厄龙 · 引离救援船")
+            Ship("清靠岸航路 · 护送居民船"),
+            new BeachStageDefinition(BeachMissionType.Defend, "守登船口 · 启动撤离", 1, 22f, region: 2, pressure: 7f, task: BeachTaskKind.Evacuation),
+            Kill("引离轰炸 · 击退救援灾厄龙")
         },
         new[] {
-            BeachOperationPlan.Stage(BeachOperationKind.FinalChoice, "击败岛心巨龙", 3),
-            BeachOperationPlan.Stage(BeachOperationKind.DragonAnchors, "巨龙横向轰击", 3),
-            BeachOperationPlan.Stage(BeachOperationKind.DragonEscape, "巨龙最终反击", 3)
+            BeachOperationPlan.Stage(BeachOperationKind.FinalChoice, "选择供能器 · 破甲停支援", 3),
+            BeachOperationPlan.Stage(BeachOperationKind.DragonAnchors, "避横向轰击 · 重新占位", 3),
+            BeachOperationPlan.Stage(BeachOperationKind.DragonEscape, "终战击杀 · 关闭岛屿之心", 3)
         }
     };
 

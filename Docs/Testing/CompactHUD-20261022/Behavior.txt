@@ -1,0 +1,59 @@
+PASS Expanded header is smaller than the former 190-unit card (1920, 1080)
+PASS Ordinary guidance gets a six-second reading window (1920, 1080)
+PASS Expired hints release at least a third of the expanded area (1920, 1080)
+PASS Folding keeps the stage and current objective visible (1920, 1080)
+PASS Steady mission text remains readable Wave (1920, 1080)
+PASS Steady mission text remains readable Encounter (1920, 1080)
+PASS Repeated unchanged guidance does not reopen the card (1920, 1080)
+PASS Changed operation state reopens the guidance row (1920, 1080)
+PASS Unfinished onboarding guidance stays visible (1920, 1080)
+PASS Finishing onboarding returns the compact card (1920, 1080)
+PASS A new stage can explain the same mechanic again (1920, 1080)
+PASS Stacked context bars follow the compact card without overlaps (1920, 1080)
+PASS Expanded header is smaller than the former 190-unit card (2400, 1080)
+PASS Ordinary guidance gets a six-second reading window (2400, 1080)
+PASS Expired hints release at least a third of the expanded area (2400, 1080)
+PASS Folding keeps the stage and current objective visible (2400, 1080)
+PASS Steady mission text remains readable Wave (2400, 1080)
+PASS Steady mission text remains readable Encounter (2400, 1080)
+PASS Repeated unchanged guidance does not reopen the card (2400, 1080)
+PASS Changed operation state reopens the guidance row (2400, 1080)
+PASS Unfinished onboarding guidance stays visible (2400, 1080)
+PASS Finishing onboarding returns the compact card (2400, 1080)
+PASS A new stage can explain the same mechanic again (2400, 1080)
+PASS Stacked context bars follow the compact card without overlaps (2400, 1080)
+PASS Expanded header is smaller than the former 190-unit card (1440, 1080)
+PASS Ordinary guidance gets a six-second reading window (1440, 1080)
+PASS Expired hints release at least a third of the expanded area (1440, 1080)
+PASS Folding keeps the stage and current objective visible (1440, 1080)
+PASS Steady mission text remains readable Wave (1440, 1080)
+PASS Steady mission text remains readable Encounter (1440, 1080)
+PASS Repeated unchanged guidance does not reopen the card (1440, 1080)
+PASS Changed operation state reopens the guidance row (1440, 1080)
+PASS Unfinished onboarding guidance stays visible (1440, 1080)
+PASS Finishing onboarding returns the compact card (1440, 1080)
+PASS A new stage can explain the same mechanic again (1440, 1080)
+PASS Stacked context bars follow the compact card without overlaps (1440, 1080)
+PASS Expanded header is smaller than the former 190-unit card (960, 540)
+PASS Ordinary guidance gets a six-second reading window (960, 540)
+PASS Expired hints release at least a third of the expanded area (960, 540)
+PASS Folding keeps the stage and current objective visible (960, 540)
+PASS Steady mission text remains readable Wave (960, 540)
+PASS Steady mission text remains readable Encounter (960, 540)
+PASS Repeated unchanged guidance does not reopen the card (960, 540)
+PASS Changed operation state reopens the guidance row (960, 540)
+PASS Unfinished onboarding guidance stays visible (960, 540)
+PASS Finishing onboarding returns the compact card (960, 540)
+PASS A new stage can explain the same mechanic again (960, 540)
+PASS Stacked context bars follow the compact card without overlaps (960, 540)
+PASS Restarting the same chapter and wave restores its opening guidance
+PASS Height animation converges without overshoot at 30 FPS
+PASS Height animation converges without overshoot at 60 FPS
+PASS Height animation converges without overshoot at 120 FPS
+PASS New guidance gets immediate room so expanding text is never clipped
+PASS Zero elapsed animation time preserves current height
+PASS Hub campaign surface uses the existing teal material
+PASS Hub progress states retain contrasting labels on the cool palette at cleared=0
+PASS Hub progress states retain contrasting labels on the cool palette at cleared=5
+PASS Hub progress states retain contrasting labels on the cool palette at cleared=18
+PASS Hub progress states retain contrasting labels on the cool palette at cleared=25

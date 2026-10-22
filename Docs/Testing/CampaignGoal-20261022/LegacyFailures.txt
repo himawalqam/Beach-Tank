@@ -1,0 +1,10 @@
+OperationsRules: System.NullReferenceException: Object reference not set to an instance of an object
+  at BeachCampaignOperationsValidation.ValidateRules () [0x001cd] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCampaignOperationsValidation.cs:83 
+  at BeachValidationStorageScope.Run (System.Func`1[TResult] validation) [0x00006] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachValidationStorageScope.cs:83 
+  at BeachCampaignOperationsValidation.Rules () [0x00000] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachCampaignOperationsValidation.cs:38 
+  at MCPDynamicCode.Execute () [0x00084] in <47aa80eaee284ae9b0ad3cd6179d750a>:0 
+MissionFlow: System.NullReferenceException: Object reference not set to an instance of an object
+  at BeachMissionFlowValidation.Isolated () [0x00279] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachMissionFlowValidation.cs:88 
+  at BeachValidationStorageScope.Run (System.Func`1[TResult] validation) [0x00006] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachValidationStorageScope.cs:83 
+  at BeachMissionFlowValidation.Run () [0x00026] in E:\PrivateFile\UnityProject\Beach Tank\Assets\Scripts\Editor\BeachMissionFlowValidation.cs:31 
+  at MCPDynamicCode.Execute () [0x00084] in <47aa80eaee284ae9b0ad3cd6179d750a>:0 
