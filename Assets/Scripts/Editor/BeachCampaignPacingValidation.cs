@@ -204,7 +204,7 @@ public static class BeachCampaignPacingValidation
                         "Real release menu charges only two crystals"
                     );
                     check(
-                        menu.PurchaseUpgrade() && menu.Progress.Mastery(1) == 1 && menu.Progress.Coins == 200,
+                        menu.PurchaseUpgrade() && menu.Progress.Mastery(1) == 1 && menu.Progress.Coins == 150,
                         "Selected permanent gun still upgrades with coins"
                     );
                     foreach (var size in new[] {

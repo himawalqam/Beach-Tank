@@ -21,7 +21,7 @@ public readonly struct BeachLoadoutItem
         Title = title;
         Description = description;
         Kind = kind;
-        Coins = coins;
+        Coins = BeachEconomy.CoinPrice(coins);
         Crystals = crystals;
         Weapon = weapon;
     }
@@ -43,7 +43,7 @@ public static class BeachLoadoutCatalog
         new BeachLoadoutItem("潮汐跑鞋", "跳跃为原高度85%（1.275）\n奔跑速度 +8%，冲刺不变", BeachLoadoutKind.Shoes, 120),
         new BeachLoadoutItem("踏浪靴", "跳跃85% · 冲刺后落地推开近敌\n冷却6秒，无伤害，首领免疫", BeachLoadoutKind.Shoes, 0, 2),
         new BeachLoadoutItem("拾潮磁扣", "已有备弹箱的拾取范围 +2米\n配合局内“应急补给”，不增加掉落", BeachLoadoutKind.Tool, 100),
-        new BeachLoadoutItem("船匠工具包", "同样30金币，修船量额外 +25%\n不会超过船体上限", BeachLoadoutKind.Tool, 120),
+        new BeachLoadoutItem("船匠工具包", "同样" + BeachEconomy.BoatRepairCost + "金币，修船量额外 +25%\n不会超过船体上限", BeachLoadoutKind.Tool, 120),
         new BeachLoadoutItem("潮标浮灯", "任务旁停留2秒且近处有敌人时诱敌\n持续3秒，每章2次，首领免疫", BeachLoadoutKind.Tool, 0, 2)
     };
 

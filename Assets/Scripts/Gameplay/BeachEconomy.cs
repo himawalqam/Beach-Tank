@@ -9,21 +9,41 @@ public static class BeachEconomy
         return 100 * level + 75 * level * (level - 1) / 2;
     }
 
-    public static int MasteryCost(int level) => 100 + System.Math.Max(0, level) * 100;
+    public static int CoinPrice(int basePrice) => basePrice <= 0 ? 0 : (int)(((long)basePrice * 3 + 1) / 2);
+
+    public static int MasteryCost(int level) => CoinPrice(100 + System.Math.Max(0, level) * 100);
 
     public static bool CharacterUsesCrystals(int index) => index >= 3 && index < BeachProgress.CharacterCount && index != BeachCharacterCatalog.DefaultIndex;
 
     public static string CharacterCurrency(int index) => CharacterUsesCrystals(index) ? "海晶" : "金币";
 
-    public const int AmmoCost = 100;
-    public const int HealingCost = 16;
-    public const int WaterRecoveryCost = 36;
+    public const int AmmoCost = 150;
+    public const int HealingCost = 24;
+    public const int WaterRecoveryCost = 54;
     public const int ReviveCrystalCost = 2;
     public const int EnergyCrystalCost = 1;
-    public const int BoatRepairCost = 30;
+    public const int BoatRepairCost = 45;
     public const int AmmoRefillAmount = 120;
 
-    public static int BuildCost(BeachBuild card) => card == BeachBuild.Recovery ? 0 : card == BeachBuild.ElectricEel || card == BeachBuild.PowderRounds || card == BeachBuild.PiercingRounds ? 20 : card == BeachBuild.TacticalReload || card == BeachBuild.ShoreHunter || card == BeachBuild.HuntingInstinct || card == BeachBuild.LastStand ? 15 : 10;
+    public static int BuildCost(BeachBuild card)
+    {
+        switch (card)
+        {
+            case BeachBuild.Recovery:
+                return 0;
+            case BeachBuild.ElectricEel:
+            case BeachBuild.PowderRounds:
+            case BeachBuild.PiercingRounds:
+                return CoinPrice(20);
+            case BeachBuild.TacticalReload:
+            case BeachBuild.ShoreHunter:
+            case BeachBuild.HuntingInstinct:
+            case BeachBuild.LastStand:
+                return CoinPrice(15);
+            default:
+                return CoinPrice(10);
+        }
+    }
 
     public static int SupplyCost(int index) => index == 0 ? AmmoCost : index == 1 ? HealingCost : WaterRecoveryCost;
 

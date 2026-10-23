@@ -16,14 +16,14 @@ public static class BeachShopValidation
             if (!ok) throw new InvalidOperationException(name);
             checks++;
         };
-        var p = new BeachProgress(coins: 3000, crystals: 20, characters: 4095, milestones: 21);
-        check(p.BuyWeapon(4) && p.Coins == 1800 && p.Crystals == 20 && p.OwnsWeapon(4), "Electric gun is exactly 1200 coins");
-        check(!p.BuyWeapon(4) && p.Coins == 1800, "Duplicate gun never charges twice");
-        check(p.BuyWeapon(1, true) && p.Coins == 1500 && p.Crystals == 20, "Explicit coin route does not debit crystals");
-        check(p.BuyWeapon(2) && p.Coins == 1500 && p.Crystals == 16, "Explicit crystal route does not debit coins");
-        var poor = new BeachProgress(coins: 299, crystals: 100);
-        check(!poor.BuyWeapon(1, true) && poor.Coins == 299 && poor.Crystals == 100, "No automatic fallback to other currency");
-        check(!poor.BuyEquipment(1) && poor.Coins == 299, "Module requires its base weapon");
+        var p = new BeachProgress(coins: 4500, crystals: 20, characters: 4095, milestones: 21);
+        check(p.BuyWeapon(4) && p.Coins == 2700 && p.Crystals == 20 && p.OwnsWeapon(4), "Electric gun is exactly 1800 coins");
+        check(!p.BuyWeapon(4) && p.Coins == 2700, "Duplicate gun never charges twice");
+        check(p.BuyWeapon(1, true) && p.Coins == 2250 && p.Crystals == 20, "Explicit coin route does not debit crystals");
+        check(p.BuyWeapon(2) && p.Coins == 2250 && p.Crystals == 16, "Explicit crystal route does not debit coins");
+        var poor = new BeachProgress(coins: 449, crystals: 100);
+        check(!poor.BuyWeapon(1, true) && poor.Coins == 449 && poor.Crystals == 100, "No automatic fallback to other currency");
+        check(!poor.BuyEquipment(1) && poor.Coins == 449, "Module requires its base weapon");
         for (int i = 0; i < 10; i++)
         {
             if (i == 3 && !p.OwnsWeapon(3))

@@ -26,6 +26,9 @@ public class EnemyDirector : MonoBehaviour
     private BeachChapterMission mission;
     private BeachSpawnGate objectiveGate;
     private float nextMissionPressure;
+    private float nextNightmareHealer;
+
+    private bool NightmareSupport => chapter == 4 && stageWave == 3 && bossTier > 0;
 
     private bool HasMissionFocus => mission != null && mission.HasEnemySpawnFocus;
 
@@ -46,7 +49,8 @@ public class EnemyDirector : MonoBehaviour
         if (prefab == null) return false;
         var habitat = prefab.GetComponent<EnemyHabitat>();
         var archetype = prefab.GetComponent<BeachEnemyArchetype>();
-        if (habitat != null && habitat.UnlockChapter > chapter || archetype != null && BeachThreatPlan.Unlock(archetype.Kind) > chapter)
+        bool nightmareHealer = NightmareSupport && archetype != null && archetype.Kind == BeachEnemyKind.Healer;
+        if (!nightmareHealer && (habitat != null && habitat.UnlockChapter > chapter || archetype != null && BeachThreatPlan.Unlock(archetype.Kind) > chapter))
         {
             return false;
         }
@@ -221,7 +225,7 @@ public class EnemyDirector : MonoBehaviour
     private int threatCursor;
     private bool healerGuards;
 
-    public int ThreatLimit => chapter == 1 ? 6 : chapter <= 5 ? 9 : 12;
+    public int ThreatLimit => NightmareSupport ? 11 : chapter == 1 ? 6 : chapter <= 5 ? 9 : 12;
 
     public int LivingThreat
     {
@@ -451,6 +455,12 @@ public class EnemyDirector : MonoBehaviour
             threatPlan = BeachThreatPlan.Create(chapter, stageWave);
             pendingLand = bossTier > 0 ? 0 : threatPlan.Length;
             pendingWater = Mathf.Min(pendingWater, 2);
+            if (NightmareSupport)
+            {
+                threatPlan = new[] { BeachEnemyKind.Shooter, BeachEnemyKind.Charge };
+                pendingLand = threatPlan.Length;
+                pendingWater = 0;
+            }
         }
 
         operationPlan = operation ? BeachOperationPlan.Encounter(
@@ -496,6 +506,7 @@ public class EnemyDirector : MonoBehaviour
         arrivalAnnounced = false;
         nextEncounterSpawn = Time.time + 1f;
         nextMissionPressure = Time.time + MissionPressureInterval;
+        nextNightmareHealer = Time.time + 22f;
     }
 
     private void Update()
@@ -521,6 +532,7 @@ public class EnemyDirector : MonoBehaviour
         }
 
         if (mission != null && !mission.EnemySpawningAllowed) return;
+        MaintainNightmareSupport(now);
         if (HasMissionFocus && mission.ObjectiveComplete && mission.IsObjectiveMission)
         {
             pendingLand = pendingWater = 0;
@@ -528,7 +540,7 @@ public class EnemyDirector : MonoBehaviour
             arrivalAnnounced = false;
         }
 
-        if (!missionReinforcementsStopped && HasMissionFocus && mission.AwaitingObjective && now >= nextMissionPressure && PendingCount == 0 && currentEnemiesAlive < EncounterLimit && LivingThreat < ThreatLimit)
+        if (!NightmareSupport && !missionReinforcementsStopped && HasMissionFocus && mission.AwaitingObjective && now >= nextMissionPressure && PendingCount == 0 && currentEnemiesAlive < EncounterLimit && LivingThreat < ThreatLimit)
         {
             QueueObjectiveReinforcements(Mathf.Min(2, EncounterLimit - currentEnemiesAlive));
             nextMissionPressure = now + MissionPressureInterval;
@@ -580,6 +592,40 @@ public class EnemyDirector : MonoBehaviour
         4f,
         stageDefinition != null && stageDefinition.PressureInterval > 0f ? stageDefinition.PressureInterval : 8f
     );
+
+    private void MaintainNightmareSupport(float now)
+    {
+        if (!NightmareSupport || !HasTacticalPrefabs || missionReinforcementsStopped || PendingCount > 0 || ActiveBoss == null || ActiveBoss.Health.IsDead) return;
+        bool shooter = false;
+        bool charge = false;
+        bool healer = false;
+        foreach (var enemy in ownedEnemies)
+        {
+            if (enemy == null || !enemy.activeInHierarchy || enemy.GetComponent<Health>().IsDead || enemy == ActiveBoss.gameObject) continue;
+            var archetype = enemy.GetComponent<BeachEnemyArchetype>();
+            if (archetype == null) continue;
+            shooter |= archetype.Kind == BeachEnemyKind.Shooter;
+            charge |= archetype.Kind == BeachEnemyKind.Charge;
+            healer |= archetype.Kind == BeachEnemyKind.Healer;
+        }
+
+        bool healerDue = !healer && now >= nextNightmareHealer;
+        if (shooter && charge && !healerDue) return;
+        var arrivals = new List<BeachEnemyKind>(3);
+        if (!shooter) arrivals.Add(BeachEnemyKind.Shooter);
+        if (!charge) arrivals.Add(BeachEnemyKind.Charge);
+        if (healerDue)
+        {
+            arrivals.Add(BeachEnemyKind.Healer);
+            nextNightmareHealer = now + 28f;
+        }
+
+        if (arrivals.Count == 0) return;
+        threatPlan = arrivals.ToArray();
+        threatCursor = 0;
+        healerGuards = false;
+        pendingLand = threatPlan.Length;
+    }
 
     private void QueueObjectiveReinforcements(int count)
     {

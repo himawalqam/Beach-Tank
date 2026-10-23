@@ -85,7 +85,7 @@ public static class BeachWeaponCatalog
 
     public static int Cost(int index) => index == 1 ? 2 : index == 2 ? 4 : index == 3 ? 3 : 0;
 
-    public static int CoinCost(int index) => index == 1 ? 300 : index == 2 ? 500 : index == 3 ? 400 : index == 4 ? 1200 : 0;
+    public static int CoinCost(int index) => BeachEconomy.CoinPrice(index == 1 ? 300 : index == 2 ? 500 : index == 3 ? 400 : index == 4 ? 1200 : 0);
 
     public static int SoundIndex(int index) => index == 3 || index == IronGuard ? 0 : Mathf.Clamp(index, 0, 2);
 

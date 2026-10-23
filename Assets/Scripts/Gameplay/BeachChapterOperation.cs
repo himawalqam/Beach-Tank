@@ -114,7 +114,23 @@ public sealed partial class BeachChapterMission
         }
     }
 
-    private string GridRiskHint => operation.ArtilleryStopped && operation.ReinforcementsStopped ? "旧行动 · 两条主网均已关闭" : operation.ArtilleryStopped ? "炮击主网已关闭 · 普通守军与精英仍会补充" : operation.ReinforcementsStopped ? "增援主网已干扰 · 普通守军继续，炮击仍在" : "射毁本地设备只解除本区威胁 · 主网需使用唯一充能";
+    private string GridRiskHint
+    {
+        get
+        {
+            if (operation.Kind == BeachOperationKind.TowerChoice && !operation.Complete)
+            {
+                string traps = operation.LocalArtilleryStopped ? "本区陷阱已停止" : "炮台未毁 · 陷阱持续";
+                string reinforcements = operation.LocalGridReinforcementsStopped ? "本区增援已停止" : "接收器未毁 · 增援持续";
+                return traps + " · " + reinforcements;
+            }
+
+            if (operation.ArtilleryStopped && operation.ReinforcementsStopped) return "旧行动 · 两条主网均已关闭";
+            if (operation.ArtilleryStopped) return "炮击主网已关闭 · 普通守军与精英仍会补充";
+            if (operation.ReinforcementsStopped) return "增援主网已干扰 · 普通守军继续，炮击仍在";
+            return "射毁本地设备只解除本区威胁 · 主网需使用唯一充能";
+        }
+    }
 
     public string OperationAction
     {
@@ -235,7 +251,7 @@ public sealed partial class BeachChapterMission
 
         if (!coreStage && !operation.ReinforcementsStopped)
         {
-            OperationTarget(1, "enemy-generator", 3, "本区信号塔\n射毁限制本区域补充");
+            OperationTarget(1, "enemy-generator", 3, operation.Kind == BeachOperationKind.TowerChoice ? "信号接收器\n射毁停止本阶段所有增援" : "本区信号塔\n射毁限制本区域补充");
         }
     }
 
@@ -559,7 +575,14 @@ public sealed partial class BeachChapterMission
 
         if (operation.LocalGridReinforcementsStopped)
         {
-            enemies.CancelAnnouncedArrival();
+            if (operation.Kind == BeachOperationKind.TowerChoice)
+            {
+                enemies.StopMissionReinforcements();
+            }
+            else
+            {
+                enemies.CancelAnnouncedArrival();
+            }
         }
 
         if (operation.Kind == BeachOperationKind.BeamLesson || operation.Kind == BeachOperationKind.Capacitor || operation.LocalArtilleryStopped)
@@ -956,6 +979,11 @@ public sealed partial class BeachChapterMission
     public void ApplyOperationEncounterState()
     {
         if (operation == null) return;
+        if (operation.Kind == BeachOperationKind.TowerChoice && operation.LocalGridReinforcementsStopped)
+        {
+            enemies.StopMissionReinforcements();
+        }
+
         if (operation.ReinforcementsStopped && !operation.IsMainGridOperation)
         {
             enemies.StopMissionReinforcements(operation.IsDragon);
@@ -1066,7 +1094,7 @@ public sealed partial class BeachChapterMission
                 ObjectiveStatus = "守住救护站 " + operation.Interceptions + "/" + operation.RequiredInterceptions + " · " + Mathf.CeilToInt(operation.StationIntegrity) + "%";
                 break;
             case BeachOperationKind.TowerChoice:
-                ObjectiveStatus = operation.MainGridChoiceMade ? "主网干扰完成 · " + GridRiskHint : "一份充能 · 靠近炮击或增援接口互动 · 射毁本地设备只停本区";
+                ObjectiveStatus = operation.MainGridChoiceMade ? "主网干扰完成 · " + GridRiskHint : "拆炮台停止陷阱 · 拆接收器停止增援 · 再选一处主网接口使用充能";
                 break;
             case BeachOperationKind.InstallationCore:
                 ObjectiveStatus = "摧毁据点核心";

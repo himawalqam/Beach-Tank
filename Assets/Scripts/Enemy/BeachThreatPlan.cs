@@ -96,7 +96,7 @@ public static class BeachThreatPlan
         switch (chapter)
         {
             case 4:
-                palette = new[] { G, S, C, S };
+                palette = new[] { S, C, S, S };
                 break;
             case 5:
                 palette = new[] { S, C, S, G };

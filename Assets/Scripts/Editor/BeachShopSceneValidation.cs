@@ -65,8 +65,8 @@ public static class BeachShopSceneValidation
                     cards[4].onClick.Invoke();
                     Get<Button>(shop, "coinPurchase").onClick.Invoke();
                     check(
-                        menu.Progress.OwnsWeapon(4) && menu.Progress.Coins == 3800 && menu.Progress.Crystals == 20,
-                        "Authored electric-gun button debits exactly 1200 coins"
+                        menu.Progress.OwnsWeapon(4) && menu.Progress.Coins == 3200 && menu.Progress.Crystals == 20,
+                        "Authored electric-gun button debits exactly 1800 coins"
                     );
                     cards[2].onClick.Invoke();
                     Get<Button>(shop, "crystalPurchase").onClick.Invoke();
@@ -74,7 +74,7 @@ public static class BeachShopSceneValidation
                     var confirmation = Get<BeachCrystalConfirmation>(menu, "crystalConfirmation");
                     Get<Button>(confirmation, "confirm").onClick.Invoke();
                     check(
-                        menu.Progress.OwnsWeapon(2) && menu.Progress.Crystals == 16 && menu.Progress.Coins == 3800,
+                        menu.Progress.OwnsWeapon(2) && menu.Progress.Crystals == 16 && menu.Progress.Coins == 3200,
                         "Confirmed crystal purchase leaves coins intact"
                     );
                     shop.SelectTab(1);
@@ -82,7 +82,7 @@ public static class BeachShopSceneValidation
                     Get<Button>(shop, "coinPurchase").onClick.Invoke();
                     Get<Button>(shop, "equip").onClick.Invoke();
                     check(
-                        menu.Progress.Loadout.Shoe == 4 && menu.Progress.Coins == 3640,
+                        menu.Progress.Loadout.Shoe == 4 && menu.Progress.Coins == 2960,
                         "Authored shoe purchase and equip use real loadout slot"
                     );
                     var spec = shop.BuildTrial();
@@ -92,7 +92,7 @@ public static class BeachShopSceneValidation
                     cards[1].onClick.Invoke();
                     Get<Button>(shop, "coinPurchase").onClick.Invoke();
                     check(
-                        !menu.Progress.Loadout.Owns(5) && menu.Progress.Coins == 3640 && menu.Progress.Loadout.Shoe == 4,
+                        !menu.Progress.Loadout.Owns(5) && menu.Progress.Coins == 2960 && menu.Progress.Loadout.Shoe == 4,
                         "UI save failure rolls back both currency and ownership"
                     );
                     memory.FailWrite = false;

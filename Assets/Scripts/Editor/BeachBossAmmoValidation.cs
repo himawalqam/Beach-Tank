@@ -207,7 +207,7 @@ public static class BeachBossAmmoValidation
         repo.Load(null);
         typeof(BeachProgressStore).GetField("repository", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, repo);
         BeachPlatformStorage.EditorValidationStorage = memory;
-        var bank = new BeachProgress(200, crystals: 7);
+        var bank = new BeachProgress(300, crystals: 7);
         Set(owner, "progress", bank);
         Set(owner, "rewards", new BeachRewardService(bank, p => true));
         view.Bind(owner);
@@ -218,29 +218,29 @@ public static class BeachBossAmmoValidation
         owner.ChooseSupply(0);
         memory.FailWrite = false;
         check(
-            bank.Coins == 200 && bank.Crystals == 7 && combat.TotalAmmo == 0 && owner.Run.Phase == BeachRunPhase.Supply,
+            bank.Coins == 300 && bank.Crystals == 7 && combat.TotalAmmo == 0 && owner.Run.Phase == BeachRunPhase.Supply,
             "Failed wallet write grants no ammunition and deducts nothing"
         );
         owner.ChooseSupply(0);
         check(
-            bank.Coins == 100 && bank.Crystals == 7 && combat.ReserveAmmo == 120 && !owner.CrystalConfirmationOpen,
-            "100 coins grant exactly 120 reserve rounds without spending crystals"
+            bank.Coins == 150 && bank.Crystals == 7 && combat.ReserveAmmo == 120 && !owner.CrystalConfirmationOpen,
+            "150 coins grant exactly 120 reserve rounds without spending crystals"
         );
         owner.ChooseSupply(0);
         check(
-            bank.Coins == 100 && combat.ReserveAmmo == 120,
+            bank.Coins == 150 && combat.ReserveAmmo == 120,
             "Repeated purchase callback after closing cannot double-charge or grant ammo"
         );
         combat.RestoreAmmo(0, 0);
         owner.OpenSupply();
         owner.ChooseSupply(0);
-        check(bank.Coins == 0 && combat.ReserveAmmo == 120, "Exactly 100 remaining coins can buy another refill");
-        bank.AddCoins(99);
+        check(bank.Coins == 0 && combat.ReserveAmmo == 120, "Exactly 150 remaining coins can buy another refill");
+        bank.AddCoins(149);
         combat.RestoreAmmo(0, 0);
         owner.OpenSupply();
         owner.ChooseSupply(0);
-        check(bank.Coins == 99 && combat.TotalAmmo == 0 && bank.Crystals == 7, "99 coins cannot buy ammo even with sufficient crystals");
-        bank.AddCoins(901);
+        check(bank.Coins == 149 && combat.TotalAmmo == 0 && bank.Crystals == 7, "149 coins cannot buy ammo even with sufficient crystals");
+        bank.AddCoins(851);
         owner.SkipSupply();
         hp.ResetHealth();
         var hud = f.Safe.Find("GameplayHUD");
@@ -278,7 +278,7 @@ public static class BeachBossAmmoValidation
             CheckText(page, size, check);
             var button = Get<Button[]>(view, "supplyButtons")[0];
             check(
-                button.interactable && button.GetComponentInChildren<TextMeshProUGUI>().text.Contains("100 金币"),
+                button.interactable && button.GetComponentInChildren<TextMeshProUGUI>().text.Contains("150 金币"),
                 "Coin price and eligibility agree " + size
             );
             Capture(f, "CoinRefill-" + size.x + "x" + size.y + ".png");
