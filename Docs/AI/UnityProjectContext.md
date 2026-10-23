@@ -1,5 +1,9 @@
 # Unity Project Context
 
+## 2026-10-23 左右横屏与手机系统旋转锁
+
+之前AutoRotation及Landscape Left/Right开关已正确，但Android autoRotationBehavior仍为User，生成包使用userLandscape，可能受手机旋转锁影响。现通过Editor API改为Sensor，并在BeachAndroidBuild.ConfigureAPK固定此策略；两个Portrait继续关闭。既有横屏验证新增Sensor断言；专项设置检查由5/6变6/6，编译完成、实时Console无错误/警告。未PlayMode/重打包/真机，ADB无设备；新设置需新包安装后生效。位置Player→Android→Resolution and Presentation→Orientation，先选Auto Rotation才显示Auto Rotation Behavior。证据Docs/Testing/LandscapeRotation-20261023/。
+
 ## 2026-10-23 第四章常驻护卫、第八章断援与金币涨价
 
 第四章全章普通配方去盾，Boss 第三阶段额外射手+冲锋兵各一名，死亡后经原入口预警补员，禁用该战通用目标压力队列以免叠加。额外治疗兵22秒后首次排队，最短28秒间隔、最多一名，优先治疗受伤Boss；只为该战豁免治疗兵第6章解锁规则，威胁预算11。第八章第一阶段接收器射毁后真正 StopMissionReinforcements，清预告与待刷队列；炮塔原取消预警/停陷阱逻辑保留，动态提示按实际停止状态显示。原一次充能主网选择和后两段规则保留。

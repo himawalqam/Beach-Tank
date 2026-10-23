@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "result": {
+    "output": null,
+    "diagnostics": [],
+    "success": true,
+    "result": {
+      "checks": 6,
+      "passed": 5,
+      "failures": [
+        "Sensor rotation ignores system auto-rotate lock"
+      ],
+      "orientation": "AutoRotation",
+      "behavior": "User",
+      "target": "Android"
+    }
+  }
+}

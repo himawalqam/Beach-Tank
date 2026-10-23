@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "result": {
+    "output": null,
+    "diagnostics": [],
+    "success": true,
+    "result": {
+      "checks": 6,
+      "passed": 6,
+      "failures": [],
+      "orientation": "AutoRotation",
+      "behavior": "Sensor",
+      "target": "Android"
+    }
+  }
+}

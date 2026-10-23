@@ -207,6 +207,10 @@ public static class BeachMobileComfortValidation
             PlayerSettings.defaultInterfaceOrientation == UIOrientation.AutoRotation && PlayerSettings.allowedAutorotateToLandscapeLeft && PlayerSettings.allowedAutorotateToLandscapeRight && !PlayerSettings.allowedAutorotateToPortrait && !PlayerSettings.allowedAutorotateToPortraitUpsideDown,
             "APK supports both landscape directions only"
         );
+        check(
+            PlayerSettings.Android.autoRotationBehavior == AndroidAutoRotationBehavior.Sensor,
+            "Landscape rotation follows the sensor even when system auto-rotate is locked"
+        );
         var shader = Shader.Find("Beach/Cartoon Sand");
         check(shader != null && !ShaderUtil.ShaderHasError(shader), "Cartoon terrain shader compiles");
         foreach (string name in new[] { "CoastalDrySand", "CoastalWetSand" })
