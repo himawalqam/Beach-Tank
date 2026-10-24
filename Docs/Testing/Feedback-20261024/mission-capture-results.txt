@@ -1,0 +1,5 @@
+PASS Rendered the actual SampleScene HUD in an isolated preview at 1600x900 and 960x540
+PASS Marker hidden in actual pause and menu UI
+PASS Active scene and dirty flag unchanged
+PASS Editor Game view size unchanged
+No Play Mode, source scene save, or real storage writes.

@@ -1,0 +1,130 @@
+{
+  "note": "Desktop Intel Iris Xe / D3D11 synchronous Camera.Render plus separately timed GPU readback. Android Balanced pipeline cloned with BeachPerformance 60-FPS settings; these are not phone frame times. UnityStats empty-camera probe checks whether counters are synchronous or stale/cumulative.",
+  "candidates": 1762,
+  "readableCandidates": 0,
+  "combinedRenderers": 0,
+  "uniqueReferencedMeshBytesBefore": 15777408,
+  "uniqueReferencedMeshBytesAfter": 15777408,
+  "samples": [
+    {
+      "phase": "before",
+      "view": 0,
+      "renderSubmissionMedianMs": 5.6696,
+      "readbackMedianMs": 15.8253,
+      "statsAfterRender": {
+        "draws": 21,
+        "batches": 21,
+        "setPass": 9,
+        "triangles": 786,
+        "staticBatches": 0,
+        "staticBatchedDraws": 0
+      },
+      "changedPixels": 0,
+      "meanAbsoluteDifferencePerChannel": 0.0
+    },
+    {
+      "phase": "before",
+      "view": 1,
+      "renderSubmissionMedianMs": 5.602,
+      "readbackMedianMs": 15.832500000000001,
+      "statsAfterRender": {
+        "draws": 21,
+        "batches": 21,
+        "setPass": 9,
+        "triangles": 786,
+        "staticBatches": 0,
+        "staticBatchedDraws": 0
+      },
+      "changedPixels": 0,
+      "meanAbsoluteDifferencePerChannel": 0.0
+    },
+    {
+      "phase": "before",
+      "view": 2,
+      "renderSubmissionMedianMs": 4.5414,
+      "readbackMedianMs": 11.9768,
+      "statsAfterRender": {
+        "draws": 21,
+        "batches": 21,
+        "setPass": 9,
+        "triangles": 786,
+        "staticBatches": 0,
+        "staticBatchedDraws": 0
+      },
+      "changedPixels": 0,
+      "meanAbsoluteDifferencePerChannel": 0.0
+    },
+    {
+      "phase": "after-static-batching",
+      "view": 0,
+      "renderSubmissionMedianMs": 4.6543,
+      "readbackMedianMs": 13.5668,
+      "statsAfterRender": {
+        "draws": 21,
+        "batches": 21,
+        "setPass": 9,
+        "triangles": 786,
+        "staticBatches": 0,
+        "staticBatchedDraws": 0
+      },
+      "changedPixels": 95231,
+      "meanAbsoluteDifferencePerChannel": 1.8252932098765433
+    },
+    {
+      "phase": "after-static-batching",
+      "view": 1,
+      "renderSubmissionMedianMs": 4.3999000000000006,
+      "readbackMedianMs": 13.5305,
+      "statsAfterRender": {
+        "draws": 21,
+        "batches": 21,
+        "setPass": 9,
+        "triangles": 786,
+        "staticBatches": 0,
+        "staticBatchedDraws": 0
+      },
+      "changedPixels": 126474,
+      "meanAbsoluteDifferencePerChannel": 3.2491087962962961
+    },
+    {
+      "phase": "after-static-batching",
+      "view": 2,
+      "renderSubmissionMedianMs": 3.3673,
+      "readbackMedianMs": 9.245000000000001,
+      "statsAfterRender": {
+        "draws": 21,
+        "batches": 21,
+        "setPass": 9,
+        "triangles": 786,
+        "staticBatches": 0,
+        "staticBatchedDraws": 0
+      },
+      "changedPixels": 48274,
+      "meanAbsoluteDifferencePerChannel": 0.587644675925926
+    }
+  ],
+  "statsProbe": [
+    {
+      "phase": "populated",
+      "stats": {
+        "draws": 21,
+        "batches": 21,
+        "setPass": 9,
+        "triangles": 786,
+        "staticBatches": 0,
+        "staticBatchedDraws": 0
+      }
+    },
+    {
+      "phase": "empty-camera",
+      "stats": {
+        "draws": 21,
+        "batches": 21,
+        "setPass": 9,
+        "triangles": 786,
+        "staticBatches": 0,
+        "staticBatchedDraws": 0
+      }
+    }
+  ]
+}

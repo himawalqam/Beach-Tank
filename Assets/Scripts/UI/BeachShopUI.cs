@@ -300,7 +300,7 @@ public sealed class BeachShopUI : MonoBehaviour
                 status = p.OwnsCharacter(4) ? "铁卫专属 · 已获赠" : "解锁铁卫赠送";
             }
 
-            entries[i].GetComponentInChildren<TextMeshProUGUI>().text = Title(k) + "\n<size=76%>" + status + "</size>";
+            entries[i].GetComponentInChildren<TextMeshProUGUI>().text = Title(k) + "\n<size=78%>" + status + "</size>";
             BeachUIVariant.State(entries[i], !owned, selected == i);
         }
 
@@ -360,7 +360,7 @@ public sealed class BeachShopUI : MonoBehaviour
     {
         button.gameObject.SetActive(visible);
         button.interactable = visible && balance >= price;
-        button.GetComponentInChildren<TextMeshProUGUI>().text = title + "\n<size=78%>" + price + "</size>";
+        button.GetComponentInChildren<TextMeshProUGUI>().text = title + " · " + price;
     }
 
     public void Layout()
@@ -368,33 +368,34 @@ public sealed class BeachShopUI : MonoBehaviour
         var card = (RectTransform)panel.transform.Find("Card");
         var safe = panel.transform.parent as RectTransform;
         lastSize = safe != null ? safe.rect.size : ((RectTransform)panel.transform).rect.size;
-        card.sizeDelta = new Vector2(Mathf.Min(1560, lastSize.x * 0.96f), Mathf.Min(820, lastSize.y * 0.92f));
-        Region(card.Find("Title"), 0.085f, 0.865f, 0.265f, 0.955f);
-        Region(close.transform, 0.855f, 0.865f, 0.96f, 0.945f);
-        Region(wallet.transform, 0.305f, 0.865f, 0.43f, 0.955f);
+        card.sizeDelta = new Vector2(Mathf.Min(1640, lastSize.x * 0.96f), Mathf.Min(850, lastSize.y * 0.94f));
+        Region(card.Find("Title"), 0.03f, 0.884f, 0.29f, 0.97f);
+        Region(close.transform, 0.87f, 0.884f, 0.973f, 0.97f);
+        Region(wallet.transform, 0.40f, 0.895f, 0.58f, 0.957f);
         for (int i = 0; i < tabs.Length; i++)
         {
-            float x = 0.045f + i * 0.2f;
-            Region(tabs[i].transform, x, 0.79f, x + 0.188f, 0.858f);
+            float x = 0.03f + i * 0.19f;
+            Region(tabs[i].transform, x, 0.786f, x + 0.178f, 0.865f);
         }
 
-        bool fourRows = keys.Count > 9;
+        int rows = Mathf.Max(3, (keys.Count + 1) / 2);
+        float step = 0.548f / rows;
         for (int i = 0; i < entries.Length; i++)
         {
-            float x = 0.045f + (i % 3) * 0.2f;
-            float top = 0.77f - (i / 3) * (fourRows ? 0.14f : 0.182f);
-            Region(entries[i].transform, x, top - (fourRows ? 0.128f : 0.17f), x + 0.188f, top);
+            float x = 0.03f + (i % 2) * 0.285f;
+            float top = 0.764f - (i / 2) * step;
+            Region(entries[i].transform, x, top - step + 0.009f, x + 0.273f, top);
         }
 
-        Region(itemTitle.transform, 0.705f, 0.775f, 0.95f, 0.845f);
-        Region(itemDetail.transform, 0.7f, 0.32f, 0.951f, 0.525f);
+        Region(itemTitle.transform, 0.645f, 0.783f, 0.97f, 0.855f);
+        Region(itemDetail.transform, 0.645f, 0.325f, 0.962f, 0.534f);
         LayoutClaim(keys.Count > 0 && keys[Mathf.Clamp(selected, 0, keys.Count - 1)] >= 200);
-        Region(crystalPurchase.transform, 0.833f, 0.22f, 0.96f, 0.29f);
-        Region(equip.transform, 0.69f, 0.11f, 0.817f, 0.19f);
-        Region(trial.transform, 0.833f, 0.11f, 0.96f, 0.19f);
-        Region(upgrade.transform, 0.06f, 0.062f, 0.36f, 0.127f);
-        Region(equippedLabel.transform, 0.06f, 0.14f, 0.63f, 0.209f);
-        Region(message.transform, 0.38f, 0.06f, 0.63f, 0.125f);
+        Region(crystalPurchase.transform, 0.811f, 0.222f, 0.971f, 0.302f);
+        Region(equip.transform, 0.641f, 0.12f, 0.801f, 0.2f);
+        Region(trial.transform, 0.811f, 0.12f, 0.971f, 0.2f);
+        Region(upgrade.transform, 0.043f, 0.039f, 0.385f, 0.119f);
+        Region(equippedLabel.transform, 0.043f, 0.128f, 0.58f, 0.195f);
+        Region(message.transform, 0.645f, 0.037f, 0.97f, 0.105f);
         if (presentation == null)
         {
             presentation = GetComponent<BeachShopPresentation>();
@@ -402,7 +403,7 @@ public sealed class BeachShopUI : MonoBehaviour
 
         if (presentation != null)
         {
-            presentation.Layout(card, fourRows);
+            presentation.Layout(card, rows >= 5);
         }
     }
 
@@ -414,5 +415,5 @@ public sealed class BeachShopUI : MonoBehaviour
         }
     }
 
-    private void LayoutClaim(bool contract) => Region(coinPurchase.transform, 0.69f, contract ? 0.11f : 0.22f, 0.817f, contract ? 0.19f : 0.29f);
+    private void LayoutClaim(bool contract) => Region(coinPurchase.transform, 0.641f, contract ? 0.12f : 0.222f, 0.801f, contract ? 0.2f : 0.302f);
 }

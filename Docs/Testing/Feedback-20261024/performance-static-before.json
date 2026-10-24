@@ -1,0 +1,1400 @@
+{
+  "measuredAtUtc": "2026-10-24T08:39:26.2835825Z",
+  "unity": "2022.3.62f3c1",
+  "currentQuality": "High Fidelity",
+  "currentPipeline": "URP-HighFidelity",
+  "note": "Authored source inventory. Frustum counts include all authored LOD renderers and ignore occlusion. No mobile FPS or runtime CPU/GPU timings are claimed.",
+  "scenes": [
+    {
+      "scene": "Assets/Scenes/SampleScene.unity",
+      "totalObjects": 1043,
+      "activeObjects": 348,
+      "allRenderers": 454,
+      "activeRenderers": 150,
+      "meshRenderers": 144,
+      "skinnedRenderers": 6,
+      "totalSourceTrianglesIncludingAllLODs": 280101,
+      "uniqueMeshes": 45,
+      "uniqueMeshMemoryBytes": 14536784,
+      "uniqueMaterials": 24,
+      "materialInstancingEnabled": 1,
+      "renderersWithPropertyBlocks": 0,
+      "staticBatchingFlag": 143,
+      "alreadyCombinedStatic": 0,
+      "staticOccluders": 143,
+      "staticOccludees": 143,
+      "shadowCasters": 83,
+      "shadowReceivers": 150,
+      "lodGroups": 0,
+      "compatibleRepeatedGroups": 22,
+      "compatibleRepeatedRenderers": 127,
+      "largestRepeatedGroups": [
+        {
+          "count": 24,
+          "mesh": "Bambo_1",
+          "materials": [
+            "PropsMat Asia",
+            "PropsMat Asia",
+            "PropsMat Asia"
+          ],
+          "trianglesPerInstance": 2406,
+          "example": "Asian Coastal Town/Grouped vegetation/Garden bamboo cluster"
+        },
+        {
+          "count": 12,
+          "mesh": "Bush_1",
+          "materials": [
+            "Plants Mat 1"
+          ],
+          "trianglesPerInstance": 774,
+          "example": "Asian Coastal Town/Grouped vegetation/Planted garden edge"
+        },
+        {
+          "count": 12,
+          "mesh": "Grass",
+          "materials": [
+            "Grass Mat"
+          ],
+          "trianglesPerInstance": 432,
+          "example": "Asian Coastal Town/Grouped vegetation/Sparse ground tuft"
+        },
+        {
+          "count": 9,
+          "mesh": "Stone Lamp_1",
+          "materials": [
+            "Cocnrate 2 Mat",
+            "Cocnrate Mat 3"
+          ],
+          "trianglesPerInstance": 462,
+          "example": "Asian Coastal Town/Small environmental details/Route stone lantern"
+        },
+        {
+          "count": 8,
+          "mesh": "Rock_2",
+          "materials": [
+            "Cocnrate Mat 3"
+          ],
+          "trianglesPerInstance": 414,
+          "example": "Asian Coastal Town/Buildings, routes and cover/Shoreline outcrop"
+        },
+        {
+          "count": 7,
+          "mesh": "GardenWall_3",
+          "materials": [
+            "Bricks",
+            "Roof 2",
+            "Wood 1",
+            "Cocnrate 1  Mat"
+          ],
+          "trianglesPerInstance": 224,
+          "example": "Asian Coastal Town/Buildings, routes and cover/B · West corner cover"
+        },
+        {
+          "count": 7,
+          "mesh": "Fence 1_1",
+          "materials": [
+            "Wood Red"
+          ],
+          "trianglesPerInstance": 86,
+          "example": "Asian Coastal Town/Small environmental details/Coastal quay fence"
+        },
+        {
+          "count": 6,
+          "mesh": "Sakura_1",
+          "materials": [
+            "SakuraCoverage",
+            "Wood 3"
+          ],
+          "trianglesPerInstance": 3929,
+          "example": "Asian Coastal Town/Grouped vegetation/A · Pink entry silhouette"
+        },
+        {
+          "count": 6,
+          "mesh": "Sakura_2.001",
+          "materials": [
+            "Wood 3",
+            "SakuraCoverage"
+          ],
+          "trianglesPerInstance": 5372,
+          "example": "Asian Coastal Town/Grouped vegetation/A · Entry right framing"
+        },
+        {
+          "count": 6,
+          "mesh": "Flower_2_Multi",
+          "materials": [
+            "Plants Mat 1"
+          ],
+          "trianglesPerInstance": 504,
+          "example": "Asian Coastal Town/Small environmental details/Small summer flower bed"
+        },
+        {
+          "count": 4,
+          "mesh": "Rock_4",
+          "materials": [
+            "Cocnrate Mat 3"
+          ],
+          "trianglesPerInstance": 68,
+          "example": "Asian Coastal Town/Buildings, routes and cover/B · River stone cover"
+        },
+        {
+          "count": 4,
+          "mesh": "Sakura_3",
+          "materials": [
+            "Wood 4",
+            "SakuraCoverage"
+          ],
+          "trianglesPerInstance": 10846,
+          "example": "Asian Coastal Town/Grouped vegetation/A · Port blossom canopy"
+        },
+        {
+          "count": 3,
+          "mesh": "Building_2",
+          "materials": [
+            "Wood 3",
+            "Wood 5",
+            "Cocnrate 1  Mat",
+            "Wood Red",
+            "Bricks",
+            "Wood 5",
+            "Cocnrate 1  Mat",
+            "Wood Red",
+            "Roof 2"
+          ],
+          "trianglesPerInstance": 3258,
+          "example": "Asian Coastal Town/Buildings, routes and cover/B · West canal house"
+        },
+        {
+          "count": 3,
+          "mesh": "Reed Multi",
+          "materials": [
+            "Plants Mat 1",
+            "Wood 2"
+          ],
+          "trianglesPerInstance": 1224,
+          "example": "Asian Coastal Town/Grouped vegetation/Tidal bank reeds"
+        },
+        {
+          "count": 2,
+          "mesh": "Small Building_1",
+          "materials": [
+            "Roof 1",
+            "Cocnrate 1  Mat",
+            "Wood 1",
+            "Wood Red",
+            "Wood Red",
+            "Wood Red",
+            "Roof 2",
+            "Gold",
+            "Wood 2"
+          ],
+          "trianglesPerInstance": 1002,
+          "example": "Asian Coastal Town/Buildings, routes and cover/A · Fisherman's hut"
+        }
+      ],
+      "largestMeshes": [
+        {
+          "path": "Asian Coastal Town/Buildings, routes and cover/B · Warm roof merchant house",
+          "mesh": "Building_1",
+          "triangles": 16818,
+          "bounds": "Center: (0.00, -8.15, -54.00), Extents: (8.08, 4.00, 4.27)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/A · Port blossom canopy",
+          "mesh": "Sakura_3",
+          "triangles": 10846,
+          "bounds": "Center: (6.00, -5.76, -66.00), Extents: (6.78, 6.39, 6.56)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/B · Market grove canopy",
+          "mesh": "Sakura_3",
+          "triangles": 10846,
+          "bounds": "Center: (2.00, -6.01, -27.00), Extents: (5.25, 6.14, 5.58)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/C · Garden canopy",
+          "mesh": "Sakura_3",
+          "triangles": 10846,
+          "bounds": "Center: (10.00, -2.93, 31.00), Extents: (6.94, 6.82, 6.66)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/D · Sea terrace canopy",
+          "mesh": "Sakura_3",
+          "triangles": 10846,
+          "bounds": "Center: (76.00, -2.46, 70.00), Extents: (7.36, 6.39, 7.36)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Buildings, routes and cover/C · Sakura lookout pagoda",
+          "mesh": "Pagoda",
+          "triangles": 8444,
+          "bounds": "Center: (5.00, -2.00, 39.00), Extents: (4.81, 7.43, 4.81)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Buildings, routes and cover/D · Headland tower",
+          "mesh": "Pagoda",
+          "triangles": 8444,
+          "bounds": "Center: (74.00, -0.64, 82.00), Extents: (6.51, 8.21, 6.51)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Buildings, routes and cover/C · Hillside dojo/Plane.017",
+          "mesh": "Plane.017",
+          "triangles": 7464,
+          "bounds": "Center: (-5.00, -6.28, 17.00), Extents: (11.34, 3.45, 7.80)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Buildings, routes and cover/B · Canal tea room",
+          "mesh": "Building 5",
+          "triangles": 6746,
+          "bounds": "Center: (54.00, -9.95, -23.00), Extents: (5.08, 2.20, 3.29)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/A · Entry right framing",
+          "mesh": "Sakura_2.001",
+          "triangles": 5372,
+          "bounds": "Center: (54.00, -7.11, -72.00), Extents: (4.96, 5.04, 4.99)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/B · Canal bank blossom",
+          "mesh": "Sakura_2.001",
+          "triangles": 5372,
+          "bounds": "Center: (68.00, -6.39, -29.00), Extents: (4.79, 5.76, 4.90)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/C · Courtyard hero tree",
+          "mesh": "Sakura_2.001",
+          "triangles": 5372,
+          "bounds": "Center: (13.00, -3.63, 21.00), Extents: (5.42, 6.12, 5.52)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/C · Northeast framing",
+          "mesh": "Sakura_2.001",
+          "triangles": 5372,
+          "bounds": "Center: (55.00, -4.28, 32.00), Extents: (4.55, 5.47, 4.44)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/D · East sea framing",
+          "mesh": "Sakura_2.001",
+          "triangles": 5372,
+          "bounds": "Center: (84.00, -8.08, 72.00), Extents: (5.21, 5.40, 5.26)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Asian Coastal Town/Grouped vegetation/D · Rear right framing",
+          "mesh": "Sakura_2.001",
+          "triangles": 5372,
+          "bounds": "Center: (70.00, -6.45, 89.00), Extents: (5.39, 5.76, 5.46)",
+          "shader": "Universal Render Pipeline/Lit"
+        }
+      ],
+      "shaders": [
+        {
+          "shader": "Universal Render Pipeline/Lit",
+          "materials": 22,
+          "renderers": 137
+        },
+        {
+          "shader": "Shader Graphs/Grass SG",
+          "materials": 1,
+          "renderers": 12
+        },
+        {
+          "shader": "Shader Graphs/Stylized Water",
+          "materials": 1,
+          "renderers": 1
+        }
+      ],
+      "rootRendererCounts": [
+        {
+          "name": "PolyartCharacter",
+          "renderers": 6
+        },
+        {
+          "name": "Asian Coastal Town",
+          "renderers": 144
+        }
+      ],
+      "lights": [
+        {
+          "name": "Light/Directional light",
+          "type": "Directional",
+          "enabled": true,
+          "shadows": "Soft",
+          "bake": "Realtime",
+          "range": 10.0,
+          "intensity": 1.05
+        }
+      ],
+      "reflectionProbes": [
+        {
+          "name": "Light/Reflection Probe",
+          "mode": "Baked",
+          "refresh": "OnAwake",
+          "resolution": 128,
+          "enabled": true
+        }
+      ],
+      "cameras": [
+        {
+          "name": "Main Camera",
+          "enabled": true,
+          "fov": 60.0,
+          "far": 1000.0,
+          "hdr": true,
+          "occlusion": true,
+          "post": true
+        }
+      ],
+      "volumes": [
+        {
+          "name": "Global Volume",
+          "enabled": true,
+          "global": true,
+          "weight": 1.0,
+          "profile": "Assets/Gameplay/AsianCoast/SummerVolume.asset",
+          "effects": [
+            "Tonemapping",
+            "Bloom",
+            "Vignette",
+            "ColorAdjustments"
+          ]
+        }
+      ],
+      "terrains": [
+        {
+          "name": "Legacy Environment · preserved and disabled/Geometry/Terrain",
+          "enabled": true,
+          "resolution": 257,
+          "size": "(200.00, 600.00, 200.00)",
+          "pixelError": 5.0,
+          "drawInstanced": false,
+          "basemapDistance": 1000.0,
+          "treeInstances": 0,
+          "detailResolution": 256,
+          "detailDistance": 80.0,
+          "detailDensity": 1.0,
+          "shadows": "TwoSided"
+        },
+        {
+          "name": "Asian Coastal Town/Coastal terraces and tidal inlet",
+          "enabled": true,
+          "resolution": 257,
+          "size": "(200.00, 24.00, 200.00)",
+          "pixelError": 8.0,
+          "drawInstanced": true,
+          "basemapDistance": 110.0,
+          "treeInstances": 0,
+          "detailResolution": 0,
+          "detailDistance": 80.0,
+          "detailDensity": 1.0,
+          "shadows": "TwoSided"
+        }
+      ],
+      "colliders": 83,
+      "meshColliders": 44,
+      "meshColliderSourceTriangles": 15972,
+      "rigidbodies": 0,
+      "enabledScripts": [
+        {
+          "type": "UnityEngine.UI.Image",
+          "count": 45
+        },
+        {
+          "type": "TMPro.TextMeshProUGUI",
+          "count": 23
+        },
+        {
+          "type": "BeachReflectiveSurface",
+          "count": 19
+        },
+        {
+          "type": "BeachSpawnGate",
+          "count": 13
+        },
+        {
+          "type": "BeachTouchControl",
+          "count": 6
+        },
+        {
+          "type": "BeachSkillSurface",
+          "count": 4
+        },
+        {
+          "type": "Unity.AI.Navigation.NavMeshLink",
+          "count": 4
+        },
+        {
+          "type": "UnityEngine.UI.Button",
+          "count": 3
+        },
+        {
+          "type": "BeachButtonMotion",
+          "count": 3
+        },
+        {
+          "type": "BeachTouchHitArea",
+          "count": 3
+        },
+        {
+          "type": "BeachUIAudio",
+          "count": 3
+        },
+        {
+          "type": "UnityEngine.UI.CanvasScaler",
+          "count": 2
+        },
+        {
+          "type": "UnityEngine.Rendering.Universal.UniversalAdditionalCameraData",
+          "count": 1
+        },
+        {
+          "type": "CameraFollow",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.Rendering.Volume",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.Rendering.Universal.UniversalAdditionalLightData",
+          "count": 1
+        },
+        {
+          "type": "PlayerController",
+          "count": 1
+        },
+        {
+          "type": "PlayerCombat",
+          "count": 1
+        },
+        {
+          "type": "Health",
+          "count": 1
+        },
+        {
+          "type": "PlayerAnimation",
+          "count": 1
+        },
+        {
+          "type": "ShotFeedback",
+          "count": 1
+        },
+        {
+          "type": "RegenerationFeedback",
+          "count": 1
+        },
+        {
+          "type": "PlayerWaterRefuge",
+          "count": 1
+        },
+        {
+          "type": "PlayerInputRouter",
+          "count": 1
+        },
+        {
+          "type": "Unity.AI.Navigation.NavMeshSurface",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.EventSystems.EventSystem",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.EventSystems.StandaloneInputModule",
+          "count": 1
+        },
+        {
+          "type": "ObjectPoolManager",
+          "count": 1
+        },
+        {
+          "type": "AutoDespawn",
+          "count": 1
+        },
+        {
+          "type": "UIManager",
+          "count": 1
+        },
+        {
+          "type": "EnemyDirector",
+          "count": 1
+        },
+        {
+          "type": "Unity.AI.Navigation.NavMeshModifier",
+          "count": 1
+        },
+        {
+          "type": "ArenaBoundary",
+          "count": 1
+        },
+        {
+          "type": "WaterRefugeZone",
+          "count": 1
+        },
+        {
+          "type": "BeachRunController",
+          "count": 1
+        },
+        {
+          "type": "BeachSupplyDirector",
+          "count": 1
+        },
+        {
+          "type": "BeachRewardedAds",
+          "count": 1
+        },
+        {
+          "type": "BeachChapterMission",
+          "count": 1
+        },
+        {
+          "type": "BeachAdventure",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.UI.GraphicRaycaster",
+          "count": 1
+        },
+        {
+          "type": "BeachRunUI",
+          "count": 1
+        },
+        {
+          "type": "BeachHUDLayout",
+          "count": 1
+        },
+        {
+          "type": "BeachSceneLoader",
+          "count": 1
+        },
+        {
+          "type": "BeachMobilePanelLayout",
+          "count": 1
+        },
+        {
+          "type": "BeachBreezeSkin",
+          "count": 1
+        },
+        {
+          "type": "BeachCampaignPresentation",
+          "count": 1
+        },
+        {
+          "type": "BeachSafeArea",
+          "count": 1
+        },
+        {
+          "type": "BeachControlLayout",
+          "count": 1
+        },
+        {
+          "type": "BeachUITransition",
+          "count": 1
+        },
+        {
+          "type": "CombatHUD",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.UI.Shadow",
+          "count": 1
+        },
+        {
+          "type": "BeachEnemyBars",
+          "count": 1
+        },
+        {
+          "type": "BeachObjectiveGuide",
+          "count": 1
+        },
+        {
+          "type": "BeachAbilityHUD",
+          "count": 1
+        },
+        {
+          "type": "BeachAudio",
+          "count": 1
+        },
+        {
+          "type": "BeachTownLayout",
+          "count": 1
+        },
+        {
+          "type": "Unity.AI.Navigation.NavMeshModifierVolume",
+          "count": 1
+        }
+      ],
+      "views": [
+        {
+          "name": "authored-camera",
+          "position": "(27.800, -9.370, -83.000)",
+          "renderersInFrustum": 131,
+          "sourceTrianglesIncludingAllLODs": 251938,
+          "shadowCasters": 77,
+          "materials": 24
+        },
+        {
+          "name": "region-1",
+          "position": "(27.000, -9.370, -34.000)",
+          "renderersInFrustum": 31,
+          "sourceTrianglesIncludingAllLODs": 59170,
+          "shadowCasters": 25,
+          "materials": 22
+        },
+        {
+          "name": "region-2",
+          "position": "(29.000, -6.970, 29.000)",
+          "renderersInFrustum": 75,
+          "sourceTrianglesIncludingAllLODs": 134625,
+          "shadowCasters": 48,
+          "materials": 23
+        },
+        {
+          "name": "region-3",
+          "position": "(56.000, -6.070, 68.000)",
+          "renderersInFrustum": 116,
+          "sourceTrianglesIncludingAllLODs": 197570,
+          "shadowCasters": 69,
+          "materials": 24
+        }
+      ]
+    },
+    {
+      "scene": "Assets/Scenes/KingdomBattle.unity",
+      "totalObjects": 2880,
+      "activeObjects": 2560,
+      "allRenderers": 1798,
+      "activeRenderers": 1798,
+      "meshRenderers": 1769,
+      "skinnedRenderers": 29,
+      "totalSourceTrianglesIncludingAllLODs": 1116926,
+      "uniqueMeshes": 198,
+      "uniqueMeshMemoryBytes": 18244300,
+      "uniqueMaterials": 32,
+      "materialInstancingEnabled": 1,
+      "renderersWithPropertyBlocks": 0,
+      "staticBatchingFlag": 0,
+      "alreadyCombinedStatic": 0,
+      "staticOccluders": 0,
+      "staticOccludees": 0,
+      "shadowCasters": 1796,
+      "shadowReceivers": 1798,
+      "lodGroups": 0,
+      "compatibleRepeatedGroups": 186,
+      "compatibleRepeatedRenderers": 1640,
+      "largestRepeatedGroups": [
+        {
+          "count": 97,
+          "mesh": "PineTree_1",
+          "materials": [
+            "Wood_8",
+            "PineTree Mat"
+          ],
+          "trianglesPerInstance": 1064,
+          "example": "House 4/PineTree_1 Variant"
+        },
+        {
+          "count": 69,
+          "mesh": "PineTree_2.001",
+          "materials": [
+            "Wood_5",
+            "PineTree Mat"
+          ],
+          "trianglesPerInstance": 1066,
+          "example": "House1 (1)/PineTree_2 Variant"
+        },
+        {
+          "count": 69,
+          "mesh": "PineTree_3.001",
+          "materials": [
+            "Wood_4",
+            "PineTree Mat"
+          ],
+          "trianglesPerInstance": 1056,
+          "example": "Other Prefabs/PineTree_3 Variant"
+        },
+        {
+          "count": 57,
+          "mesh": "Flower_1_Multi",
+          "materials": [
+            "Plants Mat 1",
+            "Plants Mat 1"
+          ],
+          "trianglesPerInstance": 308,
+          "example": "Inn/Flower_1_Multi Variant"
+        },
+        {
+          "count": 42,
+          "mesh": "Fence_Spikes_1",
+          "materials": [
+            "Wood_5",
+            "Wood_2",
+            "Props Mat",
+            "Wood_2",
+            "Metal 2"
+          ],
+          "trianglesPerInstance": 1310,
+          "example": "Other Prefabs/Fence_Spikes_1 Variant (32)"
+        },
+        {
+          "count": 41,
+          "mesh": "Bush_1",
+          "materials": [
+            "Plants Mat 1"
+          ],
+          "trianglesPerInstance": 774,
+          "example": "House_1/Bush_1 Variant"
+        },
+        {
+          "count": 40,
+          "mesh": "Ivy_1",
+          "materials": [
+            "Plants Mat 1"
+          ],
+          "trianglesPerInstance": 112,
+          "example": "Other Prefabs/Ivy_1 Variant (1)"
+        },
+        {
+          "count": 36,
+          "mesh": "Wall_1",
+          "materials": [
+            "Bricks Mat",
+            "Wood_2",
+            "Cocnrate Mat_2"
+          ],
+          "trianglesPerInstance": 1008,
+          "example": "Other Prefabs/Wall_1 Variant (1)"
+        },
+        {
+          "count": 36,
+          "mesh": "Fence_Spikes_2",
+          "materials": [
+            "Wood_5",
+            "Wood_2",
+            "Props Mat",
+            "Wood_2",
+            "Metal 2"
+          ],
+          "trianglesPerInstance": 1396,
+          "example": "Other Prefabs/Fence_Spikes_2 Variant"
+        },
+        {
+          "count": 34,
+          "mesh": "Flower_1",
+          "materials": [
+            "Plants Mat 1",
+            "Plants Mat 1"
+          ],
+          "trianglesPerInstance": 20,
+          "example": "House_1/Flower_1 Variant"
+        },
+        {
+          "count": 29,
+          "mesh": "Bag_3",
+          "materials": [
+            "Props Mat",
+            "Props Mat"
+          ],
+          "trianglesPerInstance": 358,
+          "example": "Market Stall 2/Bag_3 Variant (5)"
+        },
+        {
+          "count": 29,
+          "mesh": "Window_2_3",
+          "materials": [
+            "Props Mat",
+            "Wood_2",
+            "Wood_1",
+            "Metal 1",
+            "Metal 2"
+          ],
+          "trianglesPerInstance": 1088,
+          "example": "Inn/Window_2_3 Variant"
+        },
+        {
+          "count": 29,
+          "mesh": "Chimey",
+          "materials": [
+            "Cocnrate Mat 1"
+          ],
+          "trianglesPerInstance": 74,
+          "example": "House_1/Chimey Variant"
+        },
+        {
+          "count": 29,
+          "mesh": "Flower_2_Multi",
+          "materials": [
+            "Plants Mat 1"
+          ],
+          "trianglesPerInstance": 504,
+          "example": "Other Prefabs/Flower_2_Multi Variant"
+        },
+        {
+          "count": 28,
+          "mesh": "Flower_2",
+          "materials": [
+            "Plants Mat 1"
+          ],
+          "trianglesPerInstance": 42,
+          "example": "Other Prefabs/Flower_2 Variant"
+        }
+      ],
+      "largestMeshes": [
+        {
+          "path": "House 2/Buidling_2 Variant",
+          "mesh": "Buidling_2",
+          "triangles": 12619,
+          "bounds": "Center: (-0.40, 15.48, -74.82), Extents: (3.66, 2.79, 6.23)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "House 2 (2)/Buidling_2 Variant",
+          "mesh": "Buidling_2",
+          "triangles": 12619,
+          "bounds": "Center: (-39.94, 15.49, -31.58), Extents: (3.66, 2.79, 6.23)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "House 4/Buidling_2 Variant",
+          "mesh": "Buidling_2",
+          "triangles": 12619,
+          "bounds": "Center: (-14.56, 15.49, -135.58), Extents: (4.63, 2.79, 6.61)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "House 5/Horse Variant/Horse",
+          "mesh": "Horse",
+          "triangles": 6565,
+          "bounds": "Center: (-85.08, 14.03, -204.82), Extents: (1.32, 1.07, 1.09)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Horse Variant/Horse",
+          "mesh": "Horse",
+          "triangles": 6565,
+          "bounds": "Center: (-14.86, 14.17, -83.59), Extents: (2.13, 1.59, 0.83)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Horse Variant/Horse",
+          "mesh": "Horse",
+          "triangles": 6565,
+          "bounds": "Center: (-30.03, 13.93, -141.53), Extents: (1.24, 1.26, 1.57)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Horse Variant/Horse",
+          "mesh": "Horse",
+          "triangles": 6565,
+          "bounds": "Center: (-33.79, 13.85, -127.66), Extents: (0.47, 1.25, 1.64)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Horse Variant/Horse",
+          "mesh": "Horse",
+          "triangles": 6565,
+          "bounds": "Center: (-23.96, 13.93, -113.95), Extents: (0.42, 1.26, 1.64)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Horse Variant/Horse",
+          "mesh": "Horse",
+          "triangles": 6565,
+          "bounds": "Center: (-18.41, 13.85, -55.53), Extents: (1.17, 1.24, 1.58)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Horse Variant/Horse",
+          "mesh": "Horse",
+          "triangles": 6565,
+          "bounds": "Center: (-23.37, 13.93, -54.94), Extents: (1.06, 1.26, 1.64)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Tower_2 Variant",
+          "mesh": "Tower_2",
+          "triangles": 3136,
+          "bounds": "Center: (-45.16, 16.22, -152.93), Extents: (3.91, 3.54, 4.08)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Tower_2 Variant",
+          "mesh": "Tower_2",
+          "triangles": 3136,
+          "bounds": "Center: (-10.51, 16.22, 72.55), Extents: (3.17, 3.54, 3.72)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Wall_Gate Variant (1)",
+          "mesh": "Wall_Gate",
+          "triangles": 3018,
+          "bounds": "Center: (0.69, 17.82, 20.39), Extents: (4.50, 5.19, 7.47)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Wall_Gate Variant",
+          "mesh": "Wall_Gate",
+          "triangles": 3018,
+          "bounds": "Center: (-28.91, 17.69, -99.60), Extents: (4.50, 5.19, 7.47)",
+          "shader": "Universal Render Pipeline/Lit"
+        },
+        {
+          "path": "Other Prefabs/Tower_1 Variant",
+          "mesh": "Tower_1",
+          "triangles": 2712,
+          "bounds": "Center: (2.22, 17.41, -116.69), Extents: (3.53, 4.73, 3.54)",
+          "shader": "Universal Render Pipeline/Lit"
+        }
+      ],
+      "shaders": [
+        {
+          "shader": "Universal Render Pipeline/Lit",
+          "materials": 30,
+          "renderers": 1795
+        },
+        {
+          "shader": "Shader Graphs/Stylized Water",
+          "materials": 1,
+          "renderers": 1
+        },
+        {
+          "shader": "Shader Graphs/Grass SG",
+          "materials": 1,
+          "renderers": 2
+        }
+      ],
+      "rootRendererCounts": [
+        {
+          "name": "Market Stall 2",
+          "renderers": 22
+        },
+        {
+          "name": "Market Stall 3",
+          "renderers": 9
+        },
+        {
+          "name": "Market Stall 1",
+          "renderers": 17
+        },
+        {
+          "name": "Inn",
+          "renderers": 55
+        },
+        {
+          "name": "House_1",
+          "renderers": 40
+        },
+        {
+          "name": "House_1 (4)",
+          "renderers": 37
+        },
+        {
+          "name": "House_1 (2)",
+          "renderers": 38
+        },
+        {
+          "name": "House_1 (3)",
+          "renderers": 37
+        },
+        {
+          "name": "House_1 (1)",
+          "renderers": 34
+        },
+        {
+          "name": "House1 (1)",
+          "renderers": 42
+        },
+        {
+          "name": "House 2",
+          "renderers": 19
+        },
+        {
+          "name": "House 2 (2)",
+          "renderers": 24
+        },
+        {
+          "name": "House 2 (1)",
+          "renderers": 20
+        },
+        {
+          "name": "House 3",
+          "renderers": 32
+        },
+        {
+          "name": "House 4",
+          "renderers": 11
+        },
+        {
+          "name": "House 5",
+          "renderers": 35
+        },
+        {
+          "name": "House 6",
+          "renderers": 16
+        },
+        {
+          "name": "House 7",
+          "renderers": 25
+        },
+        {
+          "name": "House 7 (1)",
+          "renderers": 15
+        },
+        {
+          "name": "Smithy",
+          "renderers": 27
+        },
+        {
+          "name": "Water",
+          "renderers": 1
+        },
+        {
+          "name": "Other Prefabs",
+          "renderers": 1236
+        },
+        {
+          "name": "Beach gameplay · demo layout",
+          "renderers": 6
+        }
+      ],
+      "lights": [
+        {
+          "name": "Directional Light",
+          "type": "Directional",
+          "enabled": true,
+          "shadows": "Soft",
+          "bake": "Realtime",
+          "range": 10.0,
+          "intensity": 0.5
+        }
+      ],
+      "reflectionProbes": [],
+      "cameras": [
+        {
+          "name": "Beach gameplay · demo layout/Main Camera",
+          "enabled": true,
+          "fov": 60.0,
+          "far": 1205.36,
+          "hdr": true,
+          "occlusion": true,
+          "post": true
+        }
+      ],
+      "volumes": [
+        {
+          "name": "Global Volume",
+          "enabled": true,
+          "global": true,
+          "weight": 1.0,
+          "profile": "Assets/Stylized Medieval Kingdom URP/Settings/Stylized Medieval PPV.asset",
+          "effects": [
+            "Tonemapping",
+            "Bloom",
+            "WhiteBalance",
+            "ColorAdjustments"
+          ]
+        },
+        {
+          "name": "Beach gameplay · demo layout/Main Camera",
+          "enabled": true,
+          "global": true,
+          "weight": 1.0,
+          "profile": "Assets/Stylized Medieval Kingdom URP/Settings/Stylized Medieval PPV.asset",
+          "effects": [
+            "Tonemapping",
+            "Bloom",
+            "WhiteBalance",
+            "ColorAdjustments"
+          ]
+        }
+      ],
+      "terrains": [
+        {
+          "name": "Terrain",
+          "enabled": true,
+          "resolution": 1025,
+          "size": "(1000.00, 600.00, 1000.00)",
+          "pixelError": 5.0,
+          "drawInstanced": false,
+          "basemapDistance": 6655.0,
+          "treeInstances": 0,
+          "detailResolution": 1024,
+          "detailDistance": 80.0,
+          "detailDensity": 1.0,
+          "shadows": "Off"
+        }
+      ],
+      "colliders": 1670,
+      "meshColliders": 1663,
+      "meshColliderSourceTriangles": 1021976,
+      "rigidbodies": 0,
+      "enabledScripts": [
+        {
+          "type": "UnityEngine.UI.Image",
+          "count": 45
+        },
+        {
+          "type": "TMPro.TextMeshProUGUI",
+          "count": 23
+        },
+        {
+          "type": "BeachSpawnGate",
+          "count": 13
+        },
+        {
+          "type": "BeachTouchControl",
+          "count": 6
+        },
+        {
+          "type": "Rotator",
+          "count": 4
+        },
+        {
+          "type": "Unity.AI.Navigation.NavMeshModifier",
+          "count": 3
+        },
+        {
+          "type": "UnityEngine.UI.Button",
+          "count": 3
+        },
+        {
+          "type": "BeachButtonMotion",
+          "count": 3
+        },
+        {
+          "type": "BeachTouchHitArea",
+          "count": 3
+        },
+        {
+          "type": "BeachUIAudio",
+          "count": 3
+        },
+        {
+          "type": "UnityEngine.Rendering.Volume",
+          "count": 2
+        },
+        {
+          "type": "UnityEngine.UI.CanvasScaler",
+          "count": 2
+        },
+        {
+          "type": "UnityEngine.Rendering.Universal.UniversalAdditionalLightData",
+          "count": 1
+        },
+        {
+          "type": "Unity.AI.Navigation.NavMeshSurface",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.Rendering.Universal.UniversalAdditionalCameraData",
+          "count": 1
+        },
+        {
+          "type": "CameraFollow",
+          "count": 1
+        },
+        {
+          "type": "PlayerController",
+          "count": 1
+        },
+        {
+          "type": "PlayerCombat",
+          "count": 1
+        },
+        {
+          "type": "Health",
+          "count": 1
+        },
+        {
+          "type": "PlayerAnimation",
+          "count": 1
+        },
+        {
+          "type": "ShotFeedback",
+          "count": 1
+        },
+        {
+          "type": "RegenerationFeedback",
+          "count": 1
+        },
+        {
+          "type": "PlayerWaterRefuge",
+          "count": 1
+        },
+        {
+          "type": "PlayerInputRouter",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.EventSystems.EventSystem",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.EventSystems.StandaloneInputModule",
+          "count": 1
+        },
+        {
+          "type": "ObjectPoolManager",
+          "count": 1
+        },
+        {
+          "type": "AutoDespawn",
+          "count": 1
+        },
+        {
+          "type": "UIManager",
+          "count": 1
+        },
+        {
+          "type": "EnemyDirector",
+          "count": 1
+        },
+        {
+          "type": "ArenaBoundary",
+          "count": 1
+        },
+        {
+          "type": "WaterRefugeZone",
+          "count": 1
+        },
+        {
+          "type": "BeachRunController",
+          "count": 1
+        },
+        {
+          "type": "BeachSupplyDirector",
+          "count": 1
+        },
+        {
+          "type": "BeachRewardedAds",
+          "count": 1
+        },
+        {
+          "type": "BeachChapterMission",
+          "count": 1
+        },
+        {
+          "type": "BeachAdventure",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.UI.GraphicRaycaster",
+          "count": 1
+        },
+        {
+          "type": "BeachRunUI",
+          "count": 1
+        },
+        {
+          "type": "BeachHUDLayout",
+          "count": 1
+        },
+        {
+          "type": "BeachSceneLoader",
+          "count": 1
+        },
+        {
+          "type": "BeachMobilePanelLayout",
+          "count": 1
+        },
+        {
+          "type": "BeachBreezeSkin",
+          "count": 1
+        },
+        {
+          "type": "BeachCampaignPresentation",
+          "count": 1
+        },
+        {
+          "type": "BeachSafeArea",
+          "count": 1
+        },
+        {
+          "type": "BeachControlLayout",
+          "count": 1
+        },
+        {
+          "type": "BeachUITransition",
+          "count": 1
+        },
+        {
+          "type": "CombatHUD",
+          "count": 1
+        },
+        {
+          "type": "UnityEngine.UI.Shadow",
+          "count": 1
+        },
+        {
+          "type": "BeachEnemyBars",
+          "count": 1
+        },
+        {
+          "type": "BeachObjectiveGuide",
+          "count": 1
+        },
+        {
+          "type": "BeachAbilityHUD",
+          "count": 1
+        },
+        {
+          "type": "BeachAudio",
+          "count": 1
+        },
+        {
+          "type": "BeachTownLayout",
+          "count": 1
+        },
+        {
+          "type": "Unity.AI.Navigation.NavMeshModifierVolume",
+          "count": 1
+        }
+      ],
+      "views": [
+        {
+          "name": "authored-camera",
+          "position": "(-0.100, 15.668, 39.000)",
+          "renderersInFrustum": 1545,
+          "sourceTrianglesIncludingAllLODs": 907341,
+          "shadowCasters": 1543,
+          "materials": 32
+        },
+        {
+          "name": "region-1",
+          "position": "(0.000, 15.472, -1.000)",
+          "renderersInFrustum": 1277,
+          "sourceTrianglesIncludingAllLODs": 781619,
+          "shadowCasters": 1275,
+          "materials": 31
+        },
+        {
+          "name": "region-2",
+          "position": "(-4.000, 15.251, -29.000)",
+          "renderersInFrustum": 1072,
+          "sourceTrianglesIncludingAllLODs": 676927,
+          "shadowCasters": 1070,
+          "materials": 29
+        },
+        {
+          "name": "region-3",
+          "position": "(24.000, 16.136, -66.000)",
+          "renderersInFrustum": 648,
+          "sourceTrianglesIncludingAllLODs": 424345,
+          "shadowCasters": 646,
+          "materials": 28
+        }
+      ]
+    }
+  ]
+}

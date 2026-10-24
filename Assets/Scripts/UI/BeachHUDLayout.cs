@@ -49,7 +49,7 @@ public sealed class BeachHUDLayout : MonoBehaviour
         bool stacked = boss != null && escort != null && boss.activeSelf && escort.activeSelf;
         bool showGuidance = guidance != null && guidance.gameObject.activeSelf && !string.IsNullOrEmpty(guidance.text);
         bool showMemory = memory != null && memory.gameObject.activeSelf || stage != null && stage.gameObject.activeSelf;
-        float targetHeight = 92f + (showGuidance ? 34f : 0f) + (showMemory ? 26f : 0f);
+        float targetHeight = 116f + (showGuidance ? 34f : 0f) + (showMemory ? 26f : 0f);
         float height = Application.isPlaying ? StepMissionHeight(missionHeight, targetHeight, Time.unscaledDeltaTime) : targetHeight;
         bool heightChanged = height != missionHeight;
         missionHeight = height;
@@ -63,9 +63,9 @@ public sealed class BeachHUDLayout : MonoBehaviour
         float missionX = Mathf.Min(0f, lastSize.x * 0.5f - 392f - missionWidth * 0.5f);
         Box(hud.Find("WaveBackdrop"), new Vector2(0.5f, 1), new Vector2(missionX, -18f - height * 0.5f), new Vector2(missionWidth, height));
         Box(hud.Find("Wave"), new Vector2(0.5f, 1), new Vector2(missionX, -44), new Vector2(missionWidth - 56, 32));
-        Box(hud.Find("Encounter"), new Vector2(0.5f, 1), new Vector2(missionX, -82), new Vector2(missionWidth - 56, 40));
-        Box(hud.Find("Guidance"), new Vector2(0.5f, 1), new Vector2(missionX, -118), new Vector2(missionWidth - 56, 28));
-        float memoryY = showGuidance ? -146f : -118f;
+        Box(hud.Find("Encounter"), new Vector2(0.5f, 1), new Vector2(missionX, -92), new Vector2(missionWidth - 56, 62));
+        Box(hud.Find("Guidance"), new Vector2(0.5f, 1), new Vector2(missionX, -142), new Vector2(missionWidth - 56, 28));
+        float memoryY = showGuidance ? -170f : -142f;
         Box(memory, new Vector2(0.5f, 1), new Vector2(missionX, memoryY), new Vector2(missionWidth - 56, 24));
         Box(stage, new Vector2(0.5f, 1), new Vector2(missionX, memoryY), new Vector2(missionWidth - 56, 24));
         float dock = Mathf.Min(606f, lastSize.x * 0.40f);

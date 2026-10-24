@@ -1,0 +1,19 @@
+2026-10-24 最终编译恢复记录
+
+主菜单场景的 Unity 序列化空白清理发生在文件系统，Editor 随后显示
+“The open scene(s) have been modified externally” / Reload / Ignore 模态框，
+阻塞 Editor 主线程。MCP ping 失联、CLI status ready 但 eval 超时均来自该阻塞。
+
+弹窗前 active scene 为 BeachMainMenu、dirty=false。目标是本轮已保存的同一场景，
+没有额外用户改动；仅重新载入已保存文件，未关闭或重启 Editor。
+当前未提供 node_repl，普通 Node 也无法 import @oai/sky。
+通过只读 Win32 窗口枚举定位 Unity 所属弹窗，激活此弹窗后投递 Reload 按钮。
+随后确认弹窗不可见，MCP/CLI 恢复。
+
+恢复时 Console 出现一次 Import Error Code(4)：BeachKingdomBatchingSetup.cs
+在弹窗期间的磁盘修改时间与 SourceAssetDB 旧时间不同。
+Editor.log 紧接着重新导入相同脚本成功。这是暂态导入冲突，未作为通过的编译结果。
+最终 force/all 刷新与编译请求结束后，Editor 执行确认 isCompiling=False、
+scriptCompilationFailed=False、active=BeachMainMenu、dirty=False，Console
+error/warning 查询0条。此前两条 CS0414 为 PlayerCombat.aimDamageBonus 与
+BeachRewardedAds.nativeLoadTimeout。

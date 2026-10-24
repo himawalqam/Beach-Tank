@@ -315,9 +315,10 @@ public class PlayerController : MonoBehaviour
 
     private void HandleRotation()
     {
-        if (isDucking || mainCamera == null) return;
+        if (mainCamera == null) return;
         // 【PUBG核心逻辑 1】：瞄准或开火时，身体必须强行对齐摄像机的正前方
-        bool shouldFaceCamera = isAiming || (playerCombat != null && playerCombat.IsShooting);
+        bool shouldFaceCamera = isAiming || (playerCombat != null && playerCombat.IsFiringAction);
+        if (isDucking && !shouldFaceCamera) return;
         Vector3 lookDirection = shouldFaceCamera ? (cameraFollow != null ? cameraFollow.PlanarRotation * Vector3.forward : mainCamera.transform.forward) : moveDirection;
         lookDirection.y = 0;
         if (lookDirection.sqrMagnitude > 0.01f)

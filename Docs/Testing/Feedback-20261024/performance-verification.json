@@ -1,0 +1,52 @@
+{
+  "savedRule": "693 saved props match the stationary <=256-vertex Lit-only batching rule. Dynamic actors, animated ancestors, water/grass and larger geometry excluded; Android build batching enabled.",
+  "candidates": 693,
+  "combinedRenderers": 693,
+  "generatedCombinedMeshes": 4,
+  "generatedCombinedMeshBytes": 9776516,
+  "sourceMeshFilterDistinctBytes": 15777408,
+  "afterMeshFilterDistinctBytes": 24242464,
+  "meshFilterReferenceDifferenceBytes": 8465056,
+  "retainedSourceMeshUnionCount": 199,
+  "retainedSourceMeshUnionBytes": 18246148,
+  "retainedSourcePlusCombinedMeshUnionBytes": 28022664,
+  "conservativeExtraRetainedMeshBytes": 9776516,
+  "meshColliderCount": 1664,
+  "skinnedMeshCount": 29,
+  "selectedSourceVertexCopies": 76675,
+  "selectedMaterialSlots": 1188,
+  "generatedBuffers": [
+    {
+      "name": "Combined Mesh (root: scene)",
+      "vertices": 39963,
+      "subMeshes": 619,
+      "bytes": 4995540
+    },
+    {
+      "name": "Combined Mesh (root: scene) 3",
+      "vertices": 31178,
+      "subMeshes": 502,
+      "bytes": 4018136
+    },
+    {
+      "name": "Combined Mesh (root: scene) 2",
+      "vertices": 3300,
+      "subMeshes": 40,
+      "bytes": 485232
+    },
+    {
+      "name": "Combined Mesh (root: scene) 4",
+      "vertices": 2234,
+      "subMeshes": 27,
+      "bytes": 277608
+    }
+  ],
+  "androidStaticBatching": 1,
+  "androidDynamicBatching": 1,
+  "unchangedTransforms": 2880,
+  "unchangedColliders": 1664,
+  "unchangedScriptSerializations": 785,
+  "unchangedMaterialAssignments": 693,
+  "memoryScope": "Profiler.GetRuntimeMemorySizeLong per distinct Mesh object in this Editor PreviewScene. Source union includes every MeshFilter, MeshCollider and SkinnedMeshRenderer source before combining, retained conservatively alongside all newly generated Mesh objects. This is neither process peak memory, mobile memory nor an APK size measurement; buffers/build stripping/driver copies differ. MeshFilter after-minus-before alone understates retained originals and is not the total increase.",
+  "batchScope": "Renderer.isPartOfStaticBatch plus distinct generated combined Mesh objects; the source renderer count and per-object culling stay intact. Neither number is a draw-call count or phone FPS result."
+}

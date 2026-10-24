@@ -1,0 +1,2557 @@
+PASS Decorative frame replaced by real Canvas layout
+PASS No decorative backdrop blur
+PASS Legacy paper cannot obscure high-contrast equipped footer
+PASS Coin purchase preserves catalog price and ownership
+PASS Crystal action requires existing confirmation
+PASS Cancelling crystal confirmation preserves wallet
+PASS (960, 540) tab 0 contains every item
+PASS (960, 540) artwork separate from caption Item0
+PASS (960, 540) product touch reaches Item0 (hit Item0)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 海风步枪
+PASS (960, 540) tab 0 text fits: ItemDetail / 稳定中距 · 瞄准更精准 | 有效距离 45m | 后坐反馈 -25%
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 装备武器
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item1
+PASS (960, 540) product touch reaches Item1 (hit Item1)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 浪花冲锋枪
+PASS (960, 540) tab 0 text fits: ItemDetail / 近战 · 移动射击 · 高射速 | 有效距离 22m | 弹匣 +8
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 金币解锁 · 450
+PASS (960, 540) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (960, 540) tab 0 text fits: Label / 装备武器
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item2
+PASS (960, 540) product touch reaches Item2 (hit Item2)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 珊瑚霰弹枪
+PASS (960, 540) tab 0 text fits: ItemDetail / 7 弹丸 · 近战击退 | 瞄准收束 · 有效距离 16m | 弹丸 +1
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 金币解锁 · 750
+PASS (960, 540) tab 0 text fits: Label / 海晶解锁 · 4
+PASS (960, 540) tab 0 text fits: Label / 装备武器
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item3
+PASS (960, 540) product touch reaches Item3 (hit Item3)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 海岸精确步枪
+PASS (960, 540) tab 0 text fits: ItemDetail / 低射速 · 穿透一个敌人 | 瞄准增益 · 有效距离 75m | 再穿透一个敌人
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 金币解锁 · 600
+PASS (960, 540) tab 0 text fits: Label / 海晶解锁 · 3
+PASS (960, 540) tab 0 text fits: Label / 装备武器
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item4
+PASS (960, 540) product touch reaches Item4 (hit Item4)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 潮电发射器
+PASS (960, 540) tab 0 text fits: ItemDetail / 命中传导 · 周围6m内敌人受45%伤害 | 三次电击打断 · 首领免控 | 有效距离 16m | 弹匣 +4
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 正在使用
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item5
+PASS (960, 540) product touch reaches Item5 (hit Item5)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 铁卫重装步枪
+PASS (960, 540) tab 0 text fits: ItemDetail / 铁卫专属 · 解锁角色赠送 | 连续命中3发 · 额外100%枪伤 | 打断普通敌人0.6秒 · 首领免控 | 60发弹匣 · 有效距离45m | 弹匣 +12
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 铁卫专属
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item6
+PASS (960, 540) product touch reaches Item6 (hit Item6)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 折浪枪管
+PASS (960, 540) tab 0 text fits: ItemDetail / 海风步枪 · 指定硬面反射一次 | 直击伤害 -10%，折射保留65% | 需先解锁：海风步枪 | 在石墙或金属掩体上借角度命中目标。
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 金币解锁 · 225
+PASS (960, 540) tab 0 text fits: Label / 装备
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item7
+PASS (960, 540) product touch reaches Item7 (hit Item7)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 掠浪弹幕
+PASS (960, 540) tab 0 text fits: ItemDetail / 浪花冲锋枪 · 冲刺后首次五发扇射 | 耗5发，每发60%伤害；弹匣 -6 | 需先解锁：浪花冲锋枪
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 金币解锁 · 225
+PASS (960, 540) tab 0 text fits: Label / 装备
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item8
+PASS (960, 540) product touch reaches Item8 (hit Item8)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 跃浪炮管
+PASS (960, 540) tab 0 text fits: ItemDetail / 珊瑚霰弹枪 · 空中首发水平后退 | 改为单发，射击间隔 +15% | 需先解锁：珊瑚霰弹枪
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (960, 540) tab 0 text fits: Label / 装备
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item9
+PASS (960, 540) product touch reaches Item9 (hit Item9)
+PASS (960, 540) tab 0 text fits: Title / 海岸商店
+PASS (960, 540) tab 0 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 0 text fits: Message / 
+PASS (960, 540) tab 0 text fits: ItemTitle / 礁锚弹
+PASS (960, 540) tab 0 text fits: ItemDetail / 精确步枪 · 两次命中留下减速区 | 穿透 -1；首领免疫新增控制 | 需先解锁：海岸精确步枪
+PASS (960, 540) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 0 text fits: Label / 返回
+PASS (960, 540) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (960, 540) tab 0 text fits: Label / 装备
+PASS (960, 540) tab 0 text fits: Label / 免费试用
+PASS (960, 540) tab 0 text fits: Label / 武器工坊
+PASS (960, 540) tab 0 text fits: Label / 探险装备
+PASS (960, 540) tab 0 text fits: Label / 工坊委托
+PASS (960, 540) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (960, 540) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (960, 540) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (960, 540) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (960, 540) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 0 text fits: HeaderVersion / 
+PASS (960, 540) safe area Close
+PASS (960, 540) touch height >=36px at smallest capture Close
+PASS (960, 540) safe area Upgrade
+PASS (960, 540) touch height >=36px at smallest capture Upgrade
+PASS (960, 540) safe area CrystalPurchase
+PASS (960, 540) touch height >=36px at smallest capture CrystalPurchase
+PASS (960, 540) safe area Equip
+PASS (960, 540) touch height >=36px at smallest capture Equip
+PASS (960, 540) safe area Trial
+PASS (960, 540) touch height >=36px at smallest capture Trial
+PASS (960, 540) safe area Tab0
+PASS (960, 540) touch height >=36px at smallest capture Tab0
+PASS (960, 540) safe area Tab1
+PASS (960, 540) touch height >=36px at smallest capture Tab1
+PASS (960, 540) safe area Tab2
+PASS (960, 540) touch height >=36px at smallest capture Tab2
+PASS (960, 540) safe area Item0
+PASS (960, 540) touch height >=36px at smallest capture Item0
+PASS (960, 540) safe area Item1
+PASS (960, 540) touch height >=36px at smallest capture Item1
+PASS (960, 540) safe area Item2
+PASS (960, 540) touch height >=36px at smallest capture Item2
+PASS (960, 540) safe area Item3
+PASS (960, 540) touch height >=36px at smallest capture Item3
+PASS (960, 540) safe area Item4
+PASS (960, 540) touch height >=36px at smallest capture Item4
+PASS (960, 540) safe area Item5
+PASS (960, 540) touch height >=36px at smallest capture Item5
+PASS (960, 540) safe area Item6
+PASS (960, 540) touch height >=36px at smallest capture Item6
+PASS (960, 540) safe area Item7
+PASS (960, 540) touch height >=36px at smallest capture Item7
+PASS (960, 540) safe area Item8
+PASS (960, 540) touch height >=36px at smallest capture Item8
+PASS (960, 540) safe area Item9
+PASS (960, 540) touch height >=36px at smallest capture Item9
+PASS (960, 540) description avoids coinPurchase
+PASS (960, 540) description avoids crystalPurchase
+PASS (960, 540) description avoids equip
+PASS (960, 540) description avoids trial
+PASS (960, 540) tab 1 contains every item
+PASS (960, 540) artwork separate from caption Item0
+PASS (960, 540) product touch reaches Item0 (hit Item0)
+PASS (960, 540) tab 1 text fits: Title / 海岸商店
+PASS (960, 540) tab 1 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 1 text fits: Message / 
+PASS (960, 540) tab 1 text fits: ItemTitle / 弹簧鳍鞋
+PASS (960, 540) tab 1 text fits: ItemDetail / 跳跃为原高度110%（1.65） | 奔跑速度 -8%，冲刺不变 | 鞋子、工具各装备一件，可随时切换。
+PASS (960, 540) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 1 text fits: Label / 返回
+PASS (960, 540) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 1 text fits: Label / 金币解锁 · 240
+PASS (960, 540) tab 1 text fits: Label / 装备
+PASS (960, 540) tab 1 text fits: Label / 免费试用
+PASS (960, 540) tab 1 text fits: Label / 武器工坊
+PASS (960, 540) tab 1 text fits: Label / 探险装备
+PASS (960, 540) tab 1 text fits: Label / 工坊委托
+PASS (960, 540) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 1 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item1
+PASS (960, 540) product touch reaches Item1 (hit Item1)
+PASS (960, 540) tab 1 text fits: Title / 海岸商店
+PASS (960, 540) tab 1 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 1 text fits: Message / 
+PASS (960, 540) tab 1 text fits: ItemTitle / 潮汐跑鞋
+PASS (960, 540) tab 1 text fits: ItemDetail / 跳跃为原高度85%（1.275） | 奔跑速度 +8%，冲刺不变 | 鞋子、工具各装备一件，可随时切换。
+PASS (960, 540) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 1 text fits: Label / 返回
+PASS (960, 540) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 1 text fits: Label / 金币解锁 · 180
+PASS (960, 540) tab 1 text fits: Label / 装备
+PASS (960, 540) tab 1 text fits: Label / 免费试用
+PASS (960, 540) tab 1 text fits: Label / 武器工坊
+PASS (960, 540) tab 1 text fits: Label / 探险装备
+PASS (960, 540) tab 1 text fits: Label / 工坊委托
+PASS (960, 540) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 1 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item2
+PASS (960, 540) product touch reaches Item2 (hit Item2)
+PASS (960, 540) tab 1 text fits: Title / 海岸商店
+PASS (960, 540) tab 1 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 1 text fits: Message / 
+PASS (960, 540) tab 1 text fits: ItemTitle / 踏浪靴
+PASS (960, 540) tab 1 text fits: ItemDetail / 跳跃85% · 冲刺后落地推开近敌 | 冷却6秒，无伤害，首领免疫 | 鞋子、工具各装备一件，可随时切换。
+PASS (960, 540) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 1 text fits: Label / 返回
+PASS (960, 540) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 1 text fits: Label / 海晶解锁 · 2
+PASS (960, 540) tab 1 text fits: Label / 装备
+PASS (960, 540) tab 1 text fits: Label / 免费试用
+PASS (960, 540) tab 1 text fits: Label / 武器工坊
+PASS (960, 540) tab 1 text fits: Label / 探险装备
+PASS (960, 540) tab 1 text fits: Label / 工坊委托
+PASS (960, 540) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 1 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item3
+PASS (960, 540) product touch reaches Item3 (hit Item3)
+PASS (960, 540) tab 1 text fits: Title / 海岸商店
+PASS (960, 540) tab 1 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 1 text fits: Message / 
+PASS (960, 540) tab 1 text fits: ItemTitle / 拾潮磁扣
+PASS (960, 540) tab 1 text fits: ItemDetail / 已有备弹箱的拾取范围 +2米 | 配合局内“应急补给”，不增加掉落 | 鞋子、工具各装备一件，可随时切换。
+PASS (960, 540) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 1 text fits: Label / 返回
+PASS (960, 540) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 1 text fits: Label / 金币解锁 · 150
+PASS (960, 540) tab 1 text fits: Label / 装备
+PASS (960, 540) tab 1 text fits: Label / 免费试用
+PASS (960, 540) tab 1 text fits: Label / 武器工坊
+PASS (960, 540) tab 1 text fits: Label / 探险装备
+PASS (960, 540) tab 1 text fits: Label / 工坊委托
+PASS (960, 540) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 1 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item4
+PASS (960, 540) product touch reaches Item4 (hit Item4)
+PASS (960, 540) tab 1 text fits: Title / 海岸商店
+PASS (960, 540) tab 1 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 1 text fits: Message / 
+PASS (960, 540) tab 1 text fits: ItemTitle / 船匠工具包
+PASS (960, 540) tab 1 text fits: ItemDetail / 同样45金币，修船量额外 +25% | 不会超过船体上限 | 鞋子、工具各装备一件，可随时切换。
+PASS (960, 540) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 1 text fits: Label / 返回
+PASS (960, 540) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 1 text fits: Label / 金币解锁 · 180
+PASS (960, 540) tab 1 text fits: Label / 装备
+PASS (960, 540) tab 1 text fits: Label / 免费试用
+PASS (960, 540) tab 1 text fits: Label / 武器工坊
+PASS (960, 540) tab 1 text fits: Label / 探险装备
+PASS (960, 540) tab 1 text fits: Label / 工坊委托
+PASS (960, 540) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 1 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item5
+PASS (960, 540) product touch reaches Item5 (hit Item5)
+PASS (960, 540) tab 1 text fits: Title / 海岸商店
+PASS (960, 540) tab 1 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 1 text fits: Message / 
+PASS (960, 540) tab 1 text fits: ItemTitle / 潮标浮灯
+PASS (960, 540) tab 1 text fits: ItemDetail / 任务旁停留2秒且近处有敌人时诱敌 | 持续3秒，每章2次，首领免疫 | 鞋子、工具各装备一件，可随时切换。
+PASS (960, 540) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 1 text fits: Label / 返回
+PASS (960, 540) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 1 text fits: Label / 海晶解锁 · 2
+PASS (960, 540) tab 1 text fits: Label / 装备
+PASS (960, 540) tab 1 text fits: Label / 免费试用
+PASS (960, 540) tab 1 text fits: Label / 武器工坊
+PASS (960, 540) tab 1 text fits: Label / 探险装备
+PASS (960, 540) tab 1 text fits: Label / 工坊委托
+PASS (960, 540) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (960, 540) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (960, 540) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 1 text fits: HeaderVersion / 
+PASS (960, 540) safe area Close
+PASS (960, 540) touch height >=36px at smallest capture Close
+PASS (960, 540) safe area Upgrade
+PASS (960, 540) touch height >=36px at smallest capture Upgrade
+PASS (960, 540) safe area CrystalPurchase
+PASS (960, 540) touch height >=36px at smallest capture CrystalPurchase
+PASS (960, 540) safe area Equip
+PASS (960, 540) touch height >=36px at smallest capture Equip
+PASS (960, 540) safe area Trial
+PASS (960, 540) touch height >=36px at smallest capture Trial
+PASS (960, 540) safe area Tab0
+PASS (960, 540) touch height >=36px at smallest capture Tab0
+PASS (960, 540) safe area Tab1
+PASS (960, 540) touch height >=36px at smallest capture Tab1
+PASS (960, 540) safe area Tab2
+PASS (960, 540) touch height >=36px at smallest capture Tab2
+PASS (960, 540) safe area Item0
+PASS (960, 540) touch height >=36px at smallest capture Item0
+PASS (960, 540) safe area Item1
+PASS (960, 540) touch height >=36px at smallest capture Item1
+PASS (960, 540) safe area Item2
+PASS (960, 540) touch height >=36px at smallest capture Item2
+PASS (960, 540) safe area Item3
+PASS (960, 540) touch height >=36px at smallest capture Item3
+PASS (960, 540) safe area Item4
+PASS (960, 540) touch height >=36px at smallest capture Item4
+PASS (960, 540) safe area Item5
+PASS (960, 540) touch height >=36px at smallest capture Item5
+PASS (960, 540) description avoids coinPurchase
+PASS (960, 540) description avoids crystalPurchase
+PASS (960, 540) description avoids equip
+PASS (960, 540) description avoids trial
+PASS (960, 540) tab 2 contains every item
+PASS (960, 540) artwork separate from caption Item0
+PASS (960, 540) product touch reaches Item0 (hit Item0)
+PASS (960, 540) tab 2 text fits: Title / 海岸商店
+PASS (960, 540) tab 2 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 2 text fits: Message / 
+PASS (960, 540) tab 2 text fits: ItemTitle / 折浪入门
+PASS (960, 540) tab 2 text fits: ItemDetail / 试用折浪枪管，折射命中一个靶 | 奖励：折浪枪管 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (960, 540) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 2 text fits: Label / 返回
+PASS (960, 540) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 2 text fits: Label / 领取奖励
+PASS (960, 540) tab 2 text fits: Label / 免费试用
+PASS (960, 540) tab 2 text fits: Label / 武器工坊
+PASS (960, 540) tab 2 text fits: Label / 探险装备
+PASS (960, 540) tab 2 text fits: Label / 工坊委托
+PASS (960, 540) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 2 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item1
+PASS (960, 540) product touch reaches Item1 (hit Item1)
+PASS (960, 540) tab 2 text fits: Title / 海岸商店
+PASS (960, 540) tab 2 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 2 text fits: Message / 
+PASS (960, 540) tab 2 text fits: ItemTitle / 跃浪试手
+PASS (960, 540) tab 2 text fits: ItemDetail / 试用中空中命中3次，并通关任意一章 | 奖励：跃浪炮管 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (960, 540) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 2 text fits: Label / 返回
+PASS (960, 540) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 2 text fits: Label / 领取奖励
+PASS (960, 540) tab 2 text fits: Label / 免费试用
+PASS (960, 540) tab 2 text fits: Label / 武器工坊
+PASS (960, 540) tab 2 text fits: Label / 探险装备
+PASS (960, 540) tab 2 text fits: Label / 工坊委托
+PASS (960, 540) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 2 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item2
+PASS (960, 540) product touch reaches Item2 (hit Item2)
+PASS (960, 540) tab 2 text fits: Title / 海岸商店
+PASS (960, 540) tab 2 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 2 text fits: Message / 
+PASS (960, 540) tab 2 text fits: ItemTitle / 沿岸守望
+PASS (960, 540) tab 2 text fits: ItemDetail / 通关包含护送任务的章节 | 奖励：礁锚弹 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (960, 540) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 2 text fits: Label / 返回
+PASS (960, 540) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 2 text fits: Label / 领取奖励
+PASS (960, 540) tab 2 text fits: Label / 免费试用
+PASS (960, 540) tab 2 text fits: Label / 武器工坊
+PASS (960, 540) tab 2 text fits: Label / 探险装备
+PASS (960, 540) tab 2 text fits: Label / 工坊委托
+PASS (960, 540) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 2 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item3
+PASS (960, 540) product touch reaches Item3 (hit Item3)
+PASS (960, 540) tab 2 text fits: Title / 海岸商店
+PASS (960, 540) tab 2 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 2 text fits: Message / 
+PASS (960, 540) tab 2 text fits: ItemTitle / 潮滩巡防
+PASS (960, 540) tab 2 text fits: ItemDetail / 通关两个不同的任务章节 | 奖励：踏浪靴 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (960, 540) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 2 text fits: Label / 返回
+PASS (960, 540) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 2 text fits: Label / 领取奖励
+PASS (960, 540) tab 2 text fits: Label / 免费试用
+PASS (960, 540) tab 2 text fits: Label / 武器工坊
+PASS (960, 540) tab 2 text fits: Label / 探险装备
+PASS (960, 540) tab 2 text fits: Label / 工坊委托
+PASS (960, 540) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 2 text fits: HeaderVersion / 
+PASS (960, 540) artwork separate from caption Item4
+PASS (960, 540) product touch reaches Item4 (hit Item4)
+PASS (960, 540) tab 2 text fits: Title / 海岸商店
+PASS (960, 540) tab 2 text fits: Wallet / 金币 3200
+PASS (960, 540) tab 2 text fits: Message / 
+PASS (960, 540) tab 2 text fits: ItemTitle / 救援搭档
+PASS (960, 540) tab 2 text fits: ItemDetail / 分别通关包含护送、据点任务的章节 | 奖励：潮标浮灯 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (960, 540) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (960, 540) tab 2 text fits: Label / 返回
+PASS (960, 540) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (960, 540) tab 2 text fits: Label / 领取奖励
+PASS (960, 540) tab 2 text fits: Label / 免费试用
+PASS (960, 540) tab 2 text fits: Label / 武器工坊
+PASS (960, 540) tab 2 text fits: Label / 探险装备
+PASS (960, 540) tab 2 text fits: Label / 工坊委托
+PASS (960, 540) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (960, 540) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (960, 540) tab 2 text fits: HeaderVersion / 
+PASS (960, 540) safe area Close
+PASS (960, 540) touch height >=36px at smallest capture Close
+PASS (960, 540) safe area Upgrade
+PASS (960, 540) touch height >=36px at smallest capture Upgrade
+PASS (960, 540) safe area CoinPurchase
+PASS (960, 540) touch height >=36px at smallest capture CoinPurchase
+PASS (960, 540) safe area Trial
+PASS (960, 540) touch height >=36px at smallest capture Trial
+PASS (960, 540) safe area Tab0
+PASS (960, 540) touch height >=36px at smallest capture Tab0
+PASS (960, 540) safe area Tab1
+PASS (960, 540) touch height >=36px at smallest capture Tab1
+PASS (960, 540) safe area Tab2
+PASS (960, 540) touch height >=36px at smallest capture Tab2
+PASS (960, 540) safe area Item0
+PASS (960, 540) touch height >=36px at smallest capture Item0
+PASS (960, 540) safe area Item1
+PASS (960, 540) touch height >=36px at smallest capture Item1
+PASS (960, 540) safe area Item2
+PASS (960, 540) touch height >=36px at smallest capture Item2
+PASS (960, 540) safe area Item3
+PASS (960, 540) touch height >=36px at smallest capture Item3
+PASS (960, 540) safe area Item4
+PASS (960, 540) touch height >=36px at smallest capture Item4
+PASS (960, 540) description avoids coinPurchase
+PASS (960, 540) description avoids crystalPurchase
+PASS (960, 540) description avoids equip
+PASS (960, 540) description avoids trial
+PASS (1600, 900) tab 0 contains every item
+PASS (1600, 900) artwork separate from caption Item0
+PASS (1600, 900) product touch reaches Item0 (hit Item0)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 海风步枪
+PASS (1600, 900) tab 0 text fits: ItemDetail / 稳定中距 · 瞄准更精准 | 有效距离 45m | 后坐反馈 -25%
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 装备武器
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item1
+PASS (1600, 900) product touch reaches Item1 (hit Item1)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 浪花冲锋枪
+PASS (1600, 900) tab 0 text fits: ItemDetail / 近战 · 移动射击 · 高射速 | 有效距离 22m | 弹匣 +8
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 金币解锁 · 450
+PASS (1600, 900) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (1600, 900) tab 0 text fits: Label / 装备武器
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item2
+PASS (1600, 900) product touch reaches Item2 (hit Item2)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 珊瑚霰弹枪
+PASS (1600, 900) tab 0 text fits: ItemDetail / 7 弹丸 · 近战击退 | 瞄准收束 · 有效距离 16m | 弹丸 +1
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 金币解锁 · 750
+PASS (1600, 900) tab 0 text fits: Label / 海晶解锁 · 4
+PASS (1600, 900) tab 0 text fits: Label / 装备武器
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item3
+PASS (1600, 900) product touch reaches Item3 (hit Item3)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 海岸精确步枪
+PASS (1600, 900) tab 0 text fits: ItemDetail / 低射速 · 穿透一个敌人 | 瞄准增益 · 有效距离 75m | 再穿透一个敌人
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 金币解锁 · 600
+PASS (1600, 900) tab 0 text fits: Label / 海晶解锁 · 3
+PASS (1600, 900) tab 0 text fits: Label / 装备武器
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item4
+PASS (1600, 900) product touch reaches Item4 (hit Item4)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 潮电发射器
+PASS (1600, 900) tab 0 text fits: ItemDetail / 命中传导 · 周围6m内敌人受45%伤害 | 三次电击打断 · 首领免控 | 有效距离 16m | 弹匣 +4
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 正在使用
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item5
+PASS (1600, 900) product touch reaches Item5 (hit Item5)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 铁卫重装步枪
+PASS (1600, 900) tab 0 text fits: ItemDetail / 铁卫专属 · 解锁角色赠送 | 连续命中3发 · 额外100%枪伤 | 打断普通敌人0.6秒 · 首领免控 | 60发弹匣 · 有效距离45m | 弹匣 +12
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 铁卫专属
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item6
+PASS (1600, 900) product touch reaches Item6 (hit Item6)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 折浪枪管
+PASS (1600, 900) tab 0 text fits: ItemDetail / 海风步枪 · 指定硬面反射一次 | 直击伤害 -10%，折射保留65% | 需先解锁：海风步枪 | 在石墙或金属掩体上借角度命中目标。
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 金币解锁 · 225
+PASS (1600, 900) tab 0 text fits: Label / 装备
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item7
+PASS (1600, 900) product touch reaches Item7 (hit Item7)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 掠浪弹幕
+PASS (1600, 900) tab 0 text fits: ItemDetail / 浪花冲锋枪 · 冲刺后首次五发扇射 | 耗5发，每发60%伤害；弹匣 -6 | 需先解锁：浪花冲锋枪
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 金币解锁 · 225
+PASS (1600, 900) tab 0 text fits: Label / 装备
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item8
+PASS (1600, 900) product touch reaches Item8 (hit Item8)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 跃浪炮管
+PASS (1600, 900) tab 0 text fits: ItemDetail / 珊瑚霰弹枪 · 空中首发水平后退 | 改为单发，射击间隔 +15% | 需先解锁：珊瑚霰弹枪
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (1600, 900) tab 0 text fits: Label / 装备
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item9
+PASS (1600, 900) product touch reaches Item9 (hit Item9)
+PASS (1600, 900) tab 0 text fits: Title / 海岸商店
+PASS (1600, 900) tab 0 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 0 text fits: Message / 
+PASS (1600, 900) tab 0 text fits: ItemTitle / 礁锚弹
+PASS (1600, 900) tab 0 text fits: ItemDetail / 精确步枪 · 两次命中留下减速区 | 穿透 -1；首领免疫新增控制 | 需先解锁：海岸精确步枪
+PASS (1600, 900) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 0 text fits: Label / 返回
+PASS (1600, 900) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (1600, 900) tab 0 text fits: Label / 装备
+PASS (1600, 900) tab 0 text fits: Label / 免费试用
+PASS (1600, 900) tab 0 text fits: Label / 武器工坊
+PASS (1600, 900) tab 0 text fits: Label / 探险装备
+PASS (1600, 900) tab 0 text fits: Label / 工坊委托
+PASS (1600, 900) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1600, 900) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1600, 900) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1600, 900) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1600, 900) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 0 text fits: HeaderVersion / 
+PASS (1600, 900) safe area Close
+PASS (1600, 900) touch height >=36px at smallest capture Close
+PASS (1600, 900) safe area Upgrade
+PASS (1600, 900) touch height >=36px at smallest capture Upgrade
+PASS (1600, 900) safe area CrystalPurchase
+PASS (1600, 900) touch height >=36px at smallest capture CrystalPurchase
+PASS (1600, 900) safe area Equip
+PASS (1600, 900) touch height >=36px at smallest capture Equip
+PASS (1600, 900) safe area Trial
+PASS (1600, 900) touch height >=36px at smallest capture Trial
+PASS (1600, 900) safe area Tab0
+PASS (1600, 900) touch height >=36px at smallest capture Tab0
+PASS (1600, 900) safe area Tab1
+PASS (1600, 900) touch height >=36px at smallest capture Tab1
+PASS (1600, 900) safe area Tab2
+PASS (1600, 900) touch height >=36px at smallest capture Tab2
+PASS (1600, 900) safe area Item0
+PASS (1600, 900) touch height >=36px at smallest capture Item0
+PASS (1600, 900) safe area Item1
+PASS (1600, 900) touch height >=36px at smallest capture Item1
+PASS (1600, 900) safe area Item2
+PASS (1600, 900) touch height >=36px at smallest capture Item2
+PASS (1600, 900) safe area Item3
+PASS (1600, 900) touch height >=36px at smallest capture Item3
+PASS (1600, 900) safe area Item4
+PASS (1600, 900) touch height >=36px at smallest capture Item4
+PASS (1600, 900) safe area Item5
+PASS (1600, 900) touch height >=36px at smallest capture Item5
+PASS (1600, 900) safe area Item6
+PASS (1600, 900) touch height >=36px at smallest capture Item6
+PASS (1600, 900) safe area Item7
+PASS (1600, 900) touch height >=36px at smallest capture Item7
+PASS (1600, 900) safe area Item8
+PASS (1600, 900) touch height >=36px at smallest capture Item8
+PASS (1600, 900) safe area Item9
+PASS (1600, 900) touch height >=36px at smallest capture Item9
+PASS (1600, 900) description avoids coinPurchase
+PASS (1600, 900) description avoids crystalPurchase
+PASS (1600, 900) description avoids equip
+PASS (1600, 900) description avoids trial
+PASS (1600, 900) tab 1 contains every item
+PASS (1600, 900) artwork separate from caption Item0
+PASS (1600, 900) product touch reaches Item0 (hit Item0)
+PASS (1600, 900) tab 1 text fits: Title / 海岸商店
+PASS (1600, 900) tab 1 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 1 text fits: Message / 
+PASS (1600, 900) tab 1 text fits: ItemTitle / 弹簧鳍鞋
+PASS (1600, 900) tab 1 text fits: ItemDetail / 跳跃为原高度110%（1.65） | 奔跑速度 -8%，冲刺不变 | 鞋子、工具各装备一件，可随时切换。
+PASS (1600, 900) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 1 text fits: Label / 返回
+PASS (1600, 900) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 1 text fits: Label / 金币解锁 · 240
+PASS (1600, 900) tab 1 text fits: Label / 装备
+PASS (1600, 900) tab 1 text fits: Label / 免费试用
+PASS (1600, 900) tab 1 text fits: Label / 武器工坊
+PASS (1600, 900) tab 1 text fits: Label / 探险装备
+PASS (1600, 900) tab 1 text fits: Label / 工坊委托
+PASS (1600, 900) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 1 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item1
+PASS (1600, 900) product touch reaches Item1 (hit Item1)
+PASS (1600, 900) tab 1 text fits: Title / 海岸商店
+PASS (1600, 900) tab 1 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 1 text fits: Message / 
+PASS (1600, 900) tab 1 text fits: ItemTitle / 潮汐跑鞋
+PASS (1600, 900) tab 1 text fits: ItemDetail / 跳跃为原高度85%（1.275） | 奔跑速度 +8%，冲刺不变 | 鞋子、工具各装备一件，可随时切换。
+PASS (1600, 900) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 1 text fits: Label / 返回
+PASS (1600, 900) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 1 text fits: Label / 金币解锁 · 180
+PASS (1600, 900) tab 1 text fits: Label / 装备
+PASS (1600, 900) tab 1 text fits: Label / 免费试用
+PASS (1600, 900) tab 1 text fits: Label / 武器工坊
+PASS (1600, 900) tab 1 text fits: Label / 探险装备
+PASS (1600, 900) tab 1 text fits: Label / 工坊委托
+PASS (1600, 900) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 1 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item2
+PASS (1600, 900) product touch reaches Item2 (hit Item2)
+PASS (1600, 900) tab 1 text fits: Title / 海岸商店
+PASS (1600, 900) tab 1 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 1 text fits: Message / 
+PASS (1600, 900) tab 1 text fits: ItemTitle / 踏浪靴
+PASS (1600, 900) tab 1 text fits: ItemDetail / 跳跃85% · 冲刺后落地推开近敌 | 冷却6秒，无伤害，首领免疫 | 鞋子、工具各装备一件，可随时切换。
+PASS (1600, 900) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 1 text fits: Label / 返回
+PASS (1600, 900) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 1 text fits: Label / 海晶解锁 · 2
+PASS (1600, 900) tab 1 text fits: Label / 装备
+PASS (1600, 900) tab 1 text fits: Label / 免费试用
+PASS (1600, 900) tab 1 text fits: Label / 武器工坊
+PASS (1600, 900) tab 1 text fits: Label / 探险装备
+PASS (1600, 900) tab 1 text fits: Label / 工坊委托
+PASS (1600, 900) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 1 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item3
+PASS (1600, 900) product touch reaches Item3 (hit Item3)
+PASS (1600, 900) tab 1 text fits: Title / 海岸商店
+PASS (1600, 900) tab 1 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 1 text fits: Message / 
+PASS (1600, 900) tab 1 text fits: ItemTitle / 拾潮磁扣
+PASS (1600, 900) tab 1 text fits: ItemDetail / 已有备弹箱的拾取范围 +2米 | 配合局内“应急补给”，不增加掉落 | 鞋子、工具各装备一件，可随时切换。
+PASS (1600, 900) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 1 text fits: Label / 返回
+PASS (1600, 900) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 1 text fits: Label / 金币解锁 · 150
+PASS (1600, 900) tab 1 text fits: Label / 装备
+PASS (1600, 900) tab 1 text fits: Label / 免费试用
+PASS (1600, 900) tab 1 text fits: Label / 武器工坊
+PASS (1600, 900) tab 1 text fits: Label / 探险装备
+PASS (1600, 900) tab 1 text fits: Label / 工坊委托
+PASS (1600, 900) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 1 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item4
+PASS (1600, 900) product touch reaches Item4 (hit Item4)
+PASS (1600, 900) tab 1 text fits: Title / 海岸商店
+PASS (1600, 900) tab 1 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 1 text fits: Message / 
+PASS (1600, 900) tab 1 text fits: ItemTitle / 船匠工具包
+PASS (1600, 900) tab 1 text fits: ItemDetail / 同样45金币，修船量额外 +25% | 不会超过船体上限 | 鞋子、工具各装备一件，可随时切换。
+PASS (1600, 900) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 1 text fits: Label / 返回
+PASS (1600, 900) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 1 text fits: Label / 金币解锁 · 180
+PASS (1600, 900) tab 1 text fits: Label / 装备
+PASS (1600, 900) tab 1 text fits: Label / 免费试用
+PASS (1600, 900) tab 1 text fits: Label / 武器工坊
+PASS (1600, 900) tab 1 text fits: Label / 探险装备
+PASS (1600, 900) tab 1 text fits: Label / 工坊委托
+PASS (1600, 900) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 1 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item5
+PASS (1600, 900) product touch reaches Item5 (hit Item5)
+PASS (1600, 900) tab 1 text fits: Title / 海岸商店
+PASS (1600, 900) tab 1 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 1 text fits: Message / 
+PASS (1600, 900) tab 1 text fits: ItemTitle / 潮标浮灯
+PASS (1600, 900) tab 1 text fits: ItemDetail / 任务旁停留2秒且近处有敌人时诱敌 | 持续3秒，每章2次，首领免疫 | 鞋子、工具各装备一件，可随时切换。
+PASS (1600, 900) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 1 text fits: Label / 返回
+PASS (1600, 900) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 1 text fits: Label / 海晶解锁 · 2
+PASS (1600, 900) tab 1 text fits: Label / 装备
+PASS (1600, 900) tab 1 text fits: Label / 免费试用
+PASS (1600, 900) tab 1 text fits: Label / 武器工坊
+PASS (1600, 900) tab 1 text fits: Label / 探险装备
+PASS (1600, 900) tab 1 text fits: Label / 工坊委托
+PASS (1600, 900) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1600, 900) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1600, 900) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 1 text fits: HeaderVersion / 
+PASS (1600, 900) safe area Close
+PASS (1600, 900) touch height >=36px at smallest capture Close
+PASS (1600, 900) safe area Upgrade
+PASS (1600, 900) touch height >=36px at smallest capture Upgrade
+PASS (1600, 900) safe area CrystalPurchase
+PASS (1600, 900) touch height >=36px at smallest capture CrystalPurchase
+PASS (1600, 900) safe area Equip
+PASS (1600, 900) touch height >=36px at smallest capture Equip
+PASS (1600, 900) safe area Trial
+PASS (1600, 900) touch height >=36px at smallest capture Trial
+PASS (1600, 900) safe area Tab0
+PASS (1600, 900) touch height >=36px at smallest capture Tab0
+PASS (1600, 900) safe area Tab1
+PASS (1600, 900) touch height >=36px at smallest capture Tab1
+PASS (1600, 900) safe area Tab2
+PASS (1600, 900) touch height >=36px at smallest capture Tab2
+PASS (1600, 900) safe area Item0
+PASS (1600, 900) touch height >=36px at smallest capture Item0
+PASS (1600, 900) safe area Item1
+PASS (1600, 900) touch height >=36px at smallest capture Item1
+PASS (1600, 900) safe area Item2
+PASS (1600, 900) touch height >=36px at smallest capture Item2
+PASS (1600, 900) safe area Item3
+PASS (1600, 900) touch height >=36px at smallest capture Item3
+PASS (1600, 900) safe area Item4
+PASS (1600, 900) touch height >=36px at smallest capture Item4
+PASS (1600, 900) safe area Item5
+PASS (1600, 900) touch height >=36px at smallest capture Item5
+PASS (1600, 900) description avoids coinPurchase
+PASS (1600, 900) description avoids crystalPurchase
+PASS (1600, 900) description avoids equip
+PASS (1600, 900) description avoids trial
+PASS (1600, 900) tab 2 contains every item
+PASS (1600, 900) artwork separate from caption Item0
+PASS (1600, 900) product touch reaches Item0 (hit Item0)
+PASS (1600, 900) tab 2 text fits: Title / 海岸商店
+PASS (1600, 900) tab 2 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 2 text fits: Message / 
+PASS (1600, 900) tab 2 text fits: ItemTitle / 折浪入门
+PASS (1600, 900) tab 2 text fits: ItemDetail / 试用折浪枪管，折射命中一个靶 | 奖励：折浪枪管 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1600, 900) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 2 text fits: Label / 返回
+PASS (1600, 900) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 2 text fits: Label / 领取奖励
+PASS (1600, 900) tab 2 text fits: Label / 免费试用
+PASS (1600, 900) tab 2 text fits: Label / 武器工坊
+PASS (1600, 900) tab 2 text fits: Label / 探险装备
+PASS (1600, 900) tab 2 text fits: Label / 工坊委托
+PASS (1600, 900) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 2 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item1
+PASS (1600, 900) product touch reaches Item1 (hit Item1)
+PASS (1600, 900) tab 2 text fits: Title / 海岸商店
+PASS (1600, 900) tab 2 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 2 text fits: Message / 
+PASS (1600, 900) tab 2 text fits: ItemTitle / 跃浪试手
+PASS (1600, 900) tab 2 text fits: ItemDetail / 试用中空中命中3次，并通关任意一章 | 奖励：跃浪炮管 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1600, 900) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 2 text fits: Label / 返回
+PASS (1600, 900) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 2 text fits: Label / 领取奖励
+PASS (1600, 900) tab 2 text fits: Label / 免费试用
+PASS (1600, 900) tab 2 text fits: Label / 武器工坊
+PASS (1600, 900) tab 2 text fits: Label / 探险装备
+PASS (1600, 900) tab 2 text fits: Label / 工坊委托
+PASS (1600, 900) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 2 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item2
+PASS (1600, 900) product touch reaches Item2 (hit Item2)
+PASS (1600, 900) tab 2 text fits: Title / 海岸商店
+PASS (1600, 900) tab 2 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 2 text fits: Message / 
+PASS (1600, 900) tab 2 text fits: ItemTitle / 沿岸守望
+PASS (1600, 900) tab 2 text fits: ItemDetail / 通关包含护送任务的章节 | 奖励：礁锚弹 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1600, 900) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 2 text fits: Label / 返回
+PASS (1600, 900) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 2 text fits: Label / 领取奖励
+PASS (1600, 900) tab 2 text fits: Label / 免费试用
+PASS (1600, 900) tab 2 text fits: Label / 武器工坊
+PASS (1600, 900) tab 2 text fits: Label / 探险装备
+PASS (1600, 900) tab 2 text fits: Label / 工坊委托
+PASS (1600, 900) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 2 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item3
+PASS (1600, 900) product touch reaches Item3 (hit Item3)
+PASS (1600, 900) tab 2 text fits: Title / 海岸商店
+PASS (1600, 900) tab 2 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 2 text fits: Message / 
+PASS (1600, 900) tab 2 text fits: ItemTitle / 潮滩巡防
+PASS (1600, 900) tab 2 text fits: ItemDetail / 通关两个不同的任务章节 | 奖励：踏浪靴 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1600, 900) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 2 text fits: Label / 返回
+PASS (1600, 900) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 2 text fits: Label / 领取奖励
+PASS (1600, 900) tab 2 text fits: Label / 免费试用
+PASS (1600, 900) tab 2 text fits: Label / 武器工坊
+PASS (1600, 900) tab 2 text fits: Label / 探险装备
+PASS (1600, 900) tab 2 text fits: Label / 工坊委托
+PASS (1600, 900) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 2 text fits: HeaderVersion / 
+PASS (1600, 900) artwork separate from caption Item4
+PASS (1600, 900) product touch reaches Item4 (hit Item4)
+PASS (1600, 900) tab 2 text fits: Title / 海岸商店
+PASS (1600, 900) tab 2 text fits: Wallet / 金币 3200
+PASS (1600, 900) tab 2 text fits: Message / 
+PASS (1600, 900) tab 2 text fits: ItemTitle / 救援搭档
+PASS (1600, 900) tab 2 text fits: ItemDetail / 分别通关包含护送、据点任务的章节 | 奖励：潮标浮灯 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1600, 900) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1600, 900) tab 2 text fits: Label / 返回
+PASS (1600, 900) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1600, 900) tab 2 text fits: Label / 领取奖励
+PASS (1600, 900) tab 2 text fits: Label / 免费试用
+PASS (1600, 900) tab 2 text fits: Label / 武器工坊
+PASS (1600, 900) tab 2 text fits: Label / 探险装备
+PASS (1600, 900) tab 2 text fits: Label / 工坊委托
+PASS (1600, 900) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1600, 900) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1600, 900) tab 2 text fits: HeaderVersion / 
+PASS (1600, 900) safe area Close
+PASS (1600, 900) touch height >=36px at smallest capture Close
+PASS (1600, 900) safe area Upgrade
+PASS (1600, 900) touch height >=36px at smallest capture Upgrade
+PASS (1600, 900) safe area CoinPurchase
+PASS (1600, 900) touch height >=36px at smallest capture CoinPurchase
+PASS (1600, 900) safe area Trial
+PASS (1600, 900) touch height >=36px at smallest capture Trial
+PASS (1600, 900) safe area Tab0
+PASS (1600, 900) touch height >=36px at smallest capture Tab0
+PASS (1600, 900) safe area Tab1
+PASS (1600, 900) touch height >=36px at smallest capture Tab1
+PASS (1600, 900) safe area Tab2
+PASS (1600, 900) touch height >=36px at smallest capture Tab2
+PASS (1600, 900) safe area Item0
+PASS (1600, 900) touch height >=36px at smallest capture Item0
+PASS (1600, 900) safe area Item1
+PASS (1600, 900) touch height >=36px at smallest capture Item1
+PASS (1600, 900) safe area Item2
+PASS (1600, 900) touch height >=36px at smallest capture Item2
+PASS (1600, 900) safe area Item3
+PASS (1600, 900) touch height >=36px at smallest capture Item3
+PASS (1600, 900) safe area Item4
+PASS (1600, 900) touch height >=36px at smallest capture Item4
+PASS (1600, 900) description avoids coinPurchase
+PASS (1600, 900) description avoids crystalPurchase
+PASS (1600, 900) description avoids equip
+PASS (1600, 900) description avoids trial
+PASS (2400, 1080) tab 0 contains every item
+PASS (2400, 1080) artwork separate from caption Item0
+PASS (2400, 1080) product touch reaches Item0 (hit Item0)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 海风步枪
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 稳定中距 · 瞄准更精准 | 有效距离 45m | 后坐反馈 -25%
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 装备武器
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item1
+PASS (2400, 1080) product touch reaches Item1 (hit Item1)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 浪花冲锋枪
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 近战 · 移动射击 · 高射速 | 有效距离 22m | 弹匣 +8
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 金币解锁 · 450
+PASS (2400, 1080) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (2400, 1080) tab 0 text fits: Label / 装备武器
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item2
+PASS (2400, 1080) product touch reaches Item2 (hit Item2)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 珊瑚霰弹枪
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 7 弹丸 · 近战击退 | 瞄准收束 · 有效距离 16m | 弹丸 +1
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 金币解锁 · 750
+PASS (2400, 1080) tab 0 text fits: Label / 海晶解锁 · 4
+PASS (2400, 1080) tab 0 text fits: Label / 装备武器
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item3
+PASS (2400, 1080) product touch reaches Item3 (hit Item3)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 海岸精确步枪
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 低射速 · 穿透一个敌人 | 瞄准增益 · 有效距离 75m | 再穿透一个敌人
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 金币解锁 · 600
+PASS (2400, 1080) tab 0 text fits: Label / 海晶解锁 · 3
+PASS (2400, 1080) tab 0 text fits: Label / 装备武器
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item4
+PASS (2400, 1080) product touch reaches Item4 (hit Item4)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 潮电发射器
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 命中传导 · 周围6m内敌人受45%伤害 | 三次电击打断 · 首领免控 | 有效距离 16m | 弹匣 +4
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 正在使用
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item5
+PASS (2400, 1080) product touch reaches Item5 (hit Item5)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 铁卫重装步枪
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 铁卫专属 · 解锁角色赠送 | 连续命中3发 · 额外100%枪伤 | 打断普通敌人0.6秒 · 首领免控 | 60发弹匣 · 有效距离45m | 弹匣 +12
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫专属
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item6
+PASS (2400, 1080) product touch reaches Item6 (hit Item6)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 折浪枪管
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 海风步枪 · 指定硬面反射一次 | 直击伤害 -10%，折射保留65% | 需先解锁：海风步枪 | 在石墙或金属掩体上借角度命中目标。
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 金币解锁 · 225
+PASS (2400, 1080) tab 0 text fits: Label / 装备
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item7
+PASS (2400, 1080) product touch reaches Item7 (hit Item7)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 掠浪弹幕
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 浪花冲锋枪 · 冲刺后首次五发扇射 | 耗5发，每发60%伤害；弹匣 -6 | 需先解锁：浪花冲锋枪
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 金币解锁 · 225
+PASS (2400, 1080) tab 0 text fits: Label / 装备
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item8
+PASS (2400, 1080) product touch reaches Item8 (hit Item8)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 跃浪炮管
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 珊瑚霰弹枪 · 空中首发水平后退 | 改为单发，射击间隔 +15% | 需先解锁：珊瑚霰弹枪
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (2400, 1080) tab 0 text fits: Label / 装备
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item9
+PASS (2400, 1080) product touch reaches Item9 (hit Item9)
+PASS (2400, 1080) tab 0 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 0 text fits: Message / 
+PASS (2400, 1080) tab 0 text fits: ItemTitle / 礁锚弹
+PASS (2400, 1080) tab 0 text fits: ItemDetail / 精确步枪 · 两次命中留下减速区 | 穿透 -1；首领免疫新增控制 | 需先解锁：海岸精确步枪
+PASS (2400, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 0 text fits: Label / 返回
+PASS (2400, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (2400, 1080) tab 0 text fits: Label / 装备
+PASS (2400, 1080) tab 0 text fits: Label / 免费试用
+PASS (2400, 1080) tab 0 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 0 text fits: Label / 探险装备
+PASS (2400, 1080) tab 0 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (2400, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (2400, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (2400, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (2400, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 0 text fits: HeaderVersion / 
+PASS (2400, 1080) safe area Close
+PASS (2400, 1080) touch height >=36px at smallest capture Close
+PASS (2400, 1080) safe area Upgrade
+PASS (2400, 1080) touch height >=36px at smallest capture Upgrade
+PASS (2400, 1080) safe area CrystalPurchase
+PASS (2400, 1080) touch height >=36px at smallest capture CrystalPurchase
+PASS (2400, 1080) safe area Equip
+PASS (2400, 1080) touch height >=36px at smallest capture Equip
+PASS (2400, 1080) safe area Trial
+PASS (2400, 1080) touch height >=36px at smallest capture Trial
+PASS (2400, 1080) safe area Tab0
+PASS (2400, 1080) touch height >=36px at smallest capture Tab0
+PASS (2400, 1080) safe area Tab1
+PASS (2400, 1080) touch height >=36px at smallest capture Tab1
+PASS (2400, 1080) safe area Tab2
+PASS (2400, 1080) touch height >=36px at smallest capture Tab2
+PASS (2400, 1080) safe area Item0
+PASS (2400, 1080) touch height >=36px at smallest capture Item0
+PASS (2400, 1080) safe area Item1
+PASS (2400, 1080) touch height >=36px at smallest capture Item1
+PASS (2400, 1080) safe area Item2
+PASS (2400, 1080) touch height >=36px at smallest capture Item2
+PASS (2400, 1080) safe area Item3
+PASS (2400, 1080) touch height >=36px at smallest capture Item3
+PASS (2400, 1080) safe area Item4
+PASS (2400, 1080) touch height >=36px at smallest capture Item4
+PASS (2400, 1080) safe area Item5
+PASS (2400, 1080) touch height >=36px at smallest capture Item5
+PASS (2400, 1080) safe area Item6
+PASS (2400, 1080) touch height >=36px at smallest capture Item6
+PASS (2400, 1080) safe area Item7
+PASS (2400, 1080) touch height >=36px at smallest capture Item7
+PASS (2400, 1080) safe area Item8
+PASS (2400, 1080) touch height >=36px at smallest capture Item8
+PASS (2400, 1080) safe area Item9
+PASS (2400, 1080) touch height >=36px at smallest capture Item9
+PASS (2400, 1080) description avoids coinPurchase
+PASS (2400, 1080) description avoids crystalPurchase
+PASS (2400, 1080) description avoids equip
+PASS (2400, 1080) description avoids trial
+PASS (2400, 1080) tab 1 contains every item
+PASS (2400, 1080) artwork separate from caption Item0
+PASS (2400, 1080) product touch reaches Item0 (hit Item0)
+PASS (2400, 1080) tab 1 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 1 text fits: Message / 
+PASS (2400, 1080) tab 1 text fits: ItemTitle / 弹簧鳍鞋
+PASS (2400, 1080) tab 1 text fits: ItemDetail / 跳跃为原高度110%（1.65） | 奔跑速度 -8%，冲刺不变 | 鞋子、工具各装备一件，可随时切换。
+PASS (2400, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 1 text fits: Label / 返回
+PASS (2400, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 1 text fits: Label / 金币解锁 · 240
+PASS (2400, 1080) tab 1 text fits: Label / 装备
+PASS (2400, 1080) tab 1 text fits: Label / 免费试用
+PASS (2400, 1080) tab 1 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 1 text fits: Label / 探险装备
+PASS (2400, 1080) tab 1 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 1 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item1
+PASS (2400, 1080) product touch reaches Item1 (hit Item1)
+PASS (2400, 1080) tab 1 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 1 text fits: Message / 
+PASS (2400, 1080) tab 1 text fits: ItemTitle / 潮汐跑鞋
+PASS (2400, 1080) tab 1 text fits: ItemDetail / 跳跃为原高度85%（1.275） | 奔跑速度 +8%，冲刺不变 | 鞋子、工具各装备一件，可随时切换。
+PASS (2400, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 1 text fits: Label / 返回
+PASS (2400, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 1 text fits: Label / 金币解锁 · 180
+PASS (2400, 1080) tab 1 text fits: Label / 装备
+PASS (2400, 1080) tab 1 text fits: Label / 免费试用
+PASS (2400, 1080) tab 1 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 1 text fits: Label / 探险装备
+PASS (2400, 1080) tab 1 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 1 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item2
+PASS (2400, 1080) product touch reaches Item2 (hit Item2)
+PASS (2400, 1080) tab 1 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 1 text fits: Message / 
+PASS (2400, 1080) tab 1 text fits: ItemTitle / 踏浪靴
+PASS (2400, 1080) tab 1 text fits: ItemDetail / 跳跃85% · 冲刺后落地推开近敌 | 冷却6秒，无伤害，首领免疫 | 鞋子、工具各装备一件，可随时切换。
+PASS (2400, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 1 text fits: Label / 返回
+PASS (2400, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 1 text fits: Label / 海晶解锁 · 2
+PASS (2400, 1080) tab 1 text fits: Label / 装备
+PASS (2400, 1080) tab 1 text fits: Label / 免费试用
+PASS (2400, 1080) tab 1 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 1 text fits: Label / 探险装备
+PASS (2400, 1080) tab 1 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 1 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item3
+PASS (2400, 1080) product touch reaches Item3 (hit Item3)
+PASS (2400, 1080) tab 1 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 1 text fits: Message / 
+PASS (2400, 1080) tab 1 text fits: ItemTitle / 拾潮磁扣
+PASS (2400, 1080) tab 1 text fits: ItemDetail / 已有备弹箱的拾取范围 +2米 | 配合局内“应急补给”，不增加掉落 | 鞋子、工具各装备一件，可随时切换。
+PASS (2400, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 1 text fits: Label / 返回
+PASS (2400, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 1 text fits: Label / 金币解锁 · 150
+PASS (2400, 1080) tab 1 text fits: Label / 装备
+PASS (2400, 1080) tab 1 text fits: Label / 免费试用
+PASS (2400, 1080) tab 1 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 1 text fits: Label / 探险装备
+PASS (2400, 1080) tab 1 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 1 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item4
+PASS (2400, 1080) product touch reaches Item4 (hit Item4)
+PASS (2400, 1080) tab 1 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 1 text fits: Message / 
+PASS (2400, 1080) tab 1 text fits: ItemTitle / 船匠工具包
+PASS (2400, 1080) tab 1 text fits: ItemDetail / 同样45金币，修船量额外 +25% | 不会超过船体上限 | 鞋子、工具各装备一件，可随时切换。
+PASS (2400, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 1 text fits: Label / 返回
+PASS (2400, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 1 text fits: Label / 金币解锁 · 180
+PASS (2400, 1080) tab 1 text fits: Label / 装备
+PASS (2400, 1080) tab 1 text fits: Label / 免费试用
+PASS (2400, 1080) tab 1 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 1 text fits: Label / 探险装备
+PASS (2400, 1080) tab 1 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 1 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item5
+PASS (2400, 1080) product touch reaches Item5 (hit Item5)
+PASS (2400, 1080) tab 1 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 1 text fits: Message / 
+PASS (2400, 1080) tab 1 text fits: ItemTitle / 潮标浮灯
+PASS (2400, 1080) tab 1 text fits: ItemDetail / 任务旁停留2秒且近处有敌人时诱敌 | 持续3秒，每章2次，首领免疫 | 鞋子、工具各装备一件，可随时切换。
+PASS (2400, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 1 text fits: Label / 返回
+PASS (2400, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 1 text fits: Label / 海晶解锁 · 2
+PASS (2400, 1080) tab 1 text fits: Label / 装备
+PASS (2400, 1080) tab 1 text fits: Label / 免费试用
+PASS (2400, 1080) tab 1 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 1 text fits: Label / 探险装备
+PASS (2400, 1080) tab 1 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (2400, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (2400, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 1 text fits: HeaderVersion / 
+PASS (2400, 1080) safe area Close
+PASS (2400, 1080) touch height >=36px at smallest capture Close
+PASS (2400, 1080) safe area Upgrade
+PASS (2400, 1080) touch height >=36px at smallest capture Upgrade
+PASS (2400, 1080) safe area CrystalPurchase
+PASS (2400, 1080) touch height >=36px at smallest capture CrystalPurchase
+PASS (2400, 1080) safe area Equip
+PASS (2400, 1080) touch height >=36px at smallest capture Equip
+PASS (2400, 1080) safe area Trial
+PASS (2400, 1080) touch height >=36px at smallest capture Trial
+PASS (2400, 1080) safe area Tab0
+PASS (2400, 1080) touch height >=36px at smallest capture Tab0
+PASS (2400, 1080) safe area Tab1
+PASS (2400, 1080) touch height >=36px at smallest capture Tab1
+PASS (2400, 1080) safe area Tab2
+PASS (2400, 1080) touch height >=36px at smallest capture Tab2
+PASS (2400, 1080) safe area Item0
+PASS (2400, 1080) touch height >=36px at smallest capture Item0
+PASS (2400, 1080) safe area Item1
+PASS (2400, 1080) touch height >=36px at smallest capture Item1
+PASS (2400, 1080) safe area Item2
+PASS (2400, 1080) touch height >=36px at smallest capture Item2
+PASS (2400, 1080) safe area Item3
+PASS (2400, 1080) touch height >=36px at smallest capture Item3
+PASS (2400, 1080) safe area Item4
+PASS (2400, 1080) touch height >=36px at smallest capture Item4
+PASS (2400, 1080) safe area Item5
+PASS (2400, 1080) touch height >=36px at smallest capture Item5
+PASS (2400, 1080) description avoids coinPurchase
+PASS (2400, 1080) description avoids crystalPurchase
+PASS (2400, 1080) description avoids equip
+PASS (2400, 1080) description avoids trial
+PASS (2400, 1080) tab 2 contains every item
+PASS (2400, 1080) artwork separate from caption Item0
+PASS (2400, 1080) product touch reaches Item0 (hit Item0)
+PASS (2400, 1080) tab 2 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 2 text fits: Message / 
+PASS (2400, 1080) tab 2 text fits: ItemTitle / 折浪入门
+PASS (2400, 1080) tab 2 text fits: ItemDetail / 试用折浪枪管，折射命中一个靶 | 奖励：折浪枪管 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (2400, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 2 text fits: Label / 返回
+PASS (2400, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 2 text fits: Label / 领取奖励
+PASS (2400, 1080) tab 2 text fits: Label / 免费试用
+PASS (2400, 1080) tab 2 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 2 text fits: Label / 探险装备
+PASS (2400, 1080) tab 2 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 2 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item1
+PASS (2400, 1080) product touch reaches Item1 (hit Item1)
+PASS (2400, 1080) tab 2 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 2 text fits: Message / 
+PASS (2400, 1080) tab 2 text fits: ItemTitle / 跃浪试手
+PASS (2400, 1080) tab 2 text fits: ItemDetail / 试用中空中命中3次，并通关任意一章 | 奖励：跃浪炮管 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (2400, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 2 text fits: Label / 返回
+PASS (2400, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 2 text fits: Label / 领取奖励
+PASS (2400, 1080) tab 2 text fits: Label / 免费试用
+PASS (2400, 1080) tab 2 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 2 text fits: Label / 探险装备
+PASS (2400, 1080) tab 2 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 2 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item2
+PASS (2400, 1080) product touch reaches Item2 (hit Item2)
+PASS (2400, 1080) tab 2 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 2 text fits: Message / 
+PASS (2400, 1080) tab 2 text fits: ItemTitle / 沿岸守望
+PASS (2400, 1080) tab 2 text fits: ItemDetail / 通关包含护送任务的章节 | 奖励：礁锚弹 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (2400, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 2 text fits: Label / 返回
+PASS (2400, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 2 text fits: Label / 领取奖励
+PASS (2400, 1080) tab 2 text fits: Label / 免费试用
+PASS (2400, 1080) tab 2 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 2 text fits: Label / 探险装备
+PASS (2400, 1080) tab 2 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 2 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item3
+PASS (2400, 1080) product touch reaches Item3 (hit Item3)
+PASS (2400, 1080) tab 2 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 2 text fits: Message / 
+PASS (2400, 1080) tab 2 text fits: ItemTitle / 潮滩巡防
+PASS (2400, 1080) tab 2 text fits: ItemDetail / 通关两个不同的任务章节 | 奖励：踏浪靴 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (2400, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 2 text fits: Label / 返回
+PASS (2400, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 2 text fits: Label / 领取奖励
+PASS (2400, 1080) tab 2 text fits: Label / 免费试用
+PASS (2400, 1080) tab 2 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 2 text fits: Label / 探险装备
+PASS (2400, 1080) tab 2 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 2 text fits: HeaderVersion / 
+PASS (2400, 1080) artwork separate from caption Item4
+PASS (2400, 1080) product touch reaches Item4 (hit Item4)
+PASS (2400, 1080) tab 2 text fits: Title / 海岸商店
+PASS (2400, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (2400, 1080) tab 2 text fits: Message / 
+PASS (2400, 1080) tab 2 text fits: ItemTitle / 救援搭档
+PASS (2400, 1080) tab 2 text fits: ItemDetail / 分别通关包含护送、据点任务的章节 | 奖励：潮标浮灯 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (2400, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (2400, 1080) tab 2 text fits: Label / 返回
+PASS (2400, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (2400, 1080) tab 2 text fits: Label / 领取奖励
+PASS (2400, 1080) tab 2 text fits: Label / 免费试用
+PASS (2400, 1080) tab 2 text fits: Label / 武器工坊
+PASS (2400, 1080) tab 2 text fits: Label / 探险装备
+PASS (2400, 1080) tab 2 text fits: Label / 工坊委托
+PASS (2400, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (2400, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (2400, 1080) tab 2 text fits: HeaderVersion / 
+PASS (2400, 1080) safe area Close
+PASS (2400, 1080) touch height >=36px at smallest capture Close
+PASS (2400, 1080) safe area Upgrade
+PASS (2400, 1080) touch height >=36px at smallest capture Upgrade
+PASS (2400, 1080) safe area CoinPurchase
+PASS (2400, 1080) touch height >=36px at smallest capture CoinPurchase
+PASS (2400, 1080) safe area Trial
+PASS (2400, 1080) touch height >=36px at smallest capture Trial
+PASS (2400, 1080) safe area Tab0
+PASS (2400, 1080) touch height >=36px at smallest capture Tab0
+PASS (2400, 1080) safe area Tab1
+PASS (2400, 1080) touch height >=36px at smallest capture Tab1
+PASS (2400, 1080) safe area Tab2
+PASS (2400, 1080) touch height >=36px at smallest capture Tab2
+PASS (2400, 1080) safe area Item0
+PASS (2400, 1080) touch height >=36px at smallest capture Item0
+PASS (2400, 1080) safe area Item1
+PASS (2400, 1080) touch height >=36px at smallest capture Item1
+PASS (2400, 1080) safe area Item2
+PASS (2400, 1080) touch height >=36px at smallest capture Item2
+PASS (2400, 1080) safe area Item3
+PASS (2400, 1080) touch height >=36px at smallest capture Item3
+PASS (2400, 1080) safe area Item4
+PASS (2400, 1080) touch height >=36px at smallest capture Item4
+PASS (2400, 1080) description avoids coinPurchase
+PASS (2400, 1080) description avoids crystalPurchase
+PASS (2400, 1080) description avoids equip
+PASS (2400, 1080) description avoids trial
+PASS (1440, 1080) tab 0 contains every item
+PASS (1440, 1080) artwork separate from caption Item0
+PASS (1440, 1080) product touch reaches Item0 (hit Item0)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 海风步枪
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 稳定中距 · 瞄准更精准 | 有效距离 45m | 后坐反馈 -25%
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 装备武器
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item1
+PASS (1440, 1080) product touch reaches Item1 (hit Item1)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 浪花冲锋枪
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 近战 · 移动射击 · 高射速 | 有效距离 22m | 弹匣 +8
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 金币解锁 · 450
+PASS (1440, 1080) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (1440, 1080) tab 0 text fits: Label / 装备武器
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item2
+PASS (1440, 1080) product touch reaches Item2 (hit Item2)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 珊瑚霰弹枪
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 7 弹丸 · 近战击退 | 瞄准收束 · 有效距离 16m | 弹丸 +1
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 金币解锁 · 750
+PASS (1440, 1080) tab 0 text fits: Label / 海晶解锁 · 4
+PASS (1440, 1080) tab 0 text fits: Label / 装备武器
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item3
+PASS (1440, 1080) product touch reaches Item3 (hit Item3)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 海岸精确步枪
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 低射速 · 穿透一个敌人 | 瞄准增益 · 有效距离 75m | 再穿透一个敌人
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 金币解锁 · 600
+PASS (1440, 1080) tab 0 text fits: Label / 海晶解锁 · 3
+PASS (1440, 1080) tab 0 text fits: Label / 装备武器
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item4
+PASS (1440, 1080) product touch reaches Item4 (hit Item4)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 潮电发射器
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 命中传导 · 周围6m内敌人受45%伤害 | 三次电击打断 · 首领免控 | 有效距离 16m | 弹匣 +4
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 正在使用
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item5
+PASS (1440, 1080) product touch reaches Item5 (hit Item5)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 铁卫重装步枪
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 铁卫专属 · 解锁角色赠送 | 连续命中3发 · 额外100%枪伤 | 打断普通敌人0.6秒 · 首领免控 | 60发弹匣 · 有效距离45m | 弹匣 +12
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫专属
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item6
+PASS (1440, 1080) product touch reaches Item6 (hit Item6)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 折浪枪管
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 海风步枪 · 指定硬面反射一次 | 直击伤害 -10%，折射保留65% | 需先解锁：海风步枪 | 在石墙或金属掩体上借角度命中目标。
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 金币解锁 · 225
+PASS (1440, 1080) tab 0 text fits: Label / 装备
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item7
+PASS (1440, 1080) product touch reaches Item7 (hit Item7)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 掠浪弹幕
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 浪花冲锋枪 · 冲刺后首次五发扇射 | 耗5发，每发60%伤害；弹匣 -6 | 需先解锁：浪花冲锋枪
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 金币解锁 · 225
+PASS (1440, 1080) tab 0 text fits: Label / 装备
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item8
+PASS (1440, 1080) product touch reaches Item8 (hit Item8)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 跃浪炮管
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 珊瑚霰弹枪 · 空中首发水平后退 | 改为单发，射击间隔 +15% | 需先解锁：珊瑚霰弹枪
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (1440, 1080) tab 0 text fits: Label / 装备
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item9
+PASS (1440, 1080) product touch reaches Item9 (hit Item9)
+PASS (1440, 1080) tab 0 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 0 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 0 text fits: Message / 
+PASS (1440, 1080) tab 0 text fits: ItemTitle / 礁锚弹
+PASS (1440, 1080) tab 0 text fits: ItemDetail / 精确步枪 · 两次命中留下减速区 | 穿透 -1；首领免疫新增控制 | 需先解锁：海岸精确步枪
+PASS (1440, 1080) tab 0 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 0 text fits: Label / 返回
+PASS (1440, 1080) tab 0 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 0 text fits: Label / 海晶解锁 · 2
+PASS (1440, 1080) tab 0 text fits: Label / 装备
+PASS (1440, 1080) tab 0 text fits: Label / 免费试用
+PASS (1440, 1080) tab 0 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 0 text fits: Label / 探险装备
+PASS (1440, 1080) tab 0 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 0 text fits: Label / 海风步枪 | <size=78%>已解锁</size>
+PASS (1440, 1080) tab 0 text fits: Label / 浪花冲锋枪 | <size=78%>450 金币 / 2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 珊瑚霰弹枪 | <size=78%>750 金币 / 4 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 海岸精确步枪 | <size=78%>600 金币 / 3 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 潮电发射器 | <size=78%>当前武器</size>
+PASS (1440, 1080) tab 0 text fits: Label / 铁卫重装步枪 | <size=78%>解锁铁卫赠送</size>
+PASS (1440, 1080) tab 0 text fits: Label / 折浪枪管 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 掠浪弹幕 | <size=78%>225 金币</size>
+PASS (1440, 1080) tab 0 text fits: Label / 跃浪炮管 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: Label / 礁锚弹 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 0 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 0 text fits: HeaderVersion / 
+PASS (1440, 1080) safe area Close
+PASS (1440, 1080) touch height >=36px at smallest capture Close
+PASS (1440, 1080) safe area Upgrade
+PASS (1440, 1080) touch height >=36px at smallest capture Upgrade
+PASS (1440, 1080) safe area CrystalPurchase
+PASS (1440, 1080) touch height >=36px at smallest capture CrystalPurchase
+PASS (1440, 1080) safe area Equip
+PASS (1440, 1080) touch height >=36px at smallest capture Equip
+PASS (1440, 1080) safe area Trial
+PASS (1440, 1080) touch height >=36px at smallest capture Trial
+PASS (1440, 1080) safe area Tab0
+PASS (1440, 1080) touch height >=36px at smallest capture Tab0
+PASS (1440, 1080) safe area Tab1
+PASS (1440, 1080) touch height >=36px at smallest capture Tab1
+PASS (1440, 1080) safe area Tab2
+PASS (1440, 1080) touch height >=36px at smallest capture Tab2
+PASS (1440, 1080) safe area Item0
+PASS (1440, 1080) touch height >=36px at smallest capture Item0
+PASS (1440, 1080) safe area Item1
+PASS (1440, 1080) touch height >=36px at smallest capture Item1
+PASS (1440, 1080) safe area Item2
+PASS (1440, 1080) touch height >=36px at smallest capture Item2
+PASS (1440, 1080) safe area Item3
+PASS (1440, 1080) touch height >=36px at smallest capture Item3
+PASS (1440, 1080) safe area Item4
+PASS (1440, 1080) touch height >=36px at smallest capture Item4
+PASS (1440, 1080) safe area Item5
+PASS (1440, 1080) touch height >=36px at smallest capture Item5
+PASS (1440, 1080) safe area Item6
+PASS (1440, 1080) touch height >=36px at smallest capture Item6
+PASS (1440, 1080) safe area Item7
+PASS (1440, 1080) touch height >=36px at smallest capture Item7
+PASS (1440, 1080) safe area Item8
+PASS (1440, 1080) touch height >=36px at smallest capture Item8
+PASS (1440, 1080) safe area Item9
+PASS (1440, 1080) touch height >=36px at smallest capture Item9
+PASS (1440, 1080) description avoids coinPurchase
+PASS (1440, 1080) description avoids crystalPurchase
+PASS (1440, 1080) description avoids equip
+PASS (1440, 1080) description avoids trial
+PASS (1440, 1080) tab 1 contains every item
+PASS (1440, 1080) artwork separate from caption Item0
+PASS (1440, 1080) product touch reaches Item0 (hit Item0)
+PASS (1440, 1080) tab 1 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 1 text fits: Message / 
+PASS (1440, 1080) tab 1 text fits: ItemTitle / 弹簧鳍鞋
+PASS (1440, 1080) tab 1 text fits: ItemDetail / 跳跃为原高度110%（1.65） | 奔跑速度 -8%，冲刺不变 | 鞋子、工具各装备一件，可随时切换。
+PASS (1440, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 1 text fits: Label / 返回
+PASS (1440, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 1 text fits: Label / 金币解锁 · 240
+PASS (1440, 1080) tab 1 text fits: Label / 装备
+PASS (1440, 1080) tab 1 text fits: Label / 免费试用
+PASS (1440, 1080) tab 1 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 1 text fits: Label / 探险装备
+PASS (1440, 1080) tab 1 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 1 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item1
+PASS (1440, 1080) product touch reaches Item1 (hit Item1)
+PASS (1440, 1080) tab 1 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 1 text fits: Message / 
+PASS (1440, 1080) tab 1 text fits: ItemTitle / 潮汐跑鞋
+PASS (1440, 1080) tab 1 text fits: ItemDetail / 跳跃为原高度85%（1.275） | 奔跑速度 +8%，冲刺不变 | 鞋子、工具各装备一件，可随时切换。
+PASS (1440, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 1 text fits: Label / 返回
+PASS (1440, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 1 text fits: Label / 金币解锁 · 180
+PASS (1440, 1080) tab 1 text fits: Label / 装备
+PASS (1440, 1080) tab 1 text fits: Label / 免费试用
+PASS (1440, 1080) tab 1 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 1 text fits: Label / 探险装备
+PASS (1440, 1080) tab 1 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 1 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item2
+PASS (1440, 1080) product touch reaches Item2 (hit Item2)
+PASS (1440, 1080) tab 1 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 1 text fits: Message / 
+PASS (1440, 1080) tab 1 text fits: ItemTitle / 踏浪靴
+PASS (1440, 1080) tab 1 text fits: ItemDetail / 跳跃85% · 冲刺后落地推开近敌 | 冷却6秒，无伤害，首领免疫 | 鞋子、工具各装备一件，可随时切换。
+PASS (1440, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 1 text fits: Label / 返回
+PASS (1440, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 1 text fits: Label / 海晶解锁 · 2
+PASS (1440, 1080) tab 1 text fits: Label / 装备
+PASS (1440, 1080) tab 1 text fits: Label / 免费试用
+PASS (1440, 1080) tab 1 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 1 text fits: Label / 探险装备
+PASS (1440, 1080) tab 1 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 1 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item3
+PASS (1440, 1080) product touch reaches Item3 (hit Item3)
+PASS (1440, 1080) tab 1 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 1 text fits: Message / 
+PASS (1440, 1080) tab 1 text fits: ItemTitle / 拾潮磁扣
+PASS (1440, 1080) tab 1 text fits: ItemDetail / 已有备弹箱的拾取范围 +2米 | 配合局内“应急补给”，不增加掉落 | 鞋子、工具各装备一件，可随时切换。
+PASS (1440, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 1 text fits: Label / 返回
+PASS (1440, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 1 text fits: Label / 金币解锁 · 150
+PASS (1440, 1080) tab 1 text fits: Label / 装备
+PASS (1440, 1080) tab 1 text fits: Label / 免费试用
+PASS (1440, 1080) tab 1 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 1 text fits: Label / 探险装备
+PASS (1440, 1080) tab 1 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 1 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item4
+PASS (1440, 1080) product touch reaches Item4 (hit Item4)
+PASS (1440, 1080) tab 1 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 1 text fits: Message / 
+PASS (1440, 1080) tab 1 text fits: ItemTitle / 船匠工具包
+PASS (1440, 1080) tab 1 text fits: ItemDetail / 同样45金币，修船量额外 +25% | 不会超过船体上限 | 鞋子、工具各装备一件，可随时切换。
+PASS (1440, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 1 text fits: Label / 返回
+PASS (1440, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 1 text fits: Label / 金币解锁 · 180
+PASS (1440, 1080) tab 1 text fits: Label / 装备
+PASS (1440, 1080) tab 1 text fits: Label / 免费试用
+PASS (1440, 1080) tab 1 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 1 text fits: Label / 探险装备
+PASS (1440, 1080) tab 1 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 1 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item5
+PASS (1440, 1080) product touch reaches Item5 (hit Item5)
+PASS (1440, 1080) tab 1 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 1 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 1 text fits: Message / 
+PASS (1440, 1080) tab 1 text fits: ItemTitle / 潮标浮灯
+PASS (1440, 1080) tab 1 text fits: ItemDetail / 任务旁停留2秒且近处有敌人时诱敌 | 持续3秒，每章2次，首领免疫 | 鞋子、工具各装备一件，可随时切换。
+PASS (1440, 1080) tab 1 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 1 text fits: Label / 返回
+PASS (1440, 1080) tab 1 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 1 text fits: Label / 海晶解锁 · 2
+PASS (1440, 1080) tab 1 text fits: Label / 装备
+PASS (1440, 1080) tab 1 text fits: Label / 免费试用
+PASS (1440, 1080) tab 1 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 1 text fits: Label / 探险装备
+PASS (1440, 1080) tab 1 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 1 text fits: Label / 弹簧鳍鞋 | <size=78%>240 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮汐跑鞋 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 踏浪靴 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: Label / 拾潮磁扣 | <size=78%>150 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 船匠工具包 | <size=78%>180 金币</size>
+PASS (1440, 1080) tab 1 text fits: Label / 潮标浮灯 | <size=78%>2 海晶</size>
+PASS (1440, 1080) tab 1 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 1 text fits: HeaderVersion / 
+PASS (1440, 1080) safe area Close
+PASS (1440, 1080) touch height >=36px at smallest capture Close
+PASS (1440, 1080) safe area Upgrade
+PASS (1440, 1080) touch height >=36px at smallest capture Upgrade
+PASS (1440, 1080) safe area CrystalPurchase
+PASS (1440, 1080) touch height >=36px at smallest capture CrystalPurchase
+PASS (1440, 1080) safe area Equip
+PASS (1440, 1080) touch height >=36px at smallest capture Equip
+PASS (1440, 1080) safe area Trial
+PASS (1440, 1080) touch height >=36px at smallest capture Trial
+PASS (1440, 1080) safe area Tab0
+PASS (1440, 1080) touch height >=36px at smallest capture Tab0
+PASS (1440, 1080) safe area Tab1
+PASS (1440, 1080) touch height >=36px at smallest capture Tab1
+PASS (1440, 1080) safe area Tab2
+PASS (1440, 1080) touch height >=36px at smallest capture Tab2
+PASS (1440, 1080) safe area Item0
+PASS (1440, 1080) touch height >=36px at smallest capture Item0
+PASS (1440, 1080) safe area Item1
+PASS (1440, 1080) touch height >=36px at smallest capture Item1
+PASS (1440, 1080) safe area Item2
+PASS (1440, 1080) touch height >=36px at smallest capture Item2
+PASS (1440, 1080) safe area Item3
+PASS (1440, 1080) touch height >=36px at smallest capture Item3
+PASS (1440, 1080) safe area Item4
+PASS (1440, 1080) touch height >=36px at smallest capture Item4
+PASS (1440, 1080) safe area Item5
+PASS (1440, 1080) touch height >=36px at smallest capture Item5
+PASS (1440, 1080) description avoids coinPurchase
+PASS (1440, 1080) description avoids crystalPurchase
+PASS (1440, 1080) description avoids equip
+PASS (1440, 1080) description avoids trial
+PASS (1440, 1080) tab 2 contains every item
+PASS (1440, 1080) artwork separate from caption Item0
+PASS (1440, 1080) product touch reaches Item0 (hit Item0)
+PASS (1440, 1080) tab 2 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 2 text fits: Message / 
+PASS (1440, 1080) tab 2 text fits: ItemTitle / 折浪入门
+PASS (1440, 1080) tab 2 text fits: ItemDetail / 试用折浪枪管，折射命中一个靶 | 奖励：折浪枪管 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1440, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 2 text fits: Label / 返回
+PASS (1440, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 2 text fits: Label / 领取奖励
+PASS (1440, 1080) tab 2 text fits: Label / 免费试用
+PASS (1440, 1080) tab 2 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 2 text fits: Label / 探险装备
+PASS (1440, 1080) tab 2 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 2 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item1
+PASS (1440, 1080) product touch reaches Item1 (hit Item1)
+PASS (1440, 1080) tab 2 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 2 text fits: Message / 
+PASS (1440, 1080) tab 2 text fits: ItemTitle / 跃浪试手
+PASS (1440, 1080) tab 2 text fits: ItemDetail / 试用中空中命中3次，并通关任意一章 | 奖励：跃浪炮管 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1440, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 2 text fits: Label / 返回
+PASS (1440, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 2 text fits: Label / 领取奖励
+PASS (1440, 1080) tab 2 text fits: Label / 免费试用
+PASS (1440, 1080) tab 2 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 2 text fits: Label / 探险装备
+PASS (1440, 1080) tab 2 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 2 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item2
+PASS (1440, 1080) product touch reaches Item2 (hit Item2)
+PASS (1440, 1080) tab 2 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 2 text fits: Message / 
+PASS (1440, 1080) tab 2 text fits: ItemTitle / 沿岸守望
+PASS (1440, 1080) tab 2 text fits: ItemDetail / 通关包含护送任务的章节 | 奖励：礁锚弹 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1440, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 2 text fits: Label / 返回
+PASS (1440, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 2 text fits: Label / 领取奖励
+PASS (1440, 1080) tab 2 text fits: Label / 免费试用
+PASS (1440, 1080) tab 2 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 2 text fits: Label / 探险装备
+PASS (1440, 1080) tab 2 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 2 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item3
+PASS (1440, 1080) product touch reaches Item3 (hit Item3)
+PASS (1440, 1080) tab 2 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 2 text fits: Message / 
+PASS (1440, 1080) tab 2 text fits: ItemTitle / 潮滩巡防
+PASS (1440, 1080) tab 2 text fits: ItemDetail / 通关两个不同的任务章节 | 奖励：踏浪靴 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1440, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 2 text fits: Label / 返回
+PASS (1440, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 2 text fits: Label / 领取奖励
+PASS (1440, 1080) tab 2 text fits: Label / 免费试用
+PASS (1440, 1080) tab 2 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 2 text fits: Label / 探险装备
+PASS (1440, 1080) tab 2 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 2 text fits: HeaderVersion / 
+PASS (1440, 1080) artwork separate from caption Item4
+PASS (1440, 1080) product touch reaches Item4 (hit Item4)
+PASS (1440, 1080) tab 2 text fits: Title / 海岸商店
+PASS (1440, 1080) tab 2 text fits: Wallet / 金币 3200
+PASS (1440, 1080) tab 2 text fits: Message / 
+PASS (1440, 1080) tab 2 text fits: ItemTitle / 救援搭档
+PASS (1440, 1080) tab 2 text fits: ItemDetail / 分别通关包含护送、据点任务的章节 | 奖励：潮标浮灯 | 已有该装备则获得100金币；每项仅可领取一次。
+PASS (1440, 1080) tab 2 text fits: Equipped / 当前：潮电发射器 | 基础鞋 · 跳跃70% / 未带工具
+PASS (1440, 1080) tab 2 text fits: Label / 返回
+PASS (1440, 1080) tab 2 text fits: Label / 强化当前武器 · 150 金币
+PASS (1440, 1080) tab 2 text fits: Label / 领取奖励
+PASS (1440, 1080) tab 2 text fits: Label / 免费试用
+PASS (1440, 1080) tab 2 text fits: Label / 武器工坊
+PASS (1440, 1080) tab 2 text fits: Label / 探险装备
+PASS (1440, 1080) tab 2 text fits: Label / 工坊委托
+PASS (1440, 1080) tab 2 text fits: Label / 折浪入门 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 跃浪试手 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 沿岸守望 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 潮滩巡防 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: Label / 救援搭档 | <size=78%>查看目标</size>
+PASS (1440, 1080) tab 2 text fits: HeaderCrystal / 海晶 20
+PASS (1440, 1080) tab 2 text fits: HeaderVersion / 
+PASS (1440, 1080) safe area Close
+PASS (1440, 1080) touch height >=36px at smallest capture Close
+PASS (1440, 1080) safe area Upgrade
+PASS (1440, 1080) touch height >=36px at smallest capture Upgrade
+PASS (1440, 1080) safe area CoinPurchase
+PASS (1440, 1080) touch height >=36px at smallest capture CoinPurchase
+PASS (1440, 1080) safe area Trial
+PASS (1440, 1080) touch height >=36px at smallest capture Trial
+PASS (1440, 1080) safe area Tab0
+PASS (1440, 1080) touch height >=36px at smallest capture Tab0
+PASS (1440, 1080) safe area Tab1
+PASS (1440, 1080) touch height >=36px at smallest capture Tab1
+PASS (1440, 1080) safe area Tab2
+PASS (1440, 1080) touch height >=36px at smallest capture Tab2
+PASS (1440, 1080) safe area Item0
+PASS (1440, 1080) touch height >=36px at smallest capture Item0
+PASS (1440, 1080) safe area Item1
+PASS (1440, 1080) touch height >=36px at smallest capture Item1
+PASS (1440, 1080) safe area Item2
+PASS (1440, 1080) touch height >=36px at smallest capture Item2
+PASS (1440, 1080) safe area Item3
+PASS (1440, 1080) touch height >=36px at smallest capture Item3
+PASS (1440, 1080) safe area Item4
+PASS (1440, 1080) touch height >=36px at smallest capture Item4
+PASS (1440, 1080) description avoids coinPurchase
+PASS (1440, 1080) description avoids crystalPurchase
+PASS (1440, 1080) description avoids equip
+PASS (1440, 1080) description avoids trial
+PASS Existing return button closes the shop
+PASS Repeated opening restores working selection
+PASS Four real save values unchanged

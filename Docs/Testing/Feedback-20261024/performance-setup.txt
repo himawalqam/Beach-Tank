@@ -1,0 +1,10 @@
+Initial application:
+693 eligible props, 693 new BatchingStatic flags; 9332 component serializations and 2880 object states unchanged. Android static batching already enabled. Only KingdomBattle saved; source meshes, materials, transforms, colliders, navigation, routes and gameplay components unchanged.
+
+Idempotent application:
+693 eligible props, 0 new BatchingStatic flags; 9332 component serializations and 2880 object states unchanged. Android static batching already enabled. Only KingdomBattle saved; source meshes, materials, transforms, colliders, navigation, routes and gameplay components unchanged.
+
+Saved rule validation:
+693 saved props match the stationary <=256-vertex Lit-only batching rule. Dynamic actors, animated ancestors, water/grass and larger geometry excluded; Android build batching enabled.
+
+Before application: EXPECTED RED: Saved static flags do not match the safe, limited candidate set.

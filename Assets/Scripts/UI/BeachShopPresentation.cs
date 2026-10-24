@@ -31,6 +31,9 @@ public sealed class BeachShopPresentation : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI version;
     private static readonly Color Ink = new Color32(15, 49, 68, 255);
+    public static readonly Color Paper = new Color32(244, 240, 225, 255);
+    public static readonly Color Sea = new Color32(33, 87, 87, 255);
+    public static readonly Color Stock = new Color32(232, 228, 210, 255);
 
     public void Render(BeachProgress wallet, IList<int> keys, int selected, int tab)
     {
@@ -41,12 +44,13 @@ public sealed class BeachShopPresentation : MonoBehaviour
         {
             ShowArt(entryArt[i], keys[i]);
             var image = entryBackgrounds[i];
-            image.sprite = paperButton;
-            image.color = i == selected ? new Color(0.84f, 0.95f, 0.93f) : Color.white;
+            image.sprite = null;
+            image.color = i == selected ? Sea : Stock;
+            image.GetComponentInChildren<TextMeshProUGUI>().color = i == selected ? Paper : Ink;
             var outline = image.GetComponent<Outline>();
             if (outline != null)
             {
-                outline.enabled = i == selected;
+                outline.enabled = false;
             }
         }
 
@@ -54,8 +58,9 @@ public sealed class BeachShopPresentation : MonoBehaviour
         for (int i = 0; i < tabBackgrounds.Length; i++)
         {
             var image = tabBackgrounds[i];
-            image.sprite = i == tab ? tealButton : paperButton;
-            image.GetComponentInChildren<TextMeshProUGUI>().color = i == tab ? Color.white : Ink;
+            image.sprite = null;
+            image.color = i == tab ? Sea : Color.clear;
+            image.GetComponentInChildren<TextMeshProUGUI>().color = i == tab ? Paper : Ink;
             var outline = image.GetComponent<Outline>();
             if (outline != null)
             {
@@ -66,28 +71,30 @@ public sealed class BeachShopPresentation : MonoBehaviour
 
     public void Layout(Transform card, bool compact = false)
     {
-        Region(card.Find("DetailArtSlot"), 0.705f, 0.545f, 0.949f, 0.762f);
-        Region(card.Find("DetailMark"), 0.681f, 0.793f, 0.698f, 0.824f);
+        Region(card.Find("DetailArtSlot"), 0.642f, 0.553f, 0.972f, 0.775f);
+        Region(card.Find("DetailMark"), 0.642f, 0.54f, 0.972f, 0.542f);
         for (int i = 0; i < entryArt.Length; i++)
         {
             if (entryArt[i] == null) continue;
-            Region(entryArt[i].transform.parent, 0.07f, compact ? 0.53f : 0.41f, 0.93f, 0.95f);
+            Region(entryArt[i].transform.parent, 0.025f, 0.13f, 0.34f, 0.87f);
             var title = entryBackgrounds[i].GetComponentInChildren<TextMeshProUGUI>(true);
-            Region(title.transform, 0.055f, compact ? 0.08f : 0.075f, 0.945f, compact ? 0.49f : 0.37f);
-            title.fontSizeMax = compact ? 21 : 23;
-            title.fontSizeMin = compact ? 15 : 17;
+            Region(title.transform, 0.365f, 0.09f, 0.985f, 0.91f);
+            title.fontSizeMax = compact ? 25 : 27;
+            title.fontSizeMin = 19;
             title.fontSize = title.fontSizeMax;
-            title.alignment = TextAlignmentOptions.Center;
+            title.alignment = TextAlignmentOptions.MidlineLeft;
         }
 
         for (int i = 0; i < tabBackgrounds.Length; i++)
         {
             var title = tabBackgrounds[i].GetComponentInChildren<TextMeshProUGUI>(true);
-            Region(title.transform, 0.24f, 0.1f, 0.96f, 0.9f);
-            title.fontSizeMax = 25;
-            title.fontSizeMin = 18;
-            Region(tabBackgrounds[i].transform.Find("CategoryIcon"), 0.06f, 0.2f, 0.2f, 0.8f);
+            Region(title.transform, 0.04f, 0.1f, 0.96f, 0.9f);
+            title.fontSizeMax = 27;
+            title.fontSizeMin = 21;
         }
+
+        Region(crystalAmount.transform, 0.61f, 0.895f, 0.765f, 0.957f);
+        Region(version.transform, 0.30f, 0.9f, 0.39f, 0.95f);
     }
 
     private static void Region(Transform target, float x, float y, float x1, float y1)

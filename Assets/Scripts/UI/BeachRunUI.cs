@@ -163,13 +163,14 @@ public sealed class BeachRunUI : MonoBehaviour
     private int headingWave = -1;
     private string objectiveText;
     private string compactObjective;
-    private string writtenObjective;
-    private string writtenDirection;
     private int objectiveLiving = -1;
     private int objectivePending = -1;
     private int objectiveTotal = -1;
     private int objectiveBoss = -1;
-    private int writtenDistance = -1;
+    private int missionStep = int.MinValue;
+    private float missionCueUntil;
+    private bool writtenMissionCue;
+    private string writtenPrompt;
     private bool objectiveNeedsShore;
     private string headingHint = "";
     private string guidanceSource;
@@ -367,14 +368,7 @@ public sealed class BeachRunUI : MonoBehaviour
             }
         }
 
-        foreach (var label in new[] { waveLabel, encounterLabel })
-        {
-            label.enableAutoSizing = true;
-            label.fontSizeMax = label.fontSize;
-            label.fontSizeMin = Mathf.Min(label.fontSizeMin, 18f);
-            label.enableWordWrapping = true;
-            label.overflowMode = TextOverflowModes.Ellipsis;
-        }
+        ConfigureMissionText();
 
         if (supplyButtons != null)
         {
@@ -414,6 +408,22 @@ public sealed class BeachRunUI : MonoBehaviour
         Show(run, progress, cards);
     }
 
+    private void ConfigureMissionText()
+    {
+        foreach (var label in new[] { waveLabel, encounterLabel })
+        {
+            label.enableAutoSizing = true;
+            label.fontSizeMax = label.fontSize;
+            label.fontSizeMin = Mathf.Min(label.fontSizeMin, 18f);
+            label.enableWordWrapping = true;
+            label.overflowMode = TextOverflowModes.Ellipsis;
+        }
+
+        encounterLabel.fontSize = encounterLabel.fontSizeMax = 26f;
+        encounterLabel.fontSizeMin = 20f;
+        encounterLabel.lineSpacing = 0f;
+    }
+
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
     {
         if (campaignUI == null) campaignUI = GetComponent<BeachCampaignPresentation>();
@@ -438,6 +448,10 @@ public sealed class BeachRunUI : MonoBehaviour
         }
 
         BeachUITransition.Set(gameplayHud, run.Phase == BeachRunPhase.Combat);
+        if (run.Phase != BeachRunPhase.Combat && objectiveGuide != null)
+        {
+            objectiveGuide.Track(false, Vector3.zero, null);
+        }
         BeachUITransition.Set(menuPanel, run.Phase == BeachRunPhase.Menu);
         BeachUITransition.Set(upgradePanel, run.Phase == BeachRunPhase.Upgrade);
         BeachUITransition.Set(pausePanel, run.Phase == BeachRunPhase.Paused);
@@ -595,7 +609,8 @@ public sealed class BeachRunUI : MonoBehaviour
             campaignUI.BeginStage(run);
         }
 
-        if (headingChapter != run.Chapter || headingWave != run.Wave)
+        bool stageChanged = headingChapter != run.Chapter || headingWave != run.Wave;
+        if (stageChanged)
         {
             headingChapter = run.Chapter;
             headingWave = run.Wave;
@@ -609,6 +624,16 @@ public sealed class BeachRunUI : MonoBehaviour
                 missionHeading = "战术试玩 · 港口夺药";
             }
 
+            RefreshHeading();
+        }
+
+        BeachChapterMission mission = controller != null ? controller.InteractionMission : null;
+        BeachMissionPrompt prompt = mission != null ? mission.Prompt : default;
+        bool hasPrompt = !string.IsNullOrEmpty(prompt.Action);
+        if (stageChanged || hasPrompt && missionStep != prompt.Step)
+        {
+            missionStep = prompt.Step;
+            missionCueUntil = Time.unscaledTime + 3.5f;
             RefreshHeading();
         }
 
@@ -637,7 +662,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
         if (objectiveGuide != null)
         {
-            objectiveGuide.Track(hasObjectiveMarker, objectivePosition, player);
+            objectiveGuide.Track(run.Phase == BeachRunPhase.Combat && hasObjectiveMarker, objectivePosition, player, hasPrompt ? prompt.Target : "任务目标");
         }
 
         string direction = "";
@@ -652,12 +677,24 @@ public sealed class BeachRunUI : MonoBehaviour
             distance = Mathf.CeilToInt(delta.magnitude);
         }
 
-        if (writtenObjective != compactObjective || writtenDirection != direction || writtenDistance != distance)
+        string action = hasPrompt ? prompt.Action : compactObjective;
+        string progress = hasPrompt ? prompt.Progress : "";
+        if (hasPrompt && string.IsNullOrEmpty(progress))
         {
-            writtenObjective = compactObjective;
-            writtenDirection = direction;
-            writtenDistance = distance;
-            encounterLabel.text = compactObjective + (showDirection ? " · " + direction + distance + "m" : "");
+            progress = "剩余敌人 " + (living + pending) + (pending > 0 ? " · 待登陆 " + pending : "");
+        }
+
+        if (needsShore)
+        {
+            action = "先回到岸上迎敌";
+        }
+
+        string promptText = hasPrompt ? "<color=#FFE0A0><b>现在 · " + action + "</b></color>\n<size=82%>" + progress
+            + (showDirection ? " · " + direction + " " + distance + "m" : "") + "</size>" : compactObjective + (showDirection ? " · " + direction + distance + "m" : "");
+        if (writtenPrompt != promptText)
+        {
+            writtenPrompt = promptText;
+            encounterLabel.text = promptText;
         }
     }
 
@@ -781,6 +818,11 @@ public sealed class BeachRunUI : MonoBehaviour
 
     private void Update()
     {
+        if (writtenMissionCue && Time.unscaledTime >= missionCueUntil)
+        {
+            RefreshHeading();
+        }
+
         if (!string.IsNullOrEmpty(headingHint) && Time.unscaledTime >= guidanceUntil)
         {
             headingHint = "";
@@ -805,6 +847,10 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void ResetStageGuidance()
     {
+        headingChapter = headingWave = -1;
+        missionStep = int.MinValue;
+        missionCueUntil = 0f;
+        writtenPrompt = null;
         tutorialSource = null;
         guidanceSource = null;
         headingHint = "";
@@ -832,10 +878,12 @@ public sealed class BeachRunUI : MonoBehaviour
 
     private void RefreshHeading()
     {
-        if (writtenHeading == missionHeading && writtenHint == headingHint) return;
+        bool cue = Time.unscaledTime < missionCueUntil;
+        if (writtenHeading == missionHeading && writtenHint == headingHint && writtenMissionCue == cue) return;
         writtenHeading = missionHeading;
         writtenHint = headingHint;
-        waveLabel.text = missionHeading;
+        writtenMissionCue = cue;
+        waveLabel.text = cue ? "<color=#FFE0A0><b>新目标</b></color> · " + missionHeading : missionHeading;
         if (guidanceLabel != null)
         {
             guidanceLabel.text = string.IsNullOrEmpty(headingHint) ? "" : "提示 · " + headingHint;

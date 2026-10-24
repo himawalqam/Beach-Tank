@@ -19,13 +19,17 @@ public sealed class BeachObjectiveGuide : MonoBehaviour
     private Transform player;
     private Vector3 target;
     private bool visible;
+    private string targetName = "任务目标";
+    private string writtenName;
+    private int writtenDistance = -1;
 
-    public void Track(bool show, Vector3 position, Transform avatar)
+    public void Track(bool show, Vector3 position, Transform avatar, string objectiveName = "任务目标")
     {
         if (!isActiveAndEnabled) return;
         visible = show;
         target = position;
         player = avatar;
+        targetName = string.IsNullOrEmpty(objectiveName) ? "任务目标" : objectiveName;
         if (pointer != null)
         {
             BeachUITransition.Set(pointer.gameObject, show);
@@ -56,7 +60,15 @@ public sealed class BeachObjectiveGuide : MonoBehaviour
             arrow.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
         }
 
-        distanceLabel.text = "任务目标\n" + Mathf.CeilToInt(Vector3.Distance(player.position, target)) + "m";
+        Vector3 delta = target - player.position;
+        delta.y = 0f;
+        int distance = Mathf.CeilToInt(delta.magnitude);
+        if (distanceLabel != null && (writtenName != targetName || writtenDistance != distance))
+        {
+            writtenName = targetName;
+            writtenDistance = distance;
+            distanceLabel.text = targetName + "\n" + distance + "m";
+        }
     }
 
     private Vector2 AvoidUpperPanels(Vector2 anchor)

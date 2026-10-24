@@ -248,6 +248,8 @@ public class PlayerCombat : MonoBehaviour
 
     public bool IsReloading { get; private set; }
     public bool IsShooting { get; private set; }
+    // Single shots finish their coroutine immediately; facing follows the whole shot action.
+    public bool IsFiringAction => IsShooting || shootActionTimer > 0f;
     public int ShotsFired { get; private set; }
 
     private void Awake()
