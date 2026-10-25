@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "Docs/Testing/Presentation-20261025/presentation-validation.cs",
+      "entry": "PresentationValidation20261025.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 2750,
+      "executeMs": 14689,
+      "assemblyName": "PipelineRunScript_presentation-validation_6de338ca111d4bc98540327a48519144",
+      "success": true,
+      "result": "SUMMARY checks=7739 failures=0 captures=24; isolated seeded wallet; no scene or asset save; Docs/Testing/Presentation-20261025/all-validation.txt"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "D:\\unityProject\\Beach-Tank"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

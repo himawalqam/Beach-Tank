@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "Docs/Testing/LobbyLoadout-20261025/lobby-validation.cs",
+      "entry": "LobbyLoadoutValidation.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 245,
+      "executeMs": 5265,
+      "assemblyName": "PipelineRunScript_lobby-validation_29355a55653c4d45bfec1e96ed1b51f5",
+      "success": true,
+      "result": "SUMMARY checks=692 failures=0"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "D:\\unityProject\\Beach-Tank"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

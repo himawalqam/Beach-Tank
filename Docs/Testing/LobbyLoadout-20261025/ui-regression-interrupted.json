@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "Docs/Testing/Presentation-20261025/presentation-validation.cs",
+      "entry": "PresentationValidation20261025.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 3465,
+      "executeMs": 6615,
+      "assemblyName": "PipelineRunScript_presentation-validation_8579942584da48e892c436dcd3ff9c65",
+      "success": false,
+      "error": "Runtime Error",
+      "errorDetails": "InvalidOperationException: 1 presentation checks failed; inspect Docs/Testing/Presentation-20261025/all-validation.txt\n  at PresentationValidation20261025.Execute (System.String name, System.Boolean shop, System.Boolean collection, System.Boolean chapters) [0x00290] in D:\\unityProject\\Beach-Tank\\Docs\\Testing\\Presentation-20261025\\presentation-validation.cs:114 \r\n  at PresentationValidation20261025.Run () [0x00001] in D:\\unityProject\\Beach-Tank\\Docs\\Testing\\Presentation-20261025\\presentation-validation.cs:64 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <1071a2cb0cb3433aae80a793c277a048>:0 "
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "D:\\unityProject\\Beach-Tank"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

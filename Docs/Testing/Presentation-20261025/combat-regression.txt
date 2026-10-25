@@ -1,0 +1,5 @@
+PASS HitscanValidation: Hitscan: 27 editor checks passed; no Play Mode.
+PASS BeachWeaponGameplayValidation: 15 weapon ballistics checks passed; real Unity physics, temporary additive scene.
+FAIL BeachShopValidation: Independent v7 fixture migrates four masteries without granting fifth weapon
+FAIL BeachEconomyValidation: All old inventory slots preserved
+PASS Effect lifecycle and shader: 24 checks

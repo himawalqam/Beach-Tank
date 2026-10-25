@@ -5,10 +5,18 @@ using UnityEngine;
 /// </summary>
 public sealed class BeachAttackWarning : MonoBehaviour
 {
+    private const int Segments = 64;
+    private const float FadeSeconds = 0.15f;
+    private static readonly int AlphaId = Shader.PropertyToID("_Alpha");
     private Vector3 center;
     private float radius;
     private MeshFxPlayer mesh;
     private LineRenderer boundary;
+    private LineRenderer brackets;
+    private MaterialPropertyBlock block;
+    private readonly Vector3[] edgePoints = new Vector3[Segments + 1];
+    private readonly Vector3[] bracketPoints = new Vector3[Segments + 1];
+    private float openedAt;
     private bool wasLocked;
     private bool fading;
     private float fade;
@@ -20,51 +28,55 @@ public sealed class BeachAttackWarning : MonoBehaviour
             var prefab = Resources.Load<GameObject>("BeachCombat/SkyWarning");
             var root = prefab != null ? Instantiate(prefab, owner) : new GameObject("Ground warning");
             root.transform.SetParent(owner, false);
+            root.SetActive(false);
             warning = root.AddComponent<BeachAttackWarning>();
             warning.mesh = root.GetComponent<MeshFxPlayer>();
-            var edge = new GameObject("Warning boundary");
-            edge.transform.SetParent(root.transform, false);
-            warning.boundary = edge.AddComponent<LineRenderer>();
-            warning.boundary.useWorldSpace = false;
-            warning.boundary.positionCount = 49;
-            warning.boundary.sharedMaterial = Resources.Load<Material>("BeachAdventure/AbilityGlow");
-            warning.boundary.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            warning.boundary.receiveShadows = false;
+            if (warning.mesh != null)
+            {
+                // Evaluate once from the warning clock so fading cannot be overwritten by MeshFx.Update.
+                warning.mesh.enabled = false;
+            }
+
+            warning.block = new MaterialPropertyBlock();
+            warning.boundary = warning.NewLine("Exact danger perimeter");
+            warning.brackets = warning.NewLine("Warning lock brackets");
+            warning.brackets.widthCurve = new AnimationCurve(
+                new Keyframe(0f, 0f), new Keyframe(0.018f, 1f), new Keyframe(0.19f, 1f), new Keyframe(0.215f, 0f),
+                new Keyframe(0.25f, 0f), new Keyframe(0.268f, 1f), new Keyframe(0.44f, 1f), new Keyframe(0.465f, 0f),
+                new Keyframe(0.5f, 0f), new Keyframe(0.518f, 1f), new Keyframe(0.69f, 1f), new Keyframe(0.715f, 0f),
+                new Keyframe(0.75f, 0f), new Keyframe(0.768f, 1f), new Keyframe(0.94f, 1f), new Keyframe(0.965f, 0f),
+                new Keyframe(1f, 0f)
+            );
         }
 
-        warning.center = point + Vector3.up * 0.12f;
-        warning.radius = hitRadius;
-        warning.Place();
         bool opening = !warning.gameObject.activeSelf || warning.fading;
+        bool isLocked = locked.GetValueOrDefault(true);
+        warning.center = point + Vector3.up * 0.12f;
+        warning.radius = Mathf.Max(0.01f, hitRadius);
+        warning.Place();
         warning.gameObject.SetActive(true);
         warning.fading = false;
-        warning.boundary.enabled = locked.HasValue;
-        if (locked.HasValue)
+        if (opening || isLocked != warning.wasLocked)
         {
-            warning.boundary.widthMultiplier = locked.Value ? 0.09f : 0.04f;
-            warning.boundary.startColor = warning.boundary.endColor = locked.Value ? new Color(1f, 0.25f, 0.15f) : new Color(1f, 0.7f, 0.2f);
-            float sweep = locked.Value ? Mathf.PI * 2 : Mathf.PI * 1.5f;
-            for (int i = 0; i < 49; i++)
-            {
-                float a = sweep * i / 48;
-                warning.boundary.SetPosition(i, new Vector3(Mathf.Cos(a), 0.02f, Mathf.Sin(a)));
-            }
-
-            foreach (var renderer in warning.GetComponentsInChildren<Renderer>())
-            {
-                if (renderer != warning.boundary)
-                {
-                    renderer.enabled = locked.Value;
-                }
-            }
+            warning.openedAt = Time.time;
         }
 
-        if (warning.mesh != null && (opening || locked.GetValueOrDefault() != warning.wasLocked))
-        {
-            warning.mesh.Play();
-        }
+        warning.wasLocked = isLocked;
+        warning.Draw(Time.time);
+    }
 
-        warning.wasLocked = locked.GetValueOrDefault();
+    private LineRenderer NewLine(string title)
+    {
+        var go = new GameObject(title);
+        go.transform.SetParent(transform, false);
+        var line = go.AddComponent<LineRenderer>();
+        line.useWorldSpace = true;
+        line.positionCount = Segments + 1;
+        line.sharedMaterial = Resources.Load<Material>("BeachAdventure/AbilityGlow");
+        line.numCornerVertices = 1;
+        line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        line.receiveShadows = false;
+        return line;
     }
 
     public void Hide()
@@ -72,7 +84,7 @@ public sealed class BeachAttackWarning : MonoBehaviour
         if (gameObject.activeSelf && !fading)
         {
             fading = true;
-            fade = 0.15f;
+            fade = FadeSeconds;
         }
     }
 
@@ -80,11 +92,6 @@ public sealed class BeachAttackWarning : MonoBehaviour
     {
         if (!fading) return;
         fade -= Time.unscaledDeltaTime;
-        if (boundary != null)
-        {
-            boundary.widthMultiplier = Mathf.Max(0f, fade / 0.15f) * 0.09f;
-        }
-
         if (fade <= 0f)
         {
             fading = false;
@@ -92,7 +99,44 @@ public sealed class BeachAttackWarning : MonoBehaviour
         }
     }
 
-    private void LateUpdate() => Place();
+    private void LateUpdate()
+    {
+        Place();
+        Draw(Time.time);
+    }
+
+    private void Draw(float now)
+    {
+        float visibility = fading ? Mathf.Clamp01(fade / FadeSeconds) : 1f;
+        float age = Mathf.Max(0f, now - openedAt);
+        Color tint = wasLocked ? new Color(1f, 0.22f, 0.08f, visibility) : new Color(1f, 0.7f, 0.18f, visibility * 0.9f);
+        boundary.enabled = true;
+        boundary.widthMultiplier = wasLocked ? 0.095f : 0.06f;
+        boundary.startColor = boundary.endColor = tint;
+        brackets.widthMultiplier = wasLocked ? 0.055f : 0.035f;
+        tint.a *= wasLocked ? 0.62f + 0.14f * Mathf.Sin(age * 7f) : 0.6f;
+        brackets.startColor = brackets.endColor = tint;
+        for (int i = 0; i <= Segments; i++)
+        {
+            float angle = i * Mathf.PI * 2f / Segments;
+            edgePoints[i] = center + new Vector3(Mathf.Cos(angle) * radius, 0.02f, Mathf.Sin(angle) * radius);
+            angle += age * (wasLocked ? -0.22f : 0.45f);
+            bracketPoints[i] = center + new Vector3(Mathf.Cos(angle) * radius * 0.82f, 0.025f, Mathf.Sin(angle) * radius * 0.82f);
+        }
+
+        boundary.SetPositions(edgePoints);
+        brackets.SetPositions(bracketPoints);
+        if (mesh == null) return;
+        mesh.Evaluate(age);
+        foreach (var layer in mesh.layers)
+        {
+            if (layer.renderer == null) continue;
+            layer.renderer.enabled = wasLocked;
+            layer.renderer.GetPropertyBlock(block);
+            block.SetFloat(AlphaId, block.GetFloat(AlphaId) * visibility * 0.65f);
+            layer.renderer.SetPropertyBlock(block);
+        }
+    }
 
     private void Place()
     {

@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "unity command eval",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Runtime Error\n  (960, 540) dossier tactical Card/Name rect=(884.50, 89.70) font=50 content=Tactical\n(1600, 900) dossier tactical Card/Name rect=(884.50, 89.70) font=50 content=Tactical\n(2400, 1080) dossier tactical Card/Name rect=(884.50, 89.70) font=50 content=Tactical\n(1440, 1080) dossier tactical Card/Name rect=(773.72, 89.70) font=50 content=Tactical"
+    }
+  ],
+  "warnings": []
+}

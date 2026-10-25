@@ -1,5 +1,17 @@
 # Unity Project Context
 
+## 2026-10-25 收藏操作、大堂配装与开发日志标记
+
+用户保留卡片，要求档案按钮移至中下位置、返回大厅醒目，大厅显示所有所选武器，并授权提交/推送及打标记。档案现位于卡片下方左侧，选用/解锁在右侧，返回保持右上并改金色。大厅铭牌显示角色、当前枪名和对应武器图，复用商店六张图片，铁卫原生专武按 ForCharacter 选择显示；缺图清掉旧图并保留名称。无新模型、场景/Prefab、经济或战斗变动。
+
+692项新专项与7739项现有UI回归通过；四画幅/六武器/真实按钮/缺图/商店回大厅/存档一致已测，独立审查无待修复重要问题。未本轮APK/真机。证据 Docs/Testing/LobbyLoadout-20261025/；开发日志说明 Docs/Devlog/2026-10-25-start.md；约定 annotated tag devlog-start-2026-10-25 指向本次最终提交并推送 cleanup-branch。
+
+## 2026-10-25 商店、收藏、章节与特效表现
+
+用户授权自主完成并测试。现有 uGUI 商店重排为海军蓝页头、暖纸货架与海绿详情；收藏放大立绘并分开名称/状态/能力，档案修复旧装饰重叠；章节新增五幕进度、清晰编号与准确页码。预警保留实际完整范围和稳定线宽，首领/炮击增加受限轨迹，电弧分层，冰霜合并晶簇并柔化地面，护盾透明网格；技能全材质淡出且保留旋转倾角。12 份运行时脚本/Shader 修改，无场景或Prefab更改，23 份伤害/经济/存档/关卡权威源码未改。
+
+7739 项真实 UI/触控/字形/交易与四画幅检查、145 档案检查/252 标签、28 特效专项、27射线/15弹道/24池化与Shader检查通过；17张特效图及Play Mode隔离烟测25轮触发、帧数推进、无报错、真实存档一致。旧Shop/Economy迁移断言仍失败，明确记录。编译0错误、2既有CS0414；未APK/真机/全战役实玩。主场景恢复clean、Play关闭。证据 Docs/Testing/Presentation-20261025/README.md，设计 Docs/Design/Presentation-20261025.md。
+
 ## 2026-10-23 左右横屏与手机系统旋转锁
 
 之前AutoRotation及Landscape Left/Right开关已正确，但Android autoRotationBehavior仍为User，生成包使用userLandscape，可能受手机旋转锁影响。现通过Editor API改为Sensor，并在BeachAndroidBuild.ConfigureAPK固定此策略；两个Portrait继续关闭。既有横屏验证新增Sensor断言；专项设置检查由5/6变6/6，编译完成、实时Console无错误/警告。未PlayMode/重打包/真机，ADB无设备；新设置需新包安装后生效。位置Player→Android→Resolution and Presentation→Orientation，先选Auto Rotation才显示Auto Rotation Behavior。证据Docs/Testing/LandscapeRotation-20261023/。

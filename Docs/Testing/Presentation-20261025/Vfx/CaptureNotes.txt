@@ -1,0 +1,18 @@
+Isolated Edit Mode renders. Compare images: left is original authored prefab; right is current real pooled effect. Both sampled at 0.24 seconds with identical particle seeds. Skill images use actual TryActivate/Tick on the starter prefab with a temporary nav floor. Trap tracking/locked use actual Show calls. These are staged renders, not frame-time or device measurements.
+Docs/Testing/Presentation-20261025/Vfx/Compare-BossClaw.png
+Docs/Testing/Presentation-20261025/Vfx/Compare-BossSlam.png
+Docs/Testing/Presentation-20261025/Vfx/Compare-BossRoar.png
+Docs/Testing/Presentation-20261025/Vfx/Compare-BossGust.png
+Docs/Testing/Presentation-20261025/Vfx/Compare-BossCharge.png
+Docs/Testing/Presentation-20261025/Vfx/Compare-BossGuard.png
+Docs/Testing/Presentation-20261025/Vfx/Compare-BossBreath.png
+Docs/Testing/Presentation-20261025/Vfx/Compare-BossRain.png
+Docs/Testing/Presentation-20261025/Vfx/Compare-ArtilleryBurst.png
+Docs/Testing/Presentation-20261025/Vfx/Trap-Tracking-And-Locked.png
+Docs/Testing/Presentation-20261025/Vfx/Character-Pulse.png
+Docs/Testing/Presentation-20261025/Vfx/Character-Overclock.png
+Docs/Testing/Presentation-20261025/Vfx/Character-Medic.png
+Docs/Testing/Presentation-20261025/Vfx/Character-Shield.png
+Docs/Testing/Presentation-20261025/Vfx/Character-Decoy.png
+Docs/Testing/Presentation-20261025/Vfx/Character-Frost.png
+Docs/Testing/Presentation-20261025/Vfx/Character-Turret.png

@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return BeachPhoneUIValidation.CharacterDossiers();"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": "145 dossier/card/touch checks; 288 labels fit across four aspect ratios; no Play Mode."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "D:\\unityProject\\Beach-Tank"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

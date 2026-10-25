@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "Docs/Testing/Presentation-20261025/combat-regression.cs",
+      "entry": "PresentationCombatRegression.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 1078,
+      "executeMs": 522,
+      "assemblyName": "PipelineRunScript_combat-regression_e33bdb0a7eec40809d1e7380ee541024",
+      "success": true,
+      "result": "PASS HitscanValidation: Hitscan: 27 editor checks passed; no Play Mode.\nPASS BeachWeaponGameplayValidation: 15 weapon ballistics checks passed; real Unity physics, temporary additive scene.\nFAIL BeachShopValidation: Independent v7 fixture migrates four masteries without granting fifth weapon\nFAIL BeachEconomyValidation: All old inventory slots preserved\nPASS Effect lifecycle and shader: 24 checks"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "D:\\unityProject\\Beach-Tank"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

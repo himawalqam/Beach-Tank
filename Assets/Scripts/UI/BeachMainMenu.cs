@@ -101,6 +101,8 @@ public sealed class BeachMainMenu : MonoBehaviour
     private BeachShopUI shop;
     private BeachCrystalConfirmation crystalConfirmation;
     private BeachCampaignPresentation campaignUI;
+    private UnityEngine.UI.RawImage lobbyWeaponArt;
+    private TextMeshProUGUI lobbyWeaponTitle;
 
     public bool CrystalConfirmationOpen => crystalConfirmation != null && crystalConfirmation.IsOpen;
 
@@ -361,7 +363,7 @@ public sealed class BeachMainMenu : MonoBehaviour
 
         if (heroName != null && hero != null)
         {
-            heroName.text = hero.title + "\n<size=80%>" + BeachWeaponCatalog.Title(BeachEconomy.SelectedWeapon(progress, CharacterId)) + " · 已就绪</size>";
+            RenderLobbyLoadout(hero);
         }
 
         BeachChapterDefinition definition = BeachChapterCatalog.Get(chapter);
@@ -405,13 +407,65 @@ public sealed class BeachMainMenu : MonoBehaviour
         });
     }
 
+    private void RenderLobbyLoadout(BeachCharacterCatalog.Entry hero)
+    {
+        int weapon = BeachEconomy.SelectedWeapon(progress, CharacterId);
+        var plate = home.transform.Find("HeroPlate") as RectTransform;
+        if (plate == null || heroPortrait == null)
+        {
+            heroName.text = hero.title + "\n<size=80%>" + BeachWeaponCatalog.Title(weapon) + " · 已就绪</size>";
+            return;
+        }
+
+        var artSource = GetComponent<BeachShopPresentation>();
+        if (lobbyWeaponArt == null)
+        {
+            var slot = new GameObject("WeaponArtSlot", typeof(RectTransform)).GetComponent<RectTransform>();
+            slot.SetParent(plate, false);
+            BeachUILayout.Region(slot, new Vector2(0.035f, 0.12f), new Vector2(0.49f, 0.88f));
+            lobbyWeaponArt = new GameObject("WeaponArtwork", typeof(RectTransform), typeof(UnityEngine.UI.RawImage)).GetComponent<UnityEngine.UI.RawImage>();
+            lobbyWeaponArt.transform.SetParent(slot, false);
+            BeachUILayout.Region(lobbyWeaponArt.rectTransform, Vector2.zero, Vector2.one);
+            lobbyWeaponArt.raycastTarget = false;
+            var fit = lobbyWeaponArt.gameObject.AddComponent<UnityEngine.UI.AspectRatioFitter>();
+            fit.aspectMode = UnityEngine.UI.AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio = 2f;
+            lobbyWeaponTitle = new GameObject("WeaponTitle", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+            lobbyWeaponTitle.transform.SetParent(plate, false);
+            lobbyWeaponTitle.font = heroName.font;
+            lobbyWeaponTitle.color = new Color32(255, 244, 214, 255);
+            lobbyWeaponTitle.raycastTarget = false;
+            lobbyWeaponTitle.enableAutoSizing = true;
+            lobbyWeaponTitle.fontSize = lobbyWeaponTitle.fontSizeMax = 27;
+            lobbyWeaponTitle.fontSizeMin = 18;
+            lobbyWeaponTitle.enableWordWrapping = true;
+            lobbyWeaponTitle.alignment = TextAlignmentOptions.MidlineLeft;
+            lobbyWeaponTitle.margin = new Vector4(3f, 2f, 3f, 2f);
+            heroName.transform.SetParent(plate, false);
+        }
+
+        BeachUILayout.Region(plate, new Vector2(0.22f, 0.035f), new Vector2(0.59f, 0.205f));
+        BeachUILayout.Region(heroPortrait.rectTransform, new Vector2(0.21f, 0.23f), new Vector2(0.60f, 0.79f));
+        BeachUILayout.Region(heroName.rectTransform, new Vector2(0.53f, 0.62f), new Vector2(0.965f, 0.91f));
+        BeachUILayout.Region(lobbyWeaponTitle.rectTransform, new Vector2(0.53f, 0.13f), new Vector2(0.965f, 0.62f));
+        heroName.text = hero.title;
+        heroName.fontSize = heroName.fontSizeMax = 24;
+        heroName.fontSizeMin = 18;
+        heroName.enableAutoSizing = true;
+        heroName.alignment = TextAlignmentOptions.MidlineLeft;
+        heroName.margin = new Vector4(3f, 2f, 3f, 2f);
+        lobbyWeaponArt.texture = artSource != null ? artSource.WeaponPicture(weapon) : null;
+        lobbyWeaponArt.enabled = lobbyWeaponArt.texture != null;
+        lobbyWeaponTitle.text = "<b>" + BeachWeaponCatalog.Title(weapon) + "</b>\n<size=73%>当前武器 · 已就绪</size>";
+    }
+
     private void RenderCharacter()
     {
         var entry = characters.characters[selectedCharacter];
         bool owned = OwnsCharacter(selectedCharacter);
         var heading = characterPanel.transform.Find("Card/Title").GetComponent<TextMeshProUGUI>();
         heading.text = "角色收藏 / " + System.Array.FindAll(characters.characters, e => !e.Retired).Length;
-        characterDetail.text = entry.title + " · " + entry.specialty + "\n" + (!entry.Available ? "素材尚未就绪" : owned ? "已解锁 · 可直接出击" : "角色收藏 · " + CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "永久解锁");
+        characterDetail.text = "<b>" + entry.title + "</b> · " + BeachCharacterAbilities.Get(entry.id).Title + "\n<size=82%>" + (!entry.Available ? "素材尚未就绪" : owned ? "已选用 · 返回大厅即可出击" : "预览角色 · " + CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "永久解锁") + "</size>";
         unlockCharacter.interactable = entry.Available && !owned && BeachEconomy.CanBuyCharacter(progress, selectedCharacter);
         unlockCharacter.GetComponentInChildren<TextMeshProUGUI>().text = !entry.Available ? "素材未就绪" : owned ? "已选用" : CharacterCost(selectedCharacter) + " " + BeachEconomy.CharacterCurrency(selectedCharacter) + "解锁";
         for (int i = 0; i < characterButtons.Length && i < characters.characters.Length; i++)
@@ -436,7 +490,9 @@ public sealed class BeachMainMenu : MonoBehaviour
 
         if (characterScroll != null)
         {
-            characterScroll.Layout();
+            var presentation = GetComponent<BeachShopPresentation>();
+            characterScroll.Present(characters, characterButtons, selectedCharacter, profile.selectedCharacter, OwnsCharacter,
+                startButton.image.sprite, presentation != null ? presentation.PaperButton : null);
         }
     }
 

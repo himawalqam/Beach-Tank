@@ -39,6 +39,9 @@ public sealed class BeachVfx : MonoBehaviour
     private Cue kind;
     private float availableAt;
     private float lifetime;
+    private float startedAt;
+    private LineRenderer[] accents;
+    private Vector3[][] accentPoints;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetPool()
@@ -120,8 +123,39 @@ public sealed class BeachVfx : MonoBehaviour
             );
         }
 
+        if (cue >= Cue.BossClaw || cue == Cue.ArtilleryBurst)
+        {
+            effect.CreateAccents();
+        }
+
         pool.Add(effect);
         return effect;
+    }
+
+    private void CreateAccents()
+    {
+        int count = kind == Cue.BossClaw || kind == Cue.BossRoar || kind == Cue.BossGust || kind == Cue.BossGuard ? 3 : 2;
+        int points = kind == Cue.BossSlam || kind == Cue.BossRain || kind == Cue.ArtilleryBurst ? 49 : kind == Cue.BossRoar ? 33 : 24;
+        accents = new LineRenderer[count];
+        accentPoints = new Vector3[count][];
+        var material = Resources.Load<Material>("BeachAdventure/AbilityGlow");
+        for (int i = 0; i < count; i++)
+        {
+            var go = new GameObject(kind + " accent " + (i + 1));
+            go.transform.SetParent(transform, false);
+            var line = go.AddComponent<LineRenderer>();
+            line.sharedMaterial = material;
+            line.useWorldSpace = false;
+            line.positionCount = points;
+            line.widthCurve = new AnimationCurve(
+                new Keyframe(0f, 0f), new Keyframe(0.12f, 0.85f), new Keyframe(0.5f, 1f), new Keyframe(0.88f, 0.7f), new Keyframe(1f, 0f)
+            );
+            line.numCapVertices = 1;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            line.receiveShadows = false;
+            accents[i] = line;
+            accentPoints[i] = new Vector3[points];
+        }
     }
 
     public static void Play(Cue cue, Vector3 point, Vector3 normal = default)
@@ -199,6 +233,7 @@ public sealed class BeachVfx : MonoBehaviour
             directional ? Quaternion.LookRotation(normal.sqrMagnitude > 0.01f ? normal : Vector3.forward) : effect.meshes.Length > 0 ? Quaternion.identity : Quaternion.LookRotation(normal.sqrMagnitude > 0.01f ? normal : Vector3.up)
         );
         effect.gameObject.SetActive(true);
+        effect.startedAt = now;
         effect.availableAt = now + effect.lifetime;
         foreach (var mesh in effect.meshes)
         {
@@ -211,7 +246,70 @@ public sealed class BeachVfx : MonoBehaviour
             ps.Play(false);
         }
 
+        effect.DrawAccents(now);
         return true;
+    }
+
+    private void DrawAccents(float now)
+    {
+        if (accents == null) return;
+        float duration = kind == Cue.BossGuard ? 1.85f : kind == Cue.BossRoar ? 0.85f : kind == Cue.ArtilleryBurst ? 0.38f : 0.62f;
+        float age = Mathf.Max(0f, now - startedAt);
+        for (int stroke = 0; stroke < accents.Length; stroke++)
+        {
+            float phase = Mathf.Clamp01((age - stroke * 0.045f) / duration);
+            var line = accents[stroke];
+            line.enabled = age >= stroke * 0.045f && phase < 1f;
+            if (!line.enabled) continue;
+            float spread = 1f - Mathf.Pow(1f - phase, 3f);
+            Color tint = kind == Cue.BossGuard ? new Color(0.35f, 0.85f, 1f) : kind == Cue.BossGust ? new Color(0.7f, 1f, 0.95f) : kind == Cue.BossRoar ? new Color(0.85f, 0.65f, 1f) : new Color(1f, 0.72f, 0.3f);
+            tint.a = Mathf.Min(1f, (1f - phase) * 2f) * (kind == Cue.BossGust ? 0.58f : 0.82f);
+            line.startColor = line.endColor = tint;
+            line.widthMultiplier = Mathf.Lerp(kind == Cue.BossClaw ? 0.16f : 0.095f, 0.025f, phase);
+            var points = accentPoints[stroke];
+            for (int i = 0; i < points.Length; i++)
+            {
+                float t = i / (float)(points.Length - 1);
+                float angle = t * Mathf.PI * 2f;
+                if (kind == Cue.BossClaw)
+                {
+                    angle = Mathf.Lerp(-1.02f, 1.02f, t) + phase * 0.08f;
+                    float radius = 2.1f + stroke * 0.22f;
+                    points[i] = new Vector3(Mathf.Sin(angle) * radius, 0.5f + stroke * 0.2f + Mathf.Sin(t * Mathf.PI) * 0.65f, Mathf.Cos(angle) * radius);
+                }
+                else if (kind == Cue.BossGust)
+                {
+                    // Each gust is placed in one danger strip; keep its inner edge away from the safe gap.
+                    points[i] = new Vector3(Mathf.Lerp(-3.2f, 3.2f, t), 0.3f + stroke * 0.48f + Mathf.Sin(t * Mathf.PI) * 0.32f, phase * 0.9f - 0.45f + Mathf.Cos(t * Mathf.PI * 2f + age * 6f) * 0.18f);
+                }
+                else if (kind == Cue.BossCharge)
+                {
+                    points[i] = new Vector3((stroke == 0 ? -1f : 1f) * (1.15f + Mathf.Sin(t * Mathf.PI) * 0.2f), 0.3f + Mathf.Sin(t * Mathf.PI) * 0.35f, -t * (2f + spread * 2f));
+                }
+                else if (kind == Cue.BossBreath)
+                {
+                    points[i] = new Vector3(Mathf.Sin(t * Mathf.PI * 2f + stroke * Mathf.PI + age * 8f) * (0.2f + t * 0.75f), Mathf.Cos(t * Mathf.PI * 2f + stroke * Mathf.PI) * 0.22f, 0.4f + t * (2f + spread * 3f));
+                }
+                else if (kind == Cue.BossGuard)
+                {
+                    float segment = t * 6f;
+                    float corner = Mathf.Floor(segment);
+                    float a = corner * Mathf.PI / 3f + age * 0.16f;
+                    float b = a + Mathf.PI / 3f;
+                    Vector3 first = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    Vector3 second = new Vector3(Mathf.Cos(b), 0f, Mathf.Sin(b));
+                    points[i] = Vector3.Lerp(first, second, segment - corner) * 2.25f + Vector3.up * (0.3f + stroke * 0.7f);
+                }
+                else
+                {
+                    float reach = kind == Cue.BossRoar ? 7.6f : kind == Cue.ArtilleryBurst ? 1.45f : kind == Cue.BossRain ? 2.05f : 3.8f;
+                    float radius = Mathf.Lerp(0.35f, reach - stroke * 0.25f, spread);
+                    points[i] = new Vector3(Mathf.Cos(angle) * radius, 0.08f + stroke * (kind == Cue.BossRoar ? 0.24f : 0.025f), Mathf.Sin(angle) * radius);
+                }
+            }
+
+            line.SetPositions(points);
+        }
     }
 
     private void Update()
@@ -219,7 +317,10 @@ public sealed class BeachVfx : MonoBehaviour
         if (Time.time >= availableAt)
         {
             gameObject.SetActive(false);
+            return;
         }
+
+        DrawAccents(Time.time);
     }
 
     private void OnDisable()

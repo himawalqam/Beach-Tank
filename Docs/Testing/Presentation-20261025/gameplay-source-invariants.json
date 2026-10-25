@@ -1,0 +1,146 @@
+{
+  "observedUtc": "2026-10-25T10:54:37.8395138Z",
+  "head": "4f8cdbd15d4b58d2d37d140f23a803873e601569",
+  "note": "Static authority-file comparison only; does not replace Unity gameplay tests. ShotFeedback and BeachVfx intentionally excluded because their presentation is changing.",
+  "allUnchanged": true,
+  "files": [
+    {
+      "path": "Assets/Scripts/Player/PlayerCombat.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "AC5D52513EC7A6B0A81D56032EA21A00B5E0F3C850A29B349C4A437A8730C984"
+    },
+    {
+      "path": "Assets/Scripts/Weapon/HitscanWeapon.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "6C7CFF0F22AED94F6557B99D8EC9EAD72EB0E8BA237D5E5CD8055B3D01BE649A"
+    },
+    {
+      "path": "Assets/Scripts/Weapon/WeaponAmmo.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "59FC4D2BF48EF76156DA55C6E54D799B2721A7158ADB8DE2C933291C71EC693B"
+    },
+    {
+      "path": "Assets/Scripts/Weapon/BeachWeaponBallistics.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "26FE8743C7A443315074CBA376CBA472FD60D79F6E7E59D677EF5BC754886D3B"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachWeaponCatalog.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "1A331FF10594C3085EF966AB17601EFA6508A066ED04FBB3D00B4BD899C02C41"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachLoadoutCatalog.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "4509301822F1249A1225B8115A05A288835FA438BF87417754565334C8A85D20"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachEconomy.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "5DACCCF6D40F54A0964F0215E6EC40D4B5AA65687E6DCF1D741D6599BE8A81F1"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachProgressStore.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "E0730B3370BAB0132C6BEF9D2799EA3AD2F54A030F90267CF378CA41C0FA2E34"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachProfileStore.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "A1541041D5273C06F47AE971F519632C3A636609F2EB064EC7660148E74693C6"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachSaveRepository.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "43A292EDD6EEF98BB10847CFBE9CC973DD9212A0B06BF967ACD79D30ACD08846"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachBuildCombat.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "156755EB29DF30D9B3D86BAF9ABE9F156A451C4619853FA12395AC8725A69ECE"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachCharacterSkillRuntime.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "7CC43CA39C450C0233F0647BEB9366A7357E2DC9CB4B18AE994FC332B777F2DA"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachChapterCatalog.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "8B3C1374A0B085E57E28BFD10ECAB87911D58675C311E3AD6EF55CB851073967"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachChapterMission.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "13A3C77B6914686380CFBF5E47B9823119B1E615F9BD7A50D4B7D9414A3461E4"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BeachChapterOperation.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "FA2DFB61F094E7E1D2C6B1884EEEF6832372A342FB1BA348389A3C8A09C8BE7C"
+    },
+    {
+      "path": "Assets/Scripts/Enemy/EnemyAI.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "9DF7D4B2481DA08EBAEE45368CC8A7623C05DC785FE229F7439F13FA16F4E49F"
+    },
+    {
+      "path": "Assets/Scripts/Enemy/BeachEnemyBolt.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "B6D56A0C932B7D0774A557DE7813C9D9C8A51047C024C4741ECCD70F70078757"
+    },
+    {
+      "path": "Assets/Scripts/Enemy/BeachEnemyArchetype.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "AA7099A28F777A33C185FB609D0DE9B033141A6F8777528B198A401FAD254A74"
+    },
+    {
+      "path": "Assets/Scripts/Enemy/BeachBossController.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "9E1777CED9A96369652BB95F508DB57B53DD3DD23A0E32BDFE78F715606A12B0"
+    },
+    {
+      "path": "Assets/Scripts/Enemy/BeachBossDragon.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "806603C077F560DF151BE58E1FFCB6AA45A8710540FF947A3927233A0785C903"
+    },
+    {
+      "path": "Assets/Scripts/Enemy/BeachBossVariants.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "FC78B59EC4DFB355431E83EC8DB64C7066F179418C9CF345D67E841FFF9BE9C7"
+    },
+    {
+      "path": "Assets/Scripts/Enemy/BeachBossOpenings.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "A53FA8FF0F8D86314A8AEAE66AE3FDFABF29A10521A2D61AA46C8CA6A6000F7E"
+    },
+    {
+      "path": "Assets/Scripts/Enemy/BeachBossArmor.cs",
+      "exists": true,
+      "unchangedFromHead": true,
+      "sha256": "38AD8706F5184F3B108F583AC7AE58A4FFC9E6C83BB1C5202B0C26ED68F2EACF"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": "Docs/Testing/Presentation-20261025/vfx-validation.cs",
+      "entry": "CombatPresentationProbe.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 571,
+      "executeMs": 148,
+      "assemblyName": "PipelineRunScript_vfx-validation_c2ab2575ec2d4e6abdc391c822d34814",
+      "success": true,
+      "result": "passed=28 failed=0\nPASS Danger edge uses stable world width\nPASS Tracking warns of the complete circular footprint\nPASS Owner motion and scale preserve the locked world footprint\nPASS Visible perimeter equals the 3.5 metre hit radius\nPASS Locked artillery and boss landing footprints stay visibly dangerous\nPASS A cancelled warning reuses its owner object\nPASS Rotating skill coils have visible gaps and tapered arc tips\nPASS Visual spin preserves the authored shard tilt\nPASS Every skill layer fades before expiry\nPASS Skill visual does not outlive its gameplay duration\nPASS Electric arc has a bounded bright core and soft mantle\nPASS Arc branches never move the gameplay endpoints\nPASS BossClaw activates through the actual pooled feedback entry\nPASS BossClaw has a sparse cue-specific silhouette\nPASS BossClaw preserves bounded particles without lights or collisions\nPASS BossGust activates through the actual pooled feedback entry\nPASS BossGust has a sparse cue-specific silhouette\nPASS BossGust preserves bounded particles without lights or collisions\nPASS Gust accents remain confined to one side of the five metre safe lane\nPASS BossRoar activates through the actual pooled feedback entry\nPASS BossRoar has a sparse cue-specific silhouette\nPASS BossRoar preserves bounded particles without lights or collisions\nPASS BossRain activates through the actual pooled feedback entry\nPASS BossRain has a sparse cue-specific silhouette\nPASS BossRain preserves bounded particles without lights or collisions\nPASS Actual artillery impact activates\nPASS Artillery ground accent stays inside the legacy 1.6 metre barrage footprint\nPASS Boss cancellation clears all pooled accent layers"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "D:\\unityProject\\Beach-Tank"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

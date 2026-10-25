@@ -7,14 +7,26 @@ using UnityEngine;
 public sealed class BeachSkillVisual : MonoBehaviour
 {
     private readonly List<Object> owned = new List<Object>();
+    private readonly List<Material> tinted = new List<Material>();
+    private readonly List<Color> tints = new List<Color>();
     private readonly List<Transform> rotating = new List<Transform>();
+    private readonly List<Quaternion> restRotations = new List<Quaternion>();
     private readonly List<Vector3> rising = new List<Vector3>();
     private readonly List<Transform> motes = new List<Transform>();
+    private readonly List<Vector3> moteSizes = new List<Vector3>();
     private Health target;
     private float born;
     private float until;
-    private float opacity;
     private bool shield;
+    private static readonly int TintId = Shader.PropertyToID("_Tint");
+    private static readonly Vector3[] CrystalCorners = {
+        Vector3.up * 0.65f, new Vector3(0.5f, -0.12f, 0f), new Vector3(0f, -0.12f, 0.5f),
+        new Vector3(-0.5f, -0.12f, 0f), new Vector3(0f, -0.12f, -0.5f), Vector3.down * 0.5f
+    };
+    private static readonly int[] CrystalFaces = {
+        0, 2, 1, 0, 3, 2, 0, 4, 3, 0, 1, 4,
+        5, 1, 2, 5, 2, 3, 5, 3, 4, 5, 4, 1
+    };
 
     public bool Expanding { get; set; }
 
@@ -36,7 +48,6 @@ public sealed class BeachSkillVisual : MonoBehaviour
         var fx = go.AddComponent<BeachSkillVisual>();
         fx.born = Time.time;
         fx.until = fx.born + seconds;
-        fx.opacity = tint.a;
         fx.material = fx.NewMaterial(tint);
         return fx;
     }
@@ -45,8 +56,10 @@ public sealed class BeachSkillVisual : MonoBehaviour
     {
         var template = Resources.Load<Material>("BeachAdventure/SkillHologram");
         var value = new Material(template);
-        value.SetColor("_Tint", tint);
+        value.SetColor(TintId, tint);
         owned.Add(value);
+        tinted.Add(value);
+        tints.Add(tint);
         return value;
     }
 
@@ -63,12 +76,24 @@ public sealed class BeachSkillVisual : MonoBehaviour
         go.transform.localPosition = Vector3.up * y;
         var line = go.AddComponent<LineRenderer>();
         line.useWorldSpace = false;
-        line.loop = true;
-        line.positionCount = 48;
+        line.loop = false;
+        line.positionCount = 49;
         line.sharedMaterial = NewMaterial(tint);
-        line.widthMultiplier = 0.09f;
+        line.widthMultiplier = spin ? 0.075f : 0.055f;
         line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        for (int i = 0; i < 48; i++)
+        line.receiveShadows = false;
+        if (spin)
+        {
+            // An unbroken horizontal circle is visually stationary when rotated.
+            line.widthCurve = new AnimationCurve(
+                new Keyframe(0f, 0f), new Keyframe(0.025f, 1f), new Keyframe(0.2f, 0.65f), new Keyframe(0.24f, 0f),
+                new Keyframe(0.333f, 0f), new Keyframe(0.358f, 1f), new Keyframe(0.533f, 0.65f), new Keyframe(0.573f, 0f),
+                new Keyframe(0.666f, 0f), new Keyframe(0.691f, 1f), new Keyframe(0.866f, 0.65f), new Keyframe(0.906f, 0f),
+                new Keyframe(1f, 0f)
+            );
+        }
+
+        for (int i = 0; i <= 48; i++)
         {
             float a = i * Mathf.PI * 2 / 48;
             line.SetPosition(
@@ -89,6 +114,7 @@ public sealed class BeachSkillVisual : MonoBehaviour
         GroundRing("Cold inner flow", radius * 0.63f, ground, owner, new Color(0.6f, 0.95f, 1f, 0.65f));
         const int side = 17;
         var vertices = new Vector3[side * side];
+        var coordinates = new Vector2[vertices.Length];
         var valid = new bool[vertices.Length];
         var triangles = new List<int>();
         for (int z = 0; z < side; z++)
@@ -96,6 +122,7 @@ public sealed class BeachSkillVisual : MonoBehaviour
             for (int x = 0; x < side; x++)
             {
                 int i = z * side + x;
+                coordinates[i] = new Vector2(x / (float)(side - 1), z / (float)(side - 1));
                 Vector3 offset = new Vector3((x / (float)(side - 1) * 2f - 1f) * radius, 0, (z / (float)(side - 1) * 2f - 1f) * radius);
                 Vector3 point;
                 point = Vector3.zero;
@@ -135,6 +162,7 @@ public sealed class BeachSkillVisual : MonoBehaviour
             name = "Sampled cold ground"
         };
         mesh.vertices = vertices;
+        mesh.uv = coordinates;
         mesh.triangles = triangles.ToArray();
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
@@ -142,21 +170,50 @@ public sealed class BeachSkillVisual : MonoBehaviour
         var surface = new GameObject("Cold ground", typeof(MeshFilter), typeof(MeshRenderer));
         surface.transform.SetParent(transform, false);
         surface.GetComponent<MeshFilter>().sharedMesh = mesh;
-        surface.GetComponent<MeshRenderer>().sharedMaterial = NewMaterial(new Color(0.25f, 0.75f, 1f, 0.16f));
+        var surfaceRenderer = surface.GetComponent<MeshRenderer>();
+        var groundMaterial = NewMaterial(new Color(0.25f, 0.75f, 1f, 0.13f));
+        groundMaterial.SetFloat("_GroundField", 1f);
+        surfaceRenderer.sharedMaterial = groundMaterial;
+        surfaceRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        surfaceRenderer.receiveShadows = false;
+        var shards = new List<Vector3>(12 * 48);
+        var shardTriangles = new List<int>(12 * 48);
         for (int i = 0; i < 12; i++)
         {
             float angle = i * Mathf.PI / 6;
             Vector3 point;
             Vector3 desired = transform.position + new Vector3(Mathf.Cos(angle) * radius * 0.9f, 0, Mathf.Sin(angle) * radius * 0.9f);
             if (!ground.TrySurface(owner, transform.position, desired, out point)) continue;
-            var crystal = Shape(
-                "Ice crystal",
-                PrimitiveType.Cube,
-                transform.InverseTransformPoint(point) + Vector3.up * 0.45f,
-                new Vector3(0.18f, 0.9f, 0.18f)
-            );
-            crystal.transform.localRotation = Quaternion.Euler(0, i * 30, 20);
+            Vector3 local = transform.InverseTransformPoint(point);
+            AddCrystal(shards, shardTriangles, local + Vector3.up * 0.4f, Quaternion.Euler(0f, i * 30f, 17f), new Vector3(0.32f, 0.9f, 0.32f));
+            AddCrystal(shards, shardTriangles, local + Vector3.up * 0.18f + new Vector3(0.12f, 0f, 0.08f), Quaternion.Euler(25f, i * 30f, -25f), new Vector3(0.23f, 0.55f, 0.23f));
             Mote("Cold mist", PrimitiveType.Sphere, transform.InverseTransformPoint(point) + Vector3.up * 0.15f, Vector3.one * 0.12f);
+        }
+
+        var crystals = new Mesh {
+            name = "Faceted frost crystal clusters"
+        };
+        crystals.SetVertices(shards);
+        crystals.SetTriangles(shardTriangles, 0);
+        crystals.RecalculateNormals();
+        crystals.RecalculateBounds();
+        owned.Add(crystals);
+        var cluster = new GameObject("Frost crystal clusters", typeof(MeshFilter), typeof(MeshRenderer));
+        cluster.transform.SetParent(transform, false);
+        cluster.GetComponent<MeshFilter>().sharedMesh = crystals;
+        var crystalRenderer = cluster.GetComponent<MeshRenderer>();
+        crystalRenderer.sharedMaterial = NewMaterial(new Color(0.5f, 0.9f, 1f, 0.7f));
+        crystalRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        crystalRenderer.receiveShadows = false;
+    }
+
+    private static void AddCrystal(List<Vector3> vertices, List<int> triangles, Vector3 position, Quaternion rotation, Vector3 size)
+    {
+        foreach (int corner in CrystalFaces)
+        {
+            // Duplicated triangle vertices keep the small crystal facets crisp.
+            triangles.Add(vertices.Count);
+            vertices.Add(position + rotation * Vector3.Scale(CrystalCorners[corner], size));
         }
     }
 
@@ -190,6 +247,7 @@ public sealed class BeachSkillVisual : MonoBehaviour
                 line.sharedMaterial = NewMaterial(tint);
                 line.widthMultiplier = 0.09f;
                 line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                line.receiveShadows = false;
             }
 
             line.positionCount = ++count;
@@ -217,6 +275,13 @@ public sealed class BeachSkillVisual : MonoBehaviour
 
         var renderer = go.GetComponent<Renderer>();
         renderer.sharedMaterial = material;
+        if (shape == PrimitiveType.Sphere && size.sqrMagnitude > 12f)
+        {
+            var shell = NewMaterial(material.GetColor(TintId));
+            shell.SetFloat("_Shell", 1f);
+            renderer.sharedMaterial = shell;
+        }
+
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         renderer.receiveShadows = false;
         if (spin)
@@ -232,6 +297,7 @@ public sealed class BeachSkillVisual : MonoBehaviour
         var go = Shape(title, shape, point, size);
         motes.Add(go.transform);
         rising.Add(point);
+        moteSizes.Add(size);
     }
 
     public void Projection(Transform source)
@@ -315,11 +381,17 @@ public sealed class BeachSkillVisual : MonoBehaviour
         }
 
         float age = now - born;
-        foreach (var t in rotating)
+        while (restRotations.Count < rotating.Count)
         {
+            restRotations.Add(rotating[restRotations.Count].localRotation);
+        }
+
+        for (int i = 0; i < rotating.Count; i++)
+        {
+            var t = rotating[i];
             if (t != null)
             {
-                t.localRotation = Quaternion.Euler(0, age * 65, 0);
+                t.localRotation = Quaternion.Euler(0f, age * (i % 2 == 0 ? 55f : -42f), 0f) * restRotations[i];
             }
         }
 
@@ -327,7 +399,9 @@ public sealed class BeachSkillVisual : MonoBehaviour
         {
             if (motes[i] != null)
             {
-                motes[i].localPosition = rising[i] + Vector3.up * Mathf.Repeat(age * 0.7f + rising[i].x * 0.2f, 1.7f);
+                float phase = Mathf.Repeat(age * 0.42f + rising[i].x * 0.2f, 1f);
+                motes[i].localPosition = rising[i] + Vector3.up * phase * 1.7f;
+                motes[i].localScale = moteSizes[i] * Mathf.Clamp01(Mathf.Sin(phase * Mathf.PI) * 1.4f);
             }
         }
 
@@ -336,11 +410,14 @@ public sealed class BeachSkillVisual : MonoBehaviour
             transform.localScale = Vector3.one * Mathf.Lerp(0.1f, 1f, Mathf.Clamp01(age / (until - born)));
         }
 
-        if (material != null)
+        float duration = Mathf.Max(0.01f, until - born);
+        float envelope = Mathf.Clamp01((until - now) / Mathf.Min(0.3f, duration * 0.25f));
+        float shimmer = 0.94f + 0.06f * Mathf.Sin(age * 5f);
+        for (int i = 0; i < tinted.Count; i++)
         {
-            var tint = material.GetColor("_Tint");
-            tint.a = opacity * (0.82f + 0.18f * Mathf.Sin(age * 5));
-            material.SetColor("_Tint", tint);
+            var tint = tints[i];
+            tint.a *= envelope * shimmer;
+            tinted[i].SetColor(TintId, tint);
         }
 
         return true;

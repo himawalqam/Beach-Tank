@@ -53,6 +53,9 @@ public sealed class BeachChapterMenu : MonoBehaviour
     private float dragStart;
     private int swipeEndedFrame = -1;
     private Vector2 lastViewport;
+    private static readonly Color Ink = new Color32(24, 65, 79, 255);
+    private static readonly Color Muted = new Color32(73, 104, 111, 255);
+    private static readonly Color Gold = new Color32(174, 126, 47, 255);
 
     public bool IsOpen => gameObject.activeSelf;
 
@@ -102,6 +105,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
         }
 
         BeachUITransition.Set(gameObject, true);
+        ApplyPresentation();
         Canvas.ForceUpdateCanvases();
         Layout();
         Render();
@@ -238,7 +242,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
     private void UpdateNavigation()
     {
         int pages = PageCount(ChapterCount, VisibleCards);
-        pageLabel.text = "海岸航线  /  " + (page + 1).ToString("00") + " — " + pages.ToString("00") + "   ·   左右滑动选择章节";
+        pageLabel.text = (page + 1).ToString("00") + " / " + pages.ToString("00") + " 页  ·  共 " + ChapterCount + " 章";
         previousButton.interactable = page > 0;
         nextButton.interactable = page + 1 < pages;
     }
@@ -256,9 +260,10 @@ public sealed class BeachChapterMenu : MonoBehaviour
     public void Layout()
     {
         if (scroll == null) return;
+        ApplyPresentation();
         lastViewport = scroll.viewport.rect.size;
         float gap = Mathf.Clamp(lastViewport.x * 0.018f, 12f, 26f);
-        float width = (lastViewport.x - gap * 2.5f) / 3.15f;
+        float width = (lastViewport.x - gap * 2.4f) / 3.12f;
         step = width + gap;
         scroll.content.sizeDelta = new Vector2(step * cards.Length - gap, lastViewport.y - 8f);
         for (int i = 0; i < cards.Length; i++)
@@ -279,27 +284,149 @@ public sealed class BeachChapterMenu : MonoBehaviour
             bool unlocked = entry.id <= unlockedId;
             // Locked cards still receive drags; their click callback refuses selection.
             cards[i].interactable = true;
-            cardLabels[i].text = "<size=65%>" + BeachCampaignCatalog.ActForChapter(entry.id).Tag + " · "
-                + entry.id.ToString("00") + "</size>\n<b>" + entry.title + "</b>\n<size=70%>"
-                + BeachChapterCatalog.Get(entry.id).Memory.Replace("，", "，\n") + "</size>\n<size=60%>"
-                + (!unlocked ? "通关上一章开启" : entry.id == selectedId ? "已选择 · 准备出击" : "点击选择航线") + "</size>";
-            cards[i].image.color = !unlocked ? new Color32(135, 153, 161, 255) : entry.id == selectedId ? new Color32(255, 222, 151, 255) : Color.white;
+            cardLabels[i].text = "<b>" + entry.title + "</b>\n<size=74%>"
+                + BeachChapterCatalog.Get(entry.id).Memory + "</size>";
+            Type(cardLabels[i], 31, 24, TextAlignmentOptions.MidlineLeft);
+            Region(cardLabels[i].transform, 0.07f, 0.065f, 0.93f, 0.325f);
+            var number = Label(cards[i].transform, "ChapterNumber", cardLabels[i]);
+            number.text = entry.id.ToString("00");
+            Type(number, 48, 36, TextAlignmentOptions.MidlineLeft);
+            number.fontStyle = FontStyles.Bold;
+            number.color = !unlocked ? Muted : Ink;
+            Region(number.transform, 0.07f, 0.79f, 0.35f, 0.965f);
+            var status = Label(cards[i].transform, "ChapterState", cardLabels[i]);
+            status.text = !unlocked ? "通关 " + (entry.id - 1).ToString("00") + " 章开启" : entry.id == selectedId ? "当前航线" : entry.id < unlockedId ? "可重玩" : "可挑战";
+            Type(status, 21, 18, TextAlignmentOptions.MidlineRight);
+            status.color = entry.id == selectedId ? Gold : Muted;
+            Region(status.transform, 0.35f, 0.82f, 0.93f, 0.94f);
+            var body = scroll != null ? scroll.transform.parent : null;
+            var paper = body != null ? body.GetComponent<UnityEngine.UI.Image>() : null;
+            if (paper != null && paper.sprite != null)
+            {
+                cards[i].image.sprite = paper.sprite;
+                cards[i].image.type = UnityEngine.UI.Image.Type.Sliced;
+            }
+
+            cards[i].image.color = !unlocked ? new Color32(225, 231, 223, 255) : entry.id == selectedId ? new Color32(223, 239, 231, 255) : new Color32(255, 251, 235, 255);
+            var outline = cards[i].GetComponent<UnityEngine.UI.Outline>() ?? cards[i].gameObject.AddComponent<UnityEngine.UI.Outline>();
+            outline.effectColor = Gold;
+            outline.effectDistance = new Vector2(2f, -2f);
+            outline.enabled = entry.id == selectedId;
             var art = cards[i].transform.Find("Chart");
             if (art != null)
             {
-                art.GetComponent<Image>().color = unlocked ? Color.white : new Color(0.55f, 0.65f, 0.68f, 1f);
+                Region(art, 0.055f, 0.355f, 0.945f, 0.775f);
+                art.GetComponent<Image>().color = unlocked ? Color.white : new Color(0.76f, 0.83f, 0.80f, 0.66f);
+                art.GetComponent<Image>().raycastTarget = false;
             }
+
+            var colors = cards[i].colors;
+            colors.normalColor = colors.selectedColor = Color.white;
+            colors.highlightedColor = new Color32(225, 243, 241, 255);
+            colors.pressedColor = new Color32(190, 222, 218, 255);
+            cards[i].colors = colors;
         }
 
         var chosen = Find(selectedId);
-        detailLabel.text = chosen == null ? "选择出击章节" : "第 " + chosen.id + " 章 · " + chosen.title
-            + "\n<size=75%>" + BeachChapterCatalog.Get(chosen.id).Briefing + "</size>";
+        detailLabel.text = chosen == null ? "选择出击章节" : "<b>第 " + chosen.id.ToString("00") + " 章 · " + chosen.title
+            + "</b>\n<size=78%>" + BeachChapterCatalog.Get(chosen.id).Briefing + "</size>";
         if (confirmButton != null)
         {
             confirmButton.interactable = chosen != null && chosen.id <= unlockedId;
         }
 
         UpdateNavigation();
+        RenderRoute();
+    }
+
+    private void ApplyPresentation()
+    {
+        if (scroll == null) return;
+        var body = scroll.transform.parent;
+        if (body == null) return;
+        var oldHeader = body.Find("MobileHeader");
+        if (oldHeader != null) oldHeader.gameObject.SetActive(false);
+        var heading = body.Find("Heading")?.GetComponent<TextMeshProUGUI>();
+        if (heading != null)
+        {
+            heading.text = "选择航线";
+            Type(heading, 42, 32, TextAlignmentOptions.MidlineLeft);
+            Region(heading.transform, 0.04f, 0.875f, 0.72f, 0.975f);
+        }
+
+        Region(closeButton.transform, 0.80f, 0.885f, 0.96f, 0.965f);
+        Region(scroll.transform, 0.04f, 0.285f, 0.96f, 0.755f);
+        Region(detailLabel.transform, 0.05f, 0.13f, 0.95f, 0.26f);
+        Type(detailLabel, 27, 21, TextAlignmentOptions.MidlineLeft);
+        Region(previousButton.transform, 0.04f, 0.035f, 0.225f, 0.12f);
+        Region(nextButton.transform, 0.775f, 0.035f, 0.96f, 0.12f);
+        Region(pageLabel.transform, 0.26f, 0.065f, 0.74f, 0.125f);
+        Type(pageLabel, 24, 21, TextAlignmentOptions.Center);
+        var note = body.Find("Note")?.GetComponent<TextMeshProUGUI>();
+        if (note != null)
+        {
+            note.text = "左右滑动浏览 · 点击已开启章节选择";
+            Type(note, 20, 17, TextAlignmentOptions.Center);
+            note.color = Muted;
+            Region(note.transform, 0.25f, 0.02f, 0.75f, 0.065f);
+        }
+    }
+
+    private void RenderRoute()
+    {
+        if (scroll == null) return;
+        var body = scroll.transform.parent;
+        for (int i = 0; i < 5; i++)
+        {
+            int chapter = i == 0 ? 1 : i == 1 ? 6 : i == 2 ? 13 : i == 3 ? 19 : 23;
+            var act = BeachCampaignCatalog.ActForChapter(chapter);
+            string name = "CampaignAct" + i;
+            var panel = body.Find(name)?.GetComponent<UnityEngine.UI.Image>();
+            if (panel == null)
+            {
+                panel = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Image)).GetComponent<UnityEngine.UI.Image>();
+                panel.transform.SetParent(body, false);
+                panel.raycastTarget = false;
+            }
+
+            bool current = selectedId >= act.First && selectedId <= act.Last;
+            panel.color = current ? new Color32(29, 88, 101, 255) : act.First <= unlockedId ? new Color32(214, 228, 216, 255) : new Color32(230, 231, 218, 255);
+            float left = 0.04f + i * 0.185f;
+            Region(panel.transform, left, 0.79f, left + 0.175f, 0.855f);
+            var label = Label(panel.transform, "Label", pageLabel);
+            label.text = act.Title + " <size=75%>" + act.First.ToString("00") + "–" + act.Last.ToString("00") + "</size>";
+            Type(label, 21, 18, TextAlignmentOptions.Center);
+            label.color = current ? new Color32(255, 248, 221, 255) : Muted;
+            Region(label.transform, 0.03f, 0.05f, 0.97f, 0.95f);
+        }
+    }
+
+    private static TextMeshProUGUI Label(Transform parent, string name, TextMeshProUGUI template)
+    {
+        var label = parent.Find(name)?.GetComponent<TextMeshProUGUI>();
+        if (label != null) return label;
+        label = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        label.transform.SetParent(parent, false);
+        label.font = template.font;
+        return label;
+    }
+
+    private static void Type(TextMeshProUGUI label, float size, float minimum, TextAlignmentOptions alignment)
+    {
+        label.color = Ink;
+        label.fontSize = label.fontSizeMax = size;
+        label.fontSizeMin = minimum;
+        label.enableAutoSizing = true;
+        label.enableWordWrapping = true;
+        label.overflowMode = TextOverflowModes.Ellipsis;
+        label.alignment = alignment;
+        label.margin = Vector4.zero;
+        label.raycastTarget = false;
+    }
+
+    private static void Region(Transform target, float x, float y, float right, float top)
+    {
+        if (target != null) BeachUILayout.Region((RectTransform)target, new Vector2(x, y), new Vector2(right, top));
     }
 
     private void OnDisable()

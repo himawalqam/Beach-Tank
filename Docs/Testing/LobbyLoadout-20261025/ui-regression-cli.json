@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command run_script",
+  "data": {
+    "command": "run_script",
+    "parameters": {
+      "file": ".utmp/lobby-ui-regression.cs",
+      "entry": "PresentationValidation20261025.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 422,
+      "executeMs": 9550,
+      "assemblyName": "PipelineRunScript_lobby-ui-regression_e87d2e4e065f4f11b0af6c125aab869e",
+      "success": true,
+      "result": "SUMMARY checks=7739 failures=0 captures=24; isolated seeded wallet; no scene or asset save; Docs/Testing/LobbyLoadout-20261025/Regression/all-validation.txt"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "D:\\unityProject\\Beach-Tank"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
