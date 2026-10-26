@@ -21,7 +21,7 @@ public sealed class BeachMobilePanelLayout : MonoBehaviour
         lastSize = safe.rect.size;
         foreach (Transform panel in safe)
         {
-            if (panel.name == "ShopPanel") continue;
+            if (panel.name == "ShopPanel" || panel.name == "CharacterProfilePanel") continue;
             var card = panel.Find("Card") as RectTransform ?? panel.Find("Body") as RectTransform;
             if (card == null) continue;
             float width = 1080;
@@ -54,12 +54,6 @@ public sealed class BeachMobilePanelLayout : MonoBehaviour
             {
                 width = 1540;
                 height = 800;
-            }
-
-            if (panel.name == "CharacterProfilePanel")
-            {
-                width = 1220;
-                height = 780;
             }
 
             if (GetComponent<BeachBreezeSkin>() != null)

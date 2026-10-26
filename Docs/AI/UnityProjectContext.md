@@ -1,5 +1,17 @@
 # Unity Project Context
 
+## 2026-10-26 角色档案改为严格依据 Figma 实现
+
+用户否定首版近似效果，明确要求按已确认Figma原稿一比一复刻。当前BeachCharacterProfileUI依据Assets/Resources/BeachDossier/layout.json的两套实际测量数据布局，使用Noto Sans SC 400/700、Nunito 800、原稿SVG图标/水纹和同一张Mona立绘；纯色纸底、圆角/描边/阴影均替代旧纸张贴图。旧BeachRound与原模型Mona图片不再是此档案的视觉基准；其他8角色仍用无枪原模型立绘。角色数据和返回操作保持真实交互，触控扩大区域与旋转/安全区偏移时的阴影跟随已保留。
+
+308项编辑模式检查通过、0失败，包含56项真实元素坐标核对与九角色/四画幅交互；两套同尺寸并排截图和逐像素误差见Docs/Testing/FigmaProfile-20261026/。Unity实际编译0错误/2既有警告，未PlayMode/构建/真机。Mona原图GUID不变，Font/Sprite在专用Resources文件夹自动加载，无需手动Inspector配置。
+
+## 2026-10-26 暖纸角色档案与无枪自然立绘
+
+按用户确认的 Figma 暖纸方案重排 BeachCharacterProfileUI：立绘、姓名/定位、技能效果与消耗/冷却、冲刺、故事和底部建议分区；新增轻量 BeachDossierDecoration，面板宽版上限1540×820。原序列化引用、BeachRound字体和Open/Close保留。9张Assets/UI/Beach/Portraits/*Idle.png使用原模型副本、无武器Idle01重新拍摄，GUID不变；大厅与收藏自动复用，大厅独立武器图保留。未用AI姿态图作正式素材，未改Scene/Prefab/战斗动画。
+
+Unity实际编译0错误/2警告；四画幅、九角色的1260项档案检查与10项大厅收藏检查通过，另有九角色透明取景/手部姿态/GUID检查。独立源码审查无确认的重要运行时问题。未PlayMode/APK/真机；主场景保持clean。证据Docs/Testing/CharacterProfile-20261026/README.md。
+
 ## 2026-10-25 收藏操作、大堂配装与开发日志标记
 
 用户保留卡片，要求档案按钮移至中下位置、返回大厅醒目，大厅显示所有所选武器，并授权提交/推送及打标记。档案现位于卡片下方左侧，选用/解锁在右侧，返回保持右上并改金色。大厅铭牌显示角色、当前枪名和对应武器图，复用商店六张图片，铁卫原生专武按 ForCharacter 选择显示；缺图清掉旧图并保留名称。无新模型、场景/Prefab、经济或战斗变动。

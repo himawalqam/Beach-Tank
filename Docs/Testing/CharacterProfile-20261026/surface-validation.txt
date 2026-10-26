@@ -1,0 +1,10 @@
+PASS lobby uses the unarmed portrait and retains independent weapon artwork.
+PASS collection binding pirate=Assets/UI/Beach/Portraits/pirateIdle.png
+PASS collection binding polyart=Assets/UI/Beach/Portraits/polyartIdle.png
+PASS collection binding casual=Assets/UI/Beach/Portraits/casualIdle.png
+PASS collection binding baka=Assets/UI/Beach/Portraits/bakaIdle.png
+PASS collection binding mike=Assets/UI/Beach/Portraits/mikeIdle.png
+PASS collection binding mona=Assets/UI/Beach/Portraits/monaIdle.png
+PASS collection binding ryan=Assets/UI/Beach/Portraits/ryanIdle.png
+PASS collection binding stylized=Assets/UI/Beach/Portraits/stylizedIdle.png
+PASS collection binding tactical=Assets/UI/Beach/Portraits/tacticalIdle.png
