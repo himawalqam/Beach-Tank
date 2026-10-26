@@ -343,7 +343,7 @@ public static class BeachAbilityUIValidation
         }
 
         var errors = new List<string>();
-        BeachPhoneUIValidation.InspectTypography(view.transform, size + " " + state, ref count, errors);
+        BeachValidationUI.InspectTypography(view.transform, size + " " + state, ref count, errors);
         if (errors.Count > 0) throw new InvalidOperationException(string.Join("\n", errors));
     }
 

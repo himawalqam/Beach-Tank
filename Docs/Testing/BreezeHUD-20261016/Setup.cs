@@ -195,7 +195,7 @@ public static class BreezeSetup
             Region(node.Find("Track"), 0.04f, 0.16f, 0.96f, 0.29f);
         }
 
-        var defaults = AssetDatabase.LoadAssetAtPath<BeachControlDefaults>(BeachHubSetup.DefaultsPath);
+        var defaults = AssetDatabase.LoadAssetAtPath<BeachControlDefaults>(BeachEditorAssets.DefaultsPath);
         var positions = new Dictionary<string, Vector2> {
             {
                 "JoystickBase",

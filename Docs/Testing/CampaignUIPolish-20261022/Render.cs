@@ -1,7 +1,7 @@
 if (EditorApplication.isPlayingOrWillChangePlaymode) throw new Exception("Edit Mode only");
 var folder = "Docs/Testing/CampaignUIPolish-20261022/";
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
-var type = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
+var type = typeof(BeachValidationUI).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
 Func<object, string, object> field = (owner, name) => owner.GetType().GetField(name, flags).GetValue(owner);
 Action<object> layout = fixture => type.GetMethod("Layout").Invoke(fixture, null);
 Action<object, string> capture = (fixture, name) =>

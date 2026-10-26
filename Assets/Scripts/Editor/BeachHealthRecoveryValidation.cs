@@ -311,7 +311,7 @@ public static class BeachHealthRecoveryValidation
                 source = EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity", OpenSceneMode.Additive);
             }
 
-            using (var fixture = new BeachPhoneUIValidation.Fixture(false))
+            using (var fixture = new BeachValidationUI.Fixture(false))
             {
                 var view = fixture.Root.GetComponent<BeachRunUI>();
                 var host = new GameObject("Isolated low-health controller");
@@ -530,7 +530,7 @@ public static class BeachHealthRecoveryValidation
         }
     }
 
-    private static void Click(BeachPhoneUIValidation.Fixture fixture, Button button, List<string> log, string label)
+    private static void Click(BeachValidationUI.Fixture fixture, Button button, List<string> log, string label)
     {
         fixture.Layout();
         fixture.Camera.Render();
@@ -541,7 +541,7 @@ public static class BeachHealthRecoveryValidation
     }
 
     private static void ValidateLayout(
-        BeachPhoneUIValidation.Fixture fixture,
+        BeachValidationUI.Fixture fixture,
         BeachRunUI view,
         RectTransform panel,
         Button watch,
@@ -595,7 +595,7 @@ public static class BeachHealthRecoveryValidation
 
                 int labels = 0;
                 var errors = new List<string>();
-                BeachPhoneUIValidation.InspectTypography(panel, size + " health recovery", ref labels, errors);
+                BeachValidationUI.InspectTypography(panel, size + " health recovery", ref labels, errors);
                 Check(
                     labels > 0 && errors.Count == 0,
                     "Recovery text fits in available card " + size + " " + string.Join("; ", errors),
@@ -613,7 +613,7 @@ public static class BeachHealthRecoveryValidation
         }
     }
 
-    private static void Capture(BeachPhoneUIValidation.Fixture fixture, string path)
+    private static void Capture(BeachValidationUI.Fixture fixture, string path)
     {
         var previous = RenderTexture.active;
         Texture2D image = null;

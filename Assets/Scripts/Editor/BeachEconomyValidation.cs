@@ -83,8 +83,10 @@ public static class BeachEconomyValidation
         BeachProgress decoded;
         bool future;
         check(
-            BeachSaveRepository.Decode(LegacyWallet(5, 91, 3, 15, 3, 4095), out decoded, out future) && decoded.SelectedWeapon == 3 && decoded.CharacterMask == 4095 && decoded.WeaponMask == 15,
-            "All old inventory slots preserved"
+            BeachSaveRepository.Decode(LegacyWallet(5, 91, 3, 15, 3, 4095), out decoded, out future)
+                && decoded.SelectedWeapon == 3 && decoded.CharacterMask == 4095
+                && decoded.WeaponMask == (15 | (1 << BeachWeaponCatalog.IronGuard)),
+            "Old inventory slots preserved and owned Iron Guard receives its weapon"
         );
         var store = new Memory();
         var repo = new BeachSaveRepository(store);

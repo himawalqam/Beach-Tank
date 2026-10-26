@@ -33,7 +33,7 @@ public static class PresentationValidation20261025
         private readonly Type type;
         public Fixture()
         {
-            type = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", BindingFlags.NonPublic);
+            type = typeof(BeachValidationUI).GetNestedType("Fixture", BindingFlags.NonPublic);
             value = Activator.CreateInstance(type, new object[] { true });
         }
         private object Member(string name) { var f = type.GetField(name, Fields); return f != null ? f.GetValue(value) : type.GetProperty(name, Fields).GetValue(value); }

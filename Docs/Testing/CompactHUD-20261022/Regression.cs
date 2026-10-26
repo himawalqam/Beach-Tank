@@ -5,7 +5,7 @@ System.IO.Directory.CreateDirectory(folder);
 var keys = new[] { BeachSaveRepository.Key, BeachSaveRepository.BackupKey, BeachProfileRepository.Key, BeachProfileRepository.BackupKey };
 var snapshots = keys.Select(k => PlayerPrefs.HasKey(k) ? PlayerPrefs.GetString(k) : "<missing>").ToArray();
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
-var fixtureType = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
+var fixtureType = typeof(BeachValidationUI).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
 var checks = new List<string>();
 Action<bool, string> check = (valid, message) =>
 {

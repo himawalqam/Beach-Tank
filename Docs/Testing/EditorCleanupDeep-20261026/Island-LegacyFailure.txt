@@ -1,0 +1,5 @@
+First invocation from the open lobby: Island check failed: Environment bindings.
+Retested after temporarily opening Assets/Scenes/SampleScene.unity: Island check failed: Three tactical roles distributed (IslandGameplayValidation.cs:160).
+The test and EnemyAI/EnemySquadCoordinator/prefab code were not changed by this cleanup. The old fixture creates nine identical Swarm08 enemies and calls Awake/OnEnable/ConfigureTarget without assigning a squad. EnemyAI.OnEnable defaults to Skirmisher; actual role assignment is performed by EnemySquadCoordinator.Register/EnemyAI.BindSquad according to archetype. The fixture's old automatic round-robin-role assumption is stale.
+The battle scene and temporary objects were closed in finally; the open lobby, dirty state, protected source/assets and build configuration passed the post-test verification.
+This is a retained failing legacy check, not a passing test. No runtime changes or assertion deletion were made to make it pass.

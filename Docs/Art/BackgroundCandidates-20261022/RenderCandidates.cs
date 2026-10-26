@@ -1,7 +1,7 @@
 if (EditorApplication.isPlayingOrWillChangePlaymode) throw new Exception("Edit Mode only");
 var folder = "Docs/Art/BackgroundCandidates-20261022/";
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
-var type = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
+var type = typeof(BeachValidationUI).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
 Func<object, string, object> field = (owner, name) => owner.GetType().GetField(name, flags).GetValue(owner);
 var files = new[] { "01-CoastalMorning", "02-KingdomGate", "03-MistyHarbor", "04-KingdomSunset", "05-TwilightCourtyard" };
 return BeachValidationStorageScope.Run(() =>

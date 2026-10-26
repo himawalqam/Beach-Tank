@@ -41,7 +41,7 @@ public static class BeachFiringRotationValidation
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraObject, scene);
             var camera = cameraObject.GetComponent<Camera>();
             camera.enabled = false;
-            var paths = BeachUserCharactersSetup.Sources.Select(source => BeachUserCharactersSetup.Output + "User_" + source.slug + "_Player.prefab")
+            var paths = BeachEditorAssets.CharacterSources.Select(source => BeachEditorAssets.CharacterFolder + "User_" + source.slug + "_Player.prefab")
                 .Concat(new[] { "Assets/Gameplay/Adventure/Polyart_Player.prefab" });
             foreach (string path in paths)
             {

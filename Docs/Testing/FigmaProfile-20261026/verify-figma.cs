@@ -43,7 +43,7 @@ public static class VerifyFigmaDossier
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required.");
         return BeachValidationStorageScope.Run(() =>
         {
-            var fixtureType = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", BindingFlags.NonPublic);
+            var fixtureType = typeof(BeachValidationUI).GetNestedType("Fixture", BindingFlags.NonPublic);
             var fixture = Activator.CreateInstance(fixtureType, new object[] { true });
             var lines = new List<string>();
             int checks = 0;

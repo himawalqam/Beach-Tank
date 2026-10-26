@@ -80,9 +80,9 @@ public static class BeachAnimationOwnershipValidation
         var scene = EditorSceneManager.NewPreviewScene();
         try
         {
-            foreach (var source in BeachUserCharactersSetup.Sources)
+            foreach (var source in BeachEditorAssets.CharacterSources)
             {
-                string path = BeachUserCharactersSetup.Output + "User_" + source.slug + "_Player.prefab";
+                string path = BeachEditorAssets.CharacterFolder + "User_" + source.slug + "_Player.prefab";
                 var actor = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(path), scene);
                 try
                 {
@@ -274,9 +274,9 @@ public static class BeachAnimationOwnershipValidation
                 check(shared.layers[1].avatarMask.GetHumanoidBodyPartActive(part), "Entire torso and both arms enabled: " + part);
             }
 
-            foreach (var source in BeachUserCharactersSetup.Sources)
+            foreach (var source in BeachEditorAssets.CharacterSources)
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BeachUserCharactersSetup.Output + "User_" + source.slug + "_Player.prefab");
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BeachEditorAssets.CharacterFolder + "User_" + source.slug + "_Player.prefab");
                 var actor = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
                 try
                 {
@@ -756,9 +756,9 @@ public static class BeachAnimationOwnershipValidation
         };
         try
         {
-            foreach (var source in BeachUserCharactersSetup.Sources)
+            foreach (var source in BeachEditorAssets.CharacterSources)
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BeachUserCharactersSetup.Output + "User_" + source.slug + "_Player.prefab");
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BeachEditorAssets.CharacterFolder + "User_" + source.slug + "_Player.prefab");
                 var profile = prefab.GetComponent<PlayerAnimation>().Profile;
                 if (profile == null || !profile.armsOnlyFire) continue;
                 var actor = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);

@@ -49,7 +49,7 @@ public static class BreezeInspect
             }
         }
 
-        var defaults = AssetDatabase.LoadAssetAtPath<BeachControlDefaults>(BeachHubSetup.DefaultsPath);
+        var defaults = AssetDatabase.LoadAssetAtPath<BeachControlDefaults>(BeachEditorAssets.DefaultsPath);
         lines.Add("DEFAULTS\n" + EditorJsonUtility.ToJson(defaults, true));
         var profile = BeachProfileStore.Load();
         lines.Add("CUSTOM CONTROLS " + string.Join(",", profile.controls.Select(p => p.id)));

@@ -26,7 +26,7 @@ public static class LobbyLoadoutValidation
         var keys = new[] { BeachSaveRepository.Key, BeachSaveRepository.BackupKey, BeachProfileRepository.Key, BeachProfileRepository.BackupKey };
         var before = keys.Select(k => PlayerPrefs.HasKey(k) + ":" + PlayerPrefs.GetString(k, "")).ToArray();
         bool developer = EditorUserBuildSettings.development;
-        var fixtureType = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", BindingFlags.NonPublic);
+        var fixtureType = typeof(BeachValidationUI).GetNestedType("Fixture", BindingFlags.NonPublic);
         try
         {
             using (new BeachValidationStorageScope())

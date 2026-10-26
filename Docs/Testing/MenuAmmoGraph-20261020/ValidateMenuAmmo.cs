@@ -27,7 +27,7 @@ public static class ValidateMenuAmmo
     }
 
     private static object Fixture(bool menu) => Activator.CreateInstance(
-        typeof(BeachPhoneUIValidation).GetNestedType("Fixture", BindingFlags.NonPublic),
+        typeof(BeachValidationUI).GetNestedType("Fixture", BindingFlags.NonPublic),
         new object[] { menu });
 
     private static GameObject Root(object fixture) => (GameObject)fixture.GetType().GetField("Root").GetValue(fixture);

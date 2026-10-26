@@ -1112,7 +1112,7 @@ public static class BeachCharacterResourceValidation
 
             int checkedLabels = 0;
             var overflow = new List<string>();
-            BeachPhoneUIValidation.InspectTypography(canvas.transform, width + "x" + height + " " + file, ref checkedLabels, overflow);
+            BeachValidationUI.InspectTypography(canvas.transform, width + "x" + height + " " + file, ref checkedLabels, overflow);
             if (overflow.Count > 0) throw new InvalidOperationException("Resource text overflow: " + string.Join("\n", overflow));
             camera.Render();
             RenderTexture.active = target;

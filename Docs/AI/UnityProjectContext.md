@@ -1,5 +1,17 @@
 # Unity Project Context
 
+## 2026-10-26 Editor深入清理：最终33份
+
+用户反馈第一轮偏保守后，继续删除62份历史生成器/专项验收/预览及模板Readme编辑器，提取BeachEditorAssets和BeachValidationUI两个小型共用辅助类。累计删除88份旧Editor脚本及meta，新增2份，119→33，净减少约3.4万行C#。保留6份构建/维护工具、2份SDK回调、22份核心验证及1份存档隔离辅助；打包不再依赖旧Hub/Kingdom生成器。Docs中实际路径/夹具调用已迁移，包括Figma档案验证。
+
+Unity编译通过；344项清理检查、209跳跃、324射击朝向、308 Figma、34构筑、15弹道、81存档及27 Hitscan检查通过，202份受保护文件和场景状态不变。Economy旧断言补上现有铁卫赠专武位后通过；保留的IslandGameplayValidation旧夹具仍在三战术角色断言失败，未修改运行时或移除断言，不能声称22份验证全绿。未PlayMode/重打包/提交。最终清单与限制见Docs/AI/EditorToolsDeepCleanup-20261026.md及Docs/Testing/EditorCleanupDeep-20261026/，以下第一轮记录为历史。
+
+## 2026-10-26 清理冗余Editor工具
+
+按用户要求评估Assets下119份Editor C#，删除26份无保留源码调用/序列化引用的历史安装器、重复验证别名及本机Python诊断，连同meta删除8687行；现剩93份，其中90份自有工具。保留APK/AAB打包、广告SDK平台后处理、构建路径依赖、角色/动画工具、字体修复、布局/广告诊断窗口、静态批处理及62份回归验证。未执行旧安装器，未修改场景/Prefab/运行时脚本或Packages。
+
+Unity实际重编译通过，实时Console 0错误/0警告；327项清理检查、34项构筑逻辑、15项物理弹道检查通过，257份受保护文件SHA256与打开场景状态不变。未PlayMode或重打包，不代表所有旧验证都通过。逐项原因与完整清单见Docs/AI/EditorToolsCleanup-20261026.md及Docs/Testing/EditorCleanup-20261026/。历史文档中的已删除入口需要从1bda6ed2恢复才能重跑。
+
 ## 2026-10-26 角色档案改为严格依据 Figma 实现
 
 用户否定首版近似效果，明确要求按已确认Figma原稿一比一复刻。当前BeachCharacterProfileUI依据Assets/Resources/BeachDossier/layout.json的两套实际测量数据布局，使用Noto Sans SC 400/700、Nunito 800、原稿SVG图标/水纹和同一张Mona立绘；纯色纸底、圆角/描边/阴影均替代旧纸张贴图。旧BeachRound与原模型Mona图片不再是此档案的视觉基准；其他8角色仍用无枪原模型立绘。角色数据和返回操作保持真实交互，触控扩大区域与旋转/安全区偏移时的阴影跟随已保留。

@@ -27,7 +27,7 @@ public static class ApplyAuthoredControlsProfile
             "Temp/CoastShopBefore-20261016/Profile-backup-before.json",
             PlayerPrefs.GetString(BeachProfileRepository.BackupKey, "")
         );
-        var defaults = AssetDatabase.LoadAssetAtPath<BeachControlDefaults>(BeachHubSetup.DefaultsPath);
+        var defaults = AssetDatabase.LoadAssetAtPath<BeachControlDefaults>(BeachEditorAssets.DefaultsPath);
         var ids = defaults.poses.Select(p => p.id).Concat(new[] { "Crouch" }).ToArray();
         int removed = profile.controls.RemoveAll(p => ids.Contains(p.id));
         if (removed == 0) return "Already using the new authored defaults";

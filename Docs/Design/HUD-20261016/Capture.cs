@@ -32,7 +32,7 @@ public static class HudDesignCapture
 
             var source = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<PlayerController>(true)).Single();
             var camera = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Camera>(true)).First(c => c.CompareTag("MainCamera"));
-            var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);
+            var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachEditorAssets.CharactersPath);
             var actor = UnityEngine.Object.Instantiate(catalog.Find(BeachCharacterCatalog.DefaultId).playerPrefab);
             actor.transform.SetPositionAndRotation(source.transform.position, source.transform.rotation);
             source.gameObject.SetActive(false);

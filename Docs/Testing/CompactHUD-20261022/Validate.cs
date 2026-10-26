@@ -1,6 +1,6 @@
 if (EditorApplication.isPlayingOrWillChangePlaymode) throw new Exception("Edit Mode only");
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
-var fixtureType = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
+var fixtureType = typeof(BeachValidationUI).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
 Func<object, string, object> field = (owner, name) => owner.GetType().GetField(name, flags).GetValue(owner);
 Action<object, string> invoke = (owner, name) => owner.GetType().GetMethod(name, flags).Invoke(owner, null);
 Action<object, string, object> set = (owner, name, value) => owner.GetType().GetField(name, flags).SetValue(owner, value);

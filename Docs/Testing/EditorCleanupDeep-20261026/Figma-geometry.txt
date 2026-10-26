@@ -1,0 +1,364 @@
+PASS 1600 Figma bounds PortraitStage maxError=0.0004
+1600 node=23 PortraitStage x=90.000 y=174.000 w=484.000 h=548.000
+PASS 1600 Figma bounds Portrait maxError=0.0006
+1600 node=29 Portrait x=12.561 y=170.000 w=638.880 h=558.000
+PASS 1600 Figma bounds MedicBadge maxError=0.0006
+1600 node=30 MedicBadge x=110.001 y=194.000 w=48.000 h=48.000
+PASS 1600 Figma bounds FigmaMedicBadgeSlot maxError=0.0005
+1600 node=31 FigmaMedicBadgeSlot x=121.001 y=205.000 w=25.000 h=25.000
+PASS 1600 Figma bounds Name maxError=0.0006
+1600 node=36 Name x=622.000 y=174.000 w=891.999 h=76.000 font=Nunito-ExtraBold SDF size=64 overflow=True
+PASS 1600 Figma bounds Identity maxError=0.0006
+1600 node=37 Identity x=622.000 y=254.000 w=891.999 h=33.000 font=NotoSansSC-Regular SDF size=23 overflow=False
+PASS 1600 Figma bounds Story maxError=0.0006
+1600 node=69 Story x=622.000 y=642.000 w=891.999 h=30.000 font=NotoSansSC-Regular SDF size=21 overflow=False
+PASS 1600 Figma bounds Skill maxError=0.0005
+1600 node=43 Skill x=663.000 y=319.000 w=737.000 h=42.000 font=NotoSansSC-Bold SDF size=29 overflow=False
+PASS 1600 Figma bounds Common maxError=0.0005
+1600 node=64 Common x=657.000 y=513.500 w=670.000 h=33.000 font=NotoSansSC-Bold SDF size=23 overflow=False
+PASS 1600 Figma bounds Advice maxError=0.0009
+1600 node=72 Advice x=242.000 y=775.000 w=1251.999 h=30.000 font=NotoSansSC-Regular SDF size=21 overflow=False
+PASS 1600 Figma bounds DossierHeading maxError=0.0009
+1600 node=16 DossierHeading x=90.000 y=91.000 w=1241.999 h=38.000 font=NotoSansSC-Bold SDF size=26 overflow=False
+PASS 1600 Figma bounds SkillType maxError=0.0005
+1600 node=44 SkillType x=1412.000 y=327.000 w=72.000 h=26.000 font=NotoSansSC-Regular SDF size=18 overflow=False
+PASS 1600 Figma bounds SkillDetails maxError=0.0006
+1600 node=45 SkillDetails x=622.000 y=368.000 w=891.999 h=66.000 font=NotoSansSC-Regular SDF size=23 overflow=False
+PASS 1600 Figma bounds SkillMetrics maxError=0.0001
+1600 node=51 SkillMetrics x=652.000 y=443.500 w=107.000 h=29.000 font=NotoSansSC-Regular SDF size=20 overflow=False
+PASS 1600 Figma bounds CooldownValue maxError=0.0001
+1600 node=57 CooldownValue x=854.000 y=443.500 w=92.000 h=29.000 font=NotoSansSC-Regular SDF size=20 overflow=False
+PASS 1600 Figma bounds CommonMetrics maxError=0.0004
+1600 node=65 CommonMetrics x=1337.000 y=517.000 w=164.000 h=26.000 font=NotoSansSC-Regular SDF size=18 overflow=False
+PASS 1600 Figma bounds CommonDetails maxError=0.0006
+1600 node=66 CommonDetails x=622.000 y=552.000 w=891.999 h=29.000 font=NotoSansSC-Regular SDF size=20 overflow=False
+PASS 1600 Figma bounds StoryHeading maxError=0.0006
+1600 node=68 StoryHeading x=622.000 y=605.000 w=891.999 h=32.000 font=NotoSansSC-Bold SDF size=22 overflow=False
+PASS 1600 Figma bounds AdviceBackground maxError=0.0010
+1600 node=70 AdviceBackground x=90.000 y=754.000 w=1423.999 h=72.000
+PASS 1600 Figma bounds AdviceHeading maxError=0.0006
+1600 node=71 AdviceHeading x=110.001 y=773.500 w=108.000 h=33.000 font=NotoSansSC-Bold SDF size=23 overflow=False
+PASS 1600 Figma bounds DossierSkillRule maxError=0.0006
+1600 node=58 DossierSkillRule x=622.000 y=496.000 w=891.999 h=1.000
+PASS 1600 Figma bounds FigmaMedicSkillSlot maxError=0.0001
+1600 node=40 FigmaMedicSkillSlot x=622.000 y=325.500 w=29.000 h=29.000
+PASS 1600 Figma bounds FigmaEnergySlot maxError=0.0001
+1600 node=48 FigmaEnergySlot x=622.000 y=447.000 w=22.000 h=22.000
+PASS 1600 Figma bounds FigmaCooldownSlot maxError=0.0000
+1600 node=53 FigmaCooldownSlot x=824.000 y=447.000 w=22.000 h=22.000
+PASS 1600 Figma bounds FigmaDashSlot maxError=0.0001
+1600 node=61 FigmaDashSlot x=622.000 y=517.500 w=25.000 h=25.000
+PASS 1600 Figma bounds Close maxError=0.0004
+1600 node=17 Close x=1344.000 y=83.000 w=170.000 h=54.000
+PASS 1600 Figma bounds Label maxError=0.0004
+1600 node=21 Label x=1403.500 y=95.000 w=84.000 h=30.000 font=NotoSansSC-Bold SDF size=21 overflow=False
+PASS 1600 Figma bounds FigmaBackArrow maxError=0.0004
+1600 node=18 FigmaBackArrow x=1370.500 y=98.500 w=23.000 h=23.000
+PASS 1200 Figma bounds PortraitStage maxError=0.0004
+1200 node=23 PortraitStage x=90.000 y=174.000 w=358.000 h=548.000
+PASS 1200 Figma bounds Portrait maxError=0.0005
+1200 node=29 Portrait x=32.720 y=170.000 w=472.560 h=558.000
+PASS 1200 Figma bounds MedicBadge maxError=0.0004
+1200 node=30 MedicBadge x=110.000 y=194.000 w=48.000 h=48.000
+PASS 1200 Figma bounds FigmaMedicBadgeSlot maxError=0.0004
+1200 node=31 FigmaMedicBadgeSlot x=121.000 y=205.000 w=25.000 h=25.000
+PASS 1200 Figma bounds Name maxError=0.0005
+1200 node=36 Name x=482.000 y=174.000 w=632.000 h=68.000 font=Nunito-ExtraBold SDF size=58 overflow=True
+PASS 1200 Figma bounds Identity maxError=0.0005
+1200 node=37 Identity x=482.000 y=246.000 w=632.000 h=30.000 font=NotoSansSC-Regular SDF size=21 overflow=False
+PASS 1200 Figma bounds Story maxError=0.0005
+1200 node=69 Story x=482.000 y=635.000 w=632.000 h=56.000 font=NotoSansSC-Regular SDF size=19 overflow=False
+PASS 1200 Figma bounds Skill maxError=0.0003
+1200 node=43 Skill x=523.000 y=309.000 w=477.000 h=42.000 font=NotoSansSC-Bold SDF size=29 overflow=False
+PASS 1200 Figma bounds Common maxError=0.0003
+1200 node=64 Common x=517.000 y=507.500 w=410.000 h=33.000 font=NotoSansSC-Bold SDF size=23 overflow=False
+PASS 1200 Figma bounds Advice maxError=0.0007
+1200 node=72 Advice x=242.000 y=776.000 w=851.999 h=28.000 font=NotoSansSC-Regular SDF size=19 overflow=False
+PASS 1200 Figma bounds DossierHeading maxError=0.0007
+1200 node=16 DossierHeading x=90.000 y=91.000 w=841.999 h=38.000 font=NotoSansSC-Bold SDF size=26 overflow=False
+PASS 1200 Figma bounds SkillType maxError=0.0003
+1200 node=44 SkillType x=1012.000 y=317.000 w=72.000 h=26.000 font=NotoSansSC-Regular SDF size=18 overflow=False
+PASS 1200 Figma bounds SkillDetails maxError=0.0005
+1200 node=45 SkillDetails x=482.000 y=358.000 w=632.000 h=60.000 font=NotoSansSC-Regular SDF size=21 overflow=False
+PASS 1200 Figma bounds SkillMetrics maxError=0.0001
+1200 node=51 SkillMetrics x=512.000 y=427.500 w=107.000 h=29.000 font=NotoSansSC-Regular SDF size=20 overflow=False
+PASS 1200 Figma bounds CooldownValue maxError=0.0001
+1200 node=57 CooldownValue x=714.000 y=427.500 w=92.000 h=29.000 font=NotoSansSC-Regular SDF size=20 overflow=False
+PASS 1200 Figma bounds CommonMetrics maxError=0.0002
+1200 node=65 CommonMetrics x=937.000 y=511.500 w=155.000 h=25.000 font=NotoSansSC-Regular SDF size=17 overflow=False
+PASS 1200 Figma bounds CommonDetails maxError=0.0005
+1200 node=66 CommonDetails x=482.000 y=546.000 w=632.000 h=26.000 font=NotoSansSC-Regular SDF size=18 overflow=False
+PASS 1200 Figma bounds StoryHeading maxError=0.0005
+1200 node=68 StoryHeading x=482.000 y=598.000 w=632.000 h=32.000 font=NotoSansSC-Bold SDF size=22 overflow=False
+PASS 1200 Figma bounds AdviceBackground maxError=0.0007
+1200 node=70 AdviceBackground x=90.000 y=754.000 w=1023.999 h=72.000
+PASS 1200 Figma bounds AdviceHeading maxError=0.0004
+1200 node=71 AdviceHeading x=110.000 y=773.500 w=108.000 h=33.000 font=NotoSansSC-Bold SDF size=23 overflow=False
+PASS 1200 Figma bounds DossierSkillRule maxError=0.0005
+1200 node=58 DossierSkillRule x=482.000 y=490.000 w=632.000 h=1.000
+PASS 1200 Figma bounds FigmaMedicSkillSlot maxError=0.0001
+1200 node=40 FigmaMedicSkillSlot x=482.000 y=315.500 w=29.000 h=29.000
+PASS 1200 Figma bounds FigmaEnergySlot maxError=0.0001
+1200 node=48 FigmaEnergySlot x=482.000 y=431.000 w=22.000 h=22.000
+PASS 1200 Figma bounds FigmaCooldownSlot maxError=0.0001
+1200 node=53 FigmaCooldownSlot x=684.000 y=431.000 w=22.000 h=22.000
+PASS 1200 Figma bounds FigmaDashSlot maxError=0.0001
+1200 node=61 FigmaDashSlot x=482.000 y=511.500 w=25.000 h=25.000
+PASS 1200 Figma bounds Close maxError=0.0003
+1200 node=17 Close x=944.000 y=83.000 w=170.000 h=54.000
+PASS 1200 Figma bounds Label maxError=0.0004
+1200 node=21 Label x=1003.500 y=95.000 w=84.000 h=30.000 font=NotoSansSC-Bold SDF size=21 overflow=False
+PASS 1200 Figma bounds FigmaBackArrow maxError=0.0002
+1200 node=18 FigmaBackArrow x=970.500 y=98.500 w=23.000 h=23.000
+PASS (1600, 900) correct character pirate
+PASS Repeated open reuses Figma nodes pirate
+PASS Return center hit (1600, 900) pirate
+PASS Expanded return edge hit (1600, 900) pirate
+PASS Visible glyphs remain inside dossier (1600, 900) pirate
+PASS Shadow follows recenter/transition pirate
+PASS Return pointer event closes dossier pirate
+PASS (1600, 900) correct character polyart
+PASS Repeated open reuses Figma nodes polyart
+PASS Return center hit (1600, 900) polyart
+PASS Expanded return edge hit (1600, 900) polyart
+PASS Visible glyphs remain inside dossier (1600, 900) polyart
+PASS Shadow follows recenter/transition polyart
+PASS Return pointer event closes dossier polyart
+PASS (1600, 900) correct character casual
+PASS Repeated open reuses Figma nodes casual
+PASS Return center hit (1600, 900) casual
+PASS Expanded return edge hit (1600, 900) casual
+PASS Visible glyphs remain inside dossier (1600, 900) casual
+PASS Shadow follows recenter/transition casual
+PASS Return pointer event closes dossier casual
+PASS (1600, 900) correct character baka
+PASS Repeated open reuses Figma nodes baka
+PASS Return center hit (1600, 900) baka
+PASS Expanded return edge hit (1600, 900) baka
+PASS Visible glyphs remain inside dossier (1600, 900) baka
+PASS Shadow follows recenter/transition baka
+PASS Return pointer event closes dossier baka
+PASS (1600, 900) correct character mike
+PASS Repeated open reuses Figma nodes mike
+PASS Return center hit (1600, 900) mike
+PASS Expanded return edge hit (1600, 900) mike
+PASS Visible glyphs remain inside dossier (1600, 900) mike
+PASS Shadow follows recenter/transition mike
+PASS Return pointer event closes dossier mike
+PASS (1600, 900) correct character mona
+PASS Repeated open reuses Figma nodes mona
+PASS Return center hit (1600, 900) mona
+PASS Expanded return edge hit (1600, 900) mona
+PASS Visible glyphs remain inside dossier (1600, 900) mona
+PASS Shadow follows recenter/transition mona
+PASS Return pointer event closes dossier mona
+PASS (1600, 900) correct character ryan
+PASS Repeated open reuses Figma nodes ryan
+PASS Return center hit (1600, 900) ryan
+PASS Expanded return edge hit (1600, 900) ryan
+PASS Visible glyphs remain inside dossier (1600, 900) ryan
+PASS Shadow follows recenter/transition ryan
+PASS Return pointer event closes dossier ryan
+PASS (1600, 900) correct character stylized
+PASS Repeated open reuses Figma nodes stylized
+PASS Return center hit (1600, 900) stylized
+PASS Expanded return edge hit (1600, 900) stylized
+PASS Visible glyphs remain inside dossier (1600, 900) stylized
+PASS Shadow follows recenter/transition stylized
+PASS Return pointer event closes dossier stylized
+PASS (1600, 900) correct character tactical
+PASS Repeated open reuses Figma nodes tactical
+PASS Return center hit (1600, 900) tactical
+PASS Expanded return edge hit (1600, 900) tactical
+PASS Visible glyphs remain inside dossier (1600, 900) tactical
+PASS Shadow follows recenter/transition tactical
+PASS Return pointer event closes dossier tactical
+PASS (1200, 900) correct character pirate
+PASS Repeated open reuses Figma nodes pirate
+PASS Return center hit (1200, 900) pirate
+PASS Expanded return edge hit (1200, 900) pirate
+PASS Visible glyphs remain inside dossier (1200, 900) pirate
+PASS Shadow follows recenter/transition pirate
+PASS Return pointer event closes dossier pirate
+PASS (1200, 900) correct character polyart
+PASS Repeated open reuses Figma nodes polyart
+PASS Return center hit (1200, 900) polyart
+PASS Expanded return edge hit (1200, 900) polyart
+PASS Visible glyphs remain inside dossier (1200, 900) polyart
+PASS Shadow follows recenter/transition polyart
+PASS Return pointer event closes dossier polyart
+PASS (1200, 900) correct character casual
+PASS Repeated open reuses Figma nodes casual
+PASS Return center hit (1200, 900) casual
+PASS Expanded return edge hit (1200, 900) casual
+PASS Visible glyphs remain inside dossier (1200, 900) casual
+PASS Shadow follows recenter/transition casual
+PASS Return pointer event closes dossier casual
+PASS (1200, 900) correct character baka
+PASS Repeated open reuses Figma nodes baka
+PASS Return center hit (1200, 900) baka
+PASS Expanded return edge hit (1200, 900) baka
+PASS Visible glyphs remain inside dossier (1200, 900) baka
+PASS Shadow follows recenter/transition baka
+PASS Return pointer event closes dossier baka
+PASS (1200, 900) correct character mike
+PASS Repeated open reuses Figma nodes mike
+PASS Return center hit (1200, 900) mike
+PASS Expanded return edge hit (1200, 900) mike
+PASS Visible glyphs remain inside dossier (1200, 900) mike
+PASS Shadow follows recenter/transition mike
+PASS Return pointer event closes dossier mike
+PASS (1200, 900) correct character mona
+PASS Repeated open reuses Figma nodes mona
+PASS Return center hit (1200, 900) mona
+PASS Expanded return edge hit (1200, 900) mona
+PASS Visible glyphs remain inside dossier (1200, 900) mona
+PASS Shadow follows recenter/transition mona
+PASS Return pointer event closes dossier mona
+PASS (1200, 900) correct character ryan
+PASS Repeated open reuses Figma nodes ryan
+PASS Return center hit (1200, 900) ryan
+PASS Expanded return edge hit (1200, 900) ryan
+PASS Visible glyphs remain inside dossier (1200, 900) ryan
+PASS Shadow follows recenter/transition ryan
+PASS Return pointer event closes dossier ryan
+PASS (1200, 900) correct character stylized
+PASS Repeated open reuses Figma nodes stylized
+PASS Return center hit (1200, 900) stylized
+PASS Expanded return edge hit (1200, 900) stylized
+PASS Visible glyphs remain inside dossier (1200, 900) stylized
+PASS Shadow follows recenter/transition stylized
+PASS Return pointer event closes dossier stylized
+PASS (1200, 900) correct character tactical
+PASS Repeated open reuses Figma nodes tactical
+PASS Return center hit (1200, 900) tactical
+PASS Expanded return edge hit (1200, 900) tactical
+PASS Visible glyphs remain inside dossier (1200, 900) tactical
+PASS Shadow follows recenter/transition tactical
+PASS Return pointer event closes dossier tactical
+PASS (2400, 1080) correct character pirate
+PASS Repeated open reuses Figma nodes pirate
+PASS Return center hit (2400, 1080) pirate
+PASS Expanded return edge hit (2400, 1080) pirate
+PASS Visible glyphs remain inside dossier (2400, 1080) pirate
+PASS Shadow follows recenter/transition pirate
+PASS Return pointer event closes dossier pirate
+PASS (2400, 1080) correct character polyart
+PASS Repeated open reuses Figma nodes polyart
+PASS Return center hit (2400, 1080) polyart
+PASS Expanded return edge hit (2400, 1080) polyart
+PASS Visible glyphs remain inside dossier (2400, 1080) polyart
+PASS Shadow follows recenter/transition polyart
+PASS Return pointer event closes dossier polyart
+PASS (2400, 1080) correct character casual
+PASS Repeated open reuses Figma nodes casual
+PASS Return center hit (2400, 1080) casual
+PASS Expanded return edge hit (2400, 1080) casual
+PASS Visible glyphs remain inside dossier (2400, 1080) casual
+PASS Shadow follows recenter/transition casual
+PASS Return pointer event closes dossier casual
+PASS (2400, 1080) correct character baka
+PASS Repeated open reuses Figma nodes baka
+PASS Return center hit (2400, 1080) baka
+PASS Expanded return edge hit (2400, 1080) baka
+PASS Visible glyphs remain inside dossier (2400, 1080) baka
+PASS Shadow follows recenter/transition baka
+PASS Return pointer event closes dossier baka
+PASS (2400, 1080) correct character mike
+PASS Repeated open reuses Figma nodes mike
+PASS Return center hit (2400, 1080) mike
+PASS Expanded return edge hit (2400, 1080) mike
+PASS Visible glyphs remain inside dossier (2400, 1080) mike
+PASS Shadow follows recenter/transition mike
+PASS Return pointer event closes dossier mike
+PASS (2400, 1080) correct character mona
+PASS Repeated open reuses Figma nodes mona
+PASS Return center hit (2400, 1080) mona
+PASS Expanded return edge hit (2400, 1080) mona
+PASS Visible glyphs remain inside dossier (2400, 1080) mona
+PASS Shadow follows recenter/transition mona
+PASS Return pointer event closes dossier mona
+PASS (2400, 1080) correct character ryan
+PASS Repeated open reuses Figma nodes ryan
+PASS Return center hit (2400, 1080) ryan
+PASS Expanded return edge hit (2400, 1080) ryan
+PASS Visible glyphs remain inside dossier (2400, 1080) ryan
+PASS Shadow follows recenter/transition ryan
+PASS Return pointer event closes dossier ryan
+PASS (2400, 1080) correct character stylized
+PASS Repeated open reuses Figma nodes stylized
+PASS Return center hit (2400, 1080) stylized
+PASS Expanded return edge hit (2400, 1080) stylized
+PASS Visible glyphs remain inside dossier (2400, 1080) stylized
+PASS Shadow follows recenter/transition stylized
+PASS Return pointer event closes dossier stylized
+PASS (2400, 1080) correct character tactical
+PASS Repeated open reuses Figma nodes tactical
+PASS Return center hit (2400, 1080) tactical
+PASS Expanded return edge hit (2400, 1080) tactical
+PASS Visible glyphs remain inside dossier (2400, 1080) tactical
+PASS Shadow follows recenter/transition tactical
+PASS Return pointer event closes dossier tactical
+PASS (960, 640) correct character pirate
+PASS Repeated open reuses Figma nodes pirate
+PASS Return center hit (960, 640) pirate
+PASS Expanded return edge hit (960, 640) pirate
+PASS Visible glyphs remain inside dossier (960, 640) pirate
+PASS Shadow follows recenter/transition pirate
+PASS Return pointer event closes dossier pirate
+PASS (960, 640) correct character polyart
+PASS Repeated open reuses Figma nodes polyart
+PASS Return center hit (960, 640) polyart
+PASS Expanded return edge hit (960, 640) polyart
+PASS Visible glyphs remain inside dossier (960, 640) polyart
+PASS Shadow follows recenter/transition polyart
+PASS Return pointer event closes dossier polyart
+PASS (960, 640) correct character casual
+PASS Repeated open reuses Figma nodes casual
+PASS Return center hit (960, 640) casual
+PASS Expanded return edge hit (960, 640) casual
+PASS Visible glyphs remain inside dossier (960, 640) casual
+PASS Shadow follows recenter/transition casual
+PASS Return pointer event closes dossier casual
+PASS (960, 640) correct character baka
+PASS Repeated open reuses Figma nodes baka
+PASS Return center hit (960, 640) baka
+PASS Expanded return edge hit (960, 640) baka
+PASS Visible glyphs remain inside dossier (960, 640) baka
+PASS Shadow follows recenter/transition baka
+PASS Return pointer event closes dossier baka
+PASS (960, 640) correct character mike
+PASS Repeated open reuses Figma nodes mike
+PASS Return center hit (960, 640) mike
+PASS Expanded return edge hit (960, 640) mike
+PASS Visible glyphs remain inside dossier (960, 640) mike
+PASS Shadow follows recenter/transition mike
+PASS Return pointer event closes dossier mike
+PASS (960, 640) correct character mona
+PASS Repeated open reuses Figma nodes mona
+PASS Return center hit (960, 640) mona
+PASS Expanded return edge hit (960, 640) mona
+PASS Visible glyphs remain inside dossier (960, 640) mona
+PASS Shadow follows recenter/transition mona
+PASS Return pointer event closes dossier mona
+PASS (960, 640) correct character ryan
+PASS Repeated open reuses Figma nodes ryan
+PASS Return center hit (960, 640) ryan
+PASS Expanded return edge hit (960, 640) ryan
+PASS Visible glyphs remain inside dossier (960, 640) ryan
+PASS Shadow follows recenter/transition ryan
+PASS Return pointer event closes dossier ryan
+PASS (960, 640) correct character stylized
+PASS Repeated open reuses Figma nodes stylized
+PASS Return center hit (960, 640) stylized
+PASS Expanded return edge hit (960, 640) stylized
+PASS Visible glyphs remain inside dossier (960, 640) stylized
+PASS Shadow follows recenter/transition stylized
+PASS Return pointer event closes dossier stylized
+PASS (960, 640) correct character tactical
+PASS Repeated open reuses Figma nodes tactical
+PASS Return center hit (960, 640) tactical
+PASS Expanded return edge hit (960, 640) tactical
+PASS Visible glyphs remain inside dossier (960, 640) tactical
+PASS Shadow follows recenter/transition tactical
+PASS Return pointer event closes dossier tactical

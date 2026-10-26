@@ -61,7 +61,7 @@ public static class BeachFrameRateValidation
                 ValidateRendering(check);
                 foreach (bool hub in new[] { true, false })
                 {
-                    using (var f = new BeachPhoneUIValidation.Fixture(hub))
+                    using (var f = new BeachValidationUI.Fixture(hub))
                     {
                         var editor = f.Root.GetComponentInChildren<BeachLayoutEditor>(true);
                         Set(editor, "soundscape", null);
@@ -294,7 +294,7 @@ public static class BeachFrameRateValidation
         }
     }
 
-    private static void Capture(BeachPhoneUIValidation.Fixture f, string name)
+    private static void Capture(BeachValidationUI.Fixture f, string name)
     {
         f.Camera.Render();
         var previous = RenderTexture.active;

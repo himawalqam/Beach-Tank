@@ -28,7 +28,7 @@ public static class CharacterPresentationProbe
             report.AppendLine("  humanoid=" + animator.isHuman + " clips=" + string.Join(", ", animator.runtimeAnimatorController.animationClips.Select(c => c.name).Distinct()));
         }
 
-        foreach (var source in BeachUserCharactersSetup.Sources.Where(s => catalog.characters.Any(e => !e.Retired && e.id == s.id)))
+        foreach (var source in BeachEditorAssets.CharacterSources.Where(s => catalog.characters.Any(e => !e.Retired && e.id == s.id)))
         {
             report.AppendLine("Source=" + source.id + " path=" + source.path);
         }

@@ -86,12 +86,12 @@ public static class ValidateIronWeapon
         );
         Check(coin.BuyMastery(5) && coin.Mastery(5) == 1, "Sixth weapon has independent mastery");
         Check(
-            Enumerable.Range(0, 6).Select(BeachStylizedGunSetup.ModelPath).Distinct().Count() == 6,
+            Enumerable.Range(0, 6).Select(BeachEditorAssets.WeaponModelPath).Distinct().Count() == 6,
             "Six distinct model prefabs match the catalog"
         );
         foreach (int i in Enumerable.Range(0, 6))
         {
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(BeachStylizedGunSetup.ModelPath(i));
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(BeachEditorAssets.WeaponModelPath(i));
             Check(
                 model != null && model.transform.Find("RightHandContact") != null && model.transform.Find("LeftHandGrip") != null && model.transform.Find("Muzzle") != null,
                 "Weapon markers complete: " + i
@@ -351,7 +351,7 @@ public static class ValidateIronWeapon
     private sealed class ShopFixture : IDisposable
     {
         private readonly object owner = Activator.CreateInstance(
-            typeof(BeachPhoneUIValidation).GetNestedType("Fixture", BindingFlags.NonPublic),
+            typeof(BeachValidationUI).GetNestedType("Fixture", BindingFlags.NonPublic),
             new object[] { true });
 
         public GameObject Root => (GameObject)owner.GetType().GetField("Root").GetValue(owner);

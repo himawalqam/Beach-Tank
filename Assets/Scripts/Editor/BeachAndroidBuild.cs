@@ -83,7 +83,7 @@ public static class BeachAndroidBuild
 
     public static string[] GetBuildScenes()
     {
-        string[] scenes = { BeachHubSetup.HubPath, "Assets/Scenes/SampleScene.unity", BeachKingdomTownSetup.ScenePath };
+        string[] scenes = { BeachEditorAssets.HubScene, "Assets/Scenes/SampleScene.unity", BeachEditorAssets.KingdomScene };
         foreach (string scene in scenes)
         {
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scene) == null)

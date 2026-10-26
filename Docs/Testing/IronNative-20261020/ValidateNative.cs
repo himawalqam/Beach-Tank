@@ -442,7 +442,7 @@ public static class ValidateNative
                 memory.Data[BeachProfileRepository.Key] = BeachProfileRepository.Encode(new BeachProfile { selectedCharacter = "casual" });
                 BeachPlatformStorage.EditorValidationStorage = memory;
                 object fixture = Activator.CreateInstance(
-                    typeof(BeachPhoneUIValidation).GetNestedType("Fixture", BindingFlags.NonPublic),
+                    typeof(BeachValidationUI).GetNestedType("Fixture", BindingFlags.NonPublic),
                     new object[] { true });
                 try
                 {

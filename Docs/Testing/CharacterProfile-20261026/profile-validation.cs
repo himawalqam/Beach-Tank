@@ -17,7 +17,7 @@ public static class WarmProfileValidation
     public static string Run()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit Mode required.");
-        var fixtureType = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", BindingFlags.NonPublic);
+        var fixtureType = typeof(BeachValidationUI).GetNestedType("Fixture", BindingFlags.NonPublic);
         var log = new List<string>();
         int failures = 0;
         Action<bool, string> check = (ok, message) =>
@@ -115,7 +115,7 @@ public static class WarmProfileValidation
     {
         return BeachValidationStorageScope.Run(() =>
         {
-            var fixtureType = typeof(BeachPhoneUIValidation).GetNestedType("Fixture", BindingFlags.NonPublic);
+            var fixtureType = typeof(BeachValidationUI).GetNestedType("Fixture", BindingFlags.NonPublic);
             var fixture = Activator.CreateInstance(fixtureType, new object[] { true });
             var log = new List<string>();
             try

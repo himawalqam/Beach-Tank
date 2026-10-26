@@ -1,0 +1,14 @@
+[
+  {
+    "prerequisite": "Only the user's lobby scene is open",
+    "success": false,
+    "exception": "InvalidOperationException: Island check failed: Environment bindings",
+    "source": "Assets/Scripts/Editor/IslandGameplayValidation.cs:26"
+  },
+  {
+    "prerequisite": "SampleScene is temporarily loaded additively and closed in finally",
+    "success": false,
+    "exception": "InvalidOperationException: Island check failed: Three tactical roles distributed",
+    "source": "Assets/Scripts/Editor/IslandGameplayValidation.cs:160"
+  }
+]

@@ -33,9 +33,9 @@ public static class BeachJumpInputValidation
         var scene = EditorSceneManager.NewPreviewScene();
         try
         {
-            foreach (var source in BeachUserCharactersSetup.Sources)
+            foreach (var source in BeachEditorAssets.CharacterSources)
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BeachUserCharactersSetup.Output + "User_" + source.slug + "_Player.prefab");
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BeachEditorAssets.CharacterFolder + "User_" + source.slug + "_Player.prefab");
                 check(prefab != null, source.slug + " prefab");
                 var actor = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
                 try

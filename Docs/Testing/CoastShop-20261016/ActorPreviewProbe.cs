@@ -41,7 +41,7 @@ public static class CoastActorPreviewProbe
             RenderSettings.ambientLight = Color.gray;
             var target = new RenderTexture(720, 720, 24);
             camera.targetTexture = target;
-            var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachHubSetup.CharactersPath);
+            var catalog = AssetDatabase.LoadAssetAtPath<BeachCharacterCatalog>(BeachEditorAssets.CharactersPath);
             try
             {
                 foreach (string id in new[] { BeachCharacterCatalog.DefaultId, "polyart" })
