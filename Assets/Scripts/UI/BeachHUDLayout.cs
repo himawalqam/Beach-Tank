@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 /// <summary>
 /// Mobile cards in reference units; CanvasScaler owns the root scale.
@@ -18,6 +19,8 @@ public sealed class BeachHUDLayout : MonoBehaviour
     private TextMeshProUGUI guidance;
     private Transform memory;
     private Transform stage;
+    private CanvasGroup memoryGroup;
+    private CanvasGroup stageGroup;
     private bool lastStacked;
     private bool lastGuidance;
     private bool lastMemory;
@@ -33,6 +36,9 @@ public sealed class BeachHUDLayout : MonoBehaviour
         guidance = hud != null ? hud.Find("Guidance")?.GetComponent<TextMeshProUGUI>() : null;
         memory = hud != null ? hud.Find("CampaignMemoryBanner") : null;
         stage = hud != null ? hud.Find("CampaignStageBanner") : null;
+        memoryGroup = memory != null ? memory.GetComponent<CanvasGroup>() : null;
+        stageGroup = stage != null ? stage.GetComponent<CanvasGroup>() : null;
+        ApplyTaskStyle();
         missionHeight = -1f;
         lastSize = Vector2.zero;
     }
@@ -48,8 +54,17 @@ public sealed class BeachHUDLayout : MonoBehaviour
         if (safe == null || hud == null || safe.rect.width <= 0f) return;
         bool stacked = boss != null && escort != null && boss.activeSelf && escort.activeSelf;
         bool showGuidance = guidance != null && guidance.gameObject.activeSelf && !string.IsNullOrEmpty(guidance.text);
-        bool showMemory = memory != null && memory.gameObject.activeSelf || stage != null && stage.gameObject.activeSelf;
-        float targetHeight = 116f + (showGuidance ? 34f : 0f) + (showMemory ? 26f : 0f);
+        bool showMemory = !showGuidance && (memory != null && memory.gameObject.activeSelf || stage != null && stage.gameObject.activeSelf);
+        if (memoryGroup != null)
+        {
+            memoryGroup.alpha = showGuidance ? 0f : 1f;
+        }
+
+        if (stageGroup != null)
+        {
+            stageGroup.alpha = showGuidance ? 0f : 1f;
+        }
+        float targetHeight = 134f + (showGuidance || showMemory ? 34f : 0f);
         float height = Application.isPlaying ? StepMissionHeight(missionHeight, targetHeight, Time.unscaledDeltaTime) : targetHeight;
         bool heightChanged = height != missionHeight;
         missionHeight = height;
@@ -59,15 +74,15 @@ public sealed class BeachHUDLayout : MonoBehaviour
         lastGuidance = showGuidance;
         lastMemory = showMemory;
         lastSize = safe.rect.size;
-        float missionWidth = Mathf.Min(920f, Mathf.Max(500f, lastSize.x - 784f));
-        float missionX = Mathf.Min(0f, lastSize.x * 0.5f - 392f - missionWidth * 0.5f);
-        Box(hud.Find("WaveBackdrop"), new Vector2(0.5f, 1), new Vector2(missionX, -18f - height * 0.5f), new Vector2(missionWidth, height));
-        Box(hud.Find("Wave"), new Vector2(0.5f, 1), new Vector2(missionX, -44), new Vector2(missionWidth - 56, 32));
-        Box(hud.Find("Encounter"), new Vector2(0.5f, 1), new Vector2(missionX, -92), new Vector2(missionWidth - 56, 62));
-        Box(hud.Find("Guidance"), new Vector2(0.5f, 1), new Vector2(missionX, -142), new Vector2(missionWidth - 56, 28));
-        float memoryY = showGuidance ? -170f : -142f;
-        Box(memory, new Vector2(0.5f, 1), new Vector2(missionX, memoryY), new Vector2(missionWidth - 56, 24));
-        Box(stage, new Vector2(0.5f, 1), new Vector2(missionX, memoryY), new Vector2(missionWidth - 56, 24));
+        float missionWidth = Mathf.Min(760f, Mathf.Max(480f, lastSize.x - 460f));
+        float missionX = 28f + missionWidth * 0.5f;
+        Vector2 topLeft = new Vector2(0, 1);
+        Box(hud.Find("WaveBackdrop"), topLeft, new Vector2(missionX, -20f - height * 0.5f), new Vector2(missionWidth, height));
+        Box(hud.Find("Wave"), topLeft, new Vector2(missionX, -46), new Vector2(missionWidth - 44, 34));
+        Box(hud.Find("Encounter"), topLeft, new Vector2(missionX, -101), new Vector2(missionWidth - 44, 72));
+        Box(hud.Find("Guidance"), topLeft, new Vector2(missionX, -160), new Vector2(missionWidth - 44, 34));
+        Box(memory, topLeft, new Vector2(missionX, -160), new Vector2(missionWidth - 44, 34));
+        Box(stage, topLeft, new Vector2(missionX, -160), new Vector2(missionWidth - 44, 34));
         float dock = Mathf.Min(606f, lastSize.x * 0.40f);
         float leftWidth = (dock - 14f) * 0.46f;
         float rightWidth = (dock - 14f) * 0.54f;
@@ -108,6 +123,68 @@ public sealed class BeachHUDLayout : MonoBehaviour
             new Vector2(0, -contextTop - (stacked ? 148f : 70f)),
             new Vector2(Mathf.Min(640, lastSize.x * 0.5f), 40)
         );
+    }
+
+    private void ApplyTaskStyle()
+    {
+        if (hud == null) return;
+        var backdrop = hud.Find("WaveBackdrop");
+        if (backdrop != null)
+        {
+            var image = backdrop.GetComponent<Image>();
+            image.sprite = Resources.Load<Sprite>("BeachCoastalKit/Surface");
+            image.type = Image.Type.Sliced;
+            image.color = new Color32(32, 49, 57, 235);
+            foreach (Transform child in backdrop)
+            {
+                child.gameObject.SetActive(false);
+            }
+
+            foreach (var depth in backdrop.GetComponents<BeachPanelDepth>())
+            {
+                depth.enabled = false;
+            }
+
+            foreach (var shadow in backdrop.GetComponents<Shadow>())
+            {
+                shadow.enabled = false;
+            }
+        }
+
+        var font = Resources.Load<TMP_FontAsset>("BeachDossier/NotoSansSC-Regular SDF");
+        TaskText(hud.Find("Wave"), font, 22f, new Color32(201, 216, 205, 255));
+        TaskText(hud.Find("Encounter"), font, 28f, new Color32(246, 239, 221, 255));
+        TaskText(hud.Find("Guidance"), font, 21f, new Color32(225, 201, 156, 255));
+        foreach (var banner in new[] { memory, stage })
+        {
+            if (banner == null) continue;
+            var image = banner.GetComponent<Image>();
+            if (image != null)
+            {
+                image.enabled = false;
+            }
+            var label = banner.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (label == null) continue;
+            TaskText(label.transform, font, 21f, new Color32(225, 201, 156, 255));
+            BeachUILayout.Region(label.rectTransform, Vector2.zero, Vector2.one);
+        }
+    }
+
+    private static void TaskText(Transform target, TMP_FontAsset font, float size, Color color)
+    {
+        if (target == null) return;
+        var label = target.GetComponent<TextMeshProUGUI>();
+        label.font = font;
+        label.fontSize = label.fontSizeMax = size;
+        label.fontSizeMin = size - 2f;
+        label.color = color;
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+        label.margin = Vector4.zero;
+        label.enableAutoSizing = true;
+        foreach (var shadow in target.GetComponents<Shadow>())
+        {
+            shadow.enabled = false;
+        }
     }
 
     private static float StepMissionHeight(float current, float target, float deltaTime)

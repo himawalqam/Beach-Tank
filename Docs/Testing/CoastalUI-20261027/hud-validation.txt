@@ -1,0 +1,1529 @@
+PASS (1600, 900) chapter=1/1 heading glyph bounds 1/3  登陆夺口 · 打开返程路
+PASS (1600, 900) chapter=1/1 action/progress glyph bounds <b>进入蓝圈占领通路信标</b> | <size=78%><color=#C9D8CD>守圈剩 4秒</color></size>
+PASS (1600, 900) chapter=1/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=1/1 task strip in safe area
+PASS (1600, 900) chapter=1/1 memory yields to guidance
+PASS (1600, 900) chapter=1/2 heading glyph bounds 2/3  运送补给 · 兑现开路成果
+PASS (1600, 900) chapter=1/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/1 · 限时 120秒</color></size>
+PASS (1600, 900) chapter=1/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=1/2 task strip in safe area
+PASS (1600, 900) chapter=1/2 memory yields to guidance
+PASS (1600, 900) chapter=1/3 heading glyph bounds 3/3  沿开出通路撤离
+PASS (1600, 900) chapter=1/3 action/progress glyph bounds <b>前往蓝色撤离区</b> | <size=78%><color=#C9D8CD>到达后自动启动</color></size>
+PASS (1600, 900) chapter=1/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=1/3 task strip in safe area
+PASS (1600, 900) chapter=1/3 memory yields to guidance
+PASS (1600, 900) chapter=2/1 heading glyph bounds 1/3  搬移电池 · 接通两站
+PASS (1600, 900) chapter=2/1 action/progress glyph bounds <b>走近电池并点击互动拾取</b> | <size=78%><color=#C9D8CD>已供电 0/2</color></size>
+PASS (1600, 900) chapter=2/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=2/1 task strip in safe area
+PASS (1600, 900) chapter=2/1 memory yields to guidance
+PASS (1600, 900) chapter=2/2 heading glyph bounds 2/3  守住当前供电中继
+PASS (1600, 900) chapter=2/2 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (1600, 900) chapter=2/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=2/2 task strip in safe area
+PASS (1600, 900) chapter=2/2 memory yields to guidance
+PASS (1600, 900) chapter=2/3 heading glyph bounds 3/3  携供电情报撤离
+PASS (1600, 900) chapter=2/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 100秒</color></size>
+PASS (1600, 900) chapter=2/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=2/3 task strip in safe area
+PASS (1600, 900) chapter=2/3 memory yields to guidance
+PASS (1600, 900) chapter=3/1 heading glyph bounds 1/3  侧击设施 · 破开盾墙
+PASS (1600, 900) chapter=3/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/1</color></size>
+PASS (1600, 900) chapter=3/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=3/1 task strip in safe area
+PASS (1600, 900) chapter=3/1 memory yields to guidance
+PASS (1600, 900) chapter=3/2 heading glyph bounds 2/3  抓住补给窗口取货
+PASS (1600, 900) chapter=3/2 action/progress glyph bounds <b>走近蓝箱拾取关键物资</b> | <size=78%><color=#C9D8CD>侧击盾卫打开取货窗口</color></size>
+PASS (1600, 900) chapter=3/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=3/2 task strip in safe area
+PASS (1600, 900) chapter=3/2 memory yields to guidance
+PASS (1600, 900) chapter=3/3 heading glyph bounds 3/3  带补给从侧口撤离
+PASS (1600, 900) chapter=3/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 100秒</color></size>
+PASS (1600, 900) chapter=3/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=3/3 task strip in safe area
+PASS (1600, 900) chapter=3/3 memory yields to guidance
+PASS (1600, 900) chapter=4/1 heading glyph bounds 1/3  引爆火药桶 · 拆炮位
+PASS (1600, 900) chapter=4/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (1600, 900) chapter=4/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=4/1 task strip in safe area
+PASS (1600, 900) chapter=4/1 memory yields to guidance
+PASS (1600, 900) chapter=4/2 heading glyph bounds 2/3  搬运炸药 · 送往转运仓库
+PASS (1600, 900) chapter=4/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 120秒</color></size>
+PASS (1600, 900) chapter=4/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=4/2 task strip in safe area
+PASS (1600, 900) chapter=4/2 memory yields to guidance
+PASS (1600, 900) chapter=4/3 heading glyph bounds 3/3  爆破破甲 · 迎战梦魇龙
+PASS (1600, 900) chapter=4/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1600, 900) chapter=4/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=4/3 task strip in safe area
+PASS (1600, 900) chapter=4/3 memory yields to guidance
+PASS (1600, 900) chapter=5/1 heading glyph bounds 1/3  躲单发光束 · 拆炮台
+PASS (1600, 900) chapter=5/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=5/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=5/1 task strip in safe area
+PASS (1600, 900) chapter=5/1 memory yields to guidance
+PASS (1600, 900) chapter=5/2 heading glyph bounds 2/3  诱导光束 · 击破电容
+PASS (1600, 900) chapter=5/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=5/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=5/2 task strip in safe area
+PASS (1600, 900) chapter=5/2 memory yields to guidance
+PASS (1600, 900) chapter=5/3 heading glyph bounds 3/3  抓住停火窗口 · 截指挥官
+PASS (1600, 900) chapter=5/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=5/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=5/3 task strip in safe area
+PASS (1600, 900) chapter=5/3 memory yields to guidance
+PASS (1600, 900) chapter=6/1 heading glyph bounds 1/3  取药送站 · 选择突破方式
+PASS (1600, 900) chapter=6/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=6/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=6/1 task strip in safe area
+PASS (1600, 900) chapter=6/1 memory yields to guidance
+PASS (1600, 900) chapter=6/2 heading glyph bounds 2/3  标记破坏者 · 提前拦截
+PASS (1600, 900) chapter=6/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=6/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=6/2 task strip in safe area
+PASS (1600, 900) chapter=6/2 memory yields to guidance
+PASS (1600, 900) chapter=6/3 heading glyph bounds 3/3  截住最后破坏者 · 发出信号
+PASS (1600, 900) chapter=6/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=6/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=6/3 task strip in safe area
+PASS (1600, 900) chapter=6/3 memory yields to guidance
+PASS (1600, 900) chapter=7/1 heading glyph bounds 1/3  联动设备 · 接通灯塔
+PASS (1600, 900) chapter=7/1 action/progress glyph bounds <b>靠近节点 A 并按住联动</b> | <size=78%><color=#C9D8CD>先 A 后 B</color></size>
+PASS (1600, 900) chapter=7/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=7/1 task strip in safe area
+PASS (1600, 900) chapter=7/1 memory yields to guidance
+PASS (1600, 900) chapter=7/2 heading glyph bounds 2/3  信号接力 · 穿过岸线
+PASS (1600, 900) chapter=7/2 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 100秒</color></size>
+PASS (1600, 900) chapter=7/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=7/2 task strip in safe area
+PASS (1600, 900) chapter=7/2 memory yields to guidance
+PASS (1600, 900) chapter=7/3 heading glyph bounds 3/3  守住最后的光 · 等待接应
+PASS (1600, 900) chapter=7/3 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (1600, 900) chapter=7/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=7/3 task strip in safe area
+PASS (1600, 900) chapter=7/3 memory yields to guidance
+PASS (1600, 900) chapter=8/1 heading glyph bounds 1/3  选择先断炮击或增援主网
+PASS (1600, 900) chapter=8/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=8/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=8/1 task strip in safe area
+PASS (1600, 900) chapter=8/1 memory yields to guidance
+PASS (1600, 900) chapter=8/2 heading glyph bounds 2/3  突破街口 · 应对剩余威胁
+PASS (1600, 900) chapter=8/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=8/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=8/2 task strip in safe area
+PASS (1600, 900) chapter=8/2 memory yields to guidance
+PASS (1600, 900) chapter=8/3 heading glyph bounds 3/3  利用断网成果 · 拆核心
+PASS (1600, 900) chapter=8/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=8/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=8/3 task strip in safe area
+PASS (1600, 900) chapter=8/3 memory yields to guidance
+PASS (1600, 900) chapter=9/1 heading glyph bounds 1/3  接应补给船 · 沿岸护航
+PASS (1600, 900) chapter=9/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (1600, 900) chapter=9/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=9/1 task strip in safe area
+PASS (1600, 900) chapter=9/1 memory yields to guidance
+PASS (1600, 900) chapter=9/2 heading glyph bounds 2/3  靠岸卸货 · 转运补给
+PASS (1600, 900) chapter=9/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 100秒</color></size>
+PASS (1600, 900) chapter=9/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=9/2 task strip in safe area
+PASS (1600, 900) chapter=9/2 memory yields to guidance
+PASS (1600, 900) chapter=9/3 heading glyph bounds 3/3  守住卸货终点
+PASS (1600, 900) chapter=9/3 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (1600, 900) chapter=9/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=9/3 task strip in safe area
+PASS (1600, 900) chapter=9/3 memory yields to guidance
+PASS (1600, 900) chapter=10/1 heading glyph bounds 1/3  拆封锁炮阵 · 打开入口
+PASS (1600, 900) chapter=10/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (1600, 900) chapter=10/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=10/1 task strip in safe area
+PASS (1600, 900) chapter=10/1 memory yields to guidance
+PASS (1600, 900) chapter=10/2 heading glyph bounds 2/3  占据据点 · 准备迎战
+PASS (1600, 900) chapter=10/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=10/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=10/2 task strip in safe area
+PASS (1600, 900) chapter=10/2 memory yields to guidance
+PASS (1600, 900) chapter=10/3 heading glyph bounds 3/3  诱导撞击 · 迎战梦魇龙
+PASS (1600, 900) chapter=10/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1600, 900) chapter=10/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=10/3 task strip in safe area
+PASS (1600, 900) chapter=10/3 memory yields to guidance
+PASS (1600, 900) chapter=11/1 heading glyph bounds 1/3  夺回潮位控制点
+PASS (1600, 900) chapter=11/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=11/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=11/1 task strip in safe area
+PASS (1600, 900) chapter=11/1 memory yields to guidance
+PASS (1600, 900) chapter=11/2 heading glyph bounds 2/3  看准潮位 · 选择岔路
+PASS (1600, 900) chapter=11/2 action/progress glyph bounds <b>选择一座桥并穿过</b> | <size=78%><color=#C9D8CD>主桥 / 海侧桥任选</color></size>
+PASS (1600, 900) chapter=11/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=11/2 task strip in safe area
+PASS (1600, 900) chapter=11/2 memory yields to guidance
+PASS (1600, 900) chapter=11/3 heading glyph bounds 3/3  避开潮头 · 稳住岸线
+PASS (1600, 900) chapter=11/3 action/progress glyph bounds <b>留在目标区域内生存</b> | <size=78%><color=#C9D8CD>坚持剩 1秒</color></size>
+PASS (1600, 900) chapter=11/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=11/3 task strip in safe area
+PASS (1600, 900) chapter=11/3 memory yields to guidance
+PASS (1600, 900) chapter=12/1 heading glyph bounds 1/3  找到密舱钥匙
+PASS (1600, 900) chapter=12/1 action/progress glyph bounds <b>走近蓝箱自动回收</b> | <size=78%><color=#C9D8CD>已完成 0/3</color></size>
+PASS (1600, 900) chapter=12/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=12/1 task strip in safe area
+PASS (1600, 900) chapter=12/1 memory yields to guidance
+PASS (1600, 900) chapter=12/2 heading glyph bounds 2/3  主动开舱 · 警报后返程
+PASS (1600, 900) chapter=12/2 action/progress glyph bounds <b>靠近货舱并点击互动取情报</b> | <size=78%><color=#C9D8CD>先观察返程路线</color></size>
+PASS (1600, 900) chapter=12/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=12/2 task strip in safe area
+PASS (1600, 900) chapter=12/2 memory yields to guidance
+PASS (1600, 900) chapter=12/3 heading glyph bounds 3/3  迎战密舱守卫 · 带回线索
+PASS (1600, 900) chapter=12/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1600, 900) chapter=12/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=12/3 task strip in safe area
+PASS (1600, 900) chapter=12/3 memory yields to guidance
+PASS (1600, 900) chapter=13/1 heading glyph bounds 1/3  接应船登陆 · 打开进城路
+PASS (1600, 900) chapter=13/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (1600, 900) chapter=13/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=13/1 task strip in safe area
+PASS (1600, 900) chapter=13/1 memory yields to guidance
+PASS (1600, 900) chapter=13/2 heading glyph bounds 2/3  启动诱敌信号 · 引开守卫
+PASS (1600, 900) chapter=13/2 action/progress glyph bounds <b>靠近信号器并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后绕过正面敌群</color></size>
+PASS (1600, 900) chapter=13/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=13/2 task strip in safe area
+PASS (1600, 900) chapter=13/2 memory yields to guidance
+PASS (1600, 900) chapter=13/3 heading glyph bounds 3/3  带密舱情报 · 从侧门入城
+PASS (1600, 900) chapter=13/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 120秒</color></size>
+PASS (1600, 900) chapter=13/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=13/3 task strip in safe area
+PASS (1600, 900) chapter=13/3 memory yields to guidance
+PASS (1600, 900) chapter=14/1 heading glyph bounds 1/3  拆除警报 · 减少支援
+PASS (1600, 900) chapter=14/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/4</color></size>
+PASS (1600, 900) chapter=14/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=14/1 task strip in safe area
+PASS (1600, 900) chapter=14/1 memory yields to guidance
+PASS (1600, 900) chapter=14/2 heading glyph bounds 2/3  追截撤退的通信官
+PASS (1600, 900) chapter=14/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=14/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=14/2 task strip in safe area
+PASS (1600, 900) chapter=14/2 memory yields to guidance
+PASS (1600, 900) chapter=14/3 heading glyph bounds 3/3  带回信号 · 恢复通讯
+PASS (1600, 900) chapter=14/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 85秒</color></size>
+PASS (1600, 900) chapter=14/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=14/3 task strip in safe area
+PASS (1600, 900) chapter=14/3 memory yields to guidance
+PASS (1600, 900) chapter=15/1 heading glyph bounds 1/3  读炮击预警 · 找安全口袋
+PASS (1600, 900) chapter=15/1 action/progress glyph bounds <b>留在目标区域内生存</b> | <size=78%><color=#C9D8CD>坚持剩 1秒</color></size>
+PASS (1600, 900) chapter=15/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=15/1 task strip in safe area
+PASS (1600, 900) chapter=15/1 memory yields to guidance
+PASS (1600, 900) chapter=15/2 heading glyph bounds 2/3  穿过安全区 · 关发生器
+PASS (1600, 900) chapter=15/2 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (1600, 900) chapter=15/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=15/2 task strip in safe area
+PASS (1600, 900) chapter=15/2 memory yields to guidance
+PASS (1600, 900) chapter=15/3 heading glyph bounds 3/3  抓间歇输出 · 击退灾厄龙
+PASS (1600, 900) chapter=15/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1600, 900) chapter=15/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=15/3 task strip in safe area
+PASS (1600, 900) chapter=15/3 memory yields to guidance
+PASS (1600, 900) chapter=16/1 heading glyph bounds 1/3  护送伤员船 · 接应救援
+PASS (1600, 900) chapter=16/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (1600, 900) chapter=16/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=16/1 task strip in safe area
+PASS (1600, 900) chapter=16/1 memory yields to guidance
+PASS (1600, 900) chapter=16/2 heading glyph bounds 2/3  运送物资 · 补给旅馆救护点
+PASS (1600, 900) chapter=16/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 115秒</color></size>
+PASS (1600, 900) chapter=16/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=16/2 task strip in safe area
+PASS (1600, 900) chapter=16/2 memory yields to guidance
+PASS (1600, 900) chapter=16/3 heading glyph bounds 3/3  穿过封锁 · 打开回港通道
+PASS (1600, 900) chapter=16/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 65秒</color></size>
+PASS (1600, 900) chapter=16/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=16/3 task strip in safe area
+PASS (1600, 900) chapter=16/3 memory yields to guidance
+PASS (1600, 900) chapter=17/1 heading glyph bounds 1/3  夺回集市制高点
+PASS (1600, 900) chapter=17/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 守圈剩 5秒</color></size>
+PASS (1600, 900) chapter=17/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=17/1 task strip in safe area
+PASS (1600, 900) chapter=17/1 memory yields to guidance
+PASS (1600, 900) chapter=17/2 heading glyph bounds 2/3  转攻为守 · 守住居民街口
+PASS (1600, 900) chapter=17/2 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (1600, 900) chapter=17/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=17/2 task strip in safe area
+PASS (1600, 900) chapter=17/2 memory yields to guidance
+PASS (1600, 900) chapter=17/3 heading glyph bounds 3/3  再占信标 · 稳住撤离防线
+PASS (1600, 900) chapter=17/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 8秒</color></size>
+PASS (1600, 900) chapter=17/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=17/3 task strip in safe area
+PASS (1600, 900) chapter=17/3 memory yields to guidance
+PASS (1600, 900) chapter=18/1 heading glyph bounds 1/3  拆压力锁 · 打开外门
+PASS (1600, 900) chapter=18/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/5</color></size>
+PASS (1600, 900) chapter=18/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=18/1 task strip in safe area
+PASS (1600, 900) chapter=18/1 memory yields to guidance
+PASS (1600, 900) chapter=18/2 heading glyph bounds 2/3  运通行芯片 · 接通内庭
+PASS (1600, 900) chapter=18/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 95秒</color></size>
+PASS (1600, 900) chapter=18/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=18/2 task strip in safe area
+PASS (1600, 900) chapter=18/2 memory yields to guidance
+PASS (1600, 900) chapter=18/3 heading glyph bounds 3/3  击退梦魇龙 · 打开内门
+PASS (1600, 900) chapter=18/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1600, 900) chapter=18/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=18/3 task strip in safe area
+PASS (1600, 900) chapter=18/3 memory yields to guidance
+PASS (1600, 900) chapter=19/1 heading glyph bounds 1/3  找回失散商队物资
+PASS (1600, 900) chapter=19/1 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 145秒</color></size>
+PASS (1600, 900) chapter=19/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=19/1 task strip in safe area
+PASS (1600, 900) chapter=19/1 memory yields to guidance
+PASS (1600, 900) chapter=19/2 heading glyph bounds 2/3  沿信号 · 追踪幸存者
+PASS (1600, 900) chapter=19/2 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 90秒</color></size>
+PASS (1600, 900) chapter=19/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=19/2 task strip in safe area
+PASS (1600, 900) chapter=19/2 memory yields to guidance
+PASS (1600, 900) chapter=19/3 heading glyph bounds 3/3  选择补给或支援 · 安全撤回
+PASS (1600, 900) chapter=19/3 action/progress glyph bounds <b>靠近支援点并点击互动选择</b> | <size=78%><color=#C9D8CD>左：情报弹药 · 右：治疗防护</color></size>
+PASS (1600, 900) chapter=19/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=19/3 task strip in safe area
+PASS (1600, 900) chapter=19/3 memory yields to guidance
+PASS (1600, 900) chapter=20/1 heading glyph bounds 1/3  夺供能点 · 接近龙巢
+PASS (1600, 900) chapter=20/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 8秒</color></size>
+PASS (1600, 900) chapter=20/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=20/1 task strip in safe area
+PASS (1600, 900) chapter=20/1 memory yields to guidance
+PASS (1600, 900) chapter=20/2 heading glyph bounds 2/3  选择补给或切断治疗链
+PASS (1600, 900) chapter=20/2 action/progress glyph bounds <b>靠近支援点并点击互动选择</b> | <size=78%><color=#C9D8CD>左：弹药 · 右：切断治疗</color></size>
+PASS (1600, 900) chapter=20/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=20/2 task strip in safe area
+PASS (1600, 900) chapter=20/2 memory yields to guidance
+PASS (1600, 900) chapter=20/3 heading glyph bounds 3/3  迎战噬魂龙 · 把握窗口
+PASS (1600, 900) chapter=20/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1600, 900) chapter=20/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=20/3 task strip in safe area
+PASS (1600, 900) chapter=20/3 memory yields to guidance
+PASS (1600, 900) chapter=21/1 heading glyph bounds 1/3  引光束 · 断开遗迹连接
+PASS (1600, 900) chapter=21/1 action/progress glyph bounds <b>射击或引导光束击毁节点</b> | <size=78%><color=#C9D8CD>已断开 0/2</color></size>
+PASS (1600, 900) chapter=21/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=21/1 task strip in safe area
+PASS (1600, 900) chapter=21/1 memory yields to guidance
+PASS (1600, 900) chapter=21/2 heading glyph bounds 2/3  拆供能核心 · 打开通路
+PASS (1600, 900) chapter=21/2 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/3</color></size>
+PASS (1600, 900) chapter=21/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=21/2 task strip in safe area
+PASS (1600, 900) chapter=21/2 memory yields to guidance
+PASS (1600, 900) chapter=21/3 heading glyph bounds 3/3  沿新通道 · 撤出遗迹
+PASS (1600, 900) chapter=21/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 80秒</color></size>
+PASS (1600, 900) chapter=21/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=21/3 task strip in safe area
+PASS (1600, 900) chapter=21/3 memory yields to guidance
+PASS (1600, 900) chapter=22/1 heading glyph bounds 1/3  修复装置 · 开通路线
+PASS (1600, 900) chapter=22/1 action/progress glyph bounds <b>靠近控制装置并按住抢修</b> | <size=78%><color=#C9D8CD>已抢修 0/2</color></size>
+PASS (1600, 900) chapter=22/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=22/1 task strip in safe area
+PASS (1600, 900) chapter=22/1 memory yields to guidance
+PASS (1600, 900) chapter=22/2 heading glyph bounds 2/3  穿过潮汐桥 · 突破追击
+PASS (1600, 900) chapter=22/2 action/progress glyph bounds <b>沿蓝色路标穿过潮汐桥</b> | <size=78%><color=#C9D8CD>已通过 0/0</color></size>
+PASS (1600, 900) chapter=22/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=22/2 task strip in safe area
+PASS (1600, 900) chapter=22/2 memory yields to guidance
+PASS (1600, 900) chapter=22/3 heading glyph bounds 3/3  启动出口 · 越过封锁
+PASS (1600, 900) chapter=22/3 action/progress glyph bounds <b>靠近装置并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后保护装置</color></size>
+PASS (1600, 900) chapter=22/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=22/3 task strip in safe area
+PASS (1600, 900) chapter=22/3 memory yields to guidance
+PASS (1600, 900) chapter=23/1 heading glyph bounds 1/3  连爆炮位 · 解除外层封锁
+PASS (1600, 900) chapter=23/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/5</color></size>
+PASS (1600, 900) chapter=23/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=23/1 task strip in safe area
+PASS (1600, 900) chapter=23/1 memory yields to guidance
+PASS (1600, 900) chapter=23/2 heading glyph bounds 2/3  开舱取供能图 · 警报后突围
+PASS (1600, 900) chapter=23/2 action/progress glyph bounds <b>靠近货舱并点击互动取情报</b> | <size=78%><color=#C9D8CD>先观察返程路线</color></size>
+PASS (1600, 900) chapter=23/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=23/2 task strip in safe area
+PASS (1600, 900) chapter=23/2 memory yields to guidance
+PASS (1600, 900) chapter=23/3 heading glyph bounds 3/3  击退军械库守卫 · 带回情报
+PASS (1600, 900) chapter=23/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1600, 900) chapter=23/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=23/3 task strip in safe area
+PASS (1600, 900) chapter=23/3 memory yields to guidance
+PASS (1600, 900) chapter=24/1 heading glyph bounds 1/3  清靠岸航路 · 护送居民船
+PASS (1600, 900) chapter=24/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (1600, 900) chapter=24/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=24/1 task strip in safe area
+PASS (1600, 900) chapter=24/1 memory yields to guidance
+PASS (1600, 900) chapter=24/2 heading glyph bounds 2/3  守登船口 · 启动撤离
+PASS (1600, 900) chapter=24/2 action/progress glyph bounds <b>靠近装置并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后保护装置</color></size>
+PASS (1600, 900) chapter=24/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=24/2 task strip in safe area
+PASS (1600, 900) chapter=24/2 memory yields to guidance
+PASS (1600, 900) chapter=24/3 heading glyph bounds 3/3  引离轰炸 · 击退救援灾厄龙
+PASS (1600, 900) chapter=24/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1600, 900) chapter=24/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=24/3 task strip in safe area
+PASS (1600, 900) chapter=24/3 memory yields to guidance
+PASS (1600, 900) chapter=25/1 heading glyph bounds 1/3  选择供能器 · 破甲停支援
+PASS (1600, 900) chapter=25/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=25/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=25/1 task strip in safe area
+PASS (1600, 900) chapter=25/1 memory yields to guidance
+PASS (1600, 900) chapter=25/2 heading glyph bounds 2/3  避横向轰击 · 重新占位
+PASS (1600, 900) chapter=25/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=25/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=25/2 task strip in safe area
+PASS (1600, 900) chapter=25/2 memory yields to guidance
+PASS (1600, 900) chapter=25/3 heading glyph bounds 3/3  终战击杀 · 关闭岛屿之心
+PASS (1600, 900) chapter=25/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1600, 900) chapter=25/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1600, 900) chapter=25/3 task strip in safe area
+PASS (1600, 900) chapter=25/3 memory yields to guidance
+PASS (1600, 900) nearest enemy bearing remains without objective marker
+PASS (1600, 900) marked objective keeps direction on pointer only
+PASS (1600, 900) memory shows when guidance is absent
+PASS (1600, 900) chapter memory glyph bounds 射供能器破甲停支援，关闭岛屿之心
+PASS (1600, 900) boss / escort / mission do not overlap
+PASS (1600, 900) target pointer avoids upper panels
+PASS (1600, 900) guidance folds to compact strip
+PASS (960, 540) chapter=1/1 heading glyph bounds 1/3  登陆夺口 · 打开返程路
+PASS (960, 540) chapter=1/1 action/progress glyph bounds <b>进入蓝圈占领通路信标</b> | <size=78%><color=#C9D8CD>守圈剩 4秒</color></size>
+PASS (960, 540) chapter=1/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=1/1 task strip in safe area
+PASS (960, 540) chapter=1/1 memory yields to guidance
+PASS (960, 540) chapter=1/2 heading glyph bounds 2/3  运送补给 · 兑现开路成果
+PASS (960, 540) chapter=1/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/1 · 限时 120秒</color></size>
+PASS (960, 540) chapter=1/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=1/2 task strip in safe area
+PASS (960, 540) chapter=1/2 memory yields to guidance
+PASS (960, 540) chapter=1/3 heading glyph bounds 3/3  沿开出通路撤离
+PASS (960, 540) chapter=1/3 action/progress glyph bounds <b>前往蓝色撤离区</b> | <size=78%><color=#C9D8CD>到达后自动启动</color></size>
+PASS (960, 540) chapter=1/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=1/3 task strip in safe area
+PASS (960, 540) chapter=1/3 memory yields to guidance
+PASS (960, 540) chapter=2/1 heading glyph bounds 1/3  搬移电池 · 接通两站
+PASS (960, 540) chapter=2/1 action/progress glyph bounds <b>走近电池并点击互动拾取</b> | <size=78%><color=#C9D8CD>已供电 0/2</color></size>
+PASS (960, 540) chapter=2/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=2/1 task strip in safe area
+PASS (960, 540) chapter=2/1 memory yields to guidance
+PASS (960, 540) chapter=2/2 heading glyph bounds 2/3  守住当前供电中继
+PASS (960, 540) chapter=2/2 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (960, 540) chapter=2/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=2/2 task strip in safe area
+PASS (960, 540) chapter=2/2 memory yields to guidance
+PASS (960, 540) chapter=2/3 heading glyph bounds 3/3  携供电情报撤离
+PASS (960, 540) chapter=2/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 100秒</color></size>
+PASS (960, 540) chapter=2/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=2/3 task strip in safe area
+PASS (960, 540) chapter=2/3 memory yields to guidance
+PASS (960, 540) chapter=3/1 heading glyph bounds 1/3  侧击设施 · 破开盾墙
+PASS (960, 540) chapter=3/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/1</color></size>
+PASS (960, 540) chapter=3/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=3/1 task strip in safe area
+PASS (960, 540) chapter=3/1 memory yields to guidance
+PASS (960, 540) chapter=3/2 heading glyph bounds 2/3  抓住补给窗口取货
+PASS (960, 540) chapter=3/2 action/progress glyph bounds <b>走近蓝箱拾取关键物资</b> | <size=78%><color=#C9D8CD>侧击盾卫打开取货窗口</color></size>
+PASS (960, 540) chapter=3/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=3/2 task strip in safe area
+PASS (960, 540) chapter=3/2 memory yields to guidance
+PASS (960, 540) chapter=3/3 heading glyph bounds 3/3  带补给从侧口撤离
+PASS (960, 540) chapter=3/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 100秒</color></size>
+PASS (960, 540) chapter=3/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=3/3 task strip in safe area
+PASS (960, 540) chapter=3/3 memory yields to guidance
+PASS (960, 540) chapter=4/1 heading glyph bounds 1/3  引爆火药桶 · 拆炮位
+PASS (960, 540) chapter=4/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (960, 540) chapter=4/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=4/1 task strip in safe area
+PASS (960, 540) chapter=4/1 memory yields to guidance
+PASS (960, 540) chapter=4/2 heading glyph bounds 2/3  搬运炸药 · 送往转运仓库
+PASS (960, 540) chapter=4/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 120秒</color></size>
+PASS (960, 540) chapter=4/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=4/2 task strip in safe area
+PASS (960, 540) chapter=4/2 memory yields to guidance
+PASS (960, 540) chapter=4/3 heading glyph bounds 3/3  爆破破甲 · 迎战梦魇龙
+PASS (960, 540) chapter=4/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (960, 540) chapter=4/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=4/3 task strip in safe area
+PASS (960, 540) chapter=4/3 memory yields to guidance
+PASS (960, 540) chapter=5/1 heading glyph bounds 1/3  躲单发光束 · 拆炮台
+PASS (960, 540) chapter=5/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=5/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=5/1 task strip in safe area
+PASS (960, 540) chapter=5/1 memory yields to guidance
+PASS (960, 540) chapter=5/2 heading glyph bounds 2/3  诱导光束 · 击破电容
+PASS (960, 540) chapter=5/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=5/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=5/2 task strip in safe area
+PASS (960, 540) chapter=5/2 memory yields to guidance
+PASS (960, 540) chapter=5/3 heading glyph bounds 3/3  抓住停火窗口 · 截指挥官
+PASS (960, 540) chapter=5/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=5/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=5/3 task strip in safe area
+PASS (960, 540) chapter=5/3 memory yields to guidance
+PASS (960, 540) chapter=6/1 heading glyph bounds 1/3  取药送站 · 选择突破方式
+PASS (960, 540) chapter=6/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=6/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=6/1 task strip in safe area
+PASS (960, 540) chapter=6/1 memory yields to guidance
+PASS (960, 540) chapter=6/2 heading glyph bounds 2/3  标记破坏者 · 提前拦截
+PASS (960, 540) chapter=6/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=6/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=6/2 task strip in safe area
+PASS (960, 540) chapter=6/2 memory yields to guidance
+PASS (960, 540) chapter=6/3 heading glyph bounds 3/3  截住最后破坏者 · 发出信号
+PASS (960, 540) chapter=6/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=6/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=6/3 task strip in safe area
+PASS (960, 540) chapter=6/3 memory yields to guidance
+PASS (960, 540) chapter=7/1 heading glyph bounds 1/3  联动设备 · 接通灯塔
+PASS (960, 540) chapter=7/1 action/progress glyph bounds <b>靠近节点 A 并按住联动</b> | <size=78%><color=#C9D8CD>先 A 后 B</color></size>
+PASS (960, 540) chapter=7/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=7/1 task strip in safe area
+PASS (960, 540) chapter=7/1 memory yields to guidance
+PASS (960, 540) chapter=7/2 heading glyph bounds 2/3  信号接力 · 穿过岸线
+PASS (960, 540) chapter=7/2 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 100秒</color></size>
+PASS (960, 540) chapter=7/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=7/2 task strip in safe area
+PASS (960, 540) chapter=7/2 memory yields to guidance
+PASS (960, 540) chapter=7/3 heading glyph bounds 3/3  守住最后的光 · 等待接应
+PASS (960, 540) chapter=7/3 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (960, 540) chapter=7/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=7/3 task strip in safe area
+PASS (960, 540) chapter=7/3 memory yields to guidance
+PASS (960, 540) chapter=8/1 heading glyph bounds 1/3  选择先断炮击或增援主网
+PASS (960, 540) chapter=8/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=8/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=8/1 task strip in safe area
+PASS (960, 540) chapter=8/1 memory yields to guidance
+PASS (960, 540) chapter=8/2 heading glyph bounds 2/3  突破街口 · 应对剩余威胁
+PASS (960, 540) chapter=8/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=8/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=8/2 task strip in safe area
+PASS (960, 540) chapter=8/2 memory yields to guidance
+PASS (960, 540) chapter=8/3 heading glyph bounds 3/3  利用断网成果 · 拆核心
+PASS (960, 540) chapter=8/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=8/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=8/3 task strip in safe area
+PASS (960, 540) chapter=8/3 memory yields to guidance
+PASS (960, 540) chapter=9/1 heading glyph bounds 1/3  接应补给船 · 沿岸护航
+PASS (960, 540) chapter=9/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (960, 540) chapter=9/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=9/1 task strip in safe area
+PASS (960, 540) chapter=9/1 memory yields to guidance
+PASS (960, 540) chapter=9/2 heading glyph bounds 2/3  靠岸卸货 · 转运补给
+PASS (960, 540) chapter=9/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 100秒</color></size>
+PASS (960, 540) chapter=9/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=9/2 task strip in safe area
+PASS (960, 540) chapter=9/2 memory yields to guidance
+PASS (960, 540) chapter=9/3 heading glyph bounds 3/3  守住卸货终点
+PASS (960, 540) chapter=9/3 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (960, 540) chapter=9/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=9/3 task strip in safe area
+PASS (960, 540) chapter=9/3 memory yields to guidance
+PASS (960, 540) chapter=10/1 heading glyph bounds 1/3  拆封锁炮阵 · 打开入口
+PASS (960, 540) chapter=10/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (960, 540) chapter=10/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=10/1 task strip in safe area
+PASS (960, 540) chapter=10/1 memory yields to guidance
+PASS (960, 540) chapter=10/2 heading glyph bounds 2/3  占据据点 · 准备迎战
+PASS (960, 540) chapter=10/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=10/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=10/2 task strip in safe area
+PASS (960, 540) chapter=10/2 memory yields to guidance
+PASS (960, 540) chapter=10/3 heading glyph bounds 3/3  诱导撞击 · 迎战梦魇龙
+PASS (960, 540) chapter=10/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (960, 540) chapter=10/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=10/3 task strip in safe area
+PASS (960, 540) chapter=10/3 memory yields to guidance
+PASS (960, 540) chapter=11/1 heading glyph bounds 1/3  夺回潮位控制点
+PASS (960, 540) chapter=11/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=11/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=11/1 task strip in safe area
+PASS (960, 540) chapter=11/1 memory yields to guidance
+PASS (960, 540) chapter=11/2 heading glyph bounds 2/3  看准潮位 · 选择岔路
+PASS (960, 540) chapter=11/2 action/progress glyph bounds <b>选择一座桥并穿过</b> | <size=78%><color=#C9D8CD>主桥 / 海侧桥任选</color></size>
+PASS (960, 540) chapter=11/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=11/2 task strip in safe area
+PASS (960, 540) chapter=11/2 memory yields to guidance
+PASS (960, 540) chapter=11/3 heading glyph bounds 3/3  避开潮头 · 稳住岸线
+PASS (960, 540) chapter=11/3 action/progress glyph bounds <b>留在目标区域内生存</b> | <size=78%><color=#C9D8CD>坚持剩 1秒</color></size>
+PASS (960, 540) chapter=11/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=11/3 task strip in safe area
+PASS (960, 540) chapter=11/3 memory yields to guidance
+PASS (960, 540) chapter=12/1 heading glyph bounds 1/3  找到密舱钥匙
+PASS (960, 540) chapter=12/1 action/progress glyph bounds <b>走近蓝箱自动回收</b> | <size=78%><color=#C9D8CD>已完成 0/3</color></size>
+PASS (960, 540) chapter=12/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=12/1 task strip in safe area
+PASS (960, 540) chapter=12/1 memory yields to guidance
+PASS (960, 540) chapter=12/2 heading glyph bounds 2/3  主动开舱 · 警报后返程
+PASS (960, 540) chapter=12/2 action/progress glyph bounds <b>靠近货舱并点击互动取情报</b> | <size=78%><color=#C9D8CD>先观察返程路线</color></size>
+PASS (960, 540) chapter=12/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=12/2 task strip in safe area
+PASS (960, 540) chapter=12/2 memory yields to guidance
+PASS (960, 540) chapter=12/3 heading glyph bounds 3/3  迎战密舱守卫 · 带回线索
+PASS (960, 540) chapter=12/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (960, 540) chapter=12/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=12/3 task strip in safe area
+PASS (960, 540) chapter=12/3 memory yields to guidance
+PASS (960, 540) chapter=13/1 heading glyph bounds 1/3  接应船登陆 · 打开进城路
+PASS (960, 540) chapter=13/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (960, 540) chapter=13/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=13/1 task strip in safe area
+PASS (960, 540) chapter=13/1 memory yields to guidance
+PASS (960, 540) chapter=13/2 heading glyph bounds 2/3  启动诱敌信号 · 引开守卫
+PASS (960, 540) chapter=13/2 action/progress glyph bounds <b>靠近信号器并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后绕过正面敌群</color></size>
+PASS (960, 540) chapter=13/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=13/2 task strip in safe area
+PASS (960, 540) chapter=13/2 memory yields to guidance
+PASS (960, 540) chapter=13/3 heading glyph bounds 3/3  带密舱情报 · 从侧门入城
+PASS (960, 540) chapter=13/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 120秒</color></size>
+PASS (960, 540) chapter=13/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=13/3 task strip in safe area
+PASS (960, 540) chapter=13/3 memory yields to guidance
+PASS (960, 540) chapter=14/1 heading glyph bounds 1/3  拆除警报 · 减少支援
+PASS (960, 540) chapter=14/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/4</color></size>
+PASS (960, 540) chapter=14/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=14/1 task strip in safe area
+PASS (960, 540) chapter=14/1 memory yields to guidance
+PASS (960, 540) chapter=14/2 heading glyph bounds 2/3  追截撤退的通信官
+PASS (960, 540) chapter=14/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=14/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=14/2 task strip in safe area
+PASS (960, 540) chapter=14/2 memory yields to guidance
+PASS (960, 540) chapter=14/3 heading glyph bounds 3/3  带回信号 · 恢复通讯
+PASS (960, 540) chapter=14/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 85秒</color></size>
+PASS (960, 540) chapter=14/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=14/3 task strip in safe area
+PASS (960, 540) chapter=14/3 memory yields to guidance
+PASS (960, 540) chapter=15/1 heading glyph bounds 1/3  读炮击预警 · 找安全口袋
+PASS (960, 540) chapter=15/1 action/progress glyph bounds <b>留在目标区域内生存</b> | <size=78%><color=#C9D8CD>坚持剩 1秒</color></size>
+PASS (960, 540) chapter=15/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=15/1 task strip in safe area
+PASS (960, 540) chapter=15/1 memory yields to guidance
+PASS (960, 540) chapter=15/2 heading glyph bounds 2/3  穿过安全区 · 关发生器
+PASS (960, 540) chapter=15/2 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (960, 540) chapter=15/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=15/2 task strip in safe area
+PASS (960, 540) chapter=15/2 memory yields to guidance
+PASS (960, 540) chapter=15/3 heading glyph bounds 3/3  抓间歇输出 · 击退灾厄龙
+PASS (960, 540) chapter=15/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (960, 540) chapter=15/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=15/3 task strip in safe area
+PASS (960, 540) chapter=15/3 memory yields to guidance
+PASS (960, 540) chapter=16/1 heading glyph bounds 1/3  护送伤员船 · 接应救援
+PASS (960, 540) chapter=16/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (960, 540) chapter=16/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=16/1 task strip in safe area
+PASS (960, 540) chapter=16/1 memory yields to guidance
+PASS (960, 540) chapter=16/2 heading glyph bounds 2/3  运送物资 · 补给旅馆救护点
+PASS (960, 540) chapter=16/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 115秒</color></size>
+PASS (960, 540) chapter=16/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=16/2 task strip in safe area
+PASS (960, 540) chapter=16/2 memory yields to guidance
+PASS (960, 540) chapter=16/3 heading glyph bounds 3/3  穿过封锁 · 打开回港通道
+PASS (960, 540) chapter=16/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 65秒</color></size>
+PASS (960, 540) chapter=16/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=16/3 task strip in safe area
+PASS (960, 540) chapter=16/3 memory yields to guidance
+PASS (960, 540) chapter=17/1 heading glyph bounds 1/3  夺回集市制高点
+PASS (960, 540) chapter=17/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 守圈剩 5秒</color></size>
+PASS (960, 540) chapter=17/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=17/1 task strip in safe area
+PASS (960, 540) chapter=17/1 memory yields to guidance
+PASS (960, 540) chapter=17/2 heading glyph bounds 2/3  转攻为守 · 守住居民街口
+PASS (960, 540) chapter=17/2 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (960, 540) chapter=17/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=17/2 task strip in safe area
+PASS (960, 540) chapter=17/2 memory yields to guidance
+PASS (960, 540) chapter=17/3 heading glyph bounds 3/3  再占信标 · 稳住撤离防线
+PASS (960, 540) chapter=17/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 8秒</color></size>
+PASS (960, 540) chapter=17/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=17/3 task strip in safe area
+PASS (960, 540) chapter=17/3 memory yields to guidance
+PASS (960, 540) chapter=18/1 heading glyph bounds 1/3  拆压力锁 · 打开外门
+PASS (960, 540) chapter=18/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/5</color></size>
+PASS (960, 540) chapter=18/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=18/1 task strip in safe area
+PASS (960, 540) chapter=18/1 memory yields to guidance
+PASS (960, 540) chapter=18/2 heading glyph bounds 2/3  运通行芯片 · 接通内庭
+PASS (960, 540) chapter=18/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 95秒</color></size>
+PASS (960, 540) chapter=18/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=18/2 task strip in safe area
+PASS (960, 540) chapter=18/2 memory yields to guidance
+PASS (960, 540) chapter=18/3 heading glyph bounds 3/3  击退梦魇龙 · 打开内门
+PASS (960, 540) chapter=18/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (960, 540) chapter=18/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=18/3 task strip in safe area
+PASS (960, 540) chapter=18/3 memory yields to guidance
+PASS (960, 540) chapter=19/1 heading glyph bounds 1/3  找回失散商队物资
+PASS (960, 540) chapter=19/1 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 145秒</color></size>
+PASS (960, 540) chapter=19/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=19/1 task strip in safe area
+PASS (960, 540) chapter=19/1 memory yields to guidance
+PASS (960, 540) chapter=19/2 heading glyph bounds 2/3  沿信号 · 追踪幸存者
+PASS (960, 540) chapter=19/2 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 90秒</color></size>
+PASS (960, 540) chapter=19/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=19/2 task strip in safe area
+PASS (960, 540) chapter=19/2 memory yields to guidance
+PASS (960, 540) chapter=19/3 heading glyph bounds 3/3  选择补给或支援 · 安全撤回
+PASS (960, 540) chapter=19/3 action/progress glyph bounds <b>靠近支援点并点击互动选择</b> | <size=78%><color=#C9D8CD>左：情报弹药 · 右：治疗防护</color></size>
+PASS (960, 540) chapter=19/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=19/3 task strip in safe area
+PASS (960, 540) chapter=19/3 memory yields to guidance
+PASS (960, 540) chapter=20/1 heading glyph bounds 1/3  夺供能点 · 接近龙巢
+PASS (960, 540) chapter=20/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 8秒</color></size>
+PASS (960, 540) chapter=20/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=20/1 task strip in safe area
+PASS (960, 540) chapter=20/1 memory yields to guidance
+PASS (960, 540) chapter=20/2 heading glyph bounds 2/3  选择补给或切断治疗链
+PASS (960, 540) chapter=20/2 action/progress glyph bounds <b>靠近支援点并点击互动选择</b> | <size=78%><color=#C9D8CD>左：弹药 · 右：切断治疗</color></size>
+PASS (960, 540) chapter=20/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=20/2 task strip in safe area
+PASS (960, 540) chapter=20/2 memory yields to guidance
+PASS (960, 540) chapter=20/3 heading glyph bounds 3/3  迎战噬魂龙 · 把握窗口
+PASS (960, 540) chapter=20/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (960, 540) chapter=20/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=20/3 task strip in safe area
+PASS (960, 540) chapter=20/3 memory yields to guidance
+PASS (960, 540) chapter=21/1 heading glyph bounds 1/3  引光束 · 断开遗迹连接
+PASS (960, 540) chapter=21/1 action/progress glyph bounds <b>射击或引导光束击毁节点</b> | <size=78%><color=#C9D8CD>已断开 0/2</color></size>
+PASS (960, 540) chapter=21/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=21/1 task strip in safe area
+PASS (960, 540) chapter=21/1 memory yields to guidance
+PASS (960, 540) chapter=21/2 heading glyph bounds 2/3  拆供能核心 · 打开通路
+PASS (960, 540) chapter=21/2 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/3</color></size>
+PASS (960, 540) chapter=21/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=21/2 task strip in safe area
+PASS (960, 540) chapter=21/2 memory yields to guidance
+PASS (960, 540) chapter=21/3 heading glyph bounds 3/3  沿新通道 · 撤出遗迹
+PASS (960, 540) chapter=21/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 80秒</color></size>
+PASS (960, 540) chapter=21/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=21/3 task strip in safe area
+PASS (960, 540) chapter=21/3 memory yields to guidance
+PASS (960, 540) chapter=22/1 heading glyph bounds 1/3  修复装置 · 开通路线
+PASS (960, 540) chapter=22/1 action/progress glyph bounds <b>靠近控制装置并按住抢修</b> | <size=78%><color=#C9D8CD>已抢修 0/2</color></size>
+PASS (960, 540) chapter=22/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=22/1 task strip in safe area
+PASS (960, 540) chapter=22/1 memory yields to guidance
+PASS (960, 540) chapter=22/2 heading glyph bounds 2/3  穿过潮汐桥 · 突破追击
+PASS (960, 540) chapter=22/2 action/progress glyph bounds <b>沿蓝色路标穿过潮汐桥</b> | <size=78%><color=#C9D8CD>已通过 0/0</color></size>
+PASS (960, 540) chapter=22/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=22/2 task strip in safe area
+PASS (960, 540) chapter=22/2 memory yields to guidance
+PASS (960, 540) chapter=22/3 heading glyph bounds 3/3  启动出口 · 越过封锁
+PASS (960, 540) chapter=22/3 action/progress glyph bounds <b>靠近装置并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后保护装置</color></size>
+PASS (960, 540) chapter=22/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=22/3 task strip in safe area
+PASS (960, 540) chapter=22/3 memory yields to guidance
+PASS (960, 540) chapter=23/1 heading glyph bounds 1/3  连爆炮位 · 解除外层封锁
+PASS (960, 540) chapter=23/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/5</color></size>
+PASS (960, 540) chapter=23/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=23/1 task strip in safe area
+PASS (960, 540) chapter=23/1 memory yields to guidance
+PASS (960, 540) chapter=23/2 heading glyph bounds 2/3  开舱取供能图 · 警报后突围
+PASS (960, 540) chapter=23/2 action/progress glyph bounds <b>靠近货舱并点击互动取情报</b> | <size=78%><color=#C9D8CD>先观察返程路线</color></size>
+PASS (960, 540) chapter=23/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=23/2 task strip in safe area
+PASS (960, 540) chapter=23/2 memory yields to guidance
+PASS (960, 540) chapter=23/3 heading glyph bounds 3/3  击退军械库守卫 · 带回情报
+PASS (960, 540) chapter=23/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (960, 540) chapter=23/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=23/3 task strip in safe area
+PASS (960, 540) chapter=23/3 memory yields to guidance
+PASS (960, 540) chapter=24/1 heading glyph bounds 1/3  清靠岸航路 · 护送居民船
+PASS (960, 540) chapter=24/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (960, 540) chapter=24/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=24/1 task strip in safe area
+PASS (960, 540) chapter=24/1 memory yields to guidance
+PASS (960, 540) chapter=24/2 heading glyph bounds 2/3  守登船口 · 启动撤离
+PASS (960, 540) chapter=24/2 action/progress glyph bounds <b>靠近装置并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后保护装置</color></size>
+PASS (960, 540) chapter=24/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=24/2 task strip in safe area
+PASS (960, 540) chapter=24/2 memory yields to guidance
+PASS (960, 540) chapter=24/3 heading glyph bounds 3/3  引离轰炸 · 击退救援灾厄龙
+PASS (960, 540) chapter=24/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (960, 540) chapter=24/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=24/3 task strip in safe area
+PASS (960, 540) chapter=24/3 memory yields to guidance
+PASS (960, 540) chapter=25/1 heading glyph bounds 1/3  选择供能器 · 破甲停支援
+PASS (960, 540) chapter=25/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=25/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=25/1 task strip in safe area
+PASS (960, 540) chapter=25/1 memory yields to guidance
+PASS (960, 540) chapter=25/2 heading glyph bounds 2/3  避横向轰击 · 重新占位
+PASS (960, 540) chapter=25/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=25/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=25/2 task strip in safe area
+PASS (960, 540) chapter=25/2 memory yields to guidance
+PASS (960, 540) chapter=25/3 heading glyph bounds 3/3  终战击杀 · 关闭岛屿之心
+PASS (960, 540) chapter=25/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (960, 540) chapter=25/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (960, 540) chapter=25/3 task strip in safe area
+PASS (960, 540) chapter=25/3 memory yields to guidance
+PASS (960, 540) nearest enemy bearing remains without objective marker
+PASS (960, 540) marked objective keeps direction on pointer only
+PASS (960, 540) memory shows when guidance is absent
+PASS (960, 540) chapter memory glyph bounds 射供能器破甲停支援，关闭岛屿之心
+PASS (960, 540) boss / escort / mission do not overlap
+PASS (960, 540) target pointer avoids upper panels
+PASS (960, 540) guidance folds to compact strip
+PASS (2400, 1080) chapter=1/1 heading glyph bounds 1/3  登陆夺口 · 打开返程路
+PASS (2400, 1080) chapter=1/1 action/progress glyph bounds <b>进入蓝圈占领通路信标</b> | <size=78%><color=#C9D8CD>守圈剩 4秒</color></size>
+PASS (2400, 1080) chapter=1/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=1/1 task strip in safe area
+PASS (2400, 1080) chapter=1/1 memory yields to guidance
+PASS (2400, 1080) chapter=1/2 heading glyph bounds 2/3  运送补给 · 兑现开路成果
+PASS (2400, 1080) chapter=1/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/1 · 限时 120秒</color></size>
+PASS (2400, 1080) chapter=1/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=1/2 task strip in safe area
+PASS (2400, 1080) chapter=1/2 memory yields to guidance
+PASS (2400, 1080) chapter=1/3 heading glyph bounds 3/3  沿开出通路撤离
+PASS (2400, 1080) chapter=1/3 action/progress glyph bounds <b>前往蓝色撤离区</b> | <size=78%><color=#C9D8CD>到达后自动启动</color></size>
+PASS (2400, 1080) chapter=1/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=1/3 task strip in safe area
+PASS (2400, 1080) chapter=1/3 memory yields to guidance
+PASS (2400, 1080) chapter=2/1 heading glyph bounds 1/3  搬移电池 · 接通两站
+PASS (2400, 1080) chapter=2/1 action/progress glyph bounds <b>走近电池并点击互动拾取</b> | <size=78%><color=#C9D8CD>已供电 0/2</color></size>
+PASS (2400, 1080) chapter=2/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=2/1 task strip in safe area
+PASS (2400, 1080) chapter=2/1 memory yields to guidance
+PASS (2400, 1080) chapter=2/2 heading glyph bounds 2/3  守住当前供电中继
+PASS (2400, 1080) chapter=2/2 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (2400, 1080) chapter=2/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=2/2 task strip in safe area
+PASS (2400, 1080) chapter=2/2 memory yields to guidance
+PASS (2400, 1080) chapter=2/3 heading glyph bounds 3/3  携供电情报撤离
+PASS (2400, 1080) chapter=2/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 100秒</color></size>
+PASS (2400, 1080) chapter=2/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=2/3 task strip in safe area
+PASS (2400, 1080) chapter=2/3 memory yields to guidance
+PASS (2400, 1080) chapter=3/1 heading glyph bounds 1/3  侧击设施 · 破开盾墙
+PASS (2400, 1080) chapter=3/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/1</color></size>
+PASS (2400, 1080) chapter=3/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=3/1 task strip in safe area
+PASS (2400, 1080) chapter=3/1 memory yields to guidance
+PASS (2400, 1080) chapter=3/2 heading glyph bounds 2/3  抓住补给窗口取货
+PASS (2400, 1080) chapter=3/2 action/progress glyph bounds <b>走近蓝箱拾取关键物资</b> | <size=78%><color=#C9D8CD>侧击盾卫打开取货窗口</color></size>
+PASS (2400, 1080) chapter=3/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=3/2 task strip in safe area
+PASS (2400, 1080) chapter=3/2 memory yields to guidance
+PASS (2400, 1080) chapter=3/3 heading glyph bounds 3/3  带补给从侧口撤离
+PASS (2400, 1080) chapter=3/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 100秒</color></size>
+PASS (2400, 1080) chapter=3/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=3/3 task strip in safe area
+PASS (2400, 1080) chapter=3/3 memory yields to guidance
+PASS (2400, 1080) chapter=4/1 heading glyph bounds 1/3  引爆火药桶 · 拆炮位
+PASS (2400, 1080) chapter=4/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (2400, 1080) chapter=4/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=4/1 task strip in safe area
+PASS (2400, 1080) chapter=4/1 memory yields to guidance
+PASS (2400, 1080) chapter=4/2 heading glyph bounds 2/3  搬运炸药 · 送往转运仓库
+PASS (2400, 1080) chapter=4/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 120秒</color></size>
+PASS (2400, 1080) chapter=4/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=4/2 task strip in safe area
+PASS (2400, 1080) chapter=4/2 memory yields to guidance
+PASS (2400, 1080) chapter=4/3 heading glyph bounds 3/3  爆破破甲 · 迎战梦魇龙
+PASS (2400, 1080) chapter=4/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (2400, 1080) chapter=4/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=4/3 task strip in safe area
+PASS (2400, 1080) chapter=4/3 memory yields to guidance
+PASS (2400, 1080) chapter=5/1 heading glyph bounds 1/3  躲单发光束 · 拆炮台
+PASS (2400, 1080) chapter=5/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=5/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=5/1 task strip in safe area
+PASS (2400, 1080) chapter=5/1 memory yields to guidance
+PASS (2400, 1080) chapter=5/2 heading glyph bounds 2/3  诱导光束 · 击破电容
+PASS (2400, 1080) chapter=5/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=5/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=5/2 task strip in safe area
+PASS (2400, 1080) chapter=5/2 memory yields to guidance
+PASS (2400, 1080) chapter=5/3 heading glyph bounds 3/3  抓住停火窗口 · 截指挥官
+PASS (2400, 1080) chapter=5/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=5/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=5/3 task strip in safe area
+PASS (2400, 1080) chapter=5/3 memory yields to guidance
+PASS (2400, 1080) chapter=6/1 heading glyph bounds 1/3  取药送站 · 选择突破方式
+PASS (2400, 1080) chapter=6/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=6/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=6/1 task strip in safe area
+PASS (2400, 1080) chapter=6/1 memory yields to guidance
+PASS (2400, 1080) chapter=6/2 heading glyph bounds 2/3  标记破坏者 · 提前拦截
+PASS (2400, 1080) chapter=6/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=6/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=6/2 task strip in safe area
+PASS (2400, 1080) chapter=6/2 memory yields to guidance
+PASS (2400, 1080) chapter=6/3 heading glyph bounds 3/3  截住最后破坏者 · 发出信号
+PASS (2400, 1080) chapter=6/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=6/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=6/3 task strip in safe area
+PASS (2400, 1080) chapter=6/3 memory yields to guidance
+PASS (2400, 1080) chapter=7/1 heading glyph bounds 1/3  联动设备 · 接通灯塔
+PASS (2400, 1080) chapter=7/1 action/progress glyph bounds <b>靠近节点 A 并按住联动</b> | <size=78%><color=#C9D8CD>先 A 后 B</color></size>
+PASS (2400, 1080) chapter=7/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=7/1 task strip in safe area
+PASS (2400, 1080) chapter=7/1 memory yields to guidance
+PASS (2400, 1080) chapter=7/2 heading glyph bounds 2/3  信号接力 · 穿过岸线
+PASS (2400, 1080) chapter=7/2 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 100秒</color></size>
+PASS (2400, 1080) chapter=7/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=7/2 task strip in safe area
+PASS (2400, 1080) chapter=7/2 memory yields to guidance
+PASS (2400, 1080) chapter=7/3 heading glyph bounds 3/3  守住最后的光 · 等待接应
+PASS (2400, 1080) chapter=7/3 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (2400, 1080) chapter=7/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=7/3 task strip in safe area
+PASS (2400, 1080) chapter=7/3 memory yields to guidance
+PASS (2400, 1080) chapter=8/1 heading glyph bounds 1/3  选择先断炮击或增援主网
+PASS (2400, 1080) chapter=8/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=8/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=8/1 task strip in safe area
+PASS (2400, 1080) chapter=8/1 memory yields to guidance
+PASS (2400, 1080) chapter=8/2 heading glyph bounds 2/3  突破街口 · 应对剩余威胁
+PASS (2400, 1080) chapter=8/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=8/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=8/2 task strip in safe area
+PASS (2400, 1080) chapter=8/2 memory yields to guidance
+PASS (2400, 1080) chapter=8/3 heading glyph bounds 3/3  利用断网成果 · 拆核心
+PASS (2400, 1080) chapter=8/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=8/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=8/3 task strip in safe area
+PASS (2400, 1080) chapter=8/3 memory yields to guidance
+PASS (2400, 1080) chapter=9/1 heading glyph bounds 1/3  接应补给船 · 沿岸护航
+PASS (2400, 1080) chapter=9/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (2400, 1080) chapter=9/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=9/1 task strip in safe area
+PASS (2400, 1080) chapter=9/1 memory yields to guidance
+PASS (2400, 1080) chapter=9/2 heading glyph bounds 2/3  靠岸卸货 · 转运补给
+PASS (2400, 1080) chapter=9/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 100秒</color></size>
+PASS (2400, 1080) chapter=9/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=9/2 task strip in safe area
+PASS (2400, 1080) chapter=9/2 memory yields to guidance
+PASS (2400, 1080) chapter=9/3 heading glyph bounds 3/3  守住卸货终点
+PASS (2400, 1080) chapter=9/3 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (2400, 1080) chapter=9/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=9/3 task strip in safe area
+PASS (2400, 1080) chapter=9/3 memory yields to guidance
+PASS (2400, 1080) chapter=10/1 heading glyph bounds 1/3  拆封锁炮阵 · 打开入口
+PASS (2400, 1080) chapter=10/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (2400, 1080) chapter=10/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=10/1 task strip in safe area
+PASS (2400, 1080) chapter=10/1 memory yields to guidance
+PASS (2400, 1080) chapter=10/2 heading glyph bounds 2/3  占据据点 · 准备迎战
+PASS (2400, 1080) chapter=10/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=10/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=10/2 task strip in safe area
+PASS (2400, 1080) chapter=10/2 memory yields to guidance
+PASS (2400, 1080) chapter=10/3 heading glyph bounds 3/3  诱导撞击 · 迎战梦魇龙
+PASS (2400, 1080) chapter=10/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (2400, 1080) chapter=10/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=10/3 task strip in safe area
+PASS (2400, 1080) chapter=10/3 memory yields to guidance
+PASS (2400, 1080) chapter=11/1 heading glyph bounds 1/3  夺回潮位控制点
+PASS (2400, 1080) chapter=11/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=11/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=11/1 task strip in safe area
+PASS (2400, 1080) chapter=11/1 memory yields to guidance
+PASS (2400, 1080) chapter=11/2 heading glyph bounds 2/3  看准潮位 · 选择岔路
+PASS (2400, 1080) chapter=11/2 action/progress glyph bounds <b>选择一座桥并穿过</b> | <size=78%><color=#C9D8CD>主桥 / 海侧桥任选</color></size>
+PASS (2400, 1080) chapter=11/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=11/2 task strip in safe area
+PASS (2400, 1080) chapter=11/2 memory yields to guidance
+PASS (2400, 1080) chapter=11/3 heading glyph bounds 3/3  避开潮头 · 稳住岸线
+PASS (2400, 1080) chapter=11/3 action/progress glyph bounds <b>留在目标区域内生存</b> | <size=78%><color=#C9D8CD>坚持剩 1秒</color></size>
+PASS (2400, 1080) chapter=11/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=11/3 task strip in safe area
+PASS (2400, 1080) chapter=11/3 memory yields to guidance
+PASS (2400, 1080) chapter=12/1 heading glyph bounds 1/3  找到密舱钥匙
+PASS (2400, 1080) chapter=12/1 action/progress glyph bounds <b>走近蓝箱自动回收</b> | <size=78%><color=#C9D8CD>已完成 0/3</color></size>
+PASS (2400, 1080) chapter=12/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=12/1 task strip in safe area
+PASS (2400, 1080) chapter=12/1 memory yields to guidance
+PASS (2400, 1080) chapter=12/2 heading glyph bounds 2/3  主动开舱 · 警报后返程
+PASS (2400, 1080) chapter=12/2 action/progress glyph bounds <b>靠近货舱并点击互动取情报</b> | <size=78%><color=#C9D8CD>先观察返程路线</color></size>
+PASS (2400, 1080) chapter=12/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=12/2 task strip in safe area
+PASS (2400, 1080) chapter=12/2 memory yields to guidance
+PASS (2400, 1080) chapter=12/3 heading glyph bounds 3/3  迎战密舱守卫 · 带回线索
+PASS (2400, 1080) chapter=12/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (2400, 1080) chapter=12/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=12/3 task strip in safe area
+PASS (2400, 1080) chapter=12/3 memory yields to guidance
+PASS (2400, 1080) chapter=13/1 heading glyph bounds 1/3  接应船登陆 · 打开进城路
+PASS (2400, 1080) chapter=13/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (2400, 1080) chapter=13/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=13/1 task strip in safe area
+PASS (2400, 1080) chapter=13/1 memory yields to guidance
+PASS (2400, 1080) chapter=13/2 heading glyph bounds 2/3  启动诱敌信号 · 引开守卫
+PASS (2400, 1080) chapter=13/2 action/progress glyph bounds <b>靠近信号器并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后绕过正面敌群</color></size>
+PASS (2400, 1080) chapter=13/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=13/2 task strip in safe area
+PASS (2400, 1080) chapter=13/2 memory yields to guidance
+PASS (2400, 1080) chapter=13/3 heading glyph bounds 3/3  带密舱情报 · 从侧门入城
+PASS (2400, 1080) chapter=13/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 120秒</color></size>
+PASS (2400, 1080) chapter=13/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=13/3 task strip in safe area
+PASS (2400, 1080) chapter=13/3 memory yields to guidance
+PASS (2400, 1080) chapter=14/1 heading glyph bounds 1/3  拆除警报 · 减少支援
+PASS (2400, 1080) chapter=14/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/4</color></size>
+PASS (2400, 1080) chapter=14/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=14/1 task strip in safe area
+PASS (2400, 1080) chapter=14/1 memory yields to guidance
+PASS (2400, 1080) chapter=14/2 heading glyph bounds 2/3  追截撤退的通信官
+PASS (2400, 1080) chapter=14/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=14/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=14/2 task strip in safe area
+PASS (2400, 1080) chapter=14/2 memory yields to guidance
+PASS (2400, 1080) chapter=14/3 heading glyph bounds 3/3  带回信号 · 恢复通讯
+PASS (2400, 1080) chapter=14/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 85秒</color></size>
+PASS (2400, 1080) chapter=14/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=14/3 task strip in safe area
+PASS (2400, 1080) chapter=14/3 memory yields to guidance
+PASS (2400, 1080) chapter=15/1 heading glyph bounds 1/3  读炮击预警 · 找安全口袋
+PASS (2400, 1080) chapter=15/1 action/progress glyph bounds <b>留在目标区域内生存</b> | <size=78%><color=#C9D8CD>坚持剩 1秒</color></size>
+PASS (2400, 1080) chapter=15/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=15/1 task strip in safe area
+PASS (2400, 1080) chapter=15/1 memory yields to guidance
+PASS (2400, 1080) chapter=15/2 heading glyph bounds 2/3  穿过安全区 · 关发生器
+PASS (2400, 1080) chapter=15/2 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (2400, 1080) chapter=15/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=15/2 task strip in safe area
+PASS (2400, 1080) chapter=15/2 memory yields to guidance
+PASS (2400, 1080) chapter=15/3 heading glyph bounds 3/3  抓间歇输出 · 击退灾厄龙
+PASS (2400, 1080) chapter=15/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (2400, 1080) chapter=15/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=15/3 task strip in safe area
+PASS (2400, 1080) chapter=15/3 memory yields to guidance
+PASS (2400, 1080) chapter=16/1 heading glyph bounds 1/3  护送伤员船 · 接应救援
+PASS (2400, 1080) chapter=16/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (2400, 1080) chapter=16/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=16/1 task strip in safe area
+PASS (2400, 1080) chapter=16/1 memory yields to guidance
+PASS (2400, 1080) chapter=16/2 heading glyph bounds 2/3  运送物资 · 补给旅馆救护点
+PASS (2400, 1080) chapter=16/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 115秒</color></size>
+PASS (2400, 1080) chapter=16/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=16/2 task strip in safe area
+PASS (2400, 1080) chapter=16/2 memory yields to guidance
+PASS (2400, 1080) chapter=16/3 heading glyph bounds 3/3  穿过封锁 · 打开回港通道
+PASS (2400, 1080) chapter=16/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 65秒</color></size>
+PASS (2400, 1080) chapter=16/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=16/3 task strip in safe area
+PASS (2400, 1080) chapter=16/3 memory yields to guidance
+PASS (2400, 1080) chapter=17/1 heading glyph bounds 1/3  夺回集市制高点
+PASS (2400, 1080) chapter=17/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 守圈剩 5秒</color></size>
+PASS (2400, 1080) chapter=17/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=17/1 task strip in safe area
+PASS (2400, 1080) chapter=17/1 memory yields to guidance
+PASS (2400, 1080) chapter=17/2 heading glyph bounds 2/3  转攻为守 · 守住居民街口
+PASS (2400, 1080) chapter=17/2 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (2400, 1080) chapter=17/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=17/2 task strip in safe area
+PASS (2400, 1080) chapter=17/2 memory yields to guidance
+PASS (2400, 1080) chapter=17/3 heading glyph bounds 3/3  再占信标 · 稳住撤离防线
+PASS (2400, 1080) chapter=17/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 8秒</color></size>
+PASS (2400, 1080) chapter=17/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=17/3 task strip in safe area
+PASS (2400, 1080) chapter=17/3 memory yields to guidance
+PASS (2400, 1080) chapter=18/1 heading glyph bounds 1/3  拆压力锁 · 打开外门
+PASS (2400, 1080) chapter=18/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/5</color></size>
+PASS (2400, 1080) chapter=18/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=18/1 task strip in safe area
+PASS (2400, 1080) chapter=18/1 memory yields to guidance
+PASS (2400, 1080) chapter=18/2 heading glyph bounds 2/3  运通行芯片 · 接通内庭
+PASS (2400, 1080) chapter=18/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 95秒</color></size>
+PASS (2400, 1080) chapter=18/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=18/2 task strip in safe area
+PASS (2400, 1080) chapter=18/2 memory yields to guidance
+PASS (2400, 1080) chapter=18/3 heading glyph bounds 3/3  击退梦魇龙 · 打开内门
+PASS (2400, 1080) chapter=18/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (2400, 1080) chapter=18/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=18/3 task strip in safe area
+PASS (2400, 1080) chapter=18/3 memory yields to guidance
+PASS (2400, 1080) chapter=19/1 heading glyph bounds 1/3  找回失散商队物资
+PASS (2400, 1080) chapter=19/1 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 145秒</color></size>
+PASS (2400, 1080) chapter=19/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=19/1 task strip in safe area
+PASS (2400, 1080) chapter=19/1 memory yields to guidance
+PASS (2400, 1080) chapter=19/2 heading glyph bounds 2/3  沿信号 · 追踪幸存者
+PASS (2400, 1080) chapter=19/2 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 90秒</color></size>
+PASS (2400, 1080) chapter=19/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=19/2 task strip in safe area
+PASS (2400, 1080) chapter=19/2 memory yields to guidance
+PASS (2400, 1080) chapter=19/3 heading glyph bounds 3/3  选择补给或支援 · 安全撤回
+PASS (2400, 1080) chapter=19/3 action/progress glyph bounds <b>靠近支援点并点击互动选择</b> | <size=78%><color=#C9D8CD>左：情报弹药 · 右：治疗防护</color></size>
+PASS (2400, 1080) chapter=19/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=19/3 task strip in safe area
+PASS (2400, 1080) chapter=19/3 memory yields to guidance
+PASS (2400, 1080) chapter=20/1 heading glyph bounds 1/3  夺供能点 · 接近龙巢
+PASS (2400, 1080) chapter=20/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 8秒</color></size>
+PASS (2400, 1080) chapter=20/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=20/1 task strip in safe area
+PASS (2400, 1080) chapter=20/1 memory yields to guidance
+PASS (2400, 1080) chapter=20/2 heading glyph bounds 2/3  选择补给或切断治疗链
+PASS (2400, 1080) chapter=20/2 action/progress glyph bounds <b>靠近支援点并点击互动选择</b> | <size=78%><color=#C9D8CD>左：弹药 · 右：切断治疗</color></size>
+PASS (2400, 1080) chapter=20/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=20/2 task strip in safe area
+PASS (2400, 1080) chapter=20/2 memory yields to guidance
+PASS (2400, 1080) chapter=20/3 heading glyph bounds 3/3  迎战噬魂龙 · 把握窗口
+PASS (2400, 1080) chapter=20/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (2400, 1080) chapter=20/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=20/3 task strip in safe area
+PASS (2400, 1080) chapter=20/3 memory yields to guidance
+PASS (2400, 1080) chapter=21/1 heading glyph bounds 1/3  引光束 · 断开遗迹连接
+PASS (2400, 1080) chapter=21/1 action/progress glyph bounds <b>射击或引导光束击毁节点</b> | <size=78%><color=#C9D8CD>已断开 0/2</color></size>
+PASS (2400, 1080) chapter=21/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=21/1 task strip in safe area
+PASS (2400, 1080) chapter=21/1 memory yields to guidance
+PASS (2400, 1080) chapter=21/2 heading glyph bounds 2/3  拆供能核心 · 打开通路
+PASS (2400, 1080) chapter=21/2 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/3</color></size>
+PASS (2400, 1080) chapter=21/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=21/2 task strip in safe area
+PASS (2400, 1080) chapter=21/2 memory yields to guidance
+PASS (2400, 1080) chapter=21/3 heading glyph bounds 3/3  沿新通道 · 撤出遗迹
+PASS (2400, 1080) chapter=21/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 80秒</color></size>
+PASS (2400, 1080) chapter=21/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=21/3 task strip in safe area
+PASS (2400, 1080) chapter=21/3 memory yields to guidance
+PASS (2400, 1080) chapter=22/1 heading glyph bounds 1/3  修复装置 · 开通路线
+PASS (2400, 1080) chapter=22/1 action/progress glyph bounds <b>靠近控制装置并按住抢修</b> | <size=78%><color=#C9D8CD>已抢修 0/2</color></size>
+PASS (2400, 1080) chapter=22/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=22/1 task strip in safe area
+PASS (2400, 1080) chapter=22/1 memory yields to guidance
+PASS (2400, 1080) chapter=22/2 heading glyph bounds 2/3  穿过潮汐桥 · 突破追击
+PASS (2400, 1080) chapter=22/2 action/progress glyph bounds <b>沿蓝色路标穿过潮汐桥</b> | <size=78%><color=#C9D8CD>已通过 0/0</color></size>
+PASS (2400, 1080) chapter=22/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=22/2 task strip in safe area
+PASS (2400, 1080) chapter=22/2 memory yields to guidance
+PASS (2400, 1080) chapter=22/3 heading glyph bounds 3/3  启动出口 · 越过封锁
+PASS (2400, 1080) chapter=22/3 action/progress glyph bounds <b>靠近装置并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后保护装置</color></size>
+PASS (2400, 1080) chapter=22/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=22/3 task strip in safe area
+PASS (2400, 1080) chapter=22/3 memory yields to guidance
+PASS (2400, 1080) chapter=23/1 heading glyph bounds 1/3  连爆炮位 · 解除外层封锁
+PASS (2400, 1080) chapter=23/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/5</color></size>
+PASS (2400, 1080) chapter=23/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=23/1 task strip in safe area
+PASS (2400, 1080) chapter=23/1 memory yields to guidance
+PASS (2400, 1080) chapter=23/2 heading glyph bounds 2/3  开舱取供能图 · 警报后突围
+PASS (2400, 1080) chapter=23/2 action/progress glyph bounds <b>靠近货舱并点击互动取情报</b> | <size=78%><color=#C9D8CD>先观察返程路线</color></size>
+PASS (2400, 1080) chapter=23/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=23/2 task strip in safe area
+PASS (2400, 1080) chapter=23/2 memory yields to guidance
+PASS (2400, 1080) chapter=23/3 heading glyph bounds 3/3  击退军械库守卫 · 带回情报
+PASS (2400, 1080) chapter=23/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (2400, 1080) chapter=23/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=23/3 task strip in safe area
+PASS (2400, 1080) chapter=23/3 memory yields to guidance
+PASS (2400, 1080) chapter=24/1 heading glyph bounds 1/3  清靠岸航路 · 护送居民船
+PASS (2400, 1080) chapter=24/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (2400, 1080) chapter=24/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=24/1 task strip in safe area
+PASS (2400, 1080) chapter=24/1 memory yields to guidance
+PASS (2400, 1080) chapter=24/2 heading glyph bounds 2/3  守登船口 · 启动撤离
+PASS (2400, 1080) chapter=24/2 action/progress glyph bounds <b>靠近装置并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后保护装置</color></size>
+PASS (2400, 1080) chapter=24/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=24/2 task strip in safe area
+PASS (2400, 1080) chapter=24/2 memory yields to guidance
+PASS (2400, 1080) chapter=24/3 heading glyph bounds 3/3  引离轰炸 · 击退救援灾厄龙
+PASS (2400, 1080) chapter=24/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (2400, 1080) chapter=24/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=24/3 task strip in safe area
+PASS (2400, 1080) chapter=24/3 memory yields to guidance
+PASS (2400, 1080) chapter=25/1 heading glyph bounds 1/3  选择供能器 · 破甲停支援
+PASS (2400, 1080) chapter=25/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=25/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=25/1 task strip in safe area
+PASS (2400, 1080) chapter=25/1 memory yields to guidance
+PASS (2400, 1080) chapter=25/2 heading glyph bounds 2/3  避横向轰击 · 重新占位
+PASS (2400, 1080) chapter=25/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=25/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=25/2 task strip in safe area
+PASS (2400, 1080) chapter=25/2 memory yields to guidance
+PASS (2400, 1080) chapter=25/3 heading glyph bounds 3/3  终战击杀 · 关闭岛屿之心
+PASS (2400, 1080) chapter=25/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (2400, 1080) chapter=25/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (2400, 1080) chapter=25/3 task strip in safe area
+PASS (2400, 1080) chapter=25/3 memory yields to guidance
+PASS (2400, 1080) nearest enemy bearing remains without objective marker
+PASS (2400, 1080) marked objective keeps direction on pointer only
+PASS (2400, 1080) memory shows when guidance is absent
+PASS (2400, 1080) chapter memory glyph bounds 射供能器破甲停支援，关闭岛屿之心
+PASS (2400, 1080) boss / escort / mission do not overlap
+PASS (2400, 1080) target pointer avoids upper panels
+PASS (2400, 1080) guidance folds to compact strip
+PASS (1440, 1080) chapter=1/1 heading glyph bounds 1/3  登陆夺口 · 打开返程路
+PASS (1440, 1080) chapter=1/1 action/progress glyph bounds <b>进入蓝圈占领通路信标</b> | <size=78%><color=#C9D8CD>守圈剩 4秒</color></size>
+PASS (1440, 1080) chapter=1/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=1/1 task strip in safe area
+PASS (1440, 1080) chapter=1/1 memory yields to guidance
+PASS (1440, 1080) chapter=1/2 heading glyph bounds 2/3  运送补给 · 兑现开路成果
+PASS (1440, 1080) chapter=1/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/1 · 限时 120秒</color></size>
+PASS (1440, 1080) chapter=1/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=1/2 task strip in safe area
+PASS (1440, 1080) chapter=1/2 memory yields to guidance
+PASS (1440, 1080) chapter=1/3 heading glyph bounds 3/3  沿开出通路撤离
+PASS (1440, 1080) chapter=1/3 action/progress glyph bounds <b>前往蓝色撤离区</b> | <size=78%><color=#C9D8CD>到达后自动启动</color></size>
+PASS (1440, 1080) chapter=1/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=1/3 task strip in safe area
+PASS (1440, 1080) chapter=1/3 memory yields to guidance
+PASS (1440, 1080) chapter=2/1 heading glyph bounds 1/3  搬移电池 · 接通两站
+PASS (1440, 1080) chapter=2/1 action/progress glyph bounds <b>走近电池并点击互动拾取</b> | <size=78%><color=#C9D8CD>已供电 0/2</color></size>
+PASS (1440, 1080) chapter=2/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=2/1 task strip in safe area
+PASS (1440, 1080) chapter=2/1 memory yields to guidance
+PASS (1440, 1080) chapter=2/2 heading glyph bounds 2/3  守住当前供电中继
+PASS (1440, 1080) chapter=2/2 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (1440, 1080) chapter=2/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=2/2 task strip in safe area
+PASS (1440, 1080) chapter=2/2 memory yields to guidance
+PASS (1440, 1080) chapter=2/3 heading glyph bounds 3/3  携供电情报撤离
+PASS (1440, 1080) chapter=2/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 100秒</color></size>
+PASS (1440, 1080) chapter=2/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=2/3 task strip in safe area
+PASS (1440, 1080) chapter=2/3 memory yields to guidance
+PASS (1440, 1080) chapter=3/1 heading glyph bounds 1/3  侧击设施 · 破开盾墙
+PASS (1440, 1080) chapter=3/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/1</color></size>
+PASS (1440, 1080) chapter=3/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=3/1 task strip in safe area
+PASS (1440, 1080) chapter=3/1 memory yields to guidance
+PASS (1440, 1080) chapter=3/2 heading glyph bounds 2/3  抓住补给窗口取货
+PASS (1440, 1080) chapter=3/2 action/progress glyph bounds <b>走近蓝箱拾取关键物资</b> | <size=78%><color=#C9D8CD>侧击盾卫打开取货窗口</color></size>
+PASS (1440, 1080) chapter=3/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=3/2 task strip in safe area
+PASS (1440, 1080) chapter=3/2 memory yields to guidance
+PASS (1440, 1080) chapter=3/3 heading glyph bounds 3/3  带补给从侧口撤离
+PASS (1440, 1080) chapter=3/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 100秒</color></size>
+PASS (1440, 1080) chapter=3/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=3/3 task strip in safe area
+PASS (1440, 1080) chapter=3/3 memory yields to guidance
+PASS (1440, 1080) chapter=4/1 heading glyph bounds 1/3  引爆火药桶 · 拆炮位
+PASS (1440, 1080) chapter=4/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (1440, 1080) chapter=4/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=4/1 task strip in safe area
+PASS (1440, 1080) chapter=4/1 memory yields to guidance
+PASS (1440, 1080) chapter=4/2 heading glyph bounds 2/3  搬运炸药 · 送往转运仓库
+PASS (1440, 1080) chapter=4/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 120秒</color></size>
+PASS (1440, 1080) chapter=4/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=4/2 task strip in safe area
+PASS (1440, 1080) chapter=4/2 memory yields to guidance
+PASS (1440, 1080) chapter=4/3 heading glyph bounds 3/3  爆破破甲 · 迎战梦魇龙
+PASS (1440, 1080) chapter=4/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1440, 1080) chapter=4/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=4/3 task strip in safe area
+PASS (1440, 1080) chapter=4/3 memory yields to guidance
+PASS (1440, 1080) chapter=5/1 heading glyph bounds 1/3  躲单发光束 · 拆炮台
+PASS (1440, 1080) chapter=5/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=5/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=5/1 task strip in safe area
+PASS (1440, 1080) chapter=5/1 memory yields to guidance
+PASS (1440, 1080) chapter=5/2 heading glyph bounds 2/3  诱导光束 · 击破电容
+PASS (1440, 1080) chapter=5/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=5/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=5/2 task strip in safe area
+PASS (1440, 1080) chapter=5/2 memory yields to guidance
+PASS (1440, 1080) chapter=5/3 heading glyph bounds 3/3  抓住停火窗口 · 截指挥官
+PASS (1440, 1080) chapter=5/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=5/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=5/3 task strip in safe area
+PASS (1440, 1080) chapter=5/3 memory yields to guidance
+PASS (1440, 1080) chapter=6/1 heading glyph bounds 1/3  取药送站 · 选择突破方式
+PASS (1440, 1080) chapter=6/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=6/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=6/1 task strip in safe area
+PASS (1440, 1080) chapter=6/1 memory yields to guidance
+PASS (1440, 1080) chapter=6/2 heading glyph bounds 2/3  标记破坏者 · 提前拦截
+PASS (1440, 1080) chapter=6/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=6/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=6/2 task strip in safe area
+PASS (1440, 1080) chapter=6/2 memory yields to guidance
+PASS (1440, 1080) chapter=6/3 heading glyph bounds 3/3  截住最后破坏者 · 发出信号
+PASS (1440, 1080) chapter=6/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=6/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=6/3 task strip in safe area
+PASS (1440, 1080) chapter=6/3 memory yields to guidance
+PASS (1440, 1080) chapter=7/1 heading glyph bounds 1/3  联动设备 · 接通灯塔
+PASS (1440, 1080) chapter=7/1 action/progress glyph bounds <b>靠近节点 A 并按住联动</b> | <size=78%><color=#C9D8CD>先 A 后 B</color></size>
+PASS (1440, 1080) chapter=7/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=7/1 task strip in safe area
+PASS (1440, 1080) chapter=7/1 memory yields to guidance
+PASS (1440, 1080) chapter=7/2 heading glyph bounds 2/3  信号接力 · 穿过岸线
+PASS (1440, 1080) chapter=7/2 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 100秒</color></size>
+PASS (1440, 1080) chapter=7/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=7/2 task strip in safe area
+PASS (1440, 1080) chapter=7/2 memory yields to guidance
+PASS (1440, 1080) chapter=7/3 heading glyph bounds 3/3  守住最后的光 · 等待接应
+PASS (1440, 1080) chapter=7/3 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (1440, 1080) chapter=7/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=7/3 task strip in safe area
+PASS (1440, 1080) chapter=7/3 memory yields to guidance
+PASS (1440, 1080) chapter=8/1 heading glyph bounds 1/3  选择先断炮击或增援主网
+PASS (1440, 1080) chapter=8/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=8/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=8/1 task strip in safe area
+PASS (1440, 1080) chapter=8/1 memory yields to guidance
+PASS (1440, 1080) chapter=8/2 heading glyph bounds 2/3  突破街口 · 应对剩余威胁
+PASS (1440, 1080) chapter=8/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=8/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=8/2 task strip in safe area
+PASS (1440, 1080) chapter=8/2 memory yields to guidance
+PASS (1440, 1080) chapter=8/3 heading glyph bounds 3/3  利用断网成果 · 拆核心
+PASS (1440, 1080) chapter=8/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=8/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=8/3 task strip in safe area
+PASS (1440, 1080) chapter=8/3 memory yields to guidance
+PASS (1440, 1080) chapter=9/1 heading glyph bounds 1/3  接应补给船 · 沿岸护航
+PASS (1440, 1080) chapter=9/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (1440, 1080) chapter=9/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=9/1 task strip in safe area
+PASS (1440, 1080) chapter=9/1 memory yields to guidance
+PASS (1440, 1080) chapter=9/2 heading glyph bounds 2/3  靠岸卸货 · 转运补给
+PASS (1440, 1080) chapter=9/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 100秒</color></size>
+PASS (1440, 1080) chapter=9/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=9/2 task strip in safe area
+PASS (1440, 1080) chapter=9/2 memory yields to guidance
+PASS (1440, 1080) chapter=9/3 heading glyph bounds 3/3  守住卸货终点
+PASS (1440, 1080) chapter=9/3 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (1440, 1080) chapter=9/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=9/3 task strip in safe area
+PASS (1440, 1080) chapter=9/3 memory yields to guidance
+PASS (1440, 1080) chapter=10/1 heading glyph bounds 1/3  拆封锁炮阵 · 打开入口
+PASS (1440, 1080) chapter=10/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (1440, 1080) chapter=10/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=10/1 task strip in safe area
+PASS (1440, 1080) chapter=10/1 memory yields to guidance
+PASS (1440, 1080) chapter=10/2 heading glyph bounds 2/3  占据据点 · 准备迎战
+PASS (1440, 1080) chapter=10/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=10/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=10/2 task strip in safe area
+PASS (1440, 1080) chapter=10/2 memory yields to guidance
+PASS (1440, 1080) chapter=10/3 heading glyph bounds 3/3  诱导撞击 · 迎战梦魇龙
+PASS (1440, 1080) chapter=10/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1440, 1080) chapter=10/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=10/3 task strip in safe area
+PASS (1440, 1080) chapter=10/3 memory yields to guidance
+PASS (1440, 1080) chapter=11/1 heading glyph bounds 1/3  夺回潮位控制点
+PASS (1440, 1080) chapter=11/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=11/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=11/1 task strip in safe area
+PASS (1440, 1080) chapter=11/1 memory yields to guidance
+PASS (1440, 1080) chapter=11/2 heading glyph bounds 2/3  看准潮位 · 选择岔路
+PASS (1440, 1080) chapter=11/2 action/progress glyph bounds <b>选择一座桥并穿过</b> | <size=78%><color=#C9D8CD>主桥 / 海侧桥任选</color></size>
+PASS (1440, 1080) chapter=11/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=11/2 task strip in safe area
+PASS (1440, 1080) chapter=11/2 memory yields to guidance
+PASS (1440, 1080) chapter=11/3 heading glyph bounds 3/3  避开潮头 · 稳住岸线
+PASS (1440, 1080) chapter=11/3 action/progress glyph bounds <b>留在目标区域内生存</b> | <size=78%><color=#C9D8CD>坚持剩 1秒</color></size>
+PASS (1440, 1080) chapter=11/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=11/3 task strip in safe area
+PASS (1440, 1080) chapter=11/3 memory yields to guidance
+PASS (1440, 1080) chapter=12/1 heading glyph bounds 1/3  找到密舱钥匙
+PASS (1440, 1080) chapter=12/1 action/progress glyph bounds <b>走近蓝箱自动回收</b> | <size=78%><color=#C9D8CD>已完成 0/3</color></size>
+PASS (1440, 1080) chapter=12/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=12/1 task strip in safe area
+PASS (1440, 1080) chapter=12/1 memory yields to guidance
+PASS (1440, 1080) chapter=12/2 heading glyph bounds 2/3  主动开舱 · 警报后返程
+PASS (1440, 1080) chapter=12/2 action/progress glyph bounds <b>靠近货舱并点击互动取情报</b> | <size=78%><color=#C9D8CD>先观察返程路线</color></size>
+PASS (1440, 1080) chapter=12/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=12/2 task strip in safe area
+PASS (1440, 1080) chapter=12/2 memory yields to guidance
+PASS (1440, 1080) chapter=12/3 heading glyph bounds 3/3  迎战密舱守卫 · 带回线索
+PASS (1440, 1080) chapter=12/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1440, 1080) chapter=12/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=12/3 task strip in safe area
+PASS (1440, 1080) chapter=12/3 memory yields to guidance
+PASS (1440, 1080) chapter=13/1 heading glyph bounds 1/3  接应船登陆 · 打开进城路
+PASS (1440, 1080) chapter=13/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (1440, 1080) chapter=13/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=13/1 task strip in safe area
+PASS (1440, 1080) chapter=13/1 memory yields to guidance
+PASS (1440, 1080) chapter=13/2 heading glyph bounds 2/3  启动诱敌信号 · 引开守卫
+PASS (1440, 1080) chapter=13/2 action/progress glyph bounds <b>靠近信号器并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后绕过正面敌群</color></size>
+PASS (1440, 1080) chapter=13/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=13/2 task strip in safe area
+PASS (1440, 1080) chapter=13/2 memory yields to guidance
+PASS (1440, 1080) chapter=13/3 heading glyph bounds 3/3  带密舱情报 · 从侧门入城
+PASS (1440, 1080) chapter=13/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 120秒</color></size>
+PASS (1440, 1080) chapter=13/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=13/3 task strip in safe area
+PASS (1440, 1080) chapter=13/3 memory yields to guidance
+PASS (1440, 1080) chapter=14/1 heading glyph bounds 1/3  拆除警报 · 减少支援
+PASS (1440, 1080) chapter=14/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/4</color></size>
+PASS (1440, 1080) chapter=14/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=14/1 task strip in safe area
+PASS (1440, 1080) chapter=14/1 memory yields to guidance
+PASS (1440, 1080) chapter=14/2 heading glyph bounds 2/3  追截撤退的通信官
+PASS (1440, 1080) chapter=14/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=14/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=14/2 task strip in safe area
+PASS (1440, 1080) chapter=14/2 memory yields to guidance
+PASS (1440, 1080) chapter=14/3 heading glyph bounds 3/3  带回信号 · 恢复通讯
+PASS (1440, 1080) chapter=14/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 85秒</color></size>
+PASS (1440, 1080) chapter=14/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=14/3 task strip in safe area
+PASS (1440, 1080) chapter=14/3 memory yields to guidance
+PASS (1440, 1080) chapter=15/1 heading glyph bounds 1/3  读炮击预警 · 找安全口袋
+PASS (1440, 1080) chapter=15/1 action/progress glyph bounds <b>留在目标区域内生存</b> | <size=78%><color=#C9D8CD>坚持剩 1秒</color></size>
+PASS (1440, 1080) chapter=15/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=15/1 task strip in safe area
+PASS (1440, 1080) chapter=15/1 memory yields to guidance
+PASS (1440, 1080) chapter=15/2 heading glyph bounds 2/3  穿过安全区 · 关发生器
+PASS (1440, 1080) chapter=15/2 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/2</color></size>
+PASS (1440, 1080) chapter=15/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=15/2 task strip in safe area
+PASS (1440, 1080) chapter=15/2 memory yields to guidance
+PASS (1440, 1080) chapter=15/3 heading glyph bounds 3/3  抓间歇输出 · 击退灾厄龙
+PASS (1440, 1080) chapter=15/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1440, 1080) chapter=15/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=15/3 task strip in safe area
+PASS (1440, 1080) chapter=15/3 memory yields to guidance
+PASS (1440, 1080) chapter=16/1 heading glyph bounds 1/3  护送伤员船 · 接应救援
+PASS (1440, 1080) chapter=16/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (1440, 1080) chapter=16/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=16/1 task strip in safe area
+PASS (1440, 1080) chapter=16/1 memory yields to guidance
+PASS (1440, 1080) chapter=16/2 heading glyph bounds 2/3  运送物资 · 补给旅馆救护点
+PASS (1440, 1080) chapter=16/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 115秒</color></size>
+PASS (1440, 1080) chapter=16/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=16/2 task strip in safe area
+PASS (1440, 1080) chapter=16/2 memory yields to guidance
+PASS (1440, 1080) chapter=16/3 heading glyph bounds 3/3  穿过封锁 · 打开回港通道
+PASS (1440, 1080) chapter=16/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/3 · 限时 65秒</color></size>
+PASS (1440, 1080) chapter=16/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=16/3 task strip in safe area
+PASS (1440, 1080) chapter=16/3 memory yields to guidance
+PASS (1440, 1080) chapter=17/1 heading glyph bounds 1/3  夺回集市制高点
+PASS (1440, 1080) chapter=17/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 守圈剩 5秒</color></size>
+PASS (1440, 1080) chapter=17/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=17/1 task strip in safe area
+PASS (1440, 1080) chapter=17/1 memory yields to guidance
+PASS (1440, 1080) chapter=17/2 heading glyph bounds 2/3  转攻为守 · 守住居民街口
+PASS (1440, 1080) chapter=17/2 action/progress glyph bounds <b>保护蓝色中继</b> | <size=78%><color=#C9D8CD>守住剩 1秒</color></size>
+PASS (1440, 1080) chapter=17/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=17/2 task strip in safe area
+PASS (1440, 1080) chapter=17/2 memory yields to guidance
+PASS (1440, 1080) chapter=17/3 heading glyph bounds 3/3  再占信标 · 稳住撤离防线
+PASS (1440, 1080) chapter=17/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 8秒</color></size>
+PASS (1440, 1080) chapter=17/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=17/3 task strip in safe area
+PASS (1440, 1080) chapter=17/3 memory yields to guidance
+PASS (1440, 1080) chapter=18/1 heading glyph bounds 1/3  拆压力锁 · 打开外门
+PASS (1440, 1080) chapter=18/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/5</color></size>
+PASS (1440, 1080) chapter=18/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=18/1 task strip in safe area
+PASS (1440, 1080) chapter=18/1 memory yields to guidance
+PASS (1440, 1080) chapter=18/2 heading glyph bounds 2/3  运通行芯片 · 接通内庭
+PASS (1440, 1080) chapter=18/2 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 限时 95秒</color></size>
+PASS (1440, 1080) chapter=18/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=18/2 task strip in safe area
+PASS (1440, 1080) chapter=18/2 memory yields to guidance
+PASS (1440, 1080) chapter=18/3 heading glyph bounds 3/3  击退梦魇龙 · 打开内门
+PASS (1440, 1080) chapter=18/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1440, 1080) chapter=18/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=18/3 task strip in safe area
+PASS (1440, 1080) chapter=18/3 memory yields to guidance
+PASS (1440, 1080) chapter=19/1 heading glyph bounds 1/3  找回失散商队物资
+PASS (1440, 1080) chapter=19/1 action/progress glyph bounds <b>走近蓝箱拾取物资</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 145秒</color></size>
+PASS (1440, 1080) chapter=19/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=19/1 task strip in safe area
+PASS (1440, 1080) chapter=19/1 memory yields to guidance
+PASS (1440, 1080) chapter=19/2 heading glyph bounds 2/3  沿信号 · 追踪幸存者
+PASS (1440, 1080) chapter=19/2 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 90秒</color></size>
+PASS (1440, 1080) chapter=19/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=19/2 task strip in safe area
+PASS (1440, 1080) chapter=19/2 memory yields to guidance
+PASS (1440, 1080) chapter=19/3 heading glyph bounds 3/3  选择补给或支援 · 安全撤回
+PASS (1440, 1080) chapter=19/3 action/progress glyph bounds <b>靠近支援点并点击互动选择</b> | <size=78%><color=#C9D8CD>左：情报弹药 · 右：治疗防护</color></size>
+PASS (1440, 1080) chapter=19/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=19/3 task strip in safe area
+PASS (1440, 1080) chapter=19/3 memory yields to guidance
+PASS (1440, 1080) chapter=20/1 heading glyph bounds 1/3  夺供能点 · 接近龙巢
+PASS (1440, 1080) chapter=20/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 8秒</color></size>
+PASS (1440, 1080) chapter=20/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=20/1 task strip in safe area
+PASS (1440, 1080) chapter=20/1 memory yields to guidance
+PASS (1440, 1080) chapter=20/2 heading glyph bounds 2/3  选择补给或切断治疗链
+PASS (1440, 1080) chapter=20/2 action/progress glyph bounds <b>靠近支援点并点击互动选择</b> | <size=78%><color=#C9D8CD>左：弹药 · 右：切断治疗</color></size>
+PASS (1440, 1080) chapter=20/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=20/2 task strip in safe area
+PASS (1440, 1080) chapter=20/2 memory yields to guidance
+PASS (1440, 1080) chapter=20/3 heading glyph bounds 3/3  迎战噬魂龙 · 把握窗口
+PASS (1440, 1080) chapter=20/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1440, 1080) chapter=20/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=20/3 task strip in safe area
+PASS (1440, 1080) chapter=20/3 memory yields to guidance
+PASS (1440, 1080) chapter=21/1 heading glyph bounds 1/3  引光束 · 断开遗迹连接
+PASS (1440, 1080) chapter=21/1 action/progress glyph bounds <b>射击或引导光束击毁节点</b> | <size=78%><color=#C9D8CD>已断开 0/2</color></size>
+PASS (1440, 1080) chapter=21/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=21/1 task strip in safe area
+PASS (1440, 1080) chapter=21/1 memory yields to guidance
+PASS (1440, 1080) chapter=21/2 heading glyph bounds 2/3  拆供能核心 · 打开通路
+PASS (1440, 1080) chapter=21/2 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/3</color></size>
+PASS (1440, 1080) chapter=21/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=21/2 task strip in safe area
+PASS (1440, 1080) chapter=21/2 memory yields to guidance
+PASS (1440, 1080) chapter=21/3 heading glyph bounds 3/3  沿新通道 · 撤出遗迹
+PASS (1440, 1080) chapter=21/3 action/progress glyph bounds <b>依次穿过蓝色路标</b> | <size=78%><color=#C9D8CD>已完成 0/4 · 限时 80秒</color></size>
+PASS (1440, 1080) chapter=21/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=21/3 task strip in safe area
+PASS (1440, 1080) chapter=21/3 memory yields to guidance
+PASS (1440, 1080) chapter=22/1 heading glyph bounds 1/3  修复装置 · 开通路线
+PASS (1440, 1080) chapter=22/1 action/progress glyph bounds <b>靠近控制装置并按住抢修</b> | <size=78%><color=#C9D8CD>已抢修 0/2</color></size>
+PASS (1440, 1080) chapter=22/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=22/1 task strip in safe area
+PASS (1440, 1080) chapter=22/1 memory yields to guidance
+PASS (1440, 1080) chapter=22/2 heading glyph bounds 2/3  穿过潮汐桥 · 突破追击
+PASS (1440, 1080) chapter=22/2 action/progress glyph bounds <b>沿蓝色路标穿过潮汐桥</b> | <size=78%><color=#C9D8CD>已通过 0/0</color></size>
+PASS (1440, 1080) chapter=22/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=22/2 task strip in safe area
+PASS (1440, 1080) chapter=22/2 memory yields to guidance
+PASS (1440, 1080) chapter=22/3 heading glyph bounds 3/3  启动出口 · 越过封锁
+PASS (1440, 1080) chapter=22/3 action/progress glyph bounds <b>靠近装置并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后保护装置</color></size>
+PASS (1440, 1080) chapter=22/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=22/3 task strip in safe area
+PASS (1440, 1080) chapter=22/3 memory yields to guidance
+PASS (1440, 1080) chapter=23/1 heading glyph bounds 1/3  连爆炮位 · 解除外层封锁
+PASS (1440, 1080) chapter=23/1 action/progress glyph bounds <b>射击摧毁蓝色设施</b> | <size=78%><color=#C9D8CD>已完成 0/5</color></size>
+PASS (1440, 1080) chapter=23/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=23/1 task strip in safe area
+PASS (1440, 1080) chapter=23/1 memory yields to guidance
+PASS (1440, 1080) chapter=23/2 heading glyph bounds 2/3  开舱取供能图 · 警报后突围
+PASS (1440, 1080) chapter=23/2 action/progress glyph bounds <b>靠近货舱并点击互动取情报</b> | <size=78%><color=#C9D8CD>先观察返程路线</color></size>
+PASS (1440, 1080) chapter=23/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=23/2 task strip in safe area
+PASS (1440, 1080) chapter=23/2 memory yields to guidance
+PASS (1440, 1080) chapter=23/3 heading glyph bounds 3/3  击退军械库守卫 · 带回情报
+PASS (1440, 1080) chapter=23/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1440, 1080) chapter=23/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=23/3 task strip in safe area
+PASS (1440, 1080) chapter=23/3 memory yields to guidance
+PASS (1440, 1080) chapter=24/1 heading glyph bounds 1/3  清靠岸航路 · 护送居民船
+PASS (1440, 1080) chapter=24/1 action/progress glyph bounds <b>沿蓝色岸线跟随船只</b> | <size=78%><color=#C9D8CD>前往码头接船</color></size>
+PASS (1440, 1080) chapter=24/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=24/1 task strip in safe area
+PASS (1440, 1080) chapter=24/1 memory yields to guidance
+PASS (1440, 1080) chapter=24/2 heading glyph bounds 2/3  守登船口 · 启动撤离
+PASS (1440, 1080) chapter=24/2 action/progress glyph bounds <b>靠近装置并点击互动启动</b> | <size=78%><color=#C9D8CD>启动后保护装置</color></size>
+PASS (1440, 1080) chapter=24/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=24/2 task strip in safe area
+PASS (1440, 1080) chapter=24/2 memory yields to guidance
+PASS (1440, 1080) chapter=24/3 heading glyph bounds 3/3  引离轰炸 · 击退救援灾厄龙
+PASS (1440, 1080) chapter=24/3 action/progress glyph bounds <b>瞄准并击败首领</b> | <size=78%><color=#C9D8CD>护卫无需全部击杀</color></size>
+PASS (1440, 1080) chapter=24/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=24/3 task strip in safe area
+PASS (1440, 1080) chapter=24/3 memory yields to guidance
+PASS (1440, 1080) chapter=25/1 heading glyph bounds 1/3  选择供能器 · 破甲停支援
+PASS (1440, 1080) chapter=25/1 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=25/1 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=25/1 task strip in safe area
+PASS (1440, 1080) chapter=25/1 memory yields to guidance
+PASS (1440, 1080) chapter=25/2 heading glyph bounds 2/3  避横向轰击 · 重新占位
+PASS (1440, 1080) chapter=25/2 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=25/2 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=25/2 task strip in safe area
+PASS (1440, 1080) chapter=25/2 memory yields to guidance
+PASS (1440, 1080) chapter=25/3 heading glyph bounds 3/3  终战击杀 · 关闭岛屿之心
+PASS (1440, 1080) chapter=25/3 action/progress glyph bounds <b>进入蓝圈并守住</b> | <size=78%><color=#C9D8CD>已完成 0/2 · 守圈剩 6秒</color></size>
+PASS (1440, 1080) chapter=25/3 guidance glyph bounds 留意周围敌人，利用掩体接近目标
+PASS (1440, 1080) chapter=25/3 task strip in safe area
+PASS (1440, 1080) chapter=25/3 memory yields to guidance
+PASS (1440, 1080) nearest enemy bearing remains without objective marker
+PASS (1440, 1080) marked objective keeps direction on pointer only
+PASS (1440, 1080) memory shows when guidance is absent
+PASS (1440, 1080) chapter memory glyph bounds 射供能器破甲停支援，关闭岛屿之心
+PASS (1440, 1080) boss / escort / mission do not overlap
+PASS (1440, 1080) target pointer avoids upper panels
+PASS (1440, 1080) guidance folds to compact strip
+SUMMARY checks=1528 failures=0; Edit Mode isolated mission view and 8 captures; no scene save

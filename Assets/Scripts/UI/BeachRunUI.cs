@@ -419,9 +419,9 @@ public sealed class BeachRunUI : MonoBehaviour
             label.overflowMode = TextOverflowModes.Ellipsis;
         }
 
-        encounterLabel.fontSize = encounterLabel.fontSizeMax = 26f;
-        encounterLabel.fontSizeMin = 20f;
-        encounterLabel.lineSpacing = 0f;
+        encounterLabel.fontSize = encounterLabel.fontSizeMax = 28f;
+        encounterLabel.fontSizeMin = 22f;
+        encounterLabel.lineSpacing = 7f;
     }
 
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
@@ -618,7 +618,7 @@ public sealed class BeachRunUI : MonoBehaviour
             guidanceSource = null;
             headingHint = "";
             string title = BeachChapterCatalog.Get(run.Chapter).StageTitle(run.Wave);
-            missionHeading = "阶段" + run.Wave + "/3 · " + title;
+            missionHeading = run.Wave + "/3  " + title;
             if (run.IsTacticalPrototype)
             {
                 missionHeading = "战术试玩 · 港口夺药";
@@ -689,8 +689,9 @@ public sealed class BeachRunUI : MonoBehaviour
             action = "先回到岸上迎敌";
         }
 
-        string promptText = hasPrompt ? "<color=#FFE0A0><b>现在 · " + action + "</b></color>\n<size=82%>" + progress
-            + (showDirection ? " · " + direction + " " + distance + "m" : "") + "</size>" : compactObjective + (showDirection ? " · " + direction + distance + "m" : "");
+        string promptText = hasPrompt ? "<b>" + action + "</b>\n<size=78%><color=#C9D8CD>" + progress
+            + (showDirection && !hasObjectiveMarker ? " · " + direction + " " + distance + "m" : "")
+            + "</color></size>" : compactObjective + (showDirection ? " · " + direction + distance + "m" : "");
         if (writtenPrompt != promptText)
         {
             writtenPrompt = promptText;
@@ -883,10 +884,10 @@ public sealed class BeachRunUI : MonoBehaviour
         writtenHeading = missionHeading;
         writtenHint = headingHint;
         writtenMissionCue = cue;
-        waveLabel.text = cue ? "<color=#FFE0A0><b>新目标</b></color> · " + missionHeading : missionHeading;
+        waveLabel.text = missionHeading;
         if (guidanceLabel != null)
         {
-            guidanceLabel.text = string.IsNullOrEmpty(headingHint) ? "" : "提示 · " + headingHint;
+            guidanceLabel.text = headingHint;
         }
     }
 

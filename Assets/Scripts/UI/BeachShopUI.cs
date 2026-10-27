@@ -300,7 +300,7 @@ public sealed class BeachShopUI : MonoBehaviour
                 status = p.OwnsCharacter(4) ? "铁卫专属 · 已获赠" : "解锁铁卫赠送";
             }
 
-            entries[i].GetComponentInChildren<TextMeshProUGUI>().text = (selected == i ? "<b>" + Title(k) + "</b>" : Title(k)) + "\n<size=76%>" + status + "</size>";
+            entries[i].GetComponentInChildren<TextMeshProUGUI>().text = "<b>" + Title(k) + "</b>\n<size=76%>" + status + "</size>";
             BeachUIVariant.State(entries[i], !owned, selected == i);
         }
 
@@ -394,7 +394,7 @@ public sealed class BeachShopUI : MonoBehaviour
         Region(equip.transform, 0.641f, 0.108f, 0.801f, 0.186f);
         Region(trial.transform, 0.811f, 0.108f, 0.971f, 0.186f);
         Region(upgrade.transform, 0.038f, 0.028f, 0.582f, 0.11f);
-        Region(equippedLabel.transform, 0.039f, 0.115f, 0.582f, 0.182f);
+        Region(equippedLabel.transform, 0.039f, 0.115f, 0.582f, 0.198f);
         Region(message.transform, 0.641f, 0.031f, 0.97f, 0.094f);
         if (presentation == null)
         {

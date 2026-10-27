@@ -30,13 +30,15 @@ public sealed class BeachShopPresentation : MonoBehaviour
     private TextMeshProUGUI crystalAmount;
     [SerializeField]
     private TextMeshProUGUI version;
-    private static readonly Color Ink = new Color32(15, 49, 68, 255);
-    private static readonly Color Gold = new Color32(238, 195, 112, 255);
-    private static readonly Color Mist = new Color32(216, 231, 225, 255);
+    private static readonly Color Ink = new Color32(41, 62, 72, 255);
+    private static readonly Color Gold = new Color32(214, 181, 124, 255);
+    private static readonly Color Mist = new Color32(223, 229, 217, 255);
     private Transform surface;
-    public static readonly Color Paper = new Color32(244, 240, 225, 255);
-    public static readonly Color Sea = new Color32(33, 87, 87, 255);
-    public static readonly Color Stock = new Color32(232, 228, 210, 255);
+    private Sprite flatSurface;
+    private Sprite flatOutline;
+    public static readonly Color Paper = new Color32(242, 236, 220, 255);
+    public static readonly Color Sea = new Color32(52, 88, 82, 255);
+    public static readonly Color Stock = new Color32(234, 229, 213, 255);
 
     public Sprite PaperButton => paperButton;
 
@@ -46,19 +48,19 @@ public sealed class BeachShopPresentation : MonoBehaviour
     {
         coinAmount.text = "金币 " + wallet.Coins;
         crystalAmount.text = "海晶 " + wallet.Crystals;
-        version.text = BeachRuntimeCapabilities.DeveloperVersion ? "开发测试配装" : "";
+        version.text = "";
         for (int i = 0; i < entryArt.Length && i < keys.Count; i++)
         {
             ShowArt(entryArt[i], keys[i]);
             var image = entryBackgrounds[i];
-            image.sprite = paperButton;
+            image.sprite = i == selected ? flatSurface : flatOutline;
             image.type = Image.Type.Sliced;
-            image.color = i == selected ? Sea : Color.white;
+            image.color = i == selected ? Sea : Paper;
             image.GetComponentInChildren<TextMeshProUGUI>().color = i == selected ? Paper : Ink;
             var artWell = image.transform.Find("ArtWell");
             if (artWell != null)
             {
-                artWell.GetComponent<Image>().color = i == selected ? new Color32(244, 225, 183, 255) : Mist;
+                artWell.GetComponent<Image>().color = i == selected ? Paper : Mist;
             }
             var outline = image.GetComponent<Outline>();
             if (outline != null)
@@ -71,10 +73,10 @@ public sealed class BeachShopPresentation : MonoBehaviour
         for (int i = 0; i < tabBackgrounds.Length; i++)
         {
             var image = tabBackgrounds[i];
-            image.sprite = paperButton;
+            image.sprite = flatSurface;
             image.type = Image.Type.Sliced;
-            image.color = i == tab ? Gold : new Color32(224, 231, 220, 255);
-            image.GetComponentInChildren<TextMeshProUGUI>().color = Ink;
+            image.color = i == tab ? Ink : Stock;
+            image.GetComponentInChildren<TextMeshProUGUI>().color = i == tab ? Paper : Ink;
             var outline = image.GetComponent<Outline>();
             if (outline != null)
             {
@@ -91,22 +93,22 @@ public sealed class BeachShopPresentation : MonoBehaviour
             surface = card;
         }
 
-        Region(card.Find("DetailArtSlot"), 0.655f, 0.52f, 0.955f, 0.754f);
+        Region(card.Find("DetailArtSlot"), 0.666f, 0.523f, 0.95f, 0.741f);
         Region(card.Find("Showcase"), 0.635f, 0.507f, 0.977f, 0.766f);
         Region(card.Find("HeaderCoinIcon"), 0.397f, 0.901f, 0.423f, 0.955f);
         Region(card.Find("HeaderCrystalIcon"), 0.587f, 0.901f, 0.613f, 0.955f);
         for (int i = 0; i < entryArt.Length; i++)
         {
             if (entryArt[i] == null) continue;
-            Region(entryArt[i].transform.parent, 0.025f, 0.14f, 0.338f, 0.86f);
-            Region(entryBackgrounds[i].transform.Find("ArtWell"), 0.018f, 0.10f, 0.345f, 0.90f);
+            Region(entryArt[i].transform.parent, 0.035f, 0.13f, 0.3f, 0.87f);
+            Region(entryBackgrounds[i].transform.Find("ArtWell"), 0.027f, 0.12f, 0.308f, 0.88f);
             var title = entryBackgrounds[i].GetComponentInChildren<TextMeshProUGUI>(true);
-            Region(title.transform, 0.373f, 0.08f, 0.974f, 0.92f);
-            title.fontSizeMax = compact ? 25 : 28;
-            title.fontSizeMin = 19;
+            Region(title.transform, 0.34f, 0.08f, 0.97f, 0.92f);
+            title.fontSizeMax = compact ? 26 : 29;
+            title.fontSizeMin = 20;
             title.fontSize = title.fontSizeMax;
             title.alignment = TextAlignmentOptions.MidlineLeft;
-            title.lineSpacing = 4;
+            title.lineSpacing = 6;
         }
 
         for (int i = 0; i < tabBackgrounds.Length; i++)
@@ -124,10 +126,27 @@ public sealed class BeachShopPresentation : MonoBehaviour
 
     private void BuildSurface(Transform card)
     {
+        flatSurface = Resources.Load<Sprite>("BeachCoastalKit/Surface");
+        flatOutline = Resources.Load<Sprite>("BeachCoastalKit/Outline");
         var root = card.GetComponent<Image>();
-        root.sprite = paperButton;
+        root.sprite = flatSurface;
         root.type = Image.Type.Sliced;
-        root.color = Color.white;
+        root.color = Paper;
+        foreach (var shadow in card.GetComponentsInChildren<Shadow>(true))
+        {
+            shadow.enabled = false;
+        }
+
+        foreach (var depth in card.GetComponentsInChildren<BeachPanelDepth>(true))
+        {
+            depth.enabled = false;
+        }
+
+        var regular = Resources.Load<TMP_FontAsset>("BeachDossier/NotoSansSC-Regular SDF");
+        foreach (var text in card.GetComponentsInChildren<TextMeshProUGUI>(true))
+        {
+            text.font = regular;
+        }
         foreach (string name in new[] { "LedgerTopRule", "LedgerDivider", "LedgerKit", "LedgerArtRule", "DetailMark", "LoadoutPaper" })
         {
             var old = card.Find(name);
@@ -135,7 +154,7 @@ public sealed class BeachShopPresentation : MonoBehaviour
         }
 
         Plate(card, "SupplyHeader", Ink, 0.012f, 0.873f, 0.988f, 0.988f);
-        Plate(card, "SupplyDisplay", Sea, 0.617f, 0.021f, 0.988f, 0.865f);
+        Plate(card, "SupplyDisplay", Stock, 0.617f, 0.021f, 0.988f, 0.865f);
         Plate(card, "Showcase", Mist, 0.635f, 0.507f, 0.977f, 0.766f);
         Plate(card, "SupplyKit", Mist, 0.022f, 0.025f, 0.6f, 0.192f);
         card.Find("SupplyDisplay").SetAsFirstSibling();
@@ -158,7 +177,7 @@ public sealed class BeachShopPresentation : MonoBehaviour
             if (icon != null)
             {
                 icon.gameObject.SetActive(true);
-                var art = icon.GetComponent<RawImage>() ?? icon.gameObject.AddComponent<RawImage>();
+                var art = icon.GetComponentInChildren<RawImage>(true) ?? icon.gameObject.AddComponent<RawImage>();
                 art.texture = equipmentAtlas;
                 art.uvRect = Cell(name == "HeaderCoinIcon" ? 13 : 14);
                 art.color = Color.white;
@@ -172,7 +191,7 @@ public sealed class BeachShopPresentation : MonoBehaviour
         var found = parent.Find(name);
         var image = found != null ? found.GetComponent<Image>() : new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         image.transform.SetParent(parent, false);
-        image.sprite = paperButton;
+        image.sprite = flatSurface;
         image.type = Image.Type.Sliced;
         image.color = color;
         image.raycastTarget = false;
@@ -183,24 +202,27 @@ public sealed class BeachShopPresentation : MonoBehaviour
     public void StyleActions(Button close, Button upgrade, Button purchase, Button crystals, Button equip, Button trial,
         TextMeshProUGUI title, TextMeshProUGUI description, TextMeshProUGUI kit, TextMeshProUGUI message)
     {
-        ActionStyle(close, tealButton, Sea, Paper);
-        ActionStyle(upgrade, paperButton, Gold, Ink);
-        ActionStyle(purchase, paperButton, Gold, Ink);
-        ActionStyle(crystals, paperButton, Mist, Ink);
-        ActionStyle(equip, paperButton, Gold, Ink);
-        ActionStyle(trial, paperButton, Mist, Ink);
-        title.color = description.color = Paper;
-        title.fontSize = title.fontSizeMax = 37;
+        ActionStyle(close, flatSurface, Sea, Paper);
+        ActionStyle(upgrade, flatSurface, Gold, Ink);
+        ActionStyle(purchase, flatSurface, Sea, Paper);
+        ActionStyle(crystals, flatOutline, Paper, Ink);
+        ActionStyle(equip, flatSurface, Sea, Paper);
+        ActionStyle(trial, flatOutline, Paper, Ink);
+        title.color = description.color = Ink;
+        title.fontSize = title.fontSizeMax = 34;
         title.fontSizeMin = 27;
         title.fontStyle = FontStyles.Bold;
         description.fontSize = description.fontSizeMax = 25;
         description.fontSizeMin = 20;
-        description.lineSpacing = 5;
+        description.lineSpacing = 7;
         description.alignment = TextAlignmentOptions.TopLeft;
         kit.color = Ink;
         kit.fontSize = kit.fontSizeMax = 24;
         kit.fontSizeMin = 19;
-        message.color = Paper;
+        kit.lineSpacing = 0;
+        kit.margin = Vector4.zero;
+        kit.alignment = TextAlignmentOptions.MidlineLeft;
+        message.color = Ink;
         var arrow = close.transform.Find("BackArrow");
         if (arrow != null) arrow.GetComponent<Graphic>().color = Paper;
     }
@@ -211,6 +233,12 @@ public sealed class BeachShopPresentation : MonoBehaviour
         image.sprite = sprite;
         image.type = Image.Type.Sliced;
         image.color = background;
+        var colors = button.colors;
+        colors.normalColor = Color.white;
+        colors.highlightedColor = new Color32(232, 238, 227, 255);
+        colors.pressedColor = new Color32(199, 215, 203, 255);
+        colors.disabledColor = new Color32(174, 181, 168, 170);
+        button.colors = colors;
         var title = button.GetComponentInChildren<TextMeshProUGUI>(true);
         title.color = foreground;
         title.fontStyle = FontStyles.Bold;
@@ -251,10 +279,6 @@ public sealed class BeachShopPresentation : MonoBehaviour
 
     public static Rect Cell(int index)
     {
-        // The source artwork crosses the nominal grid at the tool bag / lantern boundary.
-        // Use the actual illustration bounds so the featured lantern never includes its neighbour.
-        if (index == 8) return new Rect(29f / 1254f, 322f / 1254f, 326f / 1254f, 283f / 1254f);
-        if (index == 9) return new Rect(390f / 1254f, 315f / 1254f, 197f / 1254f, 312f / 1254f);
-        return new Rect(index % 4 * 0.25f + 0.0125f, (3 - index / 4) * 0.25f + 0.0125f, 0.225f, 0.225f);
+        return new Rect(index % 4 * 0.25f, (3 - index / 4) * 0.25f, 0.25f, 0.25f);
     }
 }

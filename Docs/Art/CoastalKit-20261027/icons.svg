@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      .ink{fill:#293e48}.sea{fill:#52847b}.sand{fill:#d6b57c}.paper{fill:#eee6d3}.mist{fill:#a8bdb2}
+      .line{fill:none;stroke:#293e48;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+      .light{fill:none;stroke:#eee6d3;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <!-- Equipment silhouettes use the same 3.5-unit contour and a five-ink palette. -->
+  <g transform="translate(0 0)">
+    <path class="sea" d="M24 45h60l16 13v27H24z"/><path class="line" d="M24 45h60l16 13v27H24z"/>
+    <path class="sand" d="M20 40h12v49H20zM88 50h14v39H88z"/><path class="line" d="M20 40h12v49H20zM88 50h14v39H88zM47 45v40M72 45v40"/>
+    <path class="paper" d="m53 57 14 8-14 8z"/>
+  </g>
+  <g transform="translate(128 0)">
+    <path class="sea" d="M37 34h43l16 30-16 31H37L22 64z"/><path class="line" d="M37 34h43l16 30-16 31H37L22 64z"/>
+    <path class="sand" d="M74 32h13l18 32-18 33H74l18-33z"/><path class="line" d="m74 32 18 32-18 33M87 32l18 32-18 33"/>
+    <g class="ink"><circle cx="48" cy="48" r="6"/><circle cx="40" cy="65" r="6"/><circle cx="48" cy="82" r="6"/><circle cx="66" cy="54" r="6"/><circle cx="66" cy="76" r="6"/></g>
+  </g>
+  <g transform="translate(256 0)">
+    <path class="sea" d="m24 43 65 8 10 13-10 21-65-8z"/><path class="line" d="m24 43 65 8 10 13-10 21-65-8z"/>
+    <path class="sand" d="M19 37h13v48H19zM86 46h15v43H86z"/><path class="line" d="M19 37h13v48H19zM86 46h15v43H86z"/>
+    <path class="ink" d="m43 53 30 4v7l-30-4zM43 67l30 4v7l-30-4z"/>
+  </g>
+  <g transform="translate(384 0)">
+    <path class="sand" d="M57 28v-7h14v7"/><circle class="sea" cx="64" cy="67" r="35"/><circle class="line" cx="64" cy="67" r="35"/>
+    <path class="light" d="M64 45v39M53 58h22M44 71c2 16 36 16 40 0M44 71l-2 10M84 71l2 10"/>
+    <circle class="paper" cx="64" cy="43" r="5"/><path class="line" d="M57 28v-7h14v7"/>
+  </g>
+  <g transform="translate(0 128)">
+    <path class="sea" d="M54 26h28l-5 25H58z"/><path class="line" d="M54 26h28l-5 25H58zM59 55l17 5-20 7 18 6-20 7"/>
+    <path class="sand" d="m50 81 28 3 13 17H26z"/><path class="line" d="m50 81 28 3 13 17H26z"/>
+    <path class="sea" d="m43 90-12 20h59l-8-20z"/><path class="line" d="m43 90-12 20h59l-8-20zM55 95l-4 10M70 95l3 10"/>
+    <path class="paper" d="M60 32h15v8H60z"/>
+  </g>
+  <g transform="translate(128 128)">
+    <path class="sea" d="m28 49 22-10 15 23 27 7 12 19-5 10H23l-3-15z"/><path class="line" d="m28 49 22-10 15 23 27 7 12 19-5 10H23l-3-15z"/>
+    <path class="sand" d="M22 87h80l-3 11H23z"/><path class="line" d="M22 87h80M39 54l17 17M48 51l17 17"/>
+    <path class="paper" d="m66 72 21 4 5 8H58z"/>
+  </g>
+  <g transform="translate(256 128)">
+    <path class="sea" d="M45 28h38l-6 40 20 9 6 21H27V83l18-15z"/><path class="line" d="M45 28h38l-6 40 20 9 6 21H27V83l18-15z"/>
+    <path class="sand" d="M27 94h76v10H27zM46 43h34v10H46z"/><path class="line" d="M27 94h76v10H27zM46 43h34v10H46z"/>
+    <path class="light" d="M51 76q8-10 16 0t16 0"/>
+  </g>
+  <g transform="translate(384 128)">
+    <path class="sea" d="M29 91V54a35 35 0 0 1 70 0v37H79V54a15 15 0 0 0-30 0v37z"/><path class="line" d="M29 91V54a35 35 0 0 1 70 0v37H79V54a15 15 0 0 0-30 0v37z"/>
+    <path class="sand" d="M28 78h22v21H28zM78 78h22v21H78z"/><path class="line" d="M28 78h22v21H28zM78 78h22v21H78z"/>
+    <path class="light" d="M58 28h12"/>
+  </g>
+  <g transform="translate(0 256)">
+    <path class="line" d="M47 48V35h34v13"/><path class="sand" d="m23 53 13-15 10 9-6 18z"/><path class="line" d="m23 53 13-15 10 9-6 18z"/>
+    <path class="sea" d="M24 49h80v50H24z"/><path class="line" d="M24 49h80v50H24zM24 67h80"/>
+    <path class="sand" d="M53 61h22v15H53z"/><path class="line" d="M53 61h22v15H53zM38 83v7M90 83v7"/>
+  </g>
+  <g transform="translate(128 256)">
+    <circle class="line" cx="64" cy="25" r="9"/><path class="sand" d="M48 39h32v9H48zM48 95h32v10H48z"/>
+    <path class="mist" d="m48 48-12 19 5 24 7 5h32l7-5 5-24-12-19z"/><path class="line" d="m48 48-12 19 5 24 7 5h32l7-5 5-24-12-19zM48 39h32v9H48zM48 95h32v10H48zM64 48v47M36 69h56"/>
+    <path class="paper" d="m49 56-6 11 3 16h10V56z"/>
+  </g>
+  <g transform="translate(256 256)">
+    <path class="sand" d="m48 48 16-25 16 25v51H48z"/><path class="line" d="m48 48 16-25 16 25v51H48zM48 53h32M44 98h40"/>
+    <path class="sea" d="M48 54h32v34H48z"/><path class="line" d="M48 54h32v34H48z"/>
+  </g>
+  <g transform="translate(384 256)">
+    <path class="sea" d="m64 23 34 13v30q0 25-34 42Q30 91 30 66V36z"/><path class="line" d="m64 23 34 13v30q0 25-34 42Q30 91 30 66V36z"/>
+    <path class="sand" d="m64 33 23 9v24q0 18-23 31z"/>
+  </g>
+  <g transform="translate(0 384)">
+    <path class="sea" d="m55 22 18 0 4 13 10 6 13-3 9 16-9 11v11l9 11-9 16-13-3-10 6-4 13H55l-4-13-10-6-13 3-9-16 9-11V65l-9-11 9-16 13 3 10-6z" transform="translate(0 -7) scale(1 .95)"/>
+    <circle class="paper" cx="64" cy="61" r="19"/><circle class="line" cx="64" cy="61" r="19"/>
+  </g>
+  <g transform="translate(128 384)">
+    <circle class="sand" cx="64" cy="64" r="37"/><circle class="line" cx="64" cy="64" r="37"/><circle class="line" cx="64" cy="64" r="27"/>
+    <path class="line" d="M46 65q9-16 18-2t18-2M49 77q8-11 16-2t14-1"/>
+  </g>
+  <g transform="translate(256 384)">
+    <path class="sea" d="m64 22 28 26-9 46-33 13-18-47z"/><path class="line" d="m64 22 28 26-9 46-33 13-18-47z"/>
+    <path class="mist" d="m64 22 8 39-22 46-18-47z"/><path class="line" d="m32 60 40 1 20-13M64 22l8 39 11 33M50 107l22-46"/>
+  </g>
+  <g transform="translate(384 384)">
+    <path class="sea" d="M17 99q47-24 94 0z"/><path class="line" d="M60 90q10-31 9-53M69 38q-23-25-39 0 23-8 39 0M69 38q16-28 34-7-21-2-34 7M69 38q-27-5-27 19 9-12 27-19M69 38q25 0 27 22-9-15-27-22"/>
+  </g>
+</svg>
