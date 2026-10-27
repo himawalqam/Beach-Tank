@@ -186,6 +186,7 @@ public sealed class BeachRunUI : MonoBehaviour
     private int shownCrystals = -1;
 
     public bool AdPlaceholderOpen => adPanel != null && adPanel.activeSelf;
+    public bool HasTutorialGuidance => !string.IsNullOrEmpty(tutorialSource);
 
     public bool AmmoOnlySupply { get; private set; }
 
@@ -419,9 +420,9 @@ public sealed class BeachRunUI : MonoBehaviour
             label.overflowMode = TextOverflowModes.Ellipsis;
         }
 
-        encounterLabel.fontSize = encounterLabel.fontSizeMax = 28f;
-        encounterLabel.fontSizeMin = 22f;
-        encounterLabel.lineSpacing = 7f;
+        encounterLabel.fontSize = encounterLabel.fontSizeMax = 36f;
+        encounterLabel.fontSizeMin = 30f;
+        encounterLabel.lineSpacing = 3f;
     }
 
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
@@ -430,6 +431,11 @@ public sealed class BeachRunUI : MonoBehaviour
         if (campaignUI != null)
         {
             campaignUI.ShowRun(run, controller != null ? controller.CampaignCleared : BeachCampaignCatalog.HighestCleared(null, progress));
+            var mission = controller != null ? controller.InteractionMission : null;
+            if (run.Phase == BeachRunPhase.Paused && mission != null)
+            {
+                campaignUI.ShowPauseObjective(run, mission.Prompt, mission.ObjectiveHelp, guidanceSource);
+            }
         }
 
         if (run.Phase == BeachRunPhase.Combat || run.Phase == BeachRunPhase.Menu)
@@ -677,8 +683,8 @@ public sealed class BeachRunUI : MonoBehaviour
             distance = Mathf.CeilToInt(delta.magnitude);
         }
 
-        string action = hasPrompt ? prompt.Action : compactObjective;
-        string progress = hasPrompt ? prompt.Progress : "";
+        string action = hasPrompt ? CompactMissionAction(prompt.Action) : compactObjective;
+        string progress = hasPrompt ? CompactMissionProgress(prompt.Progress) : "";
         if (hasPrompt && string.IsNullOrEmpty(progress))
         {
             progress = "剩余敌人 " + (living + pending) + (pending > 0 ? " · 待登陆 " + pending : "");
@@ -689,13 +695,60 @@ public sealed class BeachRunUI : MonoBehaviour
             action = "先回到岸上迎敌";
         }
 
-        string promptText = hasPrompt ? "<b>" + action + "</b>\n<size=78%><color=#C9D8CD>" + progress
+        string promptText = hasPrompt ? "<b>" + action + "</b>\n<size=72%><color=#C9D8CD>" + progress
             + (showDirection && !hasObjectiveMarker ? " · " + direction + " " + distance + "m" : "")
             + "</color></size>" : compactObjective + (showDirection ? " · " + direction + distance + "m" : "");
         if (writtenPrompt != promptText)
         {
             writtenPrompt = promptText;
             encounterLabel.text = promptText;
+        }
+    }
+
+    private static string CompactMissionProgress(string progress)
+    {
+        return (progress ?? "").Replace("已完成 ", "").Replace("守圈剩 ", "守点 ")
+            .Replace("守住剩 ", "保护 ").Replace("坚持剩 ", "坚持 ").Replace("已供电 ", "供电 ")
+            .Replace("已断开 ", "断开 ").Replace("已摧毁 ", "摧毁 ").Replace(" · 限时 ", " · 限时")
+            .Replace("左：", "左").Replace("右：", "右").Replace(" · 右", " / 右");
+    }
+
+    private static string CompactMissionAction(string action)
+    {
+        switch (action)
+        {
+            case "走近电池并点击互动拾取":
+                return "点击互动拾取电池";
+            case "靠近供电站并按住安装":
+                return "按住互动安装电池";
+            case "靠近货舱并点击互动取情报":
+                return "点击互动取出情报";
+            case "靠近信号器并点击互动启动":
+                return "点击互动启动信号器";
+            case "靠近支援点并点击互动选择":
+                return "点击互动选择支援";
+            case "射击或引导光束击毁节点":
+                return "摧毁标记的能量节点";
+            case "靠近控制装置并按住抢修":
+                return "按住互动抢修装置";
+            case "靠近装置并点击互动启动":
+                return "点击互动启动装置";
+            case "赶往侧翼并点击互动开路":
+                return "点击互动打开通路";
+            case "留在蓝色撤离区内等待启动":
+                return "留在撤离区等待启动";
+            case "靠近主网接口并点击互动":
+                return "点击互动切断主网";
+            case "靠近物资并点击互动取回":
+                return "点击互动取回物资";
+            case "靠近节点 A 并按住联动":
+                return "按住互动联动 A";
+            case "靠近节点 B 并按住联动":
+                return "按住互动联动 B";
+            case "出口已开 · 走到蓝色路标":
+                return "出口已开，撤离";
+            default:
+                return action;
         }
     }
 
@@ -884,7 +937,7 @@ public sealed class BeachRunUI : MonoBehaviour
         writtenHeading = missionHeading;
         writtenHint = headingHint;
         writtenMissionCue = cue;
-        waveLabel.text = missionHeading;
+        waveLabel.text = headingWave > 0 ? headingWave + "/3" : "";
         if (guidanceLabel != null)
         {
             guidanceLabel.text = headingHint;

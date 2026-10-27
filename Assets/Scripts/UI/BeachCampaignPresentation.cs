@@ -148,12 +148,18 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         var definition = BeachChapterCatalog.Get(run.Chapter);
         if (pauseDetail != null)
         {
+            var title = pauseDetail.transform.parent.Find("Title")?.GetComponent<TextMeshProUGUI>();
+            if (title != null)
+            {
+                title.text = "行动暂停";
+            }
+
             pauseDetail.text = campaign ? "第 " + run.Chapter + " 章 · " + definition.Title + " · 阶段 " + run.Wave
                 + "/3\n" + BeachCampaignCatalog.ActForChapter(run.Chapter).Tag + "\n" + definition.Memory : "";
         }
 
         RefreshChips(pauseChips, cleared);
-        SetChipParents(pauseChips, campaign);
+        SetChipParents(pauseChips, campaign && run.Phase != BeachRunPhase.Paused);
         if (upgradeMemory != null)
         {
             upgradeMemory.text = campaign ? "记住本关目标：" + definition.Memory : "";
@@ -187,6 +193,31 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         {
             stageChapter = -1;
             stageWave = -1;
+        }
+    }
+
+    public void ShowPauseObjective(BeachRunModel run, BeachMissionPrompt prompt, string help, string context)
+    {
+        if (pauseDetail == null || string.IsNullOrEmpty(prompt.Action)) return;
+        SetChipParents(pauseChips, false);
+        pauseDetail.font = Resources.Load<TMP_FontAsset>("BeachDossier/NotoSansSC-Regular SDF");
+        pauseDetail.fontSize = pauseDetail.fontSizeMax = 27f;
+        pauseDetail.fontSizeMin = 23f;
+        pauseDetail.enableAutoSizing = true;
+        pauseDetail.enableWordWrapping = true;
+        pauseDetail.overflowMode = TextOverflowModes.Ellipsis;
+        pauseDetail.alignment = TextAlignmentOptions.TopLeft;
+        pauseDetail.lineSpacing = 6f;
+        pauseDetail.margin = Vector4.zero;
+        pauseDetail.color = BeachBreezeSkin.Ink;
+        string stage = BeachChapterCatalog.Get(run.Chapter).StageTitle(run.Wave);
+        pauseDetail.text = "<size=124%><b>" + prompt.Action + "</b></size>\n<size=90%>" + prompt.Progress
+            + "</size>\n\n" + help + "\n\n<size=90%><b>" + (string.IsNullOrEmpty(context) ? stage : context) + "</b></size>";
+        BeachUILayout.Region(pauseDetail.rectTransform, new Vector2(0.08f, 0.38f), new Vector2(0.92f, 0.82f));
+        var title = pauseDetail.transform.parent.Find("Title")?.GetComponent<TextMeshProUGUI>();
+        if (title != null)
+        {
+            title.text = "行动暂停 · 第 " + run.Chapter + " 章 · " + run.Wave + "/3";
         }
     }
 

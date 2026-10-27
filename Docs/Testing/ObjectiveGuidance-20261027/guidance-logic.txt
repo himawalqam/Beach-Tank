@@ -1,0 +1,51 @@
+PASS Uninitialized mission gives no invented instruction
+PASS Secure explains where to stand and contested enemies
+PASS Recovery describes automatic pickup, not a nonexistent interaction
+PASS Demolition describes shooting the facility
+PASS Carrying cargo switches from pickup to delivery guidance
+PASS Repair explains sustained interaction
+PASS Relay pickup explains click
+PASS Relay installation explains hold
+PASS Automatic exit is not presented as a manual button
+PASS Open exit no longer tells the player to wait
+PASS Protected evacuation switches to leaving when launch finishes
+PASS Mission explanation exists: Eliminate
+PASS Mission explanation exists: Secure
+PASS Mission explanation exists: Recover
+PASS Mission explanation exists: Demolish
+PASS Mission explanation exists: Escort
+PASS Mission explanation exists: Survive
+PASS Mission explanation exists: Deliver
+PASS Mission explanation exists: Defend
+PASS Mission explanation exists: Sprint
+PASS Task explanation exists: RepairRoute
+PASS Task explanation exists: BridgeEscape
+PASS Task explanation exists: Evacuation
+PASS Task explanation exists: RelayTransfer
+PASS Task explanation exists: AlarmReturn
+PASS Task explanation exists: LureCrossing
+PASS Task explanation exists: LinkedGates
+PASS Task explanation exists: SupportChoice
+PASS Task explanation exists: BeamCircuit
+PASS Task explanation exists: TidalFork
+PASS Task explanation exists: PreparedRoute
+PASS Task explanation exists: AutomaticExit
+PASS Task explanation exists: CargoWindow
+PASS Operation explanation exists: BeamLesson
+PASS Operation explanation exists: Capacitor
+PASS Operation explanation exists: Commander
+PASS Operation explanation exists: Medicine
+PASS Operation explanation exists: Intercept
+PASS Operation explanation exists: RescueSignal
+PASS Operation explanation exists: TowerChoice
+PASS Operation explanation exists: RemainingTower
+PASS Operation explanation exists: InstallationCore
+PASS Operation explanation exists: FinalChoice
+PASS Operation explanation exists: DragonAnchors
+PASS Operation explanation exists: DragonEscape
+PASS Operation explanation exists: TacticalMedicine
+PASS Operation explanation exists: Courier
+PASS Medicine help follows the actual cargo state
+PASS Courier death changes chase instruction to collection
+PASS Main grid distinguishes the single choice from local destruction
+SUMMARY checks=50 failures=0

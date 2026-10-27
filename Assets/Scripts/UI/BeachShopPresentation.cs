@@ -62,11 +62,11 @@ public sealed class BeachShopPresentation : MonoBehaviour
             {
                 artWell.GetComponent<Image>().color = i == selected ? Paper : Mist;
             }
-            var outline = image.GetComponent<Outline>();
-            if (outline != null)
-            {
-                outline.enabled = false;
-            }
+            var outline = image.GetComponent<Outline>() ?? image.gameObject.AddComponent<Outline>();
+            outline.effectColor = Gold;
+            outline.effectDistance = new Vector2(1.5f, -1.5f);
+            outline.useGraphicAlpha = false;
+            outline.enabled = i == selected;
         }
 
         ShowArt(detailArt, keys[selected]);
