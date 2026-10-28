@@ -54,6 +54,14 @@ public sealed class BeachFullScreenModal : MonoBehaviour
 
     public void Refresh()
     {
+        var shade = GetComponent<UnityEngine.UI.Image>();
+        if (shade != null)
+        {
+            // Only the full-screen shade is rectangular; the separate content card keeps its artwork.
+            shade.sprite = null;
+            shade.type = UnityEngine.UI.Image.Type.Simple;
+            shade.preserveAspect = false;
+        }
         if (safeArea == null) return;
         var canvas = GetComponentInParent<Canvas>();
         if (canvas == null) return;

@@ -1,0 +1,22 @@
+PASS RepairRoute countdown follows hold clock
+PASS RepairRoute release explains regression
+PASS RelayTransfer countdown follows hold clock
+PASS RelayTransfer release explains regression
+PASS LinkedGates countdown follows hold clock
+PASS LinkedGates release explains regression
+PASS linked-node window shows actual deadline
+PASS Evacuation countdown follows launch clock
+PASS Evacuation completed launch hides wait
+PASS AutomaticExit countdown follows launch clock
+PASS AutomaticExit completed launch hides wait
+PASS contested prepared route explains blocked capture
+PASS clear prepared route resumes capture
+PASS secure zone countdown
+PASS secure zone contested reason
+PASS survival remaining duration
+PASS gridWorking operation work countdown
+PASS craneActive operation work countdown
+PASS repairActive operation work countdown
+PASS cargo lowering ETA from actual distance and speed
+PASS occupied landing explains indeterminate wait
+PASS completed objective clears every work timer

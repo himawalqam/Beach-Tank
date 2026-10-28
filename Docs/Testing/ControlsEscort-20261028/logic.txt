@@ -1,0 +1,18 @@
+PASS legacy inverted profile cannot reverse camera input
+PASS defense uses actual remaining duration
+PASS repair overrides long defense clock
+PASS ended mission clears countdown
+PASS boat reaches dock and starts a 4 second work event
+PASS three downloaded rigged crew members spawned
+PASS dock clock advances with work
+PASS distance pauses work without losing progress
+PASS returning completes dock work from remaining time
+PASS crew remains aboard after departure
+PASS restored stop clears stale countdown
+PASS restored checkpoint reconstructs crew without duplicates
+PASS tide window uses navigation clock
+PASS paused zero delta leaves countdown unchanged
+PASS Idle has real rig animation curves
+PASS Walk has real rig animation curves
+PASS downloaded movement clip animates the actual leg bones
+PASS animation preserves human scale

@@ -100,6 +100,7 @@ public sealed class BeachRunUI : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI installationPercent;
     private BeachInteractionHold interactionHold;
+    private BeachWaitCountdown waitCountdown;
     private int shownInstallationPercent = -1;
     private string shownInstallationCaption;
     [SerializeField]
@@ -1255,6 +1256,23 @@ public sealed class BeachRunUI : MonoBehaviour
         PositionBossHUD();
         PositionEscortHUD();
         UpdateInstallationProgress();
+        UpdateWaitCountdown();
+    }
+
+    private void UpdateWaitCountdown()
+    {
+        if (gameplayHud == null) return;
+        if (waitCountdown == null)
+        {
+            var item = new GameObject("WaitCountdown", typeof(RectTransform), typeof(BeachWaitCountdown));
+            item.transform.SetParent(gameplayHud.transform, false);
+            waitCountdown = item.GetComponent<BeachWaitCountdown>();
+            waitCountdown.Initialize(installationCaption != null ? installationCaption.font : encounterLabel.font);
+            if (objectiveGuide != null) objectiveGuide.AddUpperPanel((RectTransform)item.transform);
+        }
+        var mission = controller != null ? controller.InteractionMission : null;
+        waitCountdown.Show(mission != null ? mission.Wait : default, gameplayHud.activeInHierarchy && controller != null
+            && controller.InteractionInputEnabled);
     }
 
     private void PositionEscortHUD()

@@ -23,6 +23,17 @@ public sealed class BeachObjectiveGuide : MonoBehaviour
     private string writtenName;
     private int writtenDistance = -1;
 
+    public void AddUpperPanel(RectTransform panel)
+    {
+        if (panel == null) return;
+        if (upperPanels != null && System.Array.IndexOf(upperPanels, panel) >= 0) return;
+        int count = upperPanels != null ? upperPanels.Length : 0;
+        var panels = new RectTransform[count + 1];
+        if (count > 0) System.Array.Copy(upperPanels, panels, count);
+        panels[count] = panel;
+        upperPanels = panels;
+    }
+
     public void Track(bool show, Vector3 position, Transform avatar, string objectiveName = "任务目标")
     {
         if (!isActiveAndEnabled) return;

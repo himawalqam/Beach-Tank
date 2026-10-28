@@ -81,8 +81,8 @@ public sealed class BeachHUDLayout : MonoBehaviour
         float missionX = Mathf.Min(0f, lastSize.x * 0.5f - 392f - missionWidth * 0.5f);
         Vector2 top = new Vector2(0.5f, 1);
         Box(hud.Find("WaveBackdrop"), top, new Vector2(missionX, -18f - height * 0.5f), new Vector2(missionWidth, height));
-        Box(hud.Find("Wave"), top, new Vector2(missionX + missionWidth * 0.5f - 48f, -46), new Vector2(52, 34));
-        Box(hud.Find("Encounter"), top, new Vector2(missionX - 32f, -75), new Vector2(missionWidth - 112, 98));
+        Box(hud.Find("Wave"), top, new Vector2(missionX + missionWidth * 0.5f - 62f, -46), new Vector2(80, 44));
+        Box(hud.Find("Encounter"), top, new Vector2(missionX - 48f, -75), new Vector2(missionWidth - 144, 98));
         Box(hud.Find("Guidance"), top, new Vector2(missionX, -145), new Vector2(missionWidth - 44, 34));
         float dock = Mathf.Min(606f, lastSize.x * 0.40f);
         float leftWidth = (dock - 14f) * 0.46f;
@@ -153,7 +153,13 @@ public sealed class BeachHUDLayout : MonoBehaviour
         }
 
         var font = Resources.Load<TMP_FontAsset>("BeachDossier/NotoSansSC-Regular SDF");
-        TaskText(hud.Find("Wave"), font, 20f, new Color32(201, 216, 205, 255));
+        TaskText(hud.Find("Wave"), font, 30f, new Color32(201, 216, 205, 255));
+        var wave = hud.Find("Wave")?.GetComponent<TextMeshProUGUI>();
+        if (wave != null)
+        {
+            wave.enableWordWrapping = false;
+            wave.alignment = TextAlignmentOptions.Center;
+        }
         TaskText(hud.Find("Encounter"), font, 36f, new Color32(246, 239, 221, 255));
         TaskText(hud.Find("Guidance"), font, 21f, new Color32(225, 201, 156, 255));
         foreach (var banner in new[] { memory, stage })

@@ -69,7 +69,7 @@ public sealed class PlayerInputRouter : MonoBehaviour
         MouseSensitivity = Mathf.Clamp(settings.mouseSensitivity, 0.25f, 3f);
         TouchSensitivity = Mathf.Clamp(settings.touchSensitivity, 0.25f, 3f);
         AimSensitivity = Mathf.Clamp(settings.aimSensitivity, 0.25f, 1.5f);
-        InvertLookY = settings.invertLookY;
+        InvertLookY = false;
     }
 
     private void Awake()

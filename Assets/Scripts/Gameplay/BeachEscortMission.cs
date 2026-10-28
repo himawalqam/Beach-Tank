@@ -29,6 +29,16 @@ public sealed class BeachEscortMission : MonoBehaviour
     private bool joined;
     private bool waitingAtDock;
     private string state;
+    private string waitBlockedBy;
+    private BeachEscortCrew crew;
+
+    public float DockSeconds => chapter == 16 ? 6f : chapter == 24 ? 5f : 4f;
+    public bool WaitingAtDock => waitingAtDock;
+    public string DockActivity => chapter == 16 ? "海员登船" : chapter == 9 ? "搬运物资" : "海员检查泊位";
+    public BeachMissionWait Wait => Failed || Complete ? default : waitingAtDock
+        ? new BeachMissionWait(DockActivity, DockSeconds, DockSeconds - dockClock, waitBlockedBy)
+        : chapter == 13 && joined && clock % 18f >= 12f
+            ? new BeachMissionWait("等待潮汐通航", 6f, 18f - clock % 18f) : default;
 
     public Health Hull => health;
 
@@ -40,9 +50,16 @@ public sealed class BeachEscortMission : MonoBehaviour
         joined = checkpoint > 0;
         waitingAtDock = false;
         dockClock = 0;
+        waitBlockedBy = null;
+        if (crew != null) crew.ResetDock();
         int previous = checkpoint > 0 ? route.checkpointIndices[checkpoint - 1] : 0;
         transform.position = route.waterPoints[previous];
         pointIndex = Mathf.Min(previous + 1, route.waterPoints.Length - 1);
+        if (checkpoint > 0 && crew != null)
+        {
+            crew.BeginDock(route.shorePoints[previous]);
+            crew.FinishDock();
+        }
         for (int i = 0; i < dockMarkers.Count; i++)
         {
             dockMarkers[i].SetActive(i > checkpoint || i == 0 && !joined);
@@ -85,6 +102,8 @@ public sealed class BeachEscortMission : MonoBehaviour
         refuge = environment;
         water = environment.WaterZone;
         visual = model;
+        crew = gameObject.AddComponent<BeachEscortCrew>();
+        crew.Initialize(visual, chapterId);
         equipment = avatar.GetComponent<BeachLoadoutRuntime>();
         modelRotation = visual.localRotation;
         health = GetComponent<Health>();
@@ -126,6 +145,7 @@ public sealed class BeachEscortMission : MonoBehaviour
         clock += deltaTime;
         scanClock -= deltaTime;
         repairClock = Mathf.Max(0f, repairClock - deltaTime);
+        if (crew != null) crew.TickAboard(deltaTime);
         if (scanClock <= 0f)
         {
             scanClock = 0.75f;
@@ -142,6 +162,8 @@ public sealed class BeachEscortMission : MonoBehaviour
 
         if (!Nearby(chapter == 16 ? 21f : 19f))
         {
+            waitBlockedBy = "等待护航员跟上 · 靠近船只后继续";
+            if (crew != null) crew.Pause();
             state = joined ? "等待护航员跟上" : "前往码头接船";
             return;
         }
@@ -154,19 +176,24 @@ public sealed class BeachEscortMission : MonoBehaviour
 
         if (HasBlockade())
         {
+            waitBlockedBy = "作业暂停 · 清除船边拦截者";
+            if (crew != null) crew.Pause();
             state = "清除船边拦截者";
             return;
         }
 
         if (waitingAtDock)
         {
+            waitBlockedBy = null;
             dockClock += deltaTime;
-            float hold = chapter == 16 ? 6f : chapter == 24 ? 5f : 4f;
-            state = (chapter == 16 ? "接应撤离 " : chapter == 9 ? "转运物资 " : "稳住泊位 ") + Mathf.CeilToInt(hold - dockClock) + "秒";
+            float hold = DockSeconds;
+            state = DockActivity + " " + Mathf.CeilToInt(Mathf.Max(0f, hold - dockClock)) + "秒";
+            if (crew != null) crew.ShowProgress(dockClock / hold, deltaTime);
             if (dockClock < hold) return;
             checkpoint++;
             waitingAtDock = false;
             dockClock = 0f;
+            if (crew != null) crew.FinishDock();
             if (checkpoint < dockMarkers.Count)
             {
                 dockMarkers[checkpoint].SetActive(false);
@@ -184,6 +211,8 @@ public sealed class BeachEscortMission : MonoBehaviour
                 RestoreTargets();
                 return;
             }
+            // This tick was spent working at the dock; sailing resumes on the next tick.
+            return;
         }
 
         if (chapter == 13 && clock % 18f >= 12f)
@@ -220,6 +249,8 @@ public sealed class BeachEscortMission : MonoBehaviour
         if (pointIndex == route.checkpointIndices[checkpoint])
         {
             waitingAtDock = true;
+            waitBlockedBy = null;
+            if (crew != null) crew.BeginDock(route.shorePoints[pointIndex]);
         }
 
         if (pointIndex < route.waterPoints.Length - 1)

@@ -29,8 +29,6 @@ public sealed class BeachLayoutEditor : MonoBehaviour
     [SerializeField]
     private UnityEngine.UI.Slider aimSlider;
     [SerializeField]
-    private UnityEngine.UI.Toggle invertToggle;
-    [SerializeField]
     private TextMeshProUGUI sensitivityLabel;
     [SerializeField]
     private UnityEngine.UI.Button closeButton;
@@ -88,6 +86,12 @@ public sealed class BeachLayoutEditor : MonoBehaviour
     {
         profile = source;
         applied = onApplied;
+        var presentation = GetComponent<BeachSettingsPresentation>();
+        if (presentation == null)
+        {
+            presentation = gameObject.AddComponent<BeachSettingsPresentation>();
+        }
+        presentation.Apply(Application.platform == RuntimePlatform.Android);
         if (!bound)
         {
             bound = true;
@@ -162,7 +166,7 @@ public sealed class BeachLayoutEditor : MonoBehaviour
             draft.Add(BeachControlGeometry.Resolve(profile, defaults, i, previewArea));
         }
 
-        SetSensitivity(profile.mouseSensitivity, profile.touchSensitivity, profile.aimSensitivity, profile.invertLookY);
+        SetSensitivity(profile.mouseSensitivity, profile.touchSensitivity, profile.aimSensitivity);
         SetAudio(profile.musicVolume, profile.effectsVolume);
         SelectFrameRate(profile.targetFrameRate);
         if (dualFireToggle != null)
@@ -197,16 +201,17 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         {
             if (preserveToolbarLayout)
             {
+                toolbar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, Mathf.Min(1120f, previewArea.rect.width * 0.88f));
                 float footerY = Mathf.Max(
                     previewArea.rect.height * -0.38f,
                     previewArea.rect.yMin + toolbar.rect.height * toolbar.localScale.y * 0.77f + 24f
                 );
-                toolbar.anchoredPosition = value ? new Vector2(0, footerY) : toolbarLayoutPosition;
+                toolbar.anchoredPosition = new Vector2(0f, value ? footerY : toolbarLayoutPosition.y);
             }
             else
             {
                 toolbar.anchorMin = toolbar.anchorMax = new Vector2(0.5f, 0.5f);
-                toolbar.sizeDelta = new Vector2(Mathf.Min(630f, previewArea.rect.width * 0.44f), value ? 106f : 240f);
+                toolbar.sizeDelta = new Vector2(Mathf.Min(760f, previewArea.rect.width * 0.58f), value ? 106f : 240f);
                 toolbar.anchoredPosition = new Vector2(value ? 0 : -100f, previewArea.rect.height * (value ? -0.38f : 0.29f));
                 float bottom = value ? 0.06f : 0.045f;
                 float top = value ? 0.94f : 0.415f;
@@ -239,6 +244,7 @@ public sealed class BeachLayoutEditor : MonoBehaviour
 
         if (statusLabel != null)
         {
+            statusLabel.color = BeachShopPresentation.Paper;
             statusLabel.text = value ? "保存后生效" : "拖动按键 · 淡色按键可重新显示";
         }
     }
@@ -258,6 +264,11 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         if (draft.Count > 0 && lastSize != previewArea.rect.size)
         {
             Render();
+            var toolbar = transform.Find("Toolbar") as RectTransform;
+            if (preserveToolbarLayout && toolbar != null)
+            {
+                toolbar.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, Mathf.Min(1120f, previewArea.rect.width * 0.88f));
+            }
         }
     }
 
@@ -415,7 +426,7 @@ public sealed class BeachLayoutEditor : MonoBehaviour
             draft.Add(BeachControlGeometry.DefaultPose(p, previewArea));
         }
 
-        SetSensitivity(1f, 1f, 0.75f, false);
+        SetSensitivity(1f, 1f, 0.75f);
         SetAudio(0.55f, 0.8f);
         SelectFrameRate(60);
         if (dualFireToggle != null)
@@ -442,12 +453,17 @@ public sealed class BeachLayoutEditor : MonoBehaviour
                 if (label != null)
                 {
                     label.text = (chosen ? "✓ " : "") + (60 + i * 30) + " FPS";
-                    label.color = chosen ? new Color32(255, 217, 135, 255) : new Color32(248, 244, 231, 255);
+                    label.color = chosen ? BeachBreezeSkin.Ink : BeachShopPresentation.Paper;
                 }
 
                 var colors = button.colors;
-                colors.normalColor = chosen ? new Color(1f, 0.86f, 0.55f) : Color.white;
+                colors.normalColor = Color.white;
                 button.colors = colors;
+                var image = button.GetComponent<UnityEngine.UI.Image>();
+                if (image != null)
+                {
+                    image.color = chosen ? new Color32(214, 181, 124, 255) : BeachShopPresentation.Sea;
+                }
             }
         }
 
@@ -457,7 +473,7 @@ public sealed class BeachLayoutEditor : MonoBehaviour
         }
     }
 
-    private void SetSensitivity(float mouse, float touch, float aim, bool invert)
+    private void SetSensitivity(float mouse, float touch, float aim)
     {
         if (mouseSlider != null)
         {
@@ -474,11 +490,6 @@ public sealed class BeachLayoutEditor : MonoBehaviour
             aimSlider.SetValueWithoutNotify(aim);
         }
 
-        if (invertToggle != null)
-        {
-            invertToggle.SetIsOnWithoutNotify(invert);
-        }
-
         RenderSensitivity();
     }
 
@@ -486,7 +497,10 @@ public sealed class BeachLayoutEditor : MonoBehaviour
     {
         if (sensitivityLabel != null)
         {
-            sensitivityLabel.text = "鼠标 " + Mathf.RoundToInt(mouseSlider.value * 100) + "%  ·  屏幕滑动 " + Mathf.RoundToInt(touchSlider.value * 100) + "%  ·  瞄准 " + Mathf.RoundToInt(aimSlider.value * 100) + "%";
+            bool android = mouseSlider != null && !mouseSlider.gameObject.activeSelf;
+            sensitivityLabel.text = (android ? "" : "鼠标 " + Mathf.RoundToInt(mouseSlider.value * 100) + "%  ·  ")
+                + "屏幕滑动 " + Mathf.RoundToInt(touchSlider.value * 100) + "%  ·  瞄准 " + Mathf.RoundToInt(aimSlider.value * 100) + "%";
+            GetComponent<BeachSettingsPresentation>()?.RefreshValues();
         }
     }
 
@@ -522,10 +536,7 @@ public sealed class BeachLayoutEditor : MonoBehaviour
             profile.aimSensitivity = aimSlider.value;
         }
 
-        if (invertToggle != null)
-        {
-            profile.invertLookY = invertToggle.isOn;
-        }
+        profile.invertLookY = false;
 
         if (dualFireToggle != null)
         {

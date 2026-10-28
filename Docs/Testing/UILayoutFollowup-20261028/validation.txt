@@ -1,0 +1,72 @@
+PASS (1600, 900) toolbar remains inside safe area (x:240.00, y:636.44, width:1120.00, height:158.33) safe=(x:32.00, y:18.00, width:1536.00, height:864.00)
+PASS (1600, 900) toolbar wider than old 937 units
+PASS (1600, 900) toolbar text fits: Selected
+PASS (1600, 900) toolbar text fits: Label
+PASS (1600, 900) toolbar text fits: Label
+PASS (1600, 900) toolbar text fits: Label
+PASS (1600, 900) toolbar text fits: Status
+PASS (1600, 900) toolbar text fits: Label
+PASS (1600, 900) sortie shade covers full canvas including unsafe edges
+PASS (1600, 900) sortie shade rectangular and blocks background input
+PASS (1600, 900) content card keeps its own artwork
+PASS (1600, 900) briefing return works
+PASS (960, 540) toolbar remains inside safe area (x:144.00, y:381.87, width:672.00, height:95.00) safe=(x:32.00, y:18.00, width:896.00, height:504.00)
+PASS (960, 540) toolbar wider than old 937 units
+PASS (960, 540) toolbar text fits: Selected
+PASS (960, 540) toolbar text fits: Label
+PASS (960, 540) toolbar text fits: Label
+PASS (960, 540) toolbar text fits: Label
+PASS (960, 540) toolbar text fits: Status
+PASS (960, 540) toolbar text fits: Label
+PASS (960, 540) sortie shade covers full canvas including unsafe edges
+PASS (960, 540) sortie shade rectangular and blocks background input
+PASS (960, 540) content card keeps its own artwork
+PASS (960, 540) briefing return works
+PASS (2400, 1080) toolbar remains inside safe area (x:528.00, y:763.73, width:1344.00, height:190.00) safe=(x:32.00, y:18.00, width:2336.00, height:1044.00)
+PASS (2400, 1080) toolbar wider than old 937 units
+PASS (2400, 1080) toolbar text fits: Selected
+PASS (2400, 1080) toolbar text fits: Label
+PASS (2400, 1080) toolbar text fits: Label
+PASS (2400, 1080) toolbar text fits: Label
+PASS (2400, 1080) toolbar text fits: Status
+PASS (2400, 1080) toolbar text fits: Label
+PASS (2400, 1080) sortie shade covers full canvas including unsafe edges
+PASS (2400, 1080) sortie shade rectangular and blocks background input
+PASS (2400, 1080) content card keeps its own artwork
+PASS (2400, 1080) briefing return works
+PASS (1440, 1080) toolbar remains inside safe area (x:114.56, y:763.73, width:1210.88, height:190.00) safe=(x:32.00, y:18.00, width:1376.00, height:1044.00)
+PASS (1440, 1080) toolbar wider than old 937 units
+PASS (1440, 1080) toolbar text fits: Selected
+PASS (1440, 1080) toolbar text fits: Label
+PASS (1440, 1080) toolbar text fits: Label
+PASS (1440, 1080) toolbar text fits: Label
+PASS (1440, 1080) toolbar text fits: Status
+PASS (1440, 1080) toolbar text fits: Label
+PASS (1440, 1080) sortie shade covers full canvas including unsafe edges
+PASS (1440, 1080) sortie shade rectangular and blocks background input
+PASS (1440, 1080) content card keeps its own artwork
+PASS (1440, 1080) briefing return works
+PASS (1600, 900) enlarged stage 1/3 fits
+PASS (1600, 900) stage does not overlap action text
+PASS (1600, 900) enlarged stage 2/3 fits
+PASS (1600, 900) stage does not overlap action text
+PASS (1600, 900) enlarged stage 3/3 fits
+PASS (1600, 900) stage does not overlap action text
+PASS (960, 540) enlarged stage 1/3 fits
+PASS (960, 540) stage does not overlap action text
+PASS (960, 540) enlarged stage 2/3 fits
+PASS (960, 540) stage does not overlap action text
+PASS (960, 540) enlarged stage 3/3 fits
+PASS (960, 540) stage does not overlap action text
+PASS (2400, 1080) enlarged stage 1/3 fits
+PASS (2400, 1080) stage does not overlap action text
+PASS (2400, 1080) enlarged stage 2/3 fits
+PASS (2400, 1080) stage does not overlap action text
+PASS (2400, 1080) enlarged stage 3/3 fits
+PASS (2400, 1080) stage does not overlap action text
+PASS (1440, 1080) enlarged stage 1/3 fits
+PASS (1440, 1080) stage does not overlap action text
+PASS (1440, 1080) enlarged stage 2/3 fits
+PASS (1440, 1080) stage does not overlap action text
+PASS (1440, 1080) enlarged stage 3/3 fits
+PASS (1440, 1080) stage does not overlap action text

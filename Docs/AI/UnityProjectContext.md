@@ -1,5 +1,17 @@
 # Unity Project Context
 
+## 2026-10-28 工具栏加宽、阶段字号与全屏遮罩
+
+按截图反馈，控制布局工具栏由937.34加宽至最多1120参考单位、受88%预览宽度限制并居中，修复4:3越界；HUD阶段20→30号、80×44单行居中，目标文案预留右侧间距。BeachFullScreenModal根遮罩统一无圆角贴图矩形，Canvas全屏覆盖，Card/Body保留独立尺寸和造型；CampaignDialog/ExitPanel/ResumePanel误用OceanFrame已通过Editor API修正并保存三场景。72项四画幅与12项引用/圆环检查通过；编译0错误、2条既有CS0414。全程Edit Mode，无PlayMode/真机；证据Docs/Testing/UILayoutFollowup-20261028/。保留前一轮NPC与设置修改，未提交推送。
+
+## 2026-10-28 操作设置、等待倒计时与护航海员
+
+Android 隐藏鼠标转向；三场景删除反转视角入口，输入忽略旧存档反转值，保存时归零但不改变档案结构。设置改为商店纸色/海绿/砂金滑条，手柄尺寸与真实拖动已检查。两战斗场景 ReloadRadial 从 UIWhite 改为透明 CooldownRing。
+
+新增只读 BeachMissionWait 与 BeachWaitCountdown，覆盖占领/防守/生存/撤离/安装维修联动/主网起重机/泊位潮汐等真实时钟，受阻显示原因，置于任务与首领/船体信息下方，目标指针避让。护航增加 BeachEscortCrew，Kenney CC0 平民骨骼模型及 Idle/Run 动画自动配置，三名海员登船/抱箱/放箱，暂停与检查点恢复同步；栈道货箱沿用现有模型，实际甲板局部 Y=2.1 已校准。
+
+251 项专项断言、30 项战斗与 81 项经济回归通过；四画幅设置/倒计时、真实装填半圈、真实船只演出截图与 UIAudit 在 Docs/Testing/ControlsEscort-20261028/。编译0错误、2条既有CS0414；全程Edit Mode，未PlayMode/打包/Android真机。未提交或推送。
+
 ## 2026-10-27 中上简约任务条、暂停步骤说明与细选中边
 
 用户确认上一版后要求先存档再继续。上一版已提交并推送cleanup-branch的2dfd1953。当前新改动：商店选中项1.5参考单位砂金细边；HUD最大664×112、中上位置，动作36号最低30，进度独立一行、阶段仅1/3，普通入场长文不扩大任务条，必要教学保留。新增BeachMissionGuidance只读ObjectiveHelp，暂停页显示实际动作/完成方法及原始guidanceSource，保留首领特殊机制；任务为空时清标题/徽章兜底。价格、任务权威和存档不变。
