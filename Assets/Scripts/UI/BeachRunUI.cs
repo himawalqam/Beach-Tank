@@ -718,6 +718,18 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         switch (action)
         {
+            case "进入蓝圈后继续":
+                return "进入蓝圈继续";
+            case "回到目标区域后继续":
+                return "返回目标区继续";
+            case "回到岸上撤离区后继续":
+                return "回到岸上撤离区";
+            case "等待护航员跟上 · 靠近船只后继续":
+                return "靠近船只继续护航";
+            case "作业暂停 · 清除船边拦截者":
+                return "清除船边拦截者";
+            case "进度回退 · 靠近目标并按住互动":
+                return "按住互动恢复进度";
             case "走近电池并点击互动拾取":
                 return "点击互动拾取电池";
             case "靠近供电站并按住安装":
@@ -1264,11 +1276,12 @@ public sealed class BeachRunUI : MonoBehaviour
         if (gameplayHud == null) return;
         if (waitCountdown == null)
         {
-            var item = new GameObject("WaitCountdown", typeof(RectTransform), typeof(BeachWaitCountdown));
-            item.transform.SetParent(gameplayHud.transform, false);
-            waitCountdown = item.GetComponent<BeachWaitCountdown>();
-            waitCountdown.Initialize(installationCaption != null ? installationCaption.font : encounterLabel.font);
-            if (objectiveGuide != null) objectiveGuide.AddUpperPanel((RectTransform)item.transform);
+            var template = Resources.Load<BeachWaitCountdown>("BeachCountdown/WaitCountdown");
+            if (template == null) return;
+            waitCountdown = Instantiate(template, gameplayHud.transform, false);
+            waitCountdown.name = "WaitCountdown";
+            waitCountdown.Initialize(installationCaption != null ? installationCaption.font : encounterLabel != null ? encounterLabel.font : null);
+            if (objectiveGuide != null) objectiveGuide.AddUpperPanel((RectTransform)waitCountdown.transform);
         }
         var mission = controller != null ? controller.InteractionMission : null;
         waitCountdown.Show(mission != null ? mission.Wait : default, gameplayHud.activeInHierarchy && controller != null

@@ -1,0 +1,10 @@
+PASS above-water facade stays visibly readable through the underside
+PASS diagnostic camera is inside the actual water zone
+PASS render preserves caller sky and clear settings
+PASS render restores exact opaque-texture override
+PASS water supports refraction strength control
+PASS GPU refraction displaces exterior edges instead of only tinting a sheet: 6181
+PASS near clipping preserves exterior visibility just below the surface
+PASS exit clears underwater state without retaining opaque capture
+Range=0.8901843
+Failed=0

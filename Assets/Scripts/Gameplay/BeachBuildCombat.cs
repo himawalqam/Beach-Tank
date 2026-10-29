@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Only direct weapon hits initiate procs. Secondary damage cannot recursively trigger these cards.
+/// Only direct weapon hits initiate damage procs. Supply kills use the once-only death reward.
 /// </summary>
 public sealed class BeachBuildCombat : MonoBehaviour
 {
@@ -117,15 +117,19 @@ public sealed class BeachBuildCombat : MonoBehaviour
         }
 
         if (!target.IsDead) return;
-        kills++;
         if (build.Has(BeachBuild.PowderRounds))
         {
             Explode(target.transform.position, 3f, 18f, build.Has(BeachBuild.ChainPowder));
         }
+    }
 
-        if (build.Has(BeachBuild.EmergencySupply) && kills % 3 == 0)
+    public void RecordDefeat(Vector3 position)
+    {
+        if (build == null || !build.Has(BeachBuild.EmergencySupply)) return;
+        kills++;
+        if (kills % 3 == 0)
         {
-            BeachAmmoPickup.Drop(target.transform.position, combat);
+            BeachAmmoPickup.Drop(position, combat);
         }
     }
 

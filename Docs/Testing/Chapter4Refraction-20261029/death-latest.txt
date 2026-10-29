@@ -1,0 +1,17 @@
+PASS pre-card deaths award normal progression without banking supply kills
+PASS existing supply card is selected normally
+PASS real primary death plus direct-hit callback counts exactly once after card selection
+PASS ordinary death still grants its original two-round reward
+PASS repeated damage and duplicate death notification cannot pay or count twice
+PASS death without any weapon-hit callback advances the same supply counter
+PASS actual non-weapon blast death reaches the third-kill supply interval
+PASS Edit Mode pickup guard remains active; this test does not claim a runtime box spawn
+PASS suppressed enemy death and duplicate notification neither count nor reward
+PASS a reused enemy life counts once after normal Configure rearming
+PASS dead-player gate blocks supply and progression rewards
+PASS non-combat gate blocks supply and progression rewards
+PASS run reset clears the supply interval without changing the selected inventory
+PASS new interval accumulates two deaths after reset
+PASS partial prior interval cannot leak through another run reset
+PASS actual primary kill proc and its powder secondary death each count once
+PASS repeating both notifications cannot double-count secondary damage rewards

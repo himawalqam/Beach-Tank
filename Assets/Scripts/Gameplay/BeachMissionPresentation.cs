@@ -25,9 +25,23 @@ public sealed partial class BeachChapterMission
     {
         get
         {
-            BeachMissionPrompt prompt = CurrentPrompt;
-            if (stage == null || ObjectiveComplete || stage.Deadline <= 0f) return prompt;
-            return new BeachMissionPrompt(prompt.Action, prompt.Target, prompt.Progress + " · 限时 " + Remaining(stage.Deadline - objectiveClock), prompt.Step);
+            var prompt = CurrentPrompt;
+            var wait = Wait;
+            if (!wait.Visible) return prompt;
+            if (stage.Deadline > 0f)
+            {
+                string progress = string.IsNullOrEmpty(prompt.Progress) ? "限时行动" : "限时 · " + prompt.Progress;
+                return new BeachMissionPrompt(prompt.Action, prompt.Target, progress, prompt.Step);
+            }
+            if (!wait.Advancing)
+            {
+                return new BeachMissionPrompt(wait.BlockedBy, prompt.Target, prompt.Progress, prompt.Step);
+            }
+            if (gridWorking || repairActive || craneActive || craneLowering || Escort != null && Escort.Wait.Visible)
+            {
+                return new BeachMissionPrompt(wait.Caption, prompt.Target, prompt.Progress, prompt.Step);
+            }
+            return prompt;
         }
     }
 
@@ -54,15 +68,15 @@ public sealed partial class BeachChapterMission
                     return new BeachMissionPrompt("射击摧毁蓝色设施", "敌方设施", progress, step);
                 case BeachMissionType.Secure:
                     return new BeachMissionPrompt(contested ? "先清除蓝圈内敌人" : "进入蓝圈并守住", "信标 " + Mathf.Min(objectiveCount + 1, objectiveGoal),
-                        progress + " · 守圈剩 " + Remaining(stage.Seconds - zoneClock), step);
+                        progress, step);
                 case BeachMissionType.Deliver:
                     return new BeachMissionPrompt(cargoCarried ? "把物资送回蓝色仓库" : "走近蓝箱拾取物资", cargoCarried ? "转运仓库" : "任务货箱",
                         progress + (IsExplosiveCargo ? " · 携带时无法冲刺" : ""), step);
                 case BeachMissionType.Defend:
-                    return new BeachMissionPrompt("保护蓝色中继", "中继装置", "守住剩 " + Remaining(objectiveGoal - objectiveClock)
-                        + (defenseHealth != null ? " · 耐久 " + Mathf.CeilToInt(defenseHealth.CurrentHealth) : ""), step);
+                    return new BeachMissionPrompt("保护蓝色中继", "中继装置",
+                        defenseHealth != null ? "耐久 " + Mathf.CeilToInt(defenseHealth.CurrentHealth) : "", step);
                 case BeachMissionType.Survive:
-                    return new BeachMissionPrompt("留在目标区域内生存", "生存区域", "坚持剩 " + Remaining(objectiveGoal - objectiveClock), step);
+                    return new BeachMissionPrompt("留在目标区域内生存", "生存区域", "", step);
                 case BeachMissionType.Sprint:
                     return new BeachMissionPrompt("依次穿过蓝色路标", "撤离路标 " + Mathf.Min(objectiveCount + 1, objectiveGoal), progress, step);
                 case BeachMissionType.Escort:
@@ -85,10 +99,10 @@ public sealed partial class BeachChapterMission
             switch (stage.Task)
             {
                 case BeachTaskKind.PreparedRoute:
-                    return new BeachMissionPrompt(contested ? "先清除信标圈内敌人" : "进入蓝圈占领通路信标", "通路信标", "守圈剩 " + Remaining(4f - taskHold), step);
+                    return new BeachMissionPrompt(contested ? "先清除信标圈内敌人" : "进入蓝圈占领通路信标", "通路信标", "", step);
                 case BeachTaskKind.AutomaticExit:
                     return new BeachMissionPrompt(!taskStarted ? "前往蓝色撤离区" : taskLaunch < stage.Seconds ? "留在蓝色撤离区内等待启动" : "出口已开 · 走到蓝色路标", "撤离出口",
-                        !taskStarted ? "到达后自动启动" : taskLaunch < stage.Seconds ? "启动剩 " + Remaining(stage.Seconds - taskLaunch) : "无需清空尾敌", step + (taskStarted && taskLaunch >= stage.Seconds ? 2 : 0));
+                        !taskStarted ? "到达后自动启动" : taskLaunch < stage.Seconds ? "出口正在启动" : "无需清空尾敌", step + (taskStarted && taskLaunch >= stage.Seconds ? 2 : 0));
                 case BeachTaskKind.CargoWindow:
                     return new BeachMissionPrompt(taskStarted ? "把物资送到蓝色交付点" : pilotCargoDropped ? "靠近物资并点击互动取回" : "走近蓝箱拾取关键物资",
                         taskStarted ? "物资交付点" : "关键物资", taskStarted ? "携带中 · 可互动暂放清路" : pilotCargoDropped ? "物资已暂放 · 可清路后再取" : "侧击盾卫打开取货窗口", step);
@@ -102,7 +116,7 @@ public sealed partial class BeachChapterMission
                 case BeachTaskKind.Evacuation:
                     return new BeachMissionPrompt(!taskStarted ? "靠近装置并点击互动启动" : taskLaunch < stage.Seconds ? "保护撤离装置" : "前往已开启的撤离出口",
                         taskStarted && taskLaunch >= stage.Seconds ? "撤离出口" : "撤离装置",
-                        !taskStarted ? "启动后保护装置" : taskLaunch < stage.Seconds ? "保护剩 " + Remaining(stage.Seconds - taskLaunch)
+                        !taskStarted ? "启动后保护装置" : taskLaunch < stage.Seconds ? "出口正在启动"
                         + (taskFacility != null ? " · 耐久 " + Mathf.CeilToInt(taskFacility.CurrentHealth) : "") : "出口已开 · 立即撤离", step + (taskStarted && taskLaunch >= stage.Seconds ? 2 : 0));
                 case BeachTaskKind.AlarmReturn:
                     return new BeachMissionPrompt(taskStarted ? "携情报沿原路撤离" : "靠近货舱并点击互动取情报", taskStarted ? "返程出口" : "情报货舱", taskStarted ? "已取得情报 · 警报已触发" : "先观察返程路线", step);
@@ -110,7 +124,7 @@ public sealed partial class BeachChapterMission
                     return new BeachMissionPrompt(taskStarted ? "赶往侧翼并点击互动开路" : "靠近信号器并点击互动启动", taskStarted ? "侧翼通路" : "诱敌信号器", taskStarted ? "敌群已被引开" : "启动后绕过正面敌群", step);
                 case BeachTaskKind.LinkedGates:
                     return new BeachMissionPrompt("靠近节点 " + (taskIndex == 0 ? "A" : "B") + " 并按住联动", "联动节点 " + (taskIndex == 0 ? "A" : "B"),
-                        (taskIndex == 0 ? "先 A 后 B" : "启动 B 剩 " + Remaining(taskLaunch)) + hold, step);
+                        (taskIndex == 0 ? "先 A 后 B" : "在窗口结束前启动 B") + hold, step);
                 case BeachTaskKind.SupportChoice:
                     return new BeachMissionPrompt(taskStarted ? "沿蓝色路标撤离" : "靠近支援点并点击互动选择", taskStarted ? "撤离路标" : "支援选择点",
                         taskStarted ? "已取得支援" : chapter != null && chapter.Id == 20 ? "左：弹药 · 右：切断治疗" : "左：情报弹药 · 右：治疗防护", step);
@@ -166,6 +180,4 @@ public sealed partial class BeachChapterMission
             }
         }
     }
-
-    private static string Remaining(float seconds) => Mathf.CeilToInt(Mathf.Max(0f, seconds)) + "秒";
 }

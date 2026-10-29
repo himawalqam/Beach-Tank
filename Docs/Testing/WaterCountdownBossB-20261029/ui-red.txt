@@ -1,0 +1,226 @@
+PASS the circular countdown is a reusable prefab
+PASS (1600, 900) active countdown stays inside the safe area
+FAIL (1600, 900) active compact countdown fits inside the task bar
+PASS (1600, 900) active does not cover Wave
+PASS (1600, 900) active does not cover Encounter
+PASS (1600, 900) active does not cover BossHUD
+PASS (1600, 900) active does not cover EscortHUD
+PASS (1600, 900) active does not cover Feedback
+PASS (1600, 900) active uses a circular progress ring
+PASS (1600, 900) active ring displays actual time remaining
+FAIL (1600, 900) active countdown dial remains circular and compact
+PASS (1600, 900) active readable text fits Seconds
+PASS (1600, 900) active countdown has no separate action or blocked label
+PASS (1600, 900) active readable text fits Unit
+PASS (1600, 900) active countdown has no separate action or blocked label
+PASS (1600, 900) active readable text fits Action
+FAIL (1600, 900) active countdown has no separate action or blocked label
+PASS (1600, 900) active does not intercept input at Dial
+PASS (1600, 900) active does not intercept input at Track
+PASS (1600, 900) active does not intercept input at Fill
+PASS (1600, 900) active does not intercept input at Seconds
+PASS (1600, 900) active does not intercept input at Unit
+PASS (1600, 900) active does not intercept input at ActionSurface
+PASS (1600, 900) active does not intercept input at Action
+PASS (1600, 900) active does not intercept input at BlockedSurface
+PASS (1600, 900) active does not intercept input at Blocked
+PASS (1600, 900) blocked countdown stays inside the safe area
+FAIL (1600, 900) blocked compact countdown fits inside the task bar
+PASS (1600, 900) blocked does not cover Wave
+PASS (1600, 900) blocked does not cover Encounter
+PASS (1600, 900) blocked does not cover BossHUD
+PASS (1600, 900) blocked does not cover EscortHUD
+PASS (1600, 900) blocked does not cover Feedback
+PASS (1600, 900) blocked uses a circular progress ring
+PASS (1600, 900) blocked ring displays actual time remaining
+FAIL (1600, 900) blocked countdown dial remains circular and compact
+PASS (1600, 900) blocked readable text fits Seconds
+PASS (1600, 900) blocked countdown has no separate action or blocked label
+PASS (1600, 900) blocked readable text fits Unit
+PASS (1600, 900) blocked countdown has no separate action or blocked label
+PASS (1600, 900) blocked readable text fits Action
+FAIL (1600, 900) blocked countdown has no separate action or blocked label
+PASS (1600, 900) blocked readable text fits Blocked
+FAIL (1600, 900) blocked countdown has no separate action or blocked label
+PASS (1600, 900) blocked does not intercept input at Dial
+PASS (1600, 900) blocked does not intercept input at Track
+PASS (1600, 900) blocked does not intercept input at Fill
+PASS (1600, 900) blocked does not intercept input at Seconds
+PASS (1600, 900) blocked does not intercept input at Unit
+PASS (1600, 900) blocked does not intercept input at ActionSurface
+PASS (1600, 900) blocked does not intercept input at Action
+PASS (1600, 900) blocked does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (1600, 900) blocked does not intercept input at BlockedSurface
+PASS (1600, 900) blocked does not intercept input at Blocked
+PASS (1600, 900) blocked does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (960, 540) active countdown stays inside the safe area
+FAIL (960, 540) active compact countdown fits inside the task bar
+PASS (960, 540) active does not cover Wave
+PASS (960, 540) active does not cover Encounter
+PASS (960, 540) active does not cover BossHUD
+PASS (960, 540) active does not cover EscortHUD
+PASS (960, 540) active does not cover Feedback
+PASS (960, 540) active uses a circular progress ring
+PASS (960, 540) active ring displays actual time remaining
+FAIL (960, 540) active countdown dial remains circular and compact
+PASS (960, 540) active readable text fits Seconds
+PASS (960, 540) active countdown has no separate action or blocked label
+PASS (960, 540) active readable text fits Unit
+PASS (960, 540) active countdown has no separate action or blocked label
+PASS (960, 540) active readable text fits Action
+FAIL (960, 540) active countdown has no separate action or blocked label
+PASS (960, 540) active does not intercept input at Dial
+PASS (960, 540) active does not intercept input at Track
+PASS (960, 540) active does not intercept input at Fill
+PASS (960, 540) active does not intercept input at Seconds
+PASS (960, 540) active does not intercept input at Unit
+PASS (960, 540) active does not intercept input at ActionSurface
+PASS (960, 540) active does not intercept input at Action
+PASS (960, 540) active does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (960, 540) active does not intercept input at BlockedSurface
+PASS (960, 540) active does not intercept input at Blocked
+PASS (960, 540) active does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (960, 540) blocked countdown stays inside the safe area
+FAIL (960, 540) blocked compact countdown fits inside the task bar
+PASS (960, 540) blocked does not cover Wave
+PASS (960, 540) blocked does not cover Encounter
+PASS (960, 540) blocked does not cover BossHUD
+PASS (960, 540) blocked does not cover EscortHUD
+PASS (960, 540) blocked does not cover Feedback
+PASS (960, 540) blocked uses a circular progress ring
+PASS (960, 540) blocked ring displays actual time remaining
+FAIL (960, 540) blocked countdown dial remains circular and compact
+PASS (960, 540) blocked readable text fits Seconds
+PASS (960, 540) blocked countdown has no separate action or blocked label
+PASS (960, 540) blocked readable text fits Unit
+PASS (960, 540) blocked countdown has no separate action or blocked label
+PASS (960, 540) blocked readable text fits Action
+FAIL (960, 540) blocked countdown has no separate action or blocked label
+PASS (960, 540) blocked readable text fits Blocked
+FAIL (960, 540) blocked countdown has no separate action or blocked label
+PASS (960, 540) blocked does not intercept input at Dial
+PASS (960, 540) blocked does not intercept input at Track
+PASS (960, 540) blocked does not intercept input at Fill
+PASS (960, 540) blocked does not intercept input at Seconds
+PASS (960, 540) blocked does not intercept input at Unit
+PASS (960, 540) blocked does not intercept input at ActionSurface
+PASS (960, 540) blocked does not intercept input at Action
+PASS (960, 540) blocked does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (960, 540) blocked does not intercept input at BlockedSurface
+PASS (960, 540) blocked does not intercept input at Blocked
+PASS (960, 540) blocked does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (2400, 1080) active countdown stays inside the safe area
+FAIL (2400, 1080) active compact countdown fits inside the task bar
+PASS (2400, 1080) active does not cover Wave
+PASS (2400, 1080) active does not cover Encounter
+PASS (2400, 1080) active does not cover BossHUD
+PASS (2400, 1080) active does not cover EscortHUD
+PASS (2400, 1080) active does not cover Feedback
+PASS (2400, 1080) active uses a circular progress ring
+PASS (2400, 1080) active ring displays actual time remaining
+FAIL (2400, 1080) active countdown dial remains circular and compact
+PASS (2400, 1080) active readable text fits Seconds
+PASS (2400, 1080) active countdown has no separate action or blocked label
+PASS (2400, 1080) active readable text fits Unit
+PASS (2400, 1080) active countdown has no separate action or blocked label
+PASS (2400, 1080) active readable text fits Action
+FAIL (2400, 1080) active countdown has no separate action or blocked label
+PASS (2400, 1080) active does not intercept input at Dial
+PASS (2400, 1080) active does not intercept input at Track
+PASS (2400, 1080) active does not intercept input at Fill
+PASS (2400, 1080) active does not intercept input at Seconds
+PASS (2400, 1080) active does not intercept input at Unit
+PASS (2400, 1080) active does not intercept input at ActionSurface
+PASS (2400, 1080) active does not intercept input at Action
+PASS (2400, 1080) active does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (2400, 1080) active does not intercept input at BlockedSurface
+PASS (2400, 1080) active does not intercept input at Blocked
+PASS (2400, 1080) active does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (2400, 1080) blocked countdown stays inside the safe area
+FAIL (2400, 1080) blocked compact countdown fits inside the task bar
+PASS (2400, 1080) blocked does not cover Wave
+PASS (2400, 1080) blocked does not cover Encounter
+PASS (2400, 1080) blocked does not cover BossHUD
+PASS (2400, 1080) blocked does not cover EscortHUD
+PASS (2400, 1080) blocked does not cover Feedback
+PASS (2400, 1080) blocked uses a circular progress ring
+PASS (2400, 1080) blocked ring displays actual time remaining
+FAIL (2400, 1080) blocked countdown dial remains circular and compact
+PASS (2400, 1080) blocked readable text fits Seconds
+PASS (2400, 1080) blocked countdown has no separate action or blocked label
+PASS (2400, 1080) blocked readable text fits Unit
+PASS (2400, 1080) blocked countdown has no separate action or blocked label
+PASS (2400, 1080) blocked readable text fits Action
+FAIL (2400, 1080) blocked countdown has no separate action or blocked label
+PASS (2400, 1080) blocked readable text fits Blocked
+FAIL (2400, 1080) blocked countdown has no separate action or blocked label
+PASS (2400, 1080) blocked does not intercept input at Dial
+PASS (2400, 1080) blocked does not intercept input at Track
+PASS (2400, 1080) blocked does not intercept input at Fill
+PASS (2400, 1080) blocked does not intercept input at Seconds
+PASS (2400, 1080) blocked does not intercept input at Unit
+PASS (2400, 1080) blocked does not intercept input at ActionSurface
+PASS (2400, 1080) blocked does not intercept input at Action
+PASS (2400, 1080) blocked does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (2400, 1080) blocked does not intercept input at BlockedSurface
+PASS (2400, 1080) blocked does not intercept input at Blocked
+PASS (2400, 1080) blocked does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (1440, 1080) active countdown stays inside the safe area
+FAIL (1440, 1080) active compact countdown fits inside the task bar
+PASS (1440, 1080) active does not cover Wave
+PASS (1440, 1080) active does not cover Encounter
+PASS (1440, 1080) active does not cover BossHUD
+PASS (1440, 1080) active does not cover EscortHUD
+PASS (1440, 1080) active does not cover Feedback
+PASS (1440, 1080) active uses a circular progress ring
+PASS (1440, 1080) active ring displays actual time remaining
+FAIL (1440, 1080) active countdown dial remains circular and compact
+PASS (1440, 1080) active readable text fits Seconds
+PASS (1440, 1080) active countdown has no separate action or blocked label
+PASS (1440, 1080) active readable text fits Unit
+PASS (1440, 1080) active countdown has no separate action or blocked label
+PASS (1440, 1080) active readable text fits Action
+FAIL (1440, 1080) active countdown has no separate action or blocked label
+PASS (1440, 1080) active does not intercept input at Dial
+PASS (1440, 1080) active does not intercept input at Track
+PASS (1440, 1080) active does not intercept input at Fill
+PASS (1440, 1080) active does not intercept input at Seconds
+PASS (1440, 1080) active does not intercept input at Unit
+PASS (1440, 1080) active does not intercept input at ActionSurface
+PASS (1440, 1080) active does not intercept input at Action
+PASS (1440, 1080) active does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (1440, 1080) active does not intercept input at BlockedSurface
+PASS (1440, 1080) active does not intercept input at Blocked
+PASS (1440, 1080) active does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (1440, 1080) blocked countdown stays inside the safe area
+FAIL (1440, 1080) blocked compact countdown fits inside the task bar
+PASS (1440, 1080) blocked does not cover Wave
+PASS (1440, 1080) blocked does not cover Encounter
+PASS (1440, 1080) blocked does not cover BossHUD
+PASS (1440, 1080) blocked does not cover EscortHUD
+PASS (1440, 1080) blocked does not cover Feedback
+PASS (1440, 1080) blocked uses a circular progress ring
+PASS (1440, 1080) blocked ring displays actual time remaining
+FAIL (1440, 1080) blocked countdown dial remains circular and compact
+PASS (1440, 1080) blocked readable text fits Seconds
+PASS (1440, 1080) blocked countdown has no separate action or blocked label
+PASS (1440, 1080) blocked readable text fits Unit
+PASS (1440, 1080) blocked countdown has no separate action or blocked label
+PASS (1440, 1080) blocked readable text fits Action
+FAIL (1440, 1080) blocked countdown has no separate action or blocked label
+PASS (1440, 1080) blocked readable text fits Blocked
+FAIL (1440, 1080) blocked countdown has no separate action or blocked label
+PASS (1440, 1080) blocked does not intercept input at Dial
+PASS (1440, 1080) blocked does not intercept input at Track
+PASS (1440, 1080) blocked does not intercept input at Fill
+PASS (1440, 1080) blocked does not intercept input at Seconds
+PASS (1440, 1080) blocked does not intercept input at Unit
+PASS (1440, 1080) blocked does not intercept input at ActionSurface
+PASS (1440, 1080) blocked does not intercept input at Action
+PASS (1440, 1080) blocked does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS (1440, 1080) blocked does not intercept input at BlockedSurface
+PASS (1440, 1080) blocked does not intercept input at Blocked
+PASS (1440, 1080) blocked does not intercept input at TMP SubMeshUI [TextMeshPro/Mobile/Distance Field + Beach Chinese Fallback Atlas]
+PASS gameplay visibility gate hides the countdown
+PASS completed timer hides the countdown
+PASS missing wait state hides stale countdown content

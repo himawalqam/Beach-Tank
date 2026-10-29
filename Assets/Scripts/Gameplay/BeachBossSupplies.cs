@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 /// <summary>
-/// One reachable mid-fight ammo box for the first boss, sized for the remaining fight.
+/// Two reachable ammo boxes prevent the first boss's armor from creating a supply deadlock.
 /// </summary>
 public sealed partial class BeachChapterMission
 {
@@ -23,25 +23,31 @@ public sealed partial class BeachChapterMission
         float protectedHealth = Mathf.Max(health * 0.25f, health * 0.5f - windowDamage * (1f - BeachBossController.ClosedArmorFactor));
         // 60% accuracy and a 10% reserve margin; armor always returns at full strength.
         int budget = Mathf.CeilToInt(protectedHealth / (damage * 0.6f * BeachBossController.ClosedArmorFactor) * 1.1f);
-        return Mathf.Clamp(
+        int originalAmount = Mathf.Clamp(
             Mathf.CeilToInt(Mathf.Max(0, budget - available) / (float)definition.Magazine) * definition.Magazine,
             definition.Magazine,
             WeaponAmmo.ReserveLimit
         );
+        // Smaller safety boxes leave a reason to earn supply from the guards.
+        return Mathf.RoundToInt(originalAmount * (2f / 3f));
     }
 
     private void TickBossSupplies()
     {
-        if (!FixedBossSupplies || bossAmmoSpawned >= 1 || combat == null || enemies == null || Time.time < nextBossAmmoAttempt)
+        if (!FixedBossSupplies || bossAmmoSpawned >= 2 || combat == null || enemies == null || Time.time < nextBossAmmoAttempt)
         {
             return;
         }
 
         var boss = enemies.ActiveBoss;
-        if (boss == null || boss.Health == null || boss.Health.IsDead || boss.Health.CurrentHealth > boss.Health.MaxHealth * 0.5f)
+        if (boss == null || boss.Health == null || boss.Health.IsDead)
         {
             return;
         }
+        bool first = bossAmmoSpawned == 0;
+        bool healthReady = boss.Health.CurrentHealth / boss.Health.MaxHealth <= (first ? 0.7f : 0.5f) + 0.00001f;
+        bool lowAmmo = first && combat.TotalAmmo <= combat.MaxAmmo * 2;
+        if (!healthReady && !lowAmmo) return;
 
         nextBossAmmoAttempt = Time.time + 1f;
         Vector3 position;
@@ -57,7 +63,7 @@ public sealed partial class BeachChapterMission
             }
         }
 
-        int amount = BossAmmoAmount(1, combat.EquippedWeapon, boss.Health.MaxHealth, available);
+        int amount = BossAmmoAmount(bossAmmoSpawned, combat.EquippedWeapon, boss.Health.MaxHealth, available);
         var box = Instantiate(prefab, position, Quaternion.identity, missionRoot.transform);
         box.name = "Boss ammo box " + (bossAmmoSpawned + 1) + " · " + amount;
         var renderers = box.GetComponentsInChildren<Renderer>();

@@ -1,0 +1,16 @@
+PASS B retains the fourth boss's 1290 health
+FAIL closed armor allows 40 percent of incoming damage
+PASS real health threshold opens full-damage stun
+FAIL stun remains open beyond the old three-second window
+FAIL armor returns after the new four-second window
+PASS supply count 0, health 968, ammo 180 => 0
+FAIL supply count 0, health 903, ammo 180 => 1
+FAIL supply count 0, health 1225, ammo 60 => 1
+PASS supply count 0, health 1225, ammo 61 => 0
+PASS supply count 1, health 658, ammo 0 => 1
+FAIL supply count 1, health 645, ammo 180 => 2
+PASS supply count 2, health 300, ammo 0 => 2
+FAIL task bar explains why a capture clock is paused
+FAIL task bar identifies the work whose countdown is shown
+FAIL deadline meaning stays in the task bar without repeating seconds
+PASS three-digit countdown retains the real mission clock

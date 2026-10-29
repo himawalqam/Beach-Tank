@@ -821,7 +821,7 @@ public sealed class BeachRunController : MonoBehaviour
                 return;
             }
 
-            Build.Choices(choices, random);
+            Build.Choices(choices, random, chapter: run.Chapter);
             SaveCheckpoint();
         }
 
@@ -909,7 +909,7 @@ public sealed class BeachRunController : MonoBehaviour
             {
                 if (run.Phase != BeachRunPhase.Upgrade) return false;
                 var old = (BeachBuild[])choices.Clone();
-                Build.Choices(choices, random, old);
+                Build.Choices(choices, random, old, run.Chapter);
                 return true;
             });
             view.HideAdPlaceholder();

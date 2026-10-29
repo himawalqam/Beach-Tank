@@ -1,0 +1,3 @@
+FAIL water underside renders from below instead of exposing the diagnostic sky
+PASS underside leaves the original above-water appearance intact
+FAIL camera has an underwater view component

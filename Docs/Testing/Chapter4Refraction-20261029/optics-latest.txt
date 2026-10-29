@@ -1,0 +1,15 @@
+PASS Off other camera cannot activate the effect
+PASS Off water render captures color and includes only its grade mask
+PASS Off does not replace the exterior sky
+PASS Off restores exact color option, post-processing, volume and mask
+PASS On other camera cannot activate the effect
+PASS On water render captures color and includes only its grade mask
+PASS On does not replace the exterior sky
+PASS On restores exact color option, post-processing, volume and mask
+PASS UsePipelineSettings other camera cannot activate the effect
+PASS UsePipelineSettings water render captures color and includes only its grade mask
+PASS UsePipelineSettings does not replace the exterior sky
+PASS UsePipelineSettings restores exact color option, post-processing, volume and mask
+PASS disable mid-render restores all camera and volume state
+PASS destroyed grade during render cannot leak camera options
+Failed=0

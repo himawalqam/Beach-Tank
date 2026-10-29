@@ -43,7 +43,7 @@ public sealed class BeachEnemyReward : MonoBehaviour
         paid = true;
         if (recipient != null)
         {
-            recipient.RecordDefeat(boss);
+            recipient.RecordDefeat(boss, transform.position);
             BeachAbilityRing.Create(transform.position, new Color(1f, 0.75f, 0.1f), 0.6f);
         }
     }

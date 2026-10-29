@@ -38,7 +38,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
     private Button closeButton;
     [SerializeField]
     private BeachChapterScroll scroll;
-    private const int VisibleCards = 3;
+    private const int VisibleCards = 5;
     private int page;
     private int selectedId;
     private int unlockedId;
@@ -245,6 +245,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
         pageLabel.text = (page + 1).ToString("00") + " / " + pages.ToString("00") + " 页  ·  共 " + ChapterCount + " 章";
         previousButton.interactable = page > 0;
         nextButton.interactable = page + 1 < pages;
+        RenderRoute();
     }
 
     private void LateUpdate()
@@ -262,17 +263,18 @@ public sealed class BeachChapterMenu : MonoBehaviour
         if (scroll == null) return;
         ApplyPresentation();
         lastViewport = scroll.viewport.rect.size;
-        float gap = Mathf.Clamp(lastViewport.x * 0.018f, 12f, 26f);
-        float width = (lastViewport.x - gap * 2.4f) / 3.12f;
+        const float padding = 4f;
+        float gap = Mathf.Clamp(lastViewport.x * 0.012f, 12f, 20f);
+        float width = (lastViewport.x - padding * 2f - gap * (VisibleCards - 1)) / VisibleCards;
         step = width + gap;
-        scroll.content.sizeDelta = new Vector2(step * cards.Length - gap, lastViewport.y - 8f);
+        scroll.content.sizeDelta = new Vector2(step * cards.Length - gap + padding * 2f, lastViewport.y - 8f);
         for (int i = 0; i < cards.Length; i++)
         {
             var r = (RectTransform)cards[i].transform;
             r.anchorMin = r.anchorMax = new Vector2(0f, 0.5f);
             r.pivot = new Vector2(0f, 0.5f);
             r.sizeDelta = new Vector2(width, lastViewport.y - 14f);
-            r.anchoredPosition = new Vector2(i * step, 0f);
+            r.anchoredPosition = new Vector2(padding + i * step, 0f);
         }
     }
 
@@ -336,7 +338,6 @@ public sealed class BeachChapterMenu : MonoBehaviour
         }
 
         UpdateNavigation();
-        RenderRoute();
     }
 
     private void ApplyPresentation()
@@ -389,7 +390,9 @@ public sealed class BeachChapterMenu : MonoBehaviour
                 panel.raycastTarget = false;
             }
 
-            bool current = selectedId >= act.First && selectedId <= act.Last;
+            int first = page * VisibleCards + 1;
+            int last = Mathf.Min(first + VisibleCards - 1, ChapterCount);
+            bool current = first <= act.Last && last >= act.First;
             panel.color = current ? new Color32(29, 88, 101, 255) : act.First <= unlockedId ? new Color32(214, 228, 216, 255) : new Color32(230, 231, 218, 255);
             float left = 0.04f + i * 0.185f;
             Region(panel.transform, left, 0.79f, left + 0.175f, 0.855f);

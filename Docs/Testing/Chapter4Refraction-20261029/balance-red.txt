@@ -1,0 +1,21 @@
+FAIL fourth-chapter three choices include the supply card across 256 seeds
+FAIL fourth-chapter reroll retains supply and three distinct choices
+PASS already-owned supply card is never offered again
+PASS other chapters retain ordinary random choices
+FAIL weapon 0 first crate expected 140, actual 210
+FAIL weapon 0 second crate expected 140, actual 210
+FAIL weapon 1 first crate expected 252, actual 378
+FAIL weapon 1 second crate expected 224, actual 336
+FAIL weapon 2 first crate expected 43, actual 64
+FAIL weapon 2 second crate expected 37, actual 56
+FAIL weapon 3 first crate expected 60, actual 90
+FAIL weapon 3 second crate expected 53, actual 80
+FAIL weapon 4 first crate expected 72, actual 108
+FAIL weapon 4 second crate expected 64, actual 96
+FAIL weapon 5 first crate expected 40, actual 60
+FAIL weapon 5 second crate expected 40, actual 60
+FAIL zero-ammo rifle crate reduces 270 to180 instead of zero or one
+FAIL minimum rifle crate reduces30 to20 without rounding back to a magazine
+PASS Boss armor and stun retain the approved B settings
+FAIL supply card has a death-event entry point for skill and secondary kills
+Failed=17

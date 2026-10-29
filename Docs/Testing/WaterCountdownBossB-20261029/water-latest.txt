@@ -1,0 +1,11 @@
+PASS water underside renders from below instead of exposing the diagnostic sky
+PASS underside leaves the original above-water appearance intact
+PASS camera has an underwater view component
+PASS near clipping cannot expose the sky just below the water line
+PASS render callback restores the original camera and fog state
+PASS render callback restores post-processing and volume activation
+PASS camera position controls underwater state
+PASS underwater grading tints visible geometry, not only the sky
+PASS above-water post-processing does not retain the underwater grade
+PASS leaving the water clears underwater state
+PASS disabling during a render restores the camera, volume and mask state

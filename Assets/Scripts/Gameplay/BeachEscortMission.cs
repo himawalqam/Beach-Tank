@@ -187,7 +187,7 @@ public sealed class BeachEscortMission : MonoBehaviour
             waitBlockedBy = null;
             dockClock += deltaTime;
             float hold = DockSeconds;
-            state = DockActivity + " " + Mathf.CeilToInt(Mathf.Max(0f, hold - dockClock)) + "秒";
+            state = DockActivity;
             if (crew != null) crew.ShowProgress(dockClock / hold, deltaTime);
             if (dockClock < hold) return;
             checkpoint++;
@@ -217,7 +217,7 @@ public sealed class BeachEscortMission : MonoBehaviour
 
         if (chapter == 13 && clock % 18f >= 12f)
         {
-            state = "等待潮汐通航 " + Mathf.CeilToInt(18f - clock % 18f) + "秒";
+            state = "等待潮汐通航";
             return;
         }
 

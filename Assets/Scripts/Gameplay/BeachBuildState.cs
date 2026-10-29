@@ -58,7 +58,7 @@ public sealed class BeachBuildState
 
     public static bool OffersRecovery(float current, float maximum) => maximum > 0f && current > 0f && current < maximum * RecoveryThreshold;
 
-    public void Choices(BeachBuild[] result, Random random, BeachBuild[] exclude = null)
+    public void Choices(BeachBuild[] result, Random random, BeachBuild[] exclude = null, int chapter = 0)
     {
         int excluded = 0;
         if (exclude != null)
@@ -102,6 +102,13 @@ public sealed class BeachBuildState
                 availableMask &= ~(1 << c);
                 break;
             }
+        }
+
+        // Keep earned ammunition available for the first boss, including after a reroll.
+        if (chapter == 4 && result.Length > 0 && !Has(BeachBuild.EmergencySupply)
+            && Array.IndexOf(result, BeachBuild.EmergencySupply) < 0)
+        {
+            result[0] = BeachBuild.EmergencySupply;
         }
     }
 

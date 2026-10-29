@@ -1,0 +1,29 @@
+PASS chapter four wave 1 rejects healer deployment
+PASS chapter four wave 2 rejects healer deployment
+PASS chapter four wave 3 rejects healer deployment
+PASS chapter six still allows an unlocked healer
+PASS elapsed fourth boss encounter does not queue a healer behind living guards
+PASS fourth boss encounter still replaces a missing charge guard
+PASS defense task prompt has no duplicate live seconds
+PASS defense countdown retains the authoritative 28 seconds
+PASS survival task prompt has no duplicate live seconds
+PASS survival countdown keeps its real remaining time
+PASS capture task prompt has no duplicate live seconds
+PASS capture countdown keeps its real remaining time
+PASS PreparedRoute task prompt does not repeat countdown seconds
+PASS PreparedRoute keeps a visible dedicated countdown
+PASS AutomaticExit task prompt does not repeat countdown seconds
+PASS AutomaticExit keeps a visible dedicated countdown
+PASS Evacuation task prompt does not repeat countdown seconds
+PASS Evacuation keeps a visible dedicated countdown
+PASS LinkedGates task prompt does not repeat countdown seconds
+PASS LinkedGates keeps a visible dedicated countdown
+PASS stage deadline is absent from task progress text
+PASS stage deadline remains visible in the dedicated countdown
+PASS hard stage deadline stays visible during a shorter interaction
+PASS ended mission clears the countdown
+PASS dock work status does not repeat its live seconds
+PASS dock work keeps three seconds in the dedicated countdown
+PASS blocked dock work freezes its actual remaining time
+PASS tide waiting status does not repeat its live seconds
+PASS tide countdown keeps the actual navigation window

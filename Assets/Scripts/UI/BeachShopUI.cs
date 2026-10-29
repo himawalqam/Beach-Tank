@@ -41,6 +41,10 @@ public sealed class BeachShopUI : MonoBehaviour
     private int tab;
     private int selected;
     private Vector2 lastSize;
+    private ScrollRect itemScroll;
+    private GridLayoutGroup itemGrid;
+    private bool resetScroll;
+    private float previousScrollRange;
 
     public bool IsOpen => panel != null && panel.activeSelf;
 
@@ -106,6 +110,7 @@ public sealed class BeachShopUI : MonoBehaviour
     public void SelectTab(int index)
     {
         tab = Mathf.Clamp(index, 0, 2);
+        resetScroll = true;
         keys.Clear();
         if (tab == 0)
         {
@@ -378,14 +383,7 @@ public sealed class BeachShopUI : MonoBehaviour
             Region(tabs[i].transform, x, 0.782f, x + 0.185f, 0.857f);
         }
 
-        int rows = Mathf.Max(3, (keys.Count + 1) / 2);
-        float step = 0.548f / rows;
-        for (int i = 0; i < entries.Length; i++)
-        {
-            float x = 0.024f + (i % 2) * 0.294f;
-            float top = 0.764f - (i / 2) * step;
-            Region(entries[i].transform, x, top - step + 0.008f, x + 0.281f, top);
-        }
+        LayoutEntries(card);
 
         Region(itemTitle.transform, 0.641f, 0.779f, 0.965f, 0.85f);
         Region(itemDetail.transform, 0.641f, 0.303f, 0.968f, 0.48f);
@@ -403,9 +401,97 @@ public sealed class BeachShopUI : MonoBehaviour
 
         if (presentation != null)
         {
-            presentation.Layout(card, rows >= 5);
+            presentation.Layout(card);
             presentation.StyleActions(close, upgrade, coinPurchase, crystalPurchase, equip, trial, itemTitle, itemDetail, equippedLabel, message);
         }
+    }
+
+    private void LayoutEntries(Transform card)
+    {
+        float position = itemScroll != null && previousScrollRange > 0f
+            ? 1f - itemScroll.content.anchoredPosition.y / previousScrollRange
+            : 1f;
+        EnsureItemScroll(card);
+        Region(itemScroll.transform, 0.024f, 0.216f, 0.6f, 0.764f);
+        for (int i = 0; i < entries.Length; i++)
+        {
+            entries[i].gameObject.SetActive(i < keys.Count);
+        }
+
+        Canvas.ForceUpdateCanvases();
+        const int padding = 8;
+        const float gap = 12f;
+        Vector2 size = itemScroll.viewport.rect.size;
+        float rowHeight = Mathf.Max(208f, (size.y - padding * 2f - gap) * 0.5f);
+        itemGrid.cellSize = new Vector2(Mathf.Max(1f, (size.x - padding * 2f - gap) * 0.5f), rowHeight);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(itemScroll.content);
+        previousScrollRange = Mathf.Max(0f, itemScroll.content.rect.height - size.y);
+        itemScroll.StopMovement();
+        itemScroll.verticalNormalizedPosition = resetScroll ? 1f : Mathf.Clamp01(position);
+        resetScroll = false;
+    }
+
+    private void EnsureItemScroll(Transform card)
+    {
+        if (itemScroll != null) return;
+        var scrollObject = new GameObject("ItemScroll", typeof(RectTransform), typeof(ScrollRect));
+        scrollObject.transform.SetParent(card, false);
+        itemScroll = scrollObject.GetComponent<ScrollRect>();
+        itemScroll.horizontal = false;
+        itemScroll.vertical = true;
+        itemScroll.movementType = ScrollRect.MovementType.Clamped;
+        itemScroll.scrollSensitivity = 48f;
+
+        var viewportObject = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(RectMask2D));
+        viewportObject.transform.SetParent(scrollObject.transform, false);
+        itemScroll.viewport = (RectTransform)viewportObject.transform;
+        Region(itemScroll.viewport, 0f, 0f, 1f, 1f);
+        itemScroll.viewport.offsetMax = new Vector2(-18f, 0f);
+        var viewportImage = viewportObject.GetComponent<Image>();
+        viewportImage.color = Color.clear;
+        viewportImage.raycastTarget = true;
+
+        var contentObject = new GameObject("Content", typeof(RectTransform), typeof(GridLayoutGroup), typeof(ContentSizeFitter));
+        contentObject.transform.SetParent(viewportObject.transform, false);
+        itemScroll.content = (RectTransform)contentObject.transform;
+        itemScroll.content.anchorMin = new Vector2(0f, 1f);
+        itemScroll.content.anchorMax = Vector2.one;
+        itemScroll.content.pivot = new Vector2(0.5f, 1f);
+        itemScroll.content.anchoredPosition = Vector2.zero;
+        itemScroll.content.sizeDelta = Vector2.zero;
+        itemGrid = contentObject.GetComponent<GridLayoutGroup>();
+        itemGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        itemGrid.constraintCount = 2;
+        itemGrid.spacing = new Vector2(12f, 12f);
+        itemGrid.padding = new RectOffset(8, 8, 8, 8);
+        itemGrid.childAlignment = TextAnchor.UpperLeft;
+        var fitter = contentObject.GetComponent<ContentSizeFitter>();
+        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        foreach (var entry in entries)
+        {
+            entry.transform.SetParent(contentObject.transform, false);
+        }
+
+        var railObject = new GameObject("Scrollbar", typeof(RectTransform), typeof(Image), typeof(Scrollbar));
+        railObject.transform.SetParent(scrollObject.transform, false);
+        var rail = (RectTransform)railObject.transform;
+        rail.anchorMin = new Vector2(1f, 0f);
+        rail.anchorMax = Vector2.one;
+        rail.pivot = new Vector2(1f, 0.5f);
+        rail.offsetMin = new Vector2(-10f, 4f);
+        rail.offsetMax = new Vector2(0f, -4f);
+        railObject.GetComponent<Image>().color = BeachShopPresentation.Stock;
+        var handle = new GameObject("Handle", typeof(RectTransform), typeof(Image));
+        handle.transform.SetParent(rail, false);
+        Region(handle.transform, 0f, 0f, 1f, 1f);
+        var handleImage = handle.GetComponent<Image>();
+        handleImage.color = BeachShopPresentation.Sea;
+        itemScroll.verticalScrollbar = railObject.GetComponent<Scrollbar>();
+        itemScroll.verticalScrollbar.handleRect = (RectTransform)handle.transform;
+        itemScroll.verticalScrollbar.targetGraphic = handleImage;
+        itemScroll.verticalScrollbar.direction = Scrollbar.Direction.BottomToTop;
+        itemScroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
     }
 
     private static void Region(Transform rect, float x, float y, float x1, float y1)

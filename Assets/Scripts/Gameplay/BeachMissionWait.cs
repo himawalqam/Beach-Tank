@@ -29,6 +29,10 @@ public sealed partial class BeachChapterMission
         get
         {
             if (!active || stage == null || ObjectiveComplete || !string.IsNullOrEmpty(FailureReason)) return default;
+            if (stage.Deadline > 0f)
+            {
+                return new BeachMissionWait("限时行动", stage.Deadline, stage.Deadline - objectiveClock);
+            }
             if (InteractionInProgress)
             {
                 return new BeachMissionWait(stage.Task == BeachTaskKind.RepairRoute ? "抢修装置" : stage.Task == BeachTaskKind.RelayTransfer ? "安装电池" : "联动节点",

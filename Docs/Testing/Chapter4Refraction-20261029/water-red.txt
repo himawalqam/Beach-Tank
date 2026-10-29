@@ -1,0 +1,9 @@
+FAIL above-water facade stays visibly readable through the underside
+PASS diagnostic camera is inside the actual water zone
+PASS render preserves caller sky and clear settings
+PASS render restores exact opaque-texture override
+FAIL water supports refraction strength control
+PASS near clipping preserves exterior visibility just below the surface
+PASS exit clears underwater state without retaining opaque capture
+Range=0.0753451
+Failed=2

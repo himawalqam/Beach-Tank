@@ -1,0 +1,17 @@
+PASS B retains the fourth boss's 1290 health
+PASS closed armor allows 40 percent of incoming damage
+PASS real health threshold opens full-damage stun
+PASS stun remains open beyond the old three-second window
+PASS armor returns after the new four-second window
+PASS supply count 0, health 968, ammo 180 => 0
+PASS supply count 0, health 904, ammo 180 => 0
+PASS supply count 0, health 903, ammo 180 => 1
+PASS supply count 0, health 1225, ammo 60 => 1
+PASS supply count 0, health 1225, ammo 61 => 0
+PASS supply count 1, health 658, ammo 0 => 1
+PASS supply count 1, health 645, ammo 180 => 2
+PASS supply count 2, health 300, ammo 0 => 2
+PASS task bar explains why a capture clock is paused
+PASS task bar identifies the work whose countdown is shown
+PASS deadline meaning stays in the task bar without repeating seconds
+PASS three-digit countdown retains the real mission clock

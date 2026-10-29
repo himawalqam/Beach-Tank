@@ -78,10 +78,10 @@ public sealed class BeachHUDLayout : MonoBehaviour
         lastGuidance = showGuidance;
         lastSize = safe.rect.size;
         float missionWidth = Mathf.Min(664f, Mathf.Max(440f, lastSize.x - 800f));
-        float missionX = Mathf.Min(0f, lastSize.x * 0.5f - 392f - missionWidth * 0.5f);
+        float missionX = Mathf.Min(0f, lastSize.x * 0.5f - 424f - missionWidth * 0.5f);
         Vector2 top = new Vector2(0.5f, 1);
         Box(hud.Find("WaveBackdrop"), top, new Vector2(missionX, -18f - height * 0.5f), new Vector2(missionWidth, height));
-        Box(hud.Find("Wave"), top, new Vector2(missionX + missionWidth * 0.5f - 62f, -46), new Vector2(80, 44));
+        Box(hud.Find("Wave"), top, new Vector2(missionX + missionWidth * 0.5f - 62f, -42), new Vector2(80, 36));
         Box(hud.Find("Encounter"), top, new Vector2(missionX - 48f, -75), new Vector2(missionWidth - 144, 98));
         Box(hud.Find("Guidance"), top, new Vector2(missionX, -145), new Vector2(missionWidth - 44, 34));
         float dock = Mathf.Min(606f, lastSize.x * 0.40f);
@@ -107,9 +107,16 @@ public sealed class BeachHUDLayout : MonoBehaviour
             new Vector2(actionWidth, 88f)
         );
         const float walletWidth = 252f;
-        Box(safe.Find("WalletBackdrop"), Vector2.one, new Vector2(-walletWidth * 0.5f - 116, -55), new Vector2(walletWidth, 70));
-        Box(safe.Find("Wallet"), Vector2.one, new Vector2(-walletWidth * 0.5f - 116, -55), new Vector2(walletWidth - 24, 64));
-        Box(hud.Find("Pause"), Vector2.one, pausePosition, new Vector2(70, 70));
+        Box(safe.Find("WalletBackdrop"), Vector2.one, new Vector2(-walletWidth * 0.5f - 152f, -55), new Vector2(walletWidth, 70));
+        Box(safe.Find("Wallet"), Vector2.one, new Vector2(-walletWidth * 0.5f - 152f, -55), new Vector2(walletWidth - 24, 64));
+        Vector2 pauseCenter = new Vector2(Mathf.Min(pausePosition.x, -76f), Mathf.Min(pausePosition.y, -76f));
+        Box(hud.Find("Pause"), Vector2.one, pauseCenter, new Vector2(112f, 112f));
+        var pauseLabel = hud.Find("Pause")?.GetComponentInChildren<TextMeshProUGUI>();
+        if (pauseLabel != null)
+        {
+            pauseLabel.fontSize = pauseLabel.fontSizeMax = 42f;
+            pauseLabel.fontSizeMin = 36f;
+        }
         float contextY = Mathf.Clamp(lastSize.y * 0.30f, 270f, 330f);
         Box(hud.Find("CollectSupply"), new Vector2(0.5f, 0), new Vector2(0, contextY), new Vector2(360, 68));
         Box(hud.Find("InteractionBackdrop"), new Vector2(0.5f, 0), new Vector2(0, contextY), new Vector2(384, 84));

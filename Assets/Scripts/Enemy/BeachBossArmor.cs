@@ -5,8 +5,8 @@ using UnityEngine;
 /// </summary>
 public sealed partial class BeachBossController
 {
-    public const float ArmorStunDuration = 3f;
-    public const float ClosedArmorFactor = 0.3f;
+    public const float ArmorStunDuration = 4f;
+    public const float ClosedArmorFactor = 0.4f;
 
     public bool UsesHealthArmor => EncounterChapter == 4;
 

@@ -1,0 +1,221 @@
+PASS (1600, 900) chapter4 opens its complete first page
+PASS (1600, 900) page=0 exactly five intended complete cards and no adjacent peeking
+PASS (1600, 900) page=0 five-page counter matches layout
+PASS (1600, 900) page=0 navigation bounds are correct
+PASS (1600, 900) page=0 true story acts intersecting the visible page are highlighted
+PASS (1600, 900) page=1 exactly five intended complete cards and no adjacent peeking
+PASS (1600, 900) page=1 five-page counter matches layout
+PASS (1600, 900) page=1 navigation bounds are correct
+PASS (1600, 900) page=1 true story acts intersecting the visible page are highlighted
+PASS (1600, 900) page=2 exactly five intended complete cards and no adjacent peeking
+PASS (1600, 900) page=2 five-page counter matches layout
+PASS (1600, 900) page=2 navigation bounds are correct
+PASS (1600, 900) page=2 true story acts intersecting the visible page are highlighted
+PASS (1600, 900) page=3 exactly five intended complete cards and no adjacent peeking
+PASS (1600, 900) page=3 five-page counter matches layout
+PASS (1600, 900) page=3 navigation bounds are correct
+PASS (1600, 900) page=3 true story acts intersecting the visible page are highlighted
+PASS (1600, 900) page=4 exactly five intended complete cards and no adjacent peeking
+PASS (1600, 900) page=4 five-page counter matches layout
+PASS (1600, 900) page=4 navigation bounds are correct
+PASS (1600, 900) page=4 true story acts intersecting the visible page are highlighted
+PASS (1600, 900) card copy fits ChapterSlot1
+PASS (1600, 900) card copy fits ChapterSlot2
+PASS (1600, 900) card copy fits ChapterSlot3
+PASS (1600, 900) card copy fits ChapterSlot4
+PASS (1600, 900) card copy fits ChapterSlot5
+PASS (1600, 900) card copy fits ChapterSlot6
+PASS (1600, 900) card copy fits ChapterSlot7
+PASS (1600, 900) card copy fits ChapterSlot8
+PASS (1600, 900) card copy fits ChapterSlot9
+PASS (1600, 900) card copy fits ChapterSlot10
+PASS (1600, 900) card copy fits ChapterSlot11
+PASS (1600, 900) card copy fits ChapterSlot12
+PASS (1600, 900) card copy fits ChapterSlot13
+PASS (1600, 900) card copy fits ChapterSlot14
+PASS (1600, 900) card copy fits ChapterSlot15
+PASS (1600, 900) card copy fits ChapterSlot16
+PASS (1600, 900) card copy fits ChapterSlot17
+PASS (1600, 900) card copy fits ChapterSlot18
+PASS (1600, 900) card copy fits ChapterSlot19
+PASS (1600, 900) card copy fits ChapterSlot20
+PASS (1600, 900) card copy fits ChapterSlot21
+PASS (1600, 900) card copy fits ChapterSlot22
+PASS (1600, 900) card copy fits ChapterSlot23
+PASS (1600, 900) card copy fits ChapterSlot24
+PASS (1600, 900) card copy fits ChapterSlot25
+PASS (1600, 900) actual native drag snaps to the next five-chapter page
+PASS (1600, 900) same-frame drag release cannot select a card
+PASS (1600, 900) current chapter6 opens page2
+PASS (1600, 900) locked chapter click is rejected with an accurate explanation
+PASS (1600, 900) unlocked card retains its real selection callback
+PASS (960, 540) chapter4 opens its complete first page
+PASS (960, 540) page=0 exactly five intended complete cards and no adjacent peeking
+PASS (960, 540) page=0 five-page counter matches layout
+PASS (960, 540) page=0 navigation bounds are correct
+PASS (960, 540) page=0 true story acts intersecting the visible page are highlighted
+PASS (960, 540) page=1 exactly five intended complete cards and no adjacent peeking
+PASS (960, 540) page=1 five-page counter matches layout
+PASS (960, 540) page=1 navigation bounds are correct
+PASS (960, 540) page=1 true story acts intersecting the visible page are highlighted
+PASS (960, 540) page=2 exactly five intended complete cards and no adjacent peeking
+PASS (960, 540) page=2 five-page counter matches layout
+PASS (960, 540) page=2 navigation bounds are correct
+PASS (960, 540) page=2 true story acts intersecting the visible page are highlighted
+PASS (960, 540) page=3 exactly five intended complete cards and no adjacent peeking
+PASS (960, 540) page=3 five-page counter matches layout
+PASS (960, 540) page=3 navigation bounds are correct
+PASS (960, 540) page=3 true story acts intersecting the visible page are highlighted
+PASS (960, 540) page=4 exactly five intended complete cards and no adjacent peeking
+PASS (960, 540) page=4 five-page counter matches layout
+PASS (960, 540) page=4 navigation bounds are correct
+PASS (960, 540) page=4 true story acts intersecting the visible page are highlighted
+PASS (960, 540) card copy fits ChapterSlot1
+PASS (960, 540) card copy fits ChapterSlot2
+PASS (960, 540) card copy fits ChapterSlot3
+PASS (960, 540) card copy fits ChapterSlot4
+PASS (960, 540) card copy fits ChapterSlot5
+PASS (960, 540) card copy fits ChapterSlot6
+PASS (960, 540) card copy fits ChapterSlot7
+PASS (960, 540) card copy fits ChapterSlot8
+PASS (960, 540) card copy fits ChapterSlot9
+PASS (960, 540) card copy fits ChapterSlot10
+PASS (960, 540) card copy fits ChapterSlot11
+PASS (960, 540) card copy fits ChapterSlot12
+PASS (960, 540) card copy fits ChapterSlot13
+PASS (960, 540) card copy fits ChapterSlot14
+PASS (960, 540) card copy fits ChapterSlot15
+PASS (960, 540) card copy fits ChapterSlot16
+PASS (960, 540) card copy fits ChapterSlot17
+PASS (960, 540) card copy fits ChapterSlot18
+PASS (960, 540) card copy fits ChapterSlot19
+PASS (960, 540) card copy fits ChapterSlot20
+PASS (960, 540) card copy fits ChapterSlot21
+PASS (960, 540) card copy fits ChapterSlot22
+PASS (960, 540) card copy fits ChapterSlot23
+PASS (960, 540) card copy fits ChapterSlot24
+PASS (960, 540) card copy fits ChapterSlot25
+PASS (960, 540) actual native drag snaps to the next five-chapter page
+PASS (960, 540) same-frame drag release cannot select a card
+PASS (960, 540) current chapter6 opens page2
+PASS (960, 540) locked chapter click is rejected with an accurate explanation
+PASS (960, 540) unlocked card retains its real selection callback
+PASS (2400, 1080) chapter4 opens its complete first page
+PASS (2400, 1080) page=0 exactly five intended complete cards and no adjacent peeking
+PASS (2400, 1080) page=0 five-page counter matches layout
+PASS (2400, 1080) page=0 navigation bounds are correct
+PASS (2400, 1080) page=0 true story acts intersecting the visible page are highlighted
+PASS (2400, 1080) page=1 exactly five intended complete cards and no adjacent peeking
+PASS (2400, 1080) page=1 five-page counter matches layout
+PASS (2400, 1080) page=1 navigation bounds are correct
+PASS (2400, 1080) page=1 true story acts intersecting the visible page are highlighted
+PASS (2400, 1080) page=2 exactly five intended complete cards and no adjacent peeking
+PASS (2400, 1080) page=2 five-page counter matches layout
+PASS (2400, 1080) page=2 navigation bounds are correct
+PASS (2400, 1080) page=2 true story acts intersecting the visible page are highlighted
+PASS (2400, 1080) page=3 exactly five intended complete cards and no adjacent peeking
+PASS (2400, 1080) page=3 five-page counter matches layout
+PASS (2400, 1080) page=3 navigation bounds are correct
+PASS (2400, 1080) page=3 true story acts intersecting the visible page are highlighted
+PASS (2400, 1080) page=4 exactly five intended complete cards and no adjacent peeking
+PASS (2400, 1080) page=4 five-page counter matches layout
+PASS (2400, 1080) page=4 navigation bounds are correct
+PASS (2400, 1080) page=4 true story acts intersecting the visible page are highlighted
+PASS (2400, 1080) card copy fits ChapterSlot1
+PASS (2400, 1080) card copy fits ChapterSlot2
+PASS (2400, 1080) card copy fits ChapterSlot3
+PASS (2400, 1080) card copy fits ChapterSlot4
+PASS (2400, 1080) card copy fits ChapterSlot5
+PASS (2400, 1080) card copy fits ChapterSlot6
+PASS (2400, 1080) card copy fits ChapterSlot7
+PASS (2400, 1080) card copy fits ChapterSlot8
+PASS (2400, 1080) card copy fits ChapterSlot9
+PASS (2400, 1080) card copy fits ChapterSlot10
+PASS (2400, 1080) card copy fits ChapterSlot11
+PASS (2400, 1080) card copy fits ChapterSlot12
+PASS (2400, 1080) card copy fits ChapterSlot13
+PASS (2400, 1080) card copy fits ChapterSlot14
+PASS (2400, 1080) card copy fits ChapterSlot15
+PASS (2400, 1080) card copy fits ChapterSlot16
+PASS (2400, 1080) card copy fits ChapterSlot17
+PASS (2400, 1080) card copy fits ChapterSlot18
+PASS (2400, 1080) card copy fits ChapterSlot19
+PASS (2400, 1080) card copy fits ChapterSlot20
+PASS (2400, 1080) card copy fits ChapterSlot21
+PASS (2400, 1080) card copy fits ChapterSlot22
+PASS (2400, 1080) card copy fits ChapterSlot23
+PASS (2400, 1080) card copy fits ChapterSlot24
+PASS (2400, 1080) card copy fits ChapterSlot25
+PASS (2400, 1080) actual native drag snaps to the next five-chapter page
+PASS (2400, 1080) same-frame drag release cannot select a card
+PASS (2400, 1080) current chapter6 opens page2
+PASS (2400, 1080) locked chapter click is rejected with an accurate explanation
+PASS (2400, 1080) unlocked card retains its real selection callback
+PASS (1440, 1080) chapter4 opens its complete first page
+PASS (1440, 1080) page=0 exactly five intended complete cards and no adjacent peeking
+PASS (1440, 1080) page=0 five-page counter matches layout
+PASS (1440, 1080) page=0 navigation bounds are correct
+PASS (1440, 1080) page=0 true story acts intersecting the visible page are highlighted
+PASS (1440, 1080) page=1 exactly five intended complete cards and no adjacent peeking
+PASS (1440, 1080) page=1 five-page counter matches layout
+PASS (1440, 1080) page=1 navigation bounds are correct
+PASS (1440, 1080) page=1 true story acts intersecting the visible page are highlighted
+PASS (1440, 1080) page=2 exactly five intended complete cards and no adjacent peeking
+PASS (1440, 1080) page=2 five-page counter matches layout
+PASS (1440, 1080) page=2 navigation bounds are correct
+PASS (1440, 1080) page=2 true story acts intersecting the visible page are highlighted
+PASS (1440, 1080) page=3 exactly five intended complete cards and no adjacent peeking
+PASS (1440, 1080) page=3 five-page counter matches layout
+PASS (1440, 1080) page=3 navigation bounds are correct
+PASS (1440, 1080) page=3 true story acts intersecting the visible page are highlighted
+PASS (1440, 1080) page=4 exactly five intended complete cards and no adjacent peeking
+PASS (1440, 1080) page=4 five-page counter matches layout
+PASS (1440, 1080) page=4 navigation bounds are correct
+PASS (1440, 1080) page=4 true story acts intersecting the visible page are highlighted
+PASS (1440, 1080) card copy fits ChapterSlot1
+PASS (1440, 1080) card copy fits ChapterSlot2
+PASS (1440, 1080) card copy fits ChapterSlot3
+PASS (1440, 1080) card copy fits ChapterSlot4
+PASS (1440, 1080) card copy fits ChapterSlot5
+PASS (1440, 1080) card copy fits ChapterSlot6
+PASS (1440, 1080) card copy fits ChapterSlot7
+PASS (1440, 1080) card copy fits ChapterSlot8
+PASS (1440, 1080) card copy fits ChapterSlot9
+PASS (1440, 1080) card copy fits ChapterSlot10
+PASS (1440, 1080) card copy fits ChapterSlot11
+PASS (1440, 1080) card copy fits ChapterSlot12
+PASS (1440, 1080) card copy fits ChapterSlot13
+PASS (1440, 1080) card copy fits ChapterSlot14
+PASS (1440, 1080) card copy fits ChapterSlot15
+PASS (1440, 1080) card copy fits ChapterSlot16
+PASS (1440, 1080) card copy fits ChapterSlot17
+PASS (1440, 1080) card copy fits ChapterSlot18
+PASS (1440, 1080) card copy fits ChapterSlot19
+PASS (1440, 1080) card copy fits ChapterSlot20
+PASS (1440, 1080) card copy fits ChapterSlot21
+PASS (1440, 1080) card copy fits ChapterSlot22
+PASS (1440, 1080) card copy fits ChapterSlot23
+PASS (1440, 1080) card copy fits ChapterSlot24
+PASS (1440, 1080) card copy fits ChapterSlot25
+PASS (1440, 1080) actual native drag snaps to the next five-chapter page
+PASS (1440, 1080) same-frame drag release cannot select a card
+PASS (1440, 1080) current chapter6 opens page2
+PASS (1440, 1080) locked chapter click is rejected with an accurate explanation
+PASS (1440, 1080) unlocked card retains its real selection callback
+PASS resizing preserves the current five-chapter page and exact alignment
+PASS (1600, 900) pause artwork is112 square reference units
+PASS (1600, 900) enlarged pause remains inside the safe area
+PASS (1600, 900) pause, wallet and task bar remain separate
+PASS (1600, 900) enlarged pause image and corners receive real UI raycasts
+PASS (960, 540) pause artwork is112 square reference units
+PASS (960, 540) enlarged pause remains inside the safe area
+PASS (960, 540) pause, wallet and task bar remain separate
+PASS (960, 540) enlarged pause image and corners receive real UI raycasts
+PASS (2400, 1080) pause artwork is112 square reference units
+PASS (2400, 1080) enlarged pause remains inside the safe area
+PASS (2400, 1080) pause, wallet and task bar remain separate
+PASS (2400, 1080) enlarged pause image and corners receive real UI raycasts
+PASS (1440, 1080) pause artwork is112 square reference units
+PASS (1440, 1080) enlarged pause remains inside the safe area
+PASS (1440, 1080) pause, wallet and task bar remain separate
+PASS (1440, 1080) enlarged pause image and corners receive real UI raycasts

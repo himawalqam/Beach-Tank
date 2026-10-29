@@ -203,9 +203,16 @@ public sealed class BeachAdventure : MonoBehaviour
         Refresh();
     }
 
-    public void RecordDefeat(bool boss)
+    public void RecordDefeat(bool boss) => RecordDefeat(boss, player != null ? player.transform.position : transform.position);
+
+    public void RecordDefeat(bool boss, Vector3 position)
     {
         if (owner == null || owner.Run.Phase != BeachRunPhase.Combat || health.IsDead) return;
+        if (buildCombat != null)
+        {
+            buildCombat.RecordDefeat(position);
+        }
+
         int previous = Model.Level;
         int coins = Model.Defeat(boss, characterBonus > 0 && (Model.Kills + 1) % 5 == 0 ? characterBonus : 0);
         if (!owner.Run.IsTacticalPrototype)

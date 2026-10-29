@@ -93,22 +93,24 @@ public sealed class BeachShopPresentation : MonoBehaviour
             surface = card;
         }
 
-        Region(card.Find("DetailArtSlot"), 0.666f, 0.523f, 0.95f, 0.741f);
-        Region(card.Find("Showcase"), 0.635f, 0.507f, 0.977f, 0.766f);
+        Region(card.Find("DetailArtSlot"), 0.645f, 0.515f, 0.968f, 0.765f);
+        Region(card.Find("Showcase"), 0.635f, 0.5f, 0.977f, 0.775f);
         Region(card.Find("HeaderCoinIcon"), 0.397f, 0.901f, 0.423f, 0.955f);
         Region(card.Find("HeaderCrystalIcon"), 0.587f, 0.901f, 0.613f, 0.955f);
         for (int i = 0; i < entryArt.Length; i++)
         {
             if (entryArt[i] == null) continue;
-            Region(entryArt[i].transform.parent, 0.035f, 0.13f, 0.3f, 0.87f);
-            Region(entryBackgrounds[i].transform.Find("ArtWell"), 0.027f, 0.12f, 0.308f, 0.88f);
+            Region(entryArt[i].transform.parent, 0.045f, 0.34f, 0.955f, 0.945f);
+            Region(entryBackgrounds[i].transform.Find("ArtWell"), 0.035f, 0.32f, 0.965f, 0.965f);
             var title = entryBackgrounds[i].GetComponentInChildren<TextMeshProUGUI>(true);
-            Region(title.transform, 0.34f, 0.08f, 0.97f, 0.92f);
-            title.fontSizeMax = compact ? 26 : 29;
-            title.fontSizeMin = 20;
+            Region(title.transform, 0.055f, 0.025f, 0.945f, 0.3f);
+            title.fontSizeMax = 28;
+            title.fontSizeMin = 21;
             title.fontSize = title.fontSizeMax;
+            title.enableAutoSizing = true;
+            title.enableWordWrapping = false;
             title.alignment = TextAlignmentOptions.MidlineLeft;
-            title.lineSpacing = 6;
+            title.lineSpacing = 0;
         }
 
         for (int i = 0; i < tabBackgrounds.Length; i++)
