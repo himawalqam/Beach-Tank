@@ -41,6 +41,7 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
     private float memoryUntil;
     private float toastUntil;
     private bool stageHintsActive;
+    private static TMP_FontAsset storyFont;
 
     public bool IsOpen => dialog != null && dialog.activeSelf;
 
@@ -75,7 +76,8 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
 
         if (actHint != null)
         {
-            actHint.text = cleared >= 25 ? "五幕航程已完成 · 海岸暂时平静" : BeachCampaignCatalog.ActHint(cleared + 1);
+            actHint.text = BeachStoryCatalog.HubStatus(cleared);
+            UseStoryFont(actHint);
         }
 
         RefreshChips(hubChips, cleared);
@@ -88,6 +90,7 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         sortie = null;
         dialogTitle.text = "海岸小队 · 行动简报";
         dialogDetail.text = BeachCampaignCatalog.Introduction;
+        UseStoryFont(dialogDetail);
         acceptButton.GetComponentInChildren<TextMeshProUGUI>().text = "开始行动";
         backButton.gameObject.SetActive(false);
         OpenDialog();
@@ -100,6 +103,7 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         sortie = confirmed;
         dialogTitle.text = "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title;
         dialogDetail.text = BeachCampaignCatalog.Briefing(chapter);
+        UseStoryFont(dialogDetail);
         acceptButton.GetComponentInChildren<TextMeshProUGUI>().text = "出击";
         backButton.GetComponentInChildren<TextMeshProUGUI>().text = "返回";
         backButton.gameObject.SetActive(true);
@@ -142,7 +146,7 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         BeachUITransition.Set(dialog, false, true);
     }
 
-    public void ShowRun(BeachRunModel run, int cleared)
+    public void ShowRun(BeachRunModel run, int cleared, bool chapterSupportGranted = false)
     {
         bool campaign = !run.IsTacticalPrototype && !run.IsShopTrial;
         var definition = BeachChapterCatalog.Get(run.Chapter);
@@ -162,16 +166,22 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         SetChipParents(pauseChips, campaign && run.Phase != BeachRunPhase.Paused);
         if (upgradeMemory != null)
         {
-            upgradeMemory.text = campaign ? "记住本关目标：" + definition.Memory : "";
+            upgradeMemory.text = campaign ? BeachStoryCatalog.Aftermath(run.Chapter, run.Wave) : "";
+            UseStoryFont(upgradeMemory);
         }
 
         bool victory = run.Phase == BeachRunPhase.Victory;
         if (resultSummary != null)
         {
-            string completion = BeachCampaignCatalog.Completion(run.Chapter);
             resultSummary.text = !campaign ? "" : victory
-                ? (string.IsNullOrEmpty(completion) ? "" : completion + "\n") + "本关关键：" + definition.Memory
-                : "本关关键：" + definition.Memory;
+                ? BeachStoryCatalog.Resolution(run.Chapter)
+                : "接应仍在等待。\n行动线索：" + definition.Memory;
+            if (campaign && victory && chapterSupportGranted)
+            {
+                resultSummary.text += "\n章节首通 +1 海晶";
+            }
+
+            UseStoryFont(resultSummary);
         }
 
         if (finale != null)
@@ -188,8 +198,7 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
             HideStageHints();
         }
 
-        if (run.Phase == BeachRunPhase.Menu || run.Phase == BeachRunPhase.Paused
-            || run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
+        if (run.Phase == BeachRunPhase.Menu || run.Phase == BeachRunPhase.Victory || run.Phase == BeachRunPhase.Defeat)
         {
             stageChapter = -1;
             stageWave = -1;
@@ -223,31 +232,32 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
 
     public void BeginStage(BeachRunModel run)
     {
-        if (run.IsTacticalPrototype || run.IsShopTrial)
+        if (run.Phase != BeachRunPhase.Combat || run.IsTacticalPrototype || run.IsShopTrial)
         {
             HideStageHints();
             return;
         }
 
         if (stageChapter == run.Chapter && stageWave == run.Wave) return;
-        bool advancing = stageChapter == run.Chapter && stageWave > 0 && run.Wave > stageWave;
         stageChapter = run.Chapter;
         stageWave = run.Wave;
+        HideStageHints();
         stageHintsActive = true;
+        var label = memoryLabel != null ? memoryLabel : stageToast;
+        if (label == null) return;
+        label.text = BeachStoryCatalog.StageLine(run.Chapter, run.Wave);
+        UseStoryFont(label);
+        label.raycastTarget = false;
+        label.gameObject.SetActive(true);
+        memoryUntil = Time.unscaledTime + 6f;
         if (memoryLabel != null)
         {
-            memoryLabel.text = BeachChapterCatalog.Get(run.Chapter).Memory;
-            memoryLabel.gameObject.SetActive(!advancing);
-            if (memoryBackdrop != null) memoryBackdrop.SetActive(!advancing);
-            memoryUntil = Time.unscaledTime + 4f;
+            if (memoryBackdrop != null) memoryBackdrop.SetActive(true);
         }
-
-        if (stageToast != null)
+        else
         {
-            stageToast.text = "阶段推进：" + BeachStageCatalog.Get(run.Chapter, run.Wave).Title;
-            stageToast.gameObject.SetActive(advancing);
-            if (stageBackdrop != null) stageBackdrop.SetActive(advancing);
-            toastUntil = Time.unscaledTime + 2f;
+            if (stageBackdrop != null) stageBackdrop.SetActive(true);
+            toastUntil = memoryUntil;
         }
     }
 
@@ -264,12 +274,13 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         {
             stageToast.gameObject.SetActive(false);
             if (stageBackdrop != null) stageBackdrop.SetActive(false);
-            if (memoryLabel != null && Time.unscaledTime < memoryUntil)
-            {
-                memoryLabel.gameObject.SetActive(true);
-                if (memoryBackdrop != null) memoryBackdrop.SetActive(true);
-            }
         }
+    }
+
+    private static void UseStoryFont(TextMeshProUGUI label)
+    {
+        if (storyFont == null) storyFont = Resources.Load<TMP_FontAsset>("BeachDossier/NotoSansSC-Regular SDF");
+        if (storyFont != null) label.font = storyFont;
     }
 
     private void HideStageHints()

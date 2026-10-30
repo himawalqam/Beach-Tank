@@ -6,7 +6,7 @@ using System;
 public static class BeachCampaignCatalog
 {
     public const string Goal = "护送居民离岛 · 关闭岛屿之心";
-    public const string Introduction = "你是海岸小队临时指挥官。\n旧王国遗迹苏醒，潮汐与龙群失控。\n打通航路，护送居民离岛，关闭岛屿之心。\n五幕航程，每章记住一个决定。";
+    public const string Introduction = "港口断航，居民还在等船。\n你带海岸小队打通补给线，逐步查明潮汐与龙群的异常。\n港口领航员负责接应，灯塔联络员为你传递岸线消息。\n阶段之间可以自由走走、交接补给，再继续前进。";
 
     public sealed class Act
     {
@@ -31,7 +31,7 @@ public static class BeachCampaignCatalog
     }
 
     private static readonly Act[] acts = {
-        new Act(1, 1, 5, "岸线教学", "学会活下来、打开补给线", "岸线补给线已打通"),
+        new Act(1, 1, 5, "岸边来信", "接通补给、供电与岸线回音", "岸线补给线已打通"),
         new Act(2, 6, 12, "航路开通", "护船、取舍、摸到遗迹入口", "遗迹入口线索已确认"),
         new Act(3, 13, 18, "围城突进", "进城、切断支援、打开内门", "内门已打开，居民可向港移动"),
         new Act(4, 19, 22, "遗迹抉择", "选择支援与路线、打开岛心通道", "岛心通道已打开"),
@@ -116,9 +116,11 @@ public static class BeachCampaignCatalog
     public static string Briefing(int chapter)
     {
         var definition = BeachChapterCatalog.Get(chapter);
-        return ActForChapter(chapter).Tag + "\n本关你要做的决定：\n" + definition.Memory
+        return ActForChapter(chapter).Tag + "\n" + BeachStoryCatalog.Briefing(chapter)
+            + "\n行动线索：" + definition.Memory
             + "\n\n阶段1 · " + definition.StageTitle(1)
             + "\n阶段2 · " + definition.StageTitle(2)
-            + "\n阶段3 · " + definition.StageTitle(3);
+            + "\n阶段3 · " + definition.StageTitle(3)
+            + "\n\n<size=80%>正式版章节首通 +1 海晶</size>";
     }
 }

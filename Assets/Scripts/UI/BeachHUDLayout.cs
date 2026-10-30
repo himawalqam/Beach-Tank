@@ -62,12 +62,12 @@ public sealed class BeachHUDLayout : MonoBehaviour
         }
         if (memoryGroup != null)
         {
-            memoryGroup.alpha = 0f;
+            memoryGroup.alpha = 1f;
         }
 
         if (stageGroup != null)
         {
-            stageGroup.alpha = 0f;
+            stageGroup.alpha = 1f;
         }
         float targetHeight = 112f + (showGuidance ? 34f : 0f);
         float height = Application.isPlaying ? StepMissionHeight(missionHeight, targetHeight, Time.unscaledDeltaTime) : targetHeight;
@@ -175,11 +175,13 @@ public sealed class BeachHUDLayout : MonoBehaviour
             var image = banner.GetComponent<Image>();
             if (image != null)
             {
-                image.enabled = false;
+                image.enabled = true;
+                image.color = new Color32(26, 51, 61, 225);
+                image.raycastTarget = false;
             }
             var label = banner.GetComponentInChildren<TextMeshProUGUI>(true);
             if (label == null) continue;
-            TaskText(label.transform, font, 21f, new Color32(225, 201, 156, 255));
+            TaskText(label.transform, font, 21f, new Color32(246, 239, 221, 255));
             BeachUILayout.Region(label.rectTransform, Vector2.zero, Vector2.one);
         }
     }

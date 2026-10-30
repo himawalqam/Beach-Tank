@@ -17,7 +17,7 @@ public sealed class BeachChapterDefinition
 {
     public readonly int Id;
     public readonly string Title;
-    public readonly string Story;
+    public string Story => BeachStoryCatalog.Briefing(Id);
 
     public string Memory => BeachCampaignCatalog.Memory(Id);
 
@@ -48,7 +48,6 @@ public sealed class BeachChapterDefinition
     {
         Id = id;
         Title = title;
-        Story = briefing;
         Mission = mission;
         Setpiece = setpiece;
         ObjectiveProp = objectiveProp;

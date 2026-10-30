@@ -29,6 +29,7 @@ public sealed class BeachRewardService
     public bool ReviveUsed { get; private set; }
     public bool RerollUsed { get; private set; }
     public bool ResultUsed { get; private set; }
+    public bool ChapterSupportGranted { get; private set; }
     public string Status { get; private set; } = "";
 
     public static int UtcDay => int.Parse(DateTime.UtcNow.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture));
@@ -45,6 +46,7 @@ public sealed class BeachRewardService
         ReviveUsed = reviveUsed;
         RerollUsed = rerollUsed;
         ResultUsed = resultAvailable = false;
+        ChapterSupportGranted = false;
         resultCoins = 0;
     }
 
@@ -55,12 +57,15 @@ public sealed class BeachRewardService
         resultAvailable = true;
     }
 
-    public bool SettleVictory(BeachRunModel run)
+    public bool SettleVictory(BeachRunModel run) => SettleVictory(run, !BeachRuntimeCapabilities.DeveloperVersion);
+
+    public bool SettleVictory(BeachRunModel run, bool awardChapterSupport)
     {
         if (run == null || run.IsTacticalPrototype || run.Phase != BeachRunPhase.Victory) return false;
         if (resultAvailable) return true;
         var next = wallet.Copy();
         next.AddCoins(run.EarnedCoins);
+        bool supportClaimed = awardChapterSupport && next.TryClaimChapterSupport(run.Chapter);
         if (save == null || !save(next))
         {
             Status = "通关金币保存失败 · 可重试";
@@ -68,6 +73,7 @@ public sealed class BeachRewardService
         }
 
         wallet.CopyFrom(next);
+        ChapterSupportGranted = supportClaimed;
         SealResult(run.EarnedCoins);
         Status = "通关金币已保存";
         return true;

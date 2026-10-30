@@ -1,0 +1,9 @@
+BeachStoryValidation:Validate => Story: 1011 checks passed; 25 chapters / 75 stages; no profile writes or Play Mode
+BeachFieldRestValidation:Validate => PASS field rest eligibility, explicit exit, optional detours, one-shot support and cleanup.
+BeachChapterSupportValidation:Run => Chapter support rewards: 55 checks passed (isolated in-memory saves).
+BeachVictorySettlementValidation:Run => Controller victory settlement: 16 checks passed (isolated in-memory saves).
+BeachEncounterRhythmValidation:Run => Adventure encounter rhythm: 82 checks passed
+BeachEconomyValidation:Run => 81 economy/migration/reward behavior checks passed; in-memory stores only.
+BeachBuildValidation:Run => 34 build checks passed: persistence, choice pacing, finite reload, wet chain, focus and range.
+BeachThreatValidation:Run => 53 threat/rig checks passed. Runtime balance remains unverified.
+BeachStoryLayoutValidation:Run => Story layout: 120 checks passed; 1600x900 / 1200x900; previews in Docs/Testing/CoastalAdventure-20261030/

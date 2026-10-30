@@ -23,6 +23,7 @@ public class EnemyDirector : MonoBehaviour
     private BeachEncounterEntry[] operationPlan;
     private BeachOperationEnemy criticalEnemy;
     private bool missionReinforcementsStopped;
+    private int objectiveReinforcementBatches;
     private BeachChapterMission mission;
     private BeachSpawnGate objectiveGate;
     private float nextMissionPressure;
@@ -444,6 +445,7 @@ public class EnemyDirector : MonoBehaviour
         bossTier = operation && chapter == 25 ? 3 : Mathf.Clamp(tier, 0, 3);
         pendingBoss = bossTier > 0;
         missionReinforcementsStopped = false;
+        objectiveReinforcementBatches = 0;
         criticalEnemy = null;
         threatCursor = 0;
         healerGuards = false;
@@ -537,9 +539,11 @@ public class EnemyDirector : MonoBehaviour
             arrivalAnnounced = false;
         }
 
-        if (!NightmareSupport && !missionReinforcementsStopped && HasMissionFocus && mission.AwaitingObjective && now >= nextMissionPressure && PendingCount == 0 && currentEnemiesAlive < EncounterLimit && LivingThreat < ThreatLimit)
+        bool repeatAllowed = BeachEncounterRhythm.AllowsRepeat(stageDefinition, objectiveReinforcementBatches, mission != null && mission.IsTacticalPrototype);
+        if (repeatAllowed && !NightmareSupport && !missionReinforcementsStopped && HasMissionFocus && mission.AwaitingObjective && now >= nextMissionPressure && PendingCount == 0 && currentEnemiesAlive < EncounterLimit && LivingThreat < ThreatLimit)
         {
             QueueObjectiveReinforcements(Mathf.Min(2, EncounterLimit - currentEnemiesAlive));
+            objectiveReinforcementBatches++;
             nextMissionPressure = now + MissionPressureInterval;
         }
 
@@ -585,10 +589,7 @@ public class EnemyDirector : MonoBehaviour
         }
     }
 
-    private float MissionPressureInterval => Mathf.Max(
-        4f,
-        stageDefinition != null && stageDefinition.PressureInterval > 0f ? stageDefinition.PressureInterval : 8f
-    );
+    private float MissionPressureInterval => BeachEncounterRhythm.Interval(stageDefinition);
 
     private void MaintainNightmareSupport()
     {

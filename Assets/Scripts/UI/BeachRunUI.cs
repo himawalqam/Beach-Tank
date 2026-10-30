@@ -431,7 +431,8 @@ public sealed class BeachRunUI : MonoBehaviour
         if (campaignUI == null) campaignUI = GetComponent<BeachCampaignPresentation>();
         if (campaignUI != null)
         {
-            campaignUI.ShowRun(run, controller != null ? controller.CampaignCleared : BeachCampaignCatalog.HighestCleared(null, progress));
+            campaignUI.ShowRun(run, controller != null ? controller.CampaignCleared : BeachCampaignCatalog.HighestCleared(null, progress),
+                controller != null && controller.Rewards != null && controller.Rewards.ChapterSupportGranted);
             var mission = controller != null ? controller.InteractionMission : null;
             if (run.Phase == BeachRunPhase.Paused && mission != null)
             {
@@ -542,6 +543,11 @@ public sealed class BeachRunUI : MonoBehaviour
                 resultDetail.text += "\n里程碑首通 · 海晶 +1";
             }
 
+            if (victory && controller != null && controller.VictorySavePending)
+            {
+                resultDetail.text = "通关奖励尚未保存\n点击下一章或返回营地重试保存";
+            }
+
             if (!victory && !string.IsNullOrEmpty(missionFailure))
             {
                 resultDetail.text = missionFailure + "\n" + resultDetail.text;
@@ -549,7 +555,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
             resultAdButton.gameObject.SetActive(victory);
             resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "额外金币 +50%\n<size=75%>视频 · +" + run.EarnedCoins / 2 + " 金币</size>";
-            resultAdButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
+            resultAdButton.interactable = controller != null && !controller.VictorySavePending && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
             if (run.IsTacticalPrototype)
             {
                 resultTitle.text = victory ? "港口夺药完成！" : "港口行动失败";
@@ -635,7 +641,7 @@ public sealed class BeachRunUI : MonoBehaviour
         }
 
         BeachChapterMission mission = controller != null ? controller.InteractionMission : null;
-        BeachMissionPrompt prompt = mission != null ? mission.Prompt : default;
+        BeachMissionPrompt prompt = mission != null ? mission.Prompt : controller != null ? controller.FieldRestPrompt : default;
         bool hasPrompt = !string.IsNullOrEmpty(prompt.Action);
         if (stageChanged || hasPrompt && missionStep != prompt.Step)
         {

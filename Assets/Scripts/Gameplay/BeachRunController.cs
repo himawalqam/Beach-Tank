@@ -37,6 +37,9 @@ public sealed class BeachRunController : MonoBehaviour
     private readonly BeachOnboarding onboarding = new BeachOnboarding();
     private BeachAdventure adventure;
     private BeachShopPractice practice;
+    private BeachFieldRest fieldRest;
+    private int fieldRestStage;
+    private int settledVictoryChapter;
     private bool freeReviveUsed;
     private bool extraReviveUsed;
     private readonly BeachRunModel run = new BeachRunModel();
@@ -110,15 +113,23 @@ public sealed class BeachRunController : MonoBehaviour
 
     public bool CrystalConfirmationOpen => view != null && view.CrystalConfirmationOpen;
 
-    public bool AmmoRefillAvailable => initialized && combat != null && !combat.HasUnlimitedAmmo && combat.TotalAmmo == 0 && run.Phase == BeachRunPhase.Combat;
+    public bool IsFieldRestActive => fieldRest != null && fieldRest.Active;
+
+    public BeachMissionPrompt FieldRestPrompt => !IsFieldRestActive ? default : new BeachMissionPrompt(
+        "安全走访 · 可直接继续", "交接海员", fieldRest.Choice == 0 ? "医疗 / 弹药 · 任选一项，也可跳过"
+            : fieldRest.Choice == 1 ? "已领取医疗支持 · 前往交接海员" : "已领取物资支持 · 前往交接海员", fieldRest.Choice);
+
+    public bool VictorySavePending => run.Phase == BeachRunPhase.Victory && !run.IsTacticalPrototype && !run.IsShopTrial && settledVictoryChapter != run.Chapter;
+
+    public bool AmmoRefillAvailable => !IsFieldRestActive && initialized && combat != null && !combat.HasUnlimitedAmmo && combat.TotalAmmo == 0 && run.Phase == BeachRunPhase.Combat;
 
     public bool CanRequestAmmoReward => initialized && run.Phase == BeachRunPhase.Supply && ammoOnlySupply && !run.IsTacticalPrototype && combat != null && combat.TotalAmmo == 0 && playerHealth != null && !playerHealth.IsDead && !AdPlaceholderOpen && !CrystalConfirmationOpen && ads != null && ads.CanShow && rewards != null && rewards.CanOffer(BeachRewardPlacement.AmmoRefill, BeachRewardService.UtcDay);
 
-    public BeachChapterMission InteractionMission => chapterMission;
+    public BeachChapterMission InteractionMission => IsFieldRestActive ? null : chapterMission;
 
     public bool InteractionInputEnabled => run.Phase == BeachRunPhase.Combat && input != null && input.GameplayEnabled && playerHealth != null && !playerHealth.IsDead && !AdPlaceholderOpen && !CrystalConfirmationOpen;
 
-    public bool CanHoldInteraction => InteractionInputEnabled && chapterMission != null && chapterMission.HoldInteractionAvailable;
+    public bool CanHoldInteraction => !IsFieldRestActive && InteractionInputEnabled && chapterMission != null && chapterMission.HoldInteractionAvailable;
 
     public bool BeginInteractionHold()
     {
@@ -347,6 +358,19 @@ public sealed class BeachRunController : MonoBehaviour
             return;
         }
 
+        if (IsFieldRestActive)
+        {
+            if (Input.GetKeyDown(KeyCode.Escape)) HandleBack();
+            if (run.Phase == BeachRunPhase.Combat)
+            {
+                fieldRest.Tick(Time.deltaTime);
+                if (Input.GetKeyDown(KeyCode.E)) CollectNearbySupply();
+                if (IsFieldRestActive) UpdateFieldRestHUD();
+            }
+
+            return;
+        }
+
         if (run.Phase == BeachRunPhase.Revive)
         {
             // The 15 seconds are a decision window; an explicitly started ad pauses it.
@@ -465,6 +489,12 @@ public sealed class BeachRunController : MonoBehaviour
             return;
         }
 
+        if (VictorySavePending && !SettleChapterVictory())
+        {
+            Present();
+            return;
+        }
+
         if (selectedChapter < 1 || selectedChapter > BeachChapterCatalog.ChapterCount) return;
         if (Application.isPlaying && gameObject.scene.name != BeachSceneFlow.BattleSceneFor(selectedChapter))
         {
@@ -487,6 +517,8 @@ public sealed class BeachRunController : MonoBehaviour
         }
 
         BeachChapterCheckpoint checkpoint = null;
+        ClearFieldRest();
+        fieldRestStage = 0;
         resumeRequested = false;
         if (ads != null)
         {
@@ -516,6 +548,7 @@ public sealed class BeachRunController : MonoBehaviour
         TacticalPrototypeResult = "";
         view.ResetStageGuidance();
         MilestoneReward = 0;
+        settledVictoryChapter = 0;
         energyAdOpen = healthRecoveryOpen = healthRecoveryAdOpen = false;
         healthRecovery.Reset();
         healthRecoveryStatus = "";
@@ -563,6 +596,7 @@ public sealed class BeachRunController : MonoBehaviour
 
     private void StartShopTrial()
     {
+        ClearFieldRest();
         if (ads != null)
         {
             ads.Cancel();
@@ -638,6 +672,10 @@ public sealed class BeachRunController : MonoBehaviour
 
     private void StartWave(BeachChapterCheckpoint checkpoint = null)
     {
+        bool leavingRest = fieldRestStage != 0;
+        ClearFieldRest();
+        fieldRestStage = 0;
+        if (leavingRest && supplies != null) supplies.BeginRun();
         playerHealth.SetStageSafe(false);
         onboarding.Skip();
         combat.ApplyRunStats(run, progress.Mastery(EquippedWeapon));
@@ -715,6 +753,15 @@ public sealed class BeachRunController : MonoBehaviour
             return;
         }
 
+        if (IsFieldRestActive) return;
+        int stageId = run.Chapter * 10 + run.Wave;
+        if (fieldRestStage != stageId && chapterMission != null && !chapterMission.OperationBossDefeated && BeachFieldRest.CanBegin(
+            run.Chapter, run.Wave, chapterMission.ObjectiveComplete, run.IsTacticalPrototype, run.IsShopTrial, chapterMission.ContinuingDragon))
+        {
+            BeginFieldRest();
+            return;
+        }
+
         playerHealth.SetStageSafe(true);
         director.SetEncounterActive(false);
         if (run.IsTacticalPrototype)
@@ -757,47 +804,7 @@ public sealed class BeachRunController : MonoBehaviour
 
         if (run.Phase == BeachRunPhase.Victory)
         {
-            rewards.SettleVictory(run);
-            profile.ClearCheckpoint(run.Chapter);
-            if (BeachRuntimeCapabilities.CanRecordCompletion(BeachRuntimeCapabilities.DeveloperVersion, run.Chapter, profile.unlockedChapter))
-            {
-                var next = progress.Copy();
-                next.MigrateMilestones(profile.unlockedChapter);
-                bool milestone = next.ClaimMilestone(run.Chapter);
-                int missions = 0;
-                for (int stage = 1; stage <= 3; stage++)
-                {
-                    var kind = BeachStageCatalog.Get(run.Chapter, stage).Mission;
-                    if (kind == BeachMissionType.Escort)
-                    {
-                        missions |= 1;
-                    }
-
-                    if (kind == BeachMissionType.Secure)
-                    {
-                        missions |= 2;
-                    }
-
-                    if (BeachStageCatalog.Get(run.Chapter, stage).Task != BeachTaskKind.None)
-                    {
-                        missions |= 4;
-                    }
-                }
-
-                next.Loadout.RecordVictory(run.Chapter, missions);
-                if (BeachProgressStore.Save(next))
-                {
-                    progress.CopyFrom(next);
-                    if (milestone)
-                    {
-                        MilestoneReward = 1;
-                    }
-                }
-
-                profile.CompleteChapter(run.Chapter);
-            }
-
-            BeachProfileStore.Save(profile);
+            SettleChapterVictory();
         }
 
         combat.CancelActions();
@@ -826,6 +833,78 @@ public sealed class BeachRunController : MonoBehaviour
         }
 
         Present();
+    }
+
+    private void BeginFieldRest()
+    {
+        fieldRest = new BeachFieldRest();
+        if (!fieldRest.Begin(run.Chapter, run.Wave, 0))
+        {
+            fieldRest = null;
+            return;
+        }
+
+        fieldRestStage = fieldRest.StageId;
+        CancelInteractionHold();
+        chapterMission.RelievePressure();
+        director.ClearEncounter();
+        combat.CancelActions();
+        if (adventure != null) adventure.EndStage();
+        if (supplies != null) supplies.StopRun();
+        var label = view.GetComponentInChildren<TMPro.TMP_Text>(true);
+        fieldRest.BuildWorld(transform, player.transform, waterRefuge != null ? waterRefuge.WaterZone : null, label != null ? label.font : null);
+        Present();
+        UpdateFieldRestHUD();
+    }
+
+    private void UpdateFieldRestHUD()
+    {
+        if (!IsFieldRestActive) return;
+        view.UpdateEncounter(run, fieldRest.Status, fieldRest.ExitPosition, true, 0, 0, false, null,
+            player.transform, cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation);
+        view.UpdateAmmoRefill(false);
+        view.UpdateBoss(null);
+        view.UpdateEscort(null);
+        view.UpdateInteraction(null, null, null, fieldRest.Action, fieldRest.Hint);
+        view.UpdateGuidance(null, fieldRest.Directions);
+    }
+
+    private void InteractWithFieldRest()
+    {
+        if (!InteractionInputEnabled || !IsFieldRestActive) return;
+        int action = fieldRest.TryInteract();
+        if (action == 0) return;
+        if (action == -1)
+        {
+            ClearFieldRest();
+            OnEncounterCleared();
+            return;
+        }
+
+        if (action == 1 && !playerHealth.IsDead)
+        {
+            playerHealth.Heal(playerHealth.MaxHealth * 0.25f);
+        }
+
+        if (action == 2)
+        {
+            combat.AddReserveAmmo(30);
+        }
+
+        if (soundscape != null)
+        {
+            soundscape.Play(BeachAudioCue.Collect);
+        }
+        // Like ammunition and health, the mutually exclusive choice belongs to this chapter session.
+        SaveCheckpoint();
+        UpdateFieldRestHUD();
+    }
+
+    private void ClearFieldRest()
+    {
+        if (fieldRest == null) return;
+        fieldRest.End();
+        fieldRest = null;
     }
 
     public void ChooseUpgrade(int index)
@@ -924,6 +1003,7 @@ public sealed class BeachRunController : MonoBehaviour
         healthRecoveryOpen = healthRecoveryAdOpen = false;
         rewards.Cancel();
         SaveCheckpoint();
+        ClearFieldRest();
         combat.CancelActions();
         if (ads != null)
         {
@@ -1149,6 +1229,11 @@ public sealed class BeachRunController : MonoBehaviour
     public void ReturnToMenu()
     {
         if (!initialized || AdPlaceholderOpen || CrystalConfirmationOpen) return;
+        if (VictorySavePending && !SettleChapterVictory())
+        {
+            Present();
+            return;
+        }
         if (run.IsShopTrial && adventure != null && adventure.Equipment.TrainingMask != 0)
         {
             var next = progress.Copy();
@@ -1160,6 +1245,7 @@ public sealed class BeachRunController : MonoBehaviour
         }
 
         SaveCheckpoint();
+        ClearFieldRest();
         combat.CancelActions();
         if (adventure != null)
         {
@@ -1241,7 +1327,7 @@ public sealed class BeachRunController : MonoBehaviour
 
     public bool OpenSupply()
     {
-        if (CrystalConfirmationOpen || playerHealth.IsDead || !run.OpenSupply()) return false;
+        if (IsFieldRestActive || CrystalConfirmationOpen || playerHealth.IsDead || !run.OpenSupply()) return false;
         ammoOnlySupply = combat.TotalAmmo == 0;
         combat.SuspendShooting();
         Present();
@@ -1260,6 +1346,12 @@ public sealed class BeachRunController : MonoBehaviour
     public void CollectNearbySupply()
     {
         if (run.Phase != BeachRunPhase.Combat) return;
+        if (IsFieldRestActive)
+        {
+            InteractWithFieldRest();
+            return;
+        }
+
         if (CanHoldInteraction) return;
         if (chapterMission != null && chapterMission.TryInteract())
         {
@@ -1471,7 +1563,7 @@ public sealed class BeachRunController : MonoBehaviour
 
     private bool TryOfferHealthRecovery()
     {
-        if (!initialized || run.IsTacticalPrototype || healthRecoveryOpen || AdPlaceholderOpen || playerHealth == null || playerHealth.IsDead || !healthRecovery.TryOffer(run.Phase == BeachRunPhase.Combat, run.Wave, playerHealth.CurrentHealth))
+        if (IsFieldRestActive || !initialized || run.IsTacticalPrototype || healthRecoveryOpen || AdPlaceholderOpen || playerHealth == null || playerHealth.IsDead || !healthRecovery.TryOffer(run.Phase == BeachRunPhase.Combat, run.Wave, playerHealth.CurrentHealth))
         {
             return false;
         }
@@ -1575,7 +1667,7 @@ public sealed class BeachRunController : MonoBehaviour
 
     public void RequestResultBonus()
     {
-        if (run.IsTacticalPrototype) return;
+        if (run.IsTacticalPrototype || VictorySavePending) return;
         if (AdPlaceholderOpen || CrystalConfirmationOpen || run.Phase != BeachRunPhase.Victory || ads == null || !ads.CanShow) return;
         int token = rewards.TryBegin(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
         if (token == 0) return;
@@ -1616,16 +1708,22 @@ public sealed class BeachRunController : MonoBehaviour
             CancelInteractionHold();
         }
 
-        director.SetEncounterActive(playing && !onboarding.BlocksArrivals && !run.IsShopTrial);
+        director.SetEncounterActive(playing && !IsFieldRestActive && !onboarding.BlocksArrivals && !run.IsShopTrial);
         if (chapterMission != null)
         {
-            chapterMission.SetOperationActive(playing && !onboarding.BlocksArrivals && !run.IsShopTrial);
+            chapterMission.SetOperationActive(playing && !IsFieldRestActive && !onboarding.BlocksArrivals && !run.IsShopTrial);
         }
 
         Time.timeScale = playing ? initialTimeScale : 0f;
         input.SetGameplayEnabled(playing);
+        if (!playing)
+        {
+            SavePending();
+        }
+
         view.Show(run, progress, choices);
         view.UpdateAmmoRefill(AmmoRefillAvailable);
+        if (playing && IsFieldRestActive) UpdateFieldRestHUD();
         if (healthRecoveryOpen && run.Phase == BeachRunPhase.Paused)
         {
             view.ShowHealthRecovery(CanRequestHealthRecovery, healthRecoveryStatus);
@@ -1640,10 +1738,6 @@ public sealed class BeachRunController : MonoBehaviour
             );
         }
 
-        if (run.Phase != BeachRunPhase.Combat)
-        {
-            SavePending();
-        }
     }
 
     public BeachChapterCheckpoint CaptureCheckpoint()
@@ -1710,10 +1804,59 @@ public sealed class BeachRunController : MonoBehaviour
         if (!Application.isPlaying || progress == null || !initialized || run.IsTacticalPrototype) return;
         if (run.Phase == BeachRunPhase.Victory)
         {
-            rewards.SettleVictory(run);
+            SettleChapterVictory();
+            return;
         }
 
         BeachProgressStore.Save(progress);
+    }
+
+    private bool SettleChapterVictory()
+    {
+        if (run.Phase != BeachRunPhase.Victory || run.IsTacticalPrototype || run.IsShopTrial) return false;
+        if (settledVictoryChapter == run.Chapter) return true;
+        // Completion records must follow the reward save, or a temporary failure can consume first-clear eligibility.
+        if (!rewards.SettleVictory(run)) return false;
+
+        if (BeachRuntimeCapabilities.CanRecordCompletion(BeachRuntimeCapabilities.DeveloperVersion, run.Chapter, profile.unlockedChapter))
+        {
+            var next = progress.Copy();
+            next.MigrateMilestones(profile.unlockedChapter);
+            bool milestone = next.ClaimMilestone(run.Chapter);
+            int missions = 0;
+            for (int wave = 1; wave <= BeachRunModel.WaveCount; wave++)
+            {
+                var stage = BeachStageCatalog.Get(run.Chapter, wave);
+                if (stage.Mission == BeachMissionType.Escort)
+                {
+                    missions |= 1;
+                }
+
+                if (stage.Mission == BeachMissionType.Secure)
+                {
+                    missions |= 2;
+                }
+
+                if (stage.Task != BeachTaskKind.None)
+                {
+                    missions |= 4;
+                }
+            }
+
+            next.Loadout.RecordVictory(run.Chapter, missions);
+            if (!BeachProgressStore.Save(next)) return false;
+            progress.CopyFrom(next);
+            if (milestone)
+            {
+                MilestoneReward = 1;
+            }
+            profile.CompleteChapter(run.Chapter);
+        }
+
+        profile.ClearCheckpoint(run.Chapter);
+        if (!BeachProfileStore.Save(profile)) return false;
+        settledVictoryChapter = run.Chapter;
+        return true;
     }
 
     private void OnApplicationPause(bool paused)
@@ -1748,6 +1891,7 @@ public sealed class BeachRunController : MonoBehaviour
     private void OnDisable()
     {
         CancelInteractionHold();
+        ClearFieldRest();
         if (chapterMission != null)
         {
             chapterMission.SetOperationActive(false);
@@ -1799,6 +1943,7 @@ public sealed class BeachRunController : MonoBehaviour
 
     private void OnDestroy()
     {
+        ClearFieldRest();
         if (initialized)
         {
             SavePending();

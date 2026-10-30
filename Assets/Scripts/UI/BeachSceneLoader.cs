@@ -80,13 +80,11 @@ public sealed class BeachSceneLoader : MonoBehaviour
 
         title.text = returning ? "返回海岸营地" : "第 " + chapter + " 章 · " + BeachChapterCatalog.Get(chapter).Title;
         tip.text = returning ? "金币与收藏已保存 · 回营地更换装备" : "左手移动 · 右侧拖动转向\n按住开火可同时转向 · 冲刺越过险境";
-        if (!returning && chapter >= 13)
+        if (!returning)
         {
             tip.text = BeachChapterCatalog.Get(chapter).Story;
-        }
-        else if (!returning && chapter == 12)
-        {
-            tip.text = "夺回密舱情报，追查海晶补给线\n线索将指向岛内被围困的旧王国小镇";
+            var storyFont = Resources.Load<TMP_FontAsset>("BeachDossier/NotoSansSC-Regular SDF");
+            if (storyFont != null) tip.font = storyFont;
         }
 
         if (tacticalPrototype)

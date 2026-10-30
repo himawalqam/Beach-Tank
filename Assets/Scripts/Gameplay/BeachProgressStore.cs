@@ -210,6 +210,17 @@ public sealed class BeachProgress
         return GrantCharacter(index);
     }
 
+    public bool TryClaimChapterSupport(int chapter)
+    {
+        if (chapter < 1 || chapter > BeachChapterCatalog.ChapterCount) return false;
+        int bit = 1 << (chapter - 1);
+        if ((Loadout.ChapterMask & bit) != 0) return false;
+
+        Loadout.RecordVictory(chapter, 0);
+        AddCrystals(1);
+        return true;
+    }
+
     public bool ClaimMilestone(int chapter)
     {
         if (chapter < 5 || chapter > 25 || chapter % 5 != 0) return false;
