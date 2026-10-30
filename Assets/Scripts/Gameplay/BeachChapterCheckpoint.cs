@@ -9,6 +9,10 @@ public sealed class BeachChapterCheckpoint
     public int chapter;
     public int wave = 1;
     public int earnedCoins;
+    public int ratingVersion;
+    public int chapterKills;
+    public float actionSeconds;
+    public int reviveCount;
     public bool upgradePending;
     public bool freeReviveUsed;
     public bool extraReviveUsed;
@@ -89,6 +93,11 @@ public sealed class BeachChapterCheckpoint
     {
         get
         {
+            if (ratingVersion < 0 || ratingVersion > 1 || chapterKills < 0 || !Finite(actionSeconds) || actionSeconds < 0f || actionSeconds > 86400f || reviveCount < 0 || reviveCount > 100)
+            {
+                return false;
+            }
+
             if (healthRecoveryOfferedMask < 0 || healthRecoveryOfferedMask > 7 || healthRecoveryUsedMask < 0 || healthRecoveryUsedMask > 7 || (healthRecoveryUsedMask & ~healthRecoveryOfferedMask) != 0)
             {
                 return false;

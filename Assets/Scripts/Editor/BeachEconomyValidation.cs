@@ -13,6 +13,7 @@ public static class BeachEconomyValidation
         public readonly Dictionary<string, string> Data = new Dictionary<string, string>();
         public bool FailRead;
         public bool FailWrite;
+        public string FailKey;
 
         public bool TryRead(string key, out string value)
         {
@@ -22,7 +23,7 @@ public static class BeachEconomyValidation
 
         public bool TryWrite(string key, string value)
         {
-            if (FailWrite) return false;
+            if (FailWrite || key == FailKey) return false;
             Data[key] = value;
             return true;
         }
@@ -188,13 +189,13 @@ public static class BeachEconomyValidation
         );
         settlementMemory.FailWrite = false;
         check(
-            settlement.SettleVictory(run) && settlementWallet.Coins == 86 && settlement.ResultBonus == 24,
-            "Successful chapter pays all pending kill and stage coins once"
+            settlement.SettleVictory(run) && settlementWallet.Coins == 63 && settlement.ResultBonus == 13,
+            "Successful one-star chapter pays 26 coins without kill or stage coins"
         );
-        check(settlement.SettleVictory(run) && settlementWallet.Coins == 86, "Repeated result rendering cannot duplicate base coins");
+        check(settlement.SettleVictory(run) && settlementWallet.Coins == 63, "Repeated result rendering cannot duplicate base coins");
         token = settlement.TryBegin(BeachRewardPlacement.ResultBonus, day);
         check(
-            settlement.Complete(token, true, day) && settlementWallet.Coins == 110 && settlement.SettleVictory(run) && settlementWallet.Coins == 110,
+            settlement.Complete(token, true, day) && settlementWallet.Coins == 76 && settlement.SettleVictory(run) && settlementWallet.Coins == 76,
             "Verified victory bonus and repeated settlement remain independent"
         );
         settlement.BeginRun();
@@ -202,13 +203,13 @@ public static class BeachEconomyValidation
         run.AddKillReward(9);
         run.Fail();
         check(
-            run.EarnedCoins == 0 && !settlement.SettleVictory(run) && settlementWallet.Coins == 110 && settlement.TryBegin(BeachRewardPlacement.ResultBonus, day) == 0,
+            run.EarnedCoins == 0 && !settlement.SettleVictory(run) && settlementWallet.Coins == 76 && settlement.TryBegin(BeachRewardPlacement.ResultBonus, day) == 0,
             "Failure discards earned coins and cannot offer a bonus"
         );
         run.Begin(2);
         run.AddKillReward(9);
         run.Menu();
-        check(!settlement.SettleVictory(run) && settlementWallet.Coins == 110, "Exiting a chapter cannot settle unfinished income");
+        check(!settlement.SettleVictory(run) && settlementWallet.Coins == 76, "Exiting a chapter cannot settle unfinished income");
         var profileStore = new Memory();
         var profileRepo = new BeachProfileRepository(profileStore);
         string oldData = "{\"unlockedChapter\":4,\"selectedCharacter\":\"summer\",\"unlockedCharacters\":[\"default\",\"summer\",\"tide\"],\"controls\":[],\"mouseSensitivity\":1,\"touchSensitivity\":1,\"aimSensitivity\":0.75,\"musicVolume\":0.55,\"effectsVolume\":0.8,\"checkpoints\":[]}";

@@ -105,7 +105,7 @@ public static class BeachStoryValidation
 
                 check(result.text == BeachStoryCatalog.Resolution(chapter), "Chapter outcome shown only at victory");
                 presentation.ShowRun(run, chapter, true);
-                check(result.text.Contains("+1 海晶"), "Successful settlement shows chapter support");
+                check(!result.text.Contains("+1 海晶"), "Successful settlement cannot display removed chapter crystals");
                 presentation.ShowRun(run, chapter, false);
                 check(!result.text.Contains("+1 海晶"), "Redraw cannot invent a settlement");
             }

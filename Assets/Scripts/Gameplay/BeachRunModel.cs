@@ -30,19 +30,24 @@ public enum BeachUpgrade
 }
 
 /// <summary>
-/// Finite encounter rules. Currency is awarded once per cleared wave, never on UI redraw.
+/// Finite encounter rules and chapter statistics. Only victory settlement awards currency.
 /// </summary>
 public sealed class BeachRunModel
 {
     public const int WaveCount = 3;
     private readonly int[] upgrades = new int[6];
-    private readonly int[] rewards = { 8, 12, 20 };
 
     public BeachRunPhase Phase { get; private set; } = BeachRunPhase.Menu;
     public int Wave { get; private set; }
     public int EarnedCoins { get; private set; }
     public int CompletedWaves { get; private set; }
     public int Chapter { get; private set; } = 1;
+    public int ChapterKills { get; private set; }
+    public int ReviveCount { get; private set; }
+    public float ActionSeconds { get; private set; }
+    public float ResultHealthFraction { get; private set; }
+    public int ResultScore { get; private set; }
+    public int ResultStars { get; private set; }
     public bool IsTacticalPrototype { get; private set; }
     public bool IsShopTrial { get; private set; }
     public bool MidWaveBuild { get; private set; }
@@ -74,15 +79,42 @@ public sealed class BeachRunModel
 
     public void AddKillReward(int amount)
     {
-        if (Phase == BeachRunPhase.Combat && amount > 0)
-        {
-            EarnedCoins += amount;
-        }
+        // Kept for older callers; only chapter settlement can award coins.
     }
 
     public int LandCount => BeachChapterCatalog.Get(Chapter).LandCount(Wave);
 
     public int WaterCount => BeachChapterCatalog.Get(Chapter).WaterCount(Wave);
+
+    public void TickAction(float seconds)
+    {
+        if (Phase != BeachRunPhase.Combat || IsTacticalPrototype || float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds <= 0f) return;
+        ActionSeconds = Math.Min(86400f, ActionSeconds + seconds);
+    }
+
+    public void RecordKill()
+    {
+        if (Phase == BeachRunPhase.Combat && !IsTacticalPrototype && ChapterKills < int.MaxValue)
+        {
+            ChapterKills++;
+        }
+    }
+
+    public void SealChapterRating(float health, float maximum)
+    {
+        if (Phase != BeachRunPhase.Victory || IsTacticalPrototype || ResultStars != 0) return;
+        ResultHealthFraction = maximum > 0f ? Math.Max(0f, Math.Min(1f, health / maximum)) : 0f;
+        ResultScore = BeachChapterRating.Score(Chapter, ChapterKills, ResultHealthFraction, ActionSeconds, ReviveCount);
+        ResultStars = BeachChapterRating.Stars(ResultScore);
+    }
+
+    internal void RecordChapterPayout(int coins)
+    {
+        if (Phase == BeachRunPhase.Victory)
+        {
+            EarnedCoins = Math.Max(0, coins);
+        }
+    }
 
     public BeachChapterCheckpoint CaptureCheckpoint()
     {
@@ -91,7 +123,11 @@ public sealed class BeachRunModel
             wave = Wave,
             earnedCoins = EarnedCoins,
             upgradePending = Phase == BeachRunPhase.Upgrade,
-            midWaveBuild = MidWaveBuild
+            midWaveBuild = MidWaveBuild,
+            ratingVersion = 1,
+            chapterKills = ChapterKills,
+            actionSeconds = ActionSeconds,
+            reviveCount = ReviveCount
         };
         Array.Copy(upgrades, checkpoint.upgrades, upgrades.Length);
         return checkpoint;
@@ -101,9 +137,17 @@ public sealed class BeachRunModel
     {
         if (checkpoint == null || !checkpoint.Valid) return false;
         IsTacticalPrototype = false;
+        IsShopTrial = false;
         Chapter = checkpoint.chapter;
         Wave = checkpoint.wave;
-        EarnedCoins = checkpoint.earnedCoins;
+        EarnedCoins = 0;
+        ChapterKills = checkpoint.ratingVersion > 0 ? checkpoint.chapterKills : 0;
+        ActionSeconds = checkpoint.ratingVersion > 0 ? checkpoint.actionSeconds : 0f;
+        ReviveCount = checkpoint.ratingVersion > 0 ? checkpoint.reviveCount
+            : (checkpoint.freeReviveUsed ? 1 : 0) + (checkpoint.extraReviveUsed ? 1 : 0);
+        ResultStars = 0;
+        ResultScore = 0;
+        ResultHealthFraction = 0f;
         MidWaveBuild = checkpoint.midWaveBuild;
         CompletedWaves = Wave - 1 + (checkpoint.upgradePending && !MidWaveBuild ? 1 : 0);
         Array.Copy(checkpoint.upgrades, upgrades, upgrades.Length);
@@ -119,6 +163,12 @@ public sealed class BeachRunModel
         Array.Clear(upgrades, 0, upgrades.Length);
         Wave = 1;
         EarnedCoins = CompletedWaves = 0;
+        ChapterKills = 0;
+        ReviveCount = 0;
+        ResultStars = 0;
+        ResultScore = 0;
+        ActionSeconds = 0f;
+        ResultHealthFraction = 0f;
         Phase = BeachRunPhase.Combat;
         MidWaveBuild = false;
     }
@@ -143,15 +193,14 @@ public sealed class BeachRunModel
         return true;
     }
 
+    // Returns a completion signal, never a currency amount.
     public int ClearWave()
     {
         if (IsTacticalPrototype || Phase != BeachRunPhase.Combat) return 0;
-        int reward = rewards[Wave - 1];
         MidWaveBuild = false;
-        EarnedCoins += reward;
         CompletedWaves++;
         Phase = Wave == WaveCount ? BeachRunPhase.Victory : BeachRunPhase.Upgrade;
-        return reward;
+        return 1;
     }
 
     public bool Choose(BeachUpgrade upgrade)
@@ -170,17 +219,17 @@ public sealed class BeachRunModel
     public int CompleteBossChapter()
     {
         if (Phase != BeachRunPhase.Combat || Chapter != 25) return 0;
-        int reward = 0;
+        int completed = 0;
         while (Phase == BeachRunPhase.Combat)
         {
-            reward += ClearWave();
+            completed += ClearWave();
             if (Phase == BeachRunPhase.Upgrade)
             {
                 CompleteBuild();
             }
         }
 
-        return reward;
+        return completed;
     }
 
     public bool SkipUpgrade()
@@ -222,6 +271,7 @@ public sealed class BeachRunModel
     public bool Revive()
     {
         if (Phase != BeachRunPhase.Revive) return false;
+        ReviveCount++;
         Phase = BeachRunPhase.Combat;
         return true;
     }

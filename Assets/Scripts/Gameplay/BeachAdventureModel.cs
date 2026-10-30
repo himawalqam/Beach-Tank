@@ -1,7 +1,7 @@
 using System;
 
 /// <summary>
-/// Session progression. Kills pay immediately, including runs that end in defeat.
+/// Session experience and kill progression. Enemy defeats never award currency.
 /// </summary>
 public sealed class BeachAdventureModel
 {
@@ -27,10 +27,8 @@ public sealed class BeachAdventureModel
     public int Defeat(bool boss, int bonus = 0)
     {
         Kills++;
-        int reward = (boss ? 15 : 2) + Math.Max(0, bonus);
-        Coins += reward;
         AddExperience(boss ? 45 : 10);
-        return reward;
+        return 0;
     }
 
     public void AddExperience(int amount)

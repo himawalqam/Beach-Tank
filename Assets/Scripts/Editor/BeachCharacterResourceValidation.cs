@@ -145,7 +145,7 @@ public static class BeachCharacterResourceValidation
         int awards = 0;
         for (int chapter = 1; chapter <= 25; chapter++)
         {
-            bool expected = chapter % 5 == 0;
+            bool expected = false;
             bool paid = wallet.ClaimMilestone(chapter);
             if (paid)
             {
@@ -158,11 +158,11 @@ public static class BeachCharacterResourceValidation
             );
         }
 
-        check(awards == 5 && wallet.Crystals == 5 && wallet.MilestoneMask == 31, "Only five one-crystal first-clear rewards exist");
+        check(awards == 0 && wallet.Crystals == 0 && wallet.MilestoneMask == 0, "All chapter milestone crystal grants are disabled");
         BeachProgress loaded;
         bool future;
         check(
-            BeachSaveRepository.Decode(BeachSaveRepository.Encode(wallet), out loaded, out future) && loaded.Crystals == 5 && !loaded.ClaimMilestone(25),
+            BeachSaveRepository.Decode(BeachSaveRepository.Encode(wallet), out loaded, out future) && loaded.Crystals == 0 && !loaded.ClaimMilestone(25),
             "Milestone receipt survives wallet reload"
         );
         var memory = new BeachEconomyValidation.Memory();
@@ -175,7 +175,7 @@ public static class BeachCharacterResourceValidation
         memory.FailWrite = false;
         check(repo.Save(next), "Failed milestone can be retried");
         wallet.CopyFrom(next);
-        check(wallet.Crystals == 1 && !wallet.ClaimMilestone(5), "Retry commits one reward only");
+        check(wallet.Crystals == 0 && !wallet.ClaimMilestone(5), "Saving a milestone cannot restore removed crystal rewards");
         string old = VersionSixWallet();
         check(
             BeachSaveRepository.Decode(old, out loaded, out future) && loaded.Coins == 77 && loaded.Crystals == 9 && loaded.NeedsMilestoneMigration,
@@ -188,7 +188,7 @@ public static class BeachCharacterResourceValidation
         );
         loaded.MigrateMilestones(16);
         check(
-            loaded.Crystals == 9 && loaded.MilestoneMask == 7 && !loaded.ClaimMilestone(15) && loaded.ClaimMilestone(20),
+            loaded.Crystals == 9 && loaded.MilestoneMask == 7 && !loaded.ClaimMilestone(15) && !loaded.ClaimMilestone(20),
             "Previously cleared milestones get no duplicate grants"
         );
         var checkpoint = new BeachChapterCheckpoint {

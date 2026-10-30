@@ -176,11 +176,6 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
             resultSummary.text = !campaign ? "" : victory
                 ? BeachStoryCatalog.Resolution(run.Chapter)
                 : "接应仍在等待。\n行动线索：" + definition.Memory;
-            if (campaign && victory && chapterSupportGranted)
-            {
-                resultSummary.text += "\n章节首通 +1 海晶";
-            }
-
             UseStoryFont(resultSummary);
         }
 

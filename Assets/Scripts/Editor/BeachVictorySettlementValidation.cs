@@ -44,16 +44,15 @@ public static class BeachVictorySettlementValidation
 
                 memory.FailWrite = false;
                 Check((bool)settle.Invoke(controller, null), ref checks, "A preserved victory can retry after storage recovers");
-                int support = BeachRuntimeCapabilities.DeveloperVersion ? 0 : 1;
-                Check(wallet.Coins == 40 && wallet.Crystals == support, ref checks, "Recovery pays coins and eligible first-clear support once");
+                Check(wallet.Coins == 26 && wallet.Crystals == 0 && wallet.BestChapterStars(1) == 1, ref checks, "Recovery pays one-star coins and no crystals");
                 Check(wallet.Loadout.ChapterMask == 1 && profile.unlockedChapter == 2, ref checks, "Chapter records follow the successful victory transaction");
                 Check((bool)settle.Invoke(controller, null), ref checks, "Repeating a successful settlement remains safe");
-                Check(wallet.Coins == 40 && wallet.Crystals == support, ref checks, "Repeated controller settlement cannot pay another reward");
+                Check(wallet.Coins == 26 && wallet.Crystals == 0, ref checks, "Repeated controller settlement cannot pay another reward");
 
                 var restoredWallet = new BeachSaveRepository(memory).Load(null);
                 var restoredProfile = new BeachProfileRepository(memory).Load();
                 Check(
-                    restoredWallet.Coins == 40 && restoredWallet.Crystals == support && restoredWallet.Loadout.ChapterMask == 1,
+                    restoredWallet.Coins == 26 && restoredWallet.Crystals == 0 && restoredWallet.Loadout.ChapterMask == 1 && restoredWallet.BestChapterStars(1) == 1,
                     ref checks,
                     "Recovered victory rewards and completion persist together"
                 );
@@ -62,11 +61,16 @@ public static class BeachVictorySettlementValidation
                 rewards.BeginRun();
                 profile.unlockedChapter = 5;
                 Complete(controller.Run, 5);
-                Check((bool)settle.Invoke(controller, null), ref checks, "A milestone chapter settles through the same controller path");
-                Check(wallet.Crystals == support * 2 + 1, ref checks, "The original milestone and eligible new support both survive settlement");
-                Check((wallet.MilestoneMask & 1) != 0 && profile.unlockedChapter == 6, ref checks, "A successful milestone records completion and unlocks its next chapter");
+                memory.FailKey = BeachProfileRepository.Key;
+                Check(!(bool)settle.Invoke(controller, null), ref checks, "A profile save failure preserves a retryable result");
+                Check(wallet.Coins == 52 && rewards.VictorySettled, ref checks, "A profile failure cannot undo committed chapter coins");
+                Check(BeachRunUI.ChapterResultText(controller.Run, wallet, true, rewards.VictorySettled).Contains("已入账"), ref checks, "Pending chapter records do not misreport saved coins");
+                memory.FailKey = null;
+                Check((bool)settle.Invoke(controller, null), ref checks, "Retry saves the profile without paying chapter coins again");
+                Check(wallet.Crystals == 0, ref checks, "Milestone chapters no longer grant crystals");
+                Check(wallet.BestChapterStars(5) == 1 && profile.unlockedChapter == 6, ref checks, "A successful chapter records stars and unlocks its next chapter");
                 Check((bool)settle.Invoke(controller, null), ref checks, "A milestone settlement can be retried safely");
-                Check(wallet.Crystals == support * 2 + 1 && wallet.Coins == 80, ref checks, "Repeating milestone settlement duplicates neither reward");
+                Check(wallet.Crystals == 0 && wallet.Coins == 52, ref checks, "Repeating milestone settlement duplicates neither reward");
             }
             finally
             {

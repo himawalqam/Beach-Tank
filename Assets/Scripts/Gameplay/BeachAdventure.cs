@@ -62,7 +62,6 @@ public sealed class BeachAdventure : MonoBehaviour
 
     public void RequestEnergyRefill(bool dash) => owner.RequestEnergyRefill(dash);
 
-    private int characterBonus;
     private BeachBuildCombat buildCombat;
     private bool pendingSave;
     private float nextSave;
@@ -99,7 +98,6 @@ public sealed class BeachAdventure : MonoBehaviour
         if (entry != null)
         {
             baseHealth *= entry.healthMultiplier;
-            characterBonus = entry.bonusCoins;
             player.SetCharacterMovement(entry.movementMultiplier);
             combat.SetCharacterTraits(entry.reloadMultiplier, entry.recoilMultiplier);
         }
@@ -214,11 +212,8 @@ public sealed class BeachAdventure : MonoBehaviour
         }
 
         int previous = Model.Level;
-        int coins = Model.Defeat(boss, characterBonus > 0 && (Model.Kills + 1) % 5 == 0 ? characterBonus : 0);
-        if (!owner.Run.IsTacticalPrototype)
-        {
-            owner.Run.AddKillReward(coins);
-        }
+        Model.Defeat(boss);
+        owner.Run.RecordKill();
 
         combat.AddReserveAmmo(boss ? 20 : 2);
         if (Model.Level > previous)
@@ -233,7 +228,7 @@ public sealed class BeachAdventure : MonoBehaviour
         }
         else
         {
-            Message((boss ? "首领击破！" : "击杀！") + (owner.Run.IsTacticalPrototype ? "" : "  金币 +" + coins) + "  经验 +" + (boss ? 45 : 10));
+            Message((boss ? "首领击破！" : "击杀！") + "  经验 +" + (boss ? 45 : 10));
         }
 
         Refresh();

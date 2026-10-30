@@ -121,6 +121,6 @@ public static class BeachCampaignCatalog
             + "\n\n阶段1 · " + definition.StageTitle(1)
             + "\n阶段2 · " + definition.StageTitle(2)
             + "\n阶段3 · " + definition.StageTitle(3)
-            + "\n\n<size=80%>正式版章节首通 +1 海晶</size>";
+            + "\n\n<size=80%>整章综合评星 · 金币 26 / 39 / 60 · 提升星级只补差额</size>";
     }
 }

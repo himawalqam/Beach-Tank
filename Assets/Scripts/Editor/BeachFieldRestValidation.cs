@@ -238,7 +238,7 @@ public static class BeachFieldRestValidation
                     Require(!owner.IsFieldRestActive && owner.Run.Phase == BeachRunPhase.Upgrade && owner.Run.CompletedWaves == 1,
                         "The explicit handoff performs the original wave settlement once.");
                     Invoke(owner, "OnEncounterCleared");
-                    Require(owner.Run.CompletedWaves == 1 && owner.Run.EarnedCoins == 8, "A second completion callback cannot settle the same wave again.");
+                    Require(owner.Run.CompletedWaves == 1 && owner.Run.EarnedCoins == 0, "A second completion callback cannot advance the wave or award stage coins.");
 
                     owner.Run.Begin(2);
                     Set(owner, "fieldRestStage", 0);

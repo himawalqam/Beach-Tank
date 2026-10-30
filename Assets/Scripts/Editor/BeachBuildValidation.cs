@@ -51,7 +51,7 @@ public static class BeachBuildValidation
             restored.Restore(JsonUtility.FromJson<BeachChapterCheckpoint>(JsonUtility.ToJson(checkpoint))) && restored.CompletedWaves == 0,
             "Checkpoint round trip retains encounter"
         );
-        check(restored.CompleteBuild() && restored.Wave == 1 && restored.EarnedCoins == 2, "XP choice doesn't advance wave or pay coins");
+        check(restored.CompleteBuild() && restored.Wave == 1 && restored.EarnedCoins == 0, "XP choice doesn't advance wave or pay coins");
         restored.ClearWave();
         check(restored.CompleteBuild() && restored.Wave == 2, "Objective choice advances wave");
         var ammo = new WeaponAmmo();

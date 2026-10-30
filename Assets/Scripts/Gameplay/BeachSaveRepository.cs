@@ -15,7 +15,7 @@ public sealed class BeachSaveRepository
 {
     public const string Key = "BeachTank.Progress.v2";
     public const string BackupKey = Key + ".backup";
-    public const int Version = 10;
+    public const int Version = 11;
 
     [Serializable]
     private sealed class Snapshot
@@ -41,6 +41,9 @@ public sealed class BeachSaveRepository
         public int missionFlags;
         public int contractClaims;
         public int taskChapters;
+        public int[] chapterStars;
+        public int[] chapterGold;
+        public bool chapterRewardMigrationPending;
         public string checksum;
     }
 
@@ -147,7 +150,10 @@ public sealed class BeachSaveRepository
             clearedChapters = progress.Loadout.ChapterMask,
             missionFlags = progress.Loadout.MissionFlags,
             contractClaims = progress.Loadout.ClaimedMask,
-            taskChapters = progress.Loadout.TaskChapterMask
+            taskChapters = progress.Loadout.TaskChapterMask,
+            chapterStars = progress.CopyChapterStars(),
+            chapterGold = progress.CopyChapterGold(),
+            chapterRewardMigrationPending = progress.NeedsChapterRewardMigration
         };
         s.checksum = CurrentChecksum(s);
         return JsonUtility.ToJson(s);
@@ -172,6 +178,26 @@ public sealed class BeachSaveRepository
         if (s.version >= 8)
         {
             values += ":" + s.equipmentMask + ":" + s.moduleMask + ":" + s.shoe + ":" + s.tool + ":" + s.trainingMask + ":" + s.clearedChapters + ":" + s.missionFlags + ":" + s.contractClaims + ":" + s.taskChapters;
+        }
+
+        if (s.version >= 11)
+        {
+            values += ":" + (s.chapterRewardMigrationPending ? 1 : 0);
+            if (s.chapterStars != null)
+            {
+                foreach (int value in s.chapterStars)
+                {
+                    values += ":" + value;
+                }
+            }
+
+            if (s.chapterGold != null)
+            {
+                foreach (int value in s.chapterGold)
+                {
+                    values += ":" + value;
+                }
+            }
         }
 
         uint h = 2166136261;
@@ -214,7 +240,7 @@ public sealed class BeachSaveRepository
             if (s.version == 2)
             {
                 if (s.checksum != LegacyChecksum(s.coins, s.weaponLevel)) return false;
-                progress = new BeachProgress(s.coins, s.weaponLevel);
+                progress = new BeachProgress(s.coins, s.weaponLevel) { NeedsChapterRewardMigration = true };
                 return true;
             }
 
@@ -233,7 +259,8 @@ public sealed class BeachSaveRepository
                 }
 
                 progress = new BeachProgress(s.coins, s.weaponLevel, s.weaponMask, s.selectedWeapon, s.characterMask) {
-                    NeedsMilestoneMigration = true
+                    NeedsMilestoneMigration = true,
+                    NeedsChapterRewardMigration = true
                 };
                 return true;
             }
@@ -272,6 +299,17 @@ public sealed class BeachSaveRepository
                 );
             }
 
+            if (s.version >= 11)
+            {
+                int count = BeachChapterCatalog.ChapterCount;
+                if (s.chapterStars == null || s.chapterGold == null || s.chapterStars.Length != count || s.chapterGold.Length != count) return false;
+                for (int i = 0; i < count; i++)
+                {
+                    int stars = s.chapterStars[i];
+                    if (stars < 0 || stars > 3 || s.chapterGold[i] != BeachChapterRating.Gold(i + 1, stars)) return false;
+                }
+            }
+
             progress = new BeachProgress(
                 s.coins,
                 0,
@@ -283,9 +321,12 @@ public sealed class BeachSaveRepository
                 s.campRewardDay,
                 s.campRewardCount,
                 s.milestoneMask,
-                loadout
+                loadout,
+                s.chapterStars,
+                s.chapterGold
             ) {
-                NeedsMilestoneMigration = s.version < 7 || s.milestoneMigrationPending
+                NeedsMilestoneMigration = s.version < 7 || s.milestoneMigrationPending,
+                NeedsChapterRewardMigration = s.version < 11 || s.chapterRewardMigrationPending
             };
             return true;
         }

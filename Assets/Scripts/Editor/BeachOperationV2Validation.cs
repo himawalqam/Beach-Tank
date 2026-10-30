@@ -501,8 +501,8 @@ public static class BeachOperationV2Validation
             var model = new BeachRunModel();
             model.Begin(25);
             check(
-                model.CompleteBossChapter() == 40 && model.Phase == BeachRunPhase.Victory && model.CompleteBossChapter() == 0,
-                "[settlement state] early boss death pays remaining chapter rewards exactly once"
+                model.CompleteBossChapter() == 3 && model.Phase == BeachRunPhase.Victory && model.EarnedCoins == 0 && model.CompleteBossChapter() == 0,
+                "[settlement state] early boss death completes all stages without stage coins"
             );
             var state = new BeachOperationState(BeachOperationKind.FinalChoice);
             check(state.DestroyFacility(1) && state.DestroyFacility(0) && state.AnchorsOpen, "[state] optional parts accept reverse order");
@@ -531,7 +531,7 @@ public static class BeachOperationV2Validation
             var migrated = BeachChapterCheckpoint.MigrateOperation(paidLegacy);
             var migratedRun = new BeachRunModel();
             check(
-                migratedRun.Restore(migrated) && migratedRun.Wave == 2 && migratedRun.Phase == BeachRunPhase.Combat && migratedRun.EarnedCoins == 10 && paidLegacy.wave == 1 && paidLegacy.upgradePending,
+                migratedRun.Restore(migrated) && migratedRun.Wave == 2 && migratedRun.Phase == BeachRunPhase.Combat && migratedRun.EarnedCoins == 0 && paidLegacy.wave == 1 && paidLegacy.upgradePending,
                 "[migration state] paid old upgrade resumes next short node without repayment or altering original snapshot"
             );
             var oldBossDead = new BeachChapterCheckpoint {

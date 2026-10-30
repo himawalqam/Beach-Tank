@@ -431,8 +431,7 @@ public sealed class BeachRunUI : MonoBehaviour
         if (campaignUI == null) campaignUI = GetComponent<BeachCampaignPresentation>();
         if (campaignUI != null)
         {
-            campaignUI.ShowRun(run, controller != null ? controller.CampaignCleared : BeachCampaignCatalog.HighestCleared(null, progress),
-                controller != null && controller.Rewards != null && controller.Rewards.ChapterSupportGranted);
+            campaignUI.ShowRun(run, controller != null ? controller.CampaignCleared : BeachCampaignCatalog.HighestCleared(null, progress));
             var mission = controller != null ? controller.InteractionMission : null;
             if (run.Phase == BeachRunPhase.Paused && mission != null)
             {
@@ -522,7 +521,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
         if (checkpointHint != null)
         {
-            checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 退出后从本章开始\n未完成本章，获取的金币不会入账";
+            checkpointHint.text = "本章阶段 " + run.Wave + "/3 · 退出后从本章开始\n整章完成后评星 · 仅发放星级提升差额";
         }
 
         if (checkpointHint != null && run.IsTacticalPrototype)
@@ -537,15 +536,13 @@ public sealed class BeachRunUI : MonoBehaviour
             bool final = run.Chapter == BeachChapterCatalog.ChapterCount;
             resultTitle.text = victory ? "行动完成" : "任务失败";
             restartButton.GetComponentInChildren<TextMeshProUGUI>().text = victory ? (final ? "返回营地" : "下一章 · " + (run.Chapter + 1)) : "重新挑战本章";
-            resultDetail.text = "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount + " 阶段\n" + (victory ? "本章金币 +" + run.EarnedCoins + " · " + (string.IsNullOrEmpty(BeachProgressStore.Status) ? "已存入钱包" : "请检查存档提示") : "本局获得的金币不予结算\n金币余额已恢复为 " + progress.Coins) + (victory && !final ? "\n下一章：" + BeachChapterCatalog.Get(run.Chapter + 1).Title : "\n永久升级与角色收藏保留");
-            if (victory && controller != null && controller.MilestoneReward > 0)
-            {
-                resultDetail.text += "\n里程碑首通 · 海晶 +1";
-            }
+            resultDetail.text = victory ? ChapterResultText(run, progress, false)
+                : "第 " + run.Chapter + " 章 · 完成 " + run.CompletedWaves + " / " + BeachRunModel.WaveCount
+                    + " 阶段\n未通关 · 本章金币 +0\n金币余额 " + progress.Coins;
 
             if (victory && controller != null && controller.VictorySavePending)
             {
-                resultDetail.text = "通关奖励尚未保存\n点击下一章或返回营地重试保存";
+                resultDetail.text = ChapterResultText(run, progress, true, controller.Rewards != null && controller.Rewards.VictorySettled);
             }
 
             if (!victory && !string.IsNullOrEmpty(missionFailure))
@@ -553,7 +550,7 @@ public sealed class BeachRunUI : MonoBehaviour
                 resultDetail.text = missionFailure + "\n" + resultDetail.text;
             }
 
-            resultAdButton.gameObject.SetActive(victory);
+            resultAdButton.gameObject.SetActive(victory && controller != null && controller.Rewards != null && controller.Rewards.ResultBonus > 0);
             resultAdButton.GetComponentInChildren<TextMeshProUGUI>().text = controller != null && controller.Rewards != null && controller.Rewards.ResultUsed ? "额外金币已领取" : "额外金币 +50%\n<size=75%>视频 · +" + run.EarnedCoins / 2 + " 金币</size>";
             resultAdButton.interactable = controller != null && !controller.VictorySavePending && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.ResultBonus, BeachRewardService.UtcDay);
             if (run.IsTacticalPrototype)
@@ -578,6 +575,22 @@ public sealed class BeachRunUI : MonoBehaviour
         int cost = BeachEconomy.MasteryCost(progress.Mastery(selected));
         label.text = !progress.OwnsWeapon(selected) ? "测试武器 · 解锁后可强化" : progress.Mastery(selected) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + cost + " 金币";
         button.interactable = progress.OwnsWeapon(selected) && progress.Mastery(selected) < BeachProgress.MaxMastery && progress.Coins >= cost;
+    }
+
+    public static string ChapterResultText(BeachRunModel run, BeachProgress progress, bool pending, bool rewardSaved = false)
+    {
+        string award = "本次金币 +" + run.EarnedCoins + (run.EarnedCoins == 0 ? " · 未提升历史奖励" : " · 已存入钱包");
+        if (pending)
+        {
+            award = rewardSaved ? "本次金币 +" + run.EarnedCoins + " 已入账 · 通关记录待保存"
+                : "本次金币尚未保存 · 点击继续重试";
+        }
+
+        int highest = progress != null ? progress.BestChapterStars(run.Chapter) : 0;
+        return "第 " + run.Chapter + " 章 · " + run.ResultStars + " 星 · 综合 " + run.ResultScore + " 分\n"
+            + award + "\n历史最高 " + highest + " 星 · 击杀 " + run.ChapterKills + "/" + BeachChapterRating.KillTarget(run.Chapter)
+            + "\n剩余生命 " + Mathf.RoundToInt(run.ResultHealthFraction * 100f) + "% · 行动 " + Mathf.CeilToInt(run.ActionSeconds)
+            + " 秒 · 复活 " + run.ReviveCount + " 次";
     }
 
     private void UpdateWallet(BeachRunModel run)

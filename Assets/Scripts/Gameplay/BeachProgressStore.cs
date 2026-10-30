@@ -9,6 +9,8 @@ public sealed class BeachProgress
     public const int CharacterCount = 12;
     public const int MaxMastery = 3;
     private readonly int[] weaponMastery = new int[BeachWeaponCatalog.Count];
+    private readonly int[] chapterStars = new int[BeachChapterCatalog.ChapterCount];
+    private readonly int[] chapterGold = new int[BeachChapterCatalog.ChapterCount];
 
     public int Coins { get; private set; }
     public int Crystals { get; private set; }
@@ -19,6 +21,7 @@ public sealed class BeachProgress
     public int CampRewardCount { get; private set; }
     public int MilestoneMask { get; private set; }
     public bool NeedsMilestoneMigration { get; internal set; }
+    public bool NeedsChapterRewardMigration { get; internal set; }
     public BeachLoadoutState Loadout { get; private set; }
 
     public int UpgradeCost => BeachEconomy.MasteryCost(Mastery(SelectedWeapon));
@@ -37,7 +40,9 @@ public sealed class BeachProgress
         int campDay = 0,
         int campCount = 0,
         int milestones = 0,
-        BeachLoadoutState loadout = null
+        BeachLoadoutState loadout = null,
+        int[] stars = null,
+        int[] paidGold = null
     )
     {
         Coins = Math.Max(0, coins);
@@ -68,11 +73,57 @@ public sealed class BeachProgress
         CampRewardCount = Mathf.Clamp(campCount, 0, BeachRewardService.CampDailyLimit);
         MilestoneMask = milestones & 31;
         Loadout = loadout != null ? loadout.Copy() : new BeachLoadoutState();
+        if (stars != null) Array.Copy(stars, chapterStars, Math.Min(stars.Length, chapterStars.Length));
+        if (paidGold != null) Array.Copy(paidGold, chapterGold, Math.Min(paidGold.Length, chapterGold.Length));
     }
 
     public int Mastery(int index) => index >= 0 && index < weaponMastery.Length ? weaponMastery[index] : 0;
 
     public int[] CopyMastery() => (int[])weaponMastery.Clone();
+
+    public int BestChapterStars(int chapter) => chapter >= 1 && chapter <= chapterStars.Length ? chapterStars[chapter - 1] : 0;
+
+    public int PaidChapterGold(int chapter) => chapter >= 1 && chapter <= chapterGold.Length ? chapterGold[chapter - 1] : 0;
+
+    public int[] CopyChapterStars() => (int[])chapterStars.Clone();
+
+    public int[] CopyChapterGold() => (int[])chapterGold.Clone();
+
+    internal int ClaimChapterGold(int chapter, int stars)
+    {
+        if (chapter < 1 || chapter > chapterStars.Length || stars < 1 || stars > 3) return 0;
+        int index = chapter - 1;
+        if (stars <= chapterStars[index]) return 0;
+        int total = BeachChapterRating.Gold(chapter, stars);
+        int reward = Math.Max(0, total - chapterGold[index]);
+        chapterStars[index] = stars;
+        chapterGold[index] = Math.Max(chapterGold[index], total);
+        AddCoins(reward);
+        return reward;
+    }
+
+    public void MigrateChapterRewards(int unlockedChapter)
+    {
+        if (!NeedsChapterRewardMigration) return;
+        int clearedThrough = Math.Max(0, Math.Min(chapterStars.Length, unlockedChapter - 1));
+        for (int milestone = 0; milestone < 5; milestone++)
+        {
+            if ((MilestoneMask & (1 << milestone)) != 0)
+            {
+                clearedThrough = Math.Max(clearedThrough, (milestone + 1) * 5);
+            }
+        }
+
+        for (int chapter = 1; chapter <= chapterStars.Length; chapter++)
+        {
+            bool cleared = chapter <= clearedThrough || (Loadout.ChapterMask & (1 << (chapter - 1))) != 0;
+            if (!cleared || chapterStars[chapter - 1] != 0) continue;
+            chapterStars[chapter - 1] = 1;
+            chapterGold[chapter - 1] = BeachChapterRating.Gold(chapter, 1);
+        }
+
+        NeedsChapterRewardMigration = false;
+    }
 
     public BeachProgress Copy() => new BeachProgress(
         Coins,
@@ -85,9 +136,12 @@ public sealed class BeachProgress
         CampRewardDay,
         CampRewardCount,
         MilestoneMask,
-        Loadout
+        Loadout,
+        chapterStars,
+        chapterGold
     ) {
-        NeedsMilestoneMigration = NeedsMilestoneMigration
+        NeedsMilestoneMigration = NeedsMilestoneMigration,
+        NeedsChapterRewardMigration = NeedsChapterRewardMigration
     };
 
     public void CopyFrom(BeachProgress value)
@@ -98,10 +152,13 @@ public sealed class BeachProgress
         CharacterMask = value.CharacterMask;
         MilestoneMask = value.MilestoneMask;
         NeedsMilestoneMigration = value.NeedsMilestoneMigration;
+        NeedsChapterRewardMigration = value.NeedsChapterRewardMigration;
         SelectedWeapon = value.SelectedWeapon;
         CampRewardDay = value.CampRewardDay;
         CampRewardCount = value.CampRewardCount;
         Array.Copy(value.weaponMastery, weaponMastery, weaponMastery.Length);
+        Array.Copy(value.chapterStars, chapterStars, chapterStars.Length);
+        Array.Copy(value.chapterGold, chapterGold, chapterGold.Length);
         Loadout = value.Loadout.Copy();
     }
 
@@ -212,23 +269,14 @@ public sealed class BeachProgress
 
     public bool TryClaimChapterSupport(int chapter)
     {
-        if (chapter < 1 || chapter > BeachChapterCatalog.ChapterCount) return false;
-        int bit = 1 << (chapter - 1);
-        if ((Loadout.ChapterMask & bit) != 0) return false;
-
-        Loadout.RecordVictory(chapter, 0);
-        AddCrystals(1);
-        return true;
+        // Legacy entry point: chapter clears no longer grant crystals.
+        return false;
     }
 
     public bool ClaimMilestone(int chapter)
     {
-        if (chapter < 5 || chapter > 25 || chapter % 5 != 0) return false;
-        int bit = 1 << (chapter / 5 - 1);
-        if ((MilestoneMask & bit) != 0) return false;
-        MilestoneMask |= bit;
-        AddCrystals(1);
-        return true;
+        // Existing receipts remain readable, but milestones no longer grant crystals.
+        return false;
     }
 
     public void MigrateMilestones(int unlockedChapter)
@@ -274,12 +322,22 @@ public static class BeachProgressStore
         return repository.Load(() => new BeachProgress(
             PlayerPrefs.GetInt("BeachTank.Progress.v1.Coins", 0),
             PlayerPrefs.GetInt("BeachTank.Progress.v1.WeaponLevel", 0)
-        ));
+        ) { NeedsChapterRewardMigration = true });
     }
 
     public static BeachProgress Load(BeachProfile profile, BeachCharacterCatalog catalog)
     {
         var progress = Load();
+        if (profile != null && progress.NeedsChapterRewardMigration)
+        {
+            var next = progress.Copy();
+            next.MigrateChapterRewards(profile.unlockedChapter);
+            if (Save(next))
+            {
+                progress.CopyFrom(next);
+            }
+        }
+
         if (profile != null && progress.NeedsMilestoneMigration)
         {
             var next = progress.Copy();

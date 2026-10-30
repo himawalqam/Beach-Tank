@@ -407,6 +407,7 @@ public sealed class BeachRunController : MonoBehaviour
         SampleInteractionHold();
         if (run.Phase == BeachRunPhase.Combat && chapterMission != null && !onboarding.BlocksArrivals)
         {
+            if (!AdPlaceholderOpen && !CrystalConfirmationOpen) run.TickAction(Time.deltaTime);
             chapterMission.Tick(Time.deltaTime);
         }
 
@@ -795,8 +796,8 @@ public sealed class BeachRunController : MonoBehaviour
         }
 
         bool continuingDragon = chapterMission != null && chapterMission.ContinuingDragon;
-        int reward = chapterMission != null && chapterMission.OperationBossDefeated ? run.CompleteBossChapter() : run.ClearWave();
-        if (reward == 0) return;
+        int completed = chapterMission != null && chapterMission.OperationBossDefeated ? run.CompleteBossChapter() : run.ClearWave();
+        if (completed == 0) return;
         if (chapterMission != null && !continuingDragon)
         {
             chapterMission.End();
@@ -1815,14 +1816,14 @@ public sealed class BeachRunController : MonoBehaviour
     {
         if (run.Phase != BeachRunPhase.Victory || run.IsTacticalPrototype || run.IsShopTrial) return false;
         if (settledVictoryChapter == run.Chapter) return true;
+        run.SealChapterRating(playerHealth != null ? playerHealth.CurrentHealth : 0f, playerHealth != null ? playerHealth.MaxHealth : 1f);
         // Completion records must follow the reward save, or a temporary failure can consume first-clear eligibility.
-        if (!rewards.SettleVictory(run)) return false;
+        if (!rewards.SettleVictory(run, profile.unlockedChapter)) return false;
 
         if (BeachRuntimeCapabilities.CanRecordCompletion(BeachRuntimeCapabilities.DeveloperVersion, run.Chapter, profile.unlockedChapter))
         {
             var next = progress.Copy();
             next.MigrateMilestones(profile.unlockedChapter);
-            bool milestone = next.ClaimMilestone(run.Chapter);
             int missions = 0;
             for (int wave = 1; wave <= BeachRunModel.WaveCount; wave++)
             {
@@ -1846,10 +1847,6 @@ public sealed class BeachRunController : MonoBehaviour
             next.Loadout.RecordVictory(run.Chapter, missions);
             if (!BeachProgressStore.Save(next)) return false;
             progress.CopyFrom(next);
-            if (milestone)
-            {
-                MilestoneReward = 1;
-            }
             profile.CompleteChapter(run.Chapter);
         }
 
