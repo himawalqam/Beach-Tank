@@ -1,0 +1,16 @@
+0 failed / 15 recoil checks
+PASS accepted shot immediately moves both angular and backward offsets
+PASS paused delta preserves recoil without advancing it
+PASS negative delta cannot amplify recoil
+PASS unlimited same-frame shots cannot exceed pitch/yaw/kick bounds
+PASS release returns all channels to neutral within two seconds
+PASS 30 and 120 fps produce the same return at equal elapsed time
+PASS single-shot return does not overshoot or oscillate below neutral
+PASS run cancellation clears every recoil channel immediately
+PASS weapon 0 has camera lift/kick and stronger held-gun lift
+PASS weapon 1 has camera lift/kick and stronger held-gun lift
+PASS weapon 2 has camera lift/kick and stronger held-gun lift
+PASS weapon 3 has camera lift/kick and stronger held-gun lift
+PASS weapon 4 has camera lift/kick and stronger held-gun lift
+PASS weapon 5 has camera lift/kick and stronger held-gun lift
+PASS all six weapons have distinct held-gun recoil

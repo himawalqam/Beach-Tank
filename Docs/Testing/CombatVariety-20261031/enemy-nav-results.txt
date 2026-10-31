@@ -1,0 +1,7 @@
+Assets/Scenes/SampleScene.unity diagnostic vertices=3469 candidates=207 samples=207 allowed=165 warped=0 agentEnabled=True nativeBound=False
+Assets/Scenes/SampleScene.unity PASS real geometry and production guarded/canceled action states source=(25.00, -12.13, -43.00) target=(25.00, -12.13, -34.00) endpoint=(23.70, -12.13, -34.00)
+Assets/Scenes/SampleScene.unity NOT_VALIDATED native TryBurrowPoint/Warp: enabled Editor agent never binds to scene NavMesh outside Play Mode.
+Assets/Scenes/KingdomBattle.unity diagnostic vertices=15308 candidates=205 samples=205 allowed=178 warped=0 agentEnabled=True nativeBound=False
+Assets/Scenes/KingdomBattle.unity PASS real geometry and production guarded/canceled action states source=(-40.00, 13.49, -4.00) target=(-40.00, 13.37, 5.00) endpoint=(-41.30, 13.27, 5.00)
+Assets/Scenes/KingdomBattle.unity NOT_VALIDATED native TryBurrowPoint/Warp: enabled Editor agent never binds to scene NavMesh outside Play Mode.
+34 actual NavMesh/Health/warning/cleanup checks; failures=0

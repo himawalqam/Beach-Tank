@@ -1,0 +1,18 @@
+Star1: duration=0.340s peak=-1.31dBFS RMS=-12.86dBFS low400/RMS=0.931
+PASS Star1 headroom and clear loudness
+PASS Star1 sustained landing body
+PASS Star1 low thunk presence
+PASS Star1 finishes before next .38s landing
+PASS Star1 clean endpoints
+Star2: duration=0.340s peak=-1.31dBFS RMS=-12.93dBFS low400/RMS=0.926
+PASS Star2 headroom and clear loudness
+PASS Star2 sustained landing body
+PASS Star2 low thunk presence
+PASS Star2 finishes before next .38s landing
+PASS Star2 clean endpoints
+Star3: duration=0.360s peak=-1.31dBFS RMS=-13.01dBFS low400/RMS=0.928
+PASS Star3 headroom and clear loudness
+PASS Star3 sustained landing body
+PASS Star3 low thunk presence
+PASS Star3 finishes before next .38s landing
+PASS Star3 clean endpoints

@@ -30,7 +30,10 @@ public enum BeachAudioCue
     BossSlam,
     BossWind,
     BossFire,
-    BossGuard
+    BossGuard,
+    Star1,
+    Star2,
+    Star3
 }
 
 /// <summary>
@@ -47,6 +50,14 @@ public sealed class BeachAudio : MonoBehaviour
         [Range(0, 1)]
         public float gain = 0.5f;
         public float cooldown;
+    }
+
+    private struct VoiceSettings
+    {
+        public float minDistance;
+        public float maxDistance;
+        public AudioRolloffMode rolloff;
+        public int priority;
     }
 
     [SerializeField]
@@ -70,6 +81,7 @@ public sealed class BeachAudio : MonoBehaviour
     private Sound[] lookup;
     private float[] nextAllowed;
     private float[] voiceGain;
+    private VoiceSettings[] voiceSettings;
     private bool[] pausedVoices;
     private BeachRunPhase? lastPhase;
 
@@ -102,8 +114,32 @@ public sealed class BeachAudio : MonoBehaviour
             }
         }
 
+        for (int i = 0; i < 3; i++)
+        {
+            int key = (int)BeachAudioCue.Star1 + i;
+            if (lookup[key] != null) continue;
+            lookup[key] = new Sound {
+                cue = (BeachAudioCue)key,
+                clip = Resources.Load<AudioClip>("BeachRatings/Star" + (i + 1)),
+                gain = 0.82f,
+                cooldown = 0.1f
+            };
+        }
+
         voiceGain = new float[voices.Length];
+        voiceSettings = new VoiceSettings[voices.Length];
         pausedVoices = new bool[voices.Length];
+        for (int i = 0; i < voices.Length; i++)
+        {
+            if (voices[i] == null) continue;
+            voiceSettings[i] = new VoiceSettings
+            {
+                minDistance = voices[i].minDistance,
+                maxDistance = voices[i].maxDistance,
+                rolloff = voices[i].rolloffMode,
+                priority = voices[i].priority
+            };
+        }
     }
 
     private void Start()
@@ -197,7 +233,7 @@ public sealed class BeachAudio : MonoBehaviour
         {
             var voice = voices[i];
             if (voice == null || voice.clip == null) continue;
-            for (int cue = (int)BeachAudioCue.BossTell; cue < lookup.Length; cue++)
+            for (int cue = (int)BeachAudioCue.BossTell; cue <= (int)BeachAudioCue.BossGuard; cue++)
             {
                 if (lookup[cue] != null && lookup[cue].clip == voice.clip)
                 {
@@ -220,9 +256,13 @@ public sealed class BeachAudio : MonoBehaviour
         var sound = lookup[key];
         if (sound == null || sound.clip == null || Time.unscaledTime < nextAllowed[key]) return;
         nextAllowed[key] = Time.unscaledTime + sound.cooldown;
-        bool important = cue == BeachAudioCue.UiClick || cue == BeachAudioCue.Collect || cue == BeachAudioCue.Upgrade || cue == BeachAudioCue.Victory || cue == BeachAudioCue.Defeat || cue == BeachAudioCue.PlayerHurt;
-        int start = important ? 0 : 2;
-        int end = important ? 2 : voices.Length;
+        bool important = cue == BeachAudioCue.UiClick || cue == BeachAudioCue.Collect || cue == BeachAudioCue.Upgrade || cue == BeachAudioCue.Victory || cue == BeachAudioCue.Defeat || cue == BeachAudioCue.PlayerHurt || cue >= BeachAudioCue.Star1 && cue <= BeachAudioCue.Star3;
+        bool boss = cue >= BeachAudioCue.BossTell && cue <= BeachAudioCue.BossGuard;
+        // Keep the authored twelve-source cap: two UI/player, two boss, eight ordinary.
+        // Tiny legacy pools still share their remaining gameplay sources.
+        bool reserveBoss = voices.Length >= 5;
+        int start = important ? 0 : (boss || !reserveBoss ? 2 : 4);
+        int end = important ? 2 : (boss && reserveBoss ? 4 : voices.Length);
         int selected = -1;
         float leastRemaining = float.PositiveInfinity;
         for (int i = start; i < end; i++)
@@ -248,10 +288,33 @@ public sealed class BeachAudio : MonoBehaviour
         voice.Stop();
         voice.clip = sound.clip;
         voice.spatialBlend = spatial ? 1f : 0f;
+        var settings = voiceSettings[selected];
+        // The listener follows the camera behind the player; a 28m ordinary fade
+        // makes a boss attack nearly silent across its own combat arena.
+        voice.minDistance = boss ? 12f : settings.minDistance;
+        voice.maxDistance = boss ? 55f : settings.maxDistance;
+        voice.rolloffMode = boss ? AudioRolloffMode.Linear : settings.rolloff;
+        voice.priority = boss ? 48 : settings.priority;
         voice.transform.position = spatial ? position : transform.position;
         voice.pitch = cue >= BeachAudioCue.Shot0 && cue <= BeachAudioCue.Shot2 ? UnityEngine.Random.Range(0.96f, 1.04f) : 1f;
-        voiceGain[selected] = sound.gain;
-        voice.volume = sound.gain * effectsVolume;
+        float gain = sound.gain;
+        // The tell, physical impacts and quiet guard asset need separate mix
+        // correction; roar, wind and fire retain their authored levels.
+        if (cue == BeachAudioCue.BossTell)
+        {
+            gain = Mathf.Max(gain, 0.5f);
+        }
+        else if (cue == BeachAudioCue.BossClaw || cue == BeachAudioCue.BossSlam)
+        {
+            gain = Mathf.Max(gain, 0.62f);
+        }
+        else if (cue == BeachAudioCue.BossGuard)
+        {
+            gain = Mathf.Max(gain, 0.95f);
+        }
+
+        voiceGain[selected] = gain;
+        voice.volume = gain * effectsVolume;
         voice.Play();
     }
 

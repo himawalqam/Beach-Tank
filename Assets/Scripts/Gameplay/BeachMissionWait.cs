@@ -29,6 +29,7 @@ public sealed partial class BeachChapterMission
         get
         {
             if (!active || stage == null || ObjectiveComplete || !string.IsNullOrEmpty(FailureReason)) return default;
+            if (combatScenario != null) return combatObjectiveArmed ? combatScenario.Wait : default;
             if (stage.Deadline > 0f)
             {
                 return new BeachMissionWait("限时行动", stage.Deadline, stage.Deadline - objectiveClock);

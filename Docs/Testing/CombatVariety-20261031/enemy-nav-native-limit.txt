@@ -1,0 +1,9 @@
+Assets/Scenes/SampleScene.unity diagnostic vertices=3469 candidates=207 samples=207 allowed=160 warped=0 agentEnabled=True nativeBound=False
+Assets/Scenes/SampleScene.unity FAIL System.Exception: Assets/Scenes/SampleScene.unity has an actual viable TryBurrowPoint landing; attempts=0
+  at BeachEliteNavValidation.Check (System.Boolean value, System.String message) [0x00012] in <13ea2cec8ebc4cb89383677ecc891773>:0
+  at BeachEliteNavValidation.Run () [0x005e6] in <13ea2cec8ebc4cb89383677ecc891773>:0
+Assets/Scenes/KingdomBattle.unity diagnostic vertices=15308 candidates=205 samples=205 allowed=178 warped=0 agentEnabled=True nativeBound=False
+Assets/Scenes/KingdomBattle.unity FAIL System.Exception: Assets/Scenes/KingdomBattle.unity has an actual viable TryBurrowPoint landing; attempts=0
+  at BeachEliteNavValidation.Check (System.Boolean value, System.String message) [0x00012] in <13ea2cec8ebc4cb89383677ecc891773>:0
+  at BeachEliteNavValidation.Run () [0x005e6] in <13ea2cec8ebc4cb89383677ecc891773>:0
+4 actual NavMesh/Health/warning/cleanup checks; failures=2

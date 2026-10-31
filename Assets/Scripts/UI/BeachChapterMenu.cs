@@ -56,6 +56,8 @@ public sealed class BeachChapterMenu : MonoBehaviour
     private static readonly Color Ink = new Color32(24, 65, 79, 255);
     private static readonly Color Muted = new Color32(73, 104, 111, 255);
     private static readonly Color Gold = new Color32(174, 126, 47, 255);
+    private BeachProgress shownProgress;
+    private BeachStarRatingUI[] chapterStars;
 
     public bool IsOpen => gameObject.activeSelf;
 
@@ -90,8 +92,9 @@ public sealed class BeachChapterMenu : MonoBehaviour
         entriesCurrent = true;
     }
 
-    public void Open(int unlockedChapter, int currentChapter, Action<int> onSelected)
+    public void Open(int unlockedChapter, int currentChapter, Action<int> onSelected, BeachProgress progress = null)
     {
+        shownProgress = progress ?? GetComponentInParent<BeachMainMenu>()?.Progress;
         EnsureEntries();
         Bind();
         unlockedId = BeachRuntimeCapabilities.SelectableChapter(unlockedChapter);
@@ -280,6 +283,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
 
     private void Render()
     {
+        if (chapterStars == null) chapterStars = new BeachStarRatingUI[cards.Length];
         for (int i = 0; i < cards.Length && i < ChapterCount; i++)
         {
             var entry = entries[i];
@@ -317,10 +321,14 @@ public sealed class BeachChapterMenu : MonoBehaviour
             var art = cards[i].transform.Find("Chart");
             if (art != null)
             {
-                Region(art, 0.055f, 0.355f, 0.945f, 0.775f);
+                Region(art, 0.055f, 0.43f, 0.945f, 0.775f);
                 art.GetComponent<Image>().color = unlocked ? Color.white : new Color(0.76f, 0.83f, 0.80f, 0.66f);
                 art.GetComponent<Image>().raycastTarget = false;
             }
+
+            if (chapterStars[i] == null) chapterStars[i] = BeachStarRatingUI.Create(cards[i].transform, "BestStars");
+            Region(chapterStars[i].transform, 0.24f, 0.33f, 0.76f, 0.425f);
+            chapterStars[i].Present(unlocked && shownProgress != null ? shownProgress.BestChapterStars(entry.id) : 0, false, null, true);
 
             var colors = cards[i].colors;
             colors.normalColor = colors.selectedColor = Color.white;
@@ -331,7 +339,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
 
         var chosen = Find(selectedId);
         detailLabel.text = chosen == null ? "选择出击章节" : "<b>第 " + chosen.id.ToString("00") + " 章 · " + chosen.title
-            + "</b>\n<size=78%>" + BeachChapterCatalog.Get(chosen.id).Briefing + "</size>";
+            + "</b>\n<size=78%>" + BeachChapterCatalog.Get(chosen.id).Briefing + "</size>\n<size=68%>通关获星 · 二星 60 / 三星 85 分 · 奖励 26 / 39 / 60 金币 · 重玩仅补差额</size>";
         if (confirmButton != null)
         {
             confirmButton.interactable = chosen != null && chosen.id <= unlockedId;

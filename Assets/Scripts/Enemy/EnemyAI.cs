@@ -149,6 +149,8 @@ public class EnemyAI : MonoBehaviour
             archetype.Cancel();
         }
 
+        if (elite != null) elite.Cancel();
+
         currentState = AIState.Hit;
         stunUntil = Mathf.Max(stunUntil, Time.time + Mathf.Clamp(seconds, 0.1f, 1.5f));
         Stop();
@@ -330,6 +332,7 @@ public class EnemyAI : MonoBehaviour
     private bool TargetConcealedByWater => refuge != null && playerTarget == refuge.transform && refuge.IsInWater && (habitat == null || !habitat.IsWater);
 
     private BeachEnemyArchetype archetype;
+    private BeachEliteController elite;
     private BeachBossController bossController;
     private BeachOperationEnemy operationEnemy;
     private readonly Vector3[] chargeCorners = new Vector3[32];
@@ -339,7 +342,11 @@ public class EnemyAI : MonoBehaviour
 
     public void BindOperation(BeachOperationEnemy role) => operationEnemy = role;
 
+    public void BindElite(BeachEliteController value) => elite = value;
+
     public bool OperationInterrupted => !encounterActive || currentState == AIState.Dead || currentState == AIState.Hit && Time.time < stunUntil;
+
+    public bool CombatActionsActive => isActiveAndEnabled && encounterActive && currentState != AIState.Dead;
 
     public bool ArchetypeMove(Vector3 point)
     {
@@ -730,7 +737,7 @@ public class EnemyAI : MonoBehaviour
         if (Time.time >= nextThink)
         {
             nextThink = Time.time + decisionInterval * Random.Range(0.85f, 1.25f);
-            if (archetype != null && archetype.OwnsMovement)
+            if (elite != null && elite.OwnsMovement || archetype != null && archetype.OwnsMovement)
             {
                 visible = CanSeePlayer(true);
                 if (visible)
@@ -749,6 +756,7 @@ public class EnemyAI : MonoBehaviour
             }
         }
 
+        if (elite != null && elite.Tick(Time.deltaTime, TargetConcealedByWater)) return;
         if (archetype != null && archetype.Tick(Time.time, Time.deltaTime, TargetConcealedByWater)) return;
         if (visible && playerTarget != null)
         {
@@ -1062,7 +1070,7 @@ public class EnemyAI : MonoBehaviour
         return true;
     }
 
-    private bool CrowdMovementLocked => IsBossCombat || ShieldFacingLocked || attackSchedule.IsPending || currentState == AIState.Hit || archetype != null && archetype.OwnsMovement;
+    private bool CrowdMovementLocked => IsBossCombat || ShieldFacingLocked || attackSchedule.IsPending || currentState == AIState.Hit || elite != null && elite.OwnsMovement || archetype != null && archetype.OwnsMovement;
 
     private bool CanSpread => CanNavigate && !CrowdMovementLocked;
 
@@ -1237,6 +1245,7 @@ public class EnemyAI : MonoBehaviour
         }
 
         attackSchedule.DelayUntil(stunUntil + 0.15f);
+        if (elite != null) elite.Cancel();
         Stop();
         Play(hitHash);
     }
@@ -1254,6 +1263,7 @@ public class EnemyAI : MonoBehaviour
         }
 
         currentState = AIState.Dead;
+        if (elite != null) elite.Cancel();
         CancelPendingShot();
         Stop();
         agent.enabled = false;
@@ -1327,6 +1337,7 @@ public class EnemyAI : MonoBehaviour
             }
 
             Stop();
+            if (elite != null) elite.Cancel();
         }
     }
 
@@ -1354,5 +1365,6 @@ public class EnemyAI : MonoBehaviour
         }
 
         CancelPendingShot();
+        if (elite != null) elite.Cancel();
     }
 }

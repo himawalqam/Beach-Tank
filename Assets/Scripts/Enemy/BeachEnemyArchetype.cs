@@ -12,9 +12,15 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
 
     public BeachEnemyKind Kind => kind;
 
+    public void ConfigureRuntimeKind(BeachEnemyKind value)
+    {
+        Cancel();
+        kind = value;
+    }
+
     public int ThreatCost => BeachThreatPlan.Cost(kind);
 
-    public string Title => kind == BeachEnemyKind.Scout ? "侦察信号鱼" : kind == BeachEnemyKind.Leaper ? "跃袭突击兵" : kind == BeachEnemyKind.Charge ? "冲锋蟹" : kind == BeachEnemyKind.Healer ? "治疗幽灵" : kind == BeachEnemyKind.Shield ? "装甲守卫" : kind == BeachEnemyKind.Artillery ? "炮兵蜂" : kind == BeachEnemyKind.Explosive ? "火药蝠" : "鱼人射手";
+    public string Title => kind == BeachEnemyKind.ConduitWarden ? "导能守卫" : kind == BeachEnemyKind.SiegeBomber ? "攻城轰击手" : kind == BeachEnemyKind.BurrowHunter ? "潜地猎手" : kind == BeachEnemyKind.Scout ? "侦察信号鱼" : kind == BeachEnemyKind.Leaper ? "跃袭突击兵" : kind == BeachEnemyKind.Charge ? "冲锋蟹" : kind == BeachEnemyKind.Healer ? "治疗幽灵" : kind == BeachEnemyKind.Shield ? "装甲守卫" : kind == BeachEnemyKind.Artillery ? "炮兵蜂" : kind == BeachEnemyKind.Explosive ? "火药蝠" : "鱼人射手";
 
     public float ChargeSpeed => kind == BeachEnemyKind.Leaper ? 18f : 20f;
 

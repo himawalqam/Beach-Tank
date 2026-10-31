@@ -1,0 +1,47 @@
+PASS Star1 imports and ends before next landing
+PASS Star1 mono 44.1kHz
+PASS Star1 PCM readable
+PASS Star1 imported PCM retains measured headroom (peak=0.8823547)
+PASS Star2 imports and ends before next landing
+PASS Star2 mono 44.1kHz
+PASS Star2 PCM readable
+PASS Star2 imported PCM retains measured headroom (peak=0.8803101)
+PASS Star3 imports and ends before next landing
+PASS Star3 mono 44.1kHz
+PASS Star3 PCM readable
+PASS Star3 imported PCM retains measured headroom (peak=0.8875427)
+PASS Coastal Soundscape retains twelve authored voices
+PASS Authored voice 0 bound
+PASS Authored voice 1 bound
+PASS Authored voice 2 bound
+PASS Authored voice 3 bound
+PASS Authored voice 4 bound
+PASS Authored voice 5 bound
+PASS Authored voice 6 bound
+PASS Authored voice 7 bound
+PASS Authored voice 8 bound
+PASS Authored voice 9 bound
+PASS Authored voice 10 bound
+PASS Authored voice 11 bound
+PASS BossTell imported PCM readable
+BossTell imported RMS=-16.27dBFS peak=-4.08dBFS; close@effects.8 RMS=-24.22dBFS peak=-12.04dBFS
+PASS BossTell exactly one authored playable clip
+PASS BossRoar imported PCM readable
+BossRoar imported RMS=-15.54dBFS peak=-2.86dBFS; close@effects.8 RMS=-25.88dBFS peak=-13.20dBFS
+PASS BossRoar exactly one authored playable clip
+PASS BossClaw imported PCM readable
+BossClaw imported RMS=-19.87dBFS peak=-2.86dBFS; close@effects.8 RMS=-25.96dBFS peak=-8.95dBFS
+PASS BossClaw exactly one authored playable clip
+PASS BossSlam imported PCM readable
+BossSlam imported RMS=-20.00dBFS peak=-2.86dBFS; close@effects.8 RMS=-26.09dBFS peak=-8.95dBFS
+PASS BossSlam exactly one authored playable clip
+PASS BossWind imported PCM readable
+BossWind imported RMS=-16.24dBFS peak=-4.18dBFS; close@effects.8 RMS=-25.72dBFS peak=-13.65dBFS
+PASS BossWind exactly one authored playable clip
+PASS BossFire imported PCM readable
+BossFire imported RMS=-15.83dBFS peak=-4.12dBFS; close@effects.8 RMS=-25.30dBFS peak=-13.59dBFS
+PASS BossFire exactly one authored playable clip
+PASS BossGuard imported PCM readable
+BossGuard imported RMS=-28.56dBFS peak=-8.87dBFS; close@effects.8 RMS=-30.94dBFS peak=-11.26dBFS
+PASS BossGuard exactly one authored playable clip
+39 import/binding checks passed; playback, speaker mix and live attenuation require gameplay listening.

@@ -1,0 +1,5 @@
+Chapter star rewards: 101 checks passed (isolated in-memory saves).
+81 economy/migration/reward behavior checks passed; in-memory stores only.
+Controller victory settlement: 19 checks passed (isolated in-memory saves).
+Hitscan: 27 editor checks passed; no Play Mode.
+15 weapon ballistics checks passed; real Unity physics, temporary additive scene.

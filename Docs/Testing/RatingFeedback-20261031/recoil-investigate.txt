@@ -1,0 +1,8 @@
+Camera before enabled=false: angular=(2.00, 0.00, 0.00); kick=(0.00, 0.00, 0.06)
+Camera after enabled=false: angular=(2.00, 0.00, 0.00); kick=(0.00, 0.00, 0.06)
+Camera after explicit OnDisable: angular=(0.00, 0.00, 0.00); kick=(0.00, 0.00, 0.00)
+Native equipped=True; muzzle active=True; reloading=False; dead=False; dt=0.3333333; native=True
+Native before Animator.Update: offset=(4.30, 0.60, 0.06); muzzle=(-0.98, 0.95, 0.67)
+Native after Animator.Update: offset=(4.30, 0.60, 0.06); muzzle=(-0.98, 0.95, 0.67)
+Native after aim: offset=(0.07, 0.01, 0.00); muzzle=(-0.98, 0.95, 0.67); moved=0.00085211; degrees=0.00000
+Parents: right=Hips; left=Hips; spine=Spine

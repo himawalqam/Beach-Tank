@@ -50,6 +50,7 @@ public sealed partial class BeachChapterMission
         get
         {
             if (stage == null) return default;
+            if (combatScenario != null) return CombatPrompt;
             // Elimination still requires the enemies to be cleared after visiting its region.
             if (ObjectiveComplete && missionType != BeachMissionType.Eliminate)
             {

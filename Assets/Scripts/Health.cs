@@ -122,6 +122,14 @@ public class Health : MonoBehaviour, IDamageable
     public event Action<float> OnHealthChanged;
     public event Action<float> OnTakeDamageEvent;
 
+    public static event Action<Health, float> DamageApplied;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetDamageEvents()
+    {
+        DamageApplied = null;
+    }
+
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -152,8 +160,16 @@ public class Health : MonoBehaviour, IDamageable
         }
 
         if (amount <= 0f) return;
+        float before = currentHealth;
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        float lost = before - currentHealth;
+        // Capture the target before hit / death listeners can disable a pooled enemy.
+        if (lost > 0f)
+        {
+            DamageApplied?.Invoke(this, lost);
+        }
+
         OnTakeDamageEvent?.Invoke(amount);
         OnHealthChanged?.Invoke(currentHealth / maxHealth);
         if (currentHealth <= 0)

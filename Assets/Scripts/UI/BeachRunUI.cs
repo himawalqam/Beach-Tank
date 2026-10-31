@@ -3,6 +3,8 @@ using UnityEngine;
 
 public sealed class BeachRunUI : MonoBehaviour
 {
+    private BeachStarRatingUI resultStars;
+    private bool ratingPresented;
     [SerializeField]
     private GameObject gameplayHud;
     [SerializeField]
@@ -205,6 +207,7 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         if (controller != null) return;
         controller = owner;
+        BeachDamageNumbers.Attach(gameplayHud.transform, owner);
         if (upgradeButtons.Length == 3 && upgradeLabels.Length == 3)
         {
             cardMin = new Vector2[3];
@@ -428,6 +431,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
     {
+        if (run.Phase != BeachRunPhase.Victory) ratingPresented = false;
         if (campaignUI == null) campaignUI = GetComponent<BeachCampaignPresentation>();
         if (campaignUI != null)
         {
@@ -560,6 +564,8 @@ public sealed class BeachRunUI : MonoBehaviour
                 resultDetail.text = victory && controller != null ? controller.TacticalPrototypeResult : "利用掩体与冲刺接近药箱\n指挥站和起重机均可跳过";
                 resultAdButton.gameObject.SetActive(false);
             }
+
+            ShowRating(run, victory && !run.IsTacticalPrototype && !run.IsShopTrial);
         }
         // Remove stale selection so holding Enter cannot activate a hidden menu button.
         if (UnityEngine.EventSystems.EventSystem.current != null)
@@ -574,23 +580,41 @@ public sealed class BeachRunUI : MonoBehaviour
         int selected = controller != null ? controller.EquippedWeapon : BeachEconomy.SelectedWeapon(progress);
         int cost = BeachEconomy.MasteryCost(progress.Mastery(selected));
         label.text = !progress.OwnsWeapon(selected) ? "测试武器 · 解锁后可强化" : progress.Mastery(selected) >= BeachProgress.MaxMastery ? "本枪熟练度已满级" : "本枪熟练度 +1 · " + cost + " 金币";
+        if (button == resultUpgradeButton)
+        {
+            label.text = !progress.OwnsWeapon(selected) ? "解锁后可强化" : progress.Mastery(selected) >= BeachProgress.MaxMastery ? "熟练度已满" : "武器强化 · " + cost + " 金币";
+        }
+
         button.interactable = progress.OwnsWeapon(selected) && progress.Mastery(selected) < BeachProgress.MaxMastery && progress.Coins >= cost;
     }
 
     public static string ChapterResultText(BeachRunModel run, BeachProgress progress, bool pending, bool rewardSaved = false)
     {
-        string award = "本次金币 +" + run.EarnedCoins + (run.EarnedCoins == 0 ? " · 未提升历史奖励" : " · 已存入钱包");
+        string verdict = run.ResultStars >= 3 ? "完美行动，海岸因你安宁！" : run.ResultStars == 2 ? "表现出色，岸线更加稳固！" : "顺利返航，再接再厉！";
+        string award = "本次金币 +" + run.EarnedCoins + (run.EarnedCoins == 0 ? " · 本次未提升星级" : " · 已入账");
         if (pending)
         {
-            award = rewardSaved ? "本次金币 +" + run.EarnedCoins + " 已入账 · 通关记录待保存"
-                : "本次金币尚未保存 · 点击继续重试";
+            award = rewardSaved ? "金币 +" + run.EarnedCoins + " 已入账 · 记录待保存" : "奖励待保存 · 点击继续重试";
         }
 
-        int highest = progress != null ? progress.BestChapterStars(run.Chapter) : 0;
-        return "第 " + run.Chapter + " 章 · " + run.ResultStars + " 星 · 综合 " + run.ResultScore + " 分\n"
-            + award + "\n历史最高 " + highest + " 星 · 击杀 " + run.ChapterKills + "/" + BeachChapterRating.KillTarget(run.Chapter)
-            + "\n剩余生命 " + Mathf.RoundToInt(run.ResultHealthFraction * 100f) + "% · 行动 " + Mathf.CeilToInt(run.ActionSeconds)
-            + " 秒 · 复活 " + run.ReviveCount + " 次";
+        return "<b>" + verdict + "</b>\n<size=76%>" + award + "</size>";
+    }
+
+    private void ShowRating(BeachRunModel run, bool visible)
+    {
+        BeachResultPresentation.Apply(resultTitle, resultDetail, restartButton, resultAdButton, resultMenuButton, resultUpgradeButton);
+        if (resultStars == null && visible)
+        {
+            resultStars = BeachStarRatingUI.Create(resultDetail.transform.parent, "ChapterStars");
+        }
+
+        if (resultStars == null) return;
+        resultStars.gameObject.SetActive(visible);
+        if (!visible) return;
+        resultTitle.text = "第 " + run.Chapter + " 章 · 行动完成";
+        BeachUILayout.Region((RectTransform)resultStars.transform, new Vector2(0.32f, 0.5f), new Vector2(0.68f, 0.7f));
+        if (!ratingPresented) resultStars.Present(run.ResultStars, true, BeachAudio.FindInScene(this), true);
+        ratingPresented = true;
     }
 
     private void UpdateWallet(BeachRunModel run)

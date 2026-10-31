@@ -30,7 +30,12 @@ public static class BeachChapterRating
         for (int wave = 1; wave <= BeachRunModel.WaveCount; wave++)
         {
             var stage = BeachStageCatalog.Get(chapter, wave);
-            if (stage.Operation != BeachOperationKind.None)
+            if (stage.CombatObjective != BeachCombatObjectiveKind.None)
+            {
+                // Objective play may end before the ordinary queue is exhausted. Do not require farming it.
+                target += Math.Min(3, BeachThreatPlan.Create(chapter, wave).Length);
+            }
+            else if (stage.Operation != BeachOperationKind.None)
             {
                 target += BeachOperationPlan.Encounter(stage.Operation, false, 0).Length;
             }
@@ -53,6 +58,12 @@ public static class BeachChapterRating
         for (int wave = 1; wave <= BeachRunModel.WaveCount; wave++)
         {
             var stage = BeachStageCatalog.Get(chapter, wave);
+            if (stage.CombatObjective != BeachCombatObjectiveKind.None)
+            {
+                seconds += stage.CombatObjective == BeachCombatObjectiveKind.DualRelayDefense ? stage.Seconds + 45f
+                    : stage.CombatObjective == BeachCombatObjectiveKind.ConvoyIntercept ? 105f : 135f;
+                continue;
+            }
             float objectiveTime = stage.Mission == BeachMissionType.Secure ? stage.Seconds * stage.Count : stage.Seconds;
             float budget = stage.Deadline > 0f ? stage.Deadline : objectiveTime + 60f;
             seconds += Math.Max(stage.Mission == BeachMissionType.Escort ? 150f : 90f, budget);

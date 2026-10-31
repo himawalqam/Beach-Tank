@@ -1,0 +1,55 @@
+2 failed / 54 recoil integration checks
+PASS camera shot lifts the rendered view (negative pitch)
+PASS camera feedback does not overwrite stored player look input
+PASS camera new run clears angular and backward recoil
+FAIL native Iron Guard muzzle participates in recoil
+PASS native left/right helpers use the same rigid recoil transform
+PASS native chest/hands and weapon helpers retain their contact relation through recoil
+PASS cancellation clears native recoil
+PASS casual/weapon0/pitch-25 gun visibly kicks before IK (3.63 deg)
+PASS casual/weapon0/pitch-25 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 0
+PASS casual/weapon1/pitch-25 gun visibly kicks before IK (2.39 deg)
+PASS casual/weapon1/pitch-25 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 1
+PASS casual/weapon2/pitch-25 gun visibly kicks before IK (9.07 deg)
+PASS casual/weapon2/pitch-25 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 2
+PASS casual/weapon3/pitch-25 gun visibly kicks before IK (6.81 deg)
+PASS casual/weapon3/pitch-25 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 3
+PASS casual/weapon4/pitch-25 gun visibly kicks before IK (4.81 deg)
+PASS casual/weapon4/pitch-25 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 4
+PASS casual/weapon0/pitch0 gun visibly kicks before IK (3.63 deg)
+PASS casual/weapon0/pitch0 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 0
+PASS casual/weapon1/pitch0 gun visibly kicks before IK (2.39 deg)
+PASS casual/weapon1/pitch0 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 1
+PASS casual/weapon2/pitch0 gun visibly kicks before IK (9.07 deg)
+PASS casual/weapon2/pitch0 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 2
+PASS casual/weapon3/pitch0 gun visibly kicks before IK (6.81 deg)
+PASS casual/weapon3/pitch0 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 3
+PASS casual/weapon4/pitch0 gun visibly kicks before IK (4.81 deg)
+PASS casual/weapon4/pitch0 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 4
+PASS casual/weapon0/pitch35 gun visibly kicks before IK (3.63 deg)
+PASS casual/weapon0/pitch35 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 0
+PASS casual/weapon1/pitch35 gun visibly kicks before IK (2.39 deg)
+PASS casual/weapon1/pitch35 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 1
+PASS casual/weapon2/pitch35 gun visibly kicks before IK (9.07 deg)
+PASS casual/weapon2/pitch35 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 2
+PASS casual/weapon3/pitch35 gun visibly kicks before IK (6.81 deg)
+PASS casual/weapon3/pitch35 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 3
+PASS casual/weapon4/pitch35 gun visibly kicks before IK (4.81 deg)
+PASS casual/weapon4/pitch35 support hand remains on grip (0.0000 m)
+PASS cancellation clears humanoid weapon 4
+FAIL camera disabling clears both springs
+PASS active scene, dirty state, and Edit Mode preserved

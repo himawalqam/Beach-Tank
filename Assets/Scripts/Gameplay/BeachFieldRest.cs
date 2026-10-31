@@ -28,18 +28,18 @@ public sealed class BeachFieldRest
     public bool ExitIsFallback { get; private set; }
     public bool HasMedicalPoint => points[1] != null;
     public bool HasSupplyPoint => points[2] != null;
-    public string Status => Choice == 0 ? "安全探索 · 支援可选，随时继续" : Choice == 1 ? "安全探索 · 已获医疗支持" : "安全探索 · 已获物资支持";
-    public string Action => NearbyPoint == 0 ? "继续行动" : NearbyPoint == 1 ? "协助海员 · 恢复25%生命" : NearbyPoint == 2 ? "回收物资 · 备弹+30" : null;
-    public string Hint => NearbyPoint == 0 ? aftermath + "\n可跳过支援，继续下一段行动。" : "医疗与物资只能选择一项 · 免费 · 本次行动有效";
+    public string Status => Choice == 0 ? "交接海员 · 支援可选" : Choice == 1 ? "交接海员 · 医疗已领取" : "交接海员 · 弹药已领取";
+    public string Action => NearbyPoint == 0 ? "继续行动" : NearbyPoint == 1 ? "恢复25%生命" : NearbyPoint == 2 ? "备弹+30" : null;
+    public string Hint => NearbyPoint == 0 ? aftermath : "本次仅选一项";
 
     public string Directions
     {
         get
         {
-            if (player == null) return "靠近交接海员，互动继续；支援可以跳过。";
-            string directions = "交接海员 " + DistanceTo(ExitPosition) + "m";
-            if (Choice == 0 && HasMedicalPoint) directions += " · 医护 " + DistanceTo(MedicalPosition) + "m";
-            if (Choice == 0 && HasSupplyPoint) directions += " · 物资 " + DistanceTo(SupplyPosition) + "m";
+            if (player == null) return "靠近海员，互动继续";
+            string directions = "海员 " + DistanceTo(ExitPosition) + "m";
+            if (Choice == 0 && HasMedicalPoint) directions += " · 医疗 " + DistanceTo(MedicalPosition) + "m";
+            if (Choice == 0 && HasSupplyPoint) directions += " · 弹药 " + DistanceTo(SupplyPosition) + "m";
             return directions;
         }
     }
@@ -79,7 +79,7 @@ public sealed class BeachFieldRest
         Choice = restoredChoice;
         Active = true;
         ContinueRequested = false;
-        aftermath = BeachStoryCatalog.Aftermath(chapter, wave);
+        aftermath = "互动继续，可跳过支援";
         return true;
     }
 
@@ -87,8 +87,8 @@ public sealed class BeachFieldRest
     {
         if (!Active || ContinueRequested || Choice != 0 || choice < 1 || choice > 2) return false;
         Choice = choice;
-        if (labels[1] != null) labels[1].text = choice == 1 ? "海员已安全 · 医疗支持已领取" : "海员由接应小队照料";
-        if (labels[2] != null) labels[2].text = choice == 2 ? "物资已回收 · 备用弹药+30" : "剩余物资留给撤离小队";
+        if (labels[1] != null) labels[1].text = choice == 1 ? "医疗支援已领取" : "支援已选，前往海员";
+        if (labels[2] != null) labels[2].text = choice == 2 ? "弹药支援已领取" : "支援已选，前往海员";
         return true;
     }
 
@@ -127,13 +127,13 @@ public sealed class BeachFieldRest
         }
 
         ExitPosition = exit;
-        points[0] = MakePoint("交接海员 · 继续行动", exit, aftermath + "\n交接海员 · 互动继续（支援可跳过）", font);
+        points[0] = MakePoint("交接海员 · 继续行动", exit, "交接海员\n" + aftermath, font);
         sailors[0] = AddModel(points[0].transform, "BeachCrew/Sailor", 1.8f);
         Vector3 point;
         if (hasOrigin && TryPoint(start.position, origin, water, 115f, out point) && Separated(point, exit))
         {
             MedicalPosition = point;
-            points[1] = MakePoint("可选救援 · 医疗支持", point, "协助海员 · 恢复25%生命\n与物资支持二选一", font);
+            points[1] = MakePoint("可选救援 · 医疗支持", point, "医疗支援\n恢复25%生命，仅选一项", font);
             sailors[1] = AddModel(points[1].transform, "BeachCrew/Sailor", 1.8f);
         }
 
@@ -141,7 +141,7 @@ public sealed class BeachFieldRest
             && (!HasMedicalPoint || Separated(point, MedicalPosition)))
         {
             SupplyPosition = point;
-            points[2] = MakePoint("可选回收 · 物资支持", point, "回收补给 · 备用弹药+30\n与医疗支持二选一", font);
+            points[2] = MakePoint("可选回收 · 物资支持", point, "弹药支援\n备弹+30，仅选一项", font);
             AddModel(points[2].transform, "BeachCampaign/Models/crate", 0.9f);
         }
 

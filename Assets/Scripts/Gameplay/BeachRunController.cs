@@ -116,8 +116,8 @@ public sealed class BeachRunController : MonoBehaviour
     public bool IsFieldRestActive => fieldRest != null && fieldRest.Active;
 
     public BeachMissionPrompt FieldRestPrompt => !IsFieldRestActive ? default : new BeachMissionPrompt(
-        "安全走访 · 可直接继续", "交接海员", fieldRest.Choice == 0 ? "医疗 / 弹药 · 任选一项，也可跳过"
-            : fieldRest.Choice == 1 ? "已领取医疗支持 · 前往交接海员" : "已领取物资支持 · 前往交接海员", fieldRest.Choice);
+        "前往海员，互动继续", "交接海员", fieldRest.Choice == 0 ? "支援二选一，可跳过"
+            : fieldRest.Choice == 1 ? "医疗支援已领取" : "弹药支援已领取", fieldRest.Choice);
 
     public bool VictorySavePending => run.Phase == BeachRunPhase.Victory && !run.IsTacticalPrototype && !run.IsShopTrial && settledVictoryChapter != run.Chapter;
 

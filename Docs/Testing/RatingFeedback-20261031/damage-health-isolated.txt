@@ -1,0 +1,12 @@
+PASS damage health: 11 checks
+PASS Health publishes actual HP loss for every damage path
+PASS ordinary hit reports only the HP actually removed
+PASS fully absorbed shield hit publishes no loss
+PASS partial shield reports the seven HP remainder
+PASS mission and armor mitigation apply before actual-loss publication
+PASS fractional HP loss is preserved
+PASS safe, mission-gated, protected and invalid hits publish nothing
+PASS heal, reset and chapter restoration are never damage events
+PASS lethal overkill reports seven remaining HP, never raw attack damage
+PASS loss event is delivered before hit, health and disabling death listeners
+PASS dead targets cannot publish duplicate damage

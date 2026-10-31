@@ -45,6 +45,7 @@ public sealed class BeachStageDefinition
     public readonly BeachOperationKind Operation;
     public readonly int Region;
     public readonly BeachTaskKind Task;
+    public readonly BeachCombatObjectiveKind CombatObjective;
 
     public BeachStageDefinition(
         BeachMissionType mission,
@@ -58,7 +59,8 @@ public sealed class BeachStageDefinition
         BeachOperationKind operation = BeachOperationKind.None,
         int region = 0,
         BeachTaskKind task = BeachTaskKind.None,
-        float defenseHealth = 0f
+        float defenseHealth = 0f,
+        BeachCombatObjectiveKind combatObjective = BeachCombatObjectiveKind.None
     )
     {
         Mission = mission;
@@ -73,6 +75,7 @@ public sealed class BeachStageDefinition
         Region = region;
         Task = task;
         DefenseHealth = defenseHealth;
+        CombatObjective = combatObjective;
     }
 
     public bool Has(BeachStageRule rule) => (Rules & rule) != 0;
@@ -286,6 +289,7 @@ public static class BeachStageCatalog
 
     static BeachStageCatalog()
     {
+        ApplyCombatCampaign();
         var routes = new[] {
             new[] { 1, 1, 1 },
             new[] { 1, 2, 1 },
@@ -331,11 +335,49 @@ public static class BeachStageCatalog
                     stage.Operation,
                     routes[chapter][wave],
                     stage.Task,
-                    stage.DefenseHealth
+                    stage.DefenseHealth,
+                    stage.CombatObjective
                 );
             }
         }
     }
 
     public static BeachStageDefinition Get(int chapter, int wave) => stages[Math.Max(1, Math.Min(25, chapter)) - 1][Math.Max(1, Math.Min(3, wave)) - 1];
+
+    private static BeachStageDefinition Combat(string title, BeachCombatObjectiveKind kind, float seconds = 65f) =>
+        new BeachStageDefinition(BeachMissionType.Defend, title, seconds: seconds, pressure: 13f, combatObjective: kind);
+
+    private static BeachStageDefinition Rescue(string title) => new BeachStageDefinition(BeachMissionType.Escort, title, region: 1);
+
+    private static void ApplyCombatCampaign()
+    {
+        const BeachCombatObjectiveKind S = BeachCombatObjectiveKind.DualRelayDefense;
+        const BeachCombatObjectiveKind I = BeachCombatObjectiveKind.ConvoyIntercept;
+        const BeachCombatObjectiveKind B = BeachCombatObjectiveKind.BatterySiege;
+        // The first five chapters retain their short interaction lessons. Later stages ask for combat decisions.
+        stages[5][0] = Guard("保卫救护中继", 45);
+        stages[6] = new[] { Combat("双线保卫 · 守住灯塔供电", S, 55), Rescue("护送灯塔补给船"), Guard("守住最后的光", 38, Heat, 300f) };
+        stages[8][1] = Break("拆掉卸货区火力点", 3);
+        stages[9][1] = Combat("双线保卫 · 稳住进攻阵地", S, 60);
+        stages[10] = new[] { Combat("机动截击 · 截停敌方运输车", I), Combat("双线保卫 · 护住潮位中继", S, 60), Live("炮雨求生 · 稳住岸线", 55, Rain) };
+        stages[11][0] = Break("破开密舱外层炮阵", 3);
+        stages[11][1] = Combat("双线保卫 · 掩护情报发送", S, 60);
+        stages[12] = new[] { stages[12][0], Combat("机动截击 · 拦下城门补给", I), Guard("保卫旧港登陆中继", 48) };
+        stages[13][0] = Break("拆除街口警报炮位", 3);
+        stages[13][2] = Combat("炮组破袭 · 打断充能，击破核心", B);
+        stages[14][1] = Combat("炮组破袭 · 拆掉龙巢供能炮", B);
+        stages[15][1] = Guard("保卫旅馆救护中继", 50);
+        stages[15][2] = Combat("机动截击 · 截住追击运输队", I);
+        stages[16] = new[] { Combat("炮组破袭 · 夺回集市火力线", B), Guard("保卫居民街口", 55, defenseHealth: 450f), Combat("双线保卫 · 稳住撤离防线", S, 65) };
+        stages[17][0] = Break("连爆压力锁 · 打开外门", 4, Rain | Chain);
+        stages[17][1] = Combat("炮组破袭 · 阻断内庭供能", B);
+        stages[18] = new[] { Rescue("护送商队救援船"), Combat("机动截击 · 截住商队掠夺者", I), Combat("双线保卫 · 守住幸存者信号", S, 65) };
+        stages[19][0] = Combat("双线保卫 · 建立龙巢阵地", S, 65);
+        stages[19][1] = Combat("炮组破袭 · 切断龙巢支援", B);
+        stages[20] = new[] { Combat("机动截击 · 拦截遗迹运输车", I), Combat("炮组破袭 · 关闭遗迹炮网", B), Rescue("护送遗迹接应船") };
+        stages[21] = new[] { Combat("炮组破袭 · 打开回港火力口", B), Rescue("护送回港救援船"), Combat("双线保卫 · 稳住回港通道", S, 70) };
+        stages[22][0] = Break("连爆炮位 · 解除军械库封锁", 4, Chain | Rain);
+        stages[22][1] = Combat("双线保卫 · 掩护供能图发送", S, 70);
+        stages[23][1] = Guard("保卫最后登船中继", 55, defenseHealth: 500f);
+    }
 }

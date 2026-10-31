@@ -1,0 +1,22 @@
+PASS Boss roar survives saturated ordinary shots and hits
+PASS Boss spatial attenuation retains >=55% at 25m
+PASS Boss remains audible at 45m and fades out by 55m
+PASS Ordinary authored attenuation and voice priority preserved
+PASS Boss burst preserves both reserved important voices
+PASS Star landing gain reaches .8 before shared effects slider
+PASS Shared effects mute also silences active star
+PASS Muted boss cannot start
+PASS Shared effects slider updates active star
+PASS Focus loss pauses boss
+PASS Focus regain during app pause stays silent
+PASS Focus and app resume restore original boss
+PASS Boss cancellation stops reserved boss voice
+PASS Phase transition stops boss and preserves UI
+PASS Small authored pool still supports boss
+PASS Shared legacy voice restores ordinary attenuation after boss
+PASS Boss duplicate-call cooldown remains enforced
+FAIL BossTell close-range cue gain meets its measured floor
+FAIL BossClaw close-range cue gain meets its measured floor
+FAIL BossSlam close-range cue gain meets its measured floor
+FAIL BossGuard close-range cue gain meets its measured floor
+BeachAudio regression: 17 passed, 4 failed (stubbed engine; no playback/Unity import claim)

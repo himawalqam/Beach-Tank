@@ -42,7 +42,29 @@ public class EnemyDirector : MonoBehaviour
 
     private bool HasTacticalPrefabs => tacticalEnemyPrefabs != null && tacticalEnemyPrefabs.Length > 0;
 
-    private GameObject TacticalPrefab(BeachEnemyKind kind) => HasTacticalPrefabs && (int)kind < tacticalEnemyPrefabs.Length ? tacticalEnemyPrefabs[(int)kind] : null;
+    private GameObject TacticalPrefab(BeachEnemyKind kind)
+    {
+        if (!HasTacticalPrefabs) return null;
+        if ((int)kind < tacticalEnemyPrefabs.Length && tacticalEnemyPrefabs[(int)kind] != null) return tacticalEnemyPrefabs[(int)kind];
+        // Existing authored arrays retain eight entries. Clone a compatible model, then
+        // explicitly configure the requested specialist on the spawned runtime instance.
+        var modelKind = kind == BeachEnemyKind.ConduitWarden ? BeachEnemyKind.Healer : kind == BeachEnemyKind.SiegeBomber ? BeachEnemyKind.Artillery : kind == BeachEnemyKind.BurrowHunter ? BeachEnemyKind.Leaper : kind;
+        return BeachThreatPlan.IsSpecialist(kind) && (int)modelKind < tacticalEnemyPrefabs.Length ? tacticalEnemyPrefabs[(int)modelKind] : null;
+    }
+
+    private bool CanDeploySpecialist(BeachEnemyKind kind)
+    {
+        if (BeachThreatPlan.Unlock(kind) > chapter) return false;
+        foreach (var enemy in ownedEnemies)
+        {
+            if (enemy == null || !enemy.activeInHierarchy) continue;
+            var hp = enemy.GetComponent<Health>();
+            var archetype = enemy.GetComponent<BeachEnemyArchetype>();
+            if (hp != null && !hp.IsDead && archetype != null && archetype.Kind == kind) return false;
+        }
+
+        return true;
+    }
 
     public bool CanDeployPrefab(GameObject prefab)
     {
@@ -75,6 +97,8 @@ public class EnemyDirector : MonoBehaviour
     public bool OperationReinforcementsStopped => missionReinforcementsStopped;
 
     public Health ProtectedFacility => mission != null ? mission.ProtectedFacility : null;
+
+    public Health CombatPlayerHealth => playerTransform != null ? playerTransform.GetComponent<Health>() : null;
 
     public bool HasPendingMissionRole => operationPlan != null && threatCursor < operationPlan.Length;
 
@@ -817,19 +841,26 @@ public class EnemyDirector : MonoBehaviour
         int chosen = dedicatedBoss || plannedLand ? -1 : ChoosePrefab();
         if (!dedicatedBoss && !plannedLand && chosen < 0) return;
         GameObject prefabToSpawn = dedicatedBoss ? bossPrefabs[bossIndex] : chosen >= 0 ? enemyPrefabs[chosen] : null;
+        BeachEnemyKind requestedKind = BeachEnemyKind.Shooter;
+        bool specialist = false;
         if (plannedLand)
         {
             var kind = healerGuards ? BeachEnemyKind.Healer : threatCursor < threatPlan.Length ? threatPlan[threatCursor] : BeachEnemyKind.Shooter;
+            requestedKind = kind;
+            specialist = BeachThreatPlan.IsSpecialist(kind);
             prefabToSpawn = TacticalPrefab(kind);
+            if (specialist && (prefabToSpawn == null || !CanDeploySpecialist(kind))) return;
             if (prefabToSpawn == null || !CanDeployPrefab(prefabToSpawn))
             {
+                if (specialist) return;
                 prefabToSpawn = TacticalPrefab(BeachEnemyKind.Shooter);
+                requestedKind = BeachEnemyKind.Shooter;
             }
         }
 
         if (prefabToSpawn == null || !dedicatedBoss && !CanDeployPrefab(prefabToSpawn)) return;
         var finalKind = prefabToSpawn.GetComponent<BeachEnemyArchetype>();
-        int finalThreat = dedicatedBoss ? 5 : finalKind != null ? finalKind.ThreatCost : 1;
+        int finalThreat = dedicatedBoss ? 5 : specialist ? BeachThreatPlan.Cost(requestedKind) : finalKind != null ? finalKind.ThreatCost : 1;
         if (encounterControlled && LivingThreat + finalThreat > ThreatLimit) return;
         EnemyHabitat habitat = prefabToSpawn.GetComponent<EnemyHabitat>();
         Vector2 distances = habitat != null ? habitat.SpawnDistance : new Vector2(minSpawnRadius, maxSpawnRadius);
@@ -929,10 +960,29 @@ public class EnemyDirector : MonoBehaviour
             GameObject enemy = ObjectPoolManager.Instance.Spawn(prefabToSpawn, hit.position, Quaternion.identity);
             if (enemy == null) return;
             EnemyAI ai = enemy.GetComponent<EnemyAI>();
+            if (plannedLand)
+            {
+                var archetype = enemy.GetComponent<BeachEnemyArchetype>();
+                if (archetype != null) archetype.ConfigureRuntimeKind(requestedKind);
+                var elite = enemy.GetComponent<BeachEliteController>();
+                if (specialist && elite == null) elite = enemy.AddComponent<BeachEliteController>();
+                if (elite != null) elite.Configure(requestedKind, this, refuge);
+            }
+
             if (ai != null)
             {
                 ai.ConfigureTarget(playerTransform, refuge);
                 ai.ConfigureStagePressure(chapter, stageWave);
+                if (plannedLand && !specialist && spawnOrdinal % 3 != 2 && (operationEntry == null || operationEntry.Role == BeachEncounterRole.None))
+                {
+                    // Two ordinary arrivals pressure alternating real relays; every third
+                    // retains player pressure. Other missions return no facility target.
+                    Health facilityTarget = mission != null ? mission.FacilityTargetFor(spawnOrdinal) : null;
+                    if (facilityTarget != null && !facilityTarget.IsDead)
+                    {
+                        ai.ConfigureTarget(facilityTarget.transform, refuge);
+                    }
+                }
             }
 
             if (enemy.GetComponent<BeachEnemyStatus>() == null)

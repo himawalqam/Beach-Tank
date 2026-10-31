@@ -51,6 +51,8 @@ public sealed class HitscanWeapon
         if (target == null) return false;
         // The rescue vessel receives enemy target-directed fire, not the player's untargeted shots.
         if (requiredTarget == null && hit.collider.GetComponentInParent<BeachEscortMission>() != null) return false;
+        var combatTarget = hit.collider.GetComponentInParent<BeachCombatTarget>();
+        if (requiredTarget == null && combatTarget != null && combatTarget.Friendly) return false;
         // Enemies may be intercepted by another enemy, but must not damage allies.
         if (requiredTarget != null)
         {

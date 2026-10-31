@@ -1,0 +1,5 @@
+Chapter star rewards: 101 checks passed (isolated in-memory saves).
+Controller victory settlement: 19 checks passed (isolated in-memory saves).
+81 economy/migration/reward behavior checks passed; in-memory stores only.
+PASS field rest eligibility, explicit exit, optional detours, one-shot support and cleanup.
+PASS actual field rest controller: completion gate, safe walking, pause/resume, no supply invitation, medical/ammo exclusivity, explicit one-shot settlement and lobby cleanup.

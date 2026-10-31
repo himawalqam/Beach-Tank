@@ -19,7 +19,7 @@ public sealed partial class BeachChapterMission
     private int taskIndex;
     private Health taskFacility;
 
-    public Health ProtectedFacility => taskFacility != null ? taskFacility : defenseHealth != null ? defenseHealth : Escort != null ? Escort.Hull : null;
+    public Health ProtectedFacility => combatScenario != null ? combatScenario.ProtectedFacility : taskFacility != null ? taskFacility : defenseHealth != null ? defenseHealth : Escort != null ? Escort.Hull : null;
 
     public bool HealingSupplyDisabled => chapter != null && chapter.Id == 20 && (operationCampaign & 4) != 0;
 

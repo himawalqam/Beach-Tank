@@ -1,0 +1,4 @@
+Docs/Testing/RatingFeedback-20261031/damage-0.1s-1600x900.png text=-33 alpha=1.000 position=(195.40, -5.60)
+Docs/Testing/RatingFeedback-20261031/damage-0.4s-1600x900.png text=-33 alpha=1.000 position=(205.60, 0.40)
+Docs/Testing/RatingFeedback-20261031/damage-0.7s-1600x900.png text=-33 alpha=0.286 position=(215.80, -40.40)
+Real cloned battle HUD, authored enemy prefab, Health.TakeDamage(45) with12 shield ->33 actual HP; no Play Mode or save paths.

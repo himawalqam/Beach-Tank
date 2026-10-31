@@ -96,8 +96,8 @@ public static class BeachChapterSupportValidation
         memory.FailWrite = false;
         check(rewards.SettleVictory(run) && wallet.Coins == 130 && wallet.BestChapterStars(2) == 3 && run.EarnedCoins == 60, "Retry pays a fresh chapter exactly once");
         check(wallet.BestChapterStars(1) == 3 && wallet.PaidChapterGold(1) == 60, "Chapter ledgers are independent");
-        check(BeachRunUI.ChapterResultText(run, wallet, false).Contains("3 星") && BeachRunUI.ChapterResultText(run, wallet, false).Contains("本次金币 +60"), "Simple results show stars and actual payout");
-        check(BeachRunUI.ChapterResultText(run, wallet, true).Contains("尚未保存"), "Pending result cannot claim coins are already saved");
+        check(BeachRunUI.ChapterResultText(run, wallet, false).Contains("完美行动") && BeachRunUI.ChapterResultText(run, wallet, false).Contains("本次金币 +60") && !BeachRunUI.ChapterResultText(run, wallet, false).Contains("综合"), "Simple results show the three-star verdict and actual payout without scoring detail");
+        check(BeachRunUI.ChapterResultText(run, wallet, true).Contains("待保存") && !BeachRunUI.ChapterResultText(run, wallet, true).Contains("已入账"), "Pending result cannot claim coins are already saved");
         rewards.BeginRun();
         run.Begin(3);
         run.ClearWave();

@@ -60,6 +60,7 @@ public sealed class PlayerWeaponPose : MonoBehaviour
     [SerializeField]
     private Quaternion leftGoalOffset = Quaternion.identity;
     private bool calibratingGoalAxes;
+    private BeachRecoilSpring recoil;
 
     public bool HasGrip => leftHandGrip != null && weaponSocket != null;
 
@@ -70,6 +71,10 @@ public sealed class PlayerWeaponPose : MonoBehaviour
     public float RightHandIKWeight => gripWeight * rightHandWeight;
 
     public float LeftHandIKWeight => gripWeight;
+
+    public void ApplyRecoil(Vector3 impulse) => recoil.Kick(impulse, BeachRecoil.WeaponLimit);
+
+    public void ResetRecoil() => recoil.Reset();
 
     private void Awake() => Initialize();
 
@@ -123,6 +128,7 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         if (playerAnimation != null && playerAnimation.IsGettingHit)
         {
             gripWeight = aimWeight = 0f;
+            ResetRecoil();
             return;
         }
 
@@ -137,6 +143,14 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         }
 
         float step = Mathf.Max(0f, deltaTime);
+        if (!holding)
+        {
+            ResetRecoil();
+        }
+        else
+        {
+            recoil.Step(step, 18f);
+        }
         // 后坐阶段快速放权，结束后使用原有握枪淡入时间恢复；连射不会逐枪重新锁住右手。
         rightHandWeight = Mathf.MoveTowards(
             rightHandWeight,
@@ -208,6 +222,13 @@ public sealed class PlayerWeaponPose : MonoBehaviour
             }
         }
 
+        // Use the aimed weapon frame before solving either arm. The left grip follows the same
+        // kicked wrist, and the existing reach pass keeps both hands attached to the gun.
+        Quaternion recoilFrame = solvedRotation * Quaternion.Inverse(targetRightRotation) * transform.rotation;
+        solvedRight += recoilFrame * Vector3.back * recoil.Offset.z;
+        Quaternion recoilRotation = Quaternion.Euler(-recoil.Offset.x, recoil.Offset.y, -recoil.Offset.y * 0.3f);
+        solvedRotation = recoilFrame * recoilRotation * Quaternion.Inverse(recoilFrame) * solvedRotation;
+
         Quaternion handCorrection = solvedRotation * Quaternion.Inverse(rightRotation);
         // 臂长约束必须作用于混合后的实际枪姿势，否则低右手权重会丢掉可达性修正。
         // 只补偿超出两臂可达范围的部分，不能把左手目标从枪上移走掩盖脱握。
@@ -257,6 +278,7 @@ public sealed class PlayerWeaponPose : MonoBehaviour
 #endif
     private void OnDisable()
     {
+        ResetRecoil();
         gripWeight = aimWeight = 0f;
         rightHandWeight = 1f;
     }

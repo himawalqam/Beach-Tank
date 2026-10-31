@@ -8,6 +8,14 @@ public sealed partial class BeachChapterMission
         get
         {
             if (stage == null) return "";
+            if (combatScenario != null)
+            {
+                return stage.CombatObjective == BeachCombatObjectiveKind.DualRelayDefense
+                    ? "拦截分别攻击两座中继的敌人；可维修两次，任一中继被毁即失败。"
+                    : stage.CombatObjective == BeachCombatObjectiveKind.ConvoyIntercept
+                        ? "射击运输车，击毁侧面引擎可以减速；车辆抵达出口即失败。"
+                        : "充能时射击橙色弱点打断炮击，冷却时攻击金色核心；友方中继被毁即失败。";
+            }
             if (ObjectiveComplete && missionType != BeachMissionType.Eliminate)
             {
                 return "当前目标已经完成。按屏幕上的结算或强化提示继续。";

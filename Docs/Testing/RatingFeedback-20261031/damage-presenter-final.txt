@@ -1,0 +1,21 @@
+PASS damage presenter: 20 checks
+PASS HUD prewarms exactly 32 reusable hidden numbers
+PASS repeated attach reuses the same presenter
+PASS number layer never intercepts input
+PASS all numbers reuse the scene UI font
+PASS actual fractional loss creates one readable number
+PASS number first launches upward
+PASS gravity drops number with fade and slight rotation
+PASS expired number returns to the fixed pool
+PASS player, escort and ordinary Health objects create no enemy damage number
+PASS one hundred rapid hits remain bounded to 32 existing objects
+PASS disable clears numbers and detaches the Health listener
+PASS re-enable subscribes exactly once
+PASS behind-camera hit is rejected
+PASS offscreen hit is rejected
+PASS opaque world collider hides the target's damage
+PASS clearing world occlusion restores eligible hits
+PASS boss-only Health displays clamped lethal loss before disable
+PASS boss damage uses the existing sand-gold accent
+PASS lethal number survives its pooled target becoming inactive
+PASS leaving combat clears effects and rejects hits during pause

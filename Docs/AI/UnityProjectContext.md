@@ -1,5 +1,23 @@
 # Unity Project Context
 
+## 2026-10-31 中后期战斗目标与三种精英
+
+第1–5章教学保留，第6–24章移除碰点搬运/跑标Task主目标，新增BeachCombatScenario独立运行时：9双中继保卫、5真实NavMesh运输车截击、7充能弱点/冷却核心炮组；普通Guard和Escort各8阶段。保留6/2+3真正拦截救援、8章主网选择和全部原Boss。CombatMission接现有阶段/HUD/失败/暂停/走访/清理，抵达12米后才启用时钟/伤害/增援，胜利一次+30备弹；星级权重金币不改，调整新任务评分预算。新增友方目标不受玩家普通枪线，敌方目标和精英节点有实际掉血数字。
+
+11/15/19章引入导能守卫/攻城轰击手/潜地猎手，独立专精时钟/行为；旧8类型枚举保留。Director以原Healer/Artillery/Leaper模型显式构建新种类和轮廓部件，晚期6名/12威胁、每种最多1个；普通敌人2/3攻击双中继保留水域/边界环境。5060项混合逻辑/EditMode组件/NavMesh/回归检查通过，21新阶段+8护航在两实际地图部署/暂停/到场启动通过。Unity0编译错误，2既有CS0414。潜地原生Warp因EditModeAgent不注册未验证；无PlayMode/真机/全战役平衡/提交推送。证据Docs/Testing/CombatVariety-20261031/README.md，章节表Docs/Design/CombatVariety-20261031.md。
+
+## 2026-10-31 实玩反馈：纸色结算、砸星与Boss声音
+
+按用户截图改结算为海岸商店纸底/深页头/海绿与金按钮，新BeachResultPresentation复用既有贴图字体；仅星级一句评价＋实际金币/保存状态，隐藏重复剧情/评分明细，规则与奖励不改。BeachStarRatingUI变为0.4s间隔上方加速落地/压扁小回弹，声音在接触触发；三WAV重做低击金属音，默认峰值约高12dB。镜头枪后坐降低35%、受伤偏移/滚转降低，枪体反馈保持。海员世界牌与HUD去长剧情，保持25%/30发二选一及跳过。
+
+Boss原7cue与触发有效，但普通池抢占、28m听距和低增益使其难听清；BeachAudio在原12音源内保留Boss2通道、12–55m衰减/优先级48，预警/爪击/重击/格挡针对性增益，普通音量与共享静音保持。562项有计数验证及海员真实Flow通过；四画幅UI和落地采样通过。无主动PlayMode/打包/真机/实际混音试听，未提交推送；原字体/设置改动保留。证据Docs/Testing/FeedbackPolish-20261031/README.md。
+
+## 2026-10-31 三星界面与战斗反馈
+
+先通过本机Clash7897代理同步远程cleanup-branch abfe9c34，无冲突，LFS资源齐全；初始BeachSans本地缓存备份.utmp/rating-feedback-20261031/BeachSans.local.asset，采用远程。星级权威/经济/存档规则未改；新增BeachStarGraphic/BeachStarRatingUI，结算逐星动画与3段原创提示音接现有BeachAudio声音池/音量，章节卡读历史星级；保留深海蓝/海绿/奶白/砂金风格。CameraFollow与PlayerWeaponPose/原生铁卫共用BeachRecoil有界回弹，6枪独立、保持瞄准/角色加成，最终镜头再查碰撞。Health.DamageApplied发布实际生命损失，BeachDamageNumbers随GameplayHUD生命周期复用32个TMP，抛起/重力/淡出，遮挡与镜后拒绝。
+
+1448项评分/经济/存档/首发/弹道/后坐/扣血/UI检查通过，4画幅8张UI图及3帧真实伤害事件预览。Unity0编译错误，2条既有CS0414。旧ValidateImmediateFire因Rebind图参数及循环偏移/状态时间假设仍失败，在零后坐零发弹和禁用IK也复现；未修改旧验证器，当前9可用角色41搭配747项首发检查通过。无场景/Prefab/设置/真实存档/角色资源改动，无PlayMode/打包/真机/提交推送。评分总体偏宽松，保持60/85与26/39/60差额奖励；跨章难度需实玩。详情/限制/截图：Docs/Testing/RatingFeedback-20261031/README.md。
+
 ## 2026-10-30 连续故事、安全走访与正常首通成长
 
 用户授权代理定方案直接实施，允许混用MCP/CLI，禁止主动PlayMode。新增BeachStoryCatalog，25章起因/75通信/75阶段后果/25结果接现有界面；HUD原透明通信已恢复并加短底衬。BeachFieldRest在普通前两波真完成后拦截清关，停敌停危险但自由走动，海员交接显式继续、可跳过医疗25%或备弹30互斥支持；连续/已结束整章首领及训练/原型不插。保持整章重开，无新永久局内存档。

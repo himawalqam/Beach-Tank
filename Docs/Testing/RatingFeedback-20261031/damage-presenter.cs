@@ -1,0 +1,130 @@
+// Execute with the existing Unity execute_code tool in Edit Mode after compilation.
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Edit Mode only");
+var type = typeof(Health).Assembly.GetType("BeachDamageNumbers");
+if (type == null) throw new System.Exception("FAIL actual-loss damage presenter exists");
+var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+var tick = type.GetMethod("Tick", flags);
+var source = UnityEngine.Object.FindObjectsOfType<TMPro.TextMeshProUGUI>(true);
+TMPro.TMP_FontAsset font = null;
+foreach (var label in source) if (label.font != null) { font = label.font; break; }
+if (font == null) throw new System.Exception("Fixture requires an existing scene UI font");
+var objects = new System.Collections.Generic.List<UnityEngine.GameObject>();
+int checks = 0;
+var report = new System.Collections.Generic.List<string>();
+System.Action<bool, string> check = (ok, label) => { checks++; if (!ok) throw new System.Exception("FAIL " + label); report.Add("PASS " + label); };
+System.Func<string, UnityEngine.GameObject> create = name => { var go = new UnityEngine.GameObject(name); objects.Add(go); return go; };
+try
+{
+    // The inactive run controller never invokes Awake or any profile/save path.
+    var controllerRoot = create("Damage isolated owner");
+    controllerRoot.SetActive(false);
+    var owner = controllerRoot.AddComponent<BeachRunController>();
+    owner.enabled = false;
+    owner.Run.Begin(1);
+    var canvasRoot = new UnityEngine.GameObject("Damage isolated canvas", typeof(UnityEngine.RectTransform), typeof(UnityEngine.Canvas));
+    objects.Add(canvasRoot);
+    var canvas = canvasRoot.GetComponent<UnityEngine.Canvas>();
+    canvas.renderMode = UnityEngine.RenderMode.ScreenSpaceOverlay;
+    var labelRoot = new UnityEngine.GameObject("Existing UI font source", typeof(UnityEngine.RectTransform), typeof(UnityEngine.CanvasRenderer), typeof(TMPro.TextMeshProUGUI));
+    labelRoot.transform.SetParent(canvasRoot.transform, false);
+    labelRoot.GetComponent<TMPro.TextMeshProUGUI>().font = font;
+    var hud = new UnityEngine.GameObject("GameplayHud", typeof(UnityEngine.RectTransform));
+    hud.transform.SetParent(canvasRoot.transform, false);
+    var hudRect = (UnityEngine.RectTransform)hud.transform;
+    hudRect.anchorMin = UnityEngine.Vector2.zero;
+    hudRect.anchorMax = UnityEngine.Vector2.one;
+    hudRect.offsetMin = hudRect.offsetMax = UnityEngine.Vector2.zero;
+    var presenter = (UnityEngine.Component)type.GetMethod("Attach").Invoke(null, new object[] { hud.transform, owner });
+    // Execute lifecycle explicitly because these are runtime components sampled in Edit Mode.
+    type.GetMethod("OnEnable", flags).Invoke(presenter, null);
+    UnityEngine.Canvas.ForceUpdateCanvases();
+    var pool = presenter.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true);
+    System.Func<int> active = () => System.Array.FindAll(pool, p => p.gameObject.activeSelf).Length;
+    System.Action<float> advance = delta => tick.Invoke(presenter, new object[] { delta });
+    check(pool.Length == 32 && active() == 0, "HUD prewarms exactly 32 reusable hidden numbers");
+    check(type.GetMethod("Attach").Invoke(null, new object[] { hud.transform, owner }) == presenter, "repeated attach reuses the same presenter");
+    check(!presenter.GetComponent<UnityEngine.CanvasGroup>().blocksRaycasts && System.Array.TrueForAll(pool, p => !p.raycastTarget), "number layer never intercepts input");
+    check(System.Array.TrueForAll(pool, p => p.font == font), "all numbers reuse the scene UI font");
+    var cameraRoot = create("Damage isolated camera");
+    var camera = cameraRoot.AddComponent<UnityEngine.Camera>();
+    cameraRoot.transform.position = new UnityEngine.Vector3(31000f, 10f, -10f);
+    cameraRoot.transform.rotation = UnityEngine.Quaternion.identity;
+    type.GetField("worldCamera", flags).SetValue(presenter, camera);
+    var enemy = create("Damage isolated enemy");
+    enemy.SetActive(false);
+    enemy.transform.position = new UnityEngine.Vector3(31000f, 9f, 0f);
+    var hp = enemy.AddComponent<Health>();
+    // Disabled EnemyAI establishes only the type marker; no AI or registry runs.
+    enemy.AddComponent<EnemyAI>().enabled = false;
+    enemy.GetComponent<UnityEngine.AI.NavMeshAgent>().enabled = false;
+    enemy.SetActive(true);
+    hp.SetEncounterMaxHealth(10000f);
+    UnityEngine.Physics.SyncTransforms();
+    hp.TakeDamage(18.5f);
+    check(active() == 1 && System.Array.Find(pool, p => p.gameObject.activeSelf).text == "-18.5", "actual fractional loss creates one readable number");
+    var first = System.Array.Find(pool, p => p.gameObject.activeSelf);
+    float launch = first.rectTransform.anchoredPosition.y;
+    advance(0.12f);
+    check(first.rectTransform.anchoredPosition.y > launch, "number first launches upward");
+    advance(0.6f);
+    check(first.rectTransform.anchoredPosition.y < launch && first.color.a < 0.5f && first.rectTransform.localEulerAngles.z != 0f, "gravity drops number with fade and slight rotation");
+    advance(0.2f);
+    check(active() == 0, "expired number returns to the fixed pool");
+    var civilian = create("Damage non-enemy health").AddComponent<Health>();
+    civilian.SetEncounterMaxHealth(100f);
+    civilian.TakeDamage(10f);
+    check(active() == 0, "player, escort and ordinary Health objects create no enemy damage number");
+
+    for (int i = 0; i < 100; i++) hp.TakeDamage(1f);
+    check(active() == 32 && presenter.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true).Length == 32, "one hundred rapid hits remain bounded to 32 existing objects");
+    type.GetMethod("OnDisable", flags).Invoke(presenter, null);
+    hp.TakeDamage(1f);
+    check(active() == 0, "disable clears numbers and detaches the Health listener");
+    type.GetMethod("OnEnable", flags).Invoke(presenter, null);
+    type.GetMethod("OnEnable", flags).Invoke(presenter, null);
+    hp.TakeDamage(1f);
+    check(active() == 1, "re-enable subscribes exactly once");
+    advance(1f);
+    enemy.transform.position = new UnityEngine.Vector3(31000f, 9f, -20f);
+    hp.TakeDamage(1f);
+    check(active() == 0, "behind-camera hit is rejected");
+    enemy.transform.position = new UnityEngine.Vector3(32000f, 9f, 0f);
+    hp.TakeDamage(1f);
+    check(active() == 0, "offscreen hit is rejected");
+    enemy.transform.position = new UnityEngine.Vector3(31000f, 9f, 0f);
+    var wall = create("Damage world occluder");
+    wall.transform.position = new UnityEngine.Vector3(31000f, 10f, -5f);
+    wall.transform.localScale = new UnityEngine.Vector3(5f, 5f, 1f);
+    wall.AddComponent<UnityEngine.BoxCollider>();
+    UnityEngine.Physics.SyncTransforms();
+    hp.TakeDamage(1f);
+    check(active() == 0, "opaque world collider hides the target's damage");
+    wall.SetActive(false);
+    UnityEngine.Physics.SyncTransforms();
+    hp.TakeDamage(1f);
+    check(active() == 1, "clearing world occlusion restores eligible hits");
+    advance(1f);
+    var bossRoot = create("Damage boss health without EnemyAI");
+    bossRoot.SetActive(false);
+    bossRoot.transform.position = new UnityEngine.Vector3(31000f, 9f, 0f);
+    var bossHealth = bossRoot.AddComponent<Health>();
+    bossRoot.AddComponent<BeachBossController>().enabled = false;
+    bossRoot.SetActive(true);
+    bossHealth.SetEncounterMaxHealth(7f);
+    bossHealth.OnDeath += () => bossRoot.SetActive(false);
+    bossHealth.TakeDamage(1000f);
+    var lethal = System.Array.Find(pool, p => p.gameObject.activeSelf);
+    check(active() == 1 && lethal.text == "-7" && !bossRoot.activeSelf, "boss-only Health displays clamped lethal loss before disable");
+    check(lethal.color != BeachBreezeSkin.Text, "boss damage uses the existing sand-gold accent");
+    advance(0.1f);
+    check(active() == 1, "lethal number survives its pooled target becoming inactive");
+    owner.Run.Pause();
+    advance(0f);
+    hp.TakeDamage(1f);
+    check(active() == 0, "leaving combat clears effects and rejects hits during pause");
+    return "PASS damage presenter: " + checks + " checks\n" + string.Join("\n", report);
+}
+finally
+{
+    for (int i = objects.Count - 1; i >= 0; i--) if (objects[i] != null) UnityEngine.Object.DestroyImmediate(objects[i]);
+}

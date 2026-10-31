@@ -42,10 +42,12 @@ public static class BeachThreatValidation
         );
         foreach (BeachEnemyKind kind in Enum.GetValues(typeof(BeachEnemyKind)))
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Gameplay/TacticalEnemies/" + kind + ".prefab");
+            // Specialists compose new behavior on existing authored rigs at runtime.
+            var modelKind = kind == BeachEnemyKind.ConduitWarden ? BeachEnemyKind.Healer : kind == BeachEnemyKind.SiegeBomber ? BeachEnemyKind.Artillery : kind == BeachEnemyKind.BurrowHunter ? BeachEnemyKind.Leaper : kind;
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Gameplay/TacticalEnemies/" + modelKind + ".prefab");
             check(
-                prefab != null && prefab.GetComponent<BeachEnemyArchetype>().Kind == kind && prefab.GetComponent<EnemyAI>() != null && prefab.GetComponentInChildren<SkinnedMeshRenderer>() != null,
-                "Playable authored rig " + kind
+                prefab != null && prefab.GetComponent<BeachEnemyArchetype>().Kind == modelKind && prefab.GetComponent<EnemyAI>() != null && prefab.GetComponentInChildren<SkinnedMeshRenderer>() != null,
+                "Playable authored rig or specialist template " + kind
             );
         }
 

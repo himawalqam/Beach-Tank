@@ -404,7 +404,7 @@ public sealed class BeachMainMenu : MonoBehaviour
         {
             chapter = id;
             Render();
-        });
+        }, progress);
     }
 
     private void RenderLobbyLoadout(BeachCharacterCatalog.Entry hero)

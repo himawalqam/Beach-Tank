@@ -250,18 +250,70 @@ public static class BeachStoryCatalog
             "居民船已离港，岛屿之心已经关闭。岸线仍需重建，小队这一程到此结束。")
     };
 
-    public static string Briefing(int chapter) => Get(chapter).Cause;
+    public static string Briefing(int chapter) => chapter >= 6 && chapter <= 24
+        ? "接应线仍在遭受袭击。本章目标：" + BeachStageCatalog.Get(chapter, 1).Title + "、" + BeachStageCatalog.Get(chapter, 2).Title + "，最后" + BeachStageCatalog.Get(chapter, 3).Title + "。"
+        : Get(chapter).Cause;
 
     public static string StageLine(int chapter, int wave)
     {
         int stage = StageIndex(wave);
         string speaker = stage == 1 ? "灯塔联络员" : "港口领航员";
+        if (chapter == 11 && wave == 1) return speaker + "：先射导能核解除护盾，再截停运输车。";
+        if (chapter == 15 && wave == 1) return speaker + "：命中攻城炮可打断充能，避开红圈。";
+        if (chapter == 19 && wave == 1) return speaker + "：离开潜袭红圈，抓住出土后的空隙。";
+        var objective = BeachStageCatalog.Get(chapter, wave);
+        if (chapter >= 6 && chapter <= 24 && objective.Operation == BeachOperationKind.None)
+        {
+            string line = objective.CombatObjective == BeachCombatObjectiveKind.DualRelayDefense ? "两座中继同时遭袭，优先截住破坏者。"
+                : objective.CombatObjective == BeachCombatObjectiveKind.ConvoyIntercept ? "截停运输车，打坏侧面引擎能拖慢它。"
+                : objective.CombatObjective == BeachCombatObjectiveKind.BatterySiege ? "打断橙色充能，趁金色核心暴露开火。"
+                : objective.Mission == BeachMissionType.Escort ? "护住船只和登船海员，受损时可维修。"
+                : objective.Mission == BeachMissionType.Defend ? "清掉袭击中继的敌人，守住这段航线。"
+                : objective.Mission == BeachMissionType.Demolish ? "射击敌方设施，打开接应火力口。"
+                : objective.Mission == BeachMissionType.Survive ? "看清炮击预警，换位寻找安全空隙。" : null;
+            if (line != null) return speaker + "：" + line;
+        }
         return speaker + "：" + Get(chapter).Lines[stage];
     }
 
-    public static string Aftermath(int chapter, int wave) => Get(chapter).Consequences[StageIndex(wave)];
+    public static string Aftermath(int chapter, int wave)
+    {
+        var stage = BeachStageCatalog.Get(chapter, wave);
+        if (chapter >= 6 && chapter <= 24 && stage.Operation == BeachOperationKind.None)
+        {
+            if (stage.CombatObjective == BeachCombatObjectiveKind.DualRelayDefense) return "两座中继仍在运行，接应信号已经送出。";
+            if (stage.CombatObjective == BeachCombatObjectiveKind.ConvoyIntercept) return "敌方运输车已截停，这批补给不会送到敌军手里。";
+            if (stage.CombatObjective == BeachCombatObjectiveKind.BatterySiege) return "炮组已被摧毁，接应线暂时脱离炮击。";
+            if (stage.Mission == BeachMissionType.Escort) return "船只安全抵达，海员与物资已交给接应队。";
+            if (stage.Mission == BeachMissionType.Defend) return "中继已守住，接应队可以继续行动。";
+            if (stage.Mission == BeachMissionType.Demolish) return "敌方火力设施已被拆除，通路压力减轻。";
+        }
+        return Get(chapter).Consequences[StageIndex(wave)];
+    }
 
-    public static string Resolution(int chapter) => Get(chapter).Result;
+    public static string Resolution(int chapter)
+    {
+        chapter = Math.Max(1, Math.Min(chapters.Length, chapter));
+        switch (chapter)
+        {
+            case 10:
+                return "前方入口已经打开。异常潮水仍在上涨，要先截断运输并护住潮位中继。";
+            case 11:
+                return "潮位中继守住了。沉船密舱可能藏着异常线索，先破炮阵，再掩护情报发送。";
+            case 14:
+                return "城门通讯已经恢复。居民街口仍被封锁，下一步躲开轰击并拆掉外广场炮组。";
+            case 15:
+                return "外广场封锁已解除。接应伤员船，保护旅馆救护中继，再截住回港线上的追兵。";
+            case 19:
+                return "商队接应船已抵达，幸存者信号也保住了。龙巢仍挡着遗迹入口，继续向前突破。";
+            case 20:
+                return "龙巢巨兽已击退。遗迹的供能运输和炮组仍在运转，切断它们，再护送接应船回港。";
+            case 21:
+                return "遗迹供能线已被切断，接应船安全抵达。回港线仍有炮组封锁，需要护船并守住中继。";
+            default:
+                return Get(chapter).Result;
+        }
+    }
 
     public static string HubStatus(int highestCleared)
     {

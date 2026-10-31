@@ -95,6 +95,7 @@ public class PlayerCombat : MonoBehaviour
     private Transform weaponVisual;
     private Quaternion weaponRestLocalRotation;
     private PlayerWeaponPose weaponPose;
+    private BeachRecoilSpring nativeWeaponRecoil;
 
     public bool HasEquippedWeapon => firePoint != null && firePoint.gameObject.activeInHierarchy;
 
@@ -413,6 +414,37 @@ public class PlayerCombat : MonoBehaviour
         {
             leftArmBone.RotateAround(pivot, transform.right, pitch);
         }
+
+        // Native hands follow the chest while gun bones use separate helpers. Move all three
+        // by the same recoil transform; Humanoid weapons use PlayerWeaponPose before IK instead.
+        if (!HasEquippedWeapon || IsReloading || health != null && health.IsDead)
+        {
+            nativeWeaponRecoil.Reset();
+        }
+        else
+        {
+            nativeWeaponRecoil.Step(Time.deltaTime, 18f);
+        }
+        Quaternion recoilFrame = Quaternion.Euler(pitch, transform.eulerAngles.y, 0f);
+        Quaternion recoilRotation = recoilFrame * Quaternion.Euler(-nativeWeaponRecoil.Offset.x, nativeWeaponRecoil.Offset.y, -nativeWeaponRecoil.Offset.y * 0.3f) * Quaternion.Inverse(recoilFrame);
+        Vector3 recoilOffset = recoilFrame * Vector3.back * nativeWeaponRecoil.Offset.z;
+        ApplyNativeRecoil(spineBone, pivot, recoilRotation, recoilOffset);
+        ApplyNativeRecoil(rightArmBone, pivot, recoilRotation, recoilOffset);
+        ApplyNativeRecoil(leftArmBone, pivot, recoilRotation, recoilOffset);
+    }
+
+    private static void ApplyNativeRecoil(Transform arm, Vector3 pivot, Quaternion rotation, Vector3 offset)
+    {
+        if (arm == null) return;
+        arm.position = pivot + rotation * (arm.position - pivot) + offset;
+        arm.rotation = rotation * arm.rotation;
+    }
+
+    private void ResetRecoil()
+    {
+        nativeWeaponRecoil.Reset();
+        if (weaponPose != null) weaponPose.ResetRecoil();
+        if (cameraFollow != null) cameraFollow.ResetRecoil();
     }
 
     private void AlignWeaponToAim(float weight)
@@ -1005,9 +1037,22 @@ public class PlayerCombat : MonoBehaviour
 
             bool isAiming = playerController != null && playerController.IsAiming;
             float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier * (OverclockRemaining > 0f ? 0.6f : 1f);
+            var recoilProfile = BeachRecoil.ForWeapon(equippedWeapon);
             if (cameraFollow != null)
             {
-                cameraFollow.ApplyRecoil(1.0f * recoilMultiplier, 0.25f * recoilMultiplier, 0.05f * recoilMultiplier);
+                cameraFollow.ApplyRecoil(recoilProfile.Camera.x * recoilMultiplier, recoilProfile.Camera.y * recoilMultiplier, recoilProfile.Camera.z * recoilMultiplier);
+            }
+
+            // A deterministic side alternation adds no random draws to the authoritative shot path.
+            Vector3 weaponImpulse = recoilProfile.Weapon * recoilMultiplier;
+            weaponImpulse.y *= ShotsFired % 2 == 0 ? -1f : 1f;
+            if (playerAnimation != null && playerAnimation.UsesNativeWeaponAnimations)
+            {
+                nativeWeaponRecoil.Kick(weaponImpulse, BeachRecoil.WeaponLimit);
+            }
+            else if (weaponPose != null)
+            {
+                weaponPose.ApplyRecoil(weaponImpulse);
             }
 
             FireHitscan(isAiming);
@@ -1081,6 +1126,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void OnDisable()
     {
+        ResetRecoil();
         CancelInvoke(nameof(FinishReload));
         StopAllCoroutines();
         activeFireCoroutine = null;
@@ -1102,6 +1148,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void CancelActions()
     {
+        ResetRecoil();
         fanShot = false;
         CancelInvoke(nameof(FinishReload));
         IsReloading = false;

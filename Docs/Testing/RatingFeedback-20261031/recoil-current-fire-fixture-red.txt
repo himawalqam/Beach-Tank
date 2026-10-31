@@ -1,0 +1,748 @@
+80 failed / 747 checks; 9 current playable characters, 41 compatible weapon combinations
+FAIL pirate/weapon0/aimFalse shot intent/upper-body ownership published immediately
+PASS pirate/weapon0/aimFalse right-hand animation ownership released immediately
+PASS pirate/weapon0/aimFalse one round fires and spends before first yield
+PASS pirate/weapon0/aimFalse only subsequent rounds wait
+PASS pirate/weapon0/aimFalse camera receives existing aim/character scaling
+PASS pirate/weapon0/aimFalse held gun receives same accepted-shot scaling
+PASS pirate/weapon0/aimFalse cancellation adds no firing delay
+FAIL pirate/weapon0/aimTrue shot intent/upper-body ownership published immediately
+PASS pirate/weapon0/aimTrue right-hand animation ownership released immediately
+PASS pirate/weapon0/aimTrue one round fires and spends before first yield
+PASS pirate/weapon0/aimTrue only subsequent rounds wait
+PASS pirate/weapon0/aimTrue camera receives existing aim/character scaling
+PASS pirate/weapon0/aimTrue held gun receives same accepted-shot scaling
+PASS pirate/weapon0/aimTrue cancellation adds no firing delay
+PASS pirate/weapon0/reload blocked shot spends no round and emits no recoil
+PASS pirate/weapon0/dead blocked shot spends no round and emits no recoil
+PASS pirate/weapon0/empty blocked shot spends no round and emits no recoil
+PASS pirate/weapon0/released blocked shot spends no round and emits no recoil
+FAIL pirate/weapon1/aimFalse shot intent/upper-body ownership published immediately
+PASS pirate/weapon1/aimFalse right-hand animation ownership released immediately
+PASS pirate/weapon1/aimFalse one round fires and spends before first yield
+PASS pirate/weapon1/aimFalse only subsequent rounds wait
+PASS pirate/weapon1/aimFalse camera receives existing aim/character scaling
+PASS pirate/weapon1/aimFalse held gun receives same accepted-shot scaling
+PASS pirate/weapon1/aimFalse cancellation adds no firing delay
+FAIL pirate/weapon1/aimTrue shot intent/upper-body ownership published immediately
+PASS pirate/weapon1/aimTrue right-hand animation ownership released immediately
+PASS pirate/weapon1/aimTrue one round fires and spends before first yield
+PASS pirate/weapon1/aimTrue only subsequent rounds wait
+PASS pirate/weapon1/aimTrue camera receives existing aim/character scaling
+PASS pirate/weapon1/aimTrue held gun receives same accepted-shot scaling
+PASS pirate/weapon1/aimTrue cancellation adds no firing delay
+PASS pirate/weapon1/reload blocked shot spends no round and emits no recoil
+PASS pirate/weapon1/dead blocked shot spends no round and emits no recoil
+PASS pirate/weapon1/empty blocked shot spends no round and emits no recoil
+PASS pirate/weapon1/released blocked shot spends no round and emits no recoil
+FAIL pirate/weapon2/aimFalse shot intent/upper-body ownership published immediately
+PASS pirate/weapon2/aimFalse right-hand animation ownership released immediately
+PASS pirate/weapon2/aimFalse one round fires and spends before first yield
+PASS pirate/weapon2/aimFalse only subsequent rounds wait
+PASS pirate/weapon2/aimFalse camera receives existing aim/character scaling
+PASS pirate/weapon2/aimFalse held gun receives same accepted-shot scaling
+PASS pirate/weapon2/aimFalse cancellation adds no firing delay
+FAIL pirate/weapon2/aimTrue shot intent/upper-body ownership published immediately
+PASS pirate/weapon2/aimTrue right-hand animation ownership released immediately
+PASS pirate/weapon2/aimTrue one round fires and spends before first yield
+PASS pirate/weapon2/aimTrue only subsequent rounds wait
+PASS pirate/weapon2/aimTrue camera receives existing aim/character scaling
+PASS pirate/weapon2/aimTrue held gun receives same accepted-shot scaling
+PASS pirate/weapon2/aimTrue cancellation adds no firing delay
+PASS pirate/weapon2/reload blocked shot spends no round and emits no recoil
+PASS pirate/weapon2/dead blocked shot spends no round and emits no recoil
+PASS pirate/weapon2/empty blocked shot spends no round and emits no recoil
+PASS pirate/weapon2/released blocked shot spends no round and emits no recoil
+FAIL pirate/weapon3/aimFalse shot intent/upper-body ownership published immediately
+PASS pirate/weapon3/aimFalse right-hand animation ownership released immediately
+PASS pirate/weapon3/aimFalse one round fires and spends before first yield
+PASS pirate/weapon3/aimFalse only subsequent rounds wait
+PASS pirate/weapon3/aimFalse camera receives existing aim/character scaling
+PASS pirate/weapon3/aimFalse held gun receives same accepted-shot scaling
+PASS pirate/weapon3/aimFalse cancellation adds no firing delay
+FAIL pirate/weapon3/aimTrue shot intent/upper-body ownership published immediately
+PASS pirate/weapon3/aimTrue right-hand animation ownership released immediately
+PASS pirate/weapon3/aimTrue one round fires and spends before first yield
+PASS pirate/weapon3/aimTrue only subsequent rounds wait
+PASS pirate/weapon3/aimTrue camera receives existing aim/character scaling
+PASS pirate/weapon3/aimTrue held gun receives same accepted-shot scaling
+PASS pirate/weapon3/aimTrue cancellation adds no firing delay
+PASS pirate/weapon3/reload blocked shot spends no round and emits no recoil
+PASS pirate/weapon3/dead blocked shot spends no round and emits no recoil
+PASS pirate/weapon3/empty blocked shot spends no round and emits no recoil
+PASS pirate/weapon3/released blocked shot spends no round and emits no recoil
+FAIL pirate/weapon4/aimFalse shot intent/upper-body ownership published immediately
+PASS pirate/weapon4/aimFalse right-hand animation ownership released immediately
+PASS pirate/weapon4/aimFalse one round fires and spends before first yield
+PASS pirate/weapon4/aimFalse only subsequent rounds wait
+PASS pirate/weapon4/aimFalse camera receives existing aim/character scaling
+PASS pirate/weapon4/aimFalse held gun receives same accepted-shot scaling
+PASS pirate/weapon4/aimFalse cancellation adds no firing delay
+FAIL pirate/weapon4/aimTrue shot intent/upper-body ownership published immediately
+PASS pirate/weapon4/aimTrue right-hand animation ownership released immediately
+PASS pirate/weapon4/aimTrue one round fires and spends before first yield
+PASS pirate/weapon4/aimTrue only subsequent rounds wait
+PASS pirate/weapon4/aimTrue camera receives existing aim/character scaling
+PASS pirate/weapon4/aimTrue held gun receives same accepted-shot scaling
+PASS pirate/weapon4/aimTrue cancellation adds no firing delay
+PASS pirate/weapon4/reload blocked shot spends no round and emits no recoil
+PASS pirate/weapon4/dead blocked shot spends no round and emits no recoil
+PASS pirate/weapon4/empty blocked shot spends no round and emits no recoil
+PASS pirate/weapon4/released blocked shot spends no round and emits no recoil
+PASS pirate fire feedback preserves player root
+PASS polyart/weapon5/aimFalse shot intent/upper-body ownership published immediately
+PASS polyart/weapon5/aimFalse one round fires and spends before first yield
+PASS polyart/weapon5/aimFalse only subsequent rounds wait
+PASS polyart/weapon5/aimFalse camera receives existing aim/character scaling
+PASS polyart/weapon5/aimFalse held gun receives same accepted-shot scaling
+PASS polyart/weapon5/aimFalse cancellation adds no firing delay
+PASS polyart/weapon5/aimTrue shot intent/upper-body ownership published immediately
+PASS polyart/weapon5/aimTrue one round fires and spends before first yield
+PASS polyart/weapon5/aimTrue only subsequent rounds wait
+PASS polyart/weapon5/aimTrue camera receives existing aim/character scaling
+PASS polyart/weapon5/aimTrue held gun receives same accepted-shot scaling
+PASS polyart/weapon5/aimTrue cancellation adds no firing delay
+PASS polyart/weapon5/reload blocked shot spends no round and emits no recoil
+PASS polyart/weapon5/dead blocked shot spends no round and emits no recoil
+PASS polyart/weapon5/empty blocked shot spends no round and emits no recoil
+PASS polyart/weapon5/released blocked shot spends no round and emits no recoil
+PASS polyart fire feedback preserves player root
+FAIL casual/weapon0/aimFalse shot intent/upper-body ownership published immediately
+PASS casual/weapon0/aimFalse right-hand animation ownership released immediately
+PASS casual/weapon0/aimFalse one round fires and spends before first yield
+PASS casual/weapon0/aimFalse only subsequent rounds wait
+PASS casual/weapon0/aimFalse camera receives existing aim/character scaling
+PASS casual/weapon0/aimFalse held gun receives same accepted-shot scaling
+PASS casual/weapon0/aimFalse cancellation adds no firing delay
+FAIL casual/weapon0/aimTrue shot intent/upper-body ownership published immediately
+PASS casual/weapon0/aimTrue right-hand animation ownership released immediately
+PASS casual/weapon0/aimTrue one round fires and spends before first yield
+PASS casual/weapon0/aimTrue only subsequent rounds wait
+PASS casual/weapon0/aimTrue camera receives existing aim/character scaling
+PASS casual/weapon0/aimTrue held gun receives same accepted-shot scaling
+PASS casual/weapon0/aimTrue cancellation adds no firing delay
+PASS casual/weapon0/reload blocked shot spends no round and emits no recoil
+PASS casual/weapon0/dead blocked shot spends no round and emits no recoil
+PASS casual/weapon0/empty blocked shot spends no round and emits no recoil
+PASS casual/weapon0/released blocked shot spends no round and emits no recoil
+FAIL casual/weapon1/aimFalse shot intent/upper-body ownership published immediately
+PASS casual/weapon1/aimFalse right-hand animation ownership released immediately
+PASS casual/weapon1/aimFalse one round fires and spends before first yield
+PASS casual/weapon1/aimFalse only subsequent rounds wait
+PASS casual/weapon1/aimFalse camera receives existing aim/character scaling
+PASS casual/weapon1/aimFalse held gun receives same accepted-shot scaling
+PASS casual/weapon1/aimFalse cancellation adds no firing delay
+FAIL casual/weapon1/aimTrue shot intent/upper-body ownership published immediately
+PASS casual/weapon1/aimTrue right-hand animation ownership released immediately
+PASS casual/weapon1/aimTrue one round fires and spends before first yield
+PASS casual/weapon1/aimTrue only subsequent rounds wait
+PASS casual/weapon1/aimTrue camera receives existing aim/character scaling
+PASS casual/weapon1/aimTrue held gun receives same accepted-shot scaling
+PASS casual/weapon1/aimTrue cancellation adds no firing delay
+PASS casual/weapon1/reload blocked shot spends no round and emits no recoil
+PASS casual/weapon1/dead blocked shot spends no round and emits no recoil
+PASS casual/weapon1/empty blocked shot spends no round and emits no recoil
+PASS casual/weapon1/released blocked shot spends no round and emits no recoil
+FAIL casual/weapon2/aimFalse shot intent/upper-body ownership published immediately
+PASS casual/weapon2/aimFalse right-hand animation ownership released immediately
+PASS casual/weapon2/aimFalse one round fires and spends before first yield
+PASS casual/weapon2/aimFalse only subsequent rounds wait
+PASS casual/weapon2/aimFalse camera receives existing aim/character scaling
+PASS casual/weapon2/aimFalse held gun receives same accepted-shot scaling
+PASS casual/weapon2/aimFalse cancellation adds no firing delay
+FAIL casual/weapon2/aimTrue shot intent/upper-body ownership published immediately
+PASS casual/weapon2/aimTrue right-hand animation ownership released immediately
+PASS casual/weapon2/aimTrue one round fires and spends before first yield
+PASS casual/weapon2/aimTrue only subsequent rounds wait
+PASS casual/weapon2/aimTrue camera receives existing aim/character scaling
+PASS casual/weapon2/aimTrue held gun receives same accepted-shot scaling
+PASS casual/weapon2/aimTrue cancellation adds no firing delay
+PASS casual/weapon2/reload blocked shot spends no round and emits no recoil
+PASS casual/weapon2/dead blocked shot spends no round and emits no recoil
+PASS casual/weapon2/empty blocked shot spends no round and emits no recoil
+PASS casual/weapon2/released blocked shot spends no round and emits no recoil
+FAIL casual/weapon3/aimFalse shot intent/upper-body ownership published immediately
+PASS casual/weapon3/aimFalse right-hand animation ownership released immediately
+PASS casual/weapon3/aimFalse one round fires and spends before first yield
+PASS casual/weapon3/aimFalse only subsequent rounds wait
+PASS casual/weapon3/aimFalse camera receives existing aim/character scaling
+PASS casual/weapon3/aimFalse held gun receives same accepted-shot scaling
+PASS casual/weapon3/aimFalse cancellation adds no firing delay
+FAIL casual/weapon3/aimTrue shot intent/upper-body ownership published immediately
+PASS casual/weapon3/aimTrue right-hand animation ownership released immediately
+PASS casual/weapon3/aimTrue one round fires and spends before first yield
+PASS casual/weapon3/aimTrue only subsequent rounds wait
+PASS casual/weapon3/aimTrue camera receives existing aim/character scaling
+PASS casual/weapon3/aimTrue held gun receives same accepted-shot scaling
+PASS casual/weapon3/aimTrue cancellation adds no firing delay
+PASS casual/weapon3/reload blocked shot spends no round and emits no recoil
+PASS casual/weapon3/dead blocked shot spends no round and emits no recoil
+PASS casual/weapon3/empty blocked shot spends no round and emits no recoil
+PASS casual/weapon3/released blocked shot spends no round and emits no recoil
+FAIL casual/weapon4/aimFalse shot intent/upper-body ownership published immediately
+PASS casual/weapon4/aimFalse right-hand animation ownership released immediately
+PASS casual/weapon4/aimFalse one round fires and spends before first yield
+PASS casual/weapon4/aimFalse only subsequent rounds wait
+PASS casual/weapon4/aimFalse camera receives existing aim/character scaling
+PASS casual/weapon4/aimFalse held gun receives same accepted-shot scaling
+PASS casual/weapon4/aimFalse cancellation adds no firing delay
+FAIL casual/weapon4/aimTrue shot intent/upper-body ownership published immediately
+PASS casual/weapon4/aimTrue right-hand animation ownership released immediately
+PASS casual/weapon4/aimTrue one round fires and spends before first yield
+PASS casual/weapon4/aimTrue only subsequent rounds wait
+PASS casual/weapon4/aimTrue camera receives existing aim/character scaling
+PASS casual/weapon4/aimTrue held gun receives same accepted-shot scaling
+PASS casual/weapon4/aimTrue cancellation adds no firing delay
+PASS casual/weapon4/reload blocked shot spends no round and emits no recoil
+PASS casual/weapon4/dead blocked shot spends no round and emits no recoil
+PASS casual/weapon4/empty blocked shot spends no round and emits no recoil
+PASS casual/weapon4/released blocked shot spends no round and emits no recoil
+PASS casual fire feedback preserves player root
+FAIL baka/weapon0/aimFalse shot intent/upper-body ownership published immediately
+PASS baka/weapon0/aimFalse right-hand animation ownership released immediately
+PASS baka/weapon0/aimFalse one round fires and spends before first yield
+PASS baka/weapon0/aimFalse only subsequent rounds wait
+PASS baka/weapon0/aimFalse camera receives existing aim/character scaling
+PASS baka/weapon0/aimFalse held gun receives same accepted-shot scaling
+PASS baka/weapon0/aimFalse cancellation adds no firing delay
+FAIL baka/weapon0/aimTrue shot intent/upper-body ownership published immediately
+PASS baka/weapon0/aimTrue right-hand animation ownership released immediately
+PASS baka/weapon0/aimTrue one round fires and spends before first yield
+PASS baka/weapon0/aimTrue only subsequent rounds wait
+PASS baka/weapon0/aimTrue camera receives existing aim/character scaling
+PASS baka/weapon0/aimTrue held gun receives same accepted-shot scaling
+PASS baka/weapon0/aimTrue cancellation adds no firing delay
+PASS baka/weapon0/reload blocked shot spends no round and emits no recoil
+PASS baka/weapon0/dead blocked shot spends no round and emits no recoil
+PASS baka/weapon0/empty blocked shot spends no round and emits no recoil
+PASS baka/weapon0/released blocked shot spends no round and emits no recoil
+FAIL baka/weapon1/aimFalse shot intent/upper-body ownership published immediately
+PASS baka/weapon1/aimFalse right-hand animation ownership released immediately
+PASS baka/weapon1/aimFalse one round fires and spends before first yield
+PASS baka/weapon1/aimFalse only subsequent rounds wait
+PASS baka/weapon1/aimFalse camera receives existing aim/character scaling
+PASS baka/weapon1/aimFalse held gun receives same accepted-shot scaling
+PASS baka/weapon1/aimFalse cancellation adds no firing delay
+FAIL baka/weapon1/aimTrue shot intent/upper-body ownership published immediately
+PASS baka/weapon1/aimTrue right-hand animation ownership released immediately
+PASS baka/weapon1/aimTrue one round fires and spends before first yield
+PASS baka/weapon1/aimTrue only subsequent rounds wait
+PASS baka/weapon1/aimTrue camera receives existing aim/character scaling
+PASS baka/weapon1/aimTrue held gun receives same accepted-shot scaling
+PASS baka/weapon1/aimTrue cancellation adds no firing delay
+PASS baka/weapon1/reload blocked shot spends no round and emits no recoil
+PASS baka/weapon1/dead blocked shot spends no round and emits no recoil
+PASS baka/weapon1/empty blocked shot spends no round and emits no recoil
+PASS baka/weapon1/released blocked shot spends no round and emits no recoil
+FAIL baka/weapon2/aimFalse shot intent/upper-body ownership published immediately
+PASS baka/weapon2/aimFalse right-hand animation ownership released immediately
+PASS baka/weapon2/aimFalse one round fires and spends before first yield
+PASS baka/weapon2/aimFalse only subsequent rounds wait
+PASS baka/weapon2/aimFalse camera receives existing aim/character scaling
+PASS baka/weapon2/aimFalse held gun receives same accepted-shot scaling
+PASS baka/weapon2/aimFalse cancellation adds no firing delay
+FAIL baka/weapon2/aimTrue shot intent/upper-body ownership published immediately
+PASS baka/weapon2/aimTrue right-hand animation ownership released immediately
+PASS baka/weapon2/aimTrue one round fires and spends before first yield
+PASS baka/weapon2/aimTrue only subsequent rounds wait
+PASS baka/weapon2/aimTrue camera receives existing aim/character scaling
+PASS baka/weapon2/aimTrue held gun receives same accepted-shot scaling
+PASS baka/weapon2/aimTrue cancellation adds no firing delay
+PASS baka/weapon2/reload blocked shot spends no round and emits no recoil
+PASS baka/weapon2/dead blocked shot spends no round and emits no recoil
+PASS baka/weapon2/empty blocked shot spends no round and emits no recoil
+PASS baka/weapon2/released blocked shot spends no round and emits no recoil
+FAIL baka/weapon3/aimFalse shot intent/upper-body ownership published immediately
+PASS baka/weapon3/aimFalse right-hand animation ownership released immediately
+PASS baka/weapon3/aimFalse one round fires and spends before first yield
+PASS baka/weapon3/aimFalse only subsequent rounds wait
+PASS baka/weapon3/aimFalse camera receives existing aim/character scaling
+PASS baka/weapon3/aimFalse held gun receives same accepted-shot scaling
+PASS baka/weapon3/aimFalse cancellation adds no firing delay
+FAIL baka/weapon3/aimTrue shot intent/upper-body ownership published immediately
+PASS baka/weapon3/aimTrue right-hand animation ownership released immediately
+PASS baka/weapon3/aimTrue one round fires and spends before first yield
+PASS baka/weapon3/aimTrue only subsequent rounds wait
+PASS baka/weapon3/aimTrue camera receives existing aim/character scaling
+PASS baka/weapon3/aimTrue held gun receives same accepted-shot scaling
+PASS baka/weapon3/aimTrue cancellation adds no firing delay
+PASS baka/weapon3/reload blocked shot spends no round and emits no recoil
+PASS baka/weapon3/dead blocked shot spends no round and emits no recoil
+PASS baka/weapon3/empty blocked shot spends no round and emits no recoil
+PASS baka/weapon3/released blocked shot spends no round and emits no recoil
+FAIL baka/weapon4/aimFalse shot intent/upper-body ownership published immediately
+PASS baka/weapon4/aimFalse right-hand animation ownership released immediately
+PASS baka/weapon4/aimFalse one round fires and spends before first yield
+PASS baka/weapon4/aimFalse only subsequent rounds wait
+PASS baka/weapon4/aimFalse camera receives existing aim/character scaling
+PASS baka/weapon4/aimFalse held gun receives same accepted-shot scaling
+PASS baka/weapon4/aimFalse cancellation adds no firing delay
+FAIL baka/weapon4/aimTrue shot intent/upper-body ownership published immediately
+PASS baka/weapon4/aimTrue right-hand animation ownership released immediately
+PASS baka/weapon4/aimTrue one round fires and spends before first yield
+PASS baka/weapon4/aimTrue only subsequent rounds wait
+PASS baka/weapon4/aimTrue camera receives existing aim/character scaling
+PASS baka/weapon4/aimTrue held gun receives same accepted-shot scaling
+PASS baka/weapon4/aimTrue cancellation adds no firing delay
+PASS baka/weapon4/reload blocked shot spends no round and emits no recoil
+PASS baka/weapon4/dead blocked shot spends no round and emits no recoil
+PASS baka/weapon4/empty blocked shot spends no round and emits no recoil
+PASS baka/weapon4/released blocked shot spends no round and emits no recoil
+PASS baka fire feedback preserves player root
+FAIL mike/weapon0/aimFalse shot intent/upper-body ownership published immediately
+PASS mike/weapon0/aimFalse right-hand animation ownership released immediately
+PASS mike/weapon0/aimFalse one round fires and spends before first yield
+PASS mike/weapon0/aimFalse only subsequent rounds wait
+PASS mike/weapon0/aimFalse camera receives existing aim/character scaling
+PASS mike/weapon0/aimFalse held gun receives same accepted-shot scaling
+PASS mike/weapon0/aimFalse cancellation adds no firing delay
+FAIL mike/weapon0/aimTrue shot intent/upper-body ownership published immediately
+PASS mike/weapon0/aimTrue right-hand animation ownership released immediately
+PASS mike/weapon0/aimTrue one round fires and spends before first yield
+PASS mike/weapon0/aimTrue only subsequent rounds wait
+PASS mike/weapon0/aimTrue camera receives existing aim/character scaling
+PASS mike/weapon0/aimTrue held gun receives same accepted-shot scaling
+PASS mike/weapon0/aimTrue cancellation adds no firing delay
+PASS mike/weapon0/reload blocked shot spends no round and emits no recoil
+PASS mike/weapon0/dead blocked shot spends no round and emits no recoil
+PASS mike/weapon0/empty blocked shot spends no round and emits no recoil
+PASS mike/weapon0/released blocked shot spends no round and emits no recoil
+FAIL mike/weapon1/aimFalse shot intent/upper-body ownership published immediately
+PASS mike/weapon1/aimFalse right-hand animation ownership released immediately
+PASS mike/weapon1/aimFalse one round fires and spends before first yield
+PASS mike/weapon1/aimFalse only subsequent rounds wait
+PASS mike/weapon1/aimFalse camera receives existing aim/character scaling
+PASS mike/weapon1/aimFalse held gun receives same accepted-shot scaling
+PASS mike/weapon1/aimFalse cancellation adds no firing delay
+FAIL mike/weapon1/aimTrue shot intent/upper-body ownership published immediately
+PASS mike/weapon1/aimTrue right-hand animation ownership released immediately
+PASS mike/weapon1/aimTrue one round fires and spends before first yield
+PASS mike/weapon1/aimTrue only subsequent rounds wait
+PASS mike/weapon1/aimTrue camera receives existing aim/character scaling
+PASS mike/weapon1/aimTrue held gun receives same accepted-shot scaling
+PASS mike/weapon1/aimTrue cancellation adds no firing delay
+PASS mike/weapon1/reload blocked shot spends no round and emits no recoil
+PASS mike/weapon1/dead blocked shot spends no round and emits no recoil
+PASS mike/weapon1/empty blocked shot spends no round and emits no recoil
+PASS mike/weapon1/released blocked shot spends no round and emits no recoil
+FAIL mike/weapon2/aimFalse shot intent/upper-body ownership published immediately
+PASS mike/weapon2/aimFalse right-hand animation ownership released immediately
+PASS mike/weapon2/aimFalse one round fires and spends before first yield
+PASS mike/weapon2/aimFalse only subsequent rounds wait
+PASS mike/weapon2/aimFalse camera receives existing aim/character scaling
+PASS mike/weapon2/aimFalse held gun receives same accepted-shot scaling
+PASS mike/weapon2/aimFalse cancellation adds no firing delay
+FAIL mike/weapon2/aimTrue shot intent/upper-body ownership published immediately
+PASS mike/weapon2/aimTrue right-hand animation ownership released immediately
+PASS mike/weapon2/aimTrue one round fires and spends before first yield
+PASS mike/weapon2/aimTrue only subsequent rounds wait
+PASS mike/weapon2/aimTrue camera receives existing aim/character scaling
+PASS mike/weapon2/aimTrue held gun receives same accepted-shot scaling
+PASS mike/weapon2/aimTrue cancellation adds no firing delay
+PASS mike/weapon2/reload blocked shot spends no round and emits no recoil
+PASS mike/weapon2/dead blocked shot spends no round and emits no recoil
+PASS mike/weapon2/empty blocked shot spends no round and emits no recoil
+PASS mike/weapon2/released blocked shot spends no round and emits no recoil
+FAIL mike/weapon3/aimFalse shot intent/upper-body ownership published immediately
+PASS mike/weapon3/aimFalse right-hand animation ownership released immediately
+PASS mike/weapon3/aimFalse one round fires and spends before first yield
+PASS mike/weapon3/aimFalse only subsequent rounds wait
+PASS mike/weapon3/aimFalse camera receives existing aim/character scaling
+PASS mike/weapon3/aimFalse held gun receives same accepted-shot scaling
+PASS mike/weapon3/aimFalse cancellation adds no firing delay
+FAIL mike/weapon3/aimTrue shot intent/upper-body ownership published immediately
+PASS mike/weapon3/aimTrue right-hand animation ownership released immediately
+PASS mike/weapon3/aimTrue one round fires and spends before first yield
+PASS mike/weapon3/aimTrue only subsequent rounds wait
+PASS mike/weapon3/aimTrue camera receives existing aim/character scaling
+PASS mike/weapon3/aimTrue held gun receives same accepted-shot scaling
+PASS mike/weapon3/aimTrue cancellation adds no firing delay
+PASS mike/weapon3/reload blocked shot spends no round and emits no recoil
+PASS mike/weapon3/dead blocked shot spends no round and emits no recoil
+PASS mike/weapon3/empty blocked shot spends no round and emits no recoil
+PASS mike/weapon3/released blocked shot spends no round and emits no recoil
+FAIL mike/weapon4/aimFalse shot intent/upper-body ownership published immediately
+PASS mike/weapon4/aimFalse right-hand animation ownership released immediately
+PASS mike/weapon4/aimFalse one round fires and spends before first yield
+PASS mike/weapon4/aimFalse only subsequent rounds wait
+PASS mike/weapon4/aimFalse camera receives existing aim/character scaling
+PASS mike/weapon4/aimFalse held gun receives same accepted-shot scaling
+PASS mike/weapon4/aimFalse cancellation adds no firing delay
+FAIL mike/weapon4/aimTrue shot intent/upper-body ownership published immediately
+PASS mike/weapon4/aimTrue right-hand animation ownership released immediately
+PASS mike/weapon4/aimTrue one round fires and spends before first yield
+PASS mike/weapon4/aimTrue only subsequent rounds wait
+PASS mike/weapon4/aimTrue camera receives existing aim/character scaling
+PASS mike/weapon4/aimTrue held gun receives same accepted-shot scaling
+PASS mike/weapon4/aimTrue cancellation adds no firing delay
+PASS mike/weapon4/reload blocked shot spends no round and emits no recoil
+PASS mike/weapon4/dead blocked shot spends no round and emits no recoil
+PASS mike/weapon4/empty blocked shot spends no round and emits no recoil
+PASS mike/weapon4/released blocked shot spends no round and emits no recoil
+PASS mike fire feedback preserves player root
+FAIL mona/weapon0/aimFalse shot intent/upper-body ownership published immediately
+PASS mona/weapon0/aimFalse right-hand animation ownership released immediately
+PASS mona/weapon0/aimFalse one round fires and spends before first yield
+PASS mona/weapon0/aimFalse only subsequent rounds wait
+PASS mona/weapon0/aimFalse camera receives existing aim/character scaling
+PASS mona/weapon0/aimFalse held gun receives same accepted-shot scaling
+PASS mona/weapon0/aimFalse cancellation adds no firing delay
+FAIL mona/weapon0/aimTrue shot intent/upper-body ownership published immediately
+PASS mona/weapon0/aimTrue right-hand animation ownership released immediately
+PASS mona/weapon0/aimTrue one round fires and spends before first yield
+PASS mona/weapon0/aimTrue only subsequent rounds wait
+PASS mona/weapon0/aimTrue camera receives existing aim/character scaling
+PASS mona/weapon0/aimTrue held gun receives same accepted-shot scaling
+PASS mona/weapon0/aimTrue cancellation adds no firing delay
+PASS mona/weapon0/reload blocked shot spends no round and emits no recoil
+PASS mona/weapon0/dead blocked shot spends no round and emits no recoil
+PASS mona/weapon0/empty blocked shot spends no round and emits no recoil
+PASS mona/weapon0/released blocked shot spends no round and emits no recoil
+FAIL mona/weapon1/aimFalse shot intent/upper-body ownership published immediately
+PASS mona/weapon1/aimFalse right-hand animation ownership released immediately
+PASS mona/weapon1/aimFalse one round fires and spends before first yield
+PASS mona/weapon1/aimFalse only subsequent rounds wait
+PASS mona/weapon1/aimFalse camera receives existing aim/character scaling
+PASS mona/weapon1/aimFalse held gun receives same accepted-shot scaling
+PASS mona/weapon1/aimFalse cancellation adds no firing delay
+FAIL mona/weapon1/aimTrue shot intent/upper-body ownership published immediately
+PASS mona/weapon1/aimTrue right-hand animation ownership released immediately
+PASS mona/weapon1/aimTrue one round fires and spends before first yield
+PASS mona/weapon1/aimTrue only subsequent rounds wait
+PASS mona/weapon1/aimTrue camera receives existing aim/character scaling
+PASS mona/weapon1/aimTrue held gun receives same accepted-shot scaling
+PASS mona/weapon1/aimTrue cancellation adds no firing delay
+PASS mona/weapon1/reload blocked shot spends no round and emits no recoil
+PASS mona/weapon1/dead blocked shot spends no round and emits no recoil
+PASS mona/weapon1/empty blocked shot spends no round and emits no recoil
+PASS mona/weapon1/released blocked shot spends no round and emits no recoil
+FAIL mona/weapon2/aimFalse shot intent/upper-body ownership published immediately
+PASS mona/weapon2/aimFalse right-hand animation ownership released immediately
+PASS mona/weapon2/aimFalse one round fires and spends before first yield
+PASS mona/weapon2/aimFalse only subsequent rounds wait
+PASS mona/weapon2/aimFalse camera receives existing aim/character scaling
+PASS mona/weapon2/aimFalse held gun receives same accepted-shot scaling
+PASS mona/weapon2/aimFalse cancellation adds no firing delay
+FAIL mona/weapon2/aimTrue shot intent/upper-body ownership published immediately
+PASS mona/weapon2/aimTrue right-hand animation ownership released immediately
+PASS mona/weapon2/aimTrue one round fires and spends before first yield
+PASS mona/weapon2/aimTrue only subsequent rounds wait
+PASS mona/weapon2/aimTrue camera receives existing aim/character scaling
+PASS mona/weapon2/aimTrue held gun receives same accepted-shot scaling
+PASS mona/weapon2/aimTrue cancellation adds no firing delay
+PASS mona/weapon2/reload blocked shot spends no round and emits no recoil
+PASS mona/weapon2/dead blocked shot spends no round and emits no recoil
+PASS mona/weapon2/empty blocked shot spends no round and emits no recoil
+PASS mona/weapon2/released blocked shot spends no round and emits no recoil
+FAIL mona/weapon3/aimFalse shot intent/upper-body ownership published immediately
+PASS mona/weapon3/aimFalse right-hand animation ownership released immediately
+PASS mona/weapon3/aimFalse one round fires and spends before first yield
+PASS mona/weapon3/aimFalse only subsequent rounds wait
+PASS mona/weapon3/aimFalse camera receives existing aim/character scaling
+PASS mona/weapon3/aimFalse held gun receives same accepted-shot scaling
+PASS mona/weapon3/aimFalse cancellation adds no firing delay
+FAIL mona/weapon3/aimTrue shot intent/upper-body ownership published immediately
+PASS mona/weapon3/aimTrue right-hand animation ownership released immediately
+PASS mona/weapon3/aimTrue one round fires and spends before first yield
+PASS mona/weapon3/aimTrue only subsequent rounds wait
+PASS mona/weapon3/aimTrue camera receives existing aim/character scaling
+PASS mona/weapon3/aimTrue held gun receives same accepted-shot scaling
+PASS mona/weapon3/aimTrue cancellation adds no firing delay
+PASS mona/weapon3/reload blocked shot spends no round and emits no recoil
+PASS mona/weapon3/dead blocked shot spends no round and emits no recoil
+PASS mona/weapon3/empty blocked shot spends no round and emits no recoil
+PASS mona/weapon3/released blocked shot spends no round and emits no recoil
+FAIL mona/weapon4/aimFalse shot intent/upper-body ownership published immediately
+PASS mona/weapon4/aimFalse right-hand animation ownership released immediately
+PASS mona/weapon4/aimFalse one round fires and spends before first yield
+PASS mona/weapon4/aimFalse only subsequent rounds wait
+PASS mona/weapon4/aimFalse camera receives existing aim/character scaling
+PASS mona/weapon4/aimFalse held gun receives same accepted-shot scaling
+PASS mona/weapon4/aimFalse cancellation adds no firing delay
+FAIL mona/weapon4/aimTrue shot intent/upper-body ownership published immediately
+PASS mona/weapon4/aimTrue right-hand animation ownership released immediately
+PASS mona/weapon4/aimTrue one round fires and spends before first yield
+PASS mona/weapon4/aimTrue only subsequent rounds wait
+PASS mona/weapon4/aimTrue camera receives existing aim/character scaling
+PASS mona/weapon4/aimTrue held gun receives same accepted-shot scaling
+PASS mona/weapon4/aimTrue cancellation adds no firing delay
+PASS mona/weapon4/reload blocked shot spends no round and emits no recoil
+PASS mona/weapon4/dead blocked shot spends no round and emits no recoil
+PASS mona/weapon4/empty blocked shot spends no round and emits no recoil
+PASS mona/weapon4/released blocked shot spends no round and emits no recoil
+PASS mona fire feedback preserves player root
+FAIL ryan/weapon0/aimFalse shot intent/upper-body ownership published immediately
+PASS ryan/weapon0/aimFalse right-hand animation ownership released immediately
+PASS ryan/weapon0/aimFalse one round fires and spends before first yield
+PASS ryan/weapon0/aimFalse only subsequent rounds wait
+PASS ryan/weapon0/aimFalse camera receives existing aim/character scaling
+PASS ryan/weapon0/aimFalse held gun receives same accepted-shot scaling
+PASS ryan/weapon0/aimFalse cancellation adds no firing delay
+FAIL ryan/weapon0/aimTrue shot intent/upper-body ownership published immediately
+PASS ryan/weapon0/aimTrue right-hand animation ownership released immediately
+PASS ryan/weapon0/aimTrue one round fires and spends before first yield
+PASS ryan/weapon0/aimTrue only subsequent rounds wait
+PASS ryan/weapon0/aimTrue camera receives existing aim/character scaling
+PASS ryan/weapon0/aimTrue held gun receives same accepted-shot scaling
+PASS ryan/weapon0/aimTrue cancellation adds no firing delay
+PASS ryan/weapon0/reload blocked shot spends no round and emits no recoil
+PASS ryan/weapon0/dead blocked shot spends no round and emits no recoil
+PASS ryan/weapon0/empty blocked shot spends no round and emits no recoil
+PASS ryan/weapon0/released blocked shot spends no round and emits no recoil
+FAIL ryan/weapon1/aimFalse shot intent/upper-body ownership published immediately
+PASS ryan/weapon1/aimFalse right-hand animation ownership released immediately
+PASS ryan/weapon1/aimFalse one round fires and spends before first yield
+PASS ryan/weapon1/aimFalse only subsequent rounds wait
+PASS ryan/weapon1/aimFalse camera receives existing aim/character scaling
+PASS ryan/weapon1/aimFalse held gun receives same accepted-shot scaling
+PASS ryan/weapon1/aimFalse cancellation adds no firing delay
+FAIL ryan/weapon1/aimTrue shot intent/upper-body ownership published immediately
+PASS ryan/weapon1/aimTrue right-hand animation ownership released immediately
+PASS ryan/weapon1/aimTrue one round fires and spends before first yield
+PASS ryan/weapon1/aimTrue only subsequent rounds wait
+PASS ryan/weapon1/aimTrue camera receives existing aim/character scaling
+PASS ryan/weapon1/aimTrue held gun receives same accepted-shot scaling
+PASS ryan/weapon1/aimTrue cancellation adds no firing delay
+PASS ryan/weapon1/reload blocked shot spends no round and emits no recoil
+PASS ryan/weapon1/dead blocked shot spends no round and emits no recoil
+PASS ryan/weapon1/empty blocked shot spends no round and emits no recoil
+PASS ryan/weapon1/released blocked shot spends no round and emits no recoil
+FAIL ryan/weapon2/aimFalse shot intent/upper-body ownership published immediately
+PASS ryan/weapon2/aimFalse right-hand animation ownership released immediately
+PASS ryan/weapon2/aimFalse one round fires and spends before first yield
+PASS ryan/weapon2/aimFalse only subsequent rounds wait
+PASS ryan/weapon2/aimFalse camera receives existing aim/character scaling
+PASS ryan/weapon2/aimFalse held gun receives same accepted-shot scaling
+PASS ryan/weapon2/aimFalse cancellation adds no firing delay
+FAIL ryan/weapon2/aimTrue shot intent/upper-body ownership published immediately
+PASS ryan/weapon2/aimTrue right-hand animation ownership released immediately
+PASS ryan/weapon2/aimTrue one round fires and spends before first yield
+PASS ryan/weapon2/aimTrue only subsequent rounds wait
+PASS ryan/weapon2/aimTrue camera receives existing aim/character scaling
+PASS ryan/weapon2/aimTrue held gun receives same accepted-shot scaling
+PASS ryan/weapon2/aimTrue cancellation adds no firing delay
+PASS ryan/weapon2/reload blocked shot spends no round and emits no recoil
+PASS ryan/weapon2/dead blocked shot spends no round and emits no recoil
+PASS ryan/weapon2/empty blocked shot spends no round and emits no recoil
+PASS ryan/weapon2/released blocked shot spends no round and emits no recoil
+FAIL ryan/weapon3/aimFalse shot intent/upper-body ownership published immediately
+PASS ryan/weapon3/aimFalse right-hand animation ownership released immediately
+PASS ryan/weapon3/aimFalse one round fires and spends before first yield
+PASS ryan/weapon3/aimFalse only subsequent rounds wait
+PASS ryan/weapon3/aimFalse camera receives existing aim/character scaling
+PASS ryan/weapon3/aimFalse held gun receives same accepted-shot scaling
+PASS ryan/weapon3/aimFalse cancellation adds no firing delay
+FAIL ryan/weapon3/aimTrue shot intent/upper-body ownership published immediately
+PASS ryan/weapon3/aimTrue right-hand animation ownership released immediately
+PASS ryan/weapon3/aimTrue one round fires and spends before first yield
+PASS ryan/weapon3/aimTrue only subsequent rounds wait
+PASS ryan/weapon3/aimTrue camera receives existing aim/character scaling
+PASS ryan/weapon3/aimTrue held gun receives same accepted-shot scaling
+PASS ryan/weapon3/aimTrue cancellation adds no firing delay
+PASS ryan/weapon3/reload blocked shot spends no round and emits no recoil
+PASS ryan/weapon3/dead blocked shot spends no round and emits no recoil
+PASS ryan/weapon3/empty blocked shot spends no round and emits no recoil
+PASS ryan/weapon3/released blocked shot spends no round and emits no recoil
+FAIL ryan/weapon4/aimFalse shot intent/upper-body ownership published immediately
+PASS ryan/weapon4/aimFalse right-hand animation ownership released immediately
+PASS ryan/weapon4/aimFalse one round fires and spends before first yield
+PASS ryan/weapon4/aimFalse only subsequent rounds wait
+PASS ryan/weapon4/aimFalse camera receives existing aim/character scaling
+PASS ryan/weapon4/aimFalse held gun receives same accepted-shot scaling
+PASS ryan/weapon4/aimFalse cancellation adds no firing delay
+FAIL ryan/weapon4/aimTrue shot intent/upper-body ownership published immediately
+PASS ryan/weapon4/aimTrue right-hand animation ownership released immediately
+PASS ryan/weapon4/aimTrue one round fires and spends before first yield
+PASS ryan/weapon4/aimTrue only subsequent rounds wait
+PASS ryan/weapon4/aimTrue camera receives existing aim/character scaling
+PASS ryan/weapon4/aimTrue held gun receives same accepted-shot scaling
+PASS ryan/weapon4/aimTrue cancellation adds no firing delay
+PASS ryan/weapon4/reload blocked shot spends no round and emits no recoil
+PASS ryan/weapon4/dead blocked shot spends no round and emits no recoil
+PASS ryan/weapon4/empty blocked shot spends no round and emits no recoil
+PASS ryan/weapon4/released blocked shot spends no round and emits no recoil
+PASS ryan fire feedback preserves player root
+FAIL stylized/weapon0/aimFalse shot intent/upper-body ownership published immediately
+PASS stylized/weapon0/aimFalse right-hand animation ownership released immediately
+PASS stylized/weapon0/aimFalse one round fires and spends before first yield
+PASS stylized/weapon0/aimFalse only subsequent rounds wait
+PASS stylized/weapon0/aimFalse camera receives existing aim/character scaling
+PASS stylized/weapon0/aimFalse held gun receives same accepted-shot scaling
+PASS stylized/weapon0/aimFalse cancellation adds no firing delay
+FAIL stylized/weapon0/aimTrue shot intent/upper-body ownership published immediately
+PASS stylized/weapon0/aimTrue right-hand animation ownership released immediately
+PASS stylized/weapon0/aimTrue one round fires and spends before first yield
+PASS stylized/weapon0/aimTrue only subsequent rounds wait
+PASS stylized/weapon0/aimTrue camera receives existing aim/character scaling
+PASS stylized/weapon0/aimTrue held gun receives same accepted-shot scaling
+PASS stylized/weapon0/aimTrue cancellation adds no firing delay
+PASS stylized/weapon0/reload blocked shot spends no round and emits no recoil
+PASS stylized/weapon0/dead blocked shot spends no round and emits no recoil
+PASS stylized/weapon0/empty blocked shot spends no round and emits no recoil
+PASS stylized/weapon0/released blocked shot spends no round and emits no recoil
+FAIL stylized/weapon1/aimFalse shot intent/upper-body ownership published immediately
+PASS stylized/weapon1/aimFalse right-hand animation ownership released immediately
+PASS stylized/weapon1/aimFalse one round fires and spends before first yield
+PASS stylized/weapon1/aimFalse only subsequent rounds wait
+PASS stylized/weapon1/aimFalse camera receives existing aim/character scaling
+PASS stylized/weapon1/aimFalse held gun receives same accepted-shot scaling
+PASS stylized/weapon1/aimFalse cancellation adds no firing delay
+FAIL stylized/weapon1/aimTrue shot intent/upper-body ownership published immediately
+PASS stylized/weapon1/aimTrue right-hand animation ownership released immediately
+PASS stylized/weapon1/aimTrue one round fires and spends before first yield
+PASS stylized/weapon1/aimTrue only subsequent rounds wait
+PASS stylized/weapon1/aimTrue camera receives existing aim/character scaling
+PASS stylized/weapon1/aimTrue held gun receives same accepted-shot scaling
+PASS stylized/weapon1/aimTrue cancellation adds no firing delay
+PASS stylized/weapon1/reload blocked shot spends no round and emits no recoil
+PASS stylized/weapon1/dead blocked shot spends no round and emits no recoil
+PASS stylized/weapon1/empty blocked shot spends no round and emits no recoil
+PASS stylized/weapon1/released blocked shot spends no round and emits no recoil
+FAIL stylized/weapon2/aimFalse shot intent/upper-body ownership published immediately
+PASS stylized/weapon2/aimFalse right-hand animation ownership released immediately
+PASS stylized/weapon2/aimFalse one round fires and spends before first yield
+PASS stylized/weapon2/aimFalse only subsequent rounds wait
+PASS stylized/weapon2/aimFalse camera receives existing aim/character scaling
+PASS stylized/weapon2/aimFalse held gun receives same accepted-shot scaling
+PASS stylized/weapon2/aimFalse cancellation adds no firing delay
+FAIL stylized/weapon2/aimTrue shot intent/upper-body ownership published immediately
+PASS stylized/weapon2/aimTrue right-hand animation ownership released immediately
+PASS stylized/weapon2/aimTrue one round fires and spends before first yield
+PASS stylized/weapon2/aimTrue only subsequent rounds wait
+PASS stylized/weapon2/aimTrue camera receives existing aim/character scaling
+PASS stylized/weapon2/aimTrue held gun receives same accepted-shot scaling
+PASS stylized/weapon2/aimTrue cancellation adds no firing delay
+PASS stylized/weapon2/reload blocked shot spends no round and emits no recoil
+PASS stylized/weapon2/dead blocked shot spends no round and emits no recoil
+PASS stylized/weapon2/empty blocked shot spends no round and emits no recoil
+PASS stylized/weapon2/released blocked shot spends no round and emits no recoil
+FAIL stylized/weapon3/aimFalse shot intent/upper-body ownership published immediately
+PASS stylized/weapon3/aimFalse right-hand animation ownership released immediately
+PASS stylized/weapon3/aimFalse one round fires and spends before first yield
+PASS stylized/weapon3/aimFalse only subsequent rounds wait
+PASS stylized/weapon3/aimFalse camera receives existing aim/character scaling
+PASS stylized/weapon3/aimFalse held gun receives same accepted-shot scaling
+PASS stylized/weapon3/aimFalse cancellation adds no firing delay
+FAIL stylized/weapon3/aimTrue shot intent/upper-body ownership published immediately
+PASS stylized/weapon3/aimTrue right-hand animation ownership released immediately
+PASS stylized/weapon3/aimTrue one round fires and spends before first yield
+PASS stylized/weapon3/aimTrue only subsequent rounds wait
+PASS stylized/weapon3/aimTrue camera receives existing aim/character scaling
+PASS stylized/weapon3/aimTrue held gun receives same accepted-shot scaling
+PASS stylized/weapon3/aimTrue cancellation adds no firing delay
+PASS stylized/weapon3/reload blocked shot spends no round and emits no recoil
+PASS stylized/weapon3/dead blocked shot spends no round and emits no recoil
+PASS stylized/weapon3/empty blocked shot spends no round and emits no recoil
+PASS stylized/weapon3/released blocked shot spends no round and emits no recoil
+FAIL stylized/weapon4/aimFalse shot intent/upper-body ownership published immediately
+PASS stylized/weapon4/aimFalse right-hand animation ownership released immediately
+PASS stylized/weapon4/aimFalse one round fires and spends before first yield
+PASS stylized/weapon4/aimFalse only subsequent rounds wait
+PASS stylized/weapon4/aimFalse camera receives existing aim/character scaling
+PASS stylized/weapon4/aimFalse held gun receives same accepted-shot scaling
+PASS stylized/weapon4/aimFalse cancellation adds no firing delay
+FAIL stylized/weapon4/aimTrue shot intent/upper-body ownership published immediately
+PASS stylized/weapon4/aimTrue right-hand animation ownership released immediately
+PASS stylized/weapon4/aimTrue one round fires and spends before first yield
+PASS stylized/weapon4/aimTrue only subsequent rounds wait
+PASS stylized/weapon4/aimTrue camera receives existing aim/character scaling
+PASS stylized/weapon4/aimTrue held gun receives same accepted-shot scaling
+PASS stylized/weapon4/aimTrue cancellation adds no firing delay
+PASS stylized/weapon4/reload blocked shot spends no round and emits no recoil
+PASS stylized/weapon4/dead blocked shot spends no round and emits no recoil
+PASS stylized/weapon4/empty blocked shot spends no round and emits no recoil
+PASS stylized/weapon4/released blocked shot spends no round and emits no recoil
+PASS stylized fire feedback preserves player root
+FAIL tactical/weapon0/aimFalse shot intent/upper-body ownership published immediately
+PASS tactical/weapon0/aimFalse right-hand animation ownership released immediately
+PASS tactical/weapon0/aimFalse one round fires and spends before first yield
+PASS tactical/weapon0/aimFalse only subsequent rounds wait
+PASS tactical/weapon0/aimFalse camera receives existing aim/character scaling
+PASS tactical/weapon0/aimFalse held gun receives same accepted-shot scaling
+PASS tactical/weapon0/aimFalse cancellation adds no firing delay
+FAIL tactical/weapon0/aimTrue shot intent/upper-body ownership published immediately
+PASS tactical/weapon0/aimTrue right-hand animation ownership released immediately
+PASS tactical/weapon0/aimTrue one round fires and spends before first yield
+PASS tactical/weapon0/aimTrue only subsequent rounds wait
+PASS tactical/weapon0/aimTrue camera receives existing aim/character scaling
+PASS tactical/weapon0/aimTrue held gun receives same accepted-shot scaling
+PASS tactical/weapon0/aimTrue cancellation adds no firing delay
+PASS tactical/weapon0/reload blocked shot spends no round and emits no recoil
+PASS tactical/weapon0/dead blocked shot spends no round and emits no recoil
+PASS tactical/weapon0/empty blocked shot spends no round and emits no recoil
+PASS tactical/weapon0/released blocked shot spends no round and emits no recoil
+FAIL tactical/weapon1/aimFalse shot intent/upper-body ownership published immediately
+PASS tactical/weapon1/aimFalse right-hand animation ownership released immediately
+PASS tactical/weapon1/aimFalse one round fires and spends before first yield
+PASS tactical/weapon1/aimFalse only subsequent rounds wait
+PASS tactical/weapon1/aimFalse camera receives existing aim/character scaling
+PASS tactical/weapon1/aimFalse held gun receives same accepted-shot scaling
+PASS tactical/weapon1/aimFalse cancellation adds no firing delay
+FAIL tactical/weapon1/aimTrue shot intent/upper-body ownership published immediately
+PASS tactical/weapon1/aimTrue right-hand animation ownership released immediately
+PASS tactical/weapon1/aimTrue one round fires and spends before first yield
+PASS tactical/weapon1/aimTrue only subsequent rounds wait
+PASS tactical/weapon1/aimTrue camera receives existing aim/character scaling
+PASS tactical/weapon1/aimTrue held gun receives same accepted-shot scaling
+PASS tactical/weapon1/aimTrue cancellation adds no firing delay
+PASS tactical/weapon1/reload blocked shot spends no round and emits no recoil
+PASS tactical/weapon1/dead blocked shot spends no round and emits no recoil
+PASS tactical/weapon1/empty blocked shot spends no round and emits no recoil
+PASS tactical/weapon1/released blocked shot spends no round and emits no recoil
+FAIL tactical/weapon2/aimFalse shot intent/upper-body ownership published immediately
+PASS tactical/weapon2/aimFalse right-hand animation ownership released immediately
+PASS tactical/weapon2/aimFalse one round fires and spends before first yield
+PASS tactical/weapon2/aimFalse only subsequent rounds wait
+PASS tactical/weapon2/aimFalse camera receives existing aim/character scaling
+PASS tactical/weapon2/aimFalse held gun receives same accepted-shot scaling
+PASS tactical/weapon2/aimFalse cancellation adds no firing delay
+FAIL tactical/weapon2/aimTrue shot intent/upper-body ownership published immediately
+PASS tactical/weapon2/aimTrue right-hand animation ownership released immediately
+PASS tactical/weapon2/aimTrue one round fires and spends before first yield
+PASS tactical/weapon2/aimTrue only subsequent rounds wait
+PASS tactical/weapon2/aimTrue camera receives existing aim/character scaling
+PASS tactical/weapon2/aimTrue held gun receives same accepted-shot scaling
+PASS tactical/weapon2/aimTrue cancellation adds no firing delay
+PASS tactical/weapon2/reload blocked shot spends no round and emits no recoil
+PASS tactical/weapon2/dead blocked shot spends no round and emits no recoil
+PASS tactical/weapon2/empty blocked shot spends no round and emits no recoil
+PASS tactical/weapon2/released blocked shot spends no round and emits no recoil
+FAIL tactical/weapon3/aimFalse shot intent/upper-body ownership published immediately
+PASS tactical/weapon3/aimFalse right-hand animation ownership released immediately
+PASS tactical/weapon3/aimFalse one round fires and spends before first yield
+PASS tactical/weapon3/aimFalse only subsequent rounds wait
+PASS tactical/weapon3/aimFalse camera receives existing aim/character scaling
+PASS tactical/weapon3/aimFalse held gun receives same accepted-shot scaling
+PASS tactical/weapon3/aimFalse cancellation adds no firing delay
+FAIL tactical/weapon3/aimTrue shot intent/upper-body ownership published immediately
+PASS tactical/weapon3/aimTrue right-hand animation ownership released immediately
+PASS tactical/weapon3/aimTrue one round fires and spends before first yield
+PASS tactical/weapon3/aimTrue only subsequent rounds wait
+PASS tactical/weapon3/aimTrue camera receives existing aim/character scaling
+PASS tactical/weapon3/aimTrue held gun receives same accepted-shot scaling
+PASS tactical/weapon3/aimTrue cancellation adds no firing delay
+PASS tactical/weapon3/reload blocked shot spends no round and emits no recoil
+PASS tactical/weapon3/dead blocked shot spends no round and emits no recoil
+PASS tactical/weapon3/empty blocked shot spends no round and emits no recoil
+PASS tactical/weapon3/released blocked shot spends no round and emits no recoil
+FAIL tactical/weapon4/aimFalse shot intent/upper-body ownership published immediately
+PASS tactical/weapon4/aimFalse right-hand animation ownership released immediately
+PASS tactical/weapon4/aimFalse one round fires and spends before first yield
+PASS tactical/weapon4/aimFalse only subsequent rounds wait
+PASS tactical/weapon4/aimFalse camera receives existing aim/character scaling
+PASS tactical/weapon4/aimFalse held gun receives same accepted-shot scaling
+PASS tactical/weapon4/aimFalse cancellation adds no firing delay
+FAIL tactical/weapon4/aimTrue shot intent/upper-body ownership published immediately
+PASS tactical/weapon4/aimTrue right-hand animation ownership released immediately
+PASS tactical/weapon4/aimTrue one round fires and spends before first yield
+PASS tactical/weapon4/aimTrue only subsequent rounds wait
+PASS tactical/weapon4/aimTrue camera receives existing aim/character scaling
+PASS tactical/weapon4/aimTrue held gun receives same accepted-shot scaling
+PASS tactical/weapon4/aimTrue cancellation adds no firing delay
+PASS tactical/weapon4/reload blocked shot spends no round and emits no recoil
+PASS tactical/weapon4/dead blocked shot spends no round and emits no recoil
+PASS tactical/weapon4/empty blocked shot spends no round and emits no recoil
+PASS tactical/weapon4/released blocked shot spends no round and emits no recoil
+PASS tactical fire feedback preserves player root
+PASS all six current weapons covered by compatible playable characters
+PASS scene/dirty state preserved without Play Mode

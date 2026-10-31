@@ -88,7 +88,8 @@ public sealed partial class BeachChapterMission : MonoBehaviour
             if (target == null || !target.activeInHierarchy) continue;
             var facility = target.GetComponent<BeachOperationTarget>();
             var hp = target.GetComponent<Health>();
-            if (facility == null && (hp == null || current.missionType != BeachMissionType.Demolish && (!current.TaskActive || current.stage.Task != BeachTaskKind.BeamCircuit)))
+            var combatTarget = target.GetComponent<BeachCombatTarget>();
+            if (facility == null && (hp == null || (combatTarget == null || combatTarget.Friendly) && current.missionType != BeachMissionType.Demolish && (!current.TaskActive || current.stage.Task != BeachTaskKind.BeamCircuit)))
             {
                 continue;
             }
@@ -150,6 +151,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
 
     public bool TryInteract()
     {
+        if (active && combatScenario != null && combatScenario.TryInteract()) return true;
         if (active && TaskActive && TryTaskInteract()) return true;
         if (operation != null && active && TryOperationInteract()) return true;
         if (active && Escort != null && Escort.CanRepair)
@@ -174,13 +176,13 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     public bool ObjectiveComplete { get; private set; }
     public string ObjectiveStatus { get; private set; } = "";
 
-    public string CompactStatus => TaskActive ? TaskCompactStatus : operation != null && operation.Kind == BeachOperationKind.Courier && !ObjectiveComplete ? operation.CommanderDown ? "回收掉落情报" : "追击通信官" : ObjectiveStatus;
+    public string CompactStatus => combatScenario != null ? CombatPrompt.Action : TaskActive ? TaskCompactStatus : operation != null && operation.Kind == BeachOperationKind.Courier && !ObjectiveComplete ? operation.CommanderDown ? "回收掉落情报" : "追击通信官" : ObjectiveStatus;
 
     public Vector3 ObjectivePosition { get; private set; }
 
     public bool HasEnemySpawnFocus => active;
 
-    public bool EnemySpawningAllowed => active && string.IsNullOrEmpty(FailureReason) && playerHealth != null && !playerHealth.IsDead;
+    public bool EnemySpawningAllowed => active && (combatScenario == null || combatObjectiveArmed) && string.IsNullOrEmpty(FailureReason) && playerHealth != null && !playerHealth.IsDead;
 
     public bool AwaitingObjective => EnemySpawningAllowed && !ObjectiveComplete;
 
@@ -194,7 +196,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
 
     public bool RequiresRegionVisit => townLayout != null && missionType == BeachMissionType.Eliminate;
 
-    public int ProgressStamp => TaskActive ? taskIndex * 8 + (taskStarted ? 4 : 0) + (taskWorking ? 2 : 0) : operation != null ? operation.CampaignMask * 128 + operation.NodeMask * 32 + operation.Interceptions * 4 + (operation.Carrying ? 2 : 0) + (operation.Dodged ? 1 : 0) + (operation.BossDown ? 8192 : 0) + (operation.CommanderDown ? 16384 : 0) : objectiveCount + (Escort != null ? Escort.CompletedStops * 8 : 0) + (cargoCarried ? 64 : 0);
+    public int ProgressStamp => combatScenario != null ? combatScenario.DestroyedTargets : TaskActive ? taskIndex * 8 + (taskStarted ? 4 : 0) + (taskWorking ? 2 : 0) : operation != null ? operation.CampaignMask * 128 + operation.NodeMask * 32 + operation.Interceptions * 4 + (operation.Carrying ? 2 : 0) + (operation.Dodged ? 1 : 0) + (operation.BossDown ? 8192 : 0) + (operation.CommanderDown ? 16384 : 0) : objectiveCount + (Escort != null ? Escort.CompletedStops * 8 : 0) + (cargoCarried ? 64 : 0);
 
     public bool HasObjectiveMarker => !ObjectiveComplete && (RequiresRegionVisit || townLayout != null && missionType == BeachMissionType.Survive || missionType == BeachMissionType.Recover || missionType == BeachMissionType.Demolish || missionType == BeachMissionType.Secure || missionType == BeachMissionType.Escort || missionType == BeachMissionType.Deliver || missionType == BeachMissionType.Defend || missionType == BeachMissionType.Sprint);
 
@@ -266,6 +268,11 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         }
 
         ApplyAtmosphere();
+        if (stage.CombatObjective != BeachCombatObjectiveKind.None)
+        {
+            BeginCombatObjective();
+            return;
+        }
         if (TaskActive)
         {
             BeginTask();
@@ -333,6 +340,11 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     {
         if (!active || deltaTime <= 0f || player == null || playerHealth == null || playerHealth.IsDead) return;
         TickBossSupplies();
+        if (combatScenario != null)
+        {
+            TickCombatObjective(deltaTime);
+            return;
+        }
         if (ObjectiveComplete && IsObjectiveMission)
         {
             RelievePressure();
@@ -724,7 +736,8 @@ public sealed partial class BeachChapterMission : MonoBehaviour
 
     private void BeginEscort(string model, int wave)
     {
-        var path = escortRoutes != null ? escortRoutes.Find(chapter.Id, wave) : null;
+        var path = escortRoutes != null ? escortRoutes.Find(chapter.Id, wave) ?? escortRoutes.Find(chapter.Id <= 12 ? 9 : 13, 1) : null;
+        if (chapter.Id == 7 || chapter.Id == 19 || chapter.Id == 21 || chapter.Id == 22) model = "ship-pirate-medium";
         var prefab = Resources.Load<GameObject>("BeachCampaign/Models/" + model);
         if (path == null || path.waterPoints == null || path.waterPoints.Length < 2 || prefab == null)
         {
@@ -1230,6 +1243,11 @@ public sealed partial class BeachChapterMission : MonoBehaviour
 
     private void Cleanup()
     {
+        if (combatScenario != null)
+        {
+            combatScenario.Dispose();
+            combatScenario = null;
+        }
         CleanupTask();
         pilotRouteGate = null;
         pilotCargoDropped = false;
