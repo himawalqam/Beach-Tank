@@ -27,6 +27,8 @@ public class EnemyDirector : MonoBehaviour
     private BeachChapterMission mission;
     private BeachSpawnGate objectiveGate;
     private float nextMissionPressure;
+    private bool groundedArrivalDeferred;
+    private static readonly Collider[] GroundedSpawnBodies = new Collider[64];
 
     private bool NightmareSupport => chapter == 4 && stageWave == 3 && bossTier > 0;
 
@@ -42,9 +44,19 @@ public class EnemyDirector : MonoBehaviour
 
     private bool HasTacticalPrefabs => tacticalEnemyPrefabs != null && tacticalEnemyPrefabs.Length > 0;
 
+    private bool AllowsSpecialists => gameObject.scene.name == BeachSceneFlow.KingdomScene;
+
+    private BeachEnemyKind DeploymentKind(BeachEnemyKind kind)
+    {
+        if (AllowsSpecialists || !BeachThreatPlan.IsSpecialist(kind)) return kind;
+        return kind == BeachEnemyKind.ConduitWarden ? BeachEnemyKind.Healer
+            : kind == BeachEnemyKind.SiegeBomber ? BeachEnemyKind.Artillery : BeachEnemyKind.Leaper;
+    }
+
     private GameObject TacticalPrefab(BeachEnemyKind kind)
     {
         if (!HasTacticalPrefabs) return null;
+        if (BeachThreatPlan.IsSpecialist(kind) && !AllowsSpecialists) return null;
         if ((int)kind < tacticalEnemyPrefabs.Length && tacticalEnemyPrefabs[(int)kind] != null) return tacticalEnemyPrefabs[(int)kind];
         // Existing authored arrays retain eight entries. Clone a compatible model, then
         // explicitly configure the requested specialist on the spawned runtime instance.
@@ -54,7 +66,7 @@ public class EnemyDirector : MonoBehaviour
 
     private bool CanDeploySpecialist(BeachEnemyKind kind)
     {
-        if (BeachThreatPlan.Unlock(kind) > chapter) return false;
+        if (!AllowsSpecialists || BeachThreatPlan.Unlock(kind) > chapter) return false;
         foreach (var enemy in ownedEnemies)
         {
             if (enemy == null || !enemy.activeInHierarchy) continue;
@@ -71,6 +83,7 @@ public class EnemyDirector : MonoBehaviour
         if (prefab == null) return false;
         var habitat = prefab.GetComponent<EnemyHabitat>();
         var archetype = prefab.GetComponent<BeachEnemyArchetype>();
+        if (archetype != null && BeachThreatPlan.IsSpecialist(archetype.Kind) && !AllowsSpecialists) return false;
         if (habitat != null && habitat.UnlockChapter > chapter || archetype != null && BeachThreatPlan.Unlock(archetype.Kind) > chapter)
         {
             return false;
@@ -600,6 +613,7 @@ public class EnemyDirector : MonoBehaviour
             for (int i = 0; i < Mathf.Min(operationPlan != null ? 1 : chapter == 1 ? 2 : 3, Mathf.Max(1, enemiesPerWave)) && currentEnemiesAlive < EncounterLimit && PendingCount > 0; i++)
             {
                 SpawnSingleEnemy();
+                if (groundedArrivalDeferred) break;
             }
 
             batchIndex++;
@@ -824,6 +838,7 @@ public class EnemyDirector : MonoBehaviour
 
     private void SpawnSingleEnemy()
     {
+        groundedArrivalDeferred = false;
         if (playerTransform == null || enemyPrefabs == null || enemyPrefabs.Length == 0 || ObjectPoolManager.Instance == null) return;
         if (spawnRoute == null)
         {
@@ -848,6 +863,7 @@ public class EnemyDirector : MonoBehaviour
         if (plannedLand)
         {
             var kind = healerGuards ? BeachEnemyKind.Healer : threatCursor < threatPlan.Length ? threatPlan[threatCursor] : BeachEnemyKind.Shooter;
+            kind = DeploymentKind(kind);
             requestedKind = kind;
             specialist = BeachThreatPlan.IsSpecialist(kind);
             prefabToSpawn = TacticalPrefab(kind);
@@ -865,6 +881,7 @@ public class EnemyDirector : MonoBehaviour
         int finalThreat = dedicatedBoss ? 5 : specialist ? BeachThreatPlan.Cost(requestedKind) : finalKind != null ? finalKind.ThreatCost : 1;
         if (encounterControlled && LivingThreat + finalThreat > ThreatLimit) return;
         EnemyHabitat habitat = prefabToSpawn.GetComponent<EnemyHabitat>();
+        bool groundedSpecialist = IsGroundedSpecialist(prefabToSpawn);
         Vector2 distances = habitat != null ? habitat.SpawnDistance : new Vector2(minSpawnRadius, maxSpawnRadius);
         Vector3 spawnCenter = playerTransform.position;
         Vector2 samplingDistances = distances;
@@ -922,7 +939,20 @@ public class EnemyDirector : MonoBehaviour
             float randomDistance = gate != null ? Mathf.Min(gate.spread, 1.5f + attempt * 0.4f) : Random.Range(samplingDistances.x, samplingDistances.y);
             Vector3 randomPos = focused || missionLand ? missionPoint : spawnCenter + direction * randomDistance;
             if (refuge != null && refuge.Arena != null && !refuge.Arena.Contains(randomPos, 2f)) continue;
-            if (!NavMesh.SamplePosition(randomPos, out NavMeshHit hit, 5f, NavMesh.AllAreas)) continue;
+            if (!NavMesh.SamplePosition(randomPos, out NavMeshHit hit, groundedSpecialist ? 0.75f : 5f, NavMesh.AllAreas))
+            {
+                if (groundedSpecialist && (focused || missionLand))
+                {
+                    DeferGroundedArrival("No ground surface at the announced entry");
+                    return;
+                }
+                continue;
+            }
+            if (groundedSpecialist && !GroundedSpawnFits(prefabToSpawn, hit.position, gate != null ? gate.transform.position : spawnCenter))
+            {
+                DeferGroundedArrival("Grounded body is blocked or above the announced entry");
+                return;
+            }
             if (habitat != null ? !habitat.Allows(hit.position, refuge != null ? refuge.WaterZone : null, refuge != null ? refuge.Arena : null) : refuge != null && refuge.WaterZone != null && !refuge.WaterZone.IsDryGround(hit.position))
             {
                 continue;
@@ -1103,6 +1133,58 @@ public class EnemyDirector : MonoBehaviour
         }
 
         return -1;
+    }
+
+    private static bool IsGroundedSpecialist(GameObject prefab)
+    {
+        var habitat = prefab.GetComponent<EnemyHabitat>();
+        var archetype = prefab.GetComponent<BeachEnemyArchetype>();
+        return habitat != null && habitat.GroundedMovement && archetype != null
+            && (archetype.Kind == BeachEnemyKind.SiegeBomber || archetype.Kind == BeachEnemyKind.BurrowHunter);
+    }
+
+    private bool GroundedSpawnFits(GameObject prefab, Vector3 ground, Vector3 entry)
+    {
+        if (!IsGroundedSpecialist(prefab)) return true;
+        // Compare against the announced ground entry, not a sample that may already be on a roof.
+        if (Mathf.Abs(ground.y - entry.y) > 1f) return false;
+        var capsule = prefab.GetComponent<CapsuleCollider>();
+        var agent = prefab.GetComponent<NavMeshAgent>();
+        if (capsule == null || agent == null) return false;
+        Vector3 scale = prefab.transform.lossyScale;
+        float halfX = capsule.direction == 0 ? Mathf.Max(capsule.height * 0.5f, capsule.radius) : capsule.radius;
+        float halfZ = capsule.direction == 2 ? Mathf.Max(capsule.height * 0.5f, capsule.radius) : capsule.radius;
+        float clearanceX = (Mathf.Abs(capsule.center.x) + halfX) * Mathf.Abs(scale.x);
+        float clearanceZ = (Mathf.Abs(capsule.center.z) + halfZ) * Mathf.Abs(scale.z);
+        float clearance = Mathf.Max(1f, agent.radius, clearanceX, clearanceZ) + 0.15f;
+        if (!BeachMissionPlacement.IsClear(ground, gameObject.scene, clearance)) return false;
+
+        // Fixed-device placement ignores actors; enemy arrivals must also fit beside living bodies.
+        float halfY = capsule.direction == 1 ? Mathf.Max(capsule.height * 0.5f, capsule.radius) : capsule.radius;
+        Vector3 center = ground + Vector3.Scale(capsule.center, scale);
+        Vector3 extents = new Vector3(halfX * Mathf.Abs(scale.x), halfY * Mathf.Abs(scale.y), halfZ * Mathf.Abs(scale.z));
+        extents += Vector3.one * 0.15f;
+        int count = Physics.OverlapBoxNonAlloc(center, extents, GroundedSpawnBodies, Quaternion.identity,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        if (count == GroundedSpawnBodies.Length) return false;
+        for (int i = 0; i < count; i++)
+        {
+            Collider body = GroundedSpawnBodies[i];
+            if (body.gameObject.scene != gameObject.scene) continue;
+            var enemy = body.GetComponentInParent<EnemyAI>();
+            if (enemy == null || !enemy.gameObject.activeInHierarchy) continue;
+            var health = enemy.GetComponent<Health>();
+            if (health != null && !health.IsDead && health.CurrentHealth > 0f) return false;
+        }
+        return true;
+    }
+
+    private void DeferGroundedArrival(string reason)
+    {
+        MissionSpawnDecision(reason + "; quota retained, announce another entry");
+        CancelAnnouncedArrival();
+        groundedArrivalDeferred = true;
+        nextEncounterSpawn = clockNow + 1f;
     }
 
     private bool CanSpawn(int index)

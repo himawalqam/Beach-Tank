@@ -27,6 +27,17 @@ public sealed partial class BeachChapterMission
                 points[i] = convoyPoints[i % convoyPoints.Length];
                 continue;
             }
+            if (stage.CombatObjective == BeachCombatObjectiveKind.DualRelayDefense
+                || stage.CombatObjective == BeachCombatObjectiveKind.BatterySiege)
+            {
+                int count = stage.CombatObjective == BeachCombatObjectiveKind.DualRelayDefense ? 2 : 3;
+                if (i >= count)
+                {
+                    points[i] = points[i % count];
+                }
+                else if (!TryFacilityPoint(i, out points[i])) return;
+                continue;
+            }
             points[i] = ProjectObjective(i);
             for (int attempt = 0; attempt < 32; attempt++)
             {

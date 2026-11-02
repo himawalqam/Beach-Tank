@@ -241,6 +241,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         stageWave = wave;
         missionType = stage.Mission;
         stageOrigin = townLayout != null ? townLayout.Route(chapterId, wave).center : player.position;
+        facilityPositions.Clear();
         objectiveGoal = Mathf.Max(1, stage.Count);
         if (missionType == BeachMissionType.Survive || missionType == BeachMissionType.Defend)
         {
@@ -324,6 +325,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
             SpawnDepot();
         }
 
+        if (!active) return;
         SpawnCoverPocket();
         SpawnPreparedRouteCover();
         if (HasObjectiveMarker && objectiveMarkerMaterial != null)
@@ -570,7 +572,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
                     }
                 }
 
-                if (crowded) continue;
+                if (crowded || TooCloseToFacility(hit.position)) continue;
                 position = hit.position;
                 placed = true;
                 break;
@@ -1321,7 +1323,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
 
     private void SpawnDefense()
     {
-        depotPosition = ProjectObjective(0);
+        if (!TryFacilityPoint(0, out depotPosition)) return;
         depot = SpawnModel("relay-terminal", depotPosition, Quaternion.identity);
         if (depot == null)
         {

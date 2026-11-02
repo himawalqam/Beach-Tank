@@ -1,6 +1,7 @@
 if (EditorApplication.isPlaying) throw new Exception("EditMode required");
 var original = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-var kingdomLayout = original.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<BeachTownLayout>(true)).Single();
+var kingdomScene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(BeachEditorAssets.KingdomScene);
+var kingdomLayout = kingdomScene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<BeachTownLayout>(true)).Single();
 var convoyPoints = kingdomLayout.Stage(8).convoyPoints;
 var fixtureType = typeof(BeachValidationUI).GetNestedType("Fixture", System.Reflection.BindingFlags.NonPublic);
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;

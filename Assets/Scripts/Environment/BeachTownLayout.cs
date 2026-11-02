@@ -13,6 +13,9 @@ public sealed class BeachTownLayout : MonoBehaviour
         public Vector3 center;
         public float arrivalRadius = 16f;
         public Vector3[] objectivePoints;
+        public Vector3[] facilityPoints;
+        public Vector3 playerEntry;
+        public bool hasPlayerEntry;
         public Vector3[] convoyPoints;
         public BeachSpawnGate[] gates;
         public BeachSpawnGate[] bossGates;

@@ -1,0 +1,456 @@
+{
+  "checks": 105,
+  "failures": [],
+  "samples": [
+    {
+      "kind": "ConduitWarden",
+      "state": "Idle",
+      "sample": 0,
+      "footHeight": 0.0
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Idle",
+      "sample": 1,
+      "footHeight": -0.2872755
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Idle",
+      "sample": 2,
+      "footHeight": -0.11168611
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Idle",
+      "sample": 3,
+      "footHeight": -0.112106919
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Idle",
+      "sample": 4,
+      "footHeight": -0.289207757
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Walk",
+      "sample": 0,
+      "footHeight": 0.0
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Walk",
+      "sample": 1,
+      "footHeight": -0.2872755
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Walk",
+      "sample": 2,
+      "footHeight": -0.11168611
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Walk",
+      "sample": 3,
+      "footHeight": -0.112106919
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Walk",
+      "sample": 4,
+      "footHeight": -0.289207757
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Attack",
+      "sample": 0,
+      "footHeight": 0.0
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Attack",
+      "sample": 1,
+      "footHeight": -0.0258294344
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Attack",
+      "sample": 2,
+      "footHeight": 0.242945492
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Attack",
+      "sample": 3,
+      "footHeight": 0.218835354
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Attack",
+      "sample": 4,
+      "footHeight": 0.0859879255
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Hit",
+      "sample": 0,
+      "footHeight": 0.0
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Hit",
+      "sample": 1,
+      "footHeight": 0.140143752
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Hit",
+      "sample": 2,
+      "footHeight": 0.154693246
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Hit",
+      "sample": 3,
+      "footHeight": 0.0952124
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Hit",
+      "sample": 4,
+      "footHeight": 0.0318398476
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Death",
+      "sample": 0,
+      "footHeight": 0.03181237
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Death",
+      "sample": 1,
+      "footHeight": 0.0417411327
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Death",
+      "sample": 2,
+      "footHeight": 0.06185639
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Death",
+      "sample": 3,
+      "footHeight": 0.097435
+    },
+    {
+      "kind": "ConduitWarden",
+      "state": "Death",
+      "sample": 4,
+      "footHeight": 0.145320237
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Idle",
+      "sample": 0,
+      "footHeight": 1.74622983E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Idle",
+      "sample": 1,
+      "footHeight": -8.684583E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Idle",
+      "sample": 2,
+      "footHeight": -1.21071935E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Idle",
+      "sample": 3,
+      "footHeight": 7.683411E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Idle",
+      "sample": 4,
+      "footHeight": -2.7474016E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Walk",
+      "sample": 0,
+      "footHeight": -8.381903E-09
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Walk",
+      "sample": 1,
+      "footHeight": 3.3294782E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Walk",
+      "sample": 2,
+      "footHeight": -1.90921128E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Walk",
+      "sample": 3,
+      "footHeight": -5.21540642E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Walk",
+      "sample": 4,
+      "footHeight": 3.70200723E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Attack",
+      "sample": 0,
+      "footHeight": -2.803281E-07
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Attack",
+      "sample": 1,
+      "footHeight": 4.63332981E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Attack",
+      "sample": 2,
+      "footHeight": -1.23400241E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Attack",
+      "sample": 3,
+      "footHeight": -7.171184E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Attack",
+      "sample": 4,
+      "footHeight": 2.256129E-07
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Hit",
+      "sample": 0,
+      "footHeight": 1.96276233E-07
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Hit",
+      "sample": 1,
+      "footHeight": -0.009466849
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Hit",
+      "sample": 2,
+      "footHeight": -0.000708017964
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Hit",
+      "sample": 3,
+      "footHeight": -3.92282382E-05
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Hit",
+      "sample": 4,
+      "footHeight": 0.0002559079
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Death",
+      "sample": 0,
+      "footHeight": 1.96276233E-07
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Death",
+      "sample": 1,
+      "footHeight": -6.868504E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Death",
+      "sample": 2,
+      "footHeight": 6.05359674E-09
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Death",
+      "sample": 3,
+      "footHeight": -2.21189111E-08
+    },
+    {
+      "kind": "SiegeBomber",
+      "state": "Death",
+      "sample": 4,
+      "footHeight": -2.0256266E-08
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Idle",
+      "sample": 0,
+      "footHeight": 6.1118044E-10
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Idle",
+      "sample": 1,
+      "footHeight": 2.00797513E-06
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Idle",
+      "sample": 2,
+      "footHeight": 2.52587779E-06
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Idle",
+      "sample": 3,
+      "footHeight": -7.887138E-09
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Idle",
+      "sample": 4,
+      "footHeight": 8.411007E-09
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Walk",
+      "sample": 0,
+      "footHeight": 1.52940629E-08
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Walk",
+      "sample": 1,
+      "footHeight": -7.159528E-05
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Walk",
+      "sample": 2,
+      "footHeight": -0.000161932141
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Walk",
+      "sample": 3,
+      "footHeight": -0.000420000579
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Walk",
+      "sample": 4,
+      "footHeight": -2.84716079E-05
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Attack",
+      "sample": 0,
+      "footHeight": 6.1118044E-10
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Attack",
+      "sample": 1,
+      "footHeight": 6.696144E-05
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Attack",
+      "sample": 2,
+      "footHeight": -3.31975752E-06
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Attack",
+      "sample": 3,
+      "footHeight": 0.0003327671
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Attack",
+      "sample": 4,
+      "footHeight": -1.36788E-09
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Hit",
+      "sample": 0,
+      "footHeight": -0.0032519286
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Hit",
+      "sample": 1,
+      "footHeight": -0.005150189
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Hit",
+      "sample": 2,
+      "footHeight": -0.0101122223
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Hit",
+      "sample": 3,
+      "footHeight": -0.006868017
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Hit",
+      "sample": 4,
+      "footHeight": -0.0009620773
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Death",
+      "sample": 0,
+      "footHeight": 6.1118044E-10
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Death",
+      "sample": 1,
+      "footHeight": -0.000255533028
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Death",
+      "sample": 2,
+      "footHeight": 0.07198425
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Death",
+      "sample": 3,
+      "footHeight": -0.012824106
+    },
+    {
+      "kind": "BurrowHunter",
+      "state": "Death",
+      "sample": 4,
+      "footHeight": 7.1057E-08
+    }
+  ]
+}

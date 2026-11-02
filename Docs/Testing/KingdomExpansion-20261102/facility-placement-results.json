@@ -1,0 +1,270 @@
+{
+  "checks": 35,
+  "failures": [],
+  "samples": [
+    {
+      "scene": "SampleScene",
+      "chapter": 2,
+      "wave": 2,
+      "target": "relay-terminal",
+      "position": "(19.00, -9.73, 15.00)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 6,
+      "wave": 1,
+      "target": "relay-terminal",
+      "position": "(15.61, -12.13, -50.66)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 7,
+      "wave": 1,
+      "target": "友方中继 A",
+      "position": "(19.00, -9.73, 15.00)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 7,
+      "wave": 1,
+      "target": "友方中继 B",
+      "position": "(36.79, -9.73, 17.03)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 7,
+      "wave": 3,
+      "target": "relay-terminal",
+      "position": "(19.00, -9.73, 15.00)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 9,
+      "wave": 3,
+      "target": "relay-terminal",
+      "position": "(19.00, -9.73, 15.00)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 10,
+      "wave": 2,
+      "target": "友方中继 A",
+      "position": "(15.61, -12.13, -50.66)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 10,
+      "wave": 2,
+      "target": "友方中继 B",
+      "position": "(34.79, -12.13, -45.97)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 11,
+      "wave": 2,
+      "target": "友方中继 A",
+      "position": "(19.00, -9.73, 15.00)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 11,
+      "wave": 2,
+      "target": "友方中继 B",
+      "position": "(36.79, -9.73, 17.03)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 12,
+      "wave": 2,
+      "target": "友方中继 A",
+      "position": "(46.00, -8.83, 54.00)",
+      "blockers": []
+    },
+    {
+      "scene": "SampleScene",
+      "chapter": 12,
+      "wave": 2,
+      "target": "友方中继 B",
+      "position": "(66.00, -8.80, 54.00)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 13,
+      "wave": 3,
+      "target": "relay-terminal",
+      "position": "(-10.00, 12.63, -15.00)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 14,
+      "wave": 3,
+      "target": "炮击目标 · 友方中继",
+      "position": "(-8.70, 12.75, 74.55)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 15,
+      "wave": 2,
+      "target": "炮击目标 · 友方中继",
+      "position": "(115.00, 12.75, -43.00)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 16,
+      "wave": 2,
+      "target": "relay-terminal",
+      "position": "(-11.86, 12.75, -47.59)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 17,
+      "wave": 1,
+      "target": "炮击目标 · 友方中继",
+      "position": "(-11.47, 12.80, -44.61)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 17,
+      "wave": 2,
+      "target": "relay-terminal",
+      "position": "(-11.47, 12.80, -44.61)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 17,
+      "wave": 3,
+      "target": "友方中继 A",
+      "position": "(11.70, 13.50, -74.46)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 17,
+      "wave": 3,
+      "target": "友方中继 B",
+      "position": "(30.14, 12.77, -84.60)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 18,
+      "wave": 2,
+      "target": "炮击目标 · 友方中继",
+      "position": "(-42.21, 12.75, -139.97)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 19,
+      "wave": 3,
+      "target": "友方中继 A",
+      "position": "(-93.08, 13.19, -233.11)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 19,
+      "wave": 3,
+      "target": "友方中继 B",
+      "position": "(-68.30, 13.13, -220.62)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 20,
+      "wave": 1,
+      "target": "友方中继 A",
+      "position": "(-8.70, 12.75, 74.55)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 20,
+      "wave": 1,
+      "target": "友方中继 B",
+      "position": "(8.44, 12.75, 79.86)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 20,
+      "wave": 2,
+      "target": "炮击目标 · 友方中继",
+      "position": "(-8.70, 12.75, 74.55)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 21,
+      "wave": 2,
+      "target": "炮击目标 · 友方中继",
+      "position": "(64.00, 12.75, -243.00)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 22,
+      "wave": 1,
+      "target": "炮击目标 · 友方中继",
+      "position": "(64.00, 12.75, -243.00)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 22,
+      "wave": 3,
+      "target": "友方中继 A",
+      "position": "(64.00, 12.75, -243.00)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 22,
+      "wave": 3,
+      "target": "友方中继 B",
+      "position": "(84.00, 12.75, -242.10)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 23,
+      "wave": 2,
+      "target": "友方中继 A",
+      "position": "(-93.08, 13.19, -233.11)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 23,
+      "wave": 2,
+      "target": "友方中继 B",
+      "position": "(-68.30, 13.13, -220.62)",
+      "blockers": []
+    },
+    {
+      "scene": "KingdomBattle",
+      "chapter": 24,
+      "wave": 2,
+      "target": "relay-terminal",
+      "position": "(-10.00, 12.63, -15.00)",
+      "blockers": []
+    }
+  ]
+}

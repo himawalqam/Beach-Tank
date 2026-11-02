@@ -1224,7 +1224,7 @@ Transform:
   m_GameObject: {fileID: 33383887}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 27, y: -12.070001, z: -18}
+  m_LocalPosition: {x: 29.530174, y: -12.125081, z: -19.611898}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1815,7 +1815,7 @@ Transform:
   m_GameObject: {fileID: 49193031}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 66, y: -12.070001, z: -40}
+  m_LocalPosition: {x: 66, y: -12.12032, z: -40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7365,7 +7365,7 @@ Transform:
   m_GameObject: {fileID: 210070933}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 55, y: -8.77, z: 78}
+  m_LocalPosition: {x: 46.034245, y: -8.820848, z: 77.21562}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7632,7 +7632,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4293391608
-  m_fontColor: {r: 0.88235295, g: 0.7882353, b: 0.6117647, a: 1}
+  m_fontColor: {r: 0.9647059, g: 0.9372549, b: 0.8666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12792,7 +12792,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waterZone: {fileID: 865059736}
   optics: {fileID: 986150449}
-  fogColor: {r: 0.035, g: 0.28, b: 0.35, a: 1}
 --- !u!1 &333990382
 GameObject:
   m_ObjectHideFlags: 0
@@ -14111,7 +14110,7 @@ Transform:
   m_GameObject: {fileID: 353937003}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 78, y: -10.598834, z: 57}
+  m_LocalPosition: {x: 73.16431, y: -8.780466, z: 49.409477}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18883,8 +18882,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -55, y: -55}
-  m_SizeDelta: {x: 70, y: 70}
+  m_AnchoredPosition: {x: -76, y: -76}
+  m_SizeDelta: {x: 112, y: 112}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &483554117
 MonoBehaviour:
@@ -18916,7 +18915,7 @@ MonoBehaviour:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
-  m_RaycastPadding: {x: -5, y: -5, z: -5, w: -5}
+  m_RaycastPadding: {x: -0, y: -0, z: -0, w: -0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
@@ -27458,7 +27457,7 @@ Transform:
   m_GameObject: {fileID: 705570894}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13, y: -9.512566, z: 6}
+  m_LocalPosition: {x: -13, y: -9.416912, z: 6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -28151,7 +28150,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -242, y: -55}
+  m_AnchoredPosition: {x: -278, y: -55}
   m_SizeDelta: {x: 228, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &719525339
@@ -37061,7 +37060,18 @@ MonoBehaviour:
     - {x: 33, y: -12.070001, z: -54}
     - {x: 13, y: -12.070001, z: -52}
     - {x: 48, y: -12.070001, z: -50}
+    facilityPoints:
+    - {x: 15.614754, y: -12.125081, z: -50.661034}
+    - {x: 34.78817, y: -12.125081, z: -45.97323}
+    - {x: 27, y: -12.125081, z: -28}
+    playerEntry: {x: 27, y: -12.125081, z: -57}
+    hasPlayerEntry: 1
+    convoyPoints: []
     gates:
+    - {fileID: 1473911767}
+    - {fileID: 49193033}
+    - {fileID: 33383889}
+    bossGates:
     - {fileID: 1473911767}
     - {fileID: 49193033}
     - {fileID: 33383889}
@@ -37077,7 +37087,18 @@ MonoBehaviour:
     - {x: 47, y: -9.67, z: 24}
     - {x: 25, y: -9.802945, z: 10}
     - {x: 46, y: -9.67, z: 32}
+    facilityPoints:
+    - {x: 19, y: -9.7250805, z: 15}
+    - {x: 36.78817, y: -9.7250805, z: 17.026772}
+    - {x: 29, y: -9.61529, z: 35}
+    playerEntry: {x: 29, y: -10.580868, z: 6}
+    hasPlayerEntry: 1
+    convoyPoints: []
     gates:
+    - {fileID: 705570896}
+    - {fileID: 2054550167}
+    - {fileID: 1564198244}
+    bossGates:
     - {fileID: 705570896}
     - {fileID: 2054550167}
     - {fileID: 1564198244}
@@ -37093,7 +37114,18 @@ MonoBehaviour:
     - {x: 43, y: -8.77, z: 70}
     - {x: 62, y: -8.77, z: 78}
     - {x: 71, y: -8.77, z: 68}
+    facilityPoints:
+    - {x: 46, y: -8.825081, z: 54}
+    - {x: 66, y: -8.797092, z: 54}
+    - {x: 56, y: -8.825081, z: 74}
+    playerEntry: {x: 56, y: -8.875375, z: 45}
+    hasPlayerEntry: 1
+    convoyPoints: []
     gates:
+    - {fileID: 2069499986}
+    - {fileID: 353937005}
+    - {fileID: 210070935}
+    bossGates:
     - {fileID: 2069499986}
     - {fileID: 353937005}
     - {fileID: 210070935}
@@ -37101,6 +37133,7 @@ MonoBehaviour:
   alternateBossGate: {fileID: 998794514}
   bridgeEscapePoints: []
   rescueVesselPoint: {fileID: 0}
+  chapterRoutes: []
 --- !u!4 &853160616
 Transform:
   m_ObjectHideFlags: 0
@@ -48311,13 +48344,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1116878934}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.101960786, g: 0.2, b: 0.23921569, a: 0.88235295}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -48350,7 +48383,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1116878934}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -66573,7 +66606,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -242, y: -55}
+  m_AnchoredPosition: {x: -278, y: -55}
   m_SizeDelta: {x: 252, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1429960058
@@ -67268,7 +67301,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4293391608
-  m_fontColor: {r: 0.88235295, g: 0.7882353, b: 0.6117647, a: 1}
+  m_fontColor: {r: 0.9647059, g: 0.9372549, b: 0.8666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -68435,7 +68468,7 @@ Transform:
   m_GameObject: {fileID: 1473911765}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8, y: -11.803939, z: -42}
+  m_LocalPosition: {x: -8, y: -11.755268, z: -42}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -72269,7 +72302,7 @@ Transform:
   m_GameObject: {fileID: 1564198242}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 33, y: -8.927867, z: 44}
+  m_LocalPosition: {x: 33, y: -8.966026, z: 44}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -93079,7 +93112,7 @@ Transform:
   m_GameObject: {fileID: 2054550165}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 64, y: -9.67, z: 19}
+  m_LocalPosition: {x: 64, y: -9.723297, z: 19}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -93686,13 +93719,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2065456015}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.101960786, g: 0.2, b: 0.23921569, a: 0.88235295}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -93725,7 +93758,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2065456015}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -94081,7 +94114,7 @@ Transform:
   m_GameObject: {fileID: 2069499984}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 31, y: -8.77, z: 58}
+  m_LocalPosition: {x: 31, y: -8.825081, z: 58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

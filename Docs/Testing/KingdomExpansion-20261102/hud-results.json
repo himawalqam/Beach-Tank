@@ -1,17 +1,6 @@
 {
   "checks": 18,
-  "failures": [
-    "(960, 540) ConvoyIntercept/0 overflowing: <b>射击车体/侧引擎 · 逃逸或超时即失败</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩74米 · 射击侧引擎减速</color></size>",
-    "(960, 540) BatterySiege/0 overflowing: <b>橙弱点打断/金核心输出 · 中继毁或超时失败</b>\n<size=72%><color=#C9D8CD>指向炮1 · 8秒 · 摧毁0/2 · 友方中继120/120</color></size>",
-    "(1600, 900) ConvoyIntercept/0 overflowing: <b>射击车体/侧引擎 · 逃逸或超时即失败</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩74米 · 射击侧引擎减速</color></size>",
-    "(1600, 900) BatterySiege/0 overflowing: <b>橙弱点打断/金核心输出 · 中继毁或超时失败</b>\n<size=72%><color=#C9D8CD>指向炮1 · 8秒 · 摧毁0/2 · 友方中继120/120</color></size>",
-    "(1440, 1080) DualRelayDefense/0 overflowing: <b>保护双中继 · 任一被毁即失败</b>\n<size=72%><color=#C9D8CD>友方A 320 · B 320 · 维修剩2</color></size>",
-    "(1440, 1080) DualRelayDefense/1 overflowing: <b>保护双中继 · 靠近受损设施维修</b>\n<size=72%><color=#C9D8CD>友方A 320 · B 320 · 维修剩2</color></size>",
-    "(1440, 1080) ConvoyIntercept/0 overflowing: <b>射击车体/侧引擎 · 逃逸或超时即失败</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩74米 · 射击侧引擎减速</color></size>",
-    "(1440, 1080) ConvoyIntercept/1 overflowing: <b>拦截运输车 · 引擎击毁 0/2</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩68米 · 射击侧引擎减速</color></size>",
-    "(1440, 1080) BatterySiege/0 overflowing: <b>橙弱点打断/金核心输出 · 中继毁或超时失败</b>\n<size=72%><color=#C9D8CD>指向炮1 · 8秒 · 摧毁0/2 · 友方中继120/120</color></size>",
-    "(1440, 1080) BatterySiege/1 overflowing: <b>敌炮1 · 射击橙色弱点打断</b>\n<size=72%><color=#C9D8CD>指向炮1 · 7秒 · 摧毁0/2 · 友方中继120/120</color></size>"
-  ],
+  "failures": [],
   "samples": [
     {
       "size": "(960, 540)",
@@ -19,23 +8,23 @@
       "state": 0,
       "fontSize": 36.0,
       "overflowing": false,
-      "text": "<b>保护双中继 · 任一被毁即失败</b>\n<size=72%><color=#C9D8CD>友方A 320 · B 320 · 维修剩2</color></size>"
+      "text": "<b>双中继 · 毁一即败</b>\n<size=72%><color=#C9D8CD>友方A320 B320 · 维修2</color></size>"
     },
     {
       "size": "(960, 540)",
       "kind": "DualRelayDefense",
       "state": 1,
-      "fontSize": 33.55,
+      "fontSize": 36.0,
       "overflowing": false,
-      "text": "<b>保护双中继 · 靠近受损设施维修</b>\n<size=72%><color=#C9D8CD>友方A 320 · B 320 · 维修剩2</color></size>"
+      "text": "<b>双中继受损可维修</b>\n<size=72%><color=#C9D8CD>友方A320 B320 · 维修2</color></size>"
     },
     {
       "size": "(960, 540)",
       "kind": "ConvoyIntercept",
       "state": 0,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>射击车体/侧引擎 · 逃逸或超时即失败</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩74米 · 射击侧引擎减速</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>打引擎减速，阻止逃逸</b>\n<size=72%><color=#C9D8CD>耐久400 · 出口74m</color></size>"
     },
     {
       "size": "(960, 540)",
@@ -43,23 +32,23 @@
       "state": 1,
       "fontSize": 36.0,
       "overflowing": false,
-      "text": "<b>拦截运输车 · 引擎击毁 0/2</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩68米 · 射击侧引擎减速</color></size>"
+      "text": "<b>截停运输车 · 引擎0/2</b>\n<size=72%><color=#C9D8CD>耐久400 · 出口68m</color></size>"
     },
     {
       "size": "(960, 540)",
       "kind": "BatterySiege",
       "state": 0,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>橙弱点打断/金核心输出 · 中继毁或超时失败</b>\n<size=72%><color=#C9D8CD>指向炮1 · 8秒 · 摧毁0/2 · 友方中继120/120</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>打橙弱点 → 集火金核</b>\n<size=72%><color=#C9D8CD>中继毁/超时即败 · 拆两炮</color></size>"
     },
     {
       "size": "(960, 540)",
       "kind": "BatterySiege",
       "state": 1,
-      "fontSize": 34.9,
+      "fontSize": 36.0,
       "overflowing": false,
-      "text": "<b>敌炮1 · 射击橙色弱点打断</b>\n<size=72%><color=#C9D8CD>指向炮1 · 7秒 · 摧毁0/2 · 友方中继120/120</color></size>"
+      "text": "<b>炮1充能 · 打橙弱点</b>\n<size=72%><color=#C9D8CD>中继120/120 · 毁0/2 · 炮1 7秒</color></size>"
     },
     {
       "size": "(1600, 900)",
@@ -67,23 +56,23 @@
       "state": 0,
       "fontSize": 36.0,
       "overflowing": false,
-      "text": "<b>保护双中继 · 任一被毁即失败</b>\n<size=72%><color=#C9D8CD>友方A 320 · B 320 · 维修剩2</color></size>"
+      "text": "<b>双中继 · 毁一即败</b>\n<size=72%><color=#C9D8CD>友方A320 B320 · 维修2</color></size>"
     },
     {
       "size": "(1600, 900)",
       "kind": "DualRelayDefense",
       "state": 1,
-      "fontSize": 33.55,
+      "fontSize": 36.0,
       "overflowing": false,
-      "text": "<b>保护双中继 · 靠近受损设施维修</b>\n<size=72%><color=#C9D8CD>友方A 320 · B 320 · 维修剩2</color></size>"
+      "text": "<b>双中继受损可维修</b>\n<size=72%><color=#C9D8CD>友方A320 B320 · 维修2</color></size>"
     },
     {
       "size": "(1600, 900)",
       "kind": "ConvoyIntercept",
       "state": 0,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>射击车体/侧引擎 · 逃逸或超时即失败</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩74米 · 射击侧引擎减速</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>打引擎减速，阻止逃逸</b>\n<size=72%><color=#C9D8CD>耐久400 · 出口74m</color></size>"
     },
     {
       "size": "(1600, 900)",
@@ -91,71 +80,71 @@
       "state": 1,
       "fontSize": 36.0,
       "overflowing": false,
-      "text": "<b>拦截运输车 · 引擎击毁 0/2</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩68米 · 射击侧引擎减速</color></size>"
+      "text": "<b>截停运输车 · 引擎0/2</b>\n<size=72%><color=#C9D8CD>耐久400 · 出口68m</color></size>"
     },
     {
       "size": "(1600, 900)",
       "kind": "BatterySiege",
       "state": 0,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>橙弱点打断/金核心输出 · 中继毁或超时失败</b>\n<size=72%><color=#C9D8CD>指向炮1 · 8秒 · 摧毁0/2 · 友方中继120/120</color></size>"
-    },
-    {
-      "size": "(1600, 900)",
-      "kind": "BatterySiege",
-      "state": 1,
-      "fontSize": 34.9,
+      "fontSize": 36.0,
       "overflowing": false,
-      "text": "<b>敌炮1 · 射击橙色弱点打断</b>\n<size=72%><color=#C9D8CD>指向炮1 · 7秒 · 摧毁0/2 · 友方中继120/120</color></size>"
+      "text": "<b>打橙弱点 → 集火金核</b>\n<size=72%><color=#C9D8CD>中继毁/超时即败 · 拆两炮</color></size>"
+    },
+    {
+      "size": "(1600, 900)",
+      "kind": "BatterySiege",
+      "state": 1,
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>炮1充能 · 打橙弱点</b>\n<size=72%><color=#C9D8CD>中继120/120 · 毁0/2 · 炮1 7秒</color></size>"
     },
     {
       "size": "(1440, 1080)",
       "kind": "DualRelayDefense",
       "state": 0,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>保护双中继 · 任一被毁即失败</b>\n<size=72%><color=#C9D8CD>友方A 320 · B 320 · 维修剩2</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>双中继 · 毁一即败</b>\n<size=72%><color=#C9D8CD>友方A320 B320 · 维修2</color></size>"
     },
     {
       "size": "(1440, 1080)",
       "kind": "DualRelayDefense",
       "state": 1,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>保护双中继 · 靠近受损设施维修</b>\n<size=72%><color=#C9D8CD>友方A 320 · B 320 · 维修剩2</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>双中继受损可维修</b>\n<size=72%><color=#C9D8CD>友方A320 B320 · 维修2</color></size>"
     },
     {
       "size": "(1440, 1080)",
       "kind": "ConvoyIntercept",
       "state": 0,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>射击车体/侧引擎 · 逃逸或超时即失败</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩74米 · 射击侧引擎减速</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>打引擎减速，阻止逃逸</b>\n<size=72%><color=#C9D8CD>耐久400 · 出口74m</color></size>"
     },
     {
       "size": "(1440, 1080)",
       "kind": "ConvoyIntercept",
       "state": 1,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>拦截运输车 · 引擎击毁 0/2</b>\n<size=72%><color=#C9D8CD>车体 400 · 出口剩68米 · 射击侧引擎减速</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>截停运输车 · 引擎0/2</b>\n<size=72%><color=#C9D8CD>耐久400 · 出口68m</color></size>"
     },
     {
       "size": "(1440, 1080)",
       "kind": "BatterySiege",
       "state": 0,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>橙弱点打断/金核心输出 · 中继毁或超时失败</b>\n<size=72%><color=#C9D8CD>指向炮1 · 8秒 · 摧毁0/2 · 友方中继120/120</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>打橙弱点 → 集火金核</b>\n<size=72%><color=#C9D8CD>中继毁/超时即败 · 拆两炮</color></size>"
     },
     {
       "size": "(1440, 1080)",
       "kind": "BatterySiege",
       "state": 1,
-      "fontSize": 30.0,
-      "overflowing": true,
-      "text": "<b>敌炮1 · 射击橙色弱点打断</b>\n<size=72%><color=#C9D8CD>指向炮1 · 7秒 · 摧毁0/2 · 友方中继120/120</color></size>"
+      "fontSize": 36.0,
+      "overflowing": false,
+      "text": "<b>炮1充能 · 打橙弱点</b>\n<size=72%><color=#C9D8CD>中继120/120 · 毁0/2 · 炮1 7秒</color></size>"
     }
   ]
 }

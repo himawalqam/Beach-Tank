@@ -258,7 +258,8 @@ public static class BeachStoryCatalog
     {
         int stage = StageIndex(wave);
         string speaker = stage == 1 ? "灯塔联络员" : "港口领航员";
-        if (chapter == 11 && wave == 1) return speaker + "：先射导能核解除护盾，再截停运输车。";
+        if (chapter == 11 && wave == 1) return speaker + "：打坏运输车侧面引擎拖慢它，赶在抵达出口前截停。";
+        if (chapter == 13 && wave == 1) return speaker + "：导能守卫会支援同伴，先射它的蓝色导能核；沿岸护送船只。";
         if (chapter == 15 && wave == 1) return speaker + "：命中攻城炮可打断充能，避开红圈。";
         if (chapter == 19 && wave == 1) return speaker + "：离开潜袭红圈，抓住出土后的空隙。";
         var objective = BeachStageCatalog.Get(chapter, wave);

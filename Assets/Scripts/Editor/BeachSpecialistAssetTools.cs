@@ -88,6 +88,7 @@ public static class BeachSpecialistAssetTools
         RequireEditMode();
         Scene scene = SceneManager.GetActiveScene();
         if (!scene.IsValid() || !scene.isLoaded) throw new InvalidOperationException("No loaded active scene.");
+        if (scene.name != BeachSceneFlow.KingdomScene) throw new InvalidOperationException("Specialist models belong only to KingdomBattle.");
         EnemyDirector[] directors = scene.GetRootGameObjects()
             .SelectMany(root => root.GetComponentsInChildren<EnemyDirector>(true)).ToArray();
         if (directors.Length != 1) throw new InvalidOperationException("Expected one EnemyDirector in active scene: " + scene.path);
@@ -147,6 +148,7 @@ public static class BeachSpecialistAssetTools
             model.transform.localRotation = Quaternion.identity;
             model.transform.localScale = Vector3.one;
             SetLayer(model, root.layer);
+            FindClip(definition, definition.Clips[0]).SampleAnimation(model, 0f);
             Bounds initial = LocalBounds(root.transform, model);
             float dimension = Mathf.Max(initial.size.x, Mathf.Max(initial.size.y, initial.size.z));
             if (dimension < 0.001f) throw new InvalidOperationException("Model bounds are empty: " + definition.Model);
@@ -162,6 +164,8 @@ public static class BeachSpecialistAssetTools
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             animator.runtimeAnimatorController = CreateController(definition, model);
+            var controller = (AnimatorController)animator.runtimeAnimatorController;
+            ((AnimationClip)controller.layers[0].stateMachine.defaultState.motion).SampleAnimation(model, 0f);
             foreach (Animator other in root.GetComponentsInChildren<Animator>(true))
             {
                 if (other == animator) continue;
@@ -231,6 +235,33 @@ public static class BeachSpecialistAssetTools
         bool found = false;
         foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
         {
+            if (renderer is SkinnedMeshRenderer skin)
+            {
+                var mesh = new Mesh();
+                try
+                {
+                    skin.BakeMesh(mesh, false);
+                    // BakeMesh already includes lossy scale; applying TransformPoint would scale it twice.
+                    foreach (Vector3 vertex in mesh.vertices)
+                    {
+                        Vector3 point = root.InverseTransformPoint(skin.transform.position + skin.transform.rotation * vertex);
+                        if (!found)
+                        {
+                            bounds = new Bounds(point, Vector3.zero);
+                            found = true;
+                        }
+                        else
+                        {
+                            bounds.Encapsulate(point);
+                        }
+                    }
+                }
+                finally
+                {
+                    Object.DestroyImmediate(mesh);
+                }
+                continue;
+            }
             Bounds local = renderer.localBounds;
             for (int corner = 0; corner < 8; corner++)
             {
@@ -304,6 +335,7 @@ public static class BeachSpecialistAssetTools
         AnimatorStateMachine machine = controller.layers[0].stateMachine;
         for (int i = 0; i < States.Length; i++)
         {
+            FindClip(definition, definition.Clips[0]).SampleAnimation(model, 0f);
             AnimationClip authored = definition.Clips[i].Length > 0 ? Object.Instantiate(FindClip(definition, definition.Clips[i]))
                 : CreateRigReaction(model, States[i] == "Death");
             authored.name = definition.Kind + "_" + States[i];
@@ -313,6 +345,7 @@ public static class BeachSpecialistAssetTools
             settings.loopTime = i < 2;
             settings.loopBlend = i < 2;
             AnimationUtility.SetAnimationClipSettings(authored, settings);
+            if (!definition.Hover) GroundMotion(model, authored);
             AnimationClip clip = WriteAsset(authored, Output + "/" + authored.name + ".anim");
             AnimatorState state = machine.states.Select(child => child.state).FirstOrDefault(candidate => candidate.name == States[i]);
             if (state == null) state = machine.AddState(States[i], new Vector3(240f, 60f + i * 65f));
@@ -327,6 +360,34 @@ public static class BeachSpecialistAssetTools
         EditorUtility.SetDirty(controller);
         AssetDatabase.SaveAssetIfDirty(controller);
         return controller;
+    }
+
+    private static void GroundMotion(GameObject model, AnimationClip clip)
+    {
+        var skin = model.GetComponentsInChildren<SkinnedMeshRenderer>(true).First(renderer => renderer.rootBone != null);
+        Transform motionRoot = skin.rootBone;
+        while (motionRoot.parent != model.transform && motionRoot.parent != null)
+        {
+            motionRoot = motionRoot.parent;
+        }
+        string path = AnimationUtility.CalculateTransformPath(motionRoot, model.transform);
+        var vertical = new AnimationCurve();
+        int frames = Mathf.Max(1, Mathf.CeilToInt(clip.length * 30f));
+        float worldScale = model.transform.lossyScale.y;
+        for (int frame = 0; frame <= frames; frame++)
+        {
+            float time = clip.length * frame / frames;
+            clip.SampleAnimation(model, time);
+            Bounds body = LocalBounds(model.transform.parent, model);
+            vertical.AddKey(time, motionRoot.localPosition.y - body.min.y / worldScale);
+        }
+        for (int key = 0; key < vertical.length; key++)
+        {
+            AnimationUtility.SetKeyLeftTangentMode(vertical, key, AnimationUtility.TangentMode.Linear);
+            AnimationUtility.SetKeyRightTangentMode(vertical, key, AnimationUtility.TangentMode.Linear);
+        }
+        // Only the common skeleton's vertical translation changes; all authored joint poses remain intact.
+        clip.SetCurve(path, typeof(Transform), "m_LocalPosition.y", vertical);
     }
 
     private static AnimationClip CreateRigReaction(GameObject model, bool death)

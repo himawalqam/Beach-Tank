@@ -212,7 +212,9 @@ public sealed partial class BeachChapterMission
         }
         else
         {
+            if (!TryFacilityPoint(0, out Vector3 facilityPoint)) return;
             taskPoints.Add(OperationProp("relay-terminal", 0, "撤离装置", false, false));
+            taskPoints[0].position = facilityPoint;
             taskFacility = taskPoints[0].gameObject.AddComponent<Health>();
             taskFacility.SetEncounterMaxHealth(360f);
             var body = taskPoints[0].gameObject.AddComponent<BoxCollider>();

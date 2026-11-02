@@ -258,7 +258,7 @@ public sealed partial class BeachChapterMission
 
     private Vector3 OperationPoint(int index)
     {
-        Vector3 desired = townLayout != null ? townLayout.ObjectivePoint(stage.Region, index) : stageOrigin + new Vector3(index * 5f, 0f, 8f);
+        Vector3 desired = townLayout != null ? townLayout.ObjectivePoint(RouteRegion, index) : stageOrigin + new Vector3(index * 5f, 0f, 8f);
         NavMeshHit hit;
         NavMeshHit origin;
         var path = new NavMeshPath();
