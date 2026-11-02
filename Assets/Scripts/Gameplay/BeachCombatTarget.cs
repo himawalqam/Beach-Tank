@@ -16,9 +16,15 @@ public sealed class BeachCombatTarget : MonoBehaviour
     private Renderer[] bodyRenderers;
     private MaterialPropertyBlock tint;
     private Color? currentColor;
+    private string feedback;
+    private float feedbackRemaining;
+    private float attackedRemaining;
 
     public bool Friendly { get; private set; }
     public Health Health => health;
+    public string Title => (Friendly ? "[友方] " : "[敌方] ") + title;
+    public string State => feedbackRemaining > 0f ? feedback : state;
+    public bool UnderAttack => attackedRemaining > 0f;
 
     public void Initialize(Health target, bool friendly, string name, Material material, TMP_FontAsset font)
     {
@@ -56,6 +62,7 @@ public sealed class BeachCombatTarget : MonoBehaviour
             label.color = friendly ? new Color(0.55f, 1f, 0.95f) : new Color(1f, 0.82f, 0.35f);
         }
         health.OnHealthChanged += RefreshHealth;
+        health.OnTakeDamageEvent += OnDamage;
         SetState("");
         RefreshHealth(1f);
     }
@@ -86,13 +93,40 @@ public sealed class BeachCombatTarget : MonoBehaviour
         }
     }
 
+    public void ShowFeedback(string value)
+    {
+        feedback = value;
+        feedbackRemaining = 2f;
+        RefreshLabel();
+    }
+
+    public void ClearFeedback()
+    {
+        feedbackRemaining = 0f;
+        RefreshLabel();
+    }
+
+    // Driven by the owning mission clock, so pause freezes transient feedback too.
+    public void Tick(float delta)
+    {
+        bool wasVisible = feedbackRemaining > 0f;
+        feedbackRemaining = Mathf.Max(0f, feedbackRemaining - delta);
+        attackedRemaining = Mathf.Max(0f, attackedRemaining - delta);
+        if (wasVisible && feedbackRemaining == 0f) RefreshLabel();
+    }
+
+    private void OnDamage(float amount)
+    {
+        attackedRemaining = 2f;
+    }
+
     private void RefreshHealth(float fraction)
     {
         if (bar != null)
         {
             bar.SetPosition(0, new Vector3(-halfWidth, barHeight, 0f));
             bar.SetPosition(1, new Vector3(-halfWidth + halfWidth * 2f * Mathf.Clamp01(fraction), barHeight, 0f));
-            Color color = Friendly ? new Color(0.25f, 0.95f, 0.85f) : new Color(1f, 0.7f, 0.2f);
+            Color color = currentColor ?? (Friendly ? new Color(0.25f, 0.95f, 0.85f) : new Color(1f, 0.7f, 0.2f));
             bar.startColor = bar.endColor = color;
         }
         RefreshLabel();
@@ -101,7 +135,7 @@ public sealed class BeachCombatTarget : MonoBehaviour
     private void RefreshLabel()
     {
         if (label == null || health == null) return;
-        label.text = title + "  " + Mathf.CeilToInt(health.CurrentHealth) + (string.IsNullOrEmpty(state) ? "" : "\n" + state);
+        label.text = Title + "  " + Mathf.CeilToInt(health.CurrentHealth) + (string.IsNullOrEmpty(State) ? "" : "\n" + State);
     }
 
     private void LateUpdate()
@@ -115,6 +149,10 @@ public sealed class BeachCombatTarget : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (health != null) health.OnHealthChanged -= RefreshHealth;
+        if (health != null)
+        {
+            health.OnHealthChanged -= RefreshHealth;
+            health.OnTakeDamageEvent -= OnDamage;
+        }
     }
 }

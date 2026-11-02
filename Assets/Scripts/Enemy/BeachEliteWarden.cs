@@ -16,7 +16,7 @@ public sealed partial class BeachEliteController
         var node = Part("Damageable external conduit", PrimitiveType.Sphere, new Vector3(0f, 1.75f, 0f), Vector3.one * 0.75f, true);
         nodeCollider = node.GetComponent<Collider>();
         nodeRenderer = node.GetComponent<Renderer>();
-        var glow = Resources.Load<Material>("BeachAdventure/AbilityGlow");
+        var glow = conduitMaterial != null ? conduitMaterial : Resources.Load<Material>("BeachAdventure/AbilityGlow");
         if (glow != null) nodeRenderer.sharedMaterial = glow;
         nodeHealth = node.AddComponent<Health>();
         nodeHealth.SetEncounterMaxHealth(38f);
@@ -94,7 +94,7 @@ public sealed partial class BeachEliteController
             var line = root.AddComponent<LineRenderer>();
             line.useWorldSpace = true;
             line.positionCount = 2;
-            line.widthMultiplier = 0.075f;
+            line.widthMultiplier = 0.12f;
             line.sharedMaterial = Resources.Load<Material>("BeachAdventure/AbilityGlow");
             line.startColor = line.endColor = new Color(0.35f, 0.9f, 1f);
             line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;

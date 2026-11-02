@@ -568,7 +568,14 @@ public sealed class BeachRunController : MonoBehaviour
         combat.ApplyRunStats(run, progress.Mastery(EquippedWeapon));
         combat.ResetAmmoForRun();
         playerHealth.ResetHealth();
-        player.ResetForRun(startPosition, startRotation);
+        Vector3 entry = startPosition;
+        if (!run.IsTacticalPrototype && chapterMission != null && chapterMission.Layout != null
+            && chapterMission.Layout.TryGetChapterEntry(selectedChapter, out Vector3 chapterEntry))
+        {
+            entry = chapterEntry;
+        }
+
+        player.ResetForRun(entry, startRotation);
         if (waterRefuge != null)
         {
             waterRefuge.ResetForRun();

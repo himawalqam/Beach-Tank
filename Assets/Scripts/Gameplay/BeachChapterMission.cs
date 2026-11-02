@@ -57,6 +57,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     private int stageWave;
 
     private int RouteRegion => townLayout != null ? townLayout.RegionFor(chapter.Id, stageWave) : stageWave;
+    public BeachTownLayout Layout => townLayout;
 
     private readonly List<EnemyAI> defenders = new List<EnemyAI>();
     private Light sun;

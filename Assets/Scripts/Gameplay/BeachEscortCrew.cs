@@ -5,6 +5,7 @@ using UnityEngine;
 /// </summary>
 public sealed class BeachEscortCrew : MonoBehaviour
 {
+    private const float WalkStrideMeters = 1.1f;
     private static readonly string[] ArmNames = { "LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand" };
     private readonly GameObject[] sailors = new GameObject[3];
     private readonly GameObject[] cargo = new GameObject[3];
@@ -96,9 +97,15 @@ public sealed class BeachEscortCrew : MonoBehaviour
             if (sailors[i] == null) continue;
             float local = Mathf.Clamp01((progress - i * 0.12f) / 0.68f);
             var actor = sailors[i].transform;
-            var clip = local > 0f && local < 1f ? walk : idle;
-            if (clip != null) clip.SampleAnimation(sailors[i], animationClock % clip.length);
-            actor.position = Vector3.Lerp(starts[i], destinations[i], local);
+            Vector3 position = Vector3.Lerp(starts[i], destinations[i], local);
+            bool moving = (position - actor.position).sqrMagnitude > 0.00000001f && local < 1f;
+            var clip = moving ? walk : idle;
+            // The escort clock can pause or seek; stride follows the route's actual displacement.
+            float sampleTime = moving && walk != null
+                ? Vector3.Distance(starts[i], position) / WalkStrideMeters * walk.length
+                : animationClock;
+            if (clip != null && clip.length > 0f) clip.SampleAnimation(sailors[i], sampleTime % clip.length);
+            actor.position = position;
             if (direction.sqrMagnitude > 0.01f) actor.rotation = Quaternion.LookRotation(direction);
             if (cargo[i] != null && local < 1f)
             {

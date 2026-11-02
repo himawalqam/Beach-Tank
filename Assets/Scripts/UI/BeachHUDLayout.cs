@@ -77,7 +77,7 @@ public sealed class BeachHUDLayout : MonoBehaviour
         lastStacked = stacked;
         lastGuidance = showGuidance;
         lastSize = safe.rect.size;
-        float missionWidth = Mathf.Min(664f, Mathf.Max(440f, lastSize.x - 800f));
+        float missionWidth = Mathf.Min(664f, Mathf.Max(560f, lastSize.x - 800f));
         float missionX = Mathf.Min(0f, lastSize.x * 0.5f - 424f - missionWidth * 0.5f);
         Vector2 top = new Vector2(0.5f, 1);
         Box(hud.Find("WaveBackdrop"), top, new Vector2(missionX, -18f - height * 0.5f), new Vector2(missionWidth, height));

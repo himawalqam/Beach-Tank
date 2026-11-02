@@ -15,15 +15,22 @@ public sealed class BeachBatteryCycle
     public const float WindupSeconds = 5f;
     public const float CoolingSeconds = 6f;
     public const float ReloadSeconds = 1f;
+    private readonly float windupDuration;
+    private readonly float coolingDuration;
+    private readonly float reloadDuration;
 
     public BeachBatteryPhase Phase { get; private set; }
     public float Remaining { get; private set; }
     public int ShotsFired { get; private set; }
     public int Interruptions { get; private set; }
     public bool CoreExposed => Phase == BeachBatteryPhase.Cooling;
+    public float WindupDuration => windupDuration;
 
-    public BeachBatteryCycle(float arrivalDelay)
+    public BeachBatteryCycle(float arrivalDelay, bool firstLesson = false)
     {
+        windupDuration = firstLesson ? 7f : WindupSeconds;
+        coolingDuration = firstLesson ? 9f : CoolingSeconds;
+        reloadDuration = firstLesson ? 4f : ReloadSeconds;
         Phase = BeachBatteryPhase.Arrival;
         Remaining = Math.Max(0f, arrivalDelay);
     }
@@ -33,7 +40,7 @@ public sealed class BeachBatteryCycle
         if (Phase != BeachBatteryPhase.Windup) return false;
         Interruptions++;
         Phase = BeachBatteryPhase.Cooling;
-        Remaining = CoolingSeconds;
+        Remaining = coolingDuration;
         return true;
     }
 
@@ -55,18 +62,18 @@ public sealed class BeachBatteryCycle
                 case BeachBatteryPhase.Arrival:
                 case BeachBatteryPhase.Reload:
                     Phase = BeachBatteryPhase.Windup;
-                    Remaining = WindupSeconds;
+                    Remaining = windupDuration;
                     onWindup?.Invoke();
                     break;
                 case BeachBatteryPhase.Windup:
                     ShotsFired++;
                     Phase = BeachBatteryPhase.Cooling;
-                    Remaining = CoolingSeconds;
+                    Remaining = coolingDuration;
                     onShot?.Invoke();
                     break;
                 case BeachBatteryPhase.Cooling:
                     Phase = BeachBatteryPhase.Reload;
-                    Remaining = ReloadSeconds;
+                    Remaining = reloadDuration;
                     break;
                 default:
                     return;

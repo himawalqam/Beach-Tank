@@ -18,8 +18,15 @@ public sealed partial class BeachChapterMission
     private void BeginCombatObjective()
     {
         var points = new Vector3[5];
+        var convoyPoints = townLayout != null && stage.CombatObjective == BeachCombatObjectiveKind.ConvoyIntercept
+            ? townLayout.Stage(RouteRegion).convoyPoints : null;
         for (int i = 0; i < points.Length; i++)
         {
+            if (convoyPoints != null && convoyPoints.Length >= 2)
+            {
+                points[i] = convoyPoints[i % convoyPoints.Length];
+                continue;
+            }
             points[i] = ProjectObjective(i);
             for (int attempt = 0; attempt < 32; attempt++)
             {
@@ -41,7 +48,8 @@ public sealed partial class BeachChapterMission
         }
 
         combatScenario = new BeachCombatScenario(stage.CombatObjective, missionRoot.transform, playerHealth, enemies,
-            index => points[Mathf.Clamp(index, 0, points.Length - 1)], SpawnModel, objectiveMarkerMaterial, objectiveFont, stage.Seconds);
+            index => points[Mathf.Clamp(index, 0, points.Length - 1)], SpawnModel, objectiveMarkerMaterial, objectiveFont, stage.Seconds,
+            chapter.Id == 14 && stageWave == 3);
         combatEntry = combatScenario.ObjectivePosition;
         combatObjectiveArmed = false;
         combatSalvageGranted = false;

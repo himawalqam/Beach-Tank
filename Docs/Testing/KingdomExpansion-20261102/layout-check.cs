@@ -1,0 +1,15 @@
+if (EditorApplication.isPlaying) throw new Exception("EditMode required");
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "KingdomBattle") throw new Exception("KingdomBattle must be active");
+var roots = scene.GetRootGameObjects();
+var arena = roots.SelectMany(r => r.GetComponentsInChildren<ArenaBoundary>(true)).Single();
+var layout = roots.SelectMany(r => r.GetComponentsInChildren<BeachTownLayout>(true)).Single();
+var failures = new System.Collections.Generic.List<string>();
+Action<bool, string> check = (ok, message) => { if (!ok) failures.Add(message); };
+check(arena.Contains(new Vector3(0f, 13f, 80f)), "Northern camp must be inside playable boundary");
+check(arena.Contains(new Vector3(-80f, 13f, -210f)), "Southern village must be inside playable boundary");
+check(arena.Contains(new Vector3(90f, 13f, -210f)), "Southern riverbay must be inside playable boundary");
+check(layout.Regions.Length >= 7, "World must author at least seven distinct mission regions");
+check(layout.RegionFor(14, 1) != layout.RegionFor(17, 1), "Northern chapter and city-market chapter must not reuse the same region");
+if (failures.Count > 0) throw new Exception(string.Join("\n", failures));
+return "5 layout expansion checks passed";

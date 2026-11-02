@@ -90,7 +90,8 @@ public class EnemyDirector : MonoBehaviour
         return habitat == null || population < habitat.PopulationLimit;
     }
 
-    private int RouteRegion => stageDefinition != null && stageDefinition.Region > 0 ? stageDefinition.Region : stageWave;
+    private int RouteRegion => townLayout != null ? townLayout.RegionFor(chapter, stageWave)
+        : stageDefinition != null && stageDefinition.Region > 0 ? stageDefinition.Region : stageWave;
 
     public event System.Action<EnemyAI, BeachEncounterRole> MissionEnemySpawned;
 
@@ -506,11 +507,12 @@ public class EnemyDirector : MonoBehaviour
 
         encounterRunning = true;
         encounterSuspended = false;
-        entryGates = GetComponentsInChildren<BeachSpawnGate>();
-        if (entryGates.Length == 0)
+        var sceneGates = new List<BeachSpawnGate>();
+        foreach (var root in gameObject.scene.GetRootGameObjects())
         {
-            entryGates = FindObjectsOfType<BeachSpawnGate>();
+            sceneGates.AddRange(root.GetComponentsInChildren<BeachSpawnGate>());
         }
+        entryGates = sceneGates.ToArray();
 
         System.Array.Sort(entryGates, (a, b) => string.CompareOrdinal(a.title, b.title));
         if (chapter >= 19 && mission != null && mission.UsesAuthoredEntries && townLayout != null)

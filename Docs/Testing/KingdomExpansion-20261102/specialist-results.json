@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "ConduitWarden",
+    "states": 5,
+    "emptyStates": 0,
+    "unmatchedBindings": [],
+    "hp": 95.0,
+    "dedicated": true,
+    "primitiveParts": 0
+  },
+  {
+    "kind": "SiegeBomber",
+    "states": 5,
+    "emptyStates": 0,
+    "unmatchedBindings": [],
+    "hp": 110.0,
+    "dedicated": true,
+    "primitiveParts": 0
+  },
+  {
+    "kind": "BurrowHunter",
+    "states": 5,
+    "emptyStates": 0,
+    "unmatchedBindings": [],
+    "hp": 100.0,
+    "dedicated": true,
+    "primitiveParts": 0
+  }
+]

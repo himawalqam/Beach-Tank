@@ -4,6 +4,8 @@ using UnityEngine.AI;
 public sealed partial class BeachEliteController
 {
     private const float BurrowRadius = 2.7f;
+    private Vector3 burrowOrigin;
+    private LineRenderer burrowTrail;
 
     private void TickBurrow(float delta)
     {
@@ -30,6 +32,7 @@ public sealed partial class BeachEliteController
         if (phase == BeachEliteCycle.Travelling)
         {
             ai.BossActionStop();
+            ShowBurrowTrail(1f - cycle.Remaining / 0.55f);
             if (!expired) return;
             NavMeshHit ground;
             // Revalidate the locked endpoint; there is never a damaging swept charge path.
@@ -79,10 +82,33 @@ public sealed partial class BeachEliteController
 
         lockedTarget = target;
         lockedPoint = endpoint;
+        burrowOrigin = GroundPoint(transform.position);
         cycle.Begin(BeachEliteCycle.Windup, 1.3f);
         ai.BeginSkillTell();
         BeachAttackWarning.Show(ref warning, transform, lockedPoint, BurrowRadius, true);
         BeachAttackWarning.Show(ref originWarning, transform, GroundPoint(transform.position), 1f, false);
+    }
+
+    private void ShowBurrowTrail(float progress)
+    {
+        if (warning == null) return;
+        if (burrowTrail == null)
+        {
+            var trail = new GameObject("Underground disturbance trail");
+            trail.transform.SetParent(warning.transform, false);
+            burrowTrail = trail.AddComponent<LineRenderer>();
+            burrowTrail.useWorldSpace = true;
+            burrowTrail.positionCount = 2;
+            burrowTrail.widthMultiplier = 0.55f;
+            burrowTrail.sharedMaterial = Resources.Load<Material>("BeachAdventure/AbilityGlow");
+            burrowTrail.startColor = new Color(0.9f, 0.55f, 0.16f, 0.35f);
+            burrowTrail.endColor = new Color(1f, 0.8f, 0.3f, 0.9f);
+            burrowTrail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+
+        burrowTrail.enabled = true;
+        burrowTrail.SetPosition(0, Vector3.Lerp(burrowOrigin, lockedPoint, Mathf.Clamp01(progress - 0.2f)) + Vector3.up * 0.1f);
+        burrowTrail.SetPosition(1, Vector3.Lerp(burrowOrigin, lockedPoint, Mathf.Clamp01(progress)) + Vector3.up * 0.1f);
     }
 
     private bool TryBurrowPoint(Health target, out Vector3 point)

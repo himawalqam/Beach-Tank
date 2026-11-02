@@ -8,6 +8,10 @@ using UnityEngine.AI;
 [DisallowMultipleComponent]
 public sealed partial class BeachEliteController : MonoBehaviour
 {
+    [SerializeField]
+    private bool dedicatedVisuals;
+    [SerializeField]
+    private Material conduitMaterial;
     private EnemyAI ai;
     private Health health;
     private Health encounterPlayerHealth;
@@ -37,6 +41,7 @@ public sealed partial class BeachEliteController : MonoBehaviour
     public bool WarningActive => warning != null && warning.gameObject.activeSelf;
     public Health NodeHealth => nodeHealth;
     public int SupportCount => supportCount;
+    public bool UsesDedicatedVisuals => dedicatedVisuals;
 
     private void Awake()
     {
@@ -186,6 +191,12 @@ public sealed partial class BeachEliteController : MonoBehaviour
         decorations.SetParent(transform, false);
         Vector3 scale = transform.lossyScale;
         decorations.localScale = new Vector3(1f / Mathf.Max(0.001f, Mathf.Abs(scale.x)), 1f / Mathf.Max(0.001f, Mathf.Abs(scale.y)), 1f / Mathf.Max(0.001f, Mathf.Abs(scale.z)));
+        if (dedicatedVisuals)
+        {
+            if (kind == BeachEnemyKind.ConduitWarden) BuildNode();
+            return;
+        }
+
         if (kind == BeachEnemyKind.ConduitWarden)
         {
             Part("Fork mast left", PrimitiveType.Cube, new Vector3(-0.7f, 0.65f, 0f), new Vector3(0.18f, 1.8f, 0.22f));

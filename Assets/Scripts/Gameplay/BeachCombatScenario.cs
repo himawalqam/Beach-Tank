@@ -20,6 +20,7 @@ public sealed class BeachCombatScenario : IDisposable
 {
     private sealed class Battery
     {
+        public int number;
         public Health core;
         public Health weakpoint;
         public BeachCombatTarget coreMarker;
@@ -28,18 +29,21 @@ public sealed class BeachCombatScenario : IDisposable
         public LineRenderer telegraph;
         public Action onShot;
         public Action onWindup;
+        public BeachBatteryPhase shownPhase;
     }
 
     private const float ArrivalGrace = 4f;
     private static readonly Color FriendlyColor = new Color(0.25f, 0.95f, 0.85f);
     private static readonly Color DangerColor = new Color(1f, 0.35f, 0.12f);
     private static readonly Color ExposedColor = new Color(1f, 0.85f, 0.25f);
+    private static readonly Collider[] ConvoyObstacles = new Collider[32];
     private readonly Health player;
     private readonly Transform root;
     private readonly Func<string, Vector3, Quaternion, GameObject> spawnModel;
     private readonly Material markerMaterial;
     private readonly TMP_FontAsset font;
     private readonly List<Health> targets = new List<Health>();
+    private readonly List<BeachCombatTarget> markers = new List<BeachCombatTarget>();
     private readonly List<Health> relays = new List<Health>(2);
     private readonly List<BeachCombatTarget> relayMarkers = new List<BeachCombatTarget>(2);
     private readonly List<Battery> batteries = new List<Battery>(2);
@@ -59,6 +63,9 @@ public sealed class BeachCombatScenario : IDisposable
     private bool disposed;
     private bool artilleryDamage;
     private float repairCooldown;
+    private readonly bool firstBatteryLesson;
+    private string feedback;
+    private float feedbackRemaining;
 
     public BeachCombatObjectiveKind Kind { get; }
     public bool ObjectiveComplete { get; private set; }
@@ -66,10 +73,18 @@ public sealed class BeachCombatScenario : IDisposable
     public bool HasFailed => !string.IsNullOrEmpty(FailureReason);
     public float Remaining => Mathf.Max(0f, duration - elapsed);
     public float Elapsed => elapsed;
+    public int RepairsRemaining => repairs;
+    public int BrokenEngines => brokenEngines;
+    public string ObjectiveHelp => Kind == BeachCombatObjectiveKind.DualRelayDefense
+        ? "保护友方中继 A、B 到倒计时结束，任一被毁即失败。靠近受损中继 5 米内互动修复70耐久；共2次，间隔10秒。"
+        : Kind == BeachCombatObjectiveKind.ConvoyIntercept
+            ? "射击敌方运输车；两个侧引擎可分别击毁，每个减速25%并削减车体70耐久。沿橙线撤离，抵达出口或拦截超时即失败。"
+            : "摧毁两座敌方炮台并保护友方中继。橙色充能弱点仅充能时可伤，击破会打断并打开金色核心；炮击后核心也会打开。闭合装甲免伤；中继被毁或100秒内未摧毁双炮即失败。";
     public int DestroyedTargets
     {
         get
         {
+            if (disposed) return 0;
             if (Kind == BeachCombatObjectiveKind.ConvoyIntercept) return transport != null && transport.IsDead ? 1 : 0;
             int dead = 0;
             for (int i = 0; i < batteries.Count; i++) if (batteries[i].core.IsDead) dead++;
@@ -84,6 +99,7 @@ public sealed class BeachCombatScenario : IDisposable
     {
         get
         {
+            if (disposed) return 0f;
             if (Kind == BeachCombatObjectiveKind.DualRelayDefense)
             {
                 float lowest = 1f;
@@ -104,13 +120,15 @@ public sealed class BeachCombatScenario : IDisposable
         Func<string, Vector3, Quaternion, GameObject> modelFactory,
         Material material = null,
         TMP_FontAsset objectiveFont = null,
-        float seconds = 75f)
+        float seconds = 75f,
+        bool firstLesson = false)
     {
         Kind = kind;
         player = playerHealth;
         spawnModel = modelFactory;
         markerMaterial = material;
         font = objectiveFont;
+        firstBatteryLesson = firstLesson && kind == BeachCombatObjectiveKind.BatterySiege;
         var container = new GameObject("Combat objective " + kind);
         root = container.transform;
         root.SetParent(parent, false);
@@ -137,6 +155,7 @@ public sealed class BeachCombatScenario : IDisposable
     {
         get
         {
+            if (disposed) return Vector3.zero;
             if (Kind == BeachCombatObjectiveKind.ConvoyIntercept && transport != null) return transport.transform.position;
             if (Kind == BeachCombatObjectiveKind.DualRelayDefense && relays.Count > 0)
             {
@@ -165,19 +184,26 @@ public sealed class BeachCombatScenario : IDisposable
     {
         get
         {
+            if (disposed) return default;
             if (ObjectiveComplete) return new BeachMissionPrompt("目标完成", "下一阶段", "危险解除", int.MaxValue);
             if (HasFailed) return new BeachMissionPrompt(FailureReason, "行动失败", "", int.MaxValue - 1);
             if (Kind == BeachCombatObjectiveKind.DualRelayDefense)
-                return new BeachMissionPrompt("保护两座中继 · 优先击退进攻者", "中继 A / B", RelayStatus(), 0);
+                return new BeachMissionPrompt(elapsed < 8f ? "双中继 · 毁一即败" : "双中继受损可维修", "友方中继 A / B", RelayStatus(), 0);
             if (Kind == BeachCombatObjectiveKind.ConvoyIntercept)
-                return new BeachMissionPrompt(elapsed < ArrivalGrace ? "准备拦截运输车" : "射击运输车 · 打爆侧面引擎减速", "敌方运输车",
-                    "耐久 " + HealthValue(transport) + " · 路程 " + Mathf.FloorToInt(ConvoyProgress * 100f) + "%", brokenEngines);
+                return new BeachMissionPrompt(elapsed < 8f ? "打引擎减速，阻止逃逸" : "截停运输车 · 引擎" + brokenEngines + "/2", "敌方运输车",
+                    "耐久" + HealthValue(transport) + " · 出口" + Mathf.CeilToInt(convoyDistance - convoyTravelled) + "m"
+                    + (brokenEngines > 0 ? " · 减速" + brokenEngines * 25 + "%" : ""), brokenEngines);
             Battery focus = FocusBattery();
             bool windup = focus != null && focus.cycle.Phase == BeachBatteryPhase.Windup;
             bool exposed = focus != null && focus.cycle.CoreExposed;
-            return new BeachMissionPrompt(windup ? "射击橙色弱点 · 打断炮击" : exposed ? "核心已开 · 集火炮台" : "准备迎击下一轮炮击",
-                "岸防炮 " + Mathf.Min(2, DestroyedTargets + 1) + "/2", "已摧毁 " + DestroyedTargets + "/2 · 中继 " + HealthValue(siegeRelay),
-                DestroyedTargets * 4 + (windup ? 1 : exposed ? 2 : 0));
+            int number = focus != null ? focus.number : 1;
+            string action = feedbackRemaining > 0f ? feedback : elapsed < 8f
+                ? "打橙弱点 → 集火金核"
+                : "炮" + number + (windup ? "充能 · 打橙弱点" : exposed ? "开放 · 打金核心" : "闭甲 · 等待充能");
+            return new BeachMissionPrompt(action, "敌方炮台 " + number + "/2",
+                elapsed < 8f ? "中继毁/超时即败 · 拆两炮"
+                    : "中继" + HealthValue(siegeRelay) + "/120 · 毁" + DestroyedTargets + "/2 · 炮" + number
+                    + " " + (focus != null ? Mathf.CeilToInt(focus.cycle.Remaining) : 0) + "秒", number * 10 + (windup ? 1 : exposed ? 2 : 0));
         }
     }
 
@@ -197,12 +223,17 @@ public sealed class BeachCombatScenario : IDisposable
         float before = elapsed;
         elapsed += delta;
         repairCooldown = Mathf.Max(0f, repairCooldown - delta);
+        feedbackRemaining = Mathf.Max(0f, feedbackRemaining - delta);
+        for (int i = 0; i < markers.Count; i++)
+        {
+            markers[i].Tick(delta);
+        }
         if (Kind == BeachCombatObjectiveKind.DualRelayDefense)
         {
             for (int i = 0; i < relays.Count; i++)
             {
                 if (relays[i].IsDead) { Fail("中继 " + (i == 0 ? "A" : "B") + " 被摧毁"); return; }
-                relayMarkers[i].SetState(elapsed < ArrivalGrace ? "准备防守" : "保护目标");
+                relayMarkers[i].SetState((relayMarkers[i].UnderAttack ? "受攻击！ · " : "保护目标 · ") + RepairStatus(relays[i]));
             }
             if (elapsed >= duration) Complete();
         }
@@ -256,6 +287,20 @@ public sealed class BeachCombatScenario : IDisposable
         return null;
     }
 
+    private string RepairStatus(Health relay)
+    {
+        if (relay.CurrentHealth >= relay.MaxHealth) return "耐久完好 · 维修剩" + repairs;
+        if (repairs <= 0) return "维修次数耗尽";
+        if (repairCooldown > 0f) return "维修冷却" + Mathf.CeilToInt(repairCooldown) + "秒 · 剩" + repairs;
+        return "5米内互动维修 · 剩" + repairs;
+    }
+
+    private void Feedback(string message)
+    {
+        feedback = message;
+        feedbackRemaining = 2f;
+    }
+
     private void BeginRelays(Func<int, Vector3> point)
     {
         Vector3 a = point(0);
@@ -273,16 +318,23 @@ public sealed class BeachCombatScenario : IDisposable
             GameObject relay = Model("relay-terminal", "友方中继 " + (i == 0 ? "A" : "B"), i == 0 ? a : b, 2.1f);
             Health health = AddHealth(relay, 320f, true, "中继 " + (i == 0 ? "A" : "B"), out BeachCombatTarget marker);
             health.SetMissionDamageGate(() => CanReceiveDamage);
-            health.OnDeath += RelayDestroyed;
             marker.SetColor(FriendlyColor);
             relays.Add(health);
             relayMarkers.Add(marker);
+        }
+        for (int i = 0; i < relays.Count; i++)
+        {
+            relays[i].OnDeath += RelayDestroyed;
         }
     }
 
     private void RelayDestroyed()
     {
-        if (!disposed && !ObjectiveComplete && !HasFailed) Fail("一座中继被摧毁");
+        if (disposed || ObjectiveComplete || HasFailed) return;
+        for (int i = 0; i < relays.Count; i++)
+        {
+            if (relays[i].IsDead) Fail("友方中继 " + (i == 0 ? "A" : "B") + " 被摧毁 · 行动失败");
+        }
     }
 
     private void BeginConvoy(Func<int, Vector3> point)
@@ -310,7 +362,7 @@ public sealed class BeachCombatScenario : IDisposable
             GameObject engine = Model("enemy-generator", "运输车侧面引擎 " + (i + 1), body.transform.position, 0.8f);
             engine.transform.SetParent(body.transform, false);
             engine.transform.localPosition = new Vector3(i == 0 ? -1.6f : 1.6f, 0.45f, -0.6f);
-            Health engineHealth = AddHealth(engine, 40f, false, "引擎", out BeachCombatTarget engineMarker);
+            Health engineHealth = AddHealth(engine, 40f, false, "侧引擎 " + (i + 1), out BeachCombatTarget engineMarker);
             engineHealth.SetMissionDamageGate(() => CanReceiveDamage && !transport.IsDead);
             engineMarker.SetState("击毁减速");
             engineHealth.OnDeath += () =>
@@ -349,7 +401,7 @@ public sealed class BeachCombatScenario : IDisposable
                 Vector3[] corners = path.corners;
                 float length = 0f;
                 for (int c = 1; c < corners.Length; c++) length += Vector3.Distance(corners[c - 1], corners[c]);
-                if (length <= distance || length > 125f) continue;
+                if (length <= distance || length > 125f || !ConvoyBodyFits(corners)) continue;
                 distance = length;
                 result.Clear();
                 result.AddRange(corners);
@@ -357,6 +409,30 @@ public sealed class BeachCombatScenario : IDisposable
         }
         // A very short drive would collapse into a stationary shooting objective.
         return distance >= 16f && result.Count >= 2;
+    }
+
+    private static bool ConvoyBodyFits(Vector3[] corners)
+    {
+        for (int i = 1; i < corners.Length; i++)
+        {
+            Vector3 direction = Flat(corners[i] - corners[i - 1]);
+            if (direction.sqrMagnitude < 0.001f) continue;
+            Quaternion heading = Quaternion.LookRotation(direction);
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(corners[i - 1], corners[i])));
+            for (int step = 0; step <= steps; step++)
+            {
+                Vector3 center = Vector3.Lerp(corners[i - 1], corners[i], step / (float)steps) + Vector3.up;
+                int count = Physics.OverlapBoxNonAlloc(center, new Vector3(2.1f, 0.75f, 1.9f), ConvoyObstacles,
+                    heading, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                if (count == ConvoyObstacles.Length) return false;
+                for (int collider = 0; collider < count; collider++)
+                {
+                    // Moving actors and other damageable mission props must not invalidate a fixed road.
+                    if (ConvoyObstacles[collider].GetComponentInParent<Health>() == null) return false;
+                }
+            }
+        }
+        return true;
     }
 
     private void TickConvoy(float delta)
@@ -391,26 +467,46 @@ public sealed class BeachCombatScenario : IDisposable
         GameObject relay = Model("relay-terminal", "炮击目标 · 友方中继", point(0), 2.1f);
         siegeRelay = AddHealth(relay, 120f, true, "友方中继", out BeachCombatTarget relayMarker);
         siegeRelay.SetMissionDamageGate(() => CanReceiveDamage && artilleryDamage);
-        relayMarker.SetState("最多承受三次炮击");
+        relayMarker.SetColor(FriendlyColor);
+        relayMarker.SetState("第4次炮击摧毁 · 被毁即失败");
         for (int i = 0; i < 2; i++)
         {
             int number = i + 1;
             GameObject cannon = Model("cannon", "岸防炮 " + number, point(i + 1), 3.4f);
-            var battery = new Battery { cycle = new BeachBatteryCycle(ArrivalGrace + i * 6f) };
+            var battery = new Battery
+            {
+                number = number,
+                cycle = new BeachBatteryCycle(firstBatteryLesson ? 8f + i * 10f : ArrivalGrace + i * 6f, firstBatteryLesson)
+            };
             battery.core = AddHealth(cannon, 200f, false, "炮台 " + number, out battery.coreMarker);
-            battery.core.SetMissionDamageGate(() => CanReceiveDamage && battery.cycle.CoreExposed);
+            battery.core.SetMissionDamageGate(() =>
+            {
+                if (!CanReceiveDamage) return false;
+                if (battery.cycle.CoreExposed) return true;
+                battery.coreMarker.ShowFeedback("装甲闭合 · 充能时打橙色弱点");
+                Feedback("炮" + number + "装甲 · 等橙色弱点");
+                return false;
+            });
             GameObject weak = Model("enemy-generator", "炮台 " + number + " 充能弱点", cannon.transform.position, 0.95f);
             weak.transform.SetParent(cannon.transform, false);
             // Above the chassis: the large core collider cannot conceal the interrupt target.
             float chassisTop = cannon.GetComponent<Collider>().bounds.max.y - cannon.transform.position.y;
             weak.transform.localPosition = new Vector3(0f, chassisTop + 0.25f, -0.35f);
-            battery.weakpoint = AddHealth(weak, 30f, false, "充能弱点", out battery.weakMarker);
-            battery.weakpoint.SetMissionDamageGate(() => CanReceiveDamage && !battery.core.IsDead && battery.cycle.Phase == BeachBatteryPhase.Windup);
+            battery.weakpoint = AddHealth(weak, 30f, false, "炮" + number + "充能弱点", out battery.weakMarker);
+            battery.weakpoint.SetMissionDamageGate(() =>
+            {
+                if (!CanReceiveDamage || battery.core.IsDead) return false;
+                if (battery.cycle.Phase == BeachBatteryPhase.Windup) return true;
+                battery.weakMarker.ShowFeedback("未充能 · 当前弱点免伤");
+                Feedback("炮" + number + "未充能 · 等橙点");
+                return false;
+            });
             battery.weakpoint.OnDeath += () =>
             {
                 if (!battery.cycle.Interrupt()) return;
                 battery.core.TakeDamage(35f);
                 RefreshBattery(battery);
+                if (!battery.core.IsDead) Feedback("炮" + number + "打断 · 核心开放");
             };
             battery.core.OnDeath += () =>
             {
@@ -420,6 +516,8 @@ public sealed class BeachCombatScenario : IDisposable
                 Collider collider = battery.core.GetComponent<Collider>();
                 if (collider != null) collider.enabled = false;
                 battery.coreMarker.SetState("已摧毁");
+                battery.coreMarker.SetColor(Color.gray);
+                Feedback("炮" + number + "已毁 · 转火另一炮");
                 if (DestroyedTargets == batteries.Count && batteries.Count == 2) Complete();
             };
             battery.onWindup = () =>
@@ -457,14 +555,24 @@ public sealed class BeachCombatScenario : IDisposable
     {
         bool winding = battery.cycle.Phase == BeachBatteryPhase.Windup;
         bool exposed = battery.cycle.CoreExposed;
+        if (battery.shownPhase != battery.cycle.Phase)
+        {
+            battery.shownPhase = battery.cycle.Phase;
+            battery.coreMarker.ClearFeedback();
+            battery.weakMarker.ClearFeedback();
+            if (exposed) Feedback("炮" + battery.number + "核心开放 · 集火");
+            else if (battery.cycle.Phase == BeachBatteryPhase.Reload) Feedback("炮" + battery.number + "核心关 · 装甲免伤");
+        }
         if (battery.telegraph != null)
         {
             battery.telegraph.enabled = winding && !battery.core.IsDead;
-            battery.telegraph.widthMultiplier = 0.06f + 0.18f * (1f - battery.cycle.Remaining / BeachBatteryCycle.WindupSeconds);
+            battery.telegraph.widthMultiplier = 0.06f + 0.18f * Mathf.Clamp01(1f - battery.cycle.Remaining / battery.cycle.WindupDuration);
         }
-        battery.weakMarker.SetState(winding ? "射击打断" : "等待充能");
+        battery.weakMarker.SetState(winding ? "射击打断 · 剩" + Mathf.CeilToInt(battery.cycle.Remaining) + "秒"
+            : battery.weakpoint.IsDead ? "弱点已破 · 等待重充" : "未充能 · 免伤");
         battery.weakMarker.SetColor(winding ? DangerColor : Color.gray);
-        battery.coreMarker.SetState(battery.core.IsDead ? "已摧毁" : winding ? "正在瞄准中继" : exposed ? "核心暴露 · 集火" : "护甲闭合");
+        battery.coreMarker.SetState(battery.core.IsDead ? "已摧毁" : winding ? "正在瞄准友方中继" : exposed
+            ? "金色核心开放 · 剩" + Mathf.CeilToInt(battery.cycle.Remaining) + "秒" : "装甲闭合 · 免伤");
         battery.coreMarker.SetColor(exposed ? ExposedColor : Color.gray);
     }
 
@@ -517,6 +625,7 @@ public sealed class BeachCombatScenario : IDisposable
         marker = target.AddComponent<BeachCombatTarget>();
         marker.Initialize(health, friendly, title, markerMaterial, font);
         targets.Add(health);
+        markers.Add(marker);
         return health;
     }
 
@@ -535,7 +644,8 @@ public sealed class BeachCombatScenario : IDisposable
         for (int i = 0; i < route.Count; i++) line.SetPosition(i, route[i] + Vector3.up * 0.08f);
     }
 
-    private string RelayStatus() => relays.Count < 2 ? "部署中" : "A " + HealthValue(relays[0]) + " · B " + HealthValue(relays[1]);
+    private string RelayStatus() => relays.Count < 2 ? "部署中" : "友方A" + HealthValue(relays[0]) + (relayMarkers[0].UnderAttack ? "!" : "")
+        + " B" + HealthValue(relays[1]) + (relayMarkers[1].UnderAttack ? "!" : "") + " · 维修" + repairs;
     private static string HealthValue(Health health) => health != null ? Mathf.CeilToInt(health.CurrentHealth).ToString() : "0";
     private static Vector3 Flat(Vector3 value) { value.y = 0f; return value; }
 
@@ -550,6 +660,10 @@ public sealed class BeachCombatScenario : IDisposable
     {
         if (disposed || ObjectiveComplete || HasFailed) return;
         FailureReason = reason;
+        for (int i = 0; i < batteries.Count; i++)
+        {
+            if (batteries[i].telegraph != null) batteries[i].telegraph.enabled = false;
+        }
     }
 
     public void Dispose()
