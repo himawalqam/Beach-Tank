@@ -602,7 +602,7 @@ public sealed class BeachRunUI : MonoBehaviour
 
     private void ShowRating(BeachRunModel run, bool visible)
     {
-        BeachResultPresentation.Apply(resultTitle, resultDetail, restartButton, resultAdButton, resultMenuButton, resultUpgradeButton);
+        BeachResultPresentation.Apply(resultTitle, resultDetail, restartButton, resultAdButton, resultMenuButton, resultUpgradeButton, visible);
         if (resultStars == null && visible)
         {
             resultStars = BeachStarRatingUI.Create(resultDetail.transform.parent, "ChapterStars");

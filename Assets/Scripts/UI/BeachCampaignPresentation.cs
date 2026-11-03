@@ -68,19 +68,17 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
 
     public void RefreshHub(BeachProfile currentProfile, BeachProgress progress)
     {
-        int cleared = BeachCampaignCatalog.HighestCleared(currentProfile, progress);
         if (goalTitle != null)
         {
-            goalTitle.text = "战役目标\n<size=80%>" + BeachCampaignCatalog.Goal + "</size>";
+            goalTitle.transform.parent.gameObject.SetActive(false);
         }
 
         if (actHint != null)
         {
-            actHint.text = BeachStoryCatalog.HubStatus(cleared);
-            UseStoryFont(actHint);
+            actHint.gameObject.SetActive(false);
         }
 
-        RefreshChips(hubChips, cleared);
+        SetChipParents(hubChips, false);
     }
 
     public void ShowIntro()

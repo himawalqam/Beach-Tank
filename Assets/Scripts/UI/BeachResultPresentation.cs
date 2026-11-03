@@ -8,7 +8,7 @@ public static class BeachResultPresentation
     private static readonly Color Ink = new Color32(41, 62, 72, 255);
     private static readonly Color Gold = new Color32(214, 181, 124, 255);
 
-    public static void Apply(TextMeshProUGUI title, TextMeshProUGUI detail, Button next, Button video, Button home, Button upgrade)
+    public static void Apply(TextMeshProUGUI title, TextMeshProUGUI detail, Button next, Button video, Button home, Button upgrade, bool showRating = true)
     {
         var card = title.transform.parent;
         var surface = Resources.Load<Sprite>("BeachCoastalKit/Surface");
@@ -31,6 +31,8 @@ public static class BeachResultPresentation
         title.fontSizeMin = 30f;
         title.enableAutoSizing = true;
         title.fontStyle = FontStyles.Bold;
+        title.alignment = TextAlignmentOptions.Center;
+        title.margin = Vector4.zero;
         BeachUILayout.Region(title.rectTransform, new Vector2(0.06f, 0.865f), new Vector2(0.94f, 0.98f));
         detail.color = Ink;
         detail.fontSize = detail.fontSizeMax = 32f;
@@ -38,7 +40,12 @@ public static class BeachResultPresentation
         detail.enableAutoSizing = true;
         detail.lineSpacing = 12f;
         detail.alignment = TextAlignmentOptions.Center;
-        BeachUILayout.Region(detail.rectTransform, new Vector2(0.07f, 0.31f), new Vector2(0.93f, 0.49f));
+        detail.enableWordWrapping = true;
+        detail.overflowMode = TextOverflowModes.Ellipsis;
+        detail.margin = Vector4.zero;
+        Vector2 detailMin = new Vector2(0.07f, showRating ? 0.31f : 0.35f);
+        Vector2 detailMax = new Vector2(0.93f, showRating ? 0.49f : 0.81f);
+        BeachUILayout.Region(detail.rectTransform, detailMin, detailMax);
         Style(next, surface, Gold, Ink, font);
         Style(video, surface, BeachShopPresentation.Sea, BeachShopPresentation.Paper, font);
         Style(home, surface, BeachShopPresentation.Sea, BeachShopPresentation.Paper, font);

@@ -235,9 +235,10 @@ public sealed class BeachProgress
             return false;
         }
 
-        if (coins || index == 4)
+        if (coins)
         {
-            if (!TrySpendCoins(BeachWeaponCatalog.CoinCost(index))) return false;
+            int price = BeachWeaponCatalog.CoinCost(index);
+            if (price <= 0 || !TrySpendCoins(price)) return false;
         }
         else if (!TrySpendCrystals(BeachWeaponCatalog.Cost(index))) return false;
         WeaponMask |= 1 << index;

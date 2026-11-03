@@ -24,6 +24,7 @@ public sealed class BeachHUDLayout : MonoBehaviour
     private BeachRunUI view;
     private bool lastStacked;
     private bool lastGuidance;
+    private bool lastCommunication;
     private float missionHeight = -1f;
     private Vector2 lastSize;
 
@@ -56,6 +57,8 @@ public sealed class BeachHUDLayout : MonoBehaviour
         bool stacked = boss != null && escort != null && boss.activeSelf && escort.activeSelf;
         bool showGuidance = view != null && view.HasTutorialGuidance && guidance != null && guidance.gameObject.activeSelf
             && !string.IsNullOrEmpty(guidance.text);
+        bool showMemory = memory != null && memory.gameObject.activeInHierarchy;
+        bool showCommunication = showMemory || stage != null && stage.gameObject.activeInHierarchy;
         if (guidance != null)
         {
             guidance.enabled = showGuidance;
@@ -67,15 +70,19 @@ public sealed class BeachHUDLayout : MonoBehaviour
 
         if (stageGroup != null)
         {
-            stageGroup.alpha = 1f;
+            stageGroup.alpha = showMemory ? 0f : 1f;
         }
-        float targetHeight = 112f + (showGuidance ? 34f : 0f);
+        float taskHeight = 112f + (showGuidance ? 34f : 0f);
+        const float communicationHeight = 92f;
+        float targetHeight = taskHeight + (showCommunication ? communicationHeight + 12f : 0f);
         float height = Application.isPlaying ? StepMissionHeight(missionHeight, targetHeight, Time.unscaledDeltaTime) : targetHeight;
         bool heightChanged = height != missionHeight;
         missionHeight = height;
-        if (safe.rect.size == lastSize && stacked == lastStacked && showGuidance == lastGuidance && !heightChanged) return;
+        if (safe.rect.size == lastSize && stacked == lastStacked && showGuidance == lastGuidance
+            && showCommunication == lastCommunication && !heightChanged) return;
         lastStacked = stacked;
         lastGuidance = showGuidance;
+        lastCommunication = showCommunication;
         lastSize = safe.rect.size;
         float missionWidth = Mathf.Min(664f, Mathf.Max(560f, lastSize.x - 800f));
         float missionX = Mathf.Min(0f, lastSize.x * 0.5f - 424f - missionWidth * 0.5f);
@@ -84,6 +91,10 @@ public sealed class BeachHUDLayout : MonoBehaviour
         Box(hud.Find("Wave"), top, new Vector2(missionX + missionWidth * 0.5f - 62f, -42), new Vector2(80, 36));
         Box(hud.Find("Encounter"), top, new Vector2(missionX - 48f, -75), new Vector2(missionWidth - 144, 98));
         Box(hud.Find("Guidance"), top, new Vector2(missionX, -145), new Vector2(missionWidth - 44, 34));
+        var communicationPosition = new Vector2(missionX, -18f - taskHeight - 6f - communicationHeight * 0.5f);
+        var communicationSize = new Vector2(missionWidth - 24f, communicationHeight);
+        Box(memory, top, communicationPosition, communicationSize);
+        Box(stage, top, communicationPosition, communicationSize);
         float dock = Mathf.Min(606f, lastSize.x * 0.40f);
         float leftWidth = (dock - 14f) * 0.46f;
         float rightWidth = (dock - 14f) * 0.54f;
@@ -182,6 +193,9 @@ public sealed class BeachHUDLayout : MonoBehaviour
             var label = banner.GetComponentInChildren<TextMeshProUGUI>(true);
             if (label == null) continue;
             TaskText(label.transform, font, 21f, new Color32(246, 239, 221, 255));
+            label.enableWordWrapping = true;
+            label.margin = new Vector4(12f, 6f, 12f, 6f);
+            label.raycastTarget = false;
             BeachUILayout.Region(label.rectTransform, Vector2.zero, Vector2.one);
         }
     }

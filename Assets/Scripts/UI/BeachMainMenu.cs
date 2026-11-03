@@ -13,6 +13,12 @@ public sealed class BeachMainMenu : MonoBehaviour
     [SerializeField]
     private GameObject home;
     [SerializeField]
+    private UnityEngine.UI.Image lobbyBackground;
+    [SerializeField]
+    private Sprite courtyardBackground;
+    [SerializeField]
+    private Sprite kingdomBackground;
+    [SerializeField]
     private GameObject characterPanel;
     [SerializeField]
     private GameObject adPanel;
@@ -333,6 +339,12 @@ public sealed class BeachMainMenu : MonoBehaviour
 
     private void Render()
     {
+        Sprite background = chapter <= 14 ? courtyardBackground : kingdomBackground;
+        if (lobbyBackground != null && background != null && lobbyBackground.sprite != background)
+        {
+            lobbyBackground.sprite = background;
+        }
+
         if (campaignUI != null)
         {
             campaignUI.RefreshHub(profile, progress);
@@ -344,7 +356,7 @@ public sealed class BeachMainMenu : MonoBehaviour
             buildVersionLabel.gameObject.SetActive(developer);
             if (developer)
             {
-                buildVersionLabel.text = "V" + Application.version + " · 开发者版本\n角色武器关卡全开放";
+                buildVersionLabel.text = "V" + Application.version + " · 开发版";
             }
         }
 
@@ -367,13 +379,13 @@ public sealed class BeachMainMenu : MonoBehaviour
         }
 
         BeachChapterDefinition definition = BeachChapterCatalog.Get(chapter);
-        chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title + "\n<size=78%>" + definition.Memory + "</size>";
+        chapterDetail.text = "第 " + chapter + " 章 · " + definition.Title;
         if (chapterMenu != null)
         {
             var entry = chapterMenu.Find(chapter);
             if (entry != null)
             {
-                chapterDetail.text = "第 " + entry.id + " 章 · " + entry.title + "\n<size=78%>" + definition.Memory + "</size>";
+                chapterDetail.text = "第 " + entry.id + " 章 · " + entry.title;
             }
 
             startButton.GetComponentInChildren<TextMeshProUGUI>().text = "出击\n<size=75%>第 " + chapter.ToString("00") + " 章</size>";

@@ -83,9 +83,9 @@ public static class BeachWeaponCatalog
 
     public static string MasteryDescription(int index, int level) => level >= 3 ? "熟练度已满级" : index == IronGuard ? (level == 0 ? "弹匣 +12" : level == 1 ? "换弹时间 -15%" : "震荡压制改为连续命中2发") : index == 4 ? (level == 0 ? "弹匣 +4" : level == 1 ? "换弹时间 -15%" : "电荷保持时间 +1秒") : index == 1 ? (level == 0 ? "弹匣 +8" : level == 1 ? "移动散布降低" : "连续 8 发命中触发补射") : index == 2 ? (level == 0 ? "弹丸 +1" : level == 1 ? "换弹时间 -20%" : "近距 6 弹丸命中触发冲击波") : index == 3 ? (level == 0 ? "再穿透一个敌人" : level == 1 ? "瞄准弱点收益" : "击杀后 4 秒换弹加速") : (level == 0 ? "后坐反馈 -25%" : level == 1 ? "瞄准收益提高" : "连续 4 发精准命中获得换弹加速");
 
-    public static int Cost(int index) => index == 1 ? 2 : index == 2 ? 4 : index == 3 ? 3 : 0;
+    public static int Cost(int index) => index == 1 ? 2 : index == 2 ? 4 : index == 3 || index == 4 ? 3 : 0;
 
-    public static int CoinCost(int index) => BeachEconomy.CoinPrice(index == 1 ? 300 : index == 2 ? 500 : index == 3 ? 400 : index == 4 ? 1200 : 0);
+    public static int CoinCost(int index) => BeachEconomy.CoinPrice(index == 1 ? 300 : index == 2 ? 500 : index == 3 ? 400 : 0);
 
     public static int SoundIndex(int index) => index == 3 || index == IronGuard ? 0 : Mathf.Clamp(index, 0, 2);
 

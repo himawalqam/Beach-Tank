@@ -288,7 +288,11 @@ public sealed class BeachShopUI : MonoBehaviour
             string status;
             if (k < 100)
             {
-                status = current == k ? "当前武器" : owned ? "已解锁" : BeachWeaponCatalog.CoinCost(k) + " 金币" + (BeachWeaponCatalog.Cost(k) > 0 ? " / " + BeachWeaponCatalog.Cost(k) + " 海晶" : "");
+                int coinPrice = BeachWeaponCatalog.CoinCost(k);
+                int crystalPrice = BeachWeaponCatalog.Cost(k);
+                string price = coinPrice > 0 ? coinPrice + " 金币" + (crystalPrice > 0 ? " / " + crystalPrice + " 海晶" : "")
+                    : crystalPrice + " 海晶";
+                status = current == k ? "当前武器" : owned ? "已解锁" : price;
             }
             else if (k < 200)
             {

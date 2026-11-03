@@ -290,8 +290,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
             bool unlocked = entry.id <= unlockedId;
             // Locked cards still receive drags; their click callback refuses selection.
             cards[i].interactable = true;
-            cardLabels[i].text = "<b>" + entry.title + "</b>\n<size=74%>"
-                + BeachChapterCatalog.Get(entry.id).Memory + "</size>";
+            cardLabels[i].text = "<b>" + entry.title + "</b>";
             Type(cardLabels[i], 31, 24, TextAlignmentOptions.MidlineLeft);
             Region(cardLabels[i].transform, 0.07f, 0.065f, 0.93f, 0.325f);
             var number = Label(cards[i].transform, "ChapterNumber", cardLabels[i]);
@@ -301,7 +300,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
             number.color = !unlocked ? Muted : Ink;
             Region(number.transform, 0.07f, 0.79f, 0.35f, 0.965f);
             var status = Label(cards[i].transform, "ChapterState", cardLabels[i]);
-            status.text = !unlocked ? "通关 " + (entry.id - 1).ToString("00") + " 章开启" : entry.id == selectedId ? "当前航线" : entry.id < unlockedId ? "可重玩" : "可挑战";
+            status.text = unlocked ? "" : "未解锁";
             Type(status, 21, 18, TextAlignmentOptions.MidlineRight);
             status.color = entry.id == selectedId ? Gold : Muted;
             Region(status.transform, 0.35f, 0.82f, 0.93f, 0.94f);
@@ -338,8 +337,7 @@ public sealed class BeachChapterMenu : MonoBehaviour
         }
 
         var chosen = Find(selectedId);
-        detailLabel.text = chosen == null ? "选择出击章节" : "<b>第 " + chosen.id.ToString("00") + " 章 · " + chosen.title
-            + "</b>\n<size=78%>" + BeachChapterCatalog.Get(chosen.id).Briefing + "</size>\n<size=68%>通关获星 · 二星 60 / 三星 85 分 · 奖励 26 / 39 / 60 金币 · 重玩仅补差额</size>";
+        detailLabel.text = chosen == null ? "选择出击章节" : "第 " + chosen.id.ToString("00") + " 章 · " + chosen.title;
         if (confirmButton != null)
         {
             confirmButton.interactable = chosen != null && chosen.id <= unlockedId;
