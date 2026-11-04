@@ -39,3 +39,9 @@ PASS User_stylized_Player.prefab pulse=0.080 sticky=0.080
 PASS User_tactical_Player.prefab pulse=0.000 sticky=0.000
 PASS User_yong_Player.prefab pulse=0.160 sticky=0.164
 PASS compatible character coverage = 11
+PASS slot 2 sticky gun prefab exists
+PASS slot 2 pose markers present
+PASS slot 2 tail reach 0.220 m (expect ~0.22)
+PASS slot 2 left grip z 0.160 (expect ~0.16)
+PASS slot 2 muzzle z 0.209 (expect ~0.209)
+PASS slot 2 right hand contact z -0.140 (expect -0.14)

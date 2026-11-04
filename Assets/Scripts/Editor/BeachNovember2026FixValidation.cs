@@ -28,6 +28,7 @@ public static class BeachNovember2026FixValidation
         ValidateEconomy();
         ValidateChargeHud();
         ValidateCharacterOffsets();
+        ValidateStickyGunGeometry();
 
         lines.Insert(0, failures == 0 ? "PASS 2026-11-04 fixes" : "FAIL " + failures + " checks");
         Directory.CreateDirectory("Docs/Testing/2026-11-04");
@@ -99,5 +100,44 @@ public static class BeachNovember2026FixValidation
             count++;
         }
         Check(count >= 10, "compatible character coverage = " + count);
+    }
+
+    /// <summary>
+    /// 2026-11-04 追加：潮汐黏爆炮（slot 2）枪托过长导致穿模。
+    /// 根因是枪托相对右手握持点后移 0.386m（折跃脉冲枪仅 0.22m），枪身几何需前移 0.166m，
+    /// 使枪托后移量收敛到与 slot 1 一致，左手握把同步向枪口方向推 0.08m。
+    /// </summary>
+    private static void ValidateStickyGunGeometry()
+    {
+        const string slot2Path = "Assets/Gameplay/Weapons/CoastalDemo/CoralShotgun.prefab";
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(slot2Path);
+        Check(prefab != null, "slot 2 sticky gun prefab exists");
+
+        if (prefab == null) return;
+
+        var model = prefab.transform.Find("Model");
+        var grip = prefab.transform.Find("LeftHandGrip");
+        var muzzle = prefab.transform.Find("Muzzle");
+        var contact = prefab.transform.Find("RightHandContact");
+        Check(model != null && grip != null && muzzle != null && contact != null, "slot 2 pose markers present");
+
+        if (model == null || grip == null || muzzle == null || contact == null) return;
+
+        var mesh = model.GetComponentInChildren<MeshFilter>().sharedMesh;
+        float tail = model.localPosition.z + mesh.bounds.min.z * model.localScale.z;
+        float tailReach = contact.localPosition.z - tail; // 枪托相对右手握持点的后移量
+
+        // 平移枪身后，枪托后移量应从 0.386 收敛到 ≈0.22（与 slot 1 一致）
+        Check(Mathf.Abs(tailReach - 0.22f) < 0.03f,
+            "slot 2 tail reach " + tailReach.ToString("F3") + " m (expect ~0.22)");
+        // 左手握把已向枪口方向推 0.08m（z 从 0.08 -> 0.16）
+        Check(Mathf.Abs(grip.localPosition.z - 0.16f) < 0.01f,
+            "slot 2 left grip z " + grip.localPosition.z.ToString("F3") + " (expect ~0.16)");
+        // 枪口标记保持不动，射程视觉起点不受平移影响
+        Check(Mathf.Abs(muzzle.localPosition.z - 0.209f) < 0.02f,
+            "slot 2 muzzle z " + muzzle.localPosition.z.ToString("F3") + " (expect ~0.209)");
+        // 右手握持点保持 -0.14 不变（右手仍是锚点）
+        Check(Mathf.Abs(contact.localPosition.z + 0.14f) < 0.01f,
+            "slot 2 right hand contact z " + contact.localPosition.z.ToString("F3") + " (expect -0.14)");
     }
 }
