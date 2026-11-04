@@ -1890,8 +1890,8 @@ MonoBehaviour:
   leftHandGrip: {fileID: 4055152981698598738}
   weaponPositionOffset: {x: 0.0033657323, y: 0.051512476, z: 0.08067371}
   weaponRotationOffset: {x: 327.7359, y: 345.75116, z: 275.5844}
-  pulseForwardOffset: 0.204
-  stickyForwardOffset: 0.212
+  pulseForwardOffset: 0
+  stickyForwardOffset: 0
   leftHandGripOffset: {x: 0, y: 0, z: 0}
   rightHandPositionOffset: {x: 0.08, y: 1.0678114, z: 0.3096254}
   animatedHandReference: {x: -0.041260526, y: 1.1474428, z: 0.1977017}

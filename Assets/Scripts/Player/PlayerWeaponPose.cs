@@ -108,12 +108,9 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 槽位 1/2 新枪在挂点内的前移量（世界米），由 BeachWeaponVisuals 施加到枪模型实例。
-    /// 挂点本身仍只由本类的 weaponPositionOffset 决定，位移权威唯一；
-    /// 放在模型层可避免右手 IK 反馈把挂点前移抵消掉。
-    /// </summary>
-    public float SlotForwardOffset(int weapon) => weapon == 1 ? pulseForwardOffset : weapon == 2 ? stickyForwardOffset : 0f;
+    // pulseForwardOffset / stickyForwardOffset 字段保留仅为兼容已有 prefab 序列化。
+    // IK 前移已移除（转动摄像头时沿 transform.forward 的前移会被 chest 为中心的瞄准旋转带偏，
+    // 导致枪随视角漂移并重新插回躯干）。穿模补偿改由枪模型几何承担，位移权威唯一。
 
     private void Update()
     {
@@ -216,14 +213,10 @@ public sealed class PlayerWeaponPose : MonoBehaviour
         // 左手目标必须按本帧右手的实际 IK 权重预测；不能继续按旧的满权重枪姿势计算。
         Vector3 solvedRight = Vector3.Lerp(rightPosition, targetRightPosition, RightHandIKWeight);
         Quaternion solvedRotation = Quaternion.Slerp(animatedRightRotation, targetRightRotation, RightHandIKWeight);
-        // 2026-11-04：折跃脉冲枪(1)/潮汐黏爆炮(2) 按角色整体前移，避开躯干穿模。
-        // 施加在 IK 求解后的右手目标上，让整条手臂带枪前伸；该目标不依赖枪的世界位置，
-        // 因此不会像挂点/模型前移那样被 IK 臂长反馈抵消。左手目标由同一 wristToGrip 推导，握持保持贴合。
-        float forwardPush = SlotForwardOffset(combat != null ? combat.EquippedWeapon : 0);
-        if (forwardPush > 0f)
-        {
-            solvedRight += transform.rotation * Vector3.forward * forwardPush;
-        }
+        // 穿模补偿已移至枪模型几何（BeachWeaponVisuals 的 Model.localPosition），
+        // 不在 IK 目标上叠加前移：此前的前移沿 transform.forward 施加，会被后续以 chest 为中心的
+        // 瞄准旋转(correction)一起旋转，导致转动摄像头时枪随视角漂移并在大角度时重新插回躯干。
+        // 枪模型几何是枪相对手的偏移，不受摄像头/瞄准影响，位移权威由此唯一。
         // 先混合人物原生姿势/后坐，再整体施加视角旋转。不能先瞄准再乘 .1 的射击权重。
         // 左手与枪使用同一旋转，在 IK 求解前计算；不在 LateUpdate 再旋转枪造成脱握。
         if (aimWeight > 0f && chest != null)
