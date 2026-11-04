@@ -90,6 +90,7 @@ public static class BeachBuildValidation
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
         try
         {
+            SceneManager.SetActiveScene(scene);
             var avatar = new GameObject("Build test player");
             var hp = avatar.AddComponent<Health>();
             hp.ResetHealth();

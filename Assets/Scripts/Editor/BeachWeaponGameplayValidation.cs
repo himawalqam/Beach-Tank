@@ -20,8 +20,10 @@ public static class BeachWeaponGameplayValidation
         };
         var original = SceneManager.GetActiveScene();
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+        string result;
         try
         {
+            SceneManager.SetActiveScene(scene);
             var a = Box("First enemy", 5, true);
             var b = Box("Second enemy", 8, true);
             var wall = Box("Wall", 10, false);
@@ -41,42 +43,25 @@ public static class BeachWeaponGameplayValidation
             check(count == 1 && a.CurrentHealth == 80 && b.CurrentHealth == 100, "AR hits only first enemy");
             count = 0;
             trace.Cast(new Ray(Vector3.zero, Vector3.forward), 20, 1, 1 << 29, null, hit, out end, out normal, out surface);
-            check(count == 2 && a.CurrentHealth == 60 && b.CurrentHealth == 80, "DMR penetrates one enemy");
+            check(count == 2 && a.CurrentHealth == 60 && b.CurrentHealth == 80, "Shared ballistic query honors one extra penetration");
             count = 0;
             trace.Cast(new Ray(Vector3.zero, Vector3.forward), 20, 6, 1 << 29, null, hit, out end, out normal, out surface);
             check(count == 3 && c.CurrentHealth == 100 && end.z < 10, "Even maximum penetration stops at a wall");
-            Vector3 first = Vector3.zero;
-            float widest = 0;
-            for (int i = 0; i < 7; i++)
-            {
-                Vector3 direction = BeachWeaponBallistics.PelletDirection(Vector3.forward, i, 7, 8.5f, 0);
-                if (i == 0)
-                {
-                    first = direction;
-                }
-
-                widest = Mathf.Max(widest, Vector3.Angle(Vector3.forward, direction));
-                check(Mathf.Abs(direction.magnitude - 1f) < 0.0001f, "Pellet direction normalized");
-            }
-
-            check(first == Vector3.forward && widest > 8f, "Real multi-ray shotgun cone");
-            check(
-                Vector3.Angle(Vector3.forward, BeachWeaponBallistics.PelletDirection(Vector3.forward, 6, 7, 8.5f * 0.3f, 0)) < 3f,
-                "Aiming narrows cone"
-            );
+            check(BeachWeaponBallistics.PelletDirection(Vector3.forward, 0, 1, 0f, 0f) == Vector3.forward,
+                "Zero spread shared direction stays forward");
             check(
                 BeachWeaponCatalog.Get(1).MoveAccuracy < BeachWeaponCatalog.Get(0).MoveAccuracy && BeachWeaponCatalog.Get(1).Range < BeachWeaponCatalog.Get(0).Range,
-                "SMG supports mobile close range"
+                "Pulse weapon retains mobile short-range handling"
             );
             check(
-                BeachWeaponCatalog.Get(3).Pierce == 1 && BeachWeaponCatalog.Get(3).FireInterval > BeachWeaponCatalog.Get(0).FireInterval,
-                "DMR trades cadence for penetration"
+                BeachWeaponCatalog.Get(3).Trait == BeachWeaponTrait.Charged && BeachWeaponCatalog.Get(3).FireInterval > BeachWeaponCatalog.Get(0).FireInterval,
+                "Charged weapon declares its charge-driven ballistic contract"
             );
             check(
-                BeachWeaponCatalog.Get(2).PelletCount == 7 && BeachWeaponCatalog.Get(2).Range == 16,
-                "Shotgun pellets and range contract"
+                BeachWeaponCatalog.Get(2).Trait == BeachWeaponTrait.Sticky && BeachWeaponCatalog.Get(2).PelletCount == 1,
+                "Sticky weapon declares one projectile rather than shotgun pellets"
             );
-            return checks + " weapon ballistics checks passed; real Unity physics, temporary additive scene.";
+            result = checks + " shared weapon ballistics checks passed.";
         }
         finally
         {
@@ -84,6 +69,7 @@ public static class BeachWeaponGameplayValidation
             EditorSceneManager.CloseScene(scene, true);
             Physics.SyncTransforms();
         }
+        return result + "\n" + BeachExoticWeaponValidation.Run();
     }
 
     private static Health Box(string name, float z, bool damageable)

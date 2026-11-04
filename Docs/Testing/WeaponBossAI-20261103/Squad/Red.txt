@@ -1,0 +1,5 @@
+RED baseline, 2026-11-03, Unity execute_code, no PlayMode or scene mutation:
+capability/mission/retreat/water/escape rules=FAIL (missing EnemySquadRules)
+shared pressure/death release=FAIL (missing EnemySquadPressure)
+legacy roles=Skirmisher,Flanker,Sentinel
+Validator written before runtime implementation; reflection keeps missing rule contracts as explicit failures.

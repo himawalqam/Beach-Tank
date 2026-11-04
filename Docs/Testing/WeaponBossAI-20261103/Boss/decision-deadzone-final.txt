@@ -1,0 +1,8 @@
+2026-11-04 Boss P2 decision deadzone fix
+RED: new pure regression fixtures failed for chapter4 7.5m Hold, single feasible prior Claw None, single feasible prior Rush None.
+Fix: Nightmare approaches whenever outside its existing7m melee envelope. Distinct feasible moves remain preferred; when none exists, a previous move may repeat only if its existing cooldown has expired. No damage, attack extent, skill cooldown, chapter4 armor or supplies changed.
+Review: Nightmare7-8m now approaches; >24m approaches into valid range. Tyrant opening7-8m has Breath fallback, >24m approaches. SoulEater/TerrorBringer ranged candidates cover their<=30m decision band. Invalid charge paths remain excluded.
+Unity refreshed through local MCP route after root authorization.
+BeachBossTacticsValidation.Run(): PASS27.
+BeachBossTacticsValidation.RunRuntime(): PASS124 across both actual map NavMesh assets and four real Boss prefabs, including new chapter4 7.5m approach / lone Claw ready / Claw cooling / Claw readyagain checks per map.
+Scope: manually ticked runtime decisions and real map path queries, not native agent frame simulation or PlayMode battle balance.

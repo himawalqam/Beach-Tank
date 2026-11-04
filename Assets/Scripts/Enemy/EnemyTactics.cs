@@ -138,6 +138,24 @@ public static class EnemyTactics
         return center + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
     }
 
+    public static bool SegmentsOverlapLane(Vector3 shotFrom, Vector3 shotTo, Vector3 laneFrom, Vector3 laneTo, float width)
+    {
+        Vector3 lane = laneTo - laneFrom;
+        lane.y = 0f;
+        float length = lane.magnitude;
+        if (length < 0.1f) return false;
+        Vector3 forward = lane / length;
+        Vector3 side = Vector3.Cross(Vector3.up, forward);
+        Vector3 start = shotFrom - laneFrom;
+        Vector3 end = shotTo - laneFrom;
+        float a = Vector3.Dot(start, side);
+        float b = Vector3.Dot(end, side);
+        if (a > width && b > width || a < -width && b < -width) return false;
+        float alongA = Vector3.Dot(start, forward);
+        float alongB = Vector3.Dot(end, forward);
+        return Mathf.Max(alongA, alongB) >= 0f && Mathf.Min(alongA, alongB) <= length;
+    }
+
     public static Vector3 Separation(Vector3 self, Vector3 neighbor, int selfId, int neighborId, float radius)
     {
         Vector3 delta = self - neighbor;

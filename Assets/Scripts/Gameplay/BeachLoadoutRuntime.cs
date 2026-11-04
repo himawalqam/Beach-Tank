@@ -76,7 +76,7 @@ public sealed class BeachLoadoutRuntime : MonoBehaviour
 
     public bool TryFan(int available)
     {
-        if (!Module(1) || available < 5 || Time.time >= fanUntil || Time.time < fanReady) return false;
+        if (!Module(1) || available < 1 || Time.time >= fanUntil || Time.time < fanReady) return false;
         fanUntil = 0f;
         fanReady = Time.time + 6f;
         return true;
@@ -109,14 +109,13 @@ public sealed class BeachLoadoutRuntime : MonoBehaviour
             }
         }
 
-        if (!Module(3) || Time.time < anchorReady || target.IsDead) return;
+        if (!Module(3) || combat.LastShotCharge < 0.99f || Time.time < anchorReady || target.IsDead) return;
         if (anchorTarget != target)
         {
             anchorTarget = target;
             anchorHits = 0;
         }
 
-        if (++anchorHits < 2) return;
         anchorHits = 0;
         anchorReady = Time.time + 8f;
         anchorUntil = Time.time + 2f;
@@ -176,6 +175,12 @@ public sealed class BeachLoadoutRuntime : MonoBehaviour
         }
 
         TickFloat(Time.deltaTime);
+    }
+
+    public void StickyHit(Health target, bool airborneAtLaunch, bool moduleAtLaunch)
+    {
+        if (target == null || !airborneAtLaunch || !moduleAtLaunch) return;
+        if (++airHits >= 3) TrainingMask |= 2;
     }
 
     private bool ValidEnemy(EnemyAI enemy) => enemy != null && enemy.gameObject.scene == gameObject.scene && enemy.gameObject.activeInHierarchy && enemy.State != EnemyAI.AIState.Dead;

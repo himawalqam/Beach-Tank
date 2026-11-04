@@ -1,0 +1,141 @@
+exotic rules: 42 checks passed
+PASS press begins charge without firing
+PASS short release emits measured weak charge
+PASS duplicate release cannot fire
+PASS hold duration is capped
+PASS full release emits once
+PASS pause fixture is charging before cancellation
+PASS pause cancels charge
+PASS pause held trigger cannot rearm
+PASS pause late release cannot shoot
+PASS pause fresh press rearms after release
+PASS reload fixture is charging before cancellation
+PASS reload cancels charge
+PASS reload held trigger cannot rearm
+PASS reload late release cannot shoot
+PASS reload fresh press rearms after release
+PASS death fixture is charging before cancellation
+PASS death cancels charge
+PASS death held trigger cannot rearm
+PASS death late release cannot shoot
+PASS death fresh press rearms after release
+PASS switch fixture is charging before cancellation
+PASS switch cancels charge
+PASS switch held trigger cannot rearm
+PASS switch late release cannot shoot
+PASS switch fresh press rearms after release
+PASS cut input fixture is charging before cancellation
+PASS cut input cancels charge
+PASS cut input held trigger cannot rearm
+PASS cut input late release cannot shoot
+PASS cut input fresh press rearms after release
+PASS explicit cancel fixture begins active
+PASS explicit cancellation resets progress
+PASS lost release edge cancels when trigger is no longer held
+PASS late release after lost edge cannot fire saved charge
+PASS reflection follows surface normal
+PASS invalid ballistic direction rejected
+PASS charge governs finite piercing
+PASS mastery piercing remains bounded
+PASS blast outside radius does no damage
+PASS blast falls with distance
+PASS penetration attenuates each subsequent victim
+PASS six saved slots and electric three-crystal cost remain
+exotic runtime: 89 checks passed
+PASS pulse direct hit deals one baseline hit
+PASS pulse does not create sticky projectiles
+PASS real reflective wall redirects and rewards pulse hit
+PASS pulse cannot damage through world wall
+PASS pulse physically ricochets from unmarked solid vertical wall
+PASS compound hitboxes receive one charged hit
+PASS second charged victim receives attenuation
+PASS third charged victim receives further attenuation
+PASS charged victim cap stops fourth target at base mastery
+PASS charged penetration stops at an actual wall
+PASS swept flight attaches to actual enemy collider
+PASS attached round follows moving target local point
+PASS attachment does not deal instant damage
+PASS attachment fuse causes one delayed explosion
+PASS duplicate detonation cannot settle twice
+PASS destroyed attachment leaves fuse at last world point
+PASS destroyed attachment still resolves and returns inactive
+PASS pool life version invalidates old attachment
+PASS old attached bomb does not damage recycled actor life
+PASS paused clock does not move or detonate round
+PASS unattached round has finite flight lifetime
+PASS blast deduplicates compound enemy hitboxes
+PASS actual blast applies radial falloff
+PASS out of radius actor remains untouched
+PASS blast protects friendly marked actor and facility
+PASS blast does not damage owner
+PASS world cover blocks explosion damage
+PASS owner pool accepts bounded round 0
+PASS owner pool accepts bounded round 1
+PASS owner pool accepts bounded round 2
+PASS owner pool accepts bounded round 3
+PASS owner pool accepts bounded round 4
+PASS owner pool accepts bounded round 5
+PASS owner pool accepts bounded round 6
+PASS owner pool accepts bounded round 7
+PASS owner pool has eight live rounds maximum
+PASS full sticky pool rejects shot without spending ammo
+PASS ninth round is rejected
+PASS explicit cancellation releases all live rounds
+PASS released sticky capacity spends one round normally
+PASS cancelled slot is reusable
+PASS owner disable disposes active rounds
+PASS owner death cancels projectile before damage
+PASS owner exposes active charge and movement penalty
+PASS input suspension cancels actual owner charge
+PASS switching actual owner weapon cancels charge
+PASS actual reload state clears charge before release
+PASS actual player hit reaction cancels owner charge
+PASS release after player hit cannot emit deferred shot
+PASS rifle direct damage remains unchanged
+PASS electric primary damage remains unchanged
+PASS electric nearby chain still deals forty-five percent once
+PASS IronGuard three-hit suppression bonus remains unchanged
+PASS dash pulse module consumes one shot and one round instead of five fan rounds
+PASS dash module boosts the single actual pulse damage
+PASS dash module boost is consumed after first pulse
+PASS airborne module round launches through actual owner 1
+PASS landing before detonation preserves airborne module launch flags 1
+PASS airborne sticky training counts separate projectile 1
+PASS airborne sticky contract needs three rounds rather than three blast victims 1
+PASS duplicate sticky resolution cannot increment training 1
+PASS airborne module round launches through actual owner 2
+PASS landing before detonation preserves airborne module launch flags 2
+PASS airborne sticky training counts separate projectile 2
+PASS airborne sticky contract needs three rounds rather than three blast victims 2
+PASS duplicate sticky resolution cannot increment training 2
+PASS airborne module round launches through actual owner 3
+PASS landing before detonation preserves airborne module launch flags 3
+PASS airborne sticky training counts separate projectile 3
+PASS airborne sticky contract needs three rounds rather than three blast victims 3
+PASS duplicate sticky resolution cannot increment training 3
+PASS grounded or nonmodule launches do not count airborne training
+PASS short charge does not create module slow zone
+PASS full charged hit creates module slow zone
+PASS module slow zone uses first full-charge victim only
+PASS slow-zone module preserves base charged penetration target count
+PASS slow-zone module adds no penetration damage penalty
+PASS sticky kill emits once-only death and reward resolution
+PASS compound sticky hit runs build proc and kill accounting once
+PASS duplicate damage cannot award another build kill
+PASS prechange v10 wallet migrates with valid legacy checksum
+PASS saved ownership and equipped weapon slot remain unchanged
+PASS saved weapon mastery remains at slot 0
+PASS saved weapon mastery remains at slot 1
+PASS saved weapon mastery remains at slot 2
+PASS saved weapon mastery remains at slot 3
+PASS saved weapon mastery remains at slot 4
+PASS saved weapon mastery remains at slot 5
+PASS saved modules training and claimed contracts survive weapon remapping
+{
+  "compiling": false,
+  "failed": false,
+  "playing": false,
+  "scene": "Assets/Scenes/BeachMainMenu.unity",
+  "dirty": false,
+  "scenes": 1
+}

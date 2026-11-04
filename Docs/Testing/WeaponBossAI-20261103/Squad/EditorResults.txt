@@ -1,0 +1,10 @@
+Unity Editor, no PlayMode, unified compile succeeds after syntax repair and Boss validator API fix.
+BeachSquadTacticsValidation.Run(): PASS squad deterministic checks (34)
+BeachSquadTacticsValidation.RunRuntime(): PASS squad deterministic checks (16)
+BeachSquadMapValidation private RunMap("Assets/Scenes/KingdomBattle.unity"):
+PASS KingdomBattle actual-map squad checks=66; all11 actual archetype duties participate, no rejected initial dry candidates; shoreFixtures=3.
+SampleScene RunMap:
+All11 dry role paths and mission/objective assertions reached successfully, followed by FAIL shoreline assertion.
+Expanded shoreline search: wet=1034, dry=3820, nearby=22905, complete escape paths=0; representative native path status PathPartial.
+Examples (fixture offset20000 omitted): wet(84.40,-14.00,82.65) -> dry(80.15,-11.93,84.50); wet(84.40,-14.00,82.65) -> dry(79.60,-11.30,84.00).
+Actual nav data reuse + real water mesh, no re-bake or source scene save. Cannot claim complete safe SampleScene shoreline paths from these results.

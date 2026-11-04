@@ -77,7 +77,9 @@ public sealed class BeachWeaponVisuals : MonoBehaviour
         var muzzle = model != null ? model.transform.Find("Muzzle") : null;
         var grip = model != null ? model.transform.Find("LeftHandGrip") : null;
         firePoint.localPosition = muzzle != null ? weaponRoot.InverseTransformPoint(muzzle.position) : originalMuzzle;
-        leftHandGrip.localPosition = grip != null ? weaponRoot.InverseTransformPoint(grip.position) + leftGripContactOffset : originalGrip;
+        // New native models author their contact directly; retain legacy corrections for the preserved weapons.
+        Vector3 contactOffset = index >= 1 && index <= 3 ? Vector3.zero : leftGripContactOffset;
+        leftHandGrip.localPosition = grip != null ? weaponRoot.InverseTransformPoint(grip.position) + contactOffset : originalGrip;
         leftHandGrip.localRotation = grip != null ? grip.localRotation * originalGripRotation : originalGripRotation;
         selected = index;
     }

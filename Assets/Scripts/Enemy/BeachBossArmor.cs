@@ -16,7 +16,8 @@ public sealed partial class BeachBossController
 
     public float ArmorStunRemaining => armorStunRemaining;
 
-    public bool OwnsCombat => ArmorStunned || DragonActionActive;
+    public bool OwnsCombat => ArmorStunned || DragonActionActive || OwnsTacticalMovement || Telegraphing
+        || rushing || Time.time < variantRecover;
 
     private float armorStunRemaining;
     private float armorPreviousHealth = 1f;
@@ -48,6 +49,7 @@ public sealed partial class BeachBossController
 
     private void OnArmorHealthChanged(float fraction)
     {
+        ObserveTacticalDamage(fraction);
         if (!UsesHealthArmor || float.IsNaN(fraction)) return;
         bool damaged = fraction < armorPreviousHealth;
         armorPreviousHealth = fraction;

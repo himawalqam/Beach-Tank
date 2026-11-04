@@ -1,0 +1,7 @@
+2026-11-03 Editor validation window attempt:
+- Direct Run/RunRuntime: validator name missing from compiled domain.
+- AppDomain reflection: BeachBossTacticsValidation missing.
+- Application.dataPath confirms intended Beach Tank project; isCompiling=False; BeachBossTactics rules=False.
+- Console: EnemySquadCoordinator.cs syntax errors CS1026/CS1525/CS1002/CS1513 at lines 140-142, 149-151, 159-160.
+- No scene mutation performed. Exclusive window released to root immediately after identifying compile blocker.
+- Runtime/map validation remains unexecuted, not passed.

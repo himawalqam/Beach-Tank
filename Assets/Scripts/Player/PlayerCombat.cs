@@ -9,7 +9,7 @@ public enum FireMode
 }
 
 [RequireComponent(typeof(PlayerAnimation), typeof(Animator))]
-public class PlayerCombat : MonoBehaviour
+public partial class PlayerCombat : MonoBehaviour
 {
     public void BindInput(PlayerInputRouter source) => inputSource = source;
 
@@ -218,6 +218,8 @@ public class PlayerCombat : MonoBehaviour
 
     public void ConfigureAdventure(int weapon, int level)
     {
+        CancelCharge();
+        CancelExoticProjectiles();
         var animation = playerAnimation != null ? playerAnimation : GetComponent<PlayerAnimation>();
         weapon = BeachWeaponCatalog.ForCharacter(animation != null && animation.UsesNativeWeaponAnimations ? "polyart" : "", weapon);
         if (equippedWeapon != weapon)
@@ -250,7 +252,7 @@ public class PlayerCombat : MonoBehaviour
     public bool IsReloading { get; private set; }
     public bool IsShooting { get; private set; }
     // Single shots finish their coroutine immediately; facing follows the whole shot action.
-    public bool IsFiringAction => IsShooting || shootActionTimer > 0f;
+    public bool IsFiringAction => IsShooting || shootActionTimer > 0f || IsChargingWeapon;
     public int ShotsFired { get; private set; }
 
     private void Awake()
@@ -295,6 +297,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
+        TickExoticState();
         if (Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled)) return;
         if (playerAnimation != null && playerAnimation.IsGettingHit) return;
         if (health != null && health.CurrentHealth <= 0)
@@ -517,6 +520,11 @@ public class PlayerCombat : MonoBehaviour
         if (health != null && health.CurrentHealth <= 0) return;
         bool fireDown = inputSource != null ? inputSource.FirePressed : Input.GetKeyDown(fireKey);
         bool fireUp = inputSource != null ? inputSource.FireReleased : Input.GetKeyUp(fireKey);
+        if (equippedWeapon == 3)
+        {
+            HandleChargeWeapon(fireDown, inputSource != null ? inputSource.FireHeld : Input.GetKey(fireKey), fireUp);
+            return;
+        }
         if (currentFireMode == FireMode.Auto && fireUp)
         {
             InterruptShooting();
@@ -575,6 +583,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void InterruptShooting()
     {
+        CancelCharge();
         if (activeFireCoroutine != null)
         {
             StopCoroutine(activeFireCoroutine);
@@ -671,8 +680,16 @@ public class PlayerCombat : MonoBehaviour
             loadout.BeginPattern(direction);
         }
 
-        patternDamage = (loadout != null && loadout.Module(0) ? 0.9f : 1f) * (fanShot ? 0.6f : 1f);
-        int pellets = fanShot ? 5 : weapon.PelletCount + (equippedWeapon == 2 && mastery >= 1 ? 1 : 0);
+        if (equippedWeapon == 2)
+        {
+            if (build != null) build.BeginShot();
+            LaunchStickyRound(origin, direction, shotDamage * (aiming ? 1f + weapon.AimBonus : 1f));
+            return;
+        }
+
+        patternDamage = (loadout != null && loadout.Module(0) ? 0.9f : 1f) * (fanShot ? 1.45f : 1f);
+        if (equippedWeapon == 3) patternDamage *= BeachExoticWeaponRules.ChargeDamage(LastShotCharge);
+        int pellets = weapon.PelletCount;
         float spread = weapon.Spread * (aiming ? 0.3f : 1f) * (moving ? equippedWeapon == 1 && mastery >= 2 ? 1f : weapon.MoveAccuracy : 1f);
         if (Time.time < precisionBuffUntil)
         {
@@ -697,17 +714,13 @@ public class PlayerCombat : MonoBehaviour
             reflectedShot = false;
             shotVictims.Clear();
             lastImpact = default;
-            Vector3 shot = fanShot ? Quaternion.AngleAxis((i - 2) * 7f, Vector3.up) * direction : BeachWeaponBallistics.PelletDirection(direction, i, pellets, spread, rotation);
-            int pierce = weapon.Pierce + (equippedWeapon == 3 && mastery >= 1 ? 1 : 0);
+            Vector3 shot = BeachWeaponBallistics.PelletDirection(direction, i, pellets, spread, rotation);
+            int pierce = equippedWeapon == 3 ? BeachExoticWeaponRules.ChargePierce(LastShotCharge, mastery) : weapon.Pierce;
             if (build != null)
             {
                 pierce += build.ExtraPierce;
             }
 
-            if (loadout != null && loadout.Module(3))
-            {
-                pierce = Mathf.Max(0, pierce - 1);
-            }
 
             Vector3 end;
             Vector3 normal;
@@ -731,6 +744,10 @@ public class PlayerCombat : MonoBehaviour
             {
                 BeachCombatBeam.Electric(origin, end);
             }
+            else if (equippedWeapon == 1 || equippedWeapon == 3)
+            {
+                BeachCombatBeam.Pulse(origin, end, equippedWeapon == 1 ? Color.cyan : new Color(1f, 0.65f, 0.2f));
+            }
 
             if (shotFeedback != null && firePoint != null)
             {
@@ -742,7 +759,9 @@ public class PlayerCombat : MonoBehaviour
                 soundscape.Play(BeachAudioCue.WorldHit, end);
             }
 
-            if (loadout != null && loadout.Module(0) && surface && !waterSurface && lastImpact.collider != null && lastImpact.collider.GetComponentInParent<BeachReflectiveSurface>() != null)
+            if ((equippedWeapon == 1 || loadout != null && loadout.Module(0)) && surface && !waterSurface
+                && lastImpact.collider != null && (equippedWeapon == 1 ? IsPulseWall(lastImpact.collider, normal)
+                    : lastImpact.collider.GetComponentInParent<BeachReflectiveSurface>() != null))
             {
                 float remaining = weapon.Range - Vector3.Distance(origin, end);
                 if (remaining > 0.1f)
@@ -750,7 +769,7 @@ public class PlayerCombat : MonoBehaviour
                     Vector3 reflected = Vector3.Reflect(shot, normal);
                     Vector3 bounce = end + reflected * 0.03f;
                     float previousDamage = patternDamage;
-                    patternDamage *= 0.65f;
+                    patternDamage *= equippedWeapon == 1 ? BeachExoticWeaponRules.RicochetDamage(mastery) : 0.65f;
                     reflectedShot = true;
                     Vector3 bounceEnd;
                     Vector3 bounceNormal;
@@ -787,20 +806,13 @@ public class PlayerCombat : MonoBehaviour
             }
         }
 
-        if (equippedWeapon == 2 && mastery >= 3 && pelletTarget != null && pelletHits >= 6 && (pelletTarget.transform.position - origin).sqrMagnitude <= 49f)
-        {
-            Vector3 point = pelletTarget.transform.position;
-            for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0; i--)
-            {
-                var enemy = EnemyAI.ActiveEnemies[i];
-                if (enemy != null && enemy.State != EnemyAI.AIState.Dead && (enemy.transform.position - point).sqrMagnitude <= 9f)
-                {
-                    enemy.GetComponent<Health>().TakeDamage(12f);
-                }
-            }
+    }
 
-            BeachAbilityRing.Create(point, new Color(0.2f, 0.85f, 1f), 3f);
-        }
+    private static bool IsPulseWall(Collider collider, Vector3 normal)
+    {
+        return !collider.isTrigger && !(collider is TerrainCollider) && Mathf.Abs(normal.y) < 0.7f
+            && collider.GetComponentInParent<Health>() == null && collider.GetComponentInParent<WaterRefugeZone>() == null
+            && collider.GetComponentInParent<PlayerController>() == null;
     }
 
     private void ResolveWeaponHit(RaycastHit hit)
@@ -810,12 +822,8 @@ public class PlayerCombat : MonoBehaviour
         if (hp != null && shotVictims.Contains(hp)) return;
         bool alive = hp != null && !hp.IsDead;
         float damage = shotDamage * patternDamage * (shotAiming ? 1f + Definition.AimBonus + (equippedWeapon == 0 && mastery >= 2 ? 0.15f : 0f) : 1f);
+        if (equippedWeapon == 3) damage *= BeachExoticWeaponRules.PenetrationDamage(shotVictims.Count, mastery);
         float electricPower = damage;
-        if (equippedWeapon == 2)
-        {
-            damage *= Mathf.Lerp(1f, 0.35f, Mathf.InverseLerp(6f, 16f, Vector3.Distance(shotOrigin, hit.point)));
-        }
-
         if (equippedWeapon == 3 && mastery >= 2 && shotAiming && hit.point.y > hit.collider.bounds.center.y)
         {
             damage *= 1.35f;
@@ -901,11 +909,6 @@ public class PlayerCombat : MonoBehaviour
         {
             pelletTarget = hp;
             pelletHits = 1;
-        }
-
-        if (equippedWeapon == 1 && mastery >= 3 && consecutiveHits % 8 == 0 && !hp.IsDead)
-        {
-            hp.TakeDamage(damage * 0.5f);
         }
 
         if (equippedWeapon == 0 && mastery >= 3 && shotAiming)
@@ -1082,15 +1085,9 @@ public class PlayerCombat : MonoBehaviour
 
     private bool TrySpendShotAmmo()
     {
+        if (equippedWeapon == 2 && !HasStickyCapacity) return false;
         if (HasUnlimitedAmmo) return true;
         if (!ammo.SpendRound()) return false;
-        if (fanShot)
-        {
-            for (int extra = 0; extra < 4; extra++)
-            {
-                ammo.SpendRound();
-            }
-        }
 
         return true;
     }
@@ -1126,6 +1123,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void OnDisable()
     {
+        DisposeExoticProjectiles();
         ResetRecoil();
         CancelInvoke(nameof(FinishReload));
         StopAllCoroutines();
@@ -1140,6 +1138,7 @@ public class PlayerCombat : MonoBehaviour
 
     public void SuspendShooting()
     {
+        CancelCharge();
         if (IsShooting)
         {
             InterruptShooting();
@@ -1182,7 +1181,7 @@ public class PlayerCombat : MonoBehaviour
         burstInterval = runFireRate;
         maxAmmo = Mathf.Max(
             1,
-            weapon.Magazine + (equippedWeapon == 1 && mastery >= 1 ? 8 : 0) + (equippedWeapon == 4 && mastery >= 1 ? 4 : 0) + (equippedWeapon == BeachWeaponCatalog.IronGuard && mastery >= 1 ? 12 : 0) + run.Level(BeachUpgrade.Magazine) * 6 - (loadout != null && loadout.Module(1) ? 6 : 0)
+            weapon.Magazine + (equippedWeapon == 2 && mastery >= 1 ? 1 : 0) + (equippedWeapon == 1 && mastery >= 1 ? 8 : 0) + (equippedWeapon == 4 && mastery >= 1 ? 4 : 0) + (equippedWeapon == BeachWeaponCatalog.IronGuard && mastery >= 1 ? 12 : 0) + run.Level(BeachUpgrade.Magazine) * 6 - (loadout != null && loadout.Module(1) ? 6 : 0)
         );
         reloadTime = weapon.Reload * (1f - run.Level(BeachUpgrade.Reload) * 0.15f) * characterReload * (equippedWeapon == 2 && mastery >= 2 ? 0.8f : 1f) * ((equippedWeapon == 4 || equippedWeapon == BeachWeaponCatalog.IronGuard) && mastery >= 2 ? 0.85f : 1f);
         runRecoilMultiplier = (1f - run.Level(BeachUpgrade.Recoil) * 0.2f) * characterRecoil * (equippedWeapon == 0 && mastery >= 1 ? 0.75f : 1f);
@@ -1194,6 +1193,8 @@ public class PlayerCombat : MonoBehaviour
 
     public void ResetAmmoForRun()
     {
+        CancelCharge();
+        CancelExoticProjectiles();
         ammo.Reset(maxAmmo, initialReserveAmmo);
         consecutiveHits = aimedHits = 0;
         streakTarget = null;

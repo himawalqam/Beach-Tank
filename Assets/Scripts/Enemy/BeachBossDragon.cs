@@ -189,13 +189,27 @@ public sealed partial class BeachBossController
 
         if (dragonPhase == 0)
         {
-            if (now < nextPulse || (player.position - transform.position).sqrMagnitude > 32f * 32f || !CanObserveAttackTarget() || director != null && director.BossMissionTelegraphing)
+            TickTacticalMovement(now);
+            if (now < nextPulse || !tacticalVisible || director != null && director.BossMissionTelegraphing)
             {
                 return;
             }
 
-            if (combat != null && !combat.TrySpecialAttack(now, 6f)) return;
-            BeginDragonSkill(DragonSkillAt(dragonKind, dragonSequence++));
+            BeachBossAttack choice = SelectTacticalAttack(now);
+            if (choice == BeachBossAttack.None)
+            {
+                nextPulse = now + 0.6f;
+                return;
+            }
+
+            if (combat != null && !combat.TrySpecialAttack(now, 8f))
+            {
+                nextPulse = now + 0.35f;
+                return;
+            }
+            lastTacticalSkill = (int)choice;
+            tacticalSkillReady[(int)choice] = now + (choice == BeachBossAttack.Guard ? 15f : 9f);
+            BeginDragonSkill((BeachDragonSkill)choice);
         }
 
         if (dragonPhase == 0) return;
@@ -324,6 +338,7 @@ public sealed partial class BeachBossController
 
     private void BeginDragonSkill(BeachDragonSkill skill)
     {
+        StopTacticalMovement();
         dragonSkill = skill;
         dragonPhase = 1;
         dragonClock = 0f;
@@ -539,6 +554,8 @@ public sealed partial class BeachBossController
     private void FinishDragon(float now)
     {
         CancelDragon(false);
+        tacticalAfterAttack = EncounterChapter > 5;
+        tacticalRetryAt = now + (EncounterChapter <= 5 ? 2.5f : 0.5f);
         nextPulse = now + (Enraged ? 4.8f : 6.5f);
         DragonPose("Idle");
     }
@@ -546,6 +563,7 @@ public sealed partial class BeachBossController
     private void CancelDragon(bool clearFeedback = true)
     {
         if (!usesDragonRig) return;
+        StopTacticalMovement();
         if (dragonVisual != null && !dragonVisualCached)
         {
             dragonVisualRest = dragonVisual.localPosition;

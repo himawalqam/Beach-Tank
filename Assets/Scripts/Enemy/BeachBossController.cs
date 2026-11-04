@@ -62,7 +62,7 @@ public sealed partial class BeachBossController : MonoBehaviour
 
     public bool ArmorClosed => Tier == 1 && (UsesHealthArmor ? !ArmorStunned : Time.time >= armorBrokenUntil);
 
-    public float DirectDamageFactor => UsesHealthArmor ? ArmorStunned ? 1f : ClosedArmorFactor : DragonGuarding ? 0.55f : ArmorClosed ? 0.3f : EncounterChapter == 20 && HasHealingChain ? 0.75f : 1f;
+    public float DirectDamageFactor => UsesHealthArmor ? ArmorStunned ? 1f : ClosedArmorFactor : DragonGuarding ? 0.55f : ArmorClosed ? 0.3f : usesDragonRig && dragonKind == BeachDragonKind.SoulEater && tacticalLinked ? 0.75f : EncounterChapter == 20 && HasHealingChain ? 0.75f : 1f;
 
     public float DamageFactorFrom(Vector3 attacker) => DirectDamageFactor * (RearOpening && IsRearAttack(attacker) ? 1.5f : 1f);
 
@@ -130,6 +130,7 @@ public sealed partial class BeachBossController : MonoBehaviour
         // Reuse the authored enemy rig without altering its prefab or agent/collider scale.
         nextPulse = Time.time + firstSkillDelay;
         ResetDragon();
+        ResetTactics();
         if (usesDragonRig) return;
         if (Tier == 2) return;
         if (ring != null) return;
@@ -170,7 +171,12 @@ public sealed partial class BeachBossController : MonoBehaviour
             return;
         }
 
-        if (deltaTime <= 0) return;
+        if (deltaTime <= 0f)
+        {
+            CancelPulse();
+            nextPulse = Mathf.Max(nextPulse, now + 1f);
+            return;
+        }
         if (TickArmorStun(deltaTime)) return;
         if (!Enraged && Health.CurrentHealth <= Health.MaxHealth * 0.5f)
         {
@@ -193,6 +199,12 @@ public sealed partial class BeachBossController : MonoBehaviour
 
         if (usesDragonRig)
         {
+            if (dragonKind == BeachDragonKind.Usurper && !GuardsCalled && Health.CurrentHealth <= Health.MaxHealth * 0.66f
+                && director != null && director.TryAddBossGuards(2))
+            {
+                GuardsCalled = true;
+            }
+
             TickDragon(now, deltaTime);
             return;
         }
@@ -228,6 +240,12 @@ public sealed partial class BeachBossController : MonoBehaviour
             }
 
             if (combat != null && !combat.TrySpecialAttack(now, 2f)) return;
+            if (combat != null)
+            {
+                combat.BossActionStop();
+            }
+
+            LockBossFacing(player.position - transform.position);
             lockedCenter = (Tier == 1 ? transform.position : player.position) + Vector3.up * 0.12f;
             Telegraphing = true;
             releaseAt = now + pulseWarning;
@@ -266,6 +284,7 @@ public sealed partial class BeachBossController : MonoBehaviour
         }
 
         nextPulse = now + (Enraged ? enragedSkillCooldown : skillCooldown);
+        RestoreBossFacing();
     }
 
     private void TickAirBarrage(float now, float deltaTime)
@@ -274,6 +293,12 @@ public sealed partial class BeachBossController : MonoBehaviour
         {
             if (now < nextPulse || (player.position - transform.position).sqrMagnitude > 25f * 25f || !CanObserveAttackTarget()) return;
             if (combat != null && !combat.TrySpecialAttack(now, 4f)) return;
+            if (combat != null)
+            {
+                combat.BossActionStop();
+            }
+
+            LockBossFacing(player.position - transform.position);
             lockedCenter = player.position;
             // Read the player once for the whole skill.
             UnityEngine.AI.NavMeshHit ground;
@@ -323,6 +348,7 @@ public sealed partial class BeachBossController : MonoBehaviour
         if (!airBarrage.Active)
         {
             Telegraphing = false;
+            RestoreBossFacing();
             nextPulse = now + (Enraged ? enragedSkillCooldown : skillCooldown);
         }
     }
@@ -352,6 +378,7 @@ public sealed partial class BeachBossController : MonoBehaviour
 
     private void CancelPulse()
     {
+        StopTacticalMovement();
         BeachVfx.StopBoss(transform);
         if (soundscape != null)
         {
@@ -367,6 +394,14 @@ public sealed partial class BeachBossController : MonoBehaviour
 
         CancelDragon();
         CancelVariant();
+        if (combat != null)
+        {
+            combat.EndSpecialAttack();
+        }
+        if (!ArmorStunned)
+        {
+            RestoreBossFacing();
+        }
         foreach (var warning in airRings)
         {
             if (warning != null)
@@ -406,6 +441,7 @@ public sealed partial class BeachBossController : MonoBehaviour
 
     private void OnDisable()
     {
+        ResetTactics();
         if (Health != null)
         {
             Health.OnHealthChanged -= OnArmorHealthChanged;

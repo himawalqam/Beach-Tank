@@ -1,0 +1,6 @@
+2026-11-03 final Unity validation:
+BeachBossTacticsValidation.Run(): PASS 21 Boss tactic cases.
+BeachBossTacticsValidation.RunRuntime(): PASS 116 runtime/map checks.
+Both actual baked map assets registered as disposable offset copies; each had reachable near/far positions and a blocked direct corridor with complete detour path.
+Four actual Dragon prefabs on each map passed manually ticked runtime intent, facing commitment, fixed recovery, pause/death/suspension/reuse, chapter4 armor/stun/healing and ordinary legacy ranged ownership checks.
+Native agents disabled: these are runtime decision/lifecycle and map-topology checks, not native frame locomotion or PlayMode battle balance verification.

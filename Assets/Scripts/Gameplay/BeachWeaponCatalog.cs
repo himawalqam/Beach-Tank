@@ -7,7 +7,10 @@ public enum BeachWeaponTrait
     Scatter,
     Piercing,
     Electric,
-    Suppression
+    Suppression,
+    Ricochet,
+    Sticky,
+    Charged
 }
 
 public readonly struct BeachWeaponDefinition
@@ -66,22 +69,22 @@ public static class BeachWeaponCatalog
 
     private static readonly BeachWeaponDefinition[] weapons = {
         new BeachWeaponDefinition(10, 0.13f, 30, 1.8f, 1, 1.6f, 0, 45, 2f, 0.25f, 0.2f, BeachWeaponTrait.Precision),
-        new BeachWeaponDefinition(6, 0.075f, 42, 2.1f, 1, 3.2f, 0, 22, 1.12f, 0.10f, 0.1f, BeachWeaponTrait.Mobile),
-        new BeachWeaponDefinition(8, 0.65f, 8, 2f, 7, 8.5f, 0, 16, 1.6f, 0.15f, 1.1f, BeachWeaponTrait.Scatter),
-        new BeachWeaponDefinition(27, 0.55f, 10, 2.3f, 1, 0.7f, 1, 75, 3f, 0.45f, 0.45f, BeachWeaponTrait.Piercing),
+        new BeachWeaponDefinition(12, 0.18f, 24, 1.9f, 1, 0.8f, 0, 38, 1.5f, 0.15f, 0.1f, BeachWeaponTrait.Ricochet),
+        new BeachWeaponDefinition(64, 0.85f, 5, 2.6f, 1, 0f, 0, 32, 1f, 0.05f, 0.1f, BeachWeaponTrait.Sticky),
+        new BeachWeaponDefinition(34, 0.28f, 8, 2.4f, 1, 0.15f, 0, 65, 1.5f, 0.2f, 0.3f, BeachWeaponTrait.Charged),
         new BeachWeaponDefinition(22, 0.4f, 12, 2.4f, 1, 0.8f, 0, 16, 1.15f, 0.1f, 0.1f, BeachWeaponTrait.Electric),
         new BeachWeaponDefinition(16, 0.1f, 60, 2.6f, 1, 2f, 0, 45, 2f, 0.2f, 0.3f, BeachWeaponTrait.Suppression)
     };
 
     public static BeachWeaponDefinition Get(int index) => weapons[Mathf.Clamp(index, 0, Count - 1)];
 
-    public static FireMode Mode(int index) => index == 3 || index == 4 ? FireMode.Single : index == 2 ? FireMode.Burst : FireMode.Auto;
+    public static FireMode Mode(int index) => index == 2 || index == 3 || index == 4 ? FireMode.Single : FireMode.Auto;
 
-    public static string Title(int index) => index == IronGuard ? "铁卫重装步枪" : index == 1 ? "浪花冲锋枪" : index == 2 ? "珊瑚霰弹枪" : index == 3 ? "海岸精确步枪" : index == 4 ? "潮电发射器" : "海风步枪";
+    public static string Title(int index) => index == IronGuard ? "铁卫重装步枪" : index == 1 ? "折跃脉冲枪" : index == 2 ? "潮汐黏爆炮" : index == 3 ? "潮核贯穿枪" : index == 4 ? "潮电发射器" : "海风步枪";
 
-    public static string Description(int index) => index == IronGuard ? "铁卫专属 · 解锁角色赠送\n连续命中3发 · 额外100%枪伤\n打断普通敌人0.6秒 · 首领免控\n60发弹匣 · 有效距离45m" : index == 4 ? "命中传导 · 周围6m内敌人受45%伤害\n三次电击打断 · 首领免控\n有效距离 16m" : index == 1 ? "近战 · 移动射击 · 高射速\n有效距离 22m" : index == 2 ? "7 弹丸 · 近战击退\n瞄准收束 · 有效距离 16m" : index == 3 ? "低射速 · 穿透一个敌人\n瞄准增益 · 有效距离 75m" : "稳定中距 · 瞄准更精准\n有效距离 45m";
+    public static string Description(int index) => index == IronGuard ? "铁卫专属 · 解锁角色赠送\n连续命中3发 · 额外100%枪伤\n打断普通敌人0.6秒 · 首领免控\n60发弹匣 · 有效距离45m" : index == 4 ? "命中传导 · 周围6m内敌人受45%伤害\n三次电击打断 · 首领免控\n有效距离 16m" : index == 1 ? "硬面反弹一次 · 弹射伤害提高40%\n有效距离 38m" : index == 2 ? "飞行黏弹 · 附着后1.1秒引爆\n范围衰减 · 不伤友方 · 有效距离32m" : index == 3 ? "按住蓄力 · 松开发射\n满蓄力贯穿并逐目标衰减\n墙面阻挡 · 有效距离65m" : "稳定中距 · 瞄准更精准\n有效距离 45m";
 
-    public static string MasteryDescription(int index, int level) => level >= 3 ? "熟练度已满级" : index == IronGuard ? (level == 0 ? "弹匣 +12" : level == 1 ? "换弹时间 -15%" : "震荡压制改为连续命中2发") : index == 4 ? (level == 0 ? "弹匣 +4" : level == 1 ? "换弹时间 -15%" : "电荷保持时间 +1秒") : index == 1 ? (level == 0 ? "弹匣 +8" : level == 1 ? "移动散布降低" : "连续 8 发命中触发补射") : index == 2 ? (level == 0 ? "弹丸 +1" : level == 1 ? "换弹时间 -20%" : "近距 6 弹丸命中触发冲击波") : index == 3 ? (level == 0 ? "再穿透一个敌人" : level == 1 ? "瞄准弱点收益" : "击杀后 4 秒换弹加速") : (level == 0 ? "后坐反馈 -25%" : level == 1 ? "瞄准收益提高" : "连续 4 发精准命中获得换弹加速");
+    public static string MasteryDescription(int index, int level) => level >= 3 ? "熟练度已满级" : index == IronGuard ? (level == 0 ? "弹匣 +12" : level == 1 ? "换弹时间 -15%" : "震荡压制改为连续命中2发") : index == 4 ? (level == 0 ? "弹匣 +4" : level == 1 ? "换弹时间 -15%" : "电荷保持时间 +1秒") : index == 1 ? (level == 0 ? "弹匣 +8" : level == 1 ? "移动散布降低" : "弹射伤害提高至65%") : index == 2 ? (level == 0 ? "弹匣 +1" : level == 1 ? "换弹时间 -20%" : "爆炸范围增至3.6米") : index == 3 ? (level == 0 ? "蓄力时间 -10%" : level == 1 ? "贯穿衰减降低 · 多穿一人" : "击杀后 4 秒换弹加速") : (level == 0 ? "后坐反馈 -25%" : level == 1 ? "瞄准收益提高" : "连续 4 发精准命中获得换弹加速");
 
     public static int Cost(int index) => index == 1 ? 2 : index == 2 ? 4 : index == 3 || index == 4 ? 3 : 0;
 

@@ -1,0 +1,124 @@
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset exists
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset registers disposable copy
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset actual-map triangles available at isolated offset
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset reachable near/far runtime fixture positions
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset blocked direct corridor has a complete route around actual map geometry
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare authored prefab exists
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare actual TickEncounter approaches distant target
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare actual TickEncounter changes intent at close distance
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare committed warning keeps facing despite target moving behind
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare fixed recovery remains stationary before duration
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare recovery releases after fixed duration
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare pause cancels warning and commitment
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare death releases tactical ownership
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare reset preserves chapter4 durability and uncapped relief healing
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare chapter4 runtime closes 7.5m gap instead of holding indefinitely
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare runtime repeats only feasible claw after cooldown
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare runtime repeat cannot bypass claw cooldown
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare runtime resumes feasible claw when cooldown expires
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare chapter4 threshold still opens full four-second window
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare suspension clears pending skills
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare existing ranged cadence remains configured
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Nightmare legacy ranged Boss keeps ordinary combat ownership
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater authored prefab exists
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater actual TickEncounter approaches distant target
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater actual TickEncounter changes intent at close distance
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater committed warning keeps facing despite target moving behind
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater fixed recovery remains stationary before duration
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater recovery releases after fixed duration
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater pause cancels warning and commitment
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater death releases tactical ownership
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater reset preserves chapter4 durability and uncapped relief healing
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater chapter4 threshold still opens full four-second window
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater suspension clears pending skills
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater accumulated guard healing is bounded
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater existing ranged cadence remains configured
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / SoulEater legacy ranged Boss keeps ordinary combat ownership
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer authored prefab exists
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer actual TickEncounter approaches distant target
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer actual TickEncounter changes intent at close distance
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer committed warning keeps facing despite target moving behind
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer fixed recovery remains stationary before duration
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer recovery releases after fixed duration
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer pause cancels warning and commitment
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer death releases tactical ownership
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer reset preserves chapter4 durability and uncapped relief healing
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer chapter4 threshold still opens full four-second window
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer suspension clears pending skills
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer existing ranged cadence remains configured
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / TerrorBringer legacy ranged Boss keeps ordinary combat ownership
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper authored prefab exists
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper actual TickEncounter approaches distant target
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper actual TickEncounter changes intent at close distance
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper committed warning keeps facing despite target moving behind
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper fixed recovery remains stationary before duration
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper recovery releases after fixed duration
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper pause cancels warning and commitment
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper death releases tactical ownership
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper reset preserves chapter4 durability and uncapped relief healing
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper chapter4 threshold still opens full four-second window
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper suspension clears pending skills
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper existing ranged cadence remains configured
+PASS Assets/Gameplay/AsianCoast/TownNavMesh.asset / Usurper legacy ranged Boss keeps ordinary combat ownership
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset exists
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset registers disposable copy
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset actual-map triangles available at isolated offset
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset reachable near/far runtime fixture positions
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset blocked direct corridor has a complete route around actual map geometry
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare authored prefab exists
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare actual TickEncounter approaches distant target
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare actual TickEncounter changes intent at close distance
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare committed warning keeps facing despite target moving behind
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare fixed recovery remains stationary before duration
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare recovery releases after fixed duration
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare pause cancels warning and commitment
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare death releases tactical ownership
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare reset preserves chapter4 durability and uncapped relief healing
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare chapter4 runtime closes 7.5m gap instead of holding indefinitely
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare runtime repeats only feasible claw after cooldown
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare runtime repeat cannot bypass claw cooldown
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare runtime resumes feasible claw when cooldown expires
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare chapter4 threshold still opens full four-second window
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare suspension clears pending skills
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare existing ranged cadence remains configured
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Nightmare legacy ranged Boss keeps ordinary combat ownership
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater authored prefab exists
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater actual TickEncounter approaches distant target
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater actual TickEncounter changes intent at close distance
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater committed warning keeps facing despite target moving behind
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater fixed recovery remains stationary before duration
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater recovery releases after fixed duration
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater pause cancels warning and commitment
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater death releases tactical ownership
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater reset preserves chapter4 durability and uncapped relief healing
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater chapter4 threshold still opens full four-second window
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater suspension clears pending skills
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater accumulated guard healing is bounded
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater existing ranged cadence remains configured
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / SoulEater legacy ranged Boss keeps ordinary combat ownership
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer authored prefab exists
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer actual TickEncounter approaches distant target
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer actual TickEncounter changes intent at close distance
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer committed warning keeps facing despite target moving behind
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer fixed recovery remains stationary before duration
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer recovery releases after fixed duration
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer pause cancels warning and commitment
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer death releases tactical ownership
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer reset preserves chapter4 durability and uncapped relief healing
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer chapter4 threshold still opens full four-second window
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer suspension clears pending skills
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer existing ranged cadence remains configured
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / TerrorBringer legacy ranged Boss keeps ordinary combat ownership
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper authored prefab exists
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper actual TickEncounter approaches distant target
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper actual TickEncounter changes intent at close distance
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper committed warning keeps facing despite target moving behind
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper fixed recovery remains stationary before duration
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper recovery releases after fixed duration
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper pause cancels warning and commitment
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper death releases tactical ownership
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper reset preserves chapter4 durability and uncapped relief healing
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper chapter4 threshold still opens full four-second window
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper suspension clears pending skills
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper existing ranged cadence remains configured
+PASS Assets/Gameplay/KingdomTown/KingdomNavMesh.asset / Usurper legacy ranged Boss keeps ordinary combat ownership

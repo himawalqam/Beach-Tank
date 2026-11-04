@@ -140,11 +140,11 @@ public static class BeachLoadoutGameplayValidation
                 wall.SetActive(false);
                 combat.ConfigureAdventure(1, 1);
                 combat.ApplyRunStats(owner.Run, 0);
-                check(Get<int>(combat, "maxAmmo") == 36, "Fan module subtracts six rounds after other magazine stats");
+                check(Get<int>(combat, "maxAmmo") == 18, "Dash pulse module reduces the new 24-round magazine by six");
                 equipment.Dash();
                 check(
-                    !equipment.TryFan(4) && equipment.TryFan(5) && !equipment.TryFan(5),
-                    "Five-round requirement, one fan per dash, cooldown"
+                    !equipment.TryFan(0) && equipment.TryFan(1) && !equipment.TryFan(1),
+                    "One-round requirement, one boosted pulse per dash, cooldown"
                 );
                 equipment.BeginChapter();
                 combat.RestoreAmmo(10, 30);
@@ -154,12 +154,12 @@ public static class BeachLoadoutGameplayValidation
                 var shots = (IEnumerator)typeof(PlayerCombat).GetMethod("FireHitscanRoutine", Hidden).Invoke(combat, new object[] { 1, 0.075f });
                 shots.MoveNext();
                 input.SetFire(false);
-                check(combat.CurrentAmmo == 5, "Real firing routine spends five existing rounds for a fan");
+                check(combat.CurrentAmmo == 9, "Real firing routine spends one existing round for the boosted pulse");
                 combat.ConfigureAdventure(2, 1);
                 combat.ApplyRunStats(owner.Run, 0);
                 check(
                     Get<FireMode>(combat, "currentFireMode") == FireMode.Single && Mathf.Approximately(Get<float>(combat, "runFireRate"), BeachWeaponCatalog.Get(2).FireInterval * 1.15f),
-                    "Aerial shotgun uses single-shot mode and slower interval"
+                    "Aerial sticky module uses single-shot mode and slower interval"
                 );
                 var movement = typeof(PlayerController).GetNestedType("MovementState", BindingFlags.NonPublic);
                 Set(player, "movementState", Enum.Parse(movement, "Jumping"));
@@ -175,10 +175,10 @@ public static class BeachLoadoutGameplayValidation
                 for (int i = 0; i < 3; i++)
                 {
                     equipment.BeginPattern(Vector3.forward);
-                    equipment.DirectHit(target, false);
+                    equipment.StickyHit(target, true, true);
                 }
 
-                check((equipment.TrainingMask & 2) != 0, "Three real airborne shot patterns record the training contract");
+                check((equipment.TrainingMask & 2) != 0, "Three airborne sticky-hit callbacks record the training contract");
                 Set(player, "movementState", Enum.Parse(movement, "Grounded"));
                 Call(equipment, "LateUpdate");
                 Set(player, "movementState", Enum.Parse(movement, "Jumping"));
@@ -186,11 +186,14 @@ public static class BeachLoadoutGameplayValidation
                 check(Get<Vector3>(player, "chargeImpulse").z < 0, "Landing resets aerial recoil");
                 combat.ConfigureAdventure(3, 1);
                 combat.ApplyRunStats(owner.Run, 0);
+                Set(combat, "releasedChargePower", 0.4f);
                 equipment.DirectHit(target, false);
+                check(Get<float>(equipment, "anchorUntil") == 0f, "Short charge does not activate the anchor module");
+                Set(combat, "releasedChargePower", 1f);
                 equipment.DirectHit(target, false);
                 check(
                     Get<float>(equipment, "anchorUntil") > Time.time && Get<float>(equipment, "anchorReady") >= Time.time + 7.9f,
-                    "Two direct hits create a bounded anchor zone with cooldown"
+                    "One full-charge hit creates a bounded anchor zone with cooldown"
                 );
                 target.transform.position = player.transform.position + Vector3.forward;
                 Set(equipment, "anchorPoint", target.transform.position);
@@ -283,10 +286,10 @@ public static class BeachLoadoutGameplayValidation
                 owner.Run.Begin(1);
                 int coins = owner.Progress.Coins;
                 check(
-                    owner.TryRepairBoat(escort) && hull.CurrentHealth == 275 && owner.Progress.Coins == coins - 30,
-                    "Real repair transaction charges the same 30 coins and heals 75 with toolkit"
+                    owner.TryRepairBoat(escort) && hull.CurrentHealth == 275 && owner.Progress.Coins == coins - BeachEconomy.BoatRepairCost,
+                    "Real repair transaction charges the configured boat repair cost and heals 75 with toolkit"
                 );
-                check(!owner.TryRepairBoat(escort) && owner.Progress.Coins == coins - 30, "Exhausted repair cannot charge again");
+                check(!owner.TryRepairBoat(escort) && owner.Progress.Coins == coins - BeachEconomy.BoatRepairCost, "Exhausted repair cannot charge again");
                 owner.Run.BeginShopTrial();
                 Set(equipment, "<TrainingMask>k__BackingField", training);
                 foreach (var e in fixtures)

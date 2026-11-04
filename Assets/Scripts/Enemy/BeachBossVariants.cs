@@ -66,6 +66,10 @@ public sealed partial class BeachBossController
         }
 
         if (now < variantRecover) return true;
+        if (!variantPending && !rushing)
+        {
+            RestoreBossFacing();
+        }
         if (combat != null && !variantPending && !rushing)
         {
             combat.SetEncounterActive(true);
@@ -109,6 +113,7 @@ public sealed partial class BeachBossController
             Vector3 toward = player.position - transform.position;
             toward.y = 0f;
             toward = toward.sqrMagnitude > 0.1f ? toward.normalized : transform.forward;
+            LockBossFacing(toward);
             attackRight = Vector3.Cross(Vector3.up, toward).normalized;
             attackTo = attackFrom + toward * 12f;
             variantPending = Telegraphing = true;
@@ -340,6 +345,10 @@ public sealed partial class BeachBossController
         variantPending = rushing = false;
         HideVariantWarnings();
         RestoreRushSpeed();
+        if (!ArmorStunned)
+        {
+            RestoreBossFacing();
+        }
     }
 
     private void RestoreRushSpeed()

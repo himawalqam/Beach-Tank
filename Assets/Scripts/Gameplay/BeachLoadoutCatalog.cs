@@ -36,9 +36,9 @@ public static class BeachLoadoutCatalog
     public const int ValidMask = (1 << Count) - 1;
     private static readonly BeachLoadoutItem[] items = {
         new BeachLoadoutItem("折浪枪管", "海风步枪 · 指定硬面反射一次\n直击伤害 -10%，折射保留65%", BeachLoadoutKind.Module, 150, 0, 0),
-        new BeachLoadoutItem("掠浪弹幕", "浪花冲锋枪 · 冲刺后首次五发扇射\n耗5发，每发60%伤害；弹匣 -6", BeachLoadoutKind.Module, 150, 0, 1),
-        new BeachLoadoutItem("跃浪炮管", "珊瑚霰弹枪 · 空中首发水平后退\n改为单发，射击间隔 +15%", BeachLoadoutKind.Module, 0, 2, 2),
-        new BeachLoadoutItem("礁锚弹", "精确步枪 · 两次命中留下减速区\n穿透 -1；首领免疫新增控制", BeachLoadoutKind.Module, 0, 2, 3),
+        new BeachLoadoutItem("掠浪脉冲", "折跃脉冲枪 · 冲刺后首发脉冲强化\n弹匣 -6；每次冲刺仅强化一发", BeachLoadoutKind.Module, 150, 0, 1),
+        new BeachLoadoutItem("跃浪炮管", "潮汐黏爆炮 · 空中首发水平后退\n射击间隔 +15%；落地发射不后退", BeachLoadoutKind.Module, 0, 2, 2),
+        new BeachLoadoutItem("礁锚弹", "潮核贯穿枪 · 满蓄力命中留下减速区\n蓄力时间增加；首领免疫新增控制", BeachLoadoutKind.Module, 0, 2, 3),
         new BeachLoadoutItem("弹簧鳍鞋", "跳跃为原高度110%（1.65）\n奔跑速度 -8%，冲刺不变", BeachLoadoutKind.Shoes, 160),
         new BeachLoadoutItem("潮汐跑鞋", "跳跃为原高度85%（1.275）\n奔跑速度 +8%，冲刺不变", BeachLoadoutKind.Shoes, 120),
         new BeachLoadoutItem("踏浪靴", "跳跃85% · 冲刺后落地推开近敌\n冷却6秒，无伤害，首领免疫", BeachLoadoutKind.Shoes, 0, 2),
@@ -59,7 +59,7 @@ public static class BeachLoadoutCatalog
 
     public static string ContractTitle(int index) => index == 0 ? "折浪入门" : index == 1 ? "跃浪试手" : index == 2 ? "沿岸守望" : index == 3 ? "潮滩巡防" : "救援搭档";
 
-    public static string ContractDescription(int index) => index == 0 ? "试用折浪枪管，折射命中一个靶" : index == 1 ? "试用中空中命中3次，并通关任意一章" : index == 2 ? "通关包含护送任务的章节" : index == 3 ? "通关两个不同的任务章节" : "分别通关包含护送、据点任务的章节";
+    public static string ContractDescription(int index) => index == 0 ? "试用折浪枪管，折射命中一个靶" : index == 1 ? "试用中空射黏弹命中3次，并通关任意一章" : index == 2 ? "通关包含护送任务的章节" : index == 3 ? "通关两个不同的任务章节" : "分别通关包含护送、据点任务的章节";
 }
 
 public sealed class BeachLoadoutState

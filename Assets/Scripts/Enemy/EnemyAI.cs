@@ -143,6 +143,7 @@ public class EnemyAI : MonoBehaviour
     public void InterruptAttack(float seconds)
     {
         if (currentState == AIState.Dead) return;
+        EndSpecialAttack();
         CancelPendingShot();
         if (archetype != null)
         {
@@ -169,7 +170,9 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    public bool TrySpecialAttack(float now, float duration) => squad == null || squad.TrySpecial(this, now, duration);
+    public bool TrySpecialAttack(float now, float duration) => squad != null ? squad.TrySpecial(this, now, duration) : EnemySquadPressure.TrySpecial(this, now, duration, encounterChapter);
+
+    public EnemySquadRules.Duty SquadDuty => squad != null ? squad.Duty(this, Time.time) : EnemySquadRules.Duty.Front;
 
     public void BindSquad(EnemySquadCoordinator value, EnemyTactics.Role assignment, int side)
     {
@@ -350,6 +353,10 @@ public class EnemyAI : MonoBehaviour
 
     public bool ArchetypeMove(Vector3 point)
     {
+        if (squad != null && !IsBossCombat && HasTargetMemory && (archetype == null || !archetype.OwnsMovement) && (elite == null || elite.Phase == 0))
+        {
+            point = squad.Formation(this, lastSeenPoint, point, health != null && health.CurrentHealth < health.MaxHealth * retreatHealthFraction, Time.time);
+        }
         currentState = AIState.Pursue;
         bool moved = Navigate(point);
         UpdateMovementAnimation();
@@ -385,6 +392,7 @@ public class EnemyAI : MonoBehaviour
 
     public void EndSpecialAttack()
     {
+        EnemySquadPressure.Release(this);
         if (squad != null)
         {
             squad.ReleaseSpecial(this);
@@ -402,7 +410,7 @@ public class EnemyAI : MonoBehaviour
         Vector3 observed = PredictTargetPosition(0.2f);
         if (role == EnemyTactics.Role.Flanker && squad != null && squad.Coordinated(Time.time))
         {
-            return EnemyTactics.FlankPoint(observed, playerTarget != null ? playerTarget.forward : Vector3.forward, flankSide, range);
+            return EnemyTactics.FlankPoint(observed, observed - transform.position, flankSide, range);
         }
 
         Vector3 outward = transform.position - observed;
@@ -670,6 +678,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (playerTarget != target)
         {
+            EndSpecialAttack();
             CancelPendingShot();
             visible = false;
             lastSeenAt = float.NegativeInfinity;
@@ -791,7 +800,7 @@ public class EnemyAI : MonoBehaviour
         else if (visible && currentState == AIState.Engage && CanNavigate && !agent.pathPending)
         {
             Vector3 aim = playerCollider != null ? playerCollider.bounds.center : playerTarget.position + Vector3.up;
-            if (Time.time >= attackSchedule.NextAttackTime && (squad == null || squad.TryFire(this, Time.time)) && attackSchedule.TryBegin(Time.time, EffectiveFireInterval, EffectiveWindup, aim, EffectiveBurstCount, burstInterval))
+            if (Time.time >= attackSchedule.NextAttackTime && (squad != null ? squad.TryFire(this, Time.time) : EnemySquadPressure.TryFire(this, Time.time, encounterChapter)) && attackSchedule.TryBegin(Time.time, EffectiveFireInterval, EffectiveWindup, aim, EffectiveBurstCount, burstInterval))
             {
                 Stop();
                 Play(attackHash);
@@ -895,7 +904,7 @@ public class EnemyAI : MonoBehaviour
         if (!visible)
         {
             CancelPendingShot();
-            if (encounterChapter >= 13 && squad != null && health.CurrentHealth < health.MaxHealth * retreatHealthFraction)
+            if (squad != null && health.CurrentHealth < health.MaxHealth * retreatHealthFraction)
             {
                 Vector3 regroup = squad.Formation(this, lastSeenPoint, home, true, Time.time);
                 if ((regroup - home).sqrMagnitude > 1f)
@@ -1053,6 +1062,10 @@ public class EnemyAI : MonoBehaviour
             navigationPath
         ))
         {
+            if (squad != null && !IsBossCombat)
+            {
+                squad.GoalBlocked(this, Time.time);
+            }
             Stop();
             return false;
         }
@@ -1252,6 +1265,7 @@ public class EnemyAI : MonoBehaviour
 
     private void HandleDeath()
     {
+        EnemySquadPressure.Release(this);
         if (squad != null)
         {
             squad.MemberDied(this, Time.time);
@@ -1328,8 +1342,20 @@ public class EnemyAI : MonoBehaviour
     public void SetEncounterActive(bool active)
     {
         encounterActive = active;
+        if (squad != null)
+        {
+            if (active)
+            {
+                squad.Register(this);
+            }
+            else
+            {
+                squad.Unregister(this);
+            }
+        }
         if (!active)
         {
+            EndSpecialAttack();
             CancelPendingShot();
             if (archetype != null)
             {
@@ -1343,6 +1369,7 @@ public class EnemyAI : MonoBehaviour
 
     private void OnDisable()
     {
+        EnemySquadPressure.Release(this);
         if (decoyOriginal != null)
         {
             var original = decoyOriginal;

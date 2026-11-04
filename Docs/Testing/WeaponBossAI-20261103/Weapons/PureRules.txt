@@ -1,0 +1,42 @@
+exotic rules: 41 checks passed
+PASS press begins charge without firing
+PASS short release emits measured weak charge
+PASS duplicate release cannot fire
+PASS hold duration is capped
+PASS full release emits once
+PASS pause fixture is charging before cancellation
+PASS pause cancels charge
+PASS pause held trigger cannot rearm
+PASS pause late release cannot shoot
+PASS pause fresh press rearms after release
+PASS reload fixture is charging before cancellation
+PASS reload cancels charge
+PASS reload held trigger cannot rearm
+PASS reload late release cannot shoot
+PASS reload fresh press rearms after release
+PASS death fixture is charging before cancellation
+PASS death cancels charge
+PASS death held trigger cannot rearm
+PASS death late release cannot shoot
+PASS death fresh press rearms after release
+PASS switch fixture is charging before cancellation
+PASS switch cancels charge
+PASS switch held trigger cannot rearm
+PASS switch late release cannot shoot
+PASS switch fresh press rearms after release
+PASS cut input fixture is charging before cancellation
+PASS cut input cancels charge
+PASS cut input held trigger cannot rearm
+PASS cut input late release cannot shoot
+PASS cut input fresh press rearms after release
+PASS explicit cancel fixture begins active
+PASS explicit cancellation resets progress
+PASS lost release edge cancels when trigger is no longer held
+PASS late release after lost edge cannot fire saved charge
+PASS reflection follows surface normal
+PASS invalid ballistic direction rejected
+PASS charge governs finite piercing
+PASS mastery piercing remains bounded
+PASS blast outside radius does no damage
+PASS blast falls with distance
+PASS penetration attenuates each subsequent victim

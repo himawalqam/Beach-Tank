@@ -30,6 +30,7 @@ public class CombatHUD : MonoBehaviour
     private int lastReserve = -1;
     private bool lastUnlimitedAmmo;
     private FireMode lastFireMode;
+    private int lastChargePercent = -1;
 
     private void Awake()
     {
@@ -55,6 +56,16 @@ public class CombatHUD : MonoBehaviour
         if (playerCombat.CurrentFireMode != lastFireMode)
         {
             UpdateStaticLabels();
+        }
+        int charge = playerCombat.EquippedWeapon == 3 ? Mathf.RoundToInt(playerCombat.ChargeProgress * 100f) : -1;
+        if (charge != lastChargePercent)
+        {
+            lastChargePercent = charge;
+            if (modeLabel != null)
+            {
+                if (charge >= 0) modeLabel.text = playerCombat.IsChargingWeapon ? "蓄能 " + charge + "%" : "按住蓄能";
+                else UpdateStaticLabels();
+            }
         }
     }
 
@@ -138,9 +149,9 @@ public class CombatHUD : MonoBehaviour
     private void UpdateReloadVisuals()
     {
         if (reloadFill == null) return;
-        reloadFill.enabled = playerCombat.IsReloading;
+        reloadFill.enabled = playerCombat.IsReloading || playerCombat.IsChargingWeapon;
         // Gameplay owns the clock: pause/slow motion and cancelled reloads stay in sync.
-        reloadFill.fillAmount = playerCombat.ReloadProgress;
+        reloadFill.fillAmount = playerCombat.IsChargingWeapon ? playerCombat.ChargeProgress : playerCombat.ReloadProgress;
     }
 
     private void OnDisable()

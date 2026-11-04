@@ -1,0 +1,10 @@
+Module/build/save extension (2026-11-04):
+- Real Unity full suite first failed at airborne sticky training counts separate projectile1.
+- Actual production code called StickyHit once per damaged enemy, allowing one multi-victim blast to count3.
+- Expected remains one training hit per projectile that actually damages an eligible enemy, using launch-time airborne/module flags.
+- Dash module3 checks passed before failure: actual FireHitscanRoutine emits1 shot, costs1 ammo, damage boosted to14.5 then normal10 for subsequent shot.
+- Charge module5 checks separately PASS: no short-charge zone, full-charge zone on first victim only, preserved3-target base penetration, preserved attenuation.
+- Build/save12 checks separately PASS: compound sticky kill/death/reward/proc once, duplicate damage no second kill; valid v10 checksum snapshot migrates all6 ownership/mastery slots plus modules/training/contracts.
+- Await production fix and final full Run before writing UnityGreen.txt.
+
+RESOLVED: final full Unity Run passed42rules+89runtime after root's once-perprojectile training fix and charge/ricochet integration fixes. See UnityGreen.txt; no remaining failing assertions in this suite.

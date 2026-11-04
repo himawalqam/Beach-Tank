@@ -80,7 +80,7 @@ public sealed partial class BeachChapterMission : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetCurrent() => current = null;
 
-    public static void BlastObjectives(Vector3 point, float radius, float damage)
+    public static void BlastObjectives(Vector3 point, float radius, float damage, System.Func<float, float> falloff = null)
     {
         if (current == null || !current.active || current.ObjectiveComplete || current.pressureRelieved) return;
         for (int i = current.objectiveObjects.Count - 1; i >= 0; i--)
@@ -116,11 +116,11 @@ public sealed partial class BeachChapterMission : MonoBehaviour
 
             if (facility != null)
             {
-                facility.TakeDamage(damage);
+                facility.TakeDamage(damage * (falloff != null ? falloff(Vector3.Distance(nearest, point)) : 1f));
             }
             else
             {
-                hp.TakeDamage(damage);
+                hp.TakeDamage(damage * (falloff != null ? falloff(Vector3.Distance(nearest, point)) : 1f));
             }
         }
     }

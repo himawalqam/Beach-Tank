@@ -564,6 +564,7 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
             float missing = hp.MaxHealth - hp.CurrentHealth;
             if (missing <= 0f) continue;
             var boss = enemy.GetComponent<BeachBossController>();
+            if (boss != null && !boss.CanReceiveGuardHealing) continue;
             float priority = missing + (boss != null && boss.EncounterChapter == 4 ? hp.MaxHealth : 0f);
             if (priority <= score) continue;
             RaycastHit obstruction;

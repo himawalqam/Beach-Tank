@@ -45,9 +45,6 @@ public static class BeachEditorAssets
     public static string WeaponModelPath(int index)
     {
         if (index == BeachWeaponCatalog.IronGuard) return WeaponFolder + "IronGuard.prefab";
-        if (index == 1) return "Assets/Gameplay/Weapons/Styloo/mac10.prefab";
-        if (index == 2) return "Assets/Gameplay/Weapons/Styloo/shotgun.prefab";
-        if (index == 3) return "Assets/Gameplay/Weapons/Styloo/awp.prefab";
         return WeaponFolder + WeaponNames[index] + ".prefab";
     }
 }

@@ -220,6 +220,7 @@ public class PlayerController : MonoBehaviour
         CalculateGravityAndJump(!IsStaggered && (inputSource != null ? inputSource.JumpPressed : Input.GetKeyDown(jumpKey)));
         controller.stepOffset = movementState == MovementState.Grounded ? groundedStepOffset : 0f;
         float currentSpeed = (isRunning ? runSpeed * loadoutRun : walkSpeed) * runSpeedMultiplier * characterMovement;
+        if (playerCombat != null) currentSpeed *= playerCombat.ChargeMovementFactor;
         float response = moveDirection.sqrMagnitude > 0.001f ? acceleration : deceleration;
         if (movementState != MovementState.Grounded)
         {

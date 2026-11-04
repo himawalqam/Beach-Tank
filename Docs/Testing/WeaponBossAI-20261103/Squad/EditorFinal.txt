@@ -1,0 +1,12 @@
+Unity Editor final integrated validation, no PlayMode.
+BeachSquadTacticsValidation.Run(): PASS 34 deterministic checks.
+BeachSquadTacticsValidation.RunRuntime(): PASS 17 actual coordinator/lifecycle fixtures, including living Conduit node loss.
+PASS SampleScene actual-map squad checks=56; Shooter=Flank rejectedCandidates=0; Charge=Front rejectedCandidates=0; Healer=Support rejectedCandidates=0; Shield=Protect rejectedCandidates=0; Artillery=Crossfire rejectedCandidates=0; Explosive=Front rejectedCandidates=0; Scout=Support rejectedCandidates=0; Leaper=Front rejectedCandidates=0; ConduitWarden=Support rejectedCandidates=0; SiegeBomber=Crossfire rejectedCandidates=0; BurrowHunter=Flank rejectedCandidates=0;  NO_PROVEN_NATIVE_SHORE; nearbyPairs=22905; fullEscapePaths=0; fallback=hold/no-new-heavy/sparse-fire; shoreFixtures=0;
+PASS KingdomBattle actual-map squad checks=65; Shooter=Flank rejectedCandidates=0; Charge=Front rejectedCandidates=0; Healer=Support rejectedCandidates=0; Shield=Protect rejectedCandidates=0; Artillery=Crossfire rejectedCandidates=0; Explosive=Front rejectedCandidates=0; Scout=Support rejectedCandidates=0; Leaper=Front rejectedCandidates=0; ConduitWarden=Support rejectedCandidates=0; SiegeBomber=Crossfire rejectedCandidates=0; BurrowHunter=Flank rejectedCandidates=0;  shoreFixtures=3;
+Console error count: 0.
+Compilation failed: False.
+Restored active scene: Assets/Scenes/BeachMainMenu.unity; dirty=False; loaded scenes=1; playing=False.
+Temporary preview objects, shifted NavMesh registrations and additive source maps cleaned up without saving.
+SampleScene is a verified conservative fallback, NOT a verified safe native shore connection or proof the player cannot jump out.
+KingdomBattle has three verified complete native exit fixtures with preserved approach/escape separation.
+No scene/NavMesh rebake, prefab change, PlayMode, package addition or commit performed by squad worker.
