@@ -266,12 +266,181 @@ public static class BeachExoticWeaponAssets
         return string.Join("\n", lines);
     }
 
+    /// <summary>
+    /// 装备截图矩阵：核对 slot 1/2 新枪在各角色上的穿模与前移补偿效果。
+    /// 与 CaptureEquipped 共用同一套确定性 EditMode 姿态推进，不进入 PlayMode。
+    /// </summary>
+    public static string CaptureClippingDiagnostics(string tag, string[] characters, int[] slots)
+    {
+        RequireEditMode();
+        var lines = new List<string>();
+        var scene = EditorSceneManager.NewPreviewScene();
+        var random = UnityEngine.Random.state;
+        try
+        {
+            foreach (string character in characters)
+            {
+                foreach (int slot in slots)
+                {
+                    string path = BeachEditorAssets.CharacterFolder + "User_" + character + "_Player.prefab";
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                    if (prefab == null)
+                    {
+                        lines.Add("MISSING " + path);
+                        continue;
+                    }
+
+                    var actor = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                    var aim = new GameObject("Evidence aim", typeof(Camera));
+                    SceneManager.MoveGameObjectToScene(aim, scene);
+                    try
+                    {
+                        var combat = actor.GetComponent<PlayerCombat>();
+                        var movement = actor.GetComponent<PlayerController>();
+                        var animation = actor.GetComponent<PlayerAnimation>();
+                        var animator = actor.GetComponent<Animator>();
+                        var pose = actor.GetComponent<PlayerWeaponPose>();
+                        actor.GetComponent<Health>().ResetHealth();
+                        Initialize(combat);
+                        Initialize(movement);
+                        Initialize(animation);
+                        aim.transform.position = new Vector3(0f, 1.3f, -3f);
+                        typeof(PlayerCombat).GetField("aimCamera", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(combat, aim.GetComponent<Camera>());
+                        combat.ConfigureAdventure(slot, 1);
+                        animation.ResetForRun();
+                        animation.PlayMovement(PlayerMovementAnimation.Idle, true);
+                        for (int frame = 0; frame < 40; frame++)
+                        {
+                            animation.StepLayerWeights(0.02f);
+                            pose.StepPose(0.02f);
+                            animator.Update(0.02f);
+                        }
+
+                        string output = Evidence + tag + "-" + character + "-" + slot + ".png";
+                        Capture(scene, actor, output, 760, 760);
+                        lines.Add("PASS " + character + " slot=" + slot + " image=" + output);
+                    }
+                    finally
+                    {
+                        UnityEngine.Object.DestroyImmediate(actor);
+                        UnityEngine.Object.DestroyImmediate(aim);
+                    }
+                }
+            }
+        }
+        finally
+        {
+            UnityEngine.Random.state = random;
+            EditorSceneManager.ClosePreviewScene(scene);
+        }
+
+        File.WriteAllText(Evidence + tag + ".txt", string.Join("\n", lines) + "\n");
+        return tag + ": " + lines.Count + " captures";
+    }
+
+    /// <summary>
+    /// 量化 slot 1/2 新枪与躯干的相对位置：枪模型包围盒最后端相对 Chest 的角色前向投影
+    /// （越负越容易插入躯干），同时给出左手握持误差，用于确认前移后没有脱握。
+    /// </summary>
+    public static string MeasureClipping(string tag, string[] characters, int[] slots)
+    {
+        RequireEditMode();
+        var lines = new List<string>();
+        var scene = EditorSceneManager.NewPreviewScene();
+        var random = UnityEngine.Random.state;
+        try
+        {
+            foreach (string character in characters)
+            {
+                foreach (int slot in slots)
+                {
+                    string path = BeachEditorAssets.CharacterFolder + "User_" + character + "_Player.prefab";
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                    if (prefab == null)
+                    {
+                        lines.Add("MISSING " + path);
+                        continue;
+                    }
+
+                    var actor = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                    var aim = new GameObject("Evidence aim", typeof(Camera));
+                    SceneManager.MoveGameObjectToScene(aim, scene);
+                    try
+                    {
+                        var combat = actor.GetComponent<PlayerCombat>();
+                        var movement = actor.GetComponent<PlayerController>();
+                        var animation = actor.GetComponent<PlayerAnimation>();
+                        var animator = actor.GetComponent<Animator>();
+                        var pose = actor.GetComponent<PlayerWeaponPose>();
+                        actor.GetComponent<Health>().ResetHealth();
+                        Initialize(combat);
+                        Initialize(movement);
+                        Initialize(animation);
+                        aim.transform.position = new Vector3(0f, 1.3f, -3f);
+                        typeof(PlayerCombat).GetField("aimCamera", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(combat, aim.GetComponent<Camera>());
+                        combat.ConfigureAdventure(slot, 1);
+                        animation.ResetForRun();
+                        animation.PlayMovement(PlayerMovementAnimation.Idle, true);
+                        for (int frame = 0; frame < 40; frame++)
+                        {
+                            animation.StepLayerWeights(0.02f);
+                            pose.StepPose(0.02f);
+                            animator.Update(0.02f);
+                        }
+
+                        var visuals = actor.GetComponent<BeachWeaponVisuals>();
+                        var instances = (GameObject[])typeof(BeachWeaponVisuals)
+                            .GetField("instances", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(visuals);
+                        var gun = instances[slot];
+                        // 用枪口方向作投影轴：前移量沿此轴 1:1 生效，且不受角色模型导入朝向影响。
+                        Vector3 gunForward = gun.transform.forward;
+                        Vector3 actorForward = actor.transform.forward;
+                        var chestBone = animator.GetBoneTransform(HumanBodyBones.Chest) ?? animator.GetBoneTransform(HumanBodyBones.Spine);
+                        Vector3 chest = chestBone != null ? chestBone.position : actor.transform.position + Vector3.up;
+                        float tail = float.PositiveInfinity;
+                        foreach (var renderer in gun.GetComponentsInChildren<Renderer>(false))
+                        {
+                            Bounds bounds = renderer.bounds;
+                            for (int corner = 0; corner < 8; corner++)
+                            {
+                                Vector3 point = bounds.center + new Vector3(
+                                    (corner & 1) == 0 ? -bounds.extents.x : bounds.extents.x,
+                                    (corner & 2) == 0 ? -bounds.extents.y : bounds.extents.y,
+                                    (corner & 4) == 0 ? -bounds.extents.z : bounds.extents.z);
+                                tail = Mathf.Min(tail, Vector3.Dot(point - chest, gunForward));
+                            }
+                        }
+
+                        float gripError = Vector3.Distance(
+                            animator.GetBoneTransform(HumanBodyBones.LeftHand).position, pose.LeftHandGrip.position);
+                        lines.Add(character + " slot=" + slot + " gunTailFromChest=" + tail.ToString("F4")
+                            + " leftGripError=" + gripError.ToString("F4")
+                            + " gunVsActorForward=" + Vector3.Dot(gunForward, actorForward).ToString("F3"));
+                    }
+                    finally
+                    {
+                        UnityEngine.Object.DestroyImmediate(actor);
+                        UnityEngine.Object.DestroyImmediate(aim);
+                    }
+                }
+            }
+        }
+        finally
+        {
+            UnityEngine.Random.state = random;
+            EditorSceneManager.ClosePreviewScene(scene);
+        }
+
+        File.WriteAllText(Evidence + tag + ".txt", string.Join("\n", lines) + "\n");
+        return string.Join("\n", lines);
+    }
+
     private static void Initialize(Component component)
     {
         component.GetType().GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic)?.Invoke(component, null);
     }
 
-    private static void Capture(Scene scene, GameObject subject, string path, int width, int height)
+    public static void Capture(Scene scene, GameObject subject, string path, int width, int height)
     {
         var renderers = subject.GetComponentsInChildren<Renderer>(false).Where(renderer => renderer.enabled).ToArray();
         var bounds = new Bounds();

@@ -237,6 +237,8 @@ public sealed class BeachProgress
 
         if (coins)
         {
+            // 三把新枪只走海晶：即使价格表被改回，金币路径也必须保持关闭。
+            if (BeachWeaponCatalog.IsCrystalOnly(index)) return false;
             int price = BeachWeaponCatalog.CoinCost(index);
             if (price <= 0 || !TrySpendCoins(price)) return false;
         }

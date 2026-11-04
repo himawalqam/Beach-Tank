@@ -1,0 +1,41 @@
+PASS 2026-11-04 fixes
+PASS slot 1 coin price is zero
+PASS slot 1 crystal price stays 2
+PASS slot 1 flagged crystal-only
+PASS slot 1 coin purchase rejected
+PASS slot 1 no coins spent and still locked
+PASS slot 1 crystal purchase accepted
+PASS slot 1 exactly 2 crystals charged
+PASS slot 2 coin price is zero
+PASS slot 2 crystal price stays 4
+PASS slot 2 flagged crystal-only
+PASS slot 2 coin purchase rejected
+PASS slot 2 no coins spent and still locked
+PASS slot 2 crystal purchase accepted
+PASS slot 2 exactly 4 crystals charged
+PASS slot 3 coin price is zero
+PASS slot 3 crystal price stays 3
+PASS slot 3 flagged crystal-only
+PASS slot 3 coin purchase rejected
+PASS slot 3 no coins spent and still locked
+PASS slot 3 crystal purchase accepted
+PASS slot 3 exactly 3 crystals charged
+PASS preserved weapons keep existing rules
+PASS electric weapon still costs 3 crystals
+PASS CombatHUD owns a dedicated chargeFill
+PASS screen-centre charge ring builder exists
+PASS charge and reload visuals are separated
+PASS SampleScene.unity keeps CombatHUD and reload ring binding
+PASS KingdomBattle.unity keeps CombatHUD and reload ring binding
+PASS User_arisa_Player.prefab pulse=0.288 sticky=0.292
+PASS User_baka_Player.prefab pulse=0.080 sticky=0.080
+PASS User_elle_Player.prefab pulse=0.000 sticky=0.000
+PASS User_futaba_Player.prefab pulse=0.088 sticky=0.096
+PASS User_mike_Player.prefab pulse=0.264 sticky=0.260
+PASS User_mona_Player.prefab pulse=0.372 sticky=0.380
+PASS User_ryan_Player.prefab pulse=0.080 sticky=0.080
+PASS User_souta_Player.prefab pulse=0.204 sticky=0.212
+PASS User_stylized_Player.prefab pulse=0.080 sticky=0.080
+PASS User_tactical_Player.prefab pulse=0.000 sticky=0.000
+PASS User_yong_Player.prefab pulse=0.160 sticky=0.164
+PASS compatible character coverage = 11

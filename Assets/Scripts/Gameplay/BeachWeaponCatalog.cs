@@ -88,7 +88,12 @@ public static class BeachWeaponCatalog
 
     public static int Cost(int index) => index == 1 ? 2 : index == 2 ? 4 : index == 3 || index == 4 ? 3 : 0;
 
-    public static int CoinCost(int index) => BeachEconomy.CoinPrice(index == 1 ? 300 : index == 2 ? 500 : index == 3 ? 400 : 0);
+    // 2026-11-04：1 折跃脉冲枪 / 2 潮汐黏爆炮 / 3 潮核贯穿枪 改为仅海晶解锁。
+    // 这三把原本是武器表里唯一能用金币买的槽位，禁用后武器表已无金币购买路径；
+    // 商店「金币解锁」按钮、列表价格文案与 BuyWeapon(true) 都会随之失效。
+    public static bool IsCrystalOnly(int index) => index >= 1 && index <= 3;
+
+    public static int CoinCost(int index) => 0;
 
     public static int SoundIndex(int index) => index == 3 || index == IronGuard ? 0 : Mathf.Clamp(index, 0, 2);
 

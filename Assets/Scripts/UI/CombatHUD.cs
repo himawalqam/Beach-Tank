@@ -25,6 +25,15 @@ public class CombatHUD : MonoBehaviour
     private TextMeshProUGUI modeLabel;
     [SerializeField]
     private TextMeshProUGUI weaponLabel;
+    [Header("Charge ring (screen centre crosshair)")]
+    [SerializeField]
+    private UnityEngine.UI.Image chargeFill;
+    [SerializeField]
+    private Color chargeColor = new Color(0.15f, 0.85f, 1f);
+    [SerializeField]
+    private Color chargeFullColor = new Color(1f, 0.85f, 0.35f);
+    [SerializeField, Min(16f)]
+    private float chargeRingSize = 96f;
     private int lastAmmo = -1;
     private int lastMaxAmmo = -1;
     private int lastReserve = -1;
@@ -48,6 +57,7 @@ public class CombatHUD : MonoBehaviour
 
         UpdateAmmoLabel(false);
         UpdateReloadVisuals();
+        UpdateChargeVisuals();
         if (weaponLabel != null && weaponLabel.text != playerCombat.WeaponTitle)
         {
             weaponLabel.text = playerCombat.WeaponTitle;
@@ -149,9 +159,55 @@ public class CombatHUD : MonoBehaviour
     private void UpdateReloadVisuals()
     {
         if (reloadFill == null) return;
-        reloadFill.enabled = playerCombat.IsReloading || playerCombat.IsChargingWeapon;
-        // Gameplay owns the clock: pause/slow motion and cancelled reloads stay in sync.
-        reloadFill.fillAmount = playerCombat.IsChargingWeapon ? playerCombat.ChargeProgress : playerCombat.ReloadProgress;
+        // 换弹环只负责换弹；蓄力进度改由屏幕中心的独立蓄力环显示。
+        reloadFill.enabled = playerCombat.IsReloading;
+        reloadFill.fillAmount = playerCombat.ReloadProgress;
+    }
+
+    /// <summary>
+    /// 潮核贯穿枪的蓄力环挂在屏幕中心准星下，不再借用 PressFace（开火按钮/枪械卡槽）上的换弹环。
+    /// 运行时懒创建，SampleScene 与 KingdomBattle 两个场景无需各自修改序列化引用。
+    /// </summary>
+    private void UpdateChargeVisuals()
+    {
+        bool charging = playerCombat.EquippedWeapon == 3 && playerCombat.IsChargingWeapon;
+        if (!charging)
+        {
+            if (chargeFill != null) chargeFill.enabled = false;
+            return;
+        }
+
+        EnsureChargeRing();
+        if (chargeFill == null) return;
+        chargeFill.enabled = true;
+        chargeFill.fillAmount = playerCombat.ChargeProgress;
+        chargeFill.color = playerCombat.ChargeProgress >= 0.99f ? chargeFullColor : chargeColor;
+    }
+
+    private void EnsureChargeRing()
+    {
+        if (chargeFill != null) return;
+        RectTransform crosshair = playerCombat != null ? playerCombat.Crosshair : null;
+        Transform parent = crosshair != null ? crosshair : transform.parent;
+        if (parent == null) return;
+        var ring = new GameObject("ChargeRadial", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+        ring.transform.SetParent(parent, false);
+        var rect = (RectTransform)ring.transform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = Vector2.one * chargeRingSize;
+        var image = ring.GetComponent<UnityEngine.UI.Image>();
+        // 复用换弹环的镂空圆环贴图，中心不遮挡准星。
+        image.sprite = reloadFill != null ? reloadFill.sprite : null;
+        image.type = UnityEngine.UI.Image.Type.Filled;
+        image.fillMethod = UnityEngine.UI.Image.FillMethod.Radial360;
+        image.fillOrigin = (int)UnityEngine.UI.Image.Origin360.Top;
+        image.fillClockwise = true;
+        image.fillAmount = 0f;
+        image.raycastTarget = false;
+        image.color = chargeColor;
+        image.enabled = false;
+        chargeFill = image;
     }
 
     private void OnDisable()
@@ -159,6 +215,11 @@ public class CombatHUD : MonoBehaviour
         if (reloadFill != null)
         {
             reloadFill.enabled = false;
+        }
+
+        if (chargeFill != null)
+        {
+            chargeFill.enabled = false;
         }
     }
 }
