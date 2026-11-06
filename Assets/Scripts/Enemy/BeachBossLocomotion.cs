@@ -3,6 +3,9 @@ using UnityEngine.AI;
 
 public sealed partial class BeachBossController
 {
+    private const float TacticalThinkInterval = 0.2f;
+    private const float TacticalTurnSpeed = 150f;
+
     public bool OwnsTacticalMovement => usesDragonRig && active && Health != null && !Health.IsDead;
     public BeachBossMove MovementIntent { get; private set; }
     public BeachBossMove LastMovementDecision { get; private set; }
@@ -145,11 +148,16 @@ public sealed partial class BeachBossController
             lastTacticalSkill, cooling, EncounterChapter <= 5);
     }
 
-    private void TickTacticalMovement(float now)
+    private void TickTacticalMovement(float now, float delta)
     {
-        if (combat == null || now < nextTacticalThink) return;
-        nextTacticalThink = now + 0.2f;
-        ObserveTactics(now);
+        if (combat == null) return;
+        bool think = now >= nextTacticalThink;
+        if (think)
+        {
+            nextTacticalThink = now + TacticalThinkInterval;
+            ObserveTactics(now);
+        }
+
         if (now >= tacticalSeenUntil || now < tacticalExposedUntil)
         {
             StopTacticalMovement();
@@ -159,8 +167,10 @@ public sealed partial class BeachBossController
         Vector3 facing = Vector3.ProjectOnPlane(tacticalObserved - transform.position, Vector3.up);
         if (facing.sqrMagnitude > 0.01f)
         {
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(facing), 30f);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(facing), TacticalTurnSpeed * delta);
         }
+
+        if (!think) return;
 
         bool stalled = false;
         if (tacticalMoving)

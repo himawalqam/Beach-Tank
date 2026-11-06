@@ -189,7 +189,7 @@ public sealed partial class BeachBossController
 
         if (dragonPhase == 0)
         {
-            TickTacticalMovement(now);
+            TickTacticalMovement(now, delta);
             if (now < nextPulse || !tacticalVisible || director != null && director.BossMissionTelegraphing)
             {
                 return;

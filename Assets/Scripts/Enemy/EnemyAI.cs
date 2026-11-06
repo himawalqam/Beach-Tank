@@ -1179,6 +1179,7 @@ public class EnemyAI : MonoBehaviour
 
     private void UpdateMovementAnimation()
     {
+        if (bossController != null && bossController.OwnsTacticalMovement) return;
         Vector3 velocity = CanNavigate && !agent.isStopped ? agent.velocity : Vector3.zero;
         velocity.y = 0f;
         bool moving = velocity.sqrMagnitude > 0.02f;

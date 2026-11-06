@@ -32,9 +32,13 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
     public const float MinimumChargeStartDistance = 8.5f;
     public const float ChargeRepositionRange = 9.25f;
     public const float ChargeRecoveryDuration = 0.7f;
+    private const float ChargeArrivalRadius = 0.4f;
+    private const float SolidChargeArrivalRadius = 0.2f;
+    private const float ChargeContactClearance = 0.1f;
     private EnemyAI ai;
     private Health health;
     private NavMeshAgent agent;
+    private CapsuleCollider chargeBody;
     private LineRenderer warning;
     private LineRenderer shield;
     private BeachAttackWarning skyWarning;
@@ -93,6 +97,7 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
         ai = GetComponent<EnemyAI>();
         health = GetComponent<Health>();
         agent = GetComponent<NavMeshAgent>();
+        chargeBody = GetComponent<CapsuleCollider>();
     }
 
     private void OnEnable()
@@ -263,19 +268,90 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
     private void FinishCharge(float now, Transform target, Health targetHP)
     {
         TryHitChargeTarget(target, targetHP);
+        if (TryGetSolidChargeBounds(target, out var bounds) && ChargeSweepsBounds(bounds)
+            && agent.isActiveAndEnabled && agent.isOnNavMesh)
+        {
+            // A native movement step can overshoot contact between two AI ticks.
+            Vector3 safePosition = bounds.Contains(chargePrevious) ? chargeOrigin : chargePrevious;
+            if (!bounds.Contains(safePosition))
+            {
+                agent.Warp(safePosition);
+            }
+
+            agent.ResetPath();
+        }
+
         chargePrevious = transform.position;
         RestoreChargeSpeed();
         chargingUntil = 0f;
-        ai.ArchetypeStop();
         ai.EndSpecialAttack();
         if (warning != null)
         {
             warning.enabled = false;
         }
 
-        if (!FairCharge) return;
-        recoveringUntil = now + ChargeRecoveryDuration;
-        ai.ArchetypeRecover();
+        if (FairCharge)
+        {
+            recoveringUntil = now + ChargeRecoveryDuration;
+            ai.ArchetypeRecover();
+        }
+        else
+        {
+            ai.ArchetypeStop();
+        }
+    }
+
+    private bool TryGetSolidChargeBounds(Transform target, out Bounds bounds)
+    {
+        bounds = default;
+        if (!FairCharge || agent == null || target == null || !target.TryGetComponent(out BoxCollider box)
+            || !box.enabled || box.isTrigger) return false;
+
+        bounds = box.bounds;
+        float radius = agent.radius;
+        float height = agent.height;
+        if (chargeBody != null)
+        {
+            Vector3 scale = transform.lossyScale;
+            radius = Mathf.Max(radius, chargeBody.radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z)));
+            height = Mathf.Max(height, chargeBody.height * Mathf.Abs(scale.y));
+        }
+
+        // Expand the target by the crab's footprint so the sweep can use its root position.
+        bounds.Expand(new Vector3(radius * 2f, height, radius * 2f));
+        bounds.center -= Vector3.up * (height * 0.5f);
+        return true;
+    }
+
+    private bool TryChargeDestination(Transform target, Vector3 direction, float distance, out Vector3 destination)
+    {
+        if (TryGetSolidChargeBounds(target, out var bounds))
+        {
+            destination = transform.position;
+            if (bounds.Contains(destination)) return false;
+            if (bounds.IntersectRay(new Ray(destination, direction.normalized), out float contact))
+            {
+                distance = Mathf.Min(distance, contact - ChargeContactClearance);
+                if (distance <= 0f) return false;
+            }
+        }
+
+        return ai.TryChargeDestination(direction, distance, out destination);
+    }
+
+    private bool ChargeSweepsBounds(Bounds bounds)
+    {
+        if (bounds.Contains(chargePrevious)) return true;
+        Vector3 step = transform.position - chargePrevious;
+        float distance = step.magnitude;
+        return distance > 0f && bounds.IntersectRay(new Ray(chargePrevious, step / distance), out float contact) && contact <= distance;
+    }
+
+    private bool ChargeTouchesSolidTarget(Bounds bounds)
+    {
+        float padding = (SolidChargeArrivalRadius + ChargeContactClearance) * 2f;
+        bounds.Expand(new Vector3(padding, 0f, padding));
+        return ChargeSweepsBounds(bounds);
     }
 
     private bool HasFairChargeApproach(Vector3 offset, Vector3 predicted)
@@ -367,13 +443,15 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
                 ai.ArchetypeFace(chargeDirection);
                 Vector3 remaining = locked - transform.position;
                 remaining.y = 0f;
-                if (FairCharge && remaining.sqrMagnitude < 0.16f)
+                bool solidTarget = TryGetSolidChargeBounds(target, out var bounds);
+                float arrivalRadius = solidTarget ? SolidChargeArrivalRadius : ChargeArrivalRadius;
+                if ((solidTarget && ChargeTouchesSolidTarget(bounds)) || (FairCharge && remaining.sqrMagnitude < arrivalRadius * arrivalRadius))
                 {
                     FinishCharge(now, target, targetHP);
                     return true;
                 }
 
-                TryHitChargeTarget(target, targetHP);
+                if (!solidTarget) TryHitChargeTarget(target, targetHP);
                 chargePrevious = transform.position;
                 return true;
             }
@@ -392,7 +470,7 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
                 chargeHit = false;
                 chargePrevious = transform.position;
                 Vector3 end;
-                if (ai.TryChargeDestination(chargeDirection, Vector3.Distance(transform.position, locked), out end))
+                if (TryChargeDestination(target, chargeDirection, Vector3.Distance(transform.position, locked), out end))
                 {
                     locked = end;
                     if (FairCharge)
@@ -434,7 +512,7 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
             predicted.y = 0f;
             Vector3 destination;
             // .2s response + two 30 FPS frames + acceleration from rest need more space than the short windup alone provides.
-            if (now >= readyAt && distance <= ChargeDistance && distance > 1f && HasFairChargeApproach(offset, predicted) && ai.TryChargeDestination(predicted, ChargeDistance, out destination) && ai.TrySpecialAttack(now, ChargeWindup + ChargeDistance / ChargeSpeed + 0.4f))
+            if (now >= readyAt && distance <= ChargeDistance && distance > 1f && HasFairChargeApproach(offset, predicted) && TryChargeDestination(target, predicted, ChargeDistance, out destination) && ai.TrySpecialAttack(now, ChargeWindup + ChargeDistance / ChargeSpeed + 0.4f))
             {
                 locked = destination;
                 chargeOrigin = transform.position;
@@ -594,10 +672,12 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
 
     private bool TryHitChargeTarget(Transform target, Health targetHealth)
     {
-        if (chargeHit || target == null || targetHealth == null || targetHealth.IsDead || SegmentDistance(target.position, chargePrevious, transform.position) >= ChargeHalfWidth || Mathf.Abs(target.position.y - transform.position.y) >= 2f)
-        {
-            return false;
-        }
+        if (chargeHit || target == null || targetHealth == null || targetHealth.IsDead) return false;
+        bool hit = TryGetSolidChargeBounds(target, out var bounds)
+            ? ChargeTouchesSolidTarget(bounds)
+            : SegmentDistance(target.position, chargePrevious, transform.position) < ChargeHalfWidth
+                && Mathf.Abs(target.position.y - transform.position.y) < 2f;
+        if (!hit) return false;
 
         chargeHit = true;
         float healthBefore = targetHealth.CurrentHealth;
