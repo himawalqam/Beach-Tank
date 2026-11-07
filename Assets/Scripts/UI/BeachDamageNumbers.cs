@@ -25,6 +25,7 @@ public sealed class BeachDamageNumbers : MonoBehaviour
         public float age;
         public float spin;
         public Color color;
+        public float size;
         public bool active;
     }
 
@@ -140,13 +141,15 @@ public sealed class BeachDamageNumbers : MonoBehaviour
         float side = next % 2 == 0 ? -1f : 1f;
         number.velocity = new Vector2(side * (24f + next % 3 * 10f), LaunchSpeed);
         number.spin = side * 12f;
-        number.color = boss != null ? Gold : BeachBreezeSkin.Text;
+        bool critical = health.ActiveImpact.Critical;
+        number.color = critical || boss != null ? Gold : BeachBreezeSkin.Text;
+        number.size = critical ? 1.4f : 1f;
         number.active = true;
         number.label.text = "-" + loss.ToString(loss < 0.01f ? "G3" : "0.##", CultureInfo.InvariantCulture);
         number.label.color = number.color;
         number.rect.anchoredPosition = local;
         number.rect.localRotation = Quaternion.Euler(0f, 0f, -side * 4f);
-        number.rect.localScale = Vector3.one * 0.8f;
+        number.rect.localScale = Vector3.one * (0.8f * number.size);
         number.rect.SetAsLastSibling();
         number.label.gameObject.SetActive(true);
     }
@@ -205,7 +208,7 @@ public sealed class BeachDamageNumbers : MonoBehaviour
             number.rect.anchoredPosition = local + number.velocity * age + Vector2.down * (0.5f * Gravity * age * age);
             number.rect.localRotation = Quaternion.Euler(0f, 0f, number.spin * (age - 0.33f));
             float scale = age < 0.08f ? Mathf.Lerp(0.8f, 1.08f, age / 0.08f) : Mathf.Lerp(1.08f, 1f, Mathf.Clamp01((age - 0.08f) / 0.12f));
-            number.rect.localScale = Vector3.one * scale;
+            number.rect.localScale = Vector3.one * (scale * number.size);
             var color = number.color;
             color.a *= 1f - Mathf.Clamp01((age - 0.4f) / (Duration - 0.4f));
             number.label.color = color;

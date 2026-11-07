@@ -5,7 +5,7 @@ using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent), typeof(Animator), typeof(Health))]
 [DefaultExecutionOrder(200)]
-public class EnemyAI : MonoBehaviour
+public partial class EnemyAI : MonoBehaviour
 {
     // Keep the original serialized values 0 / 1 / 2.
     public enum AIState
@@ -122,6 +122,8 @@ public class EnemyAI : MonoBehaviour
     public static IReadOnlyList<EnemyAI> ActiveEnemies => activeEnemies;
 
     public AIState State => currentState;
+
+    internal int SpawnIdentity => identity;
 
     public bool TrainingDummy { get; set; }
 
@@ -594,6 +596,7 @@ public class EnemyAI : MonoBehaviour
 
     private void OnEnable()
     {
+        ResetReusedBody();
         if (soundscape == null)
         {
             soundscape = BeachAudio.FindInScene(this);
@@ -696,6 +699,7 @@ public class EnemyAI : MonoBehaviour
 
     private void Update()
     {
+        ClearHitLean();
         if (TrainingDummy)
         {
             if (currentState == AIState.Hit && Time.time >= stunUntil)
@@ -1239,6 +1243,11 @@ public class EnemyAI : MonoBehaviour
 
     private void HandleTakeDamage(float amount)
     {
+        if (health.ActiveImpact.Present)
+        {
+            if (!health.IsDead) PresentCombatImpact(health.ActiveImpact);
+            return;
+        }
         if (TrainingDummy) return;
         if (soundscape != null)
         {
@@ -1272,22 +1281,31 @@ public class EnemyAI : MonoBehaviour
             squad.MemberDied(this, Time.time);
         }
 
-        if (soundscape != null)
+        if (soundscape != null && !health.ActiveImpact.Present)
         {
             soundscape.Play(BeachAudioCue.EnemyDeath, transform.position);
         }
 
         currentState = AIState.Dead;
         if (elite != null) elite.Cancel();
+        if (archetype != null) archetype.Cancel();
         CancelPendingShot();
         Stop();
+        ClearHitLean();
+        hitCombo.Clear();
+        corpseGroundClearance = 0.14f;
+        var body = GetComponent<Collider>();
+        if (body != null && body.enabled)
+            corpseGroundClearance = Mathf.Clamp(transform.position.y - body.bounds.min.y, 0.12f, 0.5f);
         agent.enabled = false;
-        foreach (var collider in GetComponentsInChildren<Collider>())
-        {
-            collider.enabled = false;
-        }
+        DisableCorpseColliders();
 
         Play(deathHash);
+        if (Application.isPlaying && !IsBossCombat && elite == null && !TrainingDummy)
+        {
+            BeginCorpseMotion(health.ActiveImpact);
+            return;
+        }
         StartCoroutine(FallToGroundRoutine());
         Destroy(gameObject, 3f);
     }
@@ -1370,6 +1388,7 @@ public class EnemyAI : MonoBehaviour
 
     private void OnDisable()
     {
+        ClearCombatPresentation();
         EnemySquadPressure.Release(this);
         if (decoyOriginal != null)
         {

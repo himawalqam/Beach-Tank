@@ -40,6 +40,9 @@ public class CombatHUD : MonoBehaviour
     private bool lastUnlimitedAmmo;
     private FireMode lastFireMode;
     private int lastChargePercent = -1;
+    private UnityEngine.UI.Image[] hitMarker;
+    private RectTransform hitMarkerRoot;
+    private int lastHitStyle;
 
     private void Awake()
     {
@@ -58,6 +61,7 @@ public class CombatHUD : MonoBehaviour
         UpdateAmmoLabel(false);
         UpdateReloadVisuals();
         UpdateChargeVisuals();
+        UpdateHitMarker(playerCombat.HitMarkerStyle);
         if (weaponLabel != null && weaponLabel.text != playerCombat.WeaponTitle)
         {
             weaponLabel.text = playerCombat.WeaponTitle;
@@ -212,6 +216,7 @@ public class CombatHUD : MonoBehaviour
 
     private void OnDisable()
     {
+        UpdateHitMarker(0);
         if (reloadFill != null)
         {
             reloadFill.enabled = false;
@@ -221,5 +226,38 @@ public class CombatHUD : MonoBehaviour
         {
             chargeFill.enabled = false;
         }
+    }
+
+    private void UpdateHitMarker(int style)
+    {
+        if (style == lastHitStyle) return;
+        if (hitMarkerRoot == null)
+        {
+            if (style == 0 || playerCombat == null || playerCombat.Crosshair == null) return;
+            hitMarkerRoot = (RectTransform)new GameObject("Hit Confirm", typeof(RectTransform)).transform;
+            hitMarkerRoot.SetParent(playerCombat.Crosshair, false);
+            hitMarkerRoot.anchorMin = hitMarkerRoot.anchorMax = new Vector2(0.5f, 0.5f);
+            hitMarkerRoot.anchoredPosition = Vector2.zero;
+            hitMarker = new UnityEngine.UI.Image[4];
+            for (int i = 0; i < hitMarker.Length; i++)
+            {
+                float angle = (45f + i * 90f) * Mathf.Deg2Rad;
+                var tick = new GameObject("Tick", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                var rect = (RectTransform)tick.transform;
+                rect.SetParent(hitMarkerRoot, false);
+                rect.sizeDelta = new Vector2(13f, 3f);
+                rect.anchoredPosition = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 18f;
+                rect.localRotation = Quaternion.Euler(0f, 0f, 45f + i * 90f);
+                hitMarker[i] = tick.GetComponent<UnityEngine.UI.Image>();
+                hitMarker[i].raycastTarget = false;
+            }
+        }
+
+        lastHitStyle = style;
+        hitMarkerRoot.gameObject.SetActive(style > 0);
+        if (style <= 0) return;
+        hitMarkerRoot.localScale = Vector3.one * (style >= 3 ? 1.38f : style == 2 ? 1.16f : 1f);
+        Color tint = style >= 3 ? new Color(1f, 0.78f, 0.28f) : style == 2 ? new Color(1f, 0.43f, 0.33f) : Color.white;
+        foreach (var tick in hitMarker) tick.color = tint;
     }
 }

@@ -1043,6 +1043,11 @@ public class EnemyDirector : MonoBehaviour
                 hp.OnDeath += OnEnemyDied;
             }
 
+            if (ai != null && !isBoss && !specialist && (operationEntry == null || operationEntry.Role == BeachEncounterRole.None))
+            {
+                ai.SetCorpseRelease(RecycleDefeatedEnemy);
+            }
+
             currentEnemiesAlive++;
             if (hp != null && adventure != null)
             {
@@ -1101,6 +1106,20 @@ public class EnemyDirector : MonoBehaviour
 
             return;
         }
+    }
+
+    private void RecycleDefeatedEnemy(EnemyAI enemy)
+    {
+        if (enemy == null) return;
+        if (!ownedEnemies.Remove(enemy.gameObject) || ObjectPoolManager.Instance == null)
+        {
+            Destroy(enemy.gameObject);
+            return;
+        }
+
+        var hp = enemy.GetComponent<Health>();
+        if (hp != null) hp.OnDeath -= OnEnemyDied;
+        ObjectPoolManager.Instance.Despawn(enemy.gameObject, 8);
     }
 
     private void OnEnemyDied()

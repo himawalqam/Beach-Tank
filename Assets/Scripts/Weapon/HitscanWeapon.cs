@@ -45,7 +45,11 @@ public sealed class HitscanWeapon
     }
 
     public static bool ApplyDamage(RaycastHit hit, float damage, Transform requiredTarget = null)
+        => ApplyDamage(hit, damage, default, out _, requiredTarget);
+
+    public static bool ApplyDamage(RaycastHit hit, float damage, BeachCombatImpact impact, out float healthLost, Transform requiredTarget = null)
     {
+        healthLost = 0f;
         if (hit.collider == null || damage <= 0f) return false;
         IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
         if (target == null) return false;
@@ -60,7 +64,8 @@ public sealed class HitscanWeapon
             if (component == null || !component.transform.IsChildOf(requiredTarget)) return false;
         }
 
-        target.TakeDamage(damage);
+        if (target is Health health) healthLost = health.TakeDamage(damage, impact);
+        else target.TakeDamage(damage);
         return true;
     }
 }

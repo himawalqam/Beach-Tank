@@ -27,6 +27,9 @@ public readonly struct BeachWeaponDefinition
     public readonly int PelletCount;
     public readonly int Pierce;
     public readonly BeachWeaponTrait Trait;
+    public readonly BeachImpactKind ImpactKind;
+    public readonly float HitSparkScale;
+    public readonly float HitPush;
 
     public BeachWeaponDefinition(
         float damage,
@@ -40,7 +43,10 @@ public readonly struct BeachWeaponDefinition
         float moving,
         float aim,
         float knockback,
-        BeachWeaponTrait trait
+        BeachWeaponTrait trait,
+        BeachImpactKind impactKind = BeachImpactKind.Bullet,
+        float hitSparkScale = 1f,
+        float hitPush = 0f
     )
     {
         Damage = damage;
@@ -55,6 +61,9 @@ public readonly struct BeachWeaponDefinition
         AimBonus = aim;
         Knockback = knockback;
         Trait = trait;
+        ImpactKind = impactKind;
+        HitSparkScale = hitSparkScale;
+        HitPush = hitPush;
     }
 }
 
@@ -69,11 +78,11 @@ public static class BeachWeaponCatalog
 
     private static readonly BeachWeaponDefinition[] weapons = {
         new BeachWeaponDefinition(10, 0.13f, 30, 1.8f, 1, 1.6f, 0, 45, 2f, 0.25f, 0.2f, BeachWeaponTrait.Precision),
-        new BeachWeaponDefinition(12, 0.18f, 24, 1.9f, 1, 0.8f, 0, 38, 1.5f, 0.15f, 0.1f, BeachWeaponTrait.Ricochet),
-        new BeachWeaponDefinition(64, 0.85f, 5, 2.6f, 1, 0f, 0, 32, 1f, 0.05f, 0.1f, BeachWeaponTrait.Sticky),
-        new BeachWeaponDefinition(34, 0.28f, 8, 2.4f, 1, 0.15f, 0, 65, 1.5f, 0.2f, 0.3f, BeachWeaponTrait.Charged),
-        new BeachWeaponDefinition(22, 0.4f, 12, 2.4f, 1, 0.8f, 0, 16, 1.15f, 0.1f, 0.1f, BeachWeaponTrait.Electric),
-        new BeachWeaponDefinition(16, 0.1f, 60, 2.6f, 1, 2f, 0, 45, 2f, 0.2f, 0.3f, BeachWeaponTrait.Suppression)
+        new BeachWeaponDefinition(12, 0.18f, 24, 1.9f, 1, 0.8f, 0, 38, 1.5f, 0.15f, 0.1f, BeachWeaponTrait.Ricochet, hitSparkScale: 0.8f),
+        new BeachWeaponDefinition(64, 0.85f, 5, 2.6f, 1, 0f, 0, 32, 1f, 0.05f, 0.1f, BeachWeaponTrait.Sticky, BeachImpactKind.Blast, 1.4f, 1.05f),
+        new BeachWeaponDefinition(34, 0.28f, 8, 2.4f, 1, 0.15f, 0, 65, 1.5f, 0.2f, 0.3f, BeachWeaponTrait.Charged, BeachImpactKind.Heavy, 1.45f, 0.85f),
+        new BeachWeaponDefinition(22, 0.4f, 12, 2.4f, 1, 0.8f, 0, 16, 1.15f, 0.1f, 0.1f, BeachWeaponTrait.Electric, BeachImpactKind.Electric, 1.1f),
+        new BeachWeaponDefinition(16, 0.1f, 60, 2.6f, 1, 2f, 0, 45, 2f, 0.2f, 0.3f, BeachWeaponTrait.Suppression, hitSparkScale: 1.15f, hitPush: 0.25f)
     };
 
     public static BeachWeaponDefinition Get(int index) => weapons[Mathf.Clamp(index, 0, Count - 1)];

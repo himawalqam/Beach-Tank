@@ -8,6 +8,8 @@ public sealed class BeachBuildCombat : MonoBehaviour
     private BeachBuildState build;
     private Health playerHealth;
     private Health focused;
+    private EnemyAI focusedActor;
+    private int focusedLife;
     private PlayerCombat combat;
     private int focusedHits;
     private int shots;
@@ -26,6 +28,7 @@ public sealed class BeachBuildCombat : MonoBehaviour
     public void ResetRun()
     {
         focused = null;
+        focusedActor = null;
         focusedHits = shots = kills = 0;
         lastShot = -10f;
         nextChain = dashUntil = 0f;
@@ -48,6 +51,7 @@ public sealed class BeachBuildCombat : MonoBehaviour
     public void Miss()
     {
         focused = null;
+        focusedActor = null;
         focusedHits = 0;
     }
 
@@ -59,7 +63,8 @@ public sealed class BeachBuildCombat : MonoBehaviour
             value *= 1.3f;
         }
 
-        if (build.Has(BeachBuild.HuntingInstinct) && target != null && target == focused)
+        if (build.Has(BeachBuild.HuntingInstinct) && target != null && target == focused
+            && focusedActor != null && focusedActor.SpawnIdentity == focusedLife)
         {
             value *= 1f + Mathf.Min(0.3f, focusedHits * 0.03f);
         }
@@ -69,14 +74,18 @@ public sealed class BeachBuildCombat : MonoBehaviour
 
     public void Hit(Health target, float damage, bool wasAlive)
     {
-        if (build == null || target == null || !wasAlive || target.GetComponent<EnemyAI>() == null) return;
-        if (target == focused)
+        if (build == null || target == null || !wasAlive) return;
+        var actor = target.GetComponent<EnemyAI>();
+        if (actor == null) return;
+        if (target == focused && actor.SpawnIdentity == focusedLife)
         {
             focusedHits++;
         }
         else
         {
             focused = target;
+            focusedActor = actor;
+            focusedLife = actor.SpawnIdentity;
             focusedHits = 1;
         }
 
@@ -100,6 +109,7 @@ public sealed class BeachBuildCombat : MonoBehaviour
         {
             nextChain = Time.time + 0.6f;
             int links = 0;
+            int shot = BeachCombatImpact.NextShot();
             Vector3 origin = target.transform.position;
             for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0 && links < 3; i--)
             {
@@ -110,8 +120,11 @@ public sealed class BeachBuildCombat : MonoBehaviour
                     continue;
                 }
 
-                BeachCombatBeam.Electric(origin + Vector3.up, enemy.transform.position + Vector3.up);
-                enemy.GetComponent<Health>().TakeDamage(Mathf.Min(14f, damage * 0.7f));
+                Vector3 point = enemy.transform.position + Vector3.up;
+                Vector3 direction = (enemy.transform.position - origin).normalized;
+                BeachCombatBeam.Electric(origin + Vector3.up, point);
+                enemy.GetComponent<Health>().TakeDamage(Mathf.Min(14f, damage * 0.7f),
+                    new BeachCombatImpact(point, -direction, direction, BeachImpactKind.Electric, 0f, 0.85f, shot));
                 links++;
             }
         }
@@ -164,7 +177,9 @@ public sealed class BeachBuildCombat : MonoBehaviour
     {
         BeachChapterMission.BlastObjectives(point, radius, damage);
         BeachVfx.Play(cue, point + Vector3.up * 0.5f);
-        BeachAbilityRing.Create(point, cue == BeachVfx.Cue.FishBlast ? new Color(1f, 0.35f, 0.1f) : new Color(1f, 0.75f, 0.15f), radius);
+        Color blastTint = cue == BeachVfx.Cue.FishBlast ? new Color(1f, 0.35f, 0.1f) : new Color(1f, 0.75f, 0.15f);
+        BeachVfx.PlayCombat(BeachVfx.Cue.CombatShock, point, Vector3.up, radius, blastTint, BeachImpactLook.Blast);
+        int shot = BeachCombatImpact.NextShot();
         for (int i = EnemyAI.ActiveEnemies.Count - 1; i >= 0; i--)
         {
             if (i >= EnemyAI.ActiveEnemies.Count) continue;
@@ -177,7 +192,10 @@ public sealed class BeachBuildCombat : MonoBehaviour
                     boss.BreakArmor();
                 }
 
-                enemy.GetComponent<Health>().TakeDamage(damage);
+                var body = enemy.GetComponent<Collider>();
+                Vector3 center = body != null ? body.bounds.center : enemy.transform.position;
+                Vector3 contact = body != null ? body.ClosestPoint(point) : center;
+                enemy.GetComponent<Health>().TakeDamage(damage, BeachCombatImpact.Explosion(point, contact, center, shot));
             }
         }
 

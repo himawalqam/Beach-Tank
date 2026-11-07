@@ -121,6 +121,7 @@ public class Health : MonoBehaviour, IDamageable
     public event Action OnDeath;
     public event Action<float> OnHealthChanged;
     public event Action<float> OnTakeDamageEvent;
+    public BeachCombatImpact ActiveImpact { get; private set; }
 
     public static event Action<Health, float> DamageApplied;
 
@@ -135,11 +136,13 @@ public class Health : MonoBehaviour, IDamageable
         currentHealth = maxHealth;
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(float amount) => TakeDamage(amount, default);
+
+    public float TakeDamage(float amount, BeachCombatImpact impact)
     {
-        if (stageSafe || isDead || Time.time < protectedUntil || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount) || missionDamageAllowed != null && !missionDamageAllowed())
+        if (stageSafe || isDead || currentHealth <= 0f || Time.time < protectedUntil || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount) || missionDamageAllowed != null && !missionDamageAllowed())
         {
-            return;
+            return 0f;
         }
 
         if (missionDamageScale != null)
@@ -159,23 +162,27 @@ public class Health : MonoBehaviour, IDamageable
             amount -= absorbed;
         }
 
-        if (amount <= 0f) return;
+        if (amount <= 0f) return 0f;
         float before = currentHealth;
         currentHealth -= amount;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         float lost = before - currentHealth;
-        // Capture the target before hit / death listeners can disable a pooled enemy.
-        if (lost > 0f)
+        if (lost <= 0f) return 0f;
+        // Keep impact context scoped to this damage, including synchronous death listeners.
+        var previous = ActiveImpact;
+        ActiveImpact = impact;
+        try
         {
             DamageApplied?.Invoke(this, lost);
+            OnTakeDamageEvent?.Invoke(amount);
+            OnHealthChanged?.Invoke(currentHealth / maxHealth);
+            if (currentHealth <= 0f && !isDead) Die();
         }
-
-        OnTakeDamageEvent?.Invoke(amount);
-        OnHealthChanged?.Invoke(currentHealth / maxHealth);
-        if (currentHealth <= 0)
+        finally
         {
-            Die();
+            ActiveImpact = previous;
         }
+        return lost;
     }
 
     private void Die()

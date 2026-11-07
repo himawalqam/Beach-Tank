@@ -134,7 +134,8 @@ public sealed class ShotFeedback : MonoBehaviour
         bool damagedTarget,
         Vector3 surfaceNormal = default,
         bool emitMuzzle = true,
-        bool waterSurface = false
+        bool waterSurface = false,
+        bool impactAlreadyPresented = false
     )
     {
         Initialize();
@@ -165,7 +166,7 @@ public sealed class ShotFeedback : MonoBehaviour
         trace.startedAt = Time.time;
         trace.travelTime = Mathf.Clamp(offset.magnitude / visualTravelSpeed, 0.04f, Mathf.Min(0.22f, tracerDuration * 0.7f));
         UpdateTrace(trace, 0f);
-        trace.hasImpact = hitSurface;
+        trace.hasImpact = hitSurface && (!impactAlreadyPresented || waterSurface);
         trace.impactCue = waterSurface ? BeachVfx.Cue.WaterImpact : BeachVfx.Cue.Impact;
         trace.impactShown = false;
         if (hitSurface)
@@ -277,8 +278,14 @@ public sealed class ShotFeedback : MonoBehaviour
     private void PresentImpact(Trace trace, float arrivedAt)
     {
         trace.impactShown = true;
-        BeachVfx.Play(trace.impactCue, trace.impactPoint, trace.impactRotation * Vector3.forward);
-        if (trace.impactCue == BeachVfx.Cue.WaterImpact) return;
+        Vector3 normal = trace.impactRotation * Vector3.forward;
+        if (trace.impactCue == BeachVfx.Cue.WaterImpact)
+        {
+            BeachVfx.Play(trace.impactCue, trace.impactPoint, normal);
+            return;
+        }
+        if (BeachVfx.PlayCombat(BeachVfx.Cue.CombatHit, trace.impactPoint, normal, trace.impactSize * 2.6f,
+            new Color(1f, 0.73f, 0.41f), BeachImpactLook.Surface)) return;
         if (arrivedAt < impactAt) return;
         impactAt = arrivedAt;
         impactSize = trace.impactSize;

@@ -667,9 +667,31 @@ public partial class PlayerCombat : MonoBehaviour
         FirePattern(firePoint.position, direction.normalized, isAiming, playerController != null && playerController.PlanarSpeed > 0.5f);
     }
 
+    private int impactShot;
+    private Vector3 impactDirection;
+    private bool lastImpactPresented;
+    private float hitMarkerUntil;
+    private int hitMarkerStyle;
+
+    // 1 = hit, 2 = kill, 3 = critical, 4 = critical kill.
+    public int HitMarkerStyle => Time.time < hitMarkerUntil ? hitMarkerStyle : 0;
+
+    private void ConfirmImpact(Health target, float loss, BeachCombatImpact impact)
+    {
+        if (loss <= 0f || target == null) return;
+        var objective = target.GetComponent<BeachCombatTarget>();
+        if (target.GetComponent<EnemyAI>() == null && target.GetComponent<BeachBossController>() == null
+            && (objective == null || objective.Friendly) && target.GetComponentInParent<BeachEliteController>() == null) return;
+        int style = (impact.Critical ? 3 : 1) + (target.IsDead ? 1 : 0);
+        if (style < HitMarkerStyle) return;
+        hitMarkerStyle = style;
+        hitMarkerUntil = Time.time + (style > 1 ? 0.2f : 0.12f);
+    }
+
     public void FirePattern(Vector3 origin, Vector3 direction, bool aiming, bool moving)
     {
         var weapon = Definition;
+        impactShot = BeachCombatImpact.NextShot();
         shotAiming = aiming;
         pelletTarget = null;
         pelletHits = 0;
@@ -714,7 +736,9 @@ public partial class PlayerCombat : MonoBehaviour
             reflectedShot = false;
             shotVictims.Clear();
             lastImpact = default;
+            lastImpactPresented = false;
             Vector3 shot = BeachWeaponBallistics.PelletDirection(direction, i, pellets, spread, rotation);
+            impactDirection = shot;
             int pierce = equippedWeapon == 3 ? BeachExoticWeaponRules.ChargePierce(LastShotCharge, mastery) : weapon.Pierce;
             if (build != null)
             {
@@ -751,7 +775,8 @@ public partial class PlayerCombat : MonoBehaviour
 
             if (shotFeedback != null && firePoint != null)
             {
-                shotFeedback.ShowShot(firePoint, end, surface, pelletDamaged, normal, i == 0, waterSurface);
+                shotFeedback.ShowShot(firePoint, end, surface, pelletDamaged, normal, i == 0, waterSurface,
+                    lastImpactPresented && (lastImpact.point - end).sqrMagnitude < 0.001f);
             }
 
             if (surface && !waterSurface && !pelletDamaged && soundscape != null && i == 0)
@@ -767,6 +792,7 @@ public partial class PlayerCombat : MonoBehaviour
                 if (remaining > 0.1f)
                 {
                     Vector3 reflected = Vector3.Reflect(shot, normal);
+                    impactDirection = reflected;
                     Vector3 bounce = end + reflected * 0.03f;
                     float previousDamage = patternDamage;
                     patternDamage *= equippedWeapon == 1 ? BeachExoticWeaponRules.RicochetDamage(mastery) : 0.65f;
@@ -818,13 +844,15 @@ public partial class PlayerCombat : MonoBehaviour
     private void ResolveWeaponHit(RaycastHit hit)
     {
         lastImpact = hit;
+        lastImpactPresented = false;
         var hp = hit.collider.GetComponentInParent<Health>();
         if (hp != null && shotVictims.Contains(hp)) return;
         bool alive = hp != null && !hp.IsDead;
         float damage = shotDamage * patternDamage * (shotAiming ? 1f + Definition.AimBonus + (equippedWeapon == 0 && mastery >= 2 ? 0.15f : 0f) : 1f);
         if (equippedWeapon == 3) damage *= BeachExoticWeaponRules.PenetrationDamage(shotVictims.Count, mastery);
         float electricPower = damage;
-        if (equippedWeapon == 3 && mastery >= 2 && shotAiming && hit.point.y > hit.collider.bounds.center.y)
+        bool critical = equippedWeapon == 3 && mastery >= 2 && shotAiming && hit.point.y > hit.collider.bounds.center.y;
+        if (critical)
         {
             damage *= 1.35f;
         }
@@ -856,7 +884,13 @@ public partial class PlayerCombat : MonoBehaviour
             }
         }
 
-        if (!HitscanWeapon.ApplyDamage(hit, damage)) return;
+        var weapon = Definition;
+        float force = weapon.ImpactKind == BeachImpactKind.Heavy ? Mathf.Lerp(0.4f, 1f, LastShotCharge) : 1f;
+        var impact = new BeachCombatImpact(hit.point, hit.normal, impactDirection, weapon.ImpactKind,
+            weapon.HitPush * force, weapon.HitSparkScale * Mathf.Lerp(0.75f, 1f, force), impactShot, critical);
+        if (!HitscanWeapon.ApplyDamage(hit, damage, impact, out float loss)) return;
+        lastImpactPresented = loss > 0f && hp != null && hp.GetComponent<EnemyAI>() != null;
+        ConfirmImpact(hp, loss, impact);
         if (hp != null)
         {
             shotVictims.Add(hp);
@@ -892,13 +926,12 @@ public partial class PlayerCombat : MonoBehaviour
 
         if (equippedWeapon == BeachWeaponCatalog.IronGuard && consecutiveHits % (mastery >= 3 ? 2 : 3) == 0 && !hp.IsDead)
         {
-            hp.TakeDamage(damage);
+            ConfirmImpact(hp, hp.TakeDamage(damage, impact), impact);
             if (!hp.IsDead && boss == null)
             {
                 hp.GetComponent<EnemyAI>().InterruptAttack(0.6f);
             }
 
-            BeachVfx.Play(BeachVfx.Cue.Impact, hit.point, hit.normal);
         }
 
         if (pelletTarget == hp)
@@ -925,10 +958,10 @@ public partial class PlayerCombat : MonoBehaviour
             precisionBuffUntil = Time.time + 4f;
         }
 
-        var agent = hp.GetComponent<UnityEngine.AI.NavMeshAgent>();
-        if (!hp.IsDead && Definition.Knockback > 0.5f && agent != null && agent.isOnNavMesh)
+        if (hp.IsDead)
         {
-            agent.Move((hp.transform.position - transform.position).normalized * Definition.Knockback);
+            streakTarget = null;
+            consecutiveHits = aimedHits = 0;
         }
     }
 
@@ -995,7 +1028,8 @@ public partial class PlayerCombat : MonoBehaviour
 
             electricVictims.Add(hp);
             BeachCombatBeam.Electric(point, target);
-            hp.TakeDamage(amount);
+            var impact = new BeachCombatImpact(target, -delta.normalized, delta.normalized, BeachImpactKind.Electric, 0f, 0.85f, impactShot);
+            ConfirmImpact(hp, hp.TakeDamage(amount, impact), impact);
             if (!hp.IsDead)
             {
                 ChargeElectric(hp);
@@ -1123,6 +1157,7 @@ public partial class PlayerCombat : MonoBehaviour
 
     private void OnDisable()
     {
+        hitMarkerUntil = 0f;
         DisposeExoticProjectiles();
         ResetRecoil();
         CancelInvoke(nameof(FinishReload));
@@ -1147,6 +1182,7 @@ public partial class PlayerCombat : MonoBehaviour
 
     public void CancelActions()
     {
+        hitMarkerUntil = 0f;
         ResetRecoil();
         fanShot = false;
         CancelInvoke(nameof(FinishReload));

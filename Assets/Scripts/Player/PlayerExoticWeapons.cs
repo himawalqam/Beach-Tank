@@ -186,6 +186,8 @@ public partial class PlayerCombat
         }
 
         Health trainingTarget = null;
+        int shot = BeachCombatImpact.NextShot();
+        var weapon = BeachWeaponCatalog.Get(2);
         foreach (var victim in stickyBodies)
         {
             Health hp = victim.Key;
@@ -205,7 +207,8 @@ public partial class PlayerCombat
             }
 
             if (build != null) damage = build.Damage(damage, hp, Vector3.Distance(projectile.LaunchOrigin, nearest));
-            hp.TakeDamage(damage);
+            var impact = BeachCombatImpact.Explosion(center, nearest, body.bounds.center, shot, weapon.HitPush * factor, weapon.HitSparkScale);
+            ConfirmImpact(hp, hp.TakeDamage(damage, impact), impact);
             if (build != null) build.Hit(hp, damage, true);
             if (trainingTarget == null) trainingTarget = hp;
         }
@@ -219,8 +222,9 @@ public partial class PlayerCombat
             distance => BeachExoticWeaponRules.BlastDamage(distance, radius));
         if (Application.isPlaying)
         {
-            BeachVfx.Play(BeachVfx.Cue.PowderBlast, center);
-            BeachAbilityRing.Create(center, new Color(0.15f, 0.85f, 1f), radius);
+            BeachVfx.PlayCombat(BeachVfx.Cue.CombatShock, center, Vector3.up, radius,
+                new Color(0.24f, 0.83f, 1f), BeachImpactLook.Blast);
+            soundscape?.Play(BeachAudioCue.BlastImpact, center);
         }
     }
 

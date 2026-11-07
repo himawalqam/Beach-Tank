@@ -33,28 +33,26 @@ public class ObjectPoolManager : MonoBehaviour
             poolDictionary.Add(poolKey, new Queue<GameObject>());
         }
         // 如果池子里有备用物体，拿出来用
-        if (poolDictionary[poolKey].Count > 0)
+        while (poolDictionary[poolKey].Count > 0)
         {
             GameObject objToSpawn = poolDictionary[poolKey].Dequeue();
+            if (objToSpawn == null) continue;
             objToSpawn.transform.position = position;
             objToSpawn.transform.rotation = rotation;
             objToSpawn.SetActive(true);
             return objToSpawn;
         }
-        else
-        {
-            // 如果池子干了，或者第一次生成，就真的实例化一个
-            GameObject newObj = Instantiate(prefab, position, rotation);
-            newObj.name = prefab.name;
-            // 去掉 "(Clone)" 后缀，保持名字干净
-            return newObj;
-        }
+        GameObject newObj = Instantiate(prefab, position, rotation);
+        newObj.name = prefab.name;
+        return newObj;
     }
 
     /// <summary>
         /// 回收物体到对象池（完美替代 Destroy）
         /// </summary>
-        public void Despawn(GameObject obj)
+    public void Despawn(GameObject obj) => Despawn(obj, int.MaxValue);
+
+    public void Despawn(GameObject obj, int retainedLimit)
     {
         obj.SetActive(false);
         // 隐藏物体
@@ -63,6 +61,8 @@ public class ObjectPoolManager : MonoBehaviour
             poolDictionary.Add(obj.name, new Queue<GameObject>());
         }
         // 重新排队入池
-        poolDictionary[obj.name].Enqueue(obj);
+        var queue = poolDictionary[obj.name];
+        if (queue.Count < retainedLimit) queue.Enqueue(obj);
+        else Destroy(obj);
     }
 }

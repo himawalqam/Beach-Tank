@@ -25,10 +25,13 @@ public sealed class BeachVfx : MonoBehaviour
         BossCharge,
         BossGuard,
         BossBreath,
-        BossRain
+        BossRain,
+        CombatHit,
+        CombatShock,
+        CorpseLanding
     }
 
-    public const int PoolLimit = 73;
+    public const int PoolLimit = 102;
     private static readonly List<BeachVfx> pool = new List<BeachVfx>(PoolLimit);
     private static readonly GameObject[] prefabs = new GameObject[System.Enum.GetValues(typeof(Cue)).Length];
     private static readonly bool[] loaded = new bool[prefabs.Length];
@@ -42,11 +45,22 @@ public sealed class BeachVfx : MonoBehaviour
     private float startedAt;
     private LineRenderer[] accents;
     private Vector3[][] accentPoints;
+    private BeachImpactBurst combatBurst;
+    private int impactPriority;
+    private static Material impactMaterial;
+    private static uint impactSeed;
+    private static BeachCombatVfxSettings combatSettings;
+    public static int CombatQuality => Mathf.Clamp(QualitySettings.GetQualityLevel(), 0, 2);
+    public static int CorpseBudget => combatSettings != null ? combatSettings.CorpseLimit(CombatQuality) : 4 + CombatQuality * 3;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetPool()
     {
         pool.Clear();
+        combatSettings = null;
+        if (impactMaterial != null) Destroy(impactMaterial);
+        impactMaterial = null;
+        impactSeed = 0;
         for (int i = 0; i < prefabs.Length; i++)
         {
             prefabs[i] = null;
@@ -54,7 +68,9 @@ public sealed class BeachVfx : MonoBehaviour
         }
     }
 
-    private static int Capacity(Cue cue) => cue >= Cue.BossClaw ? cue == Cue.BossGust || cue == Cue.BossRain ? 4 : cue == Cue.BossCharge || cue == Cue.BossGuard ? 1 : 2 : cue == Cue.Impact || cue == Cue.WaterImpact ? 12 : cue == Cue.Muzzle || cue == Cue.ArtilleryBurst ? 6 : cue == Cue.Blast || cue == Cue.PowderBlast ? 4 : cue == Cue.GroundSlam ? 2 : 3;
+    private static int Capacity(Cue cue) => cue == Cue.CombatHit ? 8 + CombatQuality * 5 : cue == Cue.CombatShock ? 2 + CombatQuality * 2
+        : cue == Cue.CorpseLanding ? 1 + CombatQuality * 2
+        : cue >= Cue.BossClaw ? cue == Cue.BossGust || cue == Cue.BossRain ? 4 : cue == Cue.BossCharge || cue == Cue.BossGuard ? 1 : 2 : cue == Cue.Impact || cue == Cue.WaterImpact ? 12 : cue == Cue.Muzzle || cue == Cue.ArtilleryBurst ? 6 : cue == Cue.Blast || cue == Cue.PowderBlast ? 4 : cue == Cue.GroundSlam ? 2 : 3;
 
     public static void Prewarm()
     {
@@ -66,6 +82,7 @@ public sealed class BeachVfx : MonoBehaviour
 
     private static void WarmPool()
     {
+        if (!loaded[(int)Cue.CombatHit]) combatSettings = Resources.Load<BeachCombatVfxSettings>("BeachCombat/FeedbackSettings");
         for (int i = pool.Count - 1; i >= 0; i--)
         {
             if (pool[i] == null)
@@ -95,14 +112,20 @@ public sealed class BeachVfx : MonoBehaviour
     private static BeachVfx Create(Cue cue)
     {
         int index = (int)cue;
+        bool combat = cue >= Cue.CombatHit;
         if (!loaded[index])
         {
             loaded[index] = true;
-            prefabs[index] = Resources.Load<GameObject>((index < 5 ? "BeachAnime/" : index < 10 ? "BeachCombat/" : "BeachBoss/") + cue);
+            prefabs[index] = combat
+                ? combatSettings != null ? combatSettings.Prefab(cue) : null
+                : Resources.Load<GameObject>((index < 5 ? "BeachAnime/" : index < 10 ? "BeachCombat/" : "BeachBoss/") + cue);
         }
 
-        if (prefabs[index] == null) return null;
-        var root = Instantiate(prefabs[index]);
+        Material material = combat && prefabs[index] == null ? GetImpactMaterial() : null;
+        GameObject prefab = prefabs[index];
+        if (prefab == null && combat && material == null) prefab = Resources.Load<GameObject>("BeachAnime/Impact");
+        if (prefab == null && material == null) return null;
+        var root = prefab != null ? Instantiate(prefab) : new GameObject(cue.ToString());
         root.SetActive(false);
         var effect = root.AddComponent<BeachVfx>();
         effect.kind = cue;
@@ -123,13 +146,27 @@ public sealed class BeachVfx : MonoBehaviour
             );
         }
 
-        if (cue >= Cue.BossClaw || cue == Cue.ArtilleryBurst)
+        if (combat)
+        {
+            if (material != null) effect.combatBurst = new BeachImpactBurst(root, material);
+            else if (prefabs[index] == null) effect.lifetime = cue == Cue.CombatHit ? 0.16f : 0.23f;
+        }
+        else if (cue >= Cue.BossClaw || cue == Cue.ArtilleryBurst)
         {
             effect.CreateAccents();
         }
 
         pool.Add(effect);
         return effect;
+    }
+
+    private static Material GetImpactMaterial()
+    {
+        if (impactMaterial != null) return impactMaterial;
+        var shader = Resources.Load<Shader>("BeachCombat/ImpactLayers");
+        if (shader == null || !shader.isSupported) return null;
+        impactMaterial = new Material(shader) { name = "Shared combat impact layers", hideFlags = HideFlags.HideAndDontSave };
+        return impactMaterial;
     }
 
     private void CreateAccents()
@@ -166,6 +203,14 @@ public sealed class BeachVfx : MonoBehaviour
 
     private static bool PlayAt(Cue cue, Vector3 point, Vector3 normal, float now) => Activate(cue, point, normal, now, 1f, null, false);
 
+    public static bool PlayCombat(Cue cue, Vector3 point, Vector3 normal, float scale, Color tint, BeachImpactLook look = BeachImpactLook.Body)
+    {
+        if (!Application.isPlaying) return false;
+        int quality = CombatQuality;
+        float detailScale = look == BeachImpactLook.Blast ? 1f : 0.78f + quality * 0.11f;
+        return ActivateCue(cue, point, normal, Time.time, scale * detailScale, null, true, tint, look);
+    }
+
     public static void PlayBoss(Cue cue, Vector3 point, Vector3 forward, float scale = 1f, Transform owner = null)
     {
         if (Application.isPlaying)
@@ -189,10 +234,19 @@ public sealed class BeachVfx : MonoBehaviour
     }
 
     private static bool Activate(Cue cue, Vector3 point, Vector3 normal, float now, float scale, Transform owner, bool directional)
+        => ActivateCue(cue, point, normal, now, scale, owner, directional, default, BeachImpactLook.Body);
+
+    private static bool ActivateCue(Cue cue, Vector3 point, Vector3 normal, float now, float scale, Transform owner, bool directional, Color tint, BeachImpactLook look)
     {
         BeachVfx effect = null;
         BeachVfx oldest = null;
+        BeachVfx oldestSpark = null;
         int kindCount = 0;
+        int activeCombat = 0;
+        bool combat = cue >= Cue.CombatHit;
+        int quality = combat ? CombatQuality : 0;
+        int priority = look == BeachImpactLook.Blast ? 3 : look == BeachImpactLook.Critical || look == BeachImpactLook.Elimination ? 2
+            : look == BeachImpactLook.Surface ? 0 : 1;
         for (int i = pool.Count - 1; i >= 0; i--)
         {
             if (pool[i] == null)
@@ -202,6 +256,11 @@ public sealed class BeachVfx : MonoBehaviour
             }
 
             var item = pool[i];
+            if (combat && item.kind >= Cue.CombatHit && item.availableAt > now)
+            {
+                activeCombat++;
+                if (item.kind == Cue.CombatHit && (oldestSpark == null || item.availableAt < oldestSpark.availableAt)) oldestSpark = item;
+            }
             if (item.kind != cue) continue;
             kindCount++;
             if (item.availableAt <= now)
@@ -209,9 +268,25 @@ public sealed class BeachVfx : MonoBehaviour
                 effect = item;
             }
 
-            if (oldest == null || item.availableAt < oldest.availableAt)
+            if (oldest == null || (combat && item.impactPriority < oldest.impactPriority)
+                || ((!combat || item.impactPriority == oldest.impactPriority) && item.availableAt < oldest.availableAt))
             {
                 oldest = item;
+            }
+        }
+
+        if (combat && activeCombat >= (combatSettings != null ? combatSettings.EffectLimit(quality) : 8 + quality * 8))
+        {
+            if (cue == Cue.CombatShock && oldestSpark != null && (effect != null || kindCount < Capacity(cue)))
+            {
+                // A combo or critical can use the space of an ordinary spark.
+                oldestSpark.availableAt = now;
+                oldestSpark.gameObject.SetActive(false);
+            }
+            else
+            {
+                if (oldest == null || oldest.availableAt <= now || oldest.impactPriority > priority) return false;
+                effect = oldest;
             }
         }
 
@@ -220,13 +295,21 @@ public sealed class BeachVfx : MonoBehaviour
             effect = Create(cue);
         }
         // Preserve the newest surface feedback under saturation without allocating another object.
-        if (effect == null && (cue == Cue.Impact || cue == Cue.Muzzle || cue == Cue.ArtilleryBurst || cue == Cue.WaterImpact))
+        if (effect == null && (cue == Cue.Impact || cue == Cue.Muzzle || cue == Cue.ArtilleryBurst || cue == Cue.WaterImpact || cue == Cue.CombatHit))
         {
-            effect = oldest;
+            if (!combat || oldest != null && oldest.impactPriority <= priority) effect = oldest;
         }
+        if (effect == null && cue == Cue.CombatShock && priority > 1 && oldest != null && oldest.impactPriority <= priority)
+            effect = oldest;
 
         if (effect == null) return false;
         effect.owner = owner;
+        effect.impactPriority = priority;
+        if (effect.combatBurst != null)
+        {
+            effect.lifetime = BeachImpactBurst.Duration(look);
+            effect.combatBurst.Restart(look, tint, quality, unchecked(++impactSeed * 2654435761u));
+        }
         effect.transform.localScale = effect.authoredScale * Mathf.Max(0.1f, scale);
         effect.transform.SetPositionAndRotation(
             point,
@@ -243,12 +326,22 @@ public sealed class BeachVfx : MonoBehaviour
         foreach (var ps in effect.systems)
         {
             ps.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (combat)
+            {
+                var main = ps.main;
+                main.startColor = tint;
+                main.maxParticles = 8 + quality * 8;
+                main.simulationSpeed = 1.25f;
+            }
             ps.Play(false);
         }
 
         effect.DrawAccents(now);
+        if (effect.combatBurst != null) effect.DrawCombatEffect(now, Camera.main);
         return true;
     }
+
+    private void DrawCombatEffect(float now, Camera camera) => combatBurst?.Draw(Mathf.Max(0f, now - startedAt), camera);
 
     private void DrawAccents(float now)
     {
@@ -323,6 +416,11 @@ public sealed class BeachVfx : MonoBehaviour
         DrawAccents(Time.time);
     }
 
+    private void LateUpdate()
+    {
+        if (combatBurst != null) DrawCombatEffect(Time.time, Camera.main);
+    }
+
     private void OnDisable()
     {
         if (systems != null)
@@ -334,5 +432,9 @@ public sealed class BeachVfx : MonoBehaviour
         }
     }
 
-    private void OnDestroy() => pool.Remove(this);
+    private void OnDestroy()
+    {
+        combatBurst?.Dispose();
+        pool.Remove(this);
+    }
 }

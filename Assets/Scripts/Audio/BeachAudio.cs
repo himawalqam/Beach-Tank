@@ -33,7 +33,14 @@ public enum BeachAudioCue
     BossGuard,
     Star1,
     Star2,
-    Star3
+    Star3,
+    HeavyHit,
+    CriticalHit,
+    ArmorHit,
+    KillHit,
+    CriticalKill,
+    SandLanding,
+    BlastImpact
 }
 
 /// <summary>
@@ -79,6 +86,8 @@ public sealed class BeachAudio : MonoBehaviour
     private bool suspended;
     private Tween musicFade;
     private Sound[] lookup;
+    private AudioClip[][] impactClips;
+    private int[] nextImpactClip;
     private float[] nextAllowed;
     private float[] voiceGain;
     private VoiceSettings[] voiceSettings;
@@ -105,6 +114,8 @@ public sealed class BeachAudio : MonoBehaviour
     {
         int count = Enum.GetValues(typeof(BeachAudioCue)).Length;
         lookup = new Sound[count];
+        impactClips = new AudioClip[count][];
+        nextImpactClip = new int[count];
         nextAllowed = new float[count];
         foreach (var sound in sounds)
         {
@@ -113,6 +124,16 @@ public sealed class BeachAudio : MonoBehaviour
                 lookup[(int)sound.cue] = sound;
             }
         }
+
+        BindImpact(BeachAudioCue.Hit, "Body", 0.77f, 0.035f);
+        BindImpact(BeachAudioCue.ArmorHit, "Armor", 0.78f, 0.06f);
+        BindImpact(BeachAudioCue.HeavyHit, "Heavy", 0.82f, 0.08f);
+        BindImpact(BeachAudioCue.CriticalHit, "Critical", 0.85f, 0.09f);
+        BindImpact(BeachAudioCue.KillHit, "Kill", 0.86f, 0.08f);
+        BindImpact(BeachAudioCue.CriticalKill, "CriticalKill", 0.88f, 0.09f);
+        BindImpact(BeachAudioCue.SandLanding, "Sand", 0.59f, 0.11f);
+        BindImpact(BeachAudioCue.BlastImpact, "Blast", 0.87f, 0.15f);
+        BindImpact(BeachAudioCue.WorldHit, "Surface", 0.45f, 0.05f);
 
         for (int i = 0; i < 3; i++)
         {
@@ -140,6 +161,18 @@ public sealed class BeachAudio : MonoBehaviour
                 priority = voices[i].priority
             };
         }
+    }
+
+    private void BindImpact(BeachAudioCue cue, string folder, float gain, float cooldown)
+    {
+        int key = (int)cue;
+        // The two legacy scene bindings are upgraded together. New cues can still have scene overrides.
+        if (lookup[key] != null && lookup[key].clip != null && cue != BeachAudioCue.Hit && cue != BeachAudioCue.WorldHit) return;
+        var clips = Resources.LoadAll<AudioClip>("BeachCombat/Impacts/" + folder);
+        if (clips.Length == 0) return;
+        Array.Sort(clips, (a, b) => string.CompareOrdinal(a.name, b.name));
+        impactClips[key] = clips;
+        lookup[key] = new Sound { cue = cue, clip = clips[0], gain = gain, cooldown = cooldown };
     }
 
     private void Start()
@@ -255,9 +288,12 @@ public sealed class BeachAudio : MonoBehaviour
         if (key < 0 || key >= lookup.Length) return;
         var sound = lookup[key];
         if (sound == null || sound.clip == null || Time.unscaledTime < nextAllowed[key]) return;
-        nextAllowed[key] = Time.unscaledTime + sound.cooldown;
         bool important = cue == BeachAudioCue.UiClick || cue == BeachAudioCue.Collect || cue == BeachAudioCue.Upgrade || cue == BeachAudioCue.Victory || cue == BeachAudioCue.Defeat || cue == BeachAudioCue.PlayerHurt || cue >= BeachAudioCue.Star1 && cue <= BeachAudioCue.Star3;
         bool boss = cue >= BeachAudioCue.BossTell && cue <= BeachAudioCue.BossGuard;
+        bool confirmsHit = cue == BeachAudioCue.Hit || cue == BeachAudioCue.ArmorHit || cue == BeachAudioCue.HeavyHit
+            || cue == BeachAudioCue.CriticalHit || cue == BeachAudioCue.KillHit || cue == BeachAudioCue.CriticalKill;
+        bool accent = cue == BeachAudioCue.CriticalHit || cue == BeachAudioCue.KillHit || cue == BeachAudioCue.CriticalKill
+            || cue == BeachAudioCue.BlastImpact;
         // Keep the authored twelve-source cap: two UI/player, two boss, eight ordinary.
         // Tiny legacy pools still share their remaining gameplay sources.
         bool reserveBoss = voices.Length >= 5;
@@ -275,6 +311,7 @@ public sealed class BeachAudio : MonoBehaviour
                 break;
             }
 
+            if (!important && !boss && !accent && candidate.priority == 75) continue;
             float remaining = candidate.clip == null ? 0f : candidate.clip.length - candidate.time;
             if (remaining < leastRemaining)
             {
@@ -284,17 +321,25 @@ public sealed class BeachAudio : MonoBehaviour
         }
 
         if (selected < 0) return;
+        nextAllowed[key] = Time.unscaledTime + sound.cooldown;
         var voice = voices[selected];
         voice.Stop();
+        var variants = impactClips[key];
         voice.clip = sound.clip;
-        voice.spatialBlend = spatial ? 1f : 0f;
+        if (variants != null)
+        {
+            int variant = nextImpactClip[key];
+            voice.clip = variants[variant];
+            nextImpactClip[key] = (variant + 1) % variants.Length;
+        }
+        voice.spatialBlend = spatial ? (confirmsHit ? 0.38f : cue == BeachAudioCue.BlastImpact ? 0.72f : 1f) : 0f;
         var settings = voiceSettings[selected];
         // The listener follows the camera behind the player; a 28m ordinary fade
         // makes a boss attack nearly silent across its own combat arena.
         voice.minDistance = boss ? 12f : settings.minDistance;
         voice.maxDistance = boss ? 55f : settings.maxDistance;
         voice.rolloffMode = boss ? AudioRolloffMode.Linear : settings.rolloff;
-        voice.priority = boss ? 48 : settings.priority;
+        voice.priority = boss ? 48 : accent ? 75 : settings.priority;
         voice.transform.position = spatial ? position : transform.position;
         voice.pitch = cue >= BeachAudioCue.Shot0 && cue <= BeachAudioCue.Shot2 ? UnityEngine.Random.Range(0.96f, 1.04f) : 1f;
         float gain = sound.gain;
