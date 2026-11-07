@@ -39,11 +39,11 @@ Android 打包需要安装对应 Editor 的 **Android Build Support、SDK & NDK 
 
 ## 获取与运行
 
-先安装 Git LFS，再克隆完整工程：
+如果只需要在新电脑运行或继续开发当前版本，先安装 Git LFS，再浅克隆默认分支：
 
 ```bash
 git lfs install
-git clone https://github.com/himawalqam/Beach-Tank.git
+git clone --depth 1 --single-branch --branch cleanup-branch https://github.com/himawalqam/Beach-Tank.git
 cd Beach-Tank
 git lfs pull
 ```
@@ -54,6 +54,20 @@ git lfs pull
 4. 点击 Play，从大厅选择角色、武器和章节后出击。
 
 如果图片、模型等资源变成只有几行文字的小文件，先检查 Git LFS 是否安装并完成了 `git lfs pull`。首次导入耗时取决于资源量和本机环境。
+
+浅克隆只取最近的 Git 提交，仍会下载 Unity 工程需要的 LFS 素材。需要完整历史时，从仓库目录执行 `git fetch --unshallow`。
+
+### 清理旧电脑的本地缓存
+
+从仓库根目录打开 PowerShell，更新到最新提交，再预演或执行清理。执行清理需要 Git LFS 3.6.1 或更新版本。
+
+```powershell
+git pull --ff-only
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\Clear-LocalCache.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\Clear-LocalCache.ps1 -Apply
+```
+
+不带 `-Apply` 时会列出旧测试 APK 和 LFS 候选项。执行时只清理脚本列出的、被 Git 忽略的测试 APK，以及 Git LFS 确认能从远程下载的旧缓存。Unity 打开项目后会在各电脑上生成自己的 `Library` 缓存。
 
 ### 场景入口
 
