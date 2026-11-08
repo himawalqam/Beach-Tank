@@ -211,6 +211,7 @@ public sealed class BeachRunController : MonoBehaviour
         ApplyControlSettings(profile);
         player.BindAudio(soundscape);
         combat.BindAudio(soundscape);
+        combat.BindHighlightRun(this);
         adventure = GetComponent<BeachAdventure>();
         if (adventure != null)
         {

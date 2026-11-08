@@ -47,7 +47,7 @@ public enum BeachAudioCue
 /// Scene-owned, bounded playback. All clips and voices are authored references.
 /// </summary>
 [DefaultExecutionOrder(-300)]
-public sealed class BeachAudio : MonoBehaviour
+public sealed partial class BeachAudio : MonoBehaviour
 {
     [Serializable]
     public sealed class Sound
@@ -179,7 +179,7 @@ public sealed class BeachAudio : MonoBehaviour
     {
         if (!Application.isPlaying || !musicEnabled || music == null || music.clip == null) return;
         music.volume = 0f;
-        music.Play();
+        StartMusic();
         RefreshMusic(0.7f);
     }
 
@@ -196,6 +196,7 @@ public sealed class BeachAudio : MonoBehaviour
         musicVolume = ClampVolume(background);
         effectsVolume = ClampVolume(effects);
         if (!Application.isPlaying) return;
+        if (announcer != null) announcer.volume = AnnouncementGain * effectsVolume;
         RefreshMusic(0.12f);
         if (voiceGain != null)
         {
@@ -216,6 +217,7 @@ public sealed class BeachAudio : MonoBehaviour
         if (lastPhase == phase) return;
         lastPhase = phase;
         duck = phase == BeachRunPhase.Combat ? 1f : 0.42f;
+        if (phase != BeachRunPhase.Combat) ClearHighlight();
         if (phase != BeachRunPhase.Combat && voices != null)
         {
             for (int i = 2; i < voices.Length; i++)
@@ -245,6 +247,7 @@ public sealed class BeachAudio : MonoBehaviour
     public void FadeForSceneChange()
     {
         departing = true;
+        ClearHighlight();
         RefreshMusic(0.22f);
     }
 
@@ -252,7 +255,14 @@ public sealed class BeachAudio : MonoBehaviour
     {
         if (!Application.isPlaying || music == null) return;
         musicFade?.Kill();
-        musicFade = music.DOFade(departing || !musicEnabled ? 0f : musicVolume * 0.42f * duck, duration).SetUpdate(true).SetLink(gameObject);
+        float level = departing || !musicEnabled ? 0f : musicVolume * 0.42f * duck;
+        float stem = musicTier == BeachHighlightCue.Rampage ? 0.86f : musicTier == BeachHighlightCue.TripleKill
+            ? 0.55f : musicTier == BeachHighlightCue.Precision ? 0.35f : 0f;
+        float speechDuck = HighlightSpeaking && effectsVolume > 0f ? 0.75f : 1f;
+        var mix = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+        mix.Append(music.DOFade(level * (highlightBed != null ? 1f - 0.17f * stem : 1f) * speechDuck, duration));
+        if (highlightBed != null) mix.Join(highlightBed.DOFade(level * stem * speechDuck, duration));
+        musicFade = mix;
     }
 
     public void Play(BeachAudioCue cue) => Play(cue, Vector3.zero, false);
@@ -343,6 +353,8 @@ public sealed class BeachAudio : MonoBehaviour
         voice.transform.position = spatial ? position : transform.position;
         voice.pitch = cue >= BeachAudioCue.Shot0 && cue <= BeachAudioCue.Shot2 ? UnityEngine.Random.Range(0.96f, 1.04f) : 1f;
         float gain = sound.gain;
+        if (cue >= BeachAudioCue.Shot0 && cue <= BeachAudioCue.Shot2 && HighlightSpeaking)
+            gain *= 0.9f;
         // The tell, physical impacts and quiet guard asset need separate mix
         // correction; roar, wind and fire retain their authored levels.
         if (cue == BeachAudioCue.BossTell)
@@ -367,6 +379,7 @@ public sealed class BeachAudio : MonoBehaviour
     {
         if (suspended == value || voices == null || pausedVoices == null) return;
         suspended = value;
+        SuspendHighlightAudio(value);
         if (music != null)
         {
             if (value)
@@ -416,6 +429,9 @@ public sealed class BeachAudio : MonoBehaviour
     private void OnDisable()
     {
         musicFade?.Kill();
+        StopAnnouncement();
+        musicTier = BeachHighlightCue.None;
+        if (highlightBed != null) highlightBed.Stop();
         if (music != null)
         {
             music.Stop();

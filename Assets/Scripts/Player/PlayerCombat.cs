@@ -284,6 +284,7 @@ public partial class PlayerCombat : MonoBehaviour
     private void Start()
     {
         aimCamera = Camera.main;
+        if (Application.isPlaying && highlightRun != null) PrepareHighlightView();
         if (aimCamera != null)
         {
             cameraFollow = aimCamera.GetComponent<CameraFollow>();
@@ -334,6 +335,7 @@ public partial class PlayerCombat : MonoBehaviour
 
     private void LateUpdate()
     {
+        TickHighlights();
         LockCrosshairToScreenCenter();
         if (Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled) || playerAnimation != null && playerAnimation.IsGettingHit)
         {
@@ -676,12 +678,14 @@ public partial class PlayerCombat : MonoBehaviour
     // 1 = hit, 2 = kill, 3 = critical, 4 = critical kill.
     public int HitMarkerStyle => Time.time < hitMarkerUntil ? hitMarkerStyle : 0;
 
-    private void ConfirmImpact(Health target, float loss, BeachCombatImpact impact)
+    private void ConfirmImpact(Health target, float loss, BeachCombatImpact impact, bool fullChargeFromFullHealth = false)
     {
         if (loss <= 0f || target == null) return;
         var objective = target.GetComponent<BeachCombatTarget>();
-        if (target.GetComponent<EnemyAI>() == null && target.GetComponent<BeachBossController>() == null
-            && (objective == null || objective.Friendly) && target.GetComponentInParent<BeachEliteController>() == null) return;
+        bool enemy = target.GetComponent<EnemyAI>() != null || target.GetComponent<BeachBossController>() != null
+            || target.GetComponentInParent<BeachEliteController>() != null;
+        if (!enemy && (objective == null || objective.Friendly)) return;
+        if (enemy) RecordHighlight(target, impact, fullChargeFromFullHealth && target.IsDead);
         int style = (impact.Critical ? 3 : 1) + (target.IsDead ? 1 : 0);
         if (style < HitMarkerStyle) return;
         hitMarkerStyle = style;
@@ -713,6 +717,7 @@ public partial class PlayerCombat : MonoBehaviour
         if (equippedWeapon == 3) patternDamage *= BeachExoticWeaponRules.ChargeDamage(LastShotCharge);
         int pellets = weapon.PelletCount;
         float spread = weapon.Spread * (aiming ? 0.3f : 1f) * (moving ? equippedWeapon == 1 && mastery >= 2 ? 1f : weapon.MoveAccuracy : 1f);
+        if (SteadyWeapon) spread *= 0.85f;
         if (Time.time < precisionBuffUntil)
         {
             spread *= 0.6f;
@@ -848,6 +853,7 @@ public partial class PlayerCombat : MonoBehaviour
         var hp = hit.collider.GetComponentInParent<Health>();
         if (hp != null && shotVictims.Contains(hp)) return;
         bool alive = hp != null && !hp.IsDead;
+        bool fullChargeFromFullHealth = releasingFullCharge && alive && hp.CurrentHealth >= hp.MaxHealth;
         float damage = shotDamage * patternDamage * (shotAiming ? 1f + Definition.AimBonus + (equippedWeapon == 0 && mastery >= 2 ? 0.15f : 0f) : 1f);
         if (equippedWeapon == 3) damage *= BeachExoticWeaponRules.PenetrationDamage(shotVictims.Count, mastery);
         float electricPower = damage;
@@ -890,7 +896,7 @@ public partial class PlayerCombat : MonoBehaviour
             weapon.HitPush * force, weapon.HitSparkScale * Mathf.Lerp(0.75f, 1f, force), impactShot, critical);
         if (!HitscanWeapon.ApplyDamage(hit, damage, impact, out float loss)) return;
         lastImpactPresented = loss > 0f && hp != null && hp.GetComponent<EnemyAI>() != null;
-        ConfirmImpact(hp, loss, impact);
+        ConfirmImpact(hp, loss, impact, fullChargeFromFullHealth);
         if (hp != null)
         {
             shotVictims.Add(hp);
@@ -1074,14 +1080,16 @@ public partial class PlayerCombat : MonoBehaviour
 
             bool isAiming = playerController != null && playerController.IsAiming;
             float recoilMultiplier = (isAiming ? aimRecoilMultiplier : 1f) * runRecoilMultiplier * (OverclockRemaining > 0f ? 0.6f : 1f);
+            bool steady = SteadyWeapon;
             var recoilProfile = BeachRecoil.ForWeapon(equippedWeapon);
             if (cameraFollow != null)
             {
-                cameraFollow.ApplyRecoil(recoilProfile.Camera.x * recoilMultiplier, recoilProfile.Camera.y * recoilMultiplier, recoilProfile.Camera.z * recoilMultiplier);
+                Vector3 cameraImpulse = recoilProfile.Camera * (recoilMultiplier * (steady ? 0.72f : 1f));
+                cameraFollow.ApplyRecoil(cameraImpulse.x, cameraImpulse.y, cameraImpulse.z);
             }
 
             // A deterministic side alternation adds no random draws to the authoritative shot path.
-            Vector3 weaponImpulse = recoilProfile.Weapon * recoilMultiplier;
+            Vector3 weaponImpulse = recoilProfile.Weapon * (recoilMultiplier * (steady ? 0.88f : 1f));
             weaponImpulse.y *= ShotsFired % 2 == 0 ? -1f : 1f;
             if (playerAnimation != null && playerAnimation.UsesNativeWeaponAnimations)
             {
@@ -1157,6 +1165,8 @@ public partial class PlayerCombat : MonoBehaviour
 
     private void OnDisable()
     {
+        if (health != null) health.OnTakeDamageEvent -= RegisterHighlightPressure;
+        ResetHighlights();
         hitMarkerUntil = 0f;
         DisposeExoticProjectiles();
         ResetRecoil();
@@ -1182,6 +1192,7 @@ public partial class PlayerCombat : MonoBehaviour
 
     public void CancelActions()
     {
+        ResetHighlights();
         hitMarkerUntil = 0f;
         ResetRecoil();
         fanShot = false;

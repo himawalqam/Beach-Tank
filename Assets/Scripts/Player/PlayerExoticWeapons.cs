@@ -10,6 +10,7 @@ public partial class PlayerCombat
     private readonly HitscanWeapon stickySight = new HitscanWeapon();
     private GameObject stickyPoolRoot;
     private float releasedChargePower = 1f;
+    private bool releasingFullCharge;
 
     public float ChargeProgress => exoticCharge.Progress;
     public float LastShotCharge => releasedChargePower;
@@ -42,12 +43,14 @@ public partial class PlayerCombat
         float power;
         if (!exoticCharge.Step(pressed, held, released, allowed, Time.deltaTime, duration, out power)) return;
         releasedChargePower = power;
+        releasingFullCharge = power >= 0.98f;
         try
         {
             Shoot();
         }
         finally
         {
+            releasingFullCharge = false;
             releasedChargePower = 1f;
         }
     }
