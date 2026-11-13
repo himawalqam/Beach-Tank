@@ -119,7 +119,7 @@ public sealed class BeachChapterCheckpoint
                 return false;
             }
 
-            if (taskRewardChoice < 0 || taskRewardChoice > 2 || taskRewardChoice == 0 && taskRewardStage != 0 || taskRewardChoice > 0 && (taskRewardStage != chapter * 10 + wave || BeachStageCatalog.Get(chapter, wave).Task != BeachTaskKind.SupportChoice))
+            if ((buildMask & ~BeachBuildState.ValidMask) != 0 || taskRewardChoice < 0 || taskRewardChoice > 2 || taskRewardChoice == 0 && taskRewardStage != 0 || taskRewardChoice > 0 && (taskRewardStage != chapter * 10 + wave || BeachStageCatalog.Get(chapter, wave).Task != BeachTaskKind.SupportChoice))
             {
                 return false;
             }
@@ -134,7 +134,7 @@ public sealed class BeachChapterCheckpoint
                 int seen = 0;
                 foreach (int card in buildChoices)
                 {
-                    if (card < 0 || card >= BeachBuildState.CardCount || (seen & (1 << card)) != 0 || (buildMask & (1 << card)) != 0)
+                    if (!BeachBuildState.IsCard(card) || (seen & (1 << card)) != 0 || (buildMask & (1 << card)) != 0)
                     {
                         return false;
                     }

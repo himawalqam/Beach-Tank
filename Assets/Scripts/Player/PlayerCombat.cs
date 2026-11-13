@@ -173,6 +173,7 @@ public partial class PlayerCombat : MonoBehaviour
     public void BindBuild(BeachBuildCombat effects) => build = effects;
 
     public int TacticalReload() => HasUnlimitedAmmo ? 0 : ammo.Reload(Mathf.CeilToInt(maxAmmo * 0.3f));
+    public int FeedMagazine() => HasUnlimitedAmmo ? 0 : ammo.Reload(1);
 
     private float characterReload = 1f;
     private float characterRecoil = 1f;
@@ -299,6 +300,7 @@ public partial class PlayerCombat : MonoBehaviour
     private void Update()
     {
         TickExoticState();
+        TickPulseRicochets(Time.deltaTime);
         if (Time.deltaTime <= 0f || (inputSource != null && !inputSource.GameplayEnabled)) return;
         if (playerAnimation != null && playerAnimation.IsGettingHit) return;
         if (health != null && health.CurrentHealth <= 0)
@@ -685,7 +687,17 @@ public partial class PlayerCombat : MonoBehaviour
         bool enemy = target.GetComponent<EnemyAI>() != null || target.GetComponent<BeachBossController>() != null
             || target.GetComponentInParent<BeachEliteController>() != null;
         if (!enemy && (objective == null || objective.Friendly)) return;
-        if (enemy) RecordHighlight(target, impact, fullChargeFromFullHealth && target.IsDead);
+        if (enemy)
+        {
+            RecordHighlight(target, impact, fullChargeFromFullHealth && target.IsDead);
+            if (Application.isPlaying && cameraFollow != null && !impact.ShieldContact
+                && (impact.Critical || impact.Ricochet || impact.Kind == BeachImpactKind.Heavy || impact.Kind == BeachImpactKind.Blast))
+            {
+                float side = Vector3.Dot(cameraFollow.transform.right, impact.Direction);
+                cameraFollow.ApplyHitPulse(Mathf.Abs(side) > 0.12f ? side : (impact.Shot % 2 == 0 ? 1f : -1f),
+                    impact.Critical || target.IsDead ? 1f : 0.7f);
+            }
+        }
         int style = (impact.Critical ? 3 : 1) + (target.IsDead ? 1 : 0);
         if (style < HitMarkerStyle) return;
         hitMarkerStyle = style;
@@ -742,6 +754,7 @@ public partial class PlayerCombat : MonoBehaviour
             shotVictims.Clear();
             lastImpact = default;
             lastImpactPresented = false;
+            pulseShieldImpact = false;
             Vector3 shot = BeachWeaponBallistics.PelletDirection(direction, i, pellets, spread, rotation);
             impactDirection = shot;
             int pierce = equippedWeapon == 3 ? BeachExoticWeaponRules.ChargePierce(LastShotCharge, mastery) : weapon.Pierce;
@@ -766,7 +779,8 @@ public partial class PlayerCombat : MonoBehaviour
                 out normal,
                 out surface,
                 waterRefuge != null ? waterRefuge.WaterZone : null,
-                out waterSurface
+                out waterSurface,
+                equippedWeapon == 1 ? (stopAtPulseShield ?? (stopAtPulseShield = () => pulseShieldImpact)) : null
             );
             anyHit |= pelletDamaged;
             if (equippedWeapon == 4)
@@ -778,20 +792,23 @@ public partial class PlayerCombat : MonoBehaviour
                 BeachCombatBeam.Pulse(origin, end, equippedWeapon == 1 ? Color.cyan : new Color(1f, 0.65f, 0.2f));
             }
 
+            bool pulseBounced = equippedWeapon == 1 && surface && !waterSurface && lastImpact.collider != null
+                && (lastImpact.point - end).sqrMagnitude < 0.001f && (pulseShieldImpact || IsPulseWall(lastImpact.collider, normal))
+                && TryLaunchPulseRicochet(lastImpact, weapon.Range - Vector3.Distance(origin, end));
+            anyHit |= pulseBounced;
             if (shotFeedback != null && firePoint != null)
             {
                 shotFeedback.ShowShot(firePoint, end, surface, pelletDamaged, normal, i == 0, waterSurface,
-                    lastImpactPresented && (lastImpact.point - end).sqrMagnitude < 0.001f);
+                    pulseBounced || lastImpactPresented && (lastImpact.point - end).sqrMagnitude < 0.001f);
             }
 
-            if (surface && !waterSurface && !pelletDamaged && soundscape != null && i == 0)
+            if (surface && !waterSurface && !pelletDamaged && !pulseBounced && soundscape != null && i == 0)
             {
                 soundscape.Play(BeachAudioCue.WorldHit, end);
             }
 
-            if ((equippedWeapon == 1 || loadout != null && loadout.Module(0)) && surface && !waterSurface
-                && lastImpact.collider != null && (equippedWeapon == 1 ? IsPulseWall(lastImpact.collider, normal)
-                    : lastImpact.collider.GetComponentInParent<BeachReflectiveSurface>() != null))
+            if (loadout != null && loadout.Module(0) && surface && !waterSurface
+                && lastImpact.collider != null && lastImpact.collider.GetComponentInParent<BeachReflectiveSurface>() != null)
             {
                 float remaining = weapon.Range - Vector3.Distance(origin, end);
                 if (remaining > 0.1f)
@@ -800,7 +817,7 @@ public partial class PlayerCombat : MonoBehaviour
                     impactDirection = reflected;
                     Vector3 bounce = end + reflected * 0.03f;
                     float previousDamage = patternDamage;
-                    patternDamage *= equippedWeapon == 1 ? BeachExoticWeaponRules.RicochetDamage(mastery) : 0.65f;
+                    patternDamage *= 0.65f;
                     reflectedShot = true;
                     Vector3 bounceEnd;
                     Vector3 bounceNormal;
@@ -827,16 +844,14 @@ public partial class PlayerCombat : MonoBehaviour
             }
         }
 
-        if (!anyHit)
-        {
-            consecutiveHits = aimedHits = 0;
-            streakTarget = null;
-            if (build != null)
-            {
-                build.Miss();
-            }
-        }
+        if (!anyHit) MissPattern();
+    }
 
+    private void MissPattern()
+    {
+        consecutiveHits = aimedHits = 0;
+        streakTarget = null;
+        build?.Miss();
     }
 
     private static bool IsPulseWall(Collider collider, Vector3 normal)
@@ -864,9 +879,10 @@ public partial class PlayerCombat : MonoBehaviour
         }
 
         var archetype = hp != null ? hp.GetComponent<BeachEnemyArchetype>() : null;
+        pulseShieldImpact = equippedWeapon == 1 && alive && IsPulseShieldContact(hit.collider, hp, archetype, shotOrigin);
         if (archetype != null)
         {
-            damage *= archetype.DirectDamageFactor(transform.position);
+            damage *= archetype.DirectDamageFactor(equippedWeapon == 1 ? shotOrigin : transform.position);
         }
 
         var boss = hp != null ? hp.GetComponent<BeachBossController>() : null;
@@ -893,9 +909,15 @@ public partial class PlayerCombat : MonoBehaviour
         var weapon = Definition;
         float force = weapon.ImpactKind == BeachImpactKind.Heavy ? Mathf.Lerp(0.4f, 1f, LastShotCharge) : 1f;
         var impact = new BeachCombatImpact(hit.point, hit.normal, impactDirection, weapon.ImpactKind,
-            weapon.HitPush * force, weapon.HitSparkScale * Mathf.Lerp(0.75f, 1f, force), impactShot, critical);
+            weapon.HitPush * force, weapon.HitSparkScale * Mathf.Lerp(0.75f, 1f, force), impactShot, critical,
+            shieldContact: pulseShieldImpact);
         if (!HitscanWeapon.ApplyDamage(hit, damage, impact, out float loss)) return;
         lastImpactPresented = loss > 0f && hp != null && hp.GetComponent<EnemyAI>() != null;
+        if (pulseShieldImpact && !lastImpactPresented)
+        {
+            PresentPulseContact(hit, true);
+            lastImpactPresented = true;
+        }
         ConfirmImpact(hp, loss, impact, fullChargeFromFullHealth);
         if (hp != null)
         {
@@ -904,7 +926,7 @@ public partial class PlayerCombat : MonoBehaviour
 
         if (build != null)
         {
-            build.Hit(hp, damage, alive);
+            build.Hit(hp, damage, alive, loss > 0f);
         }
 
         pelletDamaged = true;
@@ -1192,6 +1214,7 @@ public partial class PlayerCombat : MonoBehaviour
 
     public void CancelActions()
     {
+        CancelPulseRicochets();
         ResetHighlights();
         hitMarkerUntil = 0f;
         ResetRecoil();

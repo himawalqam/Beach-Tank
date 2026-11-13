@@ -95,6 +95,7 @@ public static class BeachExoticWeaponValidation
             mirror.AddComponent<BeachReflectiveSurface>();
             var bounced = f.Enemy(new Vector3(-5f, 0f, 5f));
             f.Fire(1, Vector3.forward);
+            f.TickRicochets();
             report.Check(Near(f.Loss(bounced), 10f * BeachExoticWeaponRules.RicochetDamage(0)), "real reflective wall redirects and rewards pulse hit");
         }
         using (var f = new Fixture())
@@ -110,9 +111,11 @@ public static class BeachExoticWeaponValidation
             wall.transform.rotation = Quaternion.Euler(0f, 45f, 0f);
             var victim = f.Enemy(new Vector3(-5f, 0f, 5f));
             f.Fire(1, Vector3.forward);
+            f.TickRicochets();
             report.Check(Near(f.Loss(victim), 10f * BeachExoticWeaponRules.RicochetDamage(0)),
                 "pulse physically ricochets from unmarked solid vertical wall");
         }
+        ValidateGuidedRicochets(report);
         using (var f = new Fixture())
         {
             var one = f.Enemy(new Vector3(0f, 0f, 3f));
@@ -136,6 +139,129 @@ public static class BeachExoticWeaponValidation
             var behind = f.Enemy(new Vector3(0f, 0f, 7f));
             f.Fire(3, Vector3.forward, 1f);
             report.Check(f.Loss(first) > 0f && f.Loss(behind) == 0f, "charged penetration stops at an actual wall");
+        }
+    }
+
+    public static string RunRicochets()
+    {
+        var report = new Report();
+        ValidateGuidedRicochets(report);
+        return report.Result("pulse ricochets");
+    }
+
+    private static void ValidateGuidedRicochets(Report report)
+    {
+        float bounceDamage = 10f * BeachExoticWeaponRules.RicochetDamage(0);
+        using (var f = new Fixture())
+        {
+            var shield = f.Shield(new Vector3(0f, 0f, 5f));
+            var nearest = f.Enemy(new Vector3(3f, 0f, 2.7f));
+            var farther = f.Enemy(new Vector3(-6f, 0f, 1f));
+            BeachCombatImpact shieldImpact = default;
+            BeachCombatImpact bounceImpact = default;
+            int hits = 0;
+            shield.OnTakeDamageEvent += _ => shieldImpact = shield.ActiveImpact;
+            nearest.OnTakeDamageEvent += _ => { bounceImpact = nearest.ActiveImpact; hits++; };
+            f.Fire(1, Vector3.forward);
+            report.Check(Near(f.Loss(shield), 2f), "frontal shield retains its reduced direct damage");
+            f.TickRicochets(0.04f);
+            report.Check(f.Loss(nearest) == 0f, "the second enemy takes no damage before the pulse reaches it");
+            f.TickRicochets();
+            report.Check(Near(f.Loss(nearest), bounceDamage) && f.Loss(farther) == 0f && Near(f.Loss(shield), 2f),
+                "shield steers one bounce to the nearest exposed enemy without double hitting the shield bearer");
+            f.TickRicochets();
+            report.Check(hits == 1 && shieldImpact.ShieldContact && !shieldImpact.Ricochet && bounceImpact.Ricochet
+                && !bounceImpact.ShieldContact && bounceImpact.Shot == shieldImpact.Shot && bounceImpact.Direction.x > 0.5f,
+                "shield and ricochet publish distinct feedback for the same shot and only one bounce hit");
+        }
+        using (var f = new Fixture())
+        {
+            f.Wall(new Vector3(0f, 0f, 6f), new Vector3(12f, 4f, 0.2f));
+            var target = f.Enemy(new Vector3(4f, 0f, 3f));
+            var alternate = f.Enemy(new Vector3(-5f, 0f, 3f));
+            f.Fire(1, Vector3.forward);
+            f.TickRicochets(0.05f);
+            target.transform.position += Vector3.up * 4f;
+            f.TickRicochets();
+            report.Check(f.Loss(target) == 0f && f.Loss(alternate) == 0f, "moving out of the locked line misses without retargeting");
+        }
+        using (var f = new Fixture())
+        {
+            f.Wall(new Vector3(0f, 0f, 6f), new Vector3(12f, 4f, 0.2f));
+            var covered = f.Enemy(new Vector3(4f, 0f, 3f));
+            f.Wall(new Vector3(2f, 0f, 4.45f), new Vector3(0.4f, 3f, 0.7f));
+            var exposed = f.Enemy(new Vector3(-6f, 0f, 3f));
+            f.Fire(1, Vector3.forward);
+            f.TickRicochets();
+            report.Check(f.Loss(covered) == 0f && Near(f.Loss(exposed), bounceDamage),
+                "wall bounce chooses an exposed enemy off the mirror angle over the nearer covered one");
+        }
+        using (var f = new Fixture())
+        {
+            f.Shield(new Vector3(0f, 0f, 5f));
+            var target = f.Enemy(new Vector3(4f, 0f, 2f));
+            f.Fire(1, Vector3.forward);
+            f.Wall(new Vector3(2f, 0f, 3.35f), new Vector3(0.6f, 3f, 0.8f));
+            f.TickRicochets();
+            report.Check(f.Loss(target) == 0f, "cover entering the flight path stops the bounce");
+        }
+        using (var f = new Fixture())
+        {
+            var shield = f.Shield(new Vector3(0f, 0f, 5f));
+            var target = f.Enemy(new Vector3(4f, 0f, 2f));
+            shield.GetComponent<BeachEnemyArchetype>().BreakShield(5f);
+            f.Fire(1, Vector3.forward);
+            f.TickRicochets();
+            report.Check(Near(f.Loss(shield), 10f) && f.Loss(target) == 0f, "a broken shield gives no bounce");
+        }
+        using (var f = new Fixture())
+        {
+            var shield = f.Shield(new Vector3(0f, 0f, 5f));
+            shield.transform.rotation = Quaternion.identity;
+            var target = f.Enemy(new Vector3(4f, 0f, 2f));
+            f.Fire(1, Vector3.forward);
+            f.TickRicochets();
+            report.Check(Near(f.Loss(shield), 10f) && f.Loss(target) == 0f, "rear hit bypasses the frontal shield and does not bounce");
+        }
+        using (var f = new Fixture())
+        {
+            f.Shield(new Vector3(0f, 0f, 5f));
+            var friendly = f.Enemy(new Vector3(2f, 0f, 2.9f));
+            var tag = friendly.gameObject.AddComponent<BeachCombatTarget>();
+            typeof(BeachCombatTarget).GetField("<Friendly>k__BackingField", Hidden).SetValue(tag, true);
+            var target = f.Enemy(new Vector3(-4f, 0f, 2f));
+            f.Fire(1, Vector3.forward);
+            f.TickRicochets();
+            report.Check(f.Loss(friendly) == 0f && Near(f.Loss(target), bounceDamage), "bounce ignores friendly candidates");
+        }
+        using (var f = new Fixture())
+        {
+            f.Shield(new Vector3(0f, 0f, 5f));
+            var throughShield = f.Enemy(new Vector3(0f, 0f, 8f));
+            var ricochetTarget = f.Enemy(new Vector3(4f, 0f, 2f));
+            var cards = new BeachBuildState();
+            cards.Pick(BeachBuild.PiercingRounds);
+            var build = f.Owner.gameObject.AddComponent<BeachBuildCombat>();
+            build.Bind(cards, f.Owner, f.Owner.GetComponent<Health>());
+            f.Owner.BindBuild(build);
+            f.Fire(1, Vector3.forward);
+            f.TickRicochets();
+            report.Check(f.Loss(throughShield) == 0f && Near(f.Loss(ricochetTarget), bounceDamage),
+                "frontal shield redirects the pulse even when a build adds piercing");
+        }
+        using (var f = new Fixture())
+        {
+            f.Shield(new Vector3(0f, 0f, 5f));
+            var target = f.Enemy(new Vector3(4f, 0f, 2f));
+            f.Fire(1, Vector3.forward);
+            Time.timeScale = 0f;
+            f.TickRicochets();
+            report.Check(f.Loss(target) == 0f, "paused bounce cannot deal damage");
+            Time.timeScale = 1f;
+            Set(f.Owner, "playerAnimation", f.Owner.GetComponent<PlayerAnimation>() ?? f.Owner.gameObject.AddComponent<PlayerAnimation>());
+            f.Owner.CancelActions();
+            f.TickRicochets();
+            report.Check(f.Loss(target) == 0f, "ending combat cancels the pending bounce");
         }
     }
 
@@ -557,6 +683,20 @@ public static class BeachExoticWeaponValidation
         }
 
         public float Loss(Health hp) => 1000f - hp.CurrentHealth;
+
+        public Health Shield(Vector3 offset)
+        {
+            var hp = Enemy(offset);
+            hp.transform.rotation = Quaternion.LookRotation(Vector3.back);
+            hp.gameObject.AddComponent<BeachEnemyArchetype>().ConfigureRuntimeKind(BeachEnemyKind.Shield);
+            return hp;
+        }
+
+        public void TickRicochets(float delta = 1f)
+        {
+            Physics.SyncTransforms();
+            Call(Owner, "TickPulseRicochets", delta);
+        }
 
         public BeachLoadoutRuntime Loadout(int module)
         {

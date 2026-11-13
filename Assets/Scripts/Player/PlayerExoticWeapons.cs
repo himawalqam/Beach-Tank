@@ -139,6 +139,7 @@ public partial class PlayerCombat
 
     public void CancelExoticProjectiles()
     {
+        CancelPulseRicochets();
         foreach (var projectile in stickyProjectiles)
         {
             if (projectile != null) projectile.Cancel();
@@ -211,8 +212,9 @@ public partial class PlayerCombat
 
             if (build != null) damage = build.Damage(damage, hp, Vector3.Distance(projectile.LaunchOrigin, nearest));
             var impact = BeachCombatImpact.Explosion(center, nearest, body.bounds.center, shot, weapon.HitPush * factor, weapon.HitSparkScale);
-            ConfirmImpact(hp, hp.TakeDamage(damage, impact), impact);
-            if (build != null) build.Hit(hp, damage, true);
+            float loss = hp.TakeDamage(damage, impact);
+            ConfirmImpact(hp, loss, impact);
+            if (build != null) build.Hit(hp, damage, true, loss > 0f);
             if (trainingTarget == null) trainingTarget = hp;
         }
 

@@ -14,7 +14,10 @@ public enum BeachBuild
     EmergencySupply,
     LastStand,
     TidalShield,
-    Recovery
+    Recovery,
+    TideFeed,
+    SteamBurst,
+    Breakwater
 }
 
 /// <summary>
@@ -22,9 +25,9 @@ public enum BeachBuild
 /// </summary>
 public sealed class BeachBuildState
 {
-    public const int CardCount = 12;
+    public const int CardCount = 16;
     public const int MaxPicks = 7;
-    public const int ValidMask = (1 << CardCount) - 1;
+    public const int ValidMask = ((1 << CardCount) - 1) & ~(1 << (int)BeachBuild.Recovery);
 
     public int Mask { get; private set; }
 
@@ -48,7 +51,7 @@ public sealed class BeachBuildState
 
     public bool Pick(BeachBuild card)
     {
-        if ((int)card < 0 || (int)card >= CardCount || Has(card) || Count >= MaxPicks) return false;
+        if (!IsCard((int)card) || Has(card) || Count >= MaxPicks) return false;
         Mask |= 1 << (int)card;
         return true;
     }
@@ -58,7 +61,40 @@ public sealed class BeachBuildState
 
     public static bool OffersRecovery(float current, float maximum) => maximum > 0f && current > 0f && current < maximum * RecoveryThreshold;
 
-    public void Choices(BeachBuild[] result, Random random, BeachBuild[] exclude = null, int chapter = 0)
+    public static bool IsCard(int card) => card >= 0 && card < CardCount && card != (int)BeachBuild.Recovery;
+
+    private static readonly BeachBuild[][] openingPaths = {
+        new[] { BeachBuild.TideRounds, BeachBuild.TidalShield },
+        new[] { BeachBuild.PowderRounds, BeachBuild.PiercingRounds, BeachBuild.HuntingInstinct },
+        new[] { BeachBuild.TacticalReload, BeachBuild.ShoreHunter, BeachBuild.Breakwater }
+    };
+
+    public static void OpeningChoices(BeachBuild[] result, Random random, BeachBuild[] exclude = null, int weapon = -1)
+    {
+        for (int i = 0; i < openingPaths.Length; i++)
+        {
+            var path = openingPaths[i];
+            int candidates = 0;
+            foreach (var card in path)
+            {
+                if (WorksWithWeapon(card, weapon) && (exclude == null || card != exclude[i]))
+                    candidates++;
+            }
+            int pick = random.Next(candidates);
+            foreach (var card in path)
+            {
+                if (!WorksWithWeapon(card, weapon) || exclude != null && card == exclude[i]) continue;
+                if (pick-- != 0) continue;
+                result[i] = card;
+                break;
+            }
+        }
+    }
+
+    private static bool WorksWithWeapon(BeachBuild card, int weapon)
+        => weapon != 2 || card != BeachBuild.PiercingRounds && card != BeachBuild.SustainedFire;
+
+    public void Choices(BeachBuild[] result, Random random, BeachBuild[] exclude = null, int chapter = 0, int weapon = -1)
     {
         int excluded = 0;
         if (exclude != null)
@@ -69,7 +105,13 @@ public sealed class BeachBuildState
             }
         }
 
-        int availableMask = ValidMask & ~Mask & ~excluded;
+        int eligibleMask = ValidMask & ~Mask;
+        for (int c = 0; c < CardCount; c++)
+        {
+            if (!WorksWithWeapon((BeachBuild)c, weapon)) eligibleMask &= ~(1 << c);
+        }
+
+        int availableMask = eligibleMask & ~excluded;
         int count = 0;
         for (int bits = availableMask; bits != 0; bits &= bits - 1)
         {
@@ -78,25 +120,30 @@ public sealed class BeachBuildState
 
         if (count < result.Length)
         {
-            availableMask = ValidMask & ~Mask;
+            availableMask = eligibleMask;
         }
 
         for (int i = 0; i < result.Length; i++)
         {
+            int preferredMask = 0;
+            if (i == 0)
+            {
+                for (int c = 0; c < CardCount; c++)
+                    if ((availableMask & (1 << c)) != 0 && IsSynergy((BeachBuild)c)) preferredMask |= 1 << c;
+            }
+
+            int selection = preferredMask != 0 ? preferredMask : availableMask;
             int total = 0;
             for (int c = 0; c < CardCount; c++)
             {
-                if ((availableMask & (1 << c)) != 0)
-                {
-                    total += Weight((BeachBuild)c);
-                }
+                if ((selection & (1 << c)) != 0) total++;
             }
 
             int pick = random.Next(total);
             for (int c = 0; c < CardCount; c++)
             {
-                if ((availableMask & (1 << c)) == 0) continue;
-                pick -= Weight((BeachBuild)c);
+                if ((selection & (1 << c)) == 0) continue;
+                pick--;
                 if (pick >= 0) continue;
                 result[i] = (BeachBuild)c;
                 availableMask &= ~(1 << c);
@@ -108,21 +155,30 @@ public sealed class BeachBuildState
         if (chapter == 4 && result.Length > 0 && !Has(BeachBuild.EmergencySupply)
             && Array.IndexOf(result, BeachBuild.EmergencySupply) < 0)
         {
-            result[0] = BeachBuild.EmergencySupply;
+            result[result.Length - 1] = BeachBuild.EmergencySupply;
         }
     }
 
-    private int Weight(BeachBuild card)
+    public bool IsSynergy(BeachBuild card)
     {
-        if (card == BeachBuild.ElectricEel && Has(BeachBuild.TideRounds) || card == BeachBuild.TideRounds && Has(BeachBuild.ElectricEel) || card == BeachBuild.ChainPowder && Has(BeachBuild.PowderRounds) || card == BeachBuild.PowderRounds && Has(BeachBuild.ChainPowder) || card == BeachBuild.TacticalReload && Has(BeachBuild.ShoreHunter) || card == BeachBuild.ShoreHunter && Has(BeachBuild.TacticalReload))
+        switch (card)
         {
-            return 4;
+            case BeachBuild.TideRounds: return Has(BeachBuild.ElectricEel) || Has(BeachBuild.TideFeed) || Has(BeachBuild.SteamBurst);
+            case BeachBuild.ElectricEel:
+            case BeachBuild.TideFeed:
+                return Has(BeachBuild.TideRounds) || Has(BeachBuild.ShoreHunter) || Has(BeachBuild.TidalShield);
+            case BeachBuild.SteamBurst: return Has(BeachBuild.TideRounds) || Has(BeachBuild.ShoreHunter) || Has(BeachBuild.PowderRounds) || Has(BeachBuild.TidalShield);
+            case BeachBuild.TidalShield: return Has(BeachBuild.ElectricEel) || Has(BeachBuild.TideFeed) || Has(BeachBuild.SteamBurst);
+            case BeachBuild.PowderRounds: return Has(BeachBuild.ChainPowder) || Has(BeachBuild.SteamBurst);
+            case BeachBuild.ChainPowder: return Has(BeachBuild.PowderRounds);
+            case BeachBuild.TacticalReload: return Has(BeachBuild.ShoreHunter) || Has(BeachBuild.Breakwater);
+            case BeachBuild.ShoreHunter: return Has(BeachBuild.TacticalReload) || Has(BeachBuild.Breakwater) || Has(BeachBuild.SteamBurst) || Has(BeachBuild.TideFeed) || Has(BeachBuild.ElectricEel);
+            case BeachBuild.Breakwater: return Has(BeachBuild.TacticalReload) || Has(BeachBuild.ShoreHunter);
+            default: return false;
         }
-
-        return 2;
     }
 
-    private static readonly string[] titles = { "潮汐弹", "电鳗", "火药弹", "连锁火药", "战术装填", "近海猎手", "穿透弹", "压制火力", "猎杀本能", "应急补给", "背水一战", "潮汐护盾" };
+    private static readonly string[] titles = { "潮汐弹", "电鳗", "火药弹", "连锁火药", "战术装填", "近海猎手", "穿透弹", "压制火力", "猎杀本能", "应急补给", "背水一战", "潮汐护盾", "应急恢复", "回潮装填", "蒸汽爆破", "迎浪护甲" };
     private static readonly string[] details = {
         "同一敌人命中 3 次：潮湿并减速 4 秒。组合：电鳗。",
         "命中潮湿或水生敌人：电击附近最多 3 个敌人（冷却 0.6 秒）。组合：潮汐弹。",
@@ -135,10 +191,14 @@ public sealed class BeachBuildState
         "连续命中同一目标叠加收益，最多 +30%；换目标或打空重置。",
         "每 3 次击杀掉落备弹箱（+18）；靠近自动拾取，场上最多 6 箱。",
         "生命低于 35%：射击间隔 -20%，Dash 冷却 -30%。",
-        "专属技能后获得 1.5 秒防护，并使附近敌人潮湿。"
+        "专属技能后获得 1.5 秒防护，并使附近敌人潮湿。",
+        "立即恢复最大生命的 20% · 本阶段仅选一次",
+        "射伤潮湿敌人：从备弹装入 1 发，冷却 1 秒。",
+        "射杀潮湿敌人：3 米爆炸。与火药弹合用时强化同一次爆炸。",
+        "冲刺后 2 秒内首次射伤敌人：获得 20 点护盾，持续 4 秒。"
     };
 
-    public static string Title(BeachBuild card) => card == BeachBuild.Recovery ? "应急恢复" : titles[(int)card];
+    public static string Title(BeachBuild card) => titles[(int)card];
 
-    public static string Description(BeachBuild card) => card == BeachBuild.Recovery ? "立即恢复最大生命的 20% · 本阶段仅选一次" : details[(int)card];
+    public static string Description(BeachBuild card) => details[(int)card];
 }

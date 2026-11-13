@@ -89,6 +89,13 @@ public sealed class BeachRewardService
 
     public int ResultBonus => resultCoins / 2;
 
+    public bool TryFreeBuildReroll(Func<bool> redraw)
+    {
+        if (pending != 0 || RerollUsed || redraw == null || !redraw()) return false;
+        RerollUsed = true;
+        return true;
+    }
+
     public bool CanOffer(BeachRewardPlacement placement, int day) => pending == 0 && (placement == BeachRewardPlacement.CampCrystal ? wallet.CampRewardsRemaining(day) > 0 : placement == BeachRewardPlacement.Revive ? !ReviveUsed : placement == BeachRewardPlacement.BuildReroll ? !RerollUsed : placement == BeachRewardPlacement.DashEnergy || placement == BeachRewardPlacement.SkillEnergy ? false : placement == BeachRewardPlacement.HealthRecovery || placement == BeachRewardPlacement.AmmoRefill ? true : resultAvailable && !ResultUsed && ResultBonus > 0);
 
     public int TryBegin(BeachRewardPlacement placement, int day)

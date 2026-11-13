@@ -144,7 +144,7 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         BeachUITransition.Set(dialog, false, true);
     }
 
-    public void ShowRun(BeachRunModel run, int cleared, bool chapterSupportGranted = false)
+    public void ShowRun(BeachRunModel run, int cleared, bool chapterSupportGranted = false, string upgradePrompt = null)
     {
         bool campaign = !run.IsTacticalPrototype && !run.IsShopTrial;
         var definition = BeachChapterCatalog.Get(run.Chapter);
@@ -164,7 +164,7 @@ public sealed class BeachCampaignPresentation : MonoBehaviour
         SetChipParents(pauseChips, campaign && run.Phase != BeachRunPhase.Paused);
         if (upgradeMemory != null)
         {
-            upgradeMemory.text = campaign ? BeachStoryCatalog.Aftermath(run.Chapter, run.Wave) : "";
+            upgradeMemory.text = upgradePrompt ?? (campaign ? BeachStoryCatalog.Aftermath(run.Chapter, run.Wave) : "");
             UseStoryFont(upgradeMemory);
         }
 

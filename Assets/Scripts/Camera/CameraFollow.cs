@@ -91,11 +91,25 @@ public class CameraFollow : MonoBehaviour
     private BeachRecoilSpring kick;
     private Quaternion recoilRotation = Quaternion.identity;
     private float impactRemaining;
+    private float hitPulseRemaining;
+    private float hitPulseStrength;
+    private float nextHitPulse;
     private Quaternion impactRotation = Quaternion.identity;
 
     public void ApplyImpact() => impactRemaining = 0.18f;
 
-    public void CancelImpact() => impactRemaining = 0f;
+    public void CancelImpact()
+    {
+        impactRemaining = hitPulseRemaining = 0f;
+    }
+
+    public void ApplyHitPulse(float direction, float strength)
+    {
+        if (Time.time < nextHitPulse || impactRemaining > 0f) return;
+        nextHitPulse = Time.time + 0.16f;
+        hitPulseRemaining = 0.105f;
+        hitPulseStrength = Mathf.Sign(direction) * Mathf.Clamp01(strength) * 0.35f;
+    }
 
     private void Start()
     {
@@ -197,6 +211,9 @@ public class CameraFollow : MonoBehaviour
         Vector3 kickPositionOffset = cameraRotation * Vector3.back * kick.Offset.z;
         float impact = impactRemaining > 0f ? Mathf.Sin((0.18f - impactRemaining) * 95f) * (impactRemaining / 0.18f) : 0f;
         impactRemaining = Mathf.Max(0f, impactRemaining - deltaTime);
+        hitPulseRemaining = Mathf.Max(0f, hitPulseRemaining - deltaTime);
+        float hitPhase = hitPulseRemaining / 0.105f;
+        float hitPulse = Mathf.Sin((1f - hitPhase) * Mathf.PI * 2f) * hitPhase * hitPulseStrength;
         // Recheck the final offset too: recoil must not push a collision-safe camera through a wall.
         transform.position = CheckCameraCollision(targetPosition, currentCameraPosition + kickPositionOffset + cameraRotation * new Vector3(impact * 0.025f, impact * 0.015f, 0f));
         Quaternion baseRotation = Quaternion.Slerp(
@@ -206,7 +223,7 @@ public class CameraFollow : MonoBehaviour
         );
         float recoilPitch = Mathf.Clamp(pitch - recoil.Offset.x, isAiming ? aimMinPitch : minPitch, isAiming ? aimMaxPitch : maxPitch) - pitch;
         recoilRotation = Quaternion.Euler(recoilPitch, recoil.Offset.y, 0f);
-        impactRotation = Quaternion.Euler(0f, 0f, impact * 0.65f);
+        impactRotation = Quaternion.Euler(0f, 0f, impact * 0.65f + (isAiming ? hitPulse * 0.5f : hitPulse));
         transform.rotation = baseRotation * recoilRotation * impactRotation;
     }
 
@@ -257,7 +274,8 @@ public class CameraFollow : MonoBehaviour
         if (target == null) return;
         yaw = target.eulerAngles.y;
         pitch = 15f;
-        impactRemaining = 0f;
+        CancelImpact();
+        nextHitPulse = 0f;
         impactRotation = Quaternion.identity;
         positionVelocity = Vector3.zero;
         currentDistance = distance;

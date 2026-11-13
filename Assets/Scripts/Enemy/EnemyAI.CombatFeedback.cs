@@ -40,6 +40,7 @@ public partial class EnemyAI
     {
         public Transform Transform;
         public Quaternion Before;
+        public Vector3 ScaleBefore;
         public bool Applied;
     }
 
@@ -51,6 +52,7 @@ public partial class EnemyAI
     private static readonly int DissolveMapTransformId = Shader.PropertyToID("_BaseMap_ST");
     private static readonly Color CritTint = new Color(1f, 0.7f, 0.2f);
     private static readonly Color ElectricTint = new Color(0.25f, 0.8f, 1f);
+    private static readonly Color RicochetTint = new Color(0.28f, 1f, 0.88f);
     private static readonly RaycastHit[] corpseHits = new RaycastHit[20];
     private static Material dissolveMaterial;
     private static int retainedCorpses;
@@ -64,12 +66,18 @@ public partial class EnemyAI
     private MaterialPropertyBlock wideBlock;
     private Action<EnemyAI> releaseCorpse;
     private Vector3 leanAxis;
+    private Vector3 hitDirection;
     private Vector3 corpseBaseScale;
+    private float squash;
     private float leanDegrees;
     private float leanUntil;
     private float flashUntil;
     private float nextPush;
     private float nextAccent;
+    private float poseHoldUntil;
+    private float nextPoseHold;
+    private float animatorSpeedBeforeHold;
+    private bool poseHeld;
     private float corpseGroundClearance;
     private bool cachedImpactRig;
     private bool flashing;
@@ -95,13 +103,14 @@ public partial class EnemyAI
         float now = Time.time;
         bool lethal = health.CurrentHealth <= 0f;
         bool upgrade = hitCombo.Record(impact.Shot, now, comboWindow, comboTiers);
-        bool armored = archetype != null && archetype.Kind == BeachEnemyKind.Shield || bossController != null && bossController.ArmorClosed;
-        bool accent = lethal || (upgrade || impact.Critical || impact.Push >= 0.45f) && now >= nextAccent;
+        bool armored = impact.ShieldContact || archetype != null && archetype.BlocksWithShield(transform.position - impact.Direction)
+            || bossController != null && bossController.ArmorClosed;
+        bool accent = lethal || (upgrade || impact.Critical || impact.Push >= 0.45f || impact.Ricochet) && now >= nextAccent;
         if (accent) nextAccent = now + 0.12f;
         Color tint = impact.Critical ? CritTint : impact.Kind == BeachImpactKind.Electric ? ElectricTint
             : impact.Kind == BeachImpactKind.Blast || impact.Kind == BeachImpactKind.Fire ? new Color(1f, 0.49f, 0.24f)
             : impact.Kind == BeachImpactKind.Pollution ? new Color(0.45f, 1f, 0.22f)
-            : armored ? new Color(0.65f, 0.84f, 1f) : hitTint;
+            : armored ? new Color(0.65f, 0.84f, 1f) : impact.Ricochet ? RicochetTint : hitTint;
         float size = impact.SparkScale * (accent ? 1.25f + 0.18f * hitCombo.Level + (lethal ? 0.18f : 0f) : 1f);
         Vector3 normal = impact.Normal.sqrMagnitude > 0.001f ? impact.Normal : -impact.Direction;
         BeachImpactLook look = BeachImpactLook.Body;
@@ -127,10 +136,15 @@ public partial class EnemyAI
             look = BeachImpactLook.Elimination;
             sound = BeachAudioCue.KillHit;
         }
+        else if (impact.ShieldContact)
+        {
+            look = BeachImpactLook.Armor;
+            sound = BeachAudioCue.ArmorHit;
+        }
         Color burstTint = tint;
         if (look == BeachImpactLook.Elimination && impact.Kind == BeachImpactKind.Bullet)
             burstTint = Color.Lerp(tint, new Color(1f, 0.41f, 0.14f), 0.72f);
-        else if (look == BeachImpactLook.Pressure && impact.Kind == BeachImpactKind.Bullet)
+        else if (look == BeachImpactLook.Pressure && impact.Kind == BeachImpactKind.Bullet && !impact.Ricochet)
             burstTint = Color.Lerp(tint, new Color(0.39f, 0.89f, 1f), 0.66f);
         BeachVfx.PlayCombat(accent ? BeachVfx.Cue.CombatShock : BeachVfx.Cue.CombatHit, impact.Point, normal, size, burstTint, look);
         soundscape?.Play(sound, impact.Point);
@@ -142,11 +156,24 @@ public partial class EnemyAI
             flashUntil = now + hitFlashSeconds;
         }
         Vector3 direction = impact.HorizontalDirection(-normal);
-        if (!lethal && hitLean && direction.sqrMagnitude > 0.001f)
+        if (!lethal && hitLean && (direction.sqrMagnitude > 0.001f || impact.Direction.sqrMagnitude > 0.001f))
         {
             leanAxis = Vector3.Cross(Vector3.up, direction);
-            leanDegrees = (3f + hitCombo.Level * 1.4f + impact.Push * 8f) * (AnchoredEnemy ? 0.4f : 1f);
+            hitDirection = impact.Direction.sqrMagnitude > 0.001f ? impact.Direction.normalized : direction;
+            leanDegrees = (3f + hitCombo.Level * 1.4f + impact.Push * 8f + (impact.Ricochet ? 3f : 0f)) * (AnchoredEnemy ? 0.4f : 1f);
+            squash = impact.ShieldContact ? 0.015f : accent ? 0.065f : 0.025f;
+            if (AnchoredEnemy) squash *= 0.4f;
             leanUntil = now + 0.15f;
+        }
+        if (!lethal && accent && !impact.ShieldContact && !AnchoredEnemy && animator != null && animator.enabled
+            && animator.speed > 0f && now >= nextPoseHold
+            && (impact.Critical || impact.Ricochet || impact.Kind == BeachImpactKind.Heavy || impact.Kind == BeachImpactKind.Blast))
+        {
+            nextPoseHold = now + 0.22f;
+            poseHoldUntil = now + (impact.Ricochet ? 0.035f : 0.045f);
+            animatorSpeedBeforeHold = animator.speed;
+            animator.speed = 0f;
+            poseHeld = true;
         }
         if (lethal || !allowHitPush || AnchoredEnemy || !CanNavigate || CrowdMovementLocked || now < nextPush) return;
         float push = impact.Push * (1f - impactResistance);
@@ -217,13 +244,21 @@ public partial class EnemyAI
         if (flashing && now >= flashUntil) RestoreImpactFlash();
         if (currentState == AIState.Dead || now >= leanUntil) return;
         float ease = Mathf.SmoothStep(0f, 1f, (leanUntil - now) / 0.15f);
+        float squashEase = Mathf.Clamp01((leanUntil - now - 0.075f) / 0.075f);
         foreach (var pivot in leanPivots)
         {
             if (pivot.Transform == null) continue;
             pivot.Before = pivot.Transform.localRotation;
+            pivot.ScaleBefore = pivot.Transform.localScale;
             pivot.Applied = true;
             Vector3 localAxis = pivot.Transform.parent.InverseTransformDirection(leanAxis);
-            pivot.Transform.localRotation = Quaternion.AngleAxis(leanDegrees * ease, localAxis) * pivot.Before;
+            if (localAxis.sqrMagnitude > 0.001f)
+                pivot.Transform.localRotation = Quaternion.AngleAxis(leanDegrees * ease, localAxis) * pivot.Before;
+            Vector3 localDirection = pivot.Transform.InverseTransformDirection(hitDirection);
+            float depth = squash * squashEase;
+            Vector3 scale = Vector3.one * (1f + depth * 0.25f) - new Vector3(localDirection.x * localDirection.x,
+                localDirection.y * localDirection.y, localDirection.z * localDirection.z) * (depth * 1.25f);
+            pivot.Transform.localScale = Vector3.Scale(pivot.ScaleBefore, scale);
         }
     }
 
@@ -231,9 +266,20 @@ public partial class EnemyAI
     {
         foreach (var pivot in leanPivots)
         {
-            if (pivot.Applied && pivot.Transform != null) pivot.Transform.localRotation = pivot.Before;
+            if (pivot.Applied && pivot.Transform != null)
+            {
+                pivot.Transform.localRotation = pivot.Before;
+                pivot.Transform.localScale = pivot.ScaleBefore;
+            }
             pivot.Applied = false;
         }
+    }
+
+    private void ReleaseImpactPose()
+    {
+        if (!poseHeld) return;
+        poseHeld = false;
+        if (animator != null && animator.speed == 0f) animator.speed = animatorSpeedBeforeHold;
     }
 
     private void DisableCorpseColliders()
@@ -462,8 +508,9 @@ public partial class EnemyAI
         releaseCorpse = null;
         hitCombo.Clear();
         ClearHitLean();
+        ReleaseImpactPose();
         RestoreImpactFlash();
-        leanUntil = nextPush = nextAccent = 0f;
+        leanUntil = nextPush = nextAccent = nextPoseHold = 0f;
         if (tookCorpseSlot) retainedCorpses = Mathf.Max(0, retainedCorpses - 1);
         if (tookMotionSlot) movingCorpses = Mathf.Max(0, movingCorpses - 1);
         tookCorpseSlot = tookMotionSlot = false;

@@ -37,7 +37,23 @@ public static class BeachBuildValidation
             Array.IndexOf(old, cards[0]) < 0 && Array.IndexOf(old, cards[1]) < 0 && Array.IndexOf(old, cards[2]) < 0,
             "Reroll changes all three when possible"
         );
+        BeachBuildState.OpeningChoices(cards, random);
+        Array.Copy(cards, old, cards.Length);
+        BeachBuildState.OpeningChoices(cards, random, old);
+        check(cards[0] != old[0] && cards[1] != old[1] && cards[2] != old[2], "Opening reroll changes each style's card");
+        build.Pick(BeachBuild.TideRounds);
+        build.Choices(cards, random);
+        check(build.IsSynergy(cards[0]), "A draft offers a usable continuation for a tide build");
+        check(!build.Pick(BeachBuild.Recovery) && !build.Has(BeachBuild.Recovery), "Recovery never consumes a passive slot");
+        BeachBuildState.OpeningChoices(cards, random, weapon: 2);
+        check(cards[1] == BeachBuild.PowderRounds || cards[1] == BeachBuild.HuntingInstinct, "Sticky weapon starts with a working firepower card");
+        build.Choices(cards, random, weapon: 2);
+        check(Array.IndexOf(cards, BeachBuild.PiercingRounds) < 0 && Array.IndexOf(cards, BeachBuild.SustainedFire) < 0,
+            "Sticky weapon skips incompatible passives");
         var run = new BeachRunModel();
+        run.Begin(2);
+        check(run.OpenStartingBuild() && run.OpeningBuild && run.CompleteBuild() && run.Wave == 1 && run.CompletedWaves == 0,
+            "Opening selection starts the first wave without registering a clear");
         run.Begin();
         run.AddKillReward(2);
         run.OpenBuild();
@@ -122,6 +138,24 @@ public static class BeachBuildValidation
             build.Reset();
             build.Pick(BeachBuild.ShoreHunter);
             check(effects.Damage(10, first, 5) == 13 && effects.Damage(10, first, 10) == 10, "Close range build rewards approaching");
+            build.Reset();
+            build.Pick(BeachBuild.Breakwater);
+            effects.Dash();
+            effects.Hit(first, 10, true, false);
+            check(hp.Shield == 0f, "A blocked hit does not spend Breakwater");
+            effects.Hit(first, 10, true);
+            check(hp.Shield == 20f, "The first damaging hit after dashing grants a shield");
+            hp.GiveShield(0f, 0f);
+            effects.Hit(first, 10, true);
+            check(hp.Shield == 0f, "Further hits do not repeatedly grant the dash shield");
+            build.Reset();
+            build.Pick(BeachBuild.PowderRounds);
+            build.Pick(BeachBuild.SteamBurst);
+            first.GetComponent<BeachEnemyStatus>().Drench(2f);
+            first.TakeDamage(1000f);
+            float beforeBlast = nearby.CurrentHealth;
+            effects.Hit(first, 10, true);
+            check(nearby.CurrentHealth == beforeBlast - 28f, "A wet powder kill deals one combined explosion");
             return checks + " build checks passed: persistence, choice pacing, finite reload, wet chain, focus and range.";
         }
         finally

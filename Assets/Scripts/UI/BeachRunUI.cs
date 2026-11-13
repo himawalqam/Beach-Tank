@@ -147,6 +147,7 @@ public sealed class BeachRunUI : MonoBehaviour
     private BeachRewardedAds activeRewardAds;
     private UnityEngine.UI.Button adReviveButton;
     private UnityEngine.UI.Button rerollButton;
+    private TextMeshProUGUI buildPanelTitle;
     private UnityEngine.UI.Button ammoRefillButton;
     private BeachCrystalConfirmation crystalConfirmation;
     private BeachCampaignPresentation campaignUI;
@@ -207,6 +208,11 @@ public sealed class BeachRunUI : MonoBehaviour
     {
         if (controller != null) return;
         controller = owner;
+        if (upgradePanel != null)
+        {
+            var title = upgradePanel.transform.Find("Card/Title");
+            if (title != null) buildPanelTitle = title.GetComponent<TextMeshProUGUI>();
+        }
         BeachDamageNumbers.Attach(gameplayHud.transform, owner);
         if (upgradeButtons.Length == 3 && upgradeLabels.Length == 3)
         {
@@ -272,7 +278,6 @@ public sealed class BeachRunUI : MonoBehaviour
             float middle = (rect.anchorMin.x + rect.anchorMax.x) * 0.5f;
             BeachUILayout.Region(clone, new Vector2(middle + 0.015f, rect.anchorMin.y), rect.anchorMax);
             BeachUILayout.Region(rect, rect.anchorMin, new Vector2(middle - 0.015f, rect.anchorMax.y));
-            BeachUIRewardDecoration.Apply(rerollButton);
             rerollButton.GetComponentInChildren<TextMeshProUGUI>().fontSize = 24f;
         }
 
@@ -431,11 +436,19 @@ public sealed class BeachRunUI : MonoBehaviour
 
     public void Show(BeachRunModel run, BeachProgress progress, BeachBuild[] choices)
     {
+        bool contracts = controller != null && controller.ChoosingStageContract;
+        string buildPrompt = null;
+        if (run.Phase == BeachRunPhase.Upgrade)
+        {
+            if (contracts) buildPrompt = "额外击败一队敌人，换取本章补给";
+            else if (run.OpeningBuild) buildPrompt = "免费选择一张起始构筑，效果持续本章";
+            else buildPrompt = "免费选择一项，进入下一阶段";
+        }
         if (run.Phase != BeachRunPhase.Victory) ratingPresented = false;
         if (campaignUI == null) campaignUI = GetComponent<BeachCampaignPresentation>();
         if (campaignUI != null)
         {
-            campaignUI.ShowRun(run, controller != null ? controller.CampaignCleared : BeachCampaignCatalog.HighestCleared(null, progress));
+            campaignUI.ShowRun(run, controller != null ? controller.CampaignCleared : BeachCampaignCatalog.HighestCleared(null, progress), upgradePrompt: buildPrompt);
             var mission = controller != null ? controller.InteractionMission : null;
             if (run.Phase == BeachRunPhase.Paused && mission != null)
             {
@@ -487,39 +500,49 @@ public sealed class BeachRunUI : MonoBehaviour
         resultUpgradeButton.gameObject.SetActive(!run.IsTacticalPrototype);
         if (run.Phase == BeachRunPhase.Upgrade)
         {
-            if (stageHint != null)
-            {
-                stageHint.text = "阶段 " + run.Wave + "/3 完成 · 本阶段仅选一次\n可用金币 " + progress.Coins + " · 可购买一张或跳过";
-            }
-
-            if (stageHint != null && run.IsTacticalPrototype)
-            {
-                stageHint.text = "战术试玩 · 构筑免费\n仅本次试玩生效 · 可选一张或跳过";
-            }
+            bool recoveryAvailable = !contracts && !run.OpeningBuild && controller != null && controller.OffersRecovery;
+            if (buildPanelTitle != null)
+                buildPanelTitle.text = contracts ? "下一阶段战术" : run.OpeningBuild ? "起始构筑" : "本局构筑";
+            if (stageHint != null) stageHint.text = buildPrompt;
 
             for (int i = 0; i < upgradeLabels.Length; i++)
             {
                 bool recovery = i == choices.Length;
-                if (recovery && (controller == null || !controller.OffersRecovery))
+                if (recovery && !recoveryAvailable)
                 {
                     upgradeButtons[i].gameObject.SetActive(false);
+                    continue;
+                }
+
+                if (contracts)
+                {
+                    var contract = (BeachStageContract)i;
+                    bool available = controller.CanChooseStageContract(contract);
+                    upgradeButtons[i].gameObject.SetActive(available);
+                    if (!available) continue;
+                    BeachUIVariant.Build(upgradeButtons[i], i == 0 ? BeachBuild.Recovery : i == 1 ? BeachBuild.ShoreHunter : BeachBuild.PowderRounds);
+                    upgradeLabels[i].text = "<b>" + BeachStageContracts.Title(contract) + "</b>\n<size=80%>" + BeachStageContracts.Description(contract) + "</size>";
+                    upgradeButtons[i].interactable = true;
                     continue;
                 }
 
                 upgradeButtons[i].gameObject.SetActive(true);
                 BeachBuild choice = recovery ? BeachBuild.Recovery : choices[i];
                 BeachUIVariant.Build(upgradeButtons[i], choice);
-                upgradeLabels[i].text = "<b>" + BeachBuildState.Title(choice) + "</b>\n<size=80%>" + BeachBuildState.Description(choice) + "\n" + (recovery ? "免费 · 立即恢复" : run.IsTacticalPrototype ? "试玩免费 · 本局有效" : BeachEconomy.BuildCost(choice) + " 金币 · 本局有效") + "</size>";
-                upgradeButtons[i].interactable = run.IsTacticalPrototype || progress.Coins >= BeachEconomy.BuildCost(choice);
+                string label = recovery ? "立即恢复" : controller != null && controller.Build.IsSynergy(choice) ? "可与已选构筑联动" : "本章有效";
+                upgradeLabels[i].text = "<b>" + BeachBuildState.Title(choice) + "</b>\n<size=80%>" + BeachBuildState.Description(choice) + "\n" + label + "</size>";
+                upgradeButtons[i].interactable = true;
             }
 
-            LayoutBuildCards(controller != null && controller.OffersRecovery);
+            int visible = contracts && !controller.CanChooseStageContract(BeachStageContract.BreakArmor) ? 2 : recoveryAvailable ? 4 : 3;
+            LayoutBuildCards(visible);
+            if (skipUpgradeButton != null) skipUpgradeButton.gameObject.SetActive(!contracts);
             if (rerollButton != null)
             {
-                rerollButton.gameObject.SetActive(!run.IsTacticalPrototype);
+                rerollButton.gameObject.SetActive(!run.IsTacticalPrototype && !contracts);
                 bool used = controller != null && controller.Rewards != null && controller.Rewards.RerollUsed;
-                rerollButton.GetComponentInChildren<TextMeshProUGUI>().text = used ? "本章重抽已用" : "重抽三张\n<size=75%>视频 · 本章 1 次</size>";
-                rerollButton.interactable = controller != null && controller.Rewards != null && controller.Rewards.CanOffer(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
+                rerollButton.GetComponentInChildren<TextMeshProUGUI>().text = used ? "本章重抽已用" : "免费重抽\n<size=75%>本章 1 次</size>";
+                rerollButton.interactable = controller != null && controller.CanRerollBuild;
             }
         }
 
@@ -829,10 +852,10 @@ public sealed class BeachRunUI : MonoBehaviour
         BeachUILayout.Region((RectTransform)resultUpgradeButton.transform, new Vector2(0.53f, 0.04f), new Vector2(0.92f, 0.16f));
     }
 
-    private void LayoutBuildCards(bool recovery)
+    private void LayoutBuildCards(int count)
     {
         if (cardMin == null) return;
-        if (!recovery)
+        if (count == 3)
         {
             for (int i = 0; i < 3; i++)
             {
@@ -845,22 +868,14 @@ public sealed class BeachRunUI : MonoBehaviour
         float left = cardMin[0].x;
         float right = cardMax[2].x;
         float gap = 0.015f;
-        float width = (right - left - gap * 3f) / 4f;
-        for (int i = 0; i < 4; i++)
+        float width = (right - left - gap * (count - 1)) / count;
+        for (int i = 0; i < count; i++)
         {
             BeachUILayout.Region(
                 (RectTransform)upgradeButtons[i].transform,
                 new Vector2(left + i * (width + gap), cardMin[0].y),
                 new Vector2(left + i * (width + gap) + width, cardMax[0].y)
             );
-        }
-    }
-
-    public void ShowBuildPaymentError()
-    {
-        if (stageHint != null)
-        {
-            stageHint.text = "金币不足或保存失败 · 未购买卡片\n可重新选择或跳过";
         }
     }
 
@@ -967,12 +982,12 @@ public sealed class BeachRunUI : MonoBehaviour
         RefreshHeading();
     }
 
-    public void UpdateGuidance(string tutorial, string arrival)
+    public void UpdateGuidance(string tutorial, string arrival, bool persistent = false)
     {
         if (tutorialSource == tutorial && guidanceSource == arrival) return;
         tutorialSource = tutorial;
         guidanceSource = arrival;
-        guidanceUntil = !string.IsNullOrEmpty(tutorial) ? float.PositiveInfinity : Time.unscaledTime + 6f;
+        guidanceUntil = persistent || !string.IsNullOrEmpty(tutorial) ? float.PositiveInfinity : Time.unscaledTime + 6f;
         // Guidance must never erase the mission or its progress.
         headingHint = !string.IsNullOrEmpty(tutorial) ? tutorial.Contains("摇杆") ? "移动摇杆" : tutorial.Contains("视角") ? "转动镜头" : tutorial.Contains("光圈") ? "移动躲避" : "点击开火" : CompactGuidance(arrival);
         RefreshHeading();

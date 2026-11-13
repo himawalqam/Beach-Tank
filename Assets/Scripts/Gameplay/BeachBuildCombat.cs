@@ -17,6 +17,8 @@ public sealed class BeachBuildCombat : MonoBehaviour
     private float lastShot = -10f;
     private float nextChain;
     private float dashUntil;
+    private float nextTideFeed;
+    private bool breakwaterArmed;
 
     public void Bind(BeachBuildState state, PlayerCombat weapon, Health hp)
     {
@@ -31,7 +33,8 @@ public sealed class BeachBuildCombat : MonoBehaviour
         focusedActor = null;
         focusedHits = shots = kills = 0;
         lastShot = -10f;
-        nextChain = dashUntil = 0f;
+        nextChain = dashUntil = nextTideFeed = 0f;
+        breakwaterArmed = false;
         BeachAmmoPickup.Clear();
     }
 
@@ -72,7 +75,7 @@ public sealed class BeachBuildCombat : MonoBehaviour
         return value;
     }
 
-    public void Hit(Health target, float damage, bool wasAlive)
+    public void Hit(Health target, float damage, bool wasAlive, bool damaged = true)
     {
         if (build == null || target == null || !wasAlive) return;
         var actor = target.GetComponent<EnemyAI>();
@@ -105,6 +108,22 @@ public sealed class BeachBuildCombat : MonoBehaviour
             status.Drench(2f);
         }
 
+        if (damaged && status.Wet && build.Has(BeachBuild.TideFeed) && Time.time >= nextTideFeed
+            && combat != null && combat.FeedMagazine() > 0)
+        {
+            nextTideFeed = Time.time + 1f;
+        }
+
+        if (damaged && breakwaterArmed && Time.time < dashUntil)
+        {
+            breakwaterArmed = false;
+            if (playerHealth != null && playerHealth.Shield < 20f)
+            {
+                playerHealth.GiveShield(20f, Mathf.Max(4f, playerHealth.ShieldRemaining));
+                BeachAbilityRing.Create(playerHealth.transform.position, new Color(0.3f, 0.8f, 1f), 1.2f);
+            }
+        }
+
         if (build.Has(BeachBuild.ElectricEel) && status.Wet && Time.time >= nextChain)
         {
             nextChain = Time.time + 0.6f;
@@ -130,9 +149,11 @@ public sealed class BeachBuildCombat : MonoBehaviour
         }
 
         if (!target.IsDead) return;
-        if (build.Has(BeachBuild.PowderRounds))
+        bool powder = build.Has(BeachBuild.PowderRounds);
+        bool steam = damaged && status.Wet && build.Has(BeachBuild.SteamBurst);
+        if (powder || steam)
         {
-            Explode(target.transform.position, 3f, 18f, build.Has(BeachBuild.ChainPowder));
+            Explode(target.transform.position, 3f, powder && steam ? 28f : powder ? 18f : 14f, build.Has(BeachBuild.ChainPowder));
         }
     }
 
@@ -149,6 +170,7 @@ public sealed class BeachBuildCombat : MonoBehaviour
     public void Dash()
     {
         dashUntil = Time.time + 2f;
+        breakwaterArmed = build != null && build.Has(BeachBuild.Breakwater);
         if (build != null && build.Has(BeachBuild.TacticalReload))
         {
             combat.TacticalReload();

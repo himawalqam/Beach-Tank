@@ -13,6 +13,7 @@ public sealed class BeachDamageNumbers : MonoBehaviour
     private const float LaunchSpeed = 150f;
     private const float Gravity = 520f;
     private static readonly Color Gold = new Color32(232, 199, 122, 255);
+    private static readonly Color Ricochet = new Color32(104, 246, 223, 255);
 
     private sealed class Number
     {
@@ -139,11 +140,14 @@ public sealed class BeachDamageNumbers : MonoBehaviour
         number.age = 0f;
         // Deterministic alternating arcs keep rapid pellets legible without changing gameplay RNG.
         float side = next % 2 == 0 ? -1f : 1f;
-        number.velocity = new Vector2(side * (24f + next % 3 * 10f), LaunchSpeed);
+        var impact = health.ActiveImpact;
+        bool ricochet = impact.Ricochet && !impact.ShieldContact;
+        bool heavy = !impact.ShieldContact && (impact.Kind == BeachImpactKind.Heavy || impact.Kind == BeachImpactKind.Blast);
+        float emphasis = impact.Critical ? 1.4f : ricochet ? 1.2f : heavy ? 1.25f : 1f;
+        number.velocity = new Vector2(side * (24f + next % 3 * 10f), LaunchSpeed * Mathf.Lerp(1f, emphasis, 0.75f));
         number.spin = side * 12f;
-        bool critical = health.ActiveImpact.Critical;
-        number.color = critical || boss != null ? Gold : BeachBreezeSkin.Text;
-        number.size = critical ? 1.4f : 1f;
+        number.color = impact.Critical || heavy ? Gold : ricochet ? Ricochet : boss != null ? Gold : BeachBreezeSkin.Text;
+        number.size = emphasis;
         number.active = true;
         number.label.text = "-" + loss.ToString(loss < 0.01f ? "G3" : "0.##", CultureInfo.InvariantCulture);
         number.label.color = number.color;

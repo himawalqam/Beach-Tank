@@ -16,13 +16,15 @@ public readonly struct BeachCombatImpact
     public readonly float SparkScale;
     public readonly int Shot;
     public readonly bool Critical;
+    public readonly bool Ricochet;
+    public readonly bool ShieldContact;
 
     private static int nextShot;
 
     public bool Present => Kind != BeachImpactKind.None;
 
     public BeachCombatImpact(Vector3 point, Vector3 normal, Vector3 direction, BeachImpactKind kind,
-        float push, float sparkScale, int shot, bool critical = false)
+        float push, float sparkScale, int shot, bool critical = false, bool ricochet = false, bool shieldContact = false)
     {
         Point = point;
         Normal = normal;
@@ -32,6 +34,8 @@ public readonly struct BeachCombatImpact
         SparkScale = sparkScale;
         Shot = shot;
         Critical = critical;
+        Ricochet = ricochet;
+        ShieldContact = shieldContact;
     }
 
     public static int NextShot()

@@ -54,7 +54,8 @@ public sealed class BeachWeaponBallistics
         out Vector3 normal,
         out bool surface,
         WaterRefugeZone water,
-        out bool waterSurface
+        out bool waterSurface,
+        Func<bool> stopAfterHit = null
     )
     {
         count = 0;
@@ -89,7 +90,7 @@ public sealed class BeachWeaponBallistics
 
             onHit?.Invoke(hit);
             hits++;
-            if (!enemy) break;
+            if (!enemy || stopAfterHit != null && stopAfterHit()) break;
         }
 
         Array.Clear(penetrated, 0, count);

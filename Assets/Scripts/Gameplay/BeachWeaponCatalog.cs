@@ -91,7 +91,7 @@ public static class BeachWeaponCatalog
 
     public static string Title(int index) => index == IronGuard ? "铁卫重装步枪" : index == 1 ? "折跃脉冲枪" : index == 2 ? "潮汐黏爆炮" : index == 3 ? "潮核贯穿枪" : index == 4 ? "潮电发射器" : "海风步枪";
 
-    public static string Description(int index) => index == IronGuard ? "铁卫专属 · 解锁角色赠送\n连续命中3发 · 额外100%枪伤\n打断普通敌人0.6秒 · 首领免控\n60发弹匣 · 有效距离45m" : index == 4 ? "命中传导 · 周围6m内敌人受45%伤害\n三次电击打断 · 首领免控\n有效距离 16m" : index == 1 ? "硬面反弹一次 · 弹射伤害提高40%\n有效距离 38m" : index == 2 ? "飞行黏弹 · 附着后1.1秒引爆\n范围衰减 · 不伤友方 · 有效距离32m" : index == 3 ? "按住蓄力 · 松开发射\n满蓄力贯穿并逐目标衰减\n墙面阻挡 · 有效距离65m" : "稳定中距 · 瞄准更精准\n有效距离 45m";
+    public static string Description(int index) => index == IronGuard ? "铁卫专属 · 解锁角色赠送\n连续命中3发 · 额外100%枪伤\n打断普通敌人0.6秒 · 首领免控\n60发弹匣 · 有效距离45m" : index == 4 ? "命中传导 · 周围6m内敌人受45%伤害\n三次电击打断 · 首领免控\n有效距离 16m" : index == 1 ? "碰墙或护盾，向附近敌人弹射一次\n弹射伤害提高40% · 弹道可躲避\n有效距离 38m" : index == 2 ? "飞行黏弹 · 附着后1.1秒引爆\n范围衰减 · 不伤友方 · 有效距离32m" : index == 3 ? "按住蓄力 · 松开发射\n满蓄力贯穿并逐目标衰减\n墙面阻挡 · 有效距离65m" : "稳定中距 · 瞄准更精准\n有效距离 45m";
 
     public static string MasteryDescription(int index, int level) => level >= 3 ? "熟练度已满级" : index == IronGuard ? (level == 0 ? "弹匣 +12" : level == 1 ? "换弹时间 -15%" : "震荡压制改为连续命中2发") : index == 4 ? (level == 0 ? "弹匣 +4" : level == 1 ? "换弹时间 -15%" : "电荷保持时间 +1秒") : index == 1 ? (level == 0 ? "弹匣 +8" : level == 1 ? "移动散布降低" : "弹射伤害提高至65%") : index == 2 ? (level == 0 ? "弹匣 +1" : level == 1 ? "换弹时间 -20%" : "爆炸范围增至3.6米") : index == 3 ? (level == 0 ? "蓄力时间 -10%" : level == 1 ? "贯穿衰减降低 · 多穿一人" : "击杀后 4 秒换弹加速") : (level == 0 ? "后坐反馈 -25%" : level == 1 ? "瞄准收益提高" : "连续 4 发精准命中获得换弹加速");
 

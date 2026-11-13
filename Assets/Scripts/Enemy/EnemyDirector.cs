@@ -340,6 +340,13 @@ public class EnemyDirector : MonoBehaviour
     private float clockNow;
 
     public string LastMissionSpawnDecision { get; private set; }
+    public BeachStageContract StageContract { get; private set; }
+    public int ContractKills { get; private set; }
+    private readonly List<Health> contractEnemies = new List<Health>(2);
+
+    public bool SupportsStageContract(BeachStageContract contract) => HasTacticalPrefabs
+        && (contract == BeachStageContract.Intercept && TacticalPrefab(BeachEnemyKind.Charge) != null
+            || contract == BeachStageContract.BreakArmor && TacticalPrefab(BeachEnemyKind.Shield) != null && TacticalPrefab(BeachEnemyKind.Shooter) != null);
 
     public string ReinforcementStatus => arrivalAnnounced && announcedGate != null ? announcedGate.title + "增援 · " + Mathf.CeilToInt(Mathf.Max(0, arrivalAt - clockNow)) + "秒" : "";
 
@@ -370,6 +377,7 @@ public class EnemyDirector : MonoBehaviour
     }
 
     public event System.Action EncounterCleared;
+    public event System.Action<BeachStageContract> StageContractCleared;
 
     public int LivingCount => currentEnemiesAlive;
 
@@ -471,7 +479,7 @@ public class EnemyDirector : MonoBehaviour
         StopAllCoroutines();
     }
 
-    public void BeginEncounter(int landCount, int waterCount, int tier = 0)
+    public void BeginEncounter(int landCount, int waterCount, int tier = 0, BeachStageContract contract = BeachStageContract.Standard)
     {
         UseEncounterControl();
         ClearEncounter();
@@ -491,6 +499,12 @@ public class EnemyDirector : MonoBehaviour
         if (HasTacticalPrefabs)
         {
             threatPlan = BeachThreatPlan.Create(chapter, stageWave);
+            if (!operation && !pendingBoss && BeachStageContracts.Available(chapter, stageWave) && SupportsStageContract(contract)
+                && (contract != BeachStageContract.BreakArmor || chapter >= BeachThreatPlan.Unlock(BeachEnemyKind.Shield)))
+            {
+                StageContract = contract;
+                threatPlan = BeachStageContracts.AddSquad(threatPlan, contract);
+            }
             pendingLand = bossTier > 0 ? 0 : threatPlan.Length;
             pendingWater = Mathf.Min(pendingWater, 2);
             if (NightmareSupport)
@@ -755,6 +769,9 @@ public class EnemyDirector : MonoBehaviour
         ActiveBoss = null;
         criticalEnemy = null;
         operationPlan = null;
+        StageContract = BeachStageContract.Standard;
+        ContractKills = 0;
+        contractEnemies.Clear();
         arrivalAnnounced = false;
         announcedGate = null;
         if (objectiveGate != null)
@@ -776,6 +793,7 @@ public class EnemyDirector : MonoBehaviour
         {
             GameObject enemy = ownedEnemies[i];
             if (enemy == null) continue;
+            SetContractMarker(enemy, false);
             Health hp = enemy.GetComponent<Health>();
             if (hp != null)
             {
@@ -1036,11 +1054,17 @@ public class EnemyDirector : MonoBehaviour
                 enemy.name = ActiveBoss.Title;
             }
 
+            bool contractEnemy = StageContract != BeachStageContract.Standard && plannedLand && threatCursor < 2;
+            SetContractMarker(enemy, contractEnemy);
             Health hp = enemy.GetComponent<Health>();
             if (hp != null)
             {
                 hp.OnDeath -= OnEnemyDied;
                 hp.OnDeath += OnEnemyDied;
+                if (contractEnemy)
+                {
+                    contractEnemies.Add(hp);
+                }
             }
 
             if (ai != null && !isBoss && !specialist && (operationEntry == null || operationEntry.Role == BeachEncounterRole.None))
@@ -1125,10 +1149,59 @@ public class EnemyDirector : MonoBehaviour
     private void OnEnemyDied()
     {
         currentEnemiesAlive = Mathf.Max(0, currentEnemiesAlive - 1);
+        int previousContractKills = ContractKills;
+        for (int i = contractEnemies.Count - 1; i >= 0; i--)
+        {
+            var target = contractEnemies[i];
+            if (target == null)
+            {
+                contractEnemies.RemoveAt(i);
+                continue;
+            }
+            if (!target.IsDead) continue;
+            SetContractMarker(target.gameObject, false);
+            ContractKills++;
+            contractEnemies.RemoveAt(i);
+        }
+        if (previousContractKills < 2 && ContractKills == 2)
+            StageContractCleared?.Invoke(StageContract);
         if (ActiveBoss != null && ActiveBoss.Health.IsDead && mission != null)
         {
             mission.RegisterBossDefeat();
         }
+    }
+
+    private static void SetContractMarker(GameObject enemy, bool visible)
+    {
+        const string markerName = "Stage contract marker";
+        var marker = enemy.transform.Find(markerName);
+        if (marker != null)
+        {
+            marker.gameObject.SetActive(visible);
+            return;
+        }
+        if (!visible || !Application.isPlaying) return;
+        var material = Resources.Load<Material>("BeachAdventure/AbilityGlow");
+        if (material == null) return;
+        var visual = new GameObject(markerName);
+        visual.transform.SetParent(enemy.transform, false);
+        var body = enemy.GetComponent<Collider>();
+        float top = body != null ? body.bounds.max.y : enemy.transform.position.y + 1.6f;
+        visual.transform.position = new Vector3(enemy.transform.position.x, top + 0.32f, enemy.transform.position.z);
+        var line = visual.AddComponent<LineRenderer>();
+        line.useWorldSpace = false;
+        line.sharedMaterial = material;
+        line.startColor = line.endColor = new Color(1f, 0.72f, 0.17f);
+        line.widthMultiplier = 0.065f;
+        line.loop = true;
+        line.positionCount = 6;
+        line.SetPosition(0, Vector3.up * 0.18f);
+        line.SetPosition(1, Vector3.right * 0.18f);
+        line.SetPosition(2, Vector3.down * 0.18f);
+        line.SetPosition(3, Vector3.left * 0.18f);
+        line.SetPosition(4, Vector3.up * 0.18f);
+        line.SetPosition(5, Vector3.back * 0.18f);
+        line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
     }
 
     private int ChoosePrefab()

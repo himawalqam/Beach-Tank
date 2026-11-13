@@ -44,6 +44,9 @@ public sealed class BeachRunController : MonoBehaviour
     private bool extraReviveUsed;
     private readonly BeachRunModel run = new BeachRunModel();
     private readonly BeachBuild[] choices = new BeachBuild[3];
+    public bool ChoosingStageContract { get; private set; }
+    public bool CanRerollBuild => run.Phase == BeachRunPhase.Upgrade && !ChoosingStageContract && !run.IsTacticalPrototype
+        && !AdPlaceholderOpen && rewards != null && rewards.CanOffer(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
 
     public BeachBuildState Build { get; } = new BeachBuildState();
 
@@ -90,7 +93,8 @@ public sealed class BeachRunController : MonoBehaviour
 
     public int MilestoneReward { get; private set; }
 
-    public bool OffersRecovery => playerHealth != null && BeachBuildState.OffersRecovery(playerHealth.CurrentHealth, playerHealth.MaxHealth);
+    public bool OffersRecovery => !run.OpeningBuild && !ChoosingStageContract && playerHealth != null
+        && BeachBuildState.OffersRecovery(playerHealth.CurrentHealth, playerHealth.MaxHealth);
 
     public BeachRunModel Run => run;
 
@@ -293,6 +297,7 @@ public sealed class BeachRunController : MonoBehaviour
     {
         if (!initialized) return;
         director.EncounterCleared += OnEncounterCleared;
+        director.StageContractCleared += GrantStageContractReward;
         playerHealth.OnDeath += OnPlayerDied;
         if (started)
         {
@@ -479,7 +484,8 @@ public sealed class BeachRunController : MonoBehaviour
             view.UpdateEscort(chapterMission != null ? chapterMission.Escort : null);
             view.UpdateGuidance(
                 onboarding.Prompt,
-                chapterMission != null && !string.IsNullOrEmpty(chapterMission.OperationUrgency) ? chapterMission.OperationUrgency : director.ActiveBoss != null && !director.ActiveBoss.Health.IsDead ? director.ActiveBoss.Mechanic : director.ReinforcementStatus
+                chapterMission != null && !string.IsNullOrEmpty(chapterMission.OperationUrgency) ? chapterMission.OperationUrgency : director.ActiveBoss != null && !director.ActiveBoss.Health.IsDead ? director.ActiveBoss.Mechanic : StageContractGuidance(),
+                director.StageContract != BeachStageContract.Standard
             );
         }
     }
@@ -555,6 +561,7 @@ public sealed class BeachRunController : MonoBehaviour
         healthRecovery.Reset();
         healthRecoveryStatus = "";
         Build.Reset();
+        ChoosingStageContract = false;
         freeReviveUsed = false;
         extraReviveUsed = false;
         rewards.BeginRun();
@@ -595,6 +602,13 @@ public sealed class BeachRunController : MonoBehaviour
         if (!run.IsTacticalPrototype)
         {
             profile.ClearCheckpoint(selectedChapter);
+        }
+
+        if (run.Chapter >= 2 && run.OpenStartingBuild())
+        {
+            BeachBuildState.OpeningChoices(choices, random, weapon: combat.EquippedWeapon);
+            Present();
+            return;
         }
 
         StartWave();
@@ -679,7 +693,7 @@ public sealed class BeachRunController : MonoBehaviour
         StartRun();
     }
 
-    private void StartWave(BeachChapterCheckpoint checkpoint = null)
+    private void StartWave(BeachChapterCheckpoint checkpoint = null, BeachStageContract contract = BeachStageContract.Standard)
     {
         bool leavingRest = fieldRestStage != 0;
         ClearFieldRest();
@@ -720,7 +734,7 @@ public sealed class BeachRunController : MonoBehaviour
         }
         else
         {
-            director.BeginEncounter(run.LandCount, run.WaterCount, run.BossTier);
+            director.BeginEncounter(run.LandCount, run.WaterCount, run.BossTier, contract);
         }
 
         if (chapterMission != null)
@@ -740,11 +754,30 @@ public sealed class BeachRunController : MonoBehaviour
             player.transform,
             cameraFollow != null ? cameraFollow.PlanarRotation : player.transform.rotation
         );
+        if (director.StageContract != BeachStageContract.Standard)
+            view.UpdateGuidance(null, StageContractGuidance(), true);
         if (run.Chapter == 1 && run.Wave == 1 && !profile.tutorialCompleted)
         {
             onboarding.Begin(player.transform.position, combat.ShotsFired);
             director.SetEncounterActive(false);
         }
+    }
+
+    private string StageContractGuidance()
+    {
+        if (director.StageContract == BeachStageContract.Standard) return director.ReinforcementStatus;
+        string status = BeachStageContracts.Title(director.StageContract) + (director.ContractKills >= 2 ? " · 补给已发放" : " " + director.ContractKills + "/2");
+        return string.IsNullOrEmpty(director.ReinforcementStatus) ? status : status + " · " + director.ReinforcementStatus;
+    }
+
+    private void GrantStageContractReward(BeachStageContract contract)
+    {
+        if (run.Phase != BeachRunPhase.Combat || playerHealth.IsDead) return;
+        if (contract == BeachStageContract.Intercept) combat.AddReserveAmmo(36);
+        else if (contract == BeachStageContract.BreakArmor) playerHealth.Heal(playerHealth.MaxHealth * 0.25f);
+        else return;
+        soundscape?.Play(BeachAudioCue.Collect);
+        if (view != null) view.UpdateGuidance(null, StageContractGuidance(), true);
     }
 
     private void OnEncounterCleared()
@@ -831,13 +864,11 @@ public sealed class BeachRunController : MonoBehaviour
         {
             if (Build.Count >= BeachBuildState.MaxPicks)
             {
-                run.CompleteBuild();
-                StartWave();
-                SaveCheckpoint();
+                FinishBuild();
                 return;
             }
 
-            Build.Choices(choices, random, chapter: run.Chapter);
+            Build.Choices(choices, random, chapter: run.Chapter, weapon: combat.EquippedWeapon);
             SaveCheckpoint();
         }
 
@@ -918,6 +949,12 @@ public sealed class BeachRunController : MonoBehaviour
 
     public void ChooseUpgrade(int index)
     {
+        if (ChoosingStageContract)
+        {
+            ChooseStageContract((BeachStageContract)index);
+            return;
+        }
+
         if (!AdPlaceholderOpen && run.Phase == BeachRunPhase.Upgrade && index == choices.Length && OffersRecovery)
         {
             playerHealth.Heal(playerHealth.MaxHealth * BeachBuildState.RecoveryFraction);
@@ -932,17 +969,6 @@ public sealed class BeachRunController : MonoBehaviour
 
         if (AdPlaceholderOpen || run.Phase != BeachRunPhase.Upgrade || index < 0 || index >= choices.Length) return;
         var card = choices[index];
-        if ((int)card < 0 || (int)card >= BeachBuildState.CardCount || Build.Has(card) || Build.Count >= BeachBuildState.MaxPicks)
-        {
-            return;
-        }
-
-        if (!TryPay(BeachEconomy.BuildCost(card)))
-        {
-            view.ShowBuildPaymentError();
-            return;
-        }
-
         if (!Build.Pick(card)) return;
         if (soundscape != null)
         {
@@ -956,22 +982,52 @@ public sealed class BeachRunController : MonoBehaviour
     {
         if (!AdPlaceholderOpen && run.Phase == BeachRunPhase.Upgrade)
         {
-            FinishBuild();
+            if (ChoosingStageContract) ChooseStageContract(BeachStageContract.Standard);
+            else FinishBuild();
         }
     }
 
     private void FinishBuild()
     {
+        if (!run.MidWaveBuild && !run.IsTacticalPrototype && BeachStageContracts.Available(run.Chapter, run.Wave + 1)
+            && CanChooseStageContract(BeachStageContract.Intercept)
+            && (chapterMission == null || !chapterMission.ContinuingDragon))
+        {
+            ChoosingStageContract = true;
+            Present();
+            return;
+        }
+
+        AdvanceFromBuild(BeachStageContract.Standard);
+    }
+
+    public bool CanChooseStageContract(BeachStageContract contract)
+    {
+        if (contract == BeachStageContract.Standard) return true;
+        if (contract == BeachStageContract.BreakArmor && run.Chapter < BeachThreatPlan.Unlock(BeachEnemyKind.Shield)) return false;
+        return director != null && director.SupportsStageContract(contract);
+    }
+
+    private void ChooseStageContract(BeachStageContract contract)
+    {
+        if (!ChoosingStageContract || run.Phase != BeachRunPhase.Upgrade || AdPlaceholderOpen || !CanChooseStageContract(contract)) return;
+        ChoosingStageContract = false;
+        AdvanceFromBuild(contract);
+    }
+
+    private void AdvanceFromBuild(BeachStageContract contract)
+    {
+        bool opening = run.OpeningBuild;
         bool midWave = run.MidWaveBuild;
         if (!run.CompleteBuild()) return;
-        if (midWave)
+        if (midWave && !opening)
         {
             combat.ApplyRunStats(run, progress.Mastery(EquippedWeapon));
             Present();
         }
         else
         {
-            StartWave();
+            StartWave(contract: contract);
         }
 
         SaveCheckpoint();
@@ -979,31 +1035,17 @@ public sealed class BeachRunController : MonoBehaviour
 
     public void RequestBuildReroll()
     {
-        if (run.IsTacticalPrototype) return;
-        if (run.Phase != BeachRunPhase.Upgrade || AdPlaceholderOpen || ads == null || !ads.CanShow) return;
-        int token = rewards.TryBegin(BeachRewardPlacement.BuildReroll, BeachRewardService.UtcDay);
-        if (token == 0) return;
-        view.ShowRewardAd(ads, "视频 · 重抽三张构筑 · 每章最多一次");
-        ads.Request(watched =>
+        if (!CanRerollBuild) return;
+        bool applied = rewards.TryFreeBuildReroll(() =>
         {
-            if (!watched && !string.IsNullOrEmpty(ads.LastError))
-            {
-                rewards.Complete(token, false, BeachRewardService.UtcDay);
-                view.ShowAdError(ads.LastError);
-                return;
-            }
-
-            rewards.Complete(token, watched, BeachRewardService.UtcDay, p =>
-            {
-                if (run.Phase != BeachRunPhase.Upgrade) return false;
-                var old = (BeachBuild[])choices.Clone();
-                Build.Choices(choices, random, old, run.Chapter);
-                return true;
-            });
-            view.HideAdPlaceholder();
-            Present();
-            SaveCheckpoint();
+            var old = (BeachBuild[])choices.Clone();
+            if (run.OpeningBuild) BeachBuildState.OpeningChoices(choices, random, old, combat.EquippedWeapon);
+            else Build.Choices(choices, random, old, run.Chapter, combat.EquippedWeapon);
+            return true;
         });
+        if (!applied) return;
+        Present();
+        SaveCheckpoint();
     }
 
     private void OnPlayerDied()
@@ -1913,6 +1955,7 @@ public sealed class BeachRunController : MonoBehaviour
         if (director != null)
         {
             director.EncounterCleared -= OnEncounterCleared;
+            director.StageContractCleared -= GrantStageContractReward;
             director.SetEncounterActive(false);
         }
 

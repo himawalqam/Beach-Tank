@@ -92,12 +92,14 @@ public sealed class BeachLoadoutRuntime : MonoBehaviour
         }
     }
 
+    public void RecordRicochetHit() => TrainingMask |= 1;
+
     public void DirectHit(Health target, bool reflected)
     {
         if (target == null || target.GetComponent<EnemyAI>() == null) return;
         if (reflected)
         {
-            TrainingMask |= 1;
+            RecordRicochetHit();
         }
 
         if (airHitPending)

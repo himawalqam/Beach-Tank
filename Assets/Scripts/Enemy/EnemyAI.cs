@@ -700,6 +700,7 @@ public partial class EnemyAI : MonoBehaviour
     private void Update()
     {
         ClearHitLean();
+        if (poseHeld && Time.time >= poseHoldUntil) ReleaseImpactPose();
         if (TrainingDummy)
         {
             if (currentState == AIState.Hit && Time.time >= stunUntil)
@@ -1292,6 +1293,7 @@ public partial class EnemyAI : MonoBehaviour
         CancelPendingShot();
         Stop();
         ClearHitLean();
+        ReleaseImpactPose();
         hitCombo.Clear();
         corpseGroundClearance = 0.14f;
         var body = GetComponent<Collider>();

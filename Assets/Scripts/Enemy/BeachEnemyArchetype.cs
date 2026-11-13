@@ -196,7 +196,10 @@ public sealed class BeachEnemyArchetype : MonoBehaviour
         return toAttacker.sqrMagnitude > 0.01f && Vector3.Dot(forward.normalized, toAttacker.normalized) > 0.5f ? 0.2f : 1f;
     }
 
-    public float DirectDamageFactor(Vector3 attacker) => kind == BeachEnemyKind.Shield && Time.time >= shieldBrokenUntil ? ShieldFactor(transform.forward, attacker - transform.position) : 1f;
+    public bool BlocksWithShield(Vector3 attacker) => DirectDamageFactor(attacker) < 1f;
+
+    public float DirectDamageFactor(Vector3 attacker) => kind == BeachEnemyKind.Shield && Time.time >= shieldBrokenUntil
+        ? ShieldFactor(transform.forward, attacker - transform.position) : 1f;
 
     private LineRenderer MakeLine(string name, Color color)
     {

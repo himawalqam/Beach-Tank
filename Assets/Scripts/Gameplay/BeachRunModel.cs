@@ -51,6 +51,14 @@ public sealed class BeachRunModel
     public bool IsTacticalPrototype { get; private set; }
     public bool IsShopTrial { get; private set; }
     public bool MidWaveBuild { get; private set; }
+    public bool OpeningBuild { get; private set; }
+
+    public bool OpenStartingBuild()
+    {
+        if (Wave != 1 || CompletedWaves != 0 || IsTacticalPrototype || !OpenBuild()) return false;
+        OpeningBuild = true;
+        return true;
+    }
 
     public bool OpenBuild()
     {
@@ -68,7 +76,7 @@ public sealed class BeachRunModel
             Wave++;
         }
 
-        MidWaveBuild = false;
+        MidWaveBuild = OpeningBuild = false;
         Phase = BeachRunPhase.Combat;
         return true;
     }
@@ -149,6 +157,7 @@ public sealed class BeachRunModel
         ResultScore = 0;
         ResultHealthFraction = 0f;
         MidWaveBuild = checkpoint.midWaveBuild;
+        OpeningBuild = false;
         CompletedWaves = Wave - 1 + (checkpoint.upgradePending && !MidWaveBuild ? 1 : 0);
         Array.Copy(checkpoint.upgrades, upgrades, upgrades.Length);
         Phase = checkpoint.upgradePending ? BeachRunPhase.Upgrade : BeachRunPhase.Combat;
@@ -170,7 +179,7 @@ public sealed class BeachRunModel
         ActionSeconds = 0f;
         ResultHealthFraction = 0f;
         Phase = BeachRunPhase.Combat;
-        MidWaveBuild = false;
+        MidWaveBuild = OpeningBuild = false;
     }
 
     public void BeginTacticalPrototype()
