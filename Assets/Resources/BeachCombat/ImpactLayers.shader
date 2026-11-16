@@ -63,7 +63,7 @@ Shader "Beach/Combat Impact Layers"
             {
                 float2 p = input.uv;
                 float r = length(p);
-                half mask;
+                half mask = 0;
                 half opacity = 0;
                 half core = 0;
                 if (input.style.x < 0.5)
@@ -99,13 +99,36 @@ Shader "Beach/Combat Impact Layers"
                     opacity = mask * input.color.a;
                     return half4(input.color.rgb * opacity * lerp(0.55h, 1.16h, grain), opacity);
                 }
-                else
+                else if (input.style.x < 4.5)
                 {
                     float2 q = abs(p + float2(p.y * 0.24, 0));
                     float shape = q.x * 0.9 + q.y * 0.7;
                     mask = 1 - smoothstep(0.54, 0.69, shape);
                     opacity = mask * input.color.a * 0.9h;
                     return half4(input.color.rgb * opacity * (0.74h + 0.3h * saturate(p.y + 0.4h)), opacity);
+                }
+                else if (input.style.x < 5.5)
+                {
+                    float crest = 0.79 + (Grain(p * 8.0 + input.style.y * 13.0) - 0.5) * 0.055;
+                    half edge = exp2(-82.0 * abs(r - crest));
+                    half wake = exp2(-15.0 * abs(r - crest + 0.035));
+                    half rim = exp2(-90.0 * abs(r - 0.91)) * 0.34h;
+                    half3 hot = lerp(input.color.rgb, half3(2.2h, 2.1h, 1.8h), 0.38h);
+                    half3 radiance = hot * edge + input.color.rgb * (wake * 0.42h + rim);
+                    return half4(radiance * input.color.a * saturate((1 - r) * 11.0), 0);
+                }
+                else
+                {
+                    float height = saturate(p.y * 0.5 + 0.5);
+                    float noise = Grain(float2(p.x * 3.3, p.y * 5.2) + input.style.y * 11.0);
+                    float width = lerp(0.92, 0.055, height * height);
+                    float x = abs(p.x + (noise - 0.5) * height * 0.48) / width;
+                    half envelope = smoothstep(0.0, 0.14, height) * (1 - smoothstep(0.72, 1.0, height));
+                    half edge = (1 - smoothstep(0.30, 1.0, x)) * envelope;
+                    half inner = (1 - smoothstep(0.02, 0.48, x)) * envelope * (1 - height);
+                    half3 flame = input.color.rgb * edge * (0.68h + noise * 0.65h);
+                    flame += half3(2.4h, 2.22h, 1.78h) * inner;
+                    return half4(flame * input.color.a, 0);
                 }
 
                 half3 light = lerp(input.color.rgb, half3(1.7h, 1.63h, 1.5h), core * 0.62h);

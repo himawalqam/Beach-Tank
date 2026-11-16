@@ -60,7 +60,7 @@ public partial class PlayerCombat
             highlightView.Pulse(cue, AimCamera);
             if (soundscape != null) soundscape.AnnounceHighlight(cue);
             BeachVfx.PlayCombat(BeachVfx.Cue.CombatShock, highlightImpact.Point, highlightImpact.Normal,
-                cue == BeachHighlightCue.Rampage ? 1.55f : 0.95f, BeachHighlightPresentation.Tint(cue), BeachImpactLook.Blast);
+                cue == BeachHighlightCue.Rampage ? 1.55f : 0.95f, BeachHighlightPresentation.Tint(cue), BeachImpactLook.Elimination);
         }
 
         if (presentedHighlight != active)

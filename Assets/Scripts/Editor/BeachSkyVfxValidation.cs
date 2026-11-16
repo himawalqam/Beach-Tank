@@ -52,7 +52,11 @@ public static class BeachSkyVfxValidation
             }
 
             warning.Hide();
-            check(!warning.gameObject.activeSelf, "Cancel hides warning");
+            var fade = typeof(BeachAttackWarning).GetField("fade", Hidden);
+            check(warning.gameObject.activeSelf && (float)fade.GetValue(warning) > 0f, "Cancel starts the warning fade");
+            fade.SetValue(warning, 0f);
+            typeof(BeachAttackWarning).GetMethod("Update", Hidden).Invoke(warning, null);
+            check(!warning.gameObject.activeSelf, "Completed fade hides the warning");
             BeachAttackWarning.Show(ref warning, owner.transform, point, 1.5f);
             check(
                 warning == original && warning.gameObject.activeSelf && Mathf.Abs(warning.transform.lossyScale.x - 1.5f) < 0.001f,

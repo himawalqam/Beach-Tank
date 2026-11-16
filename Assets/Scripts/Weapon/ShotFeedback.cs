@@ -145,7 +145,7 @@ public sealed class ShotFeedback : MonoBehaviour
         muzzle = firePoint;
         if (emitMuzzle)
         {
-            BeachVfx.Play(BeachVfx.Cue.Muzzle, firePoint.position, firePoint.forward);
+            BeachVfx.PlayMuzzle(firePoint.position, firePoint.forward, shotColor);
         }
 
         shotAt = Time.time;

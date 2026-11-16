@@ -11,7 +11,9 @@ public enum BeachImpactLook
     Elimination,
     Electric,
     Blast,
-    Landing
+    Landing,
+    Muzzle,
+    GroundShock
 }
 
 /// <summary>One mesh per pooled impact. All fragments are visual and use a fixed vertex budget.</summary>
@@ -23,6 +25,8 @@ internal sealed class BeachImpactBurst
     private const int Arc = 2;
     private const int Dust = 3;
     private const int Chip = 4;
+    private const int Shockwave = 5;
+    private const int Flame = 6;
     private static readonly Bounds VisibleBounds = new Bounds(Vector3.zero, Vector3.one * 7f);
 
     private readonly Transform root;
@@ -75,7 +79,9 @@ internal sealed class BeachImpactBurst
         switch (look)
         {
             case BeachImpactLook.Landing: return 0.52f;
-            case BeachImpactLook.Blast: return 0.54f;
+            case BeachImpactLook.Blast: return 0.68f;
+            case BeachImpactLook.GroundShock: return 0.55f;
+            case BeachImpactLook.Muzzle: return 0.10f;
             case BeachImpactLook.Elimination: return 0.36f;
             case BeachImpactLook.Critical: return 0.32f;
             case BeachImpactLook.Pressure: return 0.28f;
@@ -97,8 +103,16 @@ internal sealed class BeachImpactBurst
         Vector3 right = camera != null ? root.InverseTransformDirection(camera.transform.right) : Vector3.right;
         Vector3 up = camera != null ? root.InverseTransformDirection(camera.transform.up) : Vector3.up;
         Vector3 towardView = Vector3.Cross(right, up).normalized;
+        if (look == BeachImpactLook.Muzzle)
+        {
+            DrawMuzzle(age, right, up, towardView);
+            Upload();
+            return;
+        }
+
         bool landing = look == BeachImpactLook.Landing;
         bool blast = look == BeachImpactLook.Blast;
+        bool groundShock = look == BeachImpactLook.GroundShock;
         bool critical = look == BeachImpactLook.Critical;
         bool kill = look == BeachImpactLook.Elimination;
         bool pressure = look == BeachImpactLook.Pressure;
@@ -111,10 +125,32 @@ internal sealed class BeachImpactBurst
         Vector3 contact = Vector3.forward * (blast || landing ? 0.025f : 0.07f);
         Vector3 gravity = root.InverseTransformDirection(Vector3.up);
 
+        if (blast || groundShock)
+        {
+            // Align the expanding front to the horizon even when the hit normal is vertical.
+            Vector3 east = Vector3.Cross(gravity, Vector3.forward);
+            if (east.sqrMagnitude < 0.001f) east = Vector3.right;
+            east.Normalize();
+            Vector3 north = Vector3.Cross(east, gravity);
+            float radius = Mathf.Lerp(0.12f, groundShock ? 1.55f : 1.12f, spread);
+            Vector3 basePoint = gravity * 0.045f;
+            Add(basePoint, east * radius, north * radius, tint, fade * 1.7f, Shockwave, Pick(3));
+            if (quality > 0)
+            {
+                float echo = radius * 0.76f;
+                Add(basePoint + gravity * 0.025f, east * echo, north * echo, tint, fade * fade * 0.52f, Shockwave, Pick(4));
+            }
+
+            float fire = 1f - Mathf.Clamp01(age / (groundShock ? 0.26f : 0.33f));
+            float height = (groundShock ? 0.52f : 0.64f) * (1f + spread * 0.5f);
+            Add(gravity * (height * 0.62f), right * (groundShock ? 0.25f : 0.46f),
+                up * height, tint, fire * fire * 1.85f, Flame, Pick(8));
+        }
+
         if (!landing)
         {
             float pop = Mathf.Clamp01(1f - age / (critical || kill ? 0.14f : 0.08f));
-            float radius = blast ? 0.46f : critical || kill ? 0.38f : pressure ? 0.26f : 0.17f;
+            float radius = blast || groundShock ? 0.46f : critical || kill ? 0.38f : pressure ? 0.26f : 0.17f;
             Add(contact, right * radius, up * radius, tint, pop * 2.2f, Flash, 0f);
             if (critical)
             {
@@ -124,24 +160,22 @@ internal sealed class BeachImpactBurst
             }
         }
 
-        if (critical || kill || pressure || blast)
+        if (critical || kill || pressure || electric)
         {
-            float radius = blast ? Mathf.Lerp(0.14f, 1.3f, spread) : Mathf.Lerp(0.15f, kill ? 0.63f : 0.50f, spread);
-            Vector3 axisX = blast ? Vector3.right : right;
-            Vector3 axisY = blast ? Vector3.up : up;
-            Add(contact, axisX * radius, axisY * radius, tint, fade * (blast ? 1.15f : 1.5f), Arc, Pick(0));
-            if (quality >= 1 && (critical || kill || blast))
-                Add(contact, axisX * radius * 0.72f, axisY * radius * 0.72f, tint, fade * 0.46f, Arc, Pick(1));
+            float radius = Mathf.Lerp(0.15f, kill ? 0.63f : 0.50f, spread);
+            Add(contact, right * radius, up * radius, tint, fade * 1.5f, Arc, Pick(0));
+            if (quality >= 1 && (critical || kill || electric))
+                Add(contact, right * radius * 0.72f, up * radius * 0.72f, tint, fade * 0.46f, Arc, Pick(1));
         }
 
-        int sparks = landing ? 0 : critical || kill || blast ? 9 + quality * 4 : pressure || armor ? 6 + quality * 3 : 3 + quality * 2;
+        int sparks = landing ? 0 : critical || kill || blast || groundShock ? 9 + quality * 4 : pressure || armor ? 6 + quality * 3 : 3 + quality * 2;
         for (int i = 0; i < sparks; i++)
         {
             int key = 10 + i * 4;
             float angle = (i + Pick(key)) * Mathf.PI * 2f / sparks + Pick(2) * Mathf.PI * 2f;
             Vector3 radial = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0);
             Vector3 velocity = radial * Mathf.Lerp(0.74f, 1.34f, Pick(key + 1)) + Vector3.forward * Pick(key + 2) * 0.48f;
-            float reach = blast ? 0.72f : critical || kill ? 0.56f : pressure || armor ? 0.36f : 0.28f;
+            float reach = blast || groundShock ? 0.86f : critical || kill ? 0.56f : pressure || armor ? 0.36f : 0.28f;
             Vector3 point = contact + velocity * (0.02f + reach * spread);
             point -= gravity * (age * age * (blast ? 1.1f : 2f));
             Vector3 along = Vector3.ProjectOnPlane(velocity, towardView).normalized;
@@ -149,7 +183,8 @@ internal sealed class BeachImpactBurst
             Vector3 cross = Vector3.Cross(along, towardView);
             float length = Mathf.Lerp(0.055f, critical || kill ? 0.20f : 0.135f, Pick(key + 3)) * (0.34f + 0.66f * fade);
             float width = (electric ? 0.018f : 0.026f) * (0.42f + 0.58f * fade);
-            Add(point, cross * width, along * length, tint, fade * fade * (armor ? 2.1f : 1.55f), Spark, 0f);
+            Color sparkTint = blast || groundShock ? Color.Lerp(tint, new Color(1f, 0.7f, 0.24f), Pick(key + 1) * 0.62f) : tint;
+            Add(point, cross * width, along * length, sparkTint, fade * fade * (armor ? 2.1f : 1.7f), Spark, 0f);
         }
 
         int dust = landing || blast ? 3 + quality * 2 : kill || surface ? 1 + quality : 0;
@@ -184,6 +219,29 @@ internal sealed class BeachImpactBurst
             Add(point, axis * size, across * size * 0.82f, color, Mathf.Min(1f, fade * 2f), Chip, 0f);
         }
 
+        Upload();
+    }
+
+    private void DrawMuzzle(float age, Vector3 right, Vector3 up, Vector3 towardView)
+    {
+        float phase = Mathf.Clamp01(age / Duration(look));
+        float fade = 1f - phase;
+        Vector3 bore = Vector3.forward;
+        Vector3 across = Vector3.Cross(bore, towardView);
+        if (across.sqrMagnitude < 0.01f) across = right;
+        across.Normalize();
+        float height = Mathf.Lerp(0.24f, 0.39f, phase);
+        Vector3 center = bore * (height * 0.92f);
+        Add(center, across * (0.11f * fade + 0.03f), bore * height, tint, fade * fade * 2.4f, Flame, Pick(0));
+        Add(bore * 0.10f, right * 0.16f, up * 0.16f, tint, fade * fade * 1.85f, Flash, 0f);
+        if (quality == 0) return;
+
+        Vector3 side = Vector3.Cross(bore, across);
+        Add(center, side * 0.12f, bore * height, tint, fade * fade * 1.3f, Flame, Pick(1));
+    }
+
+    private void Upload()
+    {
         // Keep the vertex buffer size stable when a pooled slot changes to a smaller burst.
         // The index count controls how many quads are drawn this frame.
         mesh.SetVertices(vertices, 0, vertices.Length, MeshUpdateFlags.DontRecalculateBounds);
