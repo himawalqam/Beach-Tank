@@ -20,6 +20,7 @@ public static class BeachFieldRestValidation
         Require(canBegin != null, "Field rest exposes its eligibility rules.");
         Require((bool)canBegin.Invoke(null, new object[] { 1, 1, true, false, false, false }), "First completed wave offers rest.");
         Require((bool)canBegin.Invoke(null, new object[] { 24, 2, true, false, false, false }), "Second completed wave offers rest.");
+        Require(!(bool)canBegin.Invoke(null, new object[] { 7, 2, true, false, false, false }), "Chapter seven offers stage cards directly after escort.");
         Require(!(bool)canBegin.Invoke(null, new object[] { 1, 1, false, false, false, false }), "Unfinished objectives cannot enter rest.");
         Require(!(bool)canBegin.Invoke(null, new object[] { 1, 3, true, false, false, false }), "Final wave retains normal victory settlement.");
         Require(!(bool)canBegin.Invoke(null, new object[] { 6, 1, true, true, false, false }), "Tactical prototype retains its own result flow.");

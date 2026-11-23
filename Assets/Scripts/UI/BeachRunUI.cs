@@ -440,9 +440,8 @@ public sealed class BeachRunUI : MonoBehaviour
         string buildPrompt = null;
         if (run.Phase == BeachRunPhase.Upgrade)
         {
-            if (contracts) buildPrompt = "额外击败一队敌人，换取本章补给";
-            else if (run.OpeningBuild) buildPrompt = "免费选择一张起始构筑，效果持续本章";
-            else buildPrompt = "免费选择一项，进入下一阶段";
+            buildPrompt = contracts ? "额外击败一队敌人，换取本章补给"
+                : run.MidWaveBuild ? "免费选择一项，继续当前阶段" : "免费选择一项，进入下一阶段";
         }
         if (run.Phase != BeachRunPhase.Victory) ratingPresented = false;
         if (campaignUI == null) campaignUI = GetComponent<BeachCampaignPresentation>();
@@ -500,9 +499,9 @@ public sealed class BeachRunUI : MonoBehaviour
         resultUpgradeButton.gameObject.SetActive(!run.IsTacticalPrototype);
         if (run.Phase == BeachRunPhase.Upgrade)
         {
-            bool recoveryAvailable = !contracts && !run.OpeningBuild && controller != null && controller.OffersRecovery;
+            bool recoveryAvailable = !contracts && controller != null && controller.OffersRecovery;
             if (buildPanelTitle != null)
-                buildPanelTitle.text = contracts ? "下一阶段战术" : run.OpeningBuild ? "起始构筑" : "本局构筑";
+                buildPanelTitle.text = contracts ? "下一阶段战术" : "本局构筑";
             if (stageHint != null) stageHint.text = buildPrompt;
 
             for (int i = 0; i < upgradeLabels.Length; i++)

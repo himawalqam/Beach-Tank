@@ -81,7 +81,8 @@ public sealed partial class BeachChapterMission
                 case BeachMissionType.Sprint:
                     return new BeachMissionPrompt("依次穿过蓝色路标", "撤离路标 " + Mathf.Min(objectiveCount + 1, objectiveGoal), progress, step);
                 case BeachMissionType.Escort:
-                    return new BeachMissionPrompt("沿蓝色岸线跟随船只", "护送岸线", Escort != null ? Escort.Status : "前往码头接船",
+                    return new BeachMissionPrompt(Escort != null && !Escort.RequiresCloseEscort ? "保护灯塔补给船" : "沿蓝色岸线跟随船只",
+                        "护送岸线", Escort != null ? Escort.Status : "前往码头接船",
                         Escort != null ? Escort.CompletedStops : 0);
                 default:
                     bool boss = chapter != null && chapter.BossTier > 0;

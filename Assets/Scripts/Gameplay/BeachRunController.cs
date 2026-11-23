@@ -93,7 +93,7 @@ public sealed class BeachRunController : MonoBehaviour
 
     public int MilestoneReward { get; private set; }
 
-    public bool OffersRecovery => !run.OpeningBuild && !ChoosingStageContract && playerHealth != null
+    public bool OffersRecovery => !ChoosingStageContract && playerHealth != null
         && BeachBuildState.OffersRecovery(playerHealth.CurrentHealth, playerHealth.MaxHealth);
 
     public BeachRunModel Run => run;
@@ -604,13 +604,6 @@ public sealed class BeachRunController : MonoBehaviour
             profile.ClearCheckpoint(selectedChapter);
         }
 
-        if (run.Chapter >= 2 && run.OpenStartingBuild())
-        {
-            BeachBuildState.OpeningChoices(choices, random, weapon: combat.EquippedWeapon);
-            Present();
-            return;
-        }
-
         StartWave();
         SaveCheckpoint();
     }
@@ -1017,10 +1010,9 @@ public sealed class BeachRunController : MonoBehaviour
 
     private void AdvanceFromBuild(BeachStageContract contract)
     {
-        bool opening = run.OpeningBuild;
         bool midWave = run.MidWaveBuild;
         if (!run.CompleteBuild()) return;
-        if (midWave && !opening)
+        if (midWave)
         {
             combat.ApplyRunStats(run, progress.Mastery(EquippedWeapon));
             Present();
@@ -1039,8 +1031,7 @@ public sealed class BeachRunController : MonoBehaviour
         bool applied = rewards.TryFreeBuildReroll(() =>
         {
             var old = (BeachBuild[])choices.Clone();
-            if (run.OpeningBuild) BeachBuildState.OpeningChoices(choices, random, old, combat.EquippedWeapon);
-            else Build.Choices(choices, random, old, run.Chapter, combat.EquippedWeapon);
+            Build.Choices(choices, random, old, run.Chapter, combat.EquippedWeapon);
             return true;
         });
         if (!applied) return;

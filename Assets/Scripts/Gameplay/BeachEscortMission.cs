@@ -75,7 +75,11 @@ public sealed class BeachEscortMission : MonoBehaviour
 
     public string Status => "护航 " + checkpoint + "/" + route.checkpointIndices.Length + " · " + state;
 
-    public Vector3 GuidePosition => route.shorePoints[Mathf.Clamp(pointIndex, 0, route.shorePoints.Length - 1)];
+    public Vector3 GuidePosition => route.shorePoints[GuideIndex];
+
+    private int GuideIndex => waitingAtDock ? route.checkpointIndices[checkpoint] : joined ? pointIndex : 0;
+
+    public bool RequiresCloseEscort => chapter != 7;
 
     public Vector3 BarPosition => transform.position + Vector3.up * barHeight;
 
@@ -111,7 +115,7 @@ public sealed class BeachEscortMission : MonoBehaviour
         health.OnTakeDamageEvent += OnDamaged;
         repairs = chapter == 16 ? 2 : 3;
         pointIndex = 1;
-        state = "前往码头接船";
+        state = RequiresCloseEscort ? "前往码头接船" : "保护灯塔补给船";
         Vector3 forward = route.waterPoints[1] - route.waterPoints[0];
         forward.y = 0f;
         transform.rotation = Quaternion.LookRotation(forward);
@@ -160,7 +164,7 @@ public sealed class BeachEscortMission : MonoBehaviour
             visual.localRotation = modelRotation * Quaternion.Euler(Mathf.Sin(clock * 1.4f) * 1.1f, 0f, Mathf.Sin(clock * 1.8f) * 1.8f);
         }
 
-        if (!Nearby(chapter == 16 ? 21f : 19f))
+        if (RequiresCloseEscort && !Nearby(chapter == 16 ? 21f : 19f))
         {
             waitBlockedBy = "等待护航员跟上 · 靠近船只后继续";
             if (crew != null) crew.Pause();
@@ -174,7 +178,7 @@ public sealed class BeachEscortMission : MonoBehaviour
             dockMarkers[0].SetActive(false);
         }
 
-        if (HasBlockade())
+        if (RequiresCloseEscort && HasBlockade())
         {
             waitBlockedBy = "作业暂停 · 清除船边拦截者";
             if (crew != null) crew.Pause();

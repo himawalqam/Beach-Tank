@@ -37,23 +37,17 @@ public static class BeachBuildValidation
             Array.IndexOf(old, cards[0]) < 0 && Array.IndexOf(old, cards[1]) < 0 && Array.IndexOf(old, cards[2]) < 0,
             "Reroll changes all three when possible"
         );
-        BeachBuildState.OpeningChoices(cards, random);
-        Array.Copy(cards, old, cards.Length);
-        BeachBuildState.OpeningChoices(cards, random, old);
-        check(cards[0] != old[0] && cards[1] != old[1] && cards[2] != old[2], "Opening reroll changes each style's card");
         build.Pick(BeachBuild.TideRounds);
         build.Choices(cards, random);
         check(build.IsSynergy(cards[0]), "A draft offers a usable continuation for a tide build");
         check(!build.Pick(BeachBuild.Recovery) && !build.Has(BeachBuild.Recovery), "Recovery never consumes a passive slot");
-        BeachBuildState.OpeningChoices(cards, random, weapon: 2);
-        check(cards[1] == BeachBuild.PowderRounds || cards[1] == BeachBuild.HuntingInstinct, "Sticky weapon starts with a working firepower card");
         build.Choices(cards, random, weapon: 2);
         check(Array.IndexOf(cards, BeachBuild.PiercingRounds) < 0 && Array.IndexOf(cards, BeachBuild.SustainedFire) < 0,
             "Sticky weapon skips incompatible passives");
         var run = new BeachRunModel();
         run.Begin(2);
-        check(run.OpenStartingBuild() && run.OpeningBuild && run.CompleteBuild() && run.Wave == 1 && run.CompletedWaves == 0,
-            "Opening selection starts the first wave without registering a clear");
+        check(run.Phase == BeachRunPhase.Combat && run.Wave == 1 && run.CompletedWaves == 0,
+            "A fresh chapter starts combat at wave one");
         run.Begin();
         run.AddKillReward(2);
         run.OpenBuild();

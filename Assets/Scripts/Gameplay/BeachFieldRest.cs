@@ -69,7 +69,7 @@ public sealed class BeachFieldRest
     public static bool CanBegin(int chapter, int wave, bool objectiveComplete, bool tactical, bool shop, bool continuingDragon)
     {
         return chapter >= 1 && chapter <= 25 && wave >= 1 && wave < BeachRunModel.WaveCount
-            && objectiveComplete && !tactical && !shop && !continuingDragon;
+            && (chapter != 7 || wave != 2) && objectiveComplete && !tactical && !shop && !continuingDragon;
     }
 
     public bool Begin(int chapter, int wave, int restoredChoice)

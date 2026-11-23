@@ -1163,7 +1163,8 @@ public sealed partial class BeachChapterMission : MonoBehaviour
         }
         else if (missionType == BeachMissionType.Escort)
         {
-            ObjectiveStatus = Escort != null ? "跟随蓝色岸线 · " + Escort.Status : "护送资源未就绪";
+            ObjectiveStatus = Escort == null ? "护送资源未就绪"
+                : (Escort.RequiresCloseEscort ? "跟随蓝色岸线 · " : "保护补给船 · ") + Escort.Status;
         }
         else if (missionType == BeachMissionType.Survive)
         {

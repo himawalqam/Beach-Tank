@@ -63,34 +63,6 @@ public sealed class BeachBuildState
 
     public static bool IsCard(int card) => card >= 0 && card < CardCount && card != (int)BeachBuild.Recovery;
 
-    private static readonly BeachBuild[][] openingPaths = {
-        new[] { BeachBuild.TideRounds, BeachBuild.TidalShield },
-        new[] { BeachBuild.PowderRounds, BeachBuild.PiercingRounds, BeachBuild.HuntingInstinct },
-        new[] { BeachBuild.TacticalReload, BeachBuild.ShoreHunter, BeachBuild.Breakwater }
-    };
-
-    public static void OpeningChoices(BeachBuild[] result, Random random, BeachBuild[] exclude = null, int weapon = -1)
-    {
-        for (int i = 0; i < openingPaths.Length; i++)
-        {
-            var path = openingPaths[i];
-            int candidates = 0;
-            foreach (var card in path)
-            {
-                if (WorksWithWeapon(card, weapon) && (exclude == null || card != exclude[i]))
-                    candidates++;
-            }
-            int pick = random.Next(candidates);
-            foreach (var card in path)
-            {
-                if (!WorksWithWeapon(card, weapon) || exclude != null && card == exclude[i]) continue;
-                if (pick-- != 0) continue;
-                result[i] = card;
-                break;
-            }
-        }
-    }
-
     private static bool WorksWithWeapon(BeachBuild card, int weapon)
         => weapon != 2 || card != BeachBuild.PiercingRounds && card != BeachBuild.SustainedFire;
 
